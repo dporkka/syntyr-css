@@ -84,7 +84,7 @@ const DEPLOY = new Map([
   ["heroku", ["Dockerfile", CONTAINER]],
   ["koyeb", ["Dockerfile", CONTAINER]],
   ["netlify", ["netlify.toml", '[build]\n  publish = "public"\n']],
-  ["cloudflare-pages", null],
+  ["cloudflare-pages", ["public/404.html", '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title></head><body><main><h1>Page not found</h1><p>The requested page could not be found.</p><p><a href="/">Return home</a></p></main></body></html>\n']],
   ["railway", ["Dockerfile", CONTAINER]],
   ["render", null],
   ["vercel", ["vercel.json", JSON.stringify({framework:null,buildCommand:"",installCommand:"",outputDirectory:"public"},null,2)+"\n"]],

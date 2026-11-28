@@ -24,7 +24,7 @@ function unpack(bytes) {
   return result;
 }
 test("all provider packages isolate reviewed static files from deployment configuration",()=>{
-  const configs={heroku:"Dockerfile",koyeb:"Dockerfile",railway:"Dockerfile",netlify:"netlify.toml","cloudflare-pages":null,render:null,vercel:"vercel.json","cloudflare-workers":"wrangler.toml",docker:"Dockerfile",coolify:"Dockerfile"};
+  const configs={heroku:"Dockerfile",koyeb:"Dockerfile",railway:"Dockerfile",netlify:"netlify.toml","cloudflare-pages":"public/404.html",render:null,vercel:"vercel.json","cloudflare-workers":"wrangler.toml",docker:"Dockerfile",coolify:"Dockerfile"};
   for(const [id,config] of Object.entries(configs)){
     const files=unpack(createDeploymentZip(source,id));
     for(const {name,content} of source.filter(x=>x.name!=="README.txt"))
@@ -62,4 +62,11 @@ test("container packages use an explicit registry for Docker and Podman",()=>{
   for(const provider of ["heroku","koyeb","railway","docker","coolify","fly-io"]){
     assert.match(unpack(createDeploymentZip(source,provider)).get("Dockerfile"), /^FROM docker\.io\/library\/caddy:2-alpine\n/);
   }
+});
+
+test("Cloudflare Pages export includes an explicit non-SPA 404 document",()=>{
+  const files=unpack(createDeploymentZip(source,"cloudflare-pages"));
+  assert.match(files.get("public/404.html"), /Page not found/);
+  assert.equal(files.get("public/about/index.html"),"about");
+  assert.throws(()=>createDeploymentZip([...source,{name:"404.html",content:"untrusted"}],"cloudflare-pages"),/path/i);
 });

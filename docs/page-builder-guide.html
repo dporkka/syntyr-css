@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The visual builder is a local-first, optional editing tool in the public Syntyr documentation. It assembles a small set of existing Syntyr CSS/HTML…">
-  <meta name="syntyr-source-sha256" content="0c21f4d373188bbc7952da34824cf271c5797379717c1a2505e5408011c84d99">
+  <meta name="syntyr-source-sha256" content="29ae12160ff951e112ae0aca9942fec1eca8a2c0b67429c0175b62430ae623ab">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr visual page builder (experimental) — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/page-builder-guide">
@@ -167,7 +167,7 @@ the existing Syntyr documentation or admin hosting project at this directory.</p
 <h3 id="cloudflare-pages">Cloudflare Pages</h3>
 <p>Create a separate Pages project and use <a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Direct Upload</a>.
 Upload public/ or run <code>npx wrangler pages deploy public --project-name YOUR_PROJECT</code>
-after creating the project and authenticating. No Pages Functions are needed.</p>
+after creating the project and authenticating. The Pages ZIP includes public/404.html to disable the default SPA fallback. If using a portable export instead, create a top-level 404.html before uploading. Verify an unknown route returns HTTP 404. No Pages Functions are needed.</p>
 <h3 id="railway">Railway</h3>
 <p>Create a service from the site repository containing the Dockerfile below.
 Generate a public domain under Networking; the HTTP target port must match PORT

@@ -162,7 +162,7 @@ the existing Syntyr documentation or admin hosting project at this directory.
 
 Create a separate Pages project and use [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/).
 Upload public/ or run `npx wrangler pages deploy public --project-name YOUR_PROJECT`
-after creating the project and authenticating. No Pages Functions are needed.
+after creating the project and authenticating. The Pages ZIP includes public/404.html to disable the default SPA fallback. If using a portable export instead, create a top-level 404.html before uploading. Verify an unknown route returns HTTP 404. No Pages Functions are needed.
 
 ### Railway
 
