@@ -143,6 +143,21 @@
           </select>
         </label>
         <div class="builder-export">
+          <label class="syn-label" for="builder-deploy-target">ZIP TARGET
+            <select class="syn-select" id="builder-deploy-target">
+              <option value="portable">Portable static site</option>
+              <option value="heroku">Heroku</option>
+              <option value="koyeb">Koyeb</option>
+              <option value="netlify">Netlify</option>
+              <option value="cloudflare-pages">Cloudflare Pages</option>
+              <option value="railway">Railway</option>
+              <option value="render">Render</option>
+              <option value="vercel">Vercel</option>
+              <option value="cloudflare-workers">Cloudflare Workers</option>
+              <option value="docker">Docker</option>
+              <option value="coolify">Coolify</option>
+            </select>
+          </label>
           <button type="button" class="syn-button syn-button--primary" id="builder-export-zip">DOWNLOAD STATIC SITE ZIP</button>
           <button type="button" class="syn-button" id="builder-export-html">DOWNLOAD HTML</button>
           <a class="syn-button" href="../dist/syntyr.all.css" download="syntyr.all.css" id="builder-export-css">DOWNLOAD CSS</a>
@@ -251,12 +266,14 @@
             <p class="syn-caption">Static hosting</p>
             <p>Upload the extracted static site folder using Netlify Drop.</p>
             <a class="syn-button" href="page-builder-guide.html#netlify" aria-label="Read Netlify deployment guide">Read guide</a>
+            <a href="https://app.netlify.com/drop" class="syn-button">Open hosting provider</a>
           </article>
           <article class="syn-panel builder-deploy-card" data-deploy-provider="cloudflare-pages">
             <h3 class="syn-heading">Cloudflare Pages</h3>
             <p class="syn-caption">Static hosting</p>
             <p>Direct Upload the exported website files to a Pages project.</p>
             <a class="syn-button" href="page-builder-guide.html#cloudflare-pages" aria-label="Read Cloudflare Pages deployment guide">Read guide</a>
+            <a href="https://dash.cloudflare.com/" class="syn-button">Open hosting provider</a>
           </article>
           <article class="syn-panel builder-deploy-card" data-deploy-provider="railway">
             <h3 class="syn-heading">Railway</h3>
@@ -275,6 +292,7 @@
             <p class="syn-caption">Static hosting</p>
             <p>Deploy the extracted files to a new static project.</p>
             <a class="syn-button" href="page-builder-guide.html#vercel" aria-label="Read Vercel deployment guide">Read guide</a>
+            <a href="https://vercel.com/new" class="syn-button">Open hosting provider</a>
           </article>
           <article class="syn-panel builder-deploy-card" data-deploy-provider="cloudflare-workers">
             <h3 class="syn-heading">Cloudflare Workers</h3>

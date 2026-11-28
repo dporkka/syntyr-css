@@ -124,7 +124,10 @@ An HTML export does **not** preserve editor metadata sufficiently for arbitrary 
 ## Deploy your website
 
 Every page starter and multi-page website kit uses the same portable static ZIP.
-Download and extract it. Copy the HTML routes, stylesheet and assets into an
+Choose a ZIP target in the builder to generate a provider package with public/
+and any required configuration outside it. Docker and Coolify use the same
+container recipe as Heroku; for Coolify choose Dockerfile and expose port 8080.
+Alternatively, download and extract the portable ZIP. Copy the HTML routes, stylesheet and assets into an
 otherwise empty `public/` directory in a new site repository (or upload that
 directory directly). Keep the license with the distributed assets. Keep editable
 project JSON, private source, secrets and provider configuration outside public/.
@@ -176,8 +179,9 @@ repository. Set Publish Directory to public/ and use an empty build command
 
 ### Vercel
 
-Use [Vercel Drop](https://vercel.com/drop) to upload public/, or import the site
-repository as a new project with framework Other, no build/install commands,
+Import the site repository using [Vercel New Project](https://vercel.com/new),
+or deploy the extracted package using the [Vercel CLI](https://vercel.com/docs/cli/deploy).
+Configure it as a new project with framework Other, no build/install commands,
 and output directory public. Confirm directory index routes work on the preview
 URL before assigning a custom domain.
 

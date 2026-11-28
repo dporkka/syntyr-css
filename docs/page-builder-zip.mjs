@@ -11,7 +11,10 @@ function crc32(bytes) {
   }
   return (crc ^ 0xffffffff) >>> 0;
 }
-export function createStoredZip(entries, {maxBytes = LIMIT, maxEntries = 128} = {}) {
+export function createStoredZip(entries, options) {
+  return encodeZip(entries, options, name => PERMITTED.test(name));
+}
+function encodeZip(entries, {maxBytes = LIMIT, maxEntries = 128} = {}, permitted) {
   if (!Number.isInteger(maxEntries) || maxEntries < 1 || maxEntries > SITE_ZIP_MAX_ENTRIES ||
       !Array.isArray(entries) || !entries.length || entries.length > maxEntries)
     throw new Error("Invalid ZIP file count");
@@ -21,7 +24,7 @@ export function createStoredZip(entries, {maxBytes = LIMIT, maxEntries = 128} = 
   const items = [];
   let total = 22;
   for (const entry of entries) {
-    if (!entry || typeof entry.name !== "string" || !PERMITTED.test(entry.name))
+    if (!entry || typeof entry.name !== "string" || !permitted(entry.name))
       throw new Error("Invalid static site file path");
     if (names.has(entry.name)) throw new Error("Duplicate ZIP file name");
     names.add(entry.name);
@@ -74,4 +77,36 @@ export function createStoredZip(entries, {maxBytes = LIMIT, maxEntries = 128} = 
   view.setUint32(offset + 12, directoryLength, true);
   view.setUint32(offset + 16, directoryStart, true);
   return output;
+}
+
+const CONTAINER = 'FROM caddy:2-alpine\nWORKDIR /srv\nCOPY public/ /srv/\nUSER 65532:65532\nENV XDG_CONFIG_HOME=/tmp XDG_DATA_HOME=/tmp\nEXPOSE 8080\nCMD ["sh", "-c", "exec caddy file-server --root /srv --listen :${PORT:-8080}"]\n';
+const DEPLOY = new Map([
+  ["heroku", ["Dockerfile", CONTAINER]],
+  ["koyeb", ["Dockerfile", CONTAINER]],
+  ["netlify", ["netlify.toml", '[build]\n  publish = "public"\n']],
+  ["cloudflare-pages", null],
+  ["railway", ["Dockerfile", CONTAINER]],
+  ["render", null],
+  ["vercel", ["vercel.json", JSON.stringify({framework:null,buildCommand:"",installCommand:"",outputDirectory:"public"},null,2)+"\n"]],
+  ["cloudflare-workers", ["wrangler.toml", 'name = "my-syntyr-site"\ncompatibility_date = "2026-11-28"\n[assets]\ndirectory = "./public"\nhtml_handling = "auto-trailing-slash"\nnot_found_handling = "none"\n']],
+  ["docker", ["Dockerfile", CONTAINER]],
+  ["coolify", ["Dockerfile", CONTAINER]]
+]);
+
+// Only fixed, reviewed configuration is written outside public/. Imported
+// projects cannot supply filenames or executable deployment configuration.
+export function createDeploymentZip(entries, provider, options) {
+  if (!DEPLOY.has(provider)) throw new Error("Unsupported deployment provider");
+  if (!Array.isArray(entries) || entries.some(entry => !entry ||
+      typeof entry.name !== "string" || !PERMITTED.test(entry.name)))
+    throw new Error("Invalid static site file path");
+  const readme = entries.find(entry => entry.name === "README.txt");
+  const files = entries.map(entry => entry.name === "README.txt"
+    ? {name:"README.txt",content:"Provider: "+provider+"\nPublish only public/; configuration belongs at the repository root.\nReview account settings and sample names before publishing.\n"+readme.content}
+    : {name:"public/"+entry.name,content:entry.content});
+  const config = DEPLOY.get(provider);
+  if (config) files.push({name:config[0],content:config[1]});
+  return encodeZip(files, options, name => name === "README.txt" ||
+    (config && name === config[0]) ||
+    (name.startsWith("public/") && PERMITTED.test(name.slice(7))));
 }

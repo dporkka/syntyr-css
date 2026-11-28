@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The visual builder is a local-first, optional editing tool in the public Syntyr documentation. It assembles a small set of existing Syntyr CSS/HTML…">
-  <meta name="syntyr-source-sha256" content="bde695c1c0d23d6bdf152580f5fb3d2aec8020dc19655ca0e962223d5ce307ce">
+  <meta name="syntyr-source-sha256" content="159baed11a3e911494f05da240fc3edf7f934a87546b8c09841b73afab981db3">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr visual page builder (experimental) — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/page-builder-guide">
@@ -137,7 +137,10 @@ examples are not promised in the published alpha.4 release.</p>
 <p>An HTML export does <strong>not</strong> preserve editor metadata sufficiently for arbitrary HTML import; the JSON project is the editable source of truth. Proprietary embeds, CMS integrations, React/Vue/Svelte code generation, managed hosting, and collaboration are not yet implemented.</p>
 <h2 id="deploy-your-website">Deploy your website</h2>
 <p>Every page starter and multi-page website kit uses the same portable static ZIP.
-Download and extract it. Copy the HTML routes, stylesheet and assets into an
+Choose a ZIP target in the builder to generate a provider package with public/
+and any required configuration outside it. Docker and Coolify use the same
+container recipe as Heroku; for Coolify choose Dockerfile and expose port 8080.
+Alternatively, download and extract the portable ZIP. Copy the HTML routes, stylesheet and assets into an
 otherwise empty <code>public/</code> directory in a new site repository (or upload that
 directory directly). Keep the license with the distributed assets. Keep editable
 project JSON, private source, secrets and provider configuration outside public/.
@@ -175,8 +178,9 @@ Generate a public domain under Networking; the HTTP target port must match PORT
 repository. Set Publish Directory to public/ and use an empty build command
 (or <code>true</code> if a command is required). No web service is necessary.</p>
 <h3 id="vercel">Vercel</h3>
-<p>Use <a href="https://vercel.com/drop">Vercel Drop</a> to upload public/, or import the site
-repository as a new project with framework Other, no build/install commands,
+<p>Import the site repository using <a href="https://vercel.com/new">Vercel New Project</a>,
+or deploy the extracted package using the <a href="https://vercel.com/docs/cli/deploy">Vercel CLI</a>.
+Configure it as a new project with framework Other, no build/install commands,
 and output directory public. Confirm directory index routes work on the preview
 URL before assigning a custom domain.</p>
 <h3 id="cloudflare-workers">Cloudflare Workers</h3>

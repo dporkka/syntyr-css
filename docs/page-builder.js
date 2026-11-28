@@ -13,7 +13,7 @@ import {
   insertSyncedComponent, updateSyncedComponent, setSyncedOverride,
   detachSyncedInstance
 } from "./site-builder-model.mjs";
-import { createStoredZip, SITE_ZIP_MAX_ENTRIES } from "./page-builder-zip.mjs";
+import { createStoredZip, createDeploymentZip, SITE_ZIP_MAX_ENTRIES } from "./page-builder-zip.mjs";
 import {STARTER_PAGES, createStarterPage} from "./page-builder-starters.mjs";
 import {STARTER_SITE_KITS, createStarterSite} from "./page-builder-site-kits.mjs";
 import {
@@ -894,6 +894,7 @@ byId("builder-export-html").addEventListener("click", async () => {
 });
 byId("builder-export-zip").addEventListener("click", async () => {
   const button = byId("builder-export-zip");
+  const target = byId("builder-deploy-target").value;
   button.disabled = true;
   notify("Preparing static site files…");
   try {
@@ -941,8 +942,9 @@ byId("builder-export-zip").addEventListener("click", async () => {
       "https://github.com/dporkka/syntyr-css/blob/main/LICENSE"
     ].join("\n") + "\n"});
     // A site may contain 10 routes with up to 20 uploaded images each.
-    const archive = createStoredZip(entries, project ? {maxEntries: SITE_ZIP_MAX_ENTRIES} : undefined);
-    download("syntyr-static-site.zip", archive, "application/zip");
+    const options = project ? {maxEntries: SITE_ZIP_MAX_ENTRIES} : undefined;
+    const archive = target === "portable" ? createStoredZip(entries, options) : createDeploymentZip(entries, target, options);
+    download(target === "portable" ? "syntyr-static-site.zip" : "syntyr-"+target+".zip", archive, "application/zip");
     notify("Static-site ZIP downloaded: " + sitePages.length + " page(s), CSS and " + assets.size + " local images; no JavaScript.");
   } catch (error) {
     notify("Static export failed: " + error.message);
