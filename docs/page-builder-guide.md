@@ -138,6 +138,62 @@ Before publishing, replace fictional content, connect any real forms, and check
 the homepage, every nested route, local CSS, images, HTTPS and missing-page 404s.
 Do not enable a single-page-app fallback for these multi-page HTML sites.
 
+### Publish from your own GitHub repository
+
+The builder does not connect to your GitHub account or send your project to a
+hosting service. You control the repository, account, visibility and deployment.
+
+1. Choose a provider ZIP target, download it and extract into a new empty
+   directory that is not inside an existing Git repository.
+2. Review every extracted file and replace sample site content and placeholder
+   provider names. Keep editable project JSON, credentials, private photos and
+   other unpublished files outside the repository. Only publish content you
+   have permission to share; a private repository is not a private website.
+3. For a Git-connected host, keep public/ and generated provider configuration
+   at their original locations. For GitHub Pages, use the dedicated instructions
+   below instead: publish only the contents of public/ (including .nojekyll).
+4. Create a new empty private repository using [GitHub](https://github.com/new),
+   or use the optional GitHub CLI workflow below. Do not use both workflows for
+   the same repository.
+
+From the reviewed, freshly extracted provider package directory, initialize
+a local repository (Git must be installed):
+
+```sh
+git init -b main
+git add -- public/ README.txt
+# If present, add only the generated provider files you reviewed:
+# git add -- Dockerfile fly.toml
+# git add -- netlify.toml
+# git add -- vercel.json
+# git add -- wrangler.toml
+git status --short
+git diff --cached --stat
+git commit -m "Add reviewed static website"
+```
+
+Review the staged contents before committing. For an already-created empty
+GitHub repository, replace OWNER and REPOSITORY with your own values:
+
+```sh
+git remote add origin https://github.com/OWNER/REPOSITORY.git
+git push -u origin main
+```
+
+Alternatively, if GitHub CLI is installed and you have authenticated to the
+correct account, create a **new private repository** and push that commit:
+
+```sh
+gh auth status
+gh repo create OWNER/REPOSITORY --private --source=. --remote=origin --push
+```
+
+These commands publish to GitHub only when you run them. They do not create a
+hosting service. In the chosen provider dashboard, import the new repository,
+review its branch, configuration, access permissions and pricing, and deploy.
+Use a preview first; do not attach an existing production domain until the
+home page, routes, assets and missing-page behavior are verified.
+
 ### Heroku
 
 Use a separate app with the Dockerfile below. Install the Heroku CLI and Docker,
