@@ -937,6 +937,7 @@ byId("builder-export-zip").addEventListener("click", async () => {
       "Replace demo routes, fictional claims and examples with your own verified content.",
       "Deploy options: Netlify, Cloudflare Pages, Render, Vercel, GitHub Pages and DigitalOcean (static hosting); Cloudflare Workers (Static Assets); Heroku, Koyeb, Railway, Fly.io, Docker and Coolify (container web service).",
       "Setup guide: https://syntyr-css.pages.dev/docs/page-builder-guide.html#deploy-your-website",
+      "GitHub publishing (manual, your account): https://syntyr-css.pages.dev/docs/page-builder-guide.html#publish-from-your-own-github-repository",
       "Save your syntyr-page.json or syntyr-site.json project separately to continue editing.",
       "The original Syntyr CSS and HTML source is MIT-licensed.",
       "https://github.com/dporkka/syntyr-css/blob/main/LICENSE"

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The visual builder is a local-first, optional editing tool in the public Syntyr documentation. It assembles a small set of existing Syntyr CSS/HTML…">
-  <meta name="syntyr-source-sha256" content="29ae12160ff951e112ae0aca9942fec1eca8a2c0b67429c0175b62430ae623ab">
+  <meta name="syntyr-source-sha256" content="c51efe51091a637289b05be9c430d843ed7b1ccc137f62dd419f248ad5484516">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr visual page builder (experimental) — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/page-builder-guide">
@@ -150,6 +150,51 @@ Provider-specific server features, pricing and accounts are managed by the host.
 Before publishing, replace fictional content, connect any real forms, and check
 the homepage, every nested route, local CSS, images, HTTPS and missing-page 404s.
 Do not enable a single-page-app fallback for these multi-page HTML sites.</p>
+<h3 id="publish-from-your-own-github-repository">Publish from your own GitHub repository</h3>
+<p>The builder does not connect to your GitHub account or send your project to a
+hosting service. You control the repository, account, visibility and deployment.</p>
+<ol>
+<li>Choose a provider ZIP target, download it and extract into a new empty
+directory that is not inside an existing Git repository.</li>
+<li>Review every extracted file and replace sample site content and placeholder
+provider names. Keep editable project JSON, credentials, private photos and
+other unpublished files outside the repository. Only publish content you
+have permission to share; a private repository is not a private website.</li>
+<li>For a Git-connected host, keep public/ and generated provider configuration
+at their original locations. For GitHub Pages, use the dedicated instructions
+below instead: publish only the contents of public/ (including .nojekyll).</li>
+<li>Create a new empty private repository using <a href="https://github.com/new">GitHub</a>,
+or use the optional GitHub CLI workflow below. Do not use both workflows for
+the same repository.</li>
+</ol>
+<p>From the reviewed, freshly extracted provider package directory, initialize
+a local repository (Git must be installed):</p>
+<pre tabindex="0"><code class="language-sh">git init -b main
+git add -- public/ README.txt
+# If present, add only the generated provider files you reviewed:
+# git add -- Dockerfile fly.toml
+# git add -- netlify.toml
+# git add -- vercel.json
+# git add -- wrangler.toml
+git status --short
+git diff --cached --stat
+git commit -m &quot;Add reviewed static website&quot;
+</code></pre>
+<p>Review the staged contents before committing. For an already-created empty
+GitHub repository, replace OWNER and REPOSITORY with your own values:</p>
+<pre tabindex="0"><code class="language-sh">git remote add origin https://github.com/OWNER/REPOSITORY.git
+git push -u origin main
+</code></pre>
+<p>Alternatively, if GitHub CLI is installed and you have authenticated to the
+correct account, create a <strong>new private repository</strong> and push that commit:</p>
+<pre tabindex="0"><code class="language-sh">gh auth status
+gh repo create OWNER/REPOSITORY --private --source=. --remote=origin --push
+</code></pre>
+<p>These commands publish to GitHub only when you run them. They do not create a
+hosting service. In the chosen provider dashboard, import the new repository,
+review its branch, configuration, access permissions and pricing, and deploy.
+Use a preview first; do not attach an existing production domain until the
+home page, routes, assets and missing-page behavior are verified.</p>
 <h3 id="heroku">Heroku</h3>
 <p>Use a separate app with the Dockerfile below. Install the Heroku CLI and Docker,
 authenticate, then run <code>heroku container:login</code>, <code>heroku container:push web -a YOUR_APP</code>
@@ -280,6 +325,7 @@ python3 tests/static_sections_mobile_browser.py
 <a class="docs-article-toc-link docs-article-toc-3" href="#editable-images-and-project-portability">Editable images and project portability</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#framework-independent-output">Framework-independent output</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#deploy-your-website">Deploy your website</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#publish-from-your-own-github-repository">Publish from your own GitHub repository</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#heroku">Heroku</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#koyeb">Koyeb</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#netlify">Netlify</a>
@@ -307,6 +353,7 @@ python3 tests/static_sections_mobile_browser.py
 <a class="docs-article-toc-link docs-article-toc-3" href="#editable-images-and-project-portability">Editable images and project portability</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#framework-independent-output">Framework-independent output</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#deploy-your-website">Deploy your website</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#publish-from-your-own-github-repository">Publish from your own GitHub repository</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#heroku">Heroku</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#koyeb">Koyeb</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#netlify">Netlify</a>

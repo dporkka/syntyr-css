@@ -37,3 +37,15 @@ class TemplateDeployTests(unittest.TestCase):
             self.assertIn(name, guide)
         self.assertIn("## Deploy your website", guide)
         self.assertIn("not a live deployment", guide)
+
+    def test_github_handoff_is_customer_controlled(self):
+        html = (ROOT / "docs/page-builder.html").read_text()
+        guide = (ROOT / "docs/page-builder-guide.html").read_text()
+        script = (ROOT / "docs/page-builder.js").read_text()
+        self.assertIn('href="https://github.com/new"', html)
+        self.assertIn('href="page-builder-guide.html#publish-from-your-own-github-repository"', html)
+        self.assertIn('id="publish-from-your-own-github-repository"', guide)
+        self.assertIn("gh repo create", guide)
+        self.assertIn("--private", guide)
+        self.assertIn("git status --short", guide)
+        self.assertIn("publish-from-your-own-github-repository", script)
