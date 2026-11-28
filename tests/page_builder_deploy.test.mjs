@@ -43,3 +43,17 @@ test("provider configuration is generated, never accepted from untrusted site en
   assert.throws(()=>createStoredZip([{name:"Dockerfile",content:"bad"}]),/path/i);
   assert.throws(()=>createDeploymentZip(source,"vercel",{maxBytes:40}),/limit/i);
 });
+
+test("additional hosting targets keep provider metadata outside the public site",()=>{
+  const gh=unpack(createDeploymentZip(source,"github-pages"));
+  assert.equal(gh.get("public/.nojekyll"),"");
+  assert.equal(gh.get("public/about/index.html"),"about");
+  const fly=unpack(createDeploymentZip(source,"fly-io"));
+  assert.ok(fly.get("Dockerfile").includes("COPY public/"));
+  assert.ok(fly.get("fly.toml").includes("internal_port = 8080"));
+  const digital=unpack(createDeploymentZip(source,"digitalocean"));
+  assert.equal(digital.get("public/index.html"),"home");
+  assert.ok(digital.get("README.txt").includes("App Platform"));
+  assert.throws(()=>createDeploymentZip([...source,{name:"fly.toml",content:"bad"}],"fly-io"),/path/i);
+  assert.throws(()=>createDeploymentZip([...source,{name:".nojekyll",content:"bad"}],"github-pages"),/path/i);
+});

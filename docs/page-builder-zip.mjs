@@ -90,7 +90,10 @@ const DEPLOY = new Map([
   ["vercel", ["vercel.json", JSON.stringify({framework:null,buildCommand:"",installCommand:"",outputDirectory:"public"},null,2)+"\n"]],
   ["cloudflare-workers", ["wrangler.toml", 'name = "my-syntyr-site"\ncompatibility_date = "2026-11-28"\n[assets]\ndirectory = "./public"\nhtml_handling = "auto-trailing-slash"\nnot_found_handling = "none"\n']],
   ["docker", ["Dockerfile", CONTAINER]],
-  ["coolify", ["Dockerfile", CONTAINER]]
+  ["coolify", ["Dockerfile", CONTAINER]],
+  ["github-pages", [["public/.nojekyll", ""]]],
+  ["fly-io", [["Dockerfile", CONTAINER], ["fly.toml", 'app = "replace-with-your-app-name"\n[http_service]\n  internal_port = 8080\n  force_https = true\n']]],
+  ["digitalocean", null]
 ]);
 
 // Only fixed, reviewed configuration is written outside public/. Imported
@@ -100,13 +103,23 @@ export function createDeploymentZip(entries, provider, options) {
   if (!Array.isArray(entries) || entries.some(entry => !entry ||
       typeof entry.name !== "string" || !PERMITTED.test(entry.name)))
     throw new Error("Invalid static site file path");
+  if (!entries.some(entry => entry.name === "index.html"))
+    throw new Error("Static site must contain index.html");
   const readme = entries.find(entry => entry.name === "README.txt");
+  const guidance = provider === "github-pages"
+    ? "Publish the contents of public/ to the root of a dedicated publishing branch, including .nojekyll. Check base paths for project sites.\n"
+    : provider === "fly-io"
+      ? "Replace the example app name in fly.toml; create an app before running fly deploy.\n"
+      : provider === "digitalocean"
+        ? "In DigitalOcean App Platform, create a Static Site component with output directory public and no build command.\n"
+        : "";
   const files = entries.map(entry => entry.name === "README.txt"
-    ? {name:"README.txt",content:"Provider: "+provider+"\nPublish only public/; configuration belongs at the repository root.\nReview account settings and sample names before publishing.\n"+readme.content}
+    ? {name:"README.txt",content:"Provider: "+provider+"\nPublish only public/; configuration belongs at the repository root.\nReview account settings and sample names before publishing.\n"+guidance+readme.content}
     : {name:"public/"+entry.name,content:entry.content});
   const config = DEPLOY.get(provider);
-  if (config) files.push({name:config[0],content:config[1]});
+  const configs = !config ? [] : Array.isArray(config[0]) ? config : [config];
+  for (const [name,content] of configs) files.push({name,content});
   return encodeZip(files, options, name => name === "README.txt" ||
-    (config && name === config[0]) ||
+    configs.some(([path]) => name === path) ||
     (name.startsWith("public/") && PERMITTED.test(name.slice(7))));
 }

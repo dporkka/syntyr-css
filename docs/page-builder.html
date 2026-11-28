@@ -156,6 +156,9 @@
               <option value="cloudflare-workers">Cloudflare Workers</option>
               <option value="docker">Docker</option>
               <option value="coolify">Coolify</option>
+              <option value="github-pages">GitHub Pages</option>
+              <option value="fly-io">Fly.io</option>
+              <option value="digitalocean">DigitalOcean App Platform</option>
             </select>
           </label>
           <button type="button" class="syn-button syn-button--primary" id="builder-export-zip">DOWNLOAD STATIC SITE ZIP</button>
@@ -247,7 +250,7 @@
       <p class="syn-caption builder-status" id="builder-status" role="status" aria-live="polite">Ready to compose.</p>
       <section class="builder-deploy" id="deploy" aria-labelledby="builder-deploy-heading">
         <h2 class="syn-heading" id="builder-deploy-heading">Deploy your website</h2>
-        <p>Download the static site ZIP above, extract it, then choose a hosting provider. These are setup guides, not connected hosting accounts or automatic deployments.</p>
+        <p>Choose a ZIP target above to download a provider-specific package, then follow its setup guide. These are export options, not connected hosting accounts or automatic deployments.</p>
         <div class="builder-deploy-grid">
           <article class="syn-panel builder-deploy-card" data-deploy-provider="heroku">
             <h3 class="syn-heading">Heroku</h3>
@@ -299,6 +302,36 @@
             <p class="syn-caption">Static assets</p>
             <p>Publish your HTML and CSS using Workers Static Assets.</p>
             <a class="syn-button" href="page-builder-guide.html#cloudflare-workers" aria-label="Read Cloudflare Workers deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="docker">
+            <h3 class="syn-heading">Docker</h3>
+            <p class="syn-caption">Container</p>
+            <p>Build and run the static website on your own server.</p>
+            <a class="syn-button" href="page-builder-guide.html#docker" aria-label="Read Docker deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="coolify">
+            <h3 class="syn-heading">Coolify</h3>
+            <p class="syn-caption">Self-hosted</p>
+            <p>Deploy the Dockerfile using a self-hosted Coolify instance.</p>
+            <a class="syn-button" href="page-builder-guide.html#coolify" aria-label="Read Coolify deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="github-pages">
+            <h3 class="syn-heading">GitHub Pages</h3>
+            <p class="syn-caption">Static hosting</p>
+            <p>Publish the public directory from a dedicated branch.</p>
+            <a class="syn-button" href="page-builder-guide.html#github-pages" aria-label="Read GitHub Pages deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="fly-io">
+            <h3 class="syn-heading">Fly.io</h3>
+            <p class="syn-caption">Container</p>
+            <p>Deploy the website using a Dockerfile and Fly configuration.</p>
+            <a class="syn-button" href="page-builder-guide.html#flyio" aria-label="Read Fly.io deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="digitalocean">
+            <h3 class="syn-heading">DigitalOcean App Platform</h3>
+            <p class="syn-caption">Static hosting</p>
+            <p>Publish the static website from your own repository.</p>
+            <a class="syn-button" href="page-builder-guide.html#digitalocean-app-platform" aria-label="Read DigitalOcean App Platform deployment guide">Read guide</a>
           </article>
         </div>
       </section>

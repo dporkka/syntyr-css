@@ -205,6 +205,52 @@ Authenticate with Wrangler, run `npx wrangler dev` to preview locally and
 `npx wrangler deploy` when ready to publish. See
 [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/).
 
+### Docker
+
+Select Docker as the ZIP target. Build and run the included Dockerfile using
+the commands under [shared container setup](#shared-container-setup). Use a
+reverse proxy or hosting platform to terminate HTTPS for public traffic.
+
+### Coolify
+
+Select Coolify and push the extracted package to your own repository. In
+[Coolify](https://coolify.io/docs/), choose a Dockerfile-based application,
+expose port 8080, and configure your domain and HTTPS. Review the deployment
+before exposing public traffic.
+
+### GitHub Pages
+
+Select GitHub Pages. Publish the **contents** of public/ at the root of a
+dedicated publishing branch (including the generated .nojekyll file), not
+the entire package. In Settings → Pages, select Deploy from a branch and
+choose that branch and / (root). For a project site served under a repository
+subpath, check every root-relative link and asset; use an origin-root custom
+domain or adapt those links before publishing. See
+[GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+### Fly.io
+
+Select Fly.io. The package includes a Dockerfile and fly.toml with an internal
+port of 8080 and HTTPS redirection. Replace the example app name with a unique
+name belonging to your account, create the app with flyctl, then run
+`fly deploy` from the extracted repository. Review machine counts, regional
+placement and costs before deploying. See [Fly.io deployment](https://fly.io/docs/launch/deploy/).
+
+### DigitalOcean App Platform
+
+Select DigitalOcean App Platform. Push the extracted package to your own
+repository, then create a Static Site component with the repository root as
+source and public as the output directory. Use no build command (or a no-op
+if required), and do not configure an SPA catch-all. Review the preview URL
+and pricing before publication. See [App Platform](https://docs.digitalocean.com/products/app-platform/).
+
+### Nulang Cloud (experimental)
+
+The [Nulang Cloud adapter](nulang-cloud-hosting.html) remains a separate
+offline preparation workflow; it is not a live hosting integration. Export
+a portable ZIP and follow the adapter's documented limitations. No Nulang
+credentials or publication are implied.
+
 ### Shared container setup
 
 For Heroku, Koyeb and Railway, place this example Dockerfile at the root of the
