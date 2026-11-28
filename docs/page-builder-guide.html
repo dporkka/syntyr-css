@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The visual builder is a local-first, optional editing tool in the public Syntyr documentation. It assembles a small set of existing Syntyr CSS/HTML…">
-  <meta name="syntyr-source-sha256" content="226527b78d88a0e7bdb86ad3fb77e63774d107cf63a934fdeb30edf690771a5f">
+  <meta name="syntyr-source-sha256" content="0c21f4d373188bbc7952da34824cf271c5797379717c1a2505e5408011c84d99">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr visual page builder (experimental) — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/page-builder-guide">
@@ -237,7 +237,7 @@ credentials or publication are implied.</p>
 new site repository. It copies only the reviewed public/ files, runs a non-root
 static file server and honors the host's PORT (8080 by default). Select a
 supported image version and pin its digest for repeatable production builds.</p>
-<pre tabindex="0"><code class="language-dockerfile">FROM caddy:2-alpine
+<pre tabindex="0"><code class="language-dockerfile">FROM docker.io/library/caddy:2-alpine
 WORKDIR /srv
 COPY public/ /srv/
 USER 65532:65532

@@ -79,7 +79,7 @@ function encodeZip(entries, {maxBytes = LIMIT, maxEntries = 128} = {}, permitted
   return output;
 }
 
-const CONTAINER = 'FROM caddy:2-alpine\nWORKDIR /srv\nCOPY public/ /srv/\nUSER 65532:65532\nENV XDG_CONFIG_HOME=/tmp XDG_DATA_HOME=/tmp\nEXPOSE 8080\nCMD ["sh", "-c", "exec caddy file-server --root /srv --listen :${PORT:-8080}"]\n';
+const CONTAINER = 'FROM docker.io/library/caddy:2-alpine\nWORKDIR /srv\nCOPY public/ /srv/\nUSER 65532:65532\nENV XDG_CONFIG_HOME=/tmp XDG_DATA_HOME=/tmp\nEXPOSE 8080\nCMD ["sh", "-c", "exec caddy file-server --root /srv --listen :${PORT:-8080}"]\n';
 const DEPLOY = new Map([
   ["heroku", ["Dockerfile", CONTAINER]],
   ["koyeb", ["Dockerfile", CONTAINER]],

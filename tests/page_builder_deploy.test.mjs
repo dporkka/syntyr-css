@@ -57,3 +57,9 @@ test("additional hosting targets keep provider metadata outside the public site"
   assert.throws(()=>createDeploymentZip([...source,{name:"fly.toml",content:"bad"}],"fly-io"),/path/i);
   assert.throws(()=>createDeploymentZip([...source,{name:".nojekyll",content:"bad"}],"github-pages"),/path/i);
 });
+
+test("container packages use an explicit registry for Docker and Podman",()=>{
+  for(const provider of ["heroku","koyeb","railway","docker","coolify","fly-io"]){
+    assert.match(unpack(createDeploymentZip(source,provider)).get("Dockerfile"), /^FROM docker\.io\/library\/caddy:2-alpine\n/);
+  }
+});

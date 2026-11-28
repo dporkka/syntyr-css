@@ -259,7 +259,7 @@ static file server and honors the host's PORT (8080 by default). Select a
 supported image version and pin its digest for repeatable production builds.
 
 ```dockerfile
-FROM caddy:2-alpine
+FROM docker.io/library/caddy:2-alpine
 WORKDIR /srv
 COPY public/ /srv/
 USER 65532:65532
