@@ -54,12 +54,16 @@ def check_site(directory: Path, origin: str) -> dict:
     except (DeploymentError, OSError) as exc:
         raise SmokeError(str(exc)) from exc
     targets = []
+    error_document = None
     for name, data in site.files:
         suffix = Path(name).suffix.lower()
         if suffix not in MIME:
             continue
         if len(data) > MAX_BODY:
             raise SmokeError(f"Asset exceeds smoke-test size limit: {name}")
+        if name == "404.html":
+            error_document = data
+            continue
         path = "/" + quote(name, safe="/")
         if name == "index.html" or name.endswith("/index.html"):
             path = path.removesuffix("index.html")
@@ -86,9 +90,14 @@ def check_site(directory: Path, origin: str) -> dict:
         with opener.open(base + missing, timeout=10) as response:
             raise SmokeError(f"Missing route: expected HTTP 404, got {response.status}")
     except HTTPError as exc:
-        exc.close()
-        if exc.code != 404:
-            raise SmokeError(f"Missing route: expected HTTP 404, got {exc.code}") from exc
+        try:
+            if exc.code != 404:
+                raise SmokeError(f"Missing route: expected HTTP 404, got {exc.code}") from exc
+            if error_document is not None:
+                if exc.headers.get_content_type() != "text/html" or exc.read(len(error_document) + 1) != error_document:
+                    raise SmokeError("Missing route: deployed 404.html differs from reviewed error document")
+        finally:
+            exc.close()
     except (URLError, OSError) as exc:
         raise SmokeError(f"Missing route request failed: {exc}") from exc
     return {"status": "passed", "origin": base, "checked": len(checked) + 1,

@@ -92,7 +92,8 @@ python3 scripts/deployment_smoke.py /path/to/extracted/public --origin https://p
 ```
 
 The tool checks HTML routes, CSS and supported image types against the exact
-exported bytes and MIME types, and requires HTTP 404 for a missing route.
+exported bytes and MIME types, and requires HTTP 404 for a missing route. If
+public/404.html exists, the missing-route response must match that document.
 Redirects (including auth redirects), access denials, stale bytes and SPA
 fallbacks fail the check. Remote origins require TLS; local test servers may
 use explicit loopback HTTP ports. It does not publish, handle credentials,

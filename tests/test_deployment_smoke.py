@@ -104,3 +104,38 @@ class DeploymentSmokeTests(unittest.TestCase):
                     finally:
                         server.shutdown()
                         thread.join()
+
+    def test_custom_error_document_is_checked_at_missing_route_not_direct_url(self):
+        from http.server import BaseHTTPRequestHandler
+        for stale in (False, True):
+            with self.subTest(stale=stale), TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "index.html").write_bytes(b"<h1>Home</h1>")
+                (root / "404.html").write_bytes(b"<h1>Not found</h1>")
+                class Handler(BaseHTTPRequestHandler):
+                    def do_GET(self):
+                        if self.path == "/404.html":
+                            self.send_response(308)
+                            self.send_header("Location", "/404")
+                            self.end_headers()
+                            return
+                        self.send_response(200 if self.path == "/" else 404)
+                        self.send_header("Content-Type", "text/html")
+                        self.end_headers()
+                        self.wfile.write(b"<h1>Home</h1>" if self.path == "/" else
+                                         b"Stale error" if stale else b"<h1>Not found</h1>")
+                    def log_message(self,*a):
+                        pass
+                with ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
+                    thread = Thread(target=server.serve_forever,daemon=True)
+                    thread.start()
+                    try:
+                        origin = f"http://127.0.0.1:{server.server_port}"
+                        if stale:
+                            with self.assertRaisesRegex(SmokeError, "404.html"):
+                                check_site(root, origin)
+                        else:
+                            self.assertEqual(check_site(root, origin)["checked"], 2)
+                    finally:
+                        server.shutdown()
+                        thread.join()
