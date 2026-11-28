@@ -119,7 +119,108 @@ Single-page projects retain the `syntyr.page.v1` schema with title, theme, optio
 
 The exported index.html uses ordinary HTML sections, anchors, buttons-styled links, native FAQ disclosures, and existing syn-* classes. The local syntyr.all.css stylesheet must be hosted next to it; the page does not contain React, a builder script, or Syntyr editor dependencies. You can instead load CSS modules required by your chosen components using the [distribution guide](distribution.md).
 
-An HTML export does **not** preserve editor metadata sufficiently for arbitrary HTML import; the JSON project is the editable source of truth. Proprietary embeds, CMS integrations, React/Vue/Svelte code generation, hosting, and collaboration are not yet implemented.
+An HTML export does **not** preserve editor metadata sufficiently for arbitrary HTML import; the JSON project is the editable source of truth. Proprietary embeds, CMS integrations, React/Vue/Svelte code generation, managed hosting, and collaboration are not yet implemented.
+
+## Deploy your website
+
+Every page starter and multi-page website kit uses the same portable static ZIP.
+Download and extract it. Copy the HTML routes, stylesheet and assets into an
+otherwise empty `public/` directory in a new site repository (or upload that
+directory directly). Keep the license with the distributed assets. Keep editable
+project JSON, private source, secrets and provider configuration outside public/.
+No build command or browser JavaScript is required for these exported sites.
+These instructions are **not a live deployment** or an account integration.
+Provider-specific server features, pricing and accounts are managed by the host.
+Before publishing, replace fictional content, connect any real forms, and check
+the homepage, every nested route, local CSS, images, HTTPS and missing-page 404s.
+Do not enable a single-page-app fallback for these multi-page HTML sites.
+
+### Heroku
+
+Use a separate app with the Dockerfile below. Install the Heroku CLI and Docker,
+authenticate, then run `heroku container:login`, `heroku container:push web -a YOUR_APP`
+and `heroku container:release web -a YOUR_APP` from the site repository.
+The web process must bind to the injected PORT. See
+[Heroku Docker deployment](https://devcenter.heroku.com/articles/container-registry-and-runtime).
+
+### Koyeb
+
+Create a Web Service from the site repository, choose its Dockerfile builder,
+and configure HTTP routing to port 8080 at /. Use the Dockerfile below.
+See [Koyeb deployment documentation](https://www.koyeb.com/docs/deploy).
+
+### Netlify
+
+Upload the contents of public/ as a folder through [Netlify Drop](https://app.netlify.com/drop).
+For Git integration, use no build command and publish public/. Do not point
+the existing Syntyr documentation or admin hosting project at this directory.
+
+### Cloudflare Pages
+
+Create a separate Pages project and use [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/).
+Upload public/ or run `npx wrangler pages deploy public --project-name YOUR_PROJECT`
+after creating the project and authenticating. No Pages Functions are needed.
+
+### Railway
+
+Create a service from the site repository containing the Dockerfile below.
+Generate a public domain under Networking; the HTTP target port must match PORT
+(or 8080 when PORT is not set). See
+[Railway static site guide](https://railway.com/guides/migrate-static-site).
+
+### Render
+
+Create a new [Static Site](https://render.com/docs/static-sites) from the site
+repository. Set Publish Directory to public/ and use an empty build command
+(or `true` if a command is required). No web service is necessary.
+
+### Vercel
+
+Use [Vercel Drop](https://vercel.com/drop) to upload public/, or import the site
+repository as a new project with framework Other, no build/install commands,
+and output directory public. Confirm directory index routes work on the preview
+URL before assigning a custom domain.
+
+### Cloudflare Workers
+
+Create a Wrangler configuration at the site repository root, outside public/.
+Replace the example name with your own unique Worker name. Static Assets needs
+no Worker script for this site.
+
+```toml
+name = "my-syntyr-site"
+compatibility_date = "2026-11-28"
+
+[assets]
+directory = "./public"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+```
+
+Authenticate with Wrangler, run `npx wrangler dev` to preview locally and
+`npx wrangler deploy` when ready to publish. See
+[Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/).
+
+### Shared container setup
+
+For Heroku, Koyeb and Railway, place this example Dockerfile at the root of the
+new site repository. It copies only the reviewed public/ files, runs a non-root
+static file server and honors the host's PORT (8080 by default). Select a
+supported image version and pin its digest for repeatable production builds.
+
+```dockerfile
+FROM caddy:2-alpine
+WORKDIR /srv
+COPY public/ /srv/
+USER 65532:65532
+ENV XDG_CONFIG_HOME=/tmp XDG_DATA_HOME=/tmp
+EXPOSE 8080
+CMD ["sh", "-c", "exec caddy file-server --root /srv --listen :${PORT:-8080}"]
+```
+
+Preview with `docker build -t syntyr-site .` and
+`docker run --rm -p 8080:8080 syntyr-site`. Review the provider's account,
+networking, security headers and custom domain configuration before publication.
 
 ## Security boundaries
 
