@@ -143,10 +143,29 @@
           </select>
         </label>
         <div class="builder-export">
+          <label class="syn-label" for="builder-deploy-target">ZIP TARGET
+            <select class="syn-select" id="builder-deploy-target">
+              <option value="portable">Portable static site</option>
+              <option value="heroku">Heroku</option>
+              <option value="koyeb">Koyeb</option>
+              <option value="netlify">Netlify</option>
+              <option value="cloudflare-pages">Cloudflare Pages</option>
+              <option value="railway">Railway</option>
+              <option value="render">Render</option>
+              <option value="vercel">Vercel</option>
+              <option value="cloudflare-workers">Cloudflare Workers</option>
+              <option value="docker">Docker</option>
+              <option value="coolify">Coolify</option>
+              <option value="github-pages">GitHub Pages</option>
+              <option value="fly-io">Fly.io</option>
+              <option value="digitalocean">DigitalOcean App Platform</option>
+            </select>
+          </label>
           <button type="button" class="syn-button syn-button--primary" id="builder-export-zip">DOWNLOAD STATIC SITE ZIP</button>
           <button type="button" class="syn-button" id="builder-export-html">DOWNLOAD HTML</button>
           <a class="syn-button" href="../dist/syntyr.all.css" download="syntyr.all.css" id="builder-export-css">DOWNLOAD CSS</a>
           <button type="button" class="syn-button" id="builder-export-json">SAVE PROJECT</button>
+          <a class="syn-button" href="#deploy">DEPLOY OPTIONS</a>
           <label class="syn-button builder-file-label" for="builder-import">OPEN PROJECT
             <input id="builder-import" type="file" accept=".json,application/json">
           </label>
@@ -229,6 +248,93 @@
         </div>
       </dialog>
       <p class="syn-caption builder-status" id="builder-status" role="status" aria-live="polite">Ready to compose.</p>
+      <section class="builder-deploy" id="deploy" aria-labelledby="builder-deploy-heading">
+        <h2 class="syn-heading" id="builder-deploy-heading">Deploy your website</h2>
+        <p>Choose a ZIP target above to download a provider-specific package, then follow its setup guide. These are export options, not connected hosting accounts or automatic deployments.</p>
+        <div class="builder-deploy-grid">
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="heroku">
+            <h3 class="syn-heading">Heroku</h3>
+            <p class="syn-caption">Container</p>
+            <p>Deploy the exported site with a Docker web process listening on PORT.</p>
+            <a class="syn-button" href="page-builder-guide.html#heroku" aria-label="Read Heroku deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="koyeb">
+            <h3 class="syn-heading">Koyeb</h3>
+            <p class="syn-caption">Container</p>
+            <p>Run your static site in a Docker web service.</p>
+            <a class="syn-button" href="page-builder-guide.html#koyeb" aria-label="Read Koyeb deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="netlify">
+            <h3 class="syn-heading">Netlify</h3>
+            <p class="syn-caption">Static hosting</p>
+            <p>Upload the extracted static site folder using Netlify Drop.</p>
+            <a class="syn-button" href="page-builder-guide.html#netlify" aria-label="Read Netlify deployment guide">Read guide</a>
+            <a href="https://app.netlify.com/drop" class="syn-button">Open hosting provider</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="cloudflare-pages">
+            <h3 class="syn-heading">Cloudflare Pages</h3>
+            <p class="syn-caption">Static hosting</p>
+            <p>Direct Upload the exported website files to a Pages project.</p>
+            <a class="syn-button" href="page-builder-guide.html#cloudflare-pages" aria-label="Read Cloudflare Pages deployment guide">Read guide</a>
+            <a href="https://dash.cloudflare.com/" class="syn-button">Open hosting provider</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="railway">
+            <h3 class="syn-heading">Railway</h3>
+            <p class="syn-caption">Container</p>
+            <p>Deploy a Docker web service from your own site repository.</p>
+            <a class="syn-button" href="page-builder-guide.html#railway" aria-label="Read Railway deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="render">
+            <h3 class="syn-heading">Render</h3>
+            <p class="syn-caption">Static hosting</p>
+            <p>Connect your site repository and publish the static output directory.</p>
+            <a class="syn-button" href="page-builder-guide.html#render" aria-label="Read Render deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="vercel">
+            <h3 class="syn-heading">Vercel</h3>
+            <p class="syn-caption">Static hosting</p>
+            <p>Deploy the extracted files to a new static project.</p>
+            <a class="syn-button" href="page-builder-guide.html#vercel" aria-label="Read Vercel deployment guide">Read guide</a>
+            <a href="https://vercel.com/new" class="syn-button">Open hosting provider</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="cloudflare-workers">
+            <h3 class="syn-heading">Cloudflare Workers</h3>
+            <p class="syn-caption">Static assets</p>
+            <p>Publish your HTML and CSS using Workers Static Assets.</p>
+            <a class="syn-button" href="page-builder-guide.html#cloudflare-workers" aria-label="Read Cloudflare Workers deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="docker">
+            <h3 class="syn-heading">Docker</h3>
+            <p class="syn-caption">Container</p>
+            <p>Build and run the static website on your own server.</p>
+            <a class="syn-button" href="page-builder-guide.html#docker" aria-label="Read Docker deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="coolify">
+            <h3 class="syn-heading">Coolify</h3>
+            <p class="syn-caption">Self-hosted</p>
+            <p>Deploy the Dockerfile using a self-hosted Coolify instance.</p>
+            <a class="syn-button" href="page-builder-guide.html#coolify" aria-label="Read Coolify deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="github-pages">
+            <h3 class="syn-heading">GitHub Pages</h3>
+            <p class="syn-caption">Static hosting</p>
+            <p>Publish the public directory from a dedicated branch.</p>
+            <a class="syn-button" href="page-builder-guide.html#github-pages" aria-label="Read GitHub Pages deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="fly-io">
+            <h3 class="syn-heading">Fly.io</h3>
+            <p class="syn-caption">Container</p>
+            <p>Deploy the website using a Dockerfile and Fly configuration.</p>
+            <a class="syn-button" href="page-builder-guide.html#flyio" aria-label="Read Fly.io deployment guide">Read guide</a>
+          </article>
+          <article class="syn-panel builder-deploy-card" data-deploy-provider="digitalocean">
+            <h3 class="syn-heading">DigitalOcean App Platform</h3>
+            <p class="syn-caption">Static hosting</p>
+            <p>Publish the static website from your own repository.</p>
+            <a class="syn-button" href="page-builder-guide.html#digitalocean-app-platform" aria-label="Read DigitalOcean App Platform deployment guide">Read guide</a>
+          </article>
+        </div>
+      </section>
       <section class="syn-panel builder-notes" aria-labelledby="builder-notes-title">
         <h2 class="syn-heading" id="builder-notes-title">Own your output</h2>
         <p>Download the static-site ZIP for portable <code>index.html</code> and optional <code>about/index.html</code>-style pages, <code>syntyr.all.css</code>, local image assets, license and publishing instructions. Your exported page contains no JavaScript. Standalone HTML and CSS downloads remain available. Save the JSON project separately to reopen and edit your layout later.</p>

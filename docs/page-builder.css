@@ -261,3 +261,15 @@
   .builder-section-thumbnail, .builder-section-dialog, .builder-section-card { border-color: CanvasText; }
   .builder-section-thumbnail > span { background: CanvasText; }
 }
+
+/* Provider cards are editor-only and require no JavaScript. */
+.builder-deploy { margin-block: 2rem; }
+.builder-deploy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+.builder-deploy-card { display: flex; flex-direction: column; gap: .75rem; min-width: 0; }
+.builder-deploy-card > .syn-button { align-self: flex-start; margin-block-start: auto; }
+.builder-deploy-card > p, .builder-deploy-card > h3 { margin: 0; }
