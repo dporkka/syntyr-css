@@ -1011,6 +1011,9 @@
       display: grid; gap: var(--syn-feature-list-gap, .6rem);
       padding-inline-start: 1.5rem; margin: 0 0 var(--syn-space-3);
       color: var(--syn-text); line-height: var(--syn-leading-body);
+      /* Long unbreakable words must not expand the grid track past a narrow
+         viewport when text is enlarged; wrap instead of forcing page scroll. */
+      overflow-wrap: anywhere;
     }
     &.syn-feature-list li::marker { color: var(--syn-accent); }
       &.syn-breadcrumbs ol { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
