@@ -608,5 +608,40 @@ class BrowserTests(unittest.TestCase):
         self.assertNotEqual(style('#row > :first-child', 'border-inline-start-color'),
                             'rgb(36, 88, 198)')
 
+    def test_feature_list_reflows_at_200_percent_text_without_horizontal_overflow(self):
+        """Regression: enlarged text must not push feature-list items off-screen.
+
+        The pricing feature list is a CSS grid. When its longest unbreakable
+        word exceeds the card's content box, the implicit track grows past the
+        320px viewport and forces horizontal page scrolling at 200% text
+        (WCAG 1.4.4 resize text / 1.4.10 reflow).
+        """
+        core = (ROOT / 'dist/syntyr.core.css').read_text(encoding='utf-8')
+        effects = (ROOT / 'dist/syntyr.effects.css').read_text(encoding='utf-8')
+        html = (ROOT / 'examples/pricing.html').read_text(encoding='utf-8')
+        html = html.replace('<link rel="stylesheet" href="../dist/syntyr.core.css">',
+                            '<style>' + core + '</style>')
+        html = html.replace('<link rel="stylesheet" href="../dist/syntyr.effects.css">',
+                            '<style>' + effects + '</style>')
+        context = self.browser.new_context(viewport={'width': 320, 'height': 850})
+        try:
+            page = context.new_page()
+            page.set_content(html, wait_until='load')
+            page.evaluate("() => { document.documentElement.style.fontSize = '32px' }")
+            dims = page.evaluate(
+                "() => ({scrollWidth: document.documentElement.scrollWidth,"
+                " clientWidth: document.documentElement.clientWidth})")
+            self.assertLessEqual(dims['scrollWidth'], dims['clientWidth'] + 1, dims)
+            overflow = page.evaluate("""() => {
+                const viewport = document.documentElement.clientWidth;
+                return [...document.querySelectorAll('.syn-feature-list li')]
+                    .map(li => Math.round(li.getBoundingClientRect().right - viewport))
+                    .filter(delta => delta > 1);
+            }""")
+            self.assertEqual(overflow, [],
+                             'feature-list items overflow the viewport by: %r' % (overflow,))
+        finally:
+            context.close()
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
