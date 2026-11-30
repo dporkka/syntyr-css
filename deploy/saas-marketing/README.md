@@ -81,3 +81,20 @@ after replacing demo content, metadata, product claims, navigation, legal pages
 and any required consent information. Forms, checkout and authentication are not
 implemented. This uses an **unreleased alpha.5 CSS source candidate**, not the
 published alpha.4 release; validate changes before production use.
+
+## Preview qualification
+
+For reviewed static exports, run the optional standard-library-only HTTP check
+against a dedicated preview origin (not the repository root):
+
+```sh
+python3 scripts/deployment_smoke.py /path/to/extracted/public --origin https://preview.example.com
+```
+
+The tool checks HTML routes, CSS and supported image types against the exact
+exported bytes and MIME types, and requires HTTP 404 for a missing route. If
+public/404.html exists, the missing-route response must match that document.
+Redirects (including auth redirects), access denials, stale bytes and SPA
+fallbacks fail the check. Remote origins require TLS; local test servers may
+use explicit loopback HTTP ports. It does not publish, handle credentials,
+follow redirects, or certify accessibility, SEO or application behavior.
