@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "examples/expo-native-smoke"
@@ -54,18 +55,33 @@ class ExpoNativeSmokeTest(unittest.TestCase):
 
     def test_expo_lock_avoids_cross_spawn_and_glob_ignore_advisories(self):
         lock = json.loads((FIXTURE / "package-lock.json").read_text())
-        ranges = {"cross-spawn": ((7, 0, 0), (7, 1, 0)),
-                  "glob": ((13, 0, 5), (14, 0, 6))}
+        ranges = {"cross-spawn": (((0, 0, 0), (6, 0, 7)), ((7, 0, 0), (7, 1, 0))),
+                  "glob": (((13, 0, 5), (14, 0, 6)),)}
         affected = []
         for path, meta in lock["packages"].items():
             name = path.rsplit("/", 1)[-1]
             if name not in ranges:
                 continue
             version = tuple(int(n) for n in meta["version"].split(".")[:3])
-            lo, hi = ranges[name]
-            if lo <= version < hi:
+            if any(lo <= version < hi for lo, hi in ranges[name]):
                 affected.append((path, meta["version"]))
         self.assertEqual(affected, [], "GHSA-ghv9-86vm-4v8m / GHSA-qxr8-q827-836c")
+
+    def test_cross_spawn_advisory_range_boundaries(self):
+        cases = {"5.0.0": True, "6.0.6": True, "6.0.7": False,
+                 "7.0.0": True, "7.0.6": True, "7.1.0": False}
+        with tempfile.TemporaryDirectory() as temp:
+            fixture = Path(temp)
+            for version, vulnerable in cases.items():
+                with self.subTest(version=version), patch(__name__ + ".FIXTURE", fixture):
+                    (fixture / "package-lock.json").write_text(json.dumps({
+                        "packages": {"node_modules/example/node_modules/cross-spawn": {"version": version}}
+                    }))
+                    if vulnerable:
+                        with self.assertRaises(AssertionError):
+                            self.test_expo_lock_avoids_cross_spawn_and_glob_ignore_advisories()
+                    else:
+                        self.test_expo_lock_avoids_cross_spawn_and_glob_ignore_advisories()
 
     @unittest.skipUnless(shutil.which("node"), "Node is optional; Expo sync requires Node")
     def test_source_sync_reuses_exact_canonical_adapter(self):
