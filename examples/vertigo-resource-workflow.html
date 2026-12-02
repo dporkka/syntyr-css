@@ -16,7 +16,8 @@
       <a class="syn-logo" href="../docs/index.html">SYNTYR <span class="syn-muted">/ VERTIGO</span></a>
       <p class="syn-caption">RESOURCE ADMIN / COPYABLE DEMO</p>
       <nav class="syn-app-nav" aria-label="Resource workflow">
-        <a href="#resources" aria-current="page">Resource index</a>
+        <a href="#overview">Overview</a>
+        <a href="#resources">Resource index</a>
         <a href="#resource-detail">Resource detail</a>
         <a href="#resource-editor">Create / edit</a>
         <a href="#workspace-settings">Workspace settings</a>
@@ -34,10 +35,19 @@
         <div class="syn-page-header__actions"><a class="syn-button syn-button--outline" href="../docs/vertigo-integration.html">Integration guide</a><a class="syn-button syn-button--primary" href="#resource-editor">Review form</a></div>
       </header>
 
-      <section class="syn-kpi-grid vrw-section" aria-label="Illustrative task metrics">
+      <section class="syn-app-card vrw-section syn-stack" id="overview" aria-labelledby="overview-title">
+        <h2 class="syn-heading" id="overview-title">Operations overview</h2>
+        <div class="syn-kpi-grid" aria-label="Illustrative task metrics">
         <article class="syn-app-card"><p class="syn-stat-label">TOTAL TASKS</p><p class="syn-stat-value">128</p><p class="syn-caption">Sample tenant / not live</p></article>
         <article class="syn-app-card"><p class="syn-stat-label">IN PROGRESS</p><p class="syn-stat-value">34</p><span class="syn-status syn-status--success">On track</span></article>
         <article class="syn-app-card"><p class="syn-stat-label">NEEDS REVIEW</p><p class="syn-stat-value">07</p><span class="syn-status syn-status--warning">Attention required</span></article>
+        </div>
+        <section aria-labelledby="overview-attention-title" class="syn-stack">
+          <h3 class="syn-heading" id="overview-attention-title">Requires attention</h3>
+          <p class="syn-caption">Illustrative exceptions. The live application must derive counts and authorized links from the same query.</p>
+          <a class="syn-list-row" href="#resource-detail" data-example-action="attention">Review campaign TK-104</a>
+          <a class="syn-list-row" href="#resources" data-example-action="attention">Inspect example resource list</a>
+        </section>
       </section>
 
       <section class="syn-app-card vrw-section" id="resources" aria-labelledby="resources-title">
