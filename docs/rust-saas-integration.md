@@ -1,4 +1,6 @@
-# Optional Rust SaaS Foundation / Askama / HTMX integration
+# Optional Ferrakit (Rust) / Askama / HTMX integration
+
+Ferrakit was formerly named Rust SaaS Foundation. The repository and adapter paths below remain unchanged for compatibility.
 
 An opt-in Syntyr profile is implemented on the
 `feat/optional-syntyr-skin` integration branch of
