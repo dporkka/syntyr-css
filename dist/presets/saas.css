@@ -2746,6 +2746,24 @@
     cursor: progress;
   }
 }
+
+/* Request-state presentation must also override opt-in semantic defaults.
+   Keep the rule scoped to explicit syn-button controls; no semantic-mode
+   opt-in or core stylesheet change is introduced here. */
+@layer syn.semantic {
+  /* Host-owned native/Alpine/Datastar form state, including a form as root.
+     Do not infer ownership for controls with an explicit form association.
+     Reset and ordinary buttons remain usable; disabled controls keep precedence. */
+  :is(form.syn-root:is([aria-busy="true"], [data-syn-state="loading"]),
+         .syn-root form[aria-busy="true"], .syn-root form[data-syn-state="loading"])
+    .syn-button:where(:is(
+      button[type="submit" i],
+      button:not([type="button" i]):not([type="reset" i]):not([command]):not([commandfor]),
+      input:is([type="submit" i], [type="image" i])
+    ):not(select > button):not([form]):not(:disabled):not([aria-disabled="true"])) {
+    cursor: progress;
+  }
+}
 /* Optional, finite utilities: no generator, JS runtime, resets or network assets.
    Load after syntyr.core.css, or use syntyr.all.css. */
 @layer syn.utilities {

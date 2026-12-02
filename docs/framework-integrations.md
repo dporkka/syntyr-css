@@ -429,6 +429,25 @@ signal; Syntyr does not inspect or create Datastar signals. It never manages
 morphing, DOM lifecycle, or retries. Native disabled buttons retain
 their disabled cursor; visual feedback does not block double submissions.
 
+### Portable form state across native HTML, Alpine and Datastar
+
+A form inside a Syntyr root (or a form that is itself the root) can expose
+`aria-busy="true"` or `data-syn-state="loading"`. The optional server
+stylesheet gives its enabled Syntyr submit controls a progress cursor,
+including image inputs and buttons using the default submit type. Ordinary,
+reset and native invoker-command buttons are unaffected. Controls with an explicit `form` attribute do not inherit
+this cue; set their own state when appropriate. Native disabled controls
+retain their disabled presentation.
+
+Use the actual form state, not a Syntyr-owned event bus: Alpine can bind
+`:aria-busy="String(pending)"`, Datastar can bind
+`data-attr:aria-busy="String($_fetching)"`, and a server can render the same native
+attribute. These bindings are app-owned and must be reset after failure,
+cancellation and success. A real action and method remain usable without
+JavaScript. Keep a persistent status region outside the busy region; CSS
+does not announce progress or prevent duplicate submissions.
+
+
 Keep `.syn-root` and `data-syn-theme` on a stable ancestor **outside**
 the element that Turbo/HTMX replaces or that LiveView/Livewire morphs.
 Prefer stable, unique input and form IDs. A server-rendered validation

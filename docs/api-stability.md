@@ -28,6 +28,7 @@ reviewed consistently before `1.0.0`. It is not a new compatibility guarantee.
 | `syn-logo-marquee`, `syn-logo-marquee__row`, group/track selectors and `--syn-logo-*` tokens | Experimental alpha.5 CSS-only logo strip, not in published alpha.4 | Verify seamless looping, responsive sizing, and reduced-motion fallback before stabilization |
 | `syntyr.css`, `syntyr.all.css` | Public convenience bundles | Maintain documented contents/meaning at v1 |
 | `terminal/palettes.json` | Optional example/palette asset | Separate compatibility decision from CSS |
+| Optional server form loading cue and HTMX indicator scope | Experimental alpha.5 presentation-only enhancement; honors native disabled and hidden states | Evaluate real host integrations before stabilization |
 | `integrations/`, `examples/`, documentation editor | Non-core adapters/showcases | No automatic CSS-core stability promise |
 
 The `syn-*` selector namespace, `--syn-*` properties and `data-syn-*` attributes
