@@ -44,6 +44,20 @@ class VertigoResourceReference(unittest.TestCase):
             if href.startswith("#") and href != "#":
                 self.assertIn(href[1:],p.ids)
 
+    def test_overview_links_actionable_exceptions_to_existing_resources(self):
+        parser = Audit()
+        parser.feed(PAGE.read_text())
+        self.assertIn("overview", parser.ids)
+        self.assertIn("#overview", parser.links)
+        self.assertIn("overview-attention-title", parser.ids)
+        attention_links = [
+            attrs["href"] for tag, attrs in parser.tags
+            if tag == "a" and attrs.get("data-example-action") == "attention"
+        ]
+        self.assertEqual(attention_links, ["#resource-detail", "#resources"])
+        for href in attention_links:
+            self.assertIn(href[1:], parser.ids)
+
     def test_example_is_local_css_only_and_published_explicitly(self):
         page=PAGE.read_text()
         for path in ("../dist/syntyr.core.css","../dist/syntyr.recipes.css","vertigo-resource-workflow.css"):
