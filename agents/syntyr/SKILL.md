@@ -53,6 +53,17 @@ Syntyr server, JavaScript runtime, npm installation, or network access is requir
 - Use an appropriate behavioral library for advanced interactions. Verify
   keyboard operation, reflow, focus, and contrast in a browser.
 
+## Select a canonical application page
+
+For a verified alpha.5 source checkout, reuse the page selection table in
+`docs/ai-quickstart.md` and the reference at
+`examples/vertigo-resource-workflow.html` (overview, resource list, detail,
+editor). Resolve the named blocks through the existing manifest and registry.
+Keep contextual actions and related links tied to real authorized records;
+the host implements filters, mutations, validation and lifecycle transitions.
+Do not invent parallel page primitives or assume these source-only recipes
+are available in alpha.4.
+
 ## Verify before reporting success
 
 If the Syntyr source checkout is available, run:

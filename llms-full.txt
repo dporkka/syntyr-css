@@ -71,6 +71,30 @@ recommendations, not evidence of complete behavior or a compatibility
 certificate. Do not copy unreleased examples into an alpha.4 application
 without checking that the classes and files exist in that release.
 
+### Canonical application page compositions (source candidate)
+
+Reuse the [resource lifecycle reference](../examples/vertigo-resource-workflow.html)
+and the existing block registry. Do not create duplicate CSS primitives for page types.
+
+| Page intent | Reference section | Existing registry blocks |
+| --- | --- | --- |
+| Overview | `#overview` | `metric-overview`, `activity-feed` |
+| Resource list | `#resources` | `resource-workspace`, `filter-toolbar`, `data-table` |
+| Resource detail | `#resource-detail` | `activity-feed` |
+| Create/edit | `#resource-editor` | `resource-crud`, `settings-form`, `error-recovery` |
+
+Resolve block names through `blocks/manifest.json` and `registry/r/`;
+check the installed stylesheet modules and version. The complete reference
+uses local core and recipes CSS; its example-specific CSS is not a core API.
+
+Keep one page heading, a primary action appropriate to permissions, explicit
+textual statuses, native links to related records, and a main-first reading
+order. Overview exceptions must link to authorized, matching filtered
+resources; do not invent counters. The host owns all query state, pagination,
+validation, CSRF protection, persistence, authorization, and lifecycle commands.
+Never simulate successful mutations in a static template. Verify keyboard
+navigation, narrow reflow, error/empty states and real server behavior separately.
+
 ## 2. Generate valid HTML
 
 ```html
