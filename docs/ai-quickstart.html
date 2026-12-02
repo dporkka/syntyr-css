@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Install Syntyr CSS with AI coding agents using semantic HTML, real component classes, and version-aware, framework-neutral examples.">
-  <meta name="syntyr-source-sha256" content="d609aeb1831709fc0fa338bfa0902fe9574bf5fd9a2f3ec919c71e08dd47aef8">
+  <meta name="syntyr-source-sha256" content="7b1791d015dd870a436ae1070fb4d2a4491ca04145cf36bc6e6670b53cb7b3df">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr CSS: AI-agent quickstart — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/ai-quickstart">
@@ -90,6 +90,50 @@ provides a standard-library Python selection example. Tags are
 recommendations, not evidence of complete behavior or a compatibility
 certificate. Do not copy unreleased examples into an alpha.4 application
 without checking that the classes and files exist in that release.</p>
+<h3 id="canonical-application-page-compositions-source-candidate">Canonical application page compositions (source candidate)</h3>
+<p>Reuse the <a href="../examples/vertigo-resource-workflow.html">resource lifecycle reference</a>
+and the existing block registry. Do not create duplicate CSS primitives for page types.</p>
+<table>
+<thead>
+<tr>
+<th>Page intent</th>
+<th>Reference section</th>
+<th>Existing registry blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overview</td>
+<td><code>#overview</code></td>
+<td><code>metric-overview</code>, <code>activity-feed</code></td>
+</tr>
+<tr>
+<td>Resource list</td>
+<td><code>#resources</code></td>
+<td><code>resource-workspace</code>, <code>filter-toolbar</code>, <code>data-table</code></td>
+</tr>
+<tr>
+<td>Resource detail</td>
+<td><code>#resource-detail</code></td>
+<td><code>activity-feed</code></td>
+</tr>
+<tr>
+<td>Create/edit</td>
+<td><code>#resource-editor</code></td>
+<td><code>resource-crud</code>, <code>settings-form</code>, <code>error-recovery</code></td>
+</tr>
+</tbody>
+</table>
+<p>Resolve block names through <code>blocks/manifest.json</code> and <code>registry/r/</code>;
+check the installed stylesheet modules and version. The complete reference
+uses local core and recipes CSS; its example-specific CSS is not a core API.</p>
+<p>Keep one page heading, a primary action appropriate to permissions, explicit
+textual statuses, native links to related records, and a main-first reading
+order. Overview exceptions must link to authorized, matching filtered
+resources; do not invent counters. The host owns all query state, pagination,
+validation, CSRF protection, persistence, authorization, and lifecycle commands.
+Never simulate successful mutations in a static template. Verify keyboard
+navigation, narrow reflow, error/empty states and real server behavior separately.</p>
 <h2 id="2-generate-valid-html">2. Generate valid HTML</h2>
 <pre tabindex="0"><code class="language-html">&lt;main class=&quot;syn-root syn-page&quot; data-syn-theme=&quot;studio&quot;&gt;
   &lt;div class=&quot;syn-shell&quot;&gt;
@@ -155,6 +199,7 @@ without checking that the classes and files exist in that release.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#1-choose-the-correct-version">1. Choose the correct version</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#one-file-semantic-html-unreleased-source-only">One-file semantic HTML (unreleased source only)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#find-a-matching-source-example-unreleased-candidate-only">Find a matching source example (unreleased candidate only)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#canonical-application-page-compositions-source-candidate">Canonical application page compositions (source candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#2-generate-valid-html">2. Generate valid HTML</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#3-use-responsive-recipes-only-when-their-module-is-loaded">3. Use responsive recipes only when their module is loaded</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#4-optional-scoped-semantic-mode">4. Optional scoped semantic mode</a>
@@ -167,6 +212,7 @@ without checking that the classes and files exist in that release.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#1-choose-the-correct-version">1. Choose the correct version</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#one-file-semantic-html-unreleased-source-only">One-file semantic HTML (unreleased source only)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#find-a-matching-source-example-unreleased-candidate-only">Find a matching source example (unreleased candidate only)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#canonical-application-page-compositions-source-candidate">Canonical application page compositions (source candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#2-generate-valid-html">2. Generate valid HTML</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#3-use-responsive-recipes-only-when-their-module-is-loaded">3. Use responsive recipes only when their module is loaded</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#4-optional-scoped-semantic-mode">4. Optional scoped semantic mode</a>
