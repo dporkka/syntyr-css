@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Integrate Syntyr CSS with server-rendered HTML, HTMX, LiveView, Livewire, and frontend frameworks without requiring client-side JavaScript.">
-  <meta name="syntyr-source-sha256" content="5cb931bace8c808e0feb843765c73df0d404ce75ba5ed88350f61ca7390daa5e">
+  <meta name="syntyr-source-sha256" content="e135d0f07ea52bb2d190abaa6dbd8f6a1f2b987c14400b8894ae82aff25290a1">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr CSS integration guide: server-rendered HTML and frontend stacks — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/framework-integrations">
@@ -466,6 +466,21 @@ signal; Syntyr does not inspect or create Datastar signals. It never manages
 <code>aria-busy</code>, disabled state, network requests, focus, announcements,
 morphing, DOM lifecycle, or retries. Native disabled buttons retain
 their disabled cursor; visual feedback does not block double submissions.</p>
+<h3 id="portable-form-state-across-native-html-alpine-and-datastar">Portable form state across native HTML, Alpine and Datastar</h3>
+<p>A form inside a Syntyr root (or a form that is itself the root) can expose
+<code>aria-busy=&quot;true&quot;</code> or <code>data-syn-state=&quot;loading&quot;</code>. The optional server
+stylesheet gives its enabled Syntyr submit controls a progress cursor,
+including image inputs and buttons using the default submit type. Ordinary,
+reset and native invoker-command buttons are unaffected. Controls with an explicit <code>form</code> attribute do not inherit
+this cue; set their own state when appropriate. Native disabled controls
+retain their disabled presentation.</p>
+<p>Use the actual form state, not a Syntyr-owned event bus: Alpine can bind
+<code>:aria-busy=&quot;String(pending)&quot;</code>, Datastar can bind
+<code>data-attr:aria-busy=&quot;String($_fetching)&quot;</code>, and a server can render the same native
+attribute. These bindings are app-owned and must be reset after failure,
+cancellation and success. A real action and method remain usable without
+JavaScript. Keep a persistent status region outside the busy region; CSS
+does not announce progress or prevent duplicate submissions.</p>
 <p>Keep <code>.syn-root</code> and <code>data-syn-theme</code> on a stable ancestor <strong>outside</strong>
 the element that Turbo/HTMX replaces or that LiveView/Livewire morphs.
 Prefer stable, unique input and form IDs. A server-rendered validation
@@ -787,6 +802,7 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#additional-copy-owned-server-component-adapters">Additional copy-owned server component adapters</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-and-datastar-fragments-built-from-the-same-components">HTMX and Datastar fragments built from the same components</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#server-driven-html-optional-request-state-bridge">Server-driven HTML: optional request-state bridge</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#portable-form-state-across-native-html-alpine-and-datastar">Portable form state across native HTML, Alpine and Datastar</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#phoenix-liveview-heex">Phoenix LiveView (HEEx)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#laravel-livewire-blade">Laravel Livewire (Blade)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#rails-hotwire-turbo-frames">Rails Hotwire / Turbo Frames</a>
@@ -820,6 +836,7 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#additional-copy-owned-server-component-adapters">Additional copy-owned server component adapters</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-and-datastar-fragments-built-from-the-same-components">HTMX and Datastar fragments built from the same components</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#server-driven-html-optional-request-state-bridge">Server-driven HTML: optional request-state bridge</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#portable-form-state-across-native-html-alpine-and-datastar">Portable form state across native HTML, Alpine and Datastar</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#phoenix-liveview-heex">Phoenix LiveView (HEEx)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#laravel-livewire-blade">Laravel Livewire (Blade)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#rails-hotwire-turbo-frames">Rails Hotwire / Turbo Frames</a>

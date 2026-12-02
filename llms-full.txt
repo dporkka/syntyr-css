@@ -3305,6 +3305,7 @@ reviewed consistently before `1.0.0`. It is not a new compatibility guarantee.
 | `syn-logo-marquee`, `syn-logo-marquee__row`, group/track selectors and `--syn-logo-*` tokens | Experimental alpha.5 CSS-only logo strip, not in published alpha.4 | Verify seamless looping, responsive sizing, and reduced-motion fallback before stabilization |
 | `syntyr.css`, `syntyr.all.css` | Public convenience bundles | Maintain documented contents/meaning at v1 |
 | `terminal/palettes.json` | Optional example/palette asset | Separate compatibility decision from CSS |
+| Optional server form loading cue and HTMX indicator scope | Experimental alpha.5 presentation-only enhancement; honors native disabled and hidden states | Evaluate real host integrations before stabilization |
 | `integrations/`, `examples/`, documentation editor | Non-core adapters/showcases | No automatic CSS-core stability promise |
 
 The `syn-*` selector namespace, `--syn-*` properties and `data-syn-*` attributes
@@ -3917,6 +3918,25 @@ signal; Syntyr does not inspect or create Datastar signals. It never manages
 `aria-busy`, disabled state, network requests, focus, announcements,
 morphing, DOM lifecycle, or retries. Native disabled buttons retain
 their disabled cursor; visual feedback does not block double submissions.
+
+### Portable form state across native HTML, Alpine and Datastar
+
+A form inside a Syntyr root (or a form that is itself the root) can expose
+`aria-busy="true"` or `data-syn-state="loading"`. The optional server
+stylesheet gives its enabled Syntyr submit controls a progress cursor,
+including image inputs and buttons using the default submit type. Ordinary,
+reset and native invoker-command buttons are unaffected. Controls with an explicit `form` attribute do not inherit
+this cue; set their own state when appropriate. Native disabled controls
+retain their disabled presentation.
+
+Use the actual form state, not a Syntyr-owned event bus: Alpine can bind
+`:aria-busy="String(pending)"`, Datastar can bind
+`data-attr:aria-busy="String($_fetching)"`, and a server can render the same native
+attribute. These bindings are app-owned and must be reset after failure,
+cancellation and success. A real action and method remain usable without
+JavaScript. Keep a persistent status region outside the busy region; CSS
+does not announce progress or prevent duplicate submissions.
+
 
 Keep `.syn-root` and `data-syn-theme` on a stable ancestor **outside**
 the element that Turbo/HTMX replaces or that LiveView/Livewire morphs.

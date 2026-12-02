@@ -10,7 +10,8 @@
     display: none;
   }
 
-  :where(.syn-root) :where(.htmx-request .syn-htmx-indicator, .syn-htmx-indicator.htmx-request) {
+  :where(.syn-root .htmx-request .syn-htmx-indicator, .syn-root .syn-htmx-indicator.htmx-request):not([hidden]:not([hidden="until-found" i])),
+  :where(.syn-root.htmx-request) :where(.syn-htmx-indicator):not([hidden]:not([hidden="until-found" i])) {
     display: inline-flex;
     align-items: center;
     gap: .4em;
