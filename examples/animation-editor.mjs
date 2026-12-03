@@ -1,4 +1,4 @@
-import { presets, normalize, buildExport, layouts, defaultFrames, defaultPath, importSVG, generateGrid, saveComposition, loadComposition, buildLayerStack, loadLayerStack } from './animation-editor-model.mjs';
+import { presets, normalize, buildExport, layouts, defaultFrames, defaultPath, importSVG, generateGrid, saveComposition, loadComposition, buildLayerStack, loadLayerStack, gallery, getGalleryComposition, parsePolylinePaths, serializePolylinePaths, pathTimings } from './animation-editor-model.mjs';
 import { copyText } from '../dist/syntyr.copy.mjs';
 
 const $ = id => document.getElementById(id);
@@ -55,7 +55,11 @@ function render() {
   const grid = select.value.startsWith('grid-trace-');
   const stroke = circuit || grid || select.value.startsWith('stroke-');
   const scroll = form.elements.trigger.value === 'scroll';
-  for (const name of ['duration','delay','iterations','stagger']) form.elements[name].disabled = scroll;
+  if (!['grid-trace-flow','electron-flow'].includes(select.value) && form.elements.propagation.value==='network') form.elements.propagation.value='stagger';
+  const network = stroke && form.elements.propagation.value==='network';
+  for(const name of ['easing','direction','iterations']) form.elements[name].disabled=network || (name==='iterations'&&scroll);
+  form.elements.propagation.disabled=!stroke;
+  for (const name of ['duration','delay','iterations','stagger']) form.elements[name].disabled = scroll || (network && ['iterations','stagger'].includes(name));
   const custom = select.value === 'custom';
   if (circuit && !lastPreset.startsWith('electron-') && form.elements.path.value.trim() === defaultPath) {
     form.elements.path.value = layouts.chip;
@@ -118,6 +122,7 @@ function render() {
     $('editor-error').textContent = error instanceof Error ? error.message : 'Unable to generate this animation.';
   }
   showCode();
+  updatePreviewSuspension();
   $('add-layer').disabled = !output || layers.length >= 4 || !['stroke','grid','circuit'].includes(settings?.kind) || settings?.trigger !== 'load';
 }
 function paintFrames() {
@@ -238,7 +243,7 @@ $('pause').addEventListener('click', () => {
   const active = animations();
   if (!active.length) return;
   const paused = active.every(animation=>animation.playState==='paused');
-  for (const animation of active) paused ? animation.play() : animation.pause();
+  for (const animation of active) { autoPaused.delete(animation); paused ? animation.play() : animation.pause(); }
 });
 $('seek').addEventListener('input', () => {
   let active = animations();
@@ -253,8 +258,9 @@ $('seek').addEventListener('input', () => {
     $('seek').value = String(position);
   }
   if (!active.length) return;
-  const span = settings.duration + (['stroke','circuit','grid'].includes(settings.kind) ? (settings.paths.length-1)*settings.stagger : 0);
+  const span = Math.max(...pathTimings(settings).map(t=>t.delay+t.duration))-settings.delay;
   for (const animation of active) {
+    autoPaused.delete(animation);
     animation.pause();
     animation.currentTime = settings.delay + span * position / 100;
   }
@@ -302,7 +308,7 @@ function renderLayers() {
   }
   try {
     if (layers.length) {
-      layerOutput=buildLayerStack({layers,backgroundColor:$('layer-background').value},id=>findFrames($('motion-styles').sheet.cssRules,'syn-animate-'+id));
+      layerOutput=buildLayerStack({layers,backgroundColor:$('layer-background').value,pathBudget:$('layer-budget').value,mask:$('layer-mask').value,maskStrength:$('layer-mask-strength').value},id=>findFrames($('motion-styles').sheet.cssRules,'syn-animate-'+id));
       layerSheet=new CSSStyleSheet(); layerSheet.replaceSync(layerOutput.css);
       document.adoptedStyleSheets=[...document.adoptedStyleSheets,layerSheet];
       const template=document.createElement('template');template.innerHTML=layerOutput.html;
@@ -310,18 +316,20 @@ function renderLayers() {
     }
     $('layer-status').textContent=layers.length+' / 4 layers';
   } catch(error) { $('layer-status').textContent=error.message; }
-  $('replay-layers').disabled=!layerOutput;
+  $('replay-layers').disabled=$('pause-layers').disabled=!layerOutput;
   $('add-layer').disabled=!output || layers.length>=4 || !['stroke','grid','circuit'].includes(settings?.kind) || settings?.trigger!=='load';
   showLayerCode();
+  updatePreviewSuspension();
 }
 $('add-layer').addEventListener('click',()=>{if (!output || layers.length>=4 || !['stroke','grid','circuit'].includes(settings.kind) || settings.trigger!=='load') return; layers.push(settings); renderLayers();});
-$('layer-background').addEventListener('input',renderLayers);
+for(const id of ['layer-background','layer-mask','layer-mask-strength','layer-budget']) $(id).addEventListener('input',renderLayers);
 $('replay-layers').addEventListener('click',renderLayers);
+$('pause-layers').addEventListener('click',()=>{const active=$('layer-preview').getAnimations({subtree:true});const paused=active.every(a=>a.playState==='paused');for(const animation of active){autoPaused.delete(animation);paused?animation.play():animation.pause();}});
 $('layer-format').addEventListener('change',showLayerCode);
 $('restore-layers').addEventListener('click',()=>{
   try {
     const stack=loadLayerStack($('restore-layers-json').value);
-    layers=stack.layers; $('layer-background').value=stack.backgroundColor;
+    layers=stack.layers; $('layer-background').value=stack.backgroundColor; $('layer-budget').value=String(stack.pathBudget); $('layer-mask').value=stack.mask; $('layer-mask-strength').value=String(stack.maskStrength);
     renderLayers();
   } catch(error) { $('layer-status').textContent=error.message; }
 });
@@ -330,7 +338,73 @@ $('copy-layers').addEventListener('click',async()=>{
   try { await copyText(code); if ($('layer-code').value===code) $('layer-status').textContent='Copied layered code.'; }
   catch { if ($('layer-code').value===code) { $('layer-code').focus(); $('layer-code').select(); $('layer-status').textContent='Copy the selected code manually.'; } }
 });
+const visibility=new Map(), autoPaused=new Set();
+function updatePreviewSuspension() {
+  for(const animation of autoPaused) if(animation.playState==='idle'||!animation.effect?.target?.isConnected) autoPaused.delete(animation);
+  for(const id of ['preview','layer-preview']){
+    const node=$(id), suspend=$('suspend-offscreen').checked && visibility.get(node)===false;
+    for(const animation of node.getAnimations({subtree:true})){
+      if(suspend && animation.playState==='running' && !(id==='preview'&&settings?.trigger==='scroll')) {animation.pause();autoPaused.add(animation);}
+      else if(!suspend&&autoPaused.delete(animation)) animation.play();
+    }
+  }
+}
+const previewObserver=new IntersectionObserver(entries=>{for(const entry of entries) visibility.set(entry.target,entry.isIntersecting);updatePreviewSuspension();});
+for(const id of ['preview','layer-preview']) previewObserver.observe($(id));
+$('suspend-offscreen').addEventListener('change',updatePreviewSuspension);
+for(const recipe of gallery) $('gallery-recipe').append(new Option(recipe.title,recipe.id));
+$('gallery-recipe').addEventListener('change',()=>{$('gallery-description').textContent=gallery.find(r=>r.id===$('gallery-recipe').value)?.description??'';});
+$('load-gallery').addEventListener('click',()=>{
+  try {
+    const stack=getGalleryComposition($('gallery-recipe').value);
+    layers=stack.layers; $('layer-background').value=stack.backgroundColor; $('layer-budget').value=String(stack.pathBudget); $('layer-mask').value=stack.mask; $('layer-mask-strength').value=String(stack.maskStrength);renderLayers();
+  }catch(error){$('layer-status').textContent=error.message;}
+});
 reducedMotion.addEventListener('change',()=>{render();renderLayers();});
+
+let drawing=[], drawPath=0, drawNode=0, dragging=false;
+const canvas=$('path-canvas');
+const ns='http://www.w3.org/2000/svg';
+function paintDrawing(){
+  canvas.replaceChildren();
+  $('draw-path').replaceChildren(...drawing.map((_,i)=>new Option('Path '+(i+1),String(i))));
+  drawPath=Math.min(drawPath,Math.max(0,drawing.length-1));$('draw-path').value=String(drawPath);
+  const points=drawing[drawPath]??[];
+  $('draw-node').replaceChildren(...points.map((_,i)=>new Option('Node '+(i+1),String(i))));
+  drawNode=Math.min(drawNode,Math.max(0,points.length-1));$('draw-node').value=String(drawNode);
+  if(points[drawNode]){ $('draw-x').value=String(points[drawNode][0]);$('draw-y').value=String(points[drawNode][1]); }
+  for(const [i,path] of drawing.entries()){
+    if(path.length>1){const line=document.createElementNS(ns,'polyline');line.setAttribute('points',path.map(p=>p.join(',')).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke',i===drawPath?'#2563eb':'#94a3b8');line.setAttribute('stroke-width','1');canvas.append(line);}
+    for(const [j,p] of path.entries()){
+      const circle=document.createElementNS(ns,'circle');circle.setAttribute('cx',p[0]);circle.setAttribute('cy',p[1]);circle.setAttribute('r',i===drawPath&&j===drawNode?'2':'1.5');circle.setAttribute('fill',i===drawPath&&j===drawNode?'#2563eb':'#64748b');circle.dataset.path=String(i);circle.dataset.node=String(j);canvas.append(circle);
+    }
+  }
+  $('apply-polylines').disabled=!drawing.length||drawing.some(p=>p.length<2);
+}
+function drawingAction(fn){try{fn();$('drawing-status').textContent='Drawing updated. Apply to replace the active geometry.';paintDrawing();}catch(error){$('drawing-status').textContent=error.message;}}
+function coordinates(){
+  const p=[$('draw-x').value,$('draw-y').value].map(v=>v.trim()===''?NaN:Number(v));
+  if(p.some(n=>!Number.isFinite(n)||n<0||n>100))throw new TypeError('Invalid point');return p;
+}
+function appendPoint(p){if(!drawing.length)drawing.push([]);const path=drawing[drawPath];if(path.length>=64)throw new TypeError('Maximum 64 nodes per path');if(path.at(-1)?.join(',')===p.join(','))throw new TypeError('Duplicate point');path.push(p);drawNode=path.length-1;}
+$('load-polylines').addEventListener('click',()=>drawingAction(()=>{if(form.elements.viewBox.value.trim()!=='0 0 100 100')throw new TypeError('Visual editor requires viewBox 0 0 100 100');drawing=parsePolylinePaths(form.elements.path.value);drawPath=drawNode=0;}));
+$('new-polyline').addEventListener('click',()=>drawingAction(()=>{if(drawing.length>=16)throw new TypeError('Maximum 16 paths');drawing.push([]);drawPath=drawing.length-1;drawNode=0;}));
+$('clear-polylines').addEventListener('click',()=>drawingAction(()=>{drawing=[];drawPath=drawNode=0;}));
+$('draw-path').addEventListener('change',()=>{drawPath=Number($('draw-path').value);drawNode=0;paintDrawing();});
+$('draw-node').addEventListener('change',()=>{drawNode=Number($('draw-node').value);paintDrawing();});
+$('add-node').addEventListener('click',()=>drawingAction(()=>appendPoint(coordinates())));
+$('move-node').addEventListener('click',()=>drawingAction(()=>{if(!drawing[drawPath]?.[drawNode])throw new TypeError('Select a node');drawing[drawPath][drawNode]=coordinates();}));
+$('delete-node').addEventListener('click',()=>drawingAction(()=>{if(!drawing[drawPath]?.length)return;drawing[drawPath].splice(drawNode,1);if(!drawing[drawPath].length)drawing.splice(drawPath,1);}));
+$('apply-polylines').addEventListener('click',()=>{try{const path=serializePolylinePaths(drawing);importGeneration++;form.elements.path.value=path;form.elements.viewBox.value='0 0 100 100';$('layout').value='';render();$('drawing-status').textContent='Drawing applied.';}catch(error){$('drawing-status').textContent=error.message;}});
+function pointerPoint(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(canvas.getScreenCTM().inverse());return [p.x,p.y].map(n=>Math.round(Math.max(0,Math.min(100,n))*100)/100);}
+canvas.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  if(e.target.dataset.path!==undefined){drawPath=Number(e.target.dataset.path);drawNode=Number(e.target.dataset.node);dragging=true;canvas.setPointerCapture(e.pointerId);paintDrawing();}
+  else drawingAction(()=>appendPoint(pointerPoint(e)));
+});
+canvas.addEventListener('pointermove',e=>{if(dragging){drawing[drawPath][drawNode]=pointerPoint(e);paintDrawing();}});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>{dragging=false;});
+paintDrawing();
 paintFrames();
 $('editor').hidden = false;
 render();

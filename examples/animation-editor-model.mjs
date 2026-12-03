@@ -18,6 +18,10 @@ export const layouts = Object.freeze({
   "grid-isometric": "M 8 30 L 50 6 L 92 30 L 50 54 Z\nM 8 54 L 50 30 L 92 54 L 50 78 Z\nM 8 78 L 50 54 L 92 78 L 50 96 Z\nM 8 30 V 78\nM 50 54 V 96\nM 92 30 V 78\nM 29 18 V 66\nM 71 18 V 66",
   "grid-hex": "M 20 10 L 35 10 L 43 23 L 35 36 L 20 36 L 12 23 Z\nM 43 23 L 58 23 L 66 36 L 58 49 L 43 49 L 35 36\nM 66 10 L 81 10 L 89 23 L 81 36 L 66 36\nM 20 36 L 12 49 L 20 62 L 35 62 L 43 49\nM 58 49 L 66 62 L 81 62 L 89 49 L 81 36\nM 35 62 L 43 75 L 58 75 L 66 62\nM 43 75 L 35 88 L 20 88 L 12 75 L 20 62",
   "grid-dots": "M 10 10 h 0.5 M 30 10 h 0.5 M 50 10 h 0.5 M 70 10 h 0.5 M 90 10 h 0.5\nM 10 30 h 0.5 M 30 30 h 0.5 M 50 30 h 0.5 M 70 30 h 0.5 M 90 30 h 0.5\nM 10 50 h 0.5 M 30 50 h 0.5 M 50 50 h 0.5 M 70 50 h 0.5 M 90 50 h 0.5\nM 10 70 h 0.5 M 30 70 h 0.5 M 50 70 h 0.5 M 70 70 h 0.5 M 90 70 h 0.5\nM 10 90 h 0.5 M 30 90 h 0.5 M 50 90 h 0.5 M 70 90 h 0.5 M 90 90 h 0.5",
+  'grid-voronoi': generateGrid({pattern:'voronoi',density:6,seed:17}),
+  'grid-triangular': generateGrid({pattern:'triangular',density:6,seed:17}),
+  'grid-contour': generateGrid({pattern:'contour',density:6,seed:17}),
+  'grid-organic': generateGrid({pattern:'organic',density:6,seed:17}),
   chip: 'M 5 15 H 25 L 40 30 H 58 L 74 14 H 95\nM 5 38 H 25 L 39 52 H 65 L 80 38 H 95\nM 5 62 H 25 L 40 77 H 58 L 74 62 H 95\nM 5 85 H 18 L 32 71\nM 68 30 L 82 45 H 95',
   bus: 'M 5 15 H 95\nM 5 35 H 95\nM 5 55 H 95\nM 5 75 H 95\nM 5 95 H 95',
   branch: 'M 5 50 H 35 L 55 15 H 95\nM 35 50 H 95\nM 35 50 L 55 85 H 95\nM 55 15 V 35 H 80\nM 55 85 V 65 H 80',
@@ -58,7 +62,7 @@ export function normalizeFrames(frames = defaultFrames) {
 }
 // Bounded seeded generator: density is lines per axis, spacing is the edge inset in viewBox units.
 export function generateGrid({pattern='irregular', density=5, seed=1, spacing=8} = {}) {
-  if (!['orthogonal','irregular','staggered','diagonal'].includes(pattern)) throw new TypeError('Invalid grid pattern');
+  if (!['orthogonal','irregular','staggered','diagonal','voronoi','triangular','contour','organic'].includes(pattern)) throw new TypeError('Invalid grid pattern');
   density = bounded(density,5,2,8,'density');
   seed = bounded(seed,1,0,4294967295,'seed');
   spacing = bounded(spacing,8,4,24,'spacing');
@@ -68,6 +72,48 @@ export function generateGrid({pattern='irregular', density=5, seed=1, spacing=8}
   const end = 100-spacing, step = (end-spacing)/(density-1);
   const f = v => Math.round(v*100)/100;
   const paths = [];
+  if (pattern === 'voronoi') {
+    // Clip each cell against the perpendicular bisectors of the other sites.
+    const sites=Array.from({length:density},(_,i)=>[spacing+(end-spacing)*(.15+.7*(i%3+rand())/3),spacing+(end-spacing)*(.12+.76*(Math.floor(i/3)+rand())/Math.ceil(density/3))]);
+    for (const a of sites) {
+      let poly=[[spacing,spacing],[end,spacing],[end,end],[spacing,end]];
+      for (const b of sites) {
+        if (a===b) continue;
+        const dx=b[0]-a[0],dy=b[1]-a[1],k=(b[0]**2+b[1]**2-a[0]**2-a[1]**2)/2;
+        const side=p=>p[0]*dx+p[1]*dy-k;
+        const next=[];
+        for(let i=0;i<poly.length;i++){
+          const p=poly[i],q=poly[(i+1)%poly.length],u=side(p),v=side(q);
+          if(u<=0) next.push(p);
+          if((u<=0)!==(v<=0)){const t=u/(u-v);next.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])]);}
+        }
+        poly=next;
+      }
+      if(poly.length>=3) paths.push('M '+poly.map(p=>p.map(f).join(' ')).join(' L ')+' Z');
+    }
+  } else if (pattern === 'triangular') {
+    const rows=Array.from({length:2},(_,r)=>Array.from({length:density},(_,i)=>[f(spacing+i*step),f(spacing+(end-spacing)*(r? .64+.24*rand():.12+.24*rand()))]));
+    for(let i=0;i<density-1;i++){
+      const a=rows[0][i],b=rows[0][i+1],c=rows[1][i],d=rows[1][i+1];
+      paths.push('M '+[a,b,c,a].map(p=>p.join(' ')).join(' L '));
+      paths.push('M '+[b,d,c].map(p=>p.join(' ')).join(' L '));
+    }
+  } else if (pattern === 'contour') {
+    const cx=50+(rand()-.5)*8,cy=50+(rand()-.5)*8;
+    for(let i=0;i<density;i++){
+      const radius=(end-spacing)*(.12+.34*i/(density-1));
+      const pts=Array.from({length:18},(_,j)=>{const t=j*Math.PI/9;const r=radius*(.85+.12*Math.sin(3*t+cx)+.03*rand());return [f(cx+r*Math.cos(t)),f(cy+r*Math.sin(t))];});
+      paths.push('M '+pts.map(p=>p.join(' ')).join(' L ')+' Z');
+    }
+  } else if (pattern === 'organic') {
+    for(let i=0;i<density;i++){
+      const y=spacing+i*step,dy=step*.22;
+      const c1=Math.max(spacing,Math.min(end,y+(rand()-.5)*dy*3)),c2=Math.max(spacing,Math.min(end,y+(rand()-.5)*dy*3));
+      paths.push('M '+f(spacing)+' '+f(y)+' C '+f(spacing+(end-spacing)*.3)+' '+f(c1)+' '+f(spacing+(end-spacing)*.7)+' '+f(c2)+' '+f(end)+' '+f(y));
+      paths.push('M '+f(y)+' '+f(spacing)+' C '+f(c2)+' '+f(spacing+(end-spacing)*.3)+' '+f(c1)+' '+f(spacing+(end-spacing)*.7)+' '+f(y)+' '+f(end));
+    }
+  }
+  if(paths.length) return normalizePaths(paths.join('\n')).join('\n');
   if (pattern === 'diagonal') {
     for (let i=0;i<density;i++) {
       const p=spacing+i*step;
@@ -127,23 +173,28 @@ export function normalize(input = {}) {
   const backgroundColor = input.backgroundColor ?? '#f8fafc';
   const presentation = input.presentation ?? 'inline';
   if (!['inline','responsive','hero','card'].includes(presentation)) throw new TypeError('Invalid presentation');
+  const mask = normalizeMask(input.mask,input.maskStrength);
   const packetCount = bounded(input.packetCount,1,1,4,'packet count');
   if (!Number.isInteger(packetCount)) throw new TypeError('Invalid packet count');
+  const propagation = input.propagation ?? 'stagger';
+  if(!['stagger','network'].includes(propagation)) throw new TypeError('Invalid propagation');
+  if(propagation==='network' && (!['grid-trace-flow','electron-flow'].includes(preset)||trigger!=='load'||normalizeViewBox(input.viewBox)!=='0 0 100 100')) throw new TypeError('Network propagation requires forward-flow, on-load, 0 0 100 100 geometry');
+  if(propagation==='network') networkTiming(paths.join('\n'),input.duration,input.delay);
   const packetDefault = preset === 'grid-trace-pulse' ? .04 : preset === 'grid-trace-scan' ? .12 : .06;
 
   if (![color,trackColor,backgroundColor].every(c => typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c))) throw new TypeError('Invalid color');
   return {
     preset, kind:entry.kind, duration:bounded(input.duration, 800, 50, 10000, 'duration'),
-    delay:trigger === 'scroll' ? 0 : bounded(input.delay, 0, 0, 5000, 'delay'), easing, direction, iterations:trigger === 'scroll' ? 1 : iterations, trigger,
+    delay:trigger === 'scroll' ? 0 : bounded(input.delay, 0, 0, 5000, 'delay'), easing:propagation==='network'?'linear':easing, direction:propagation==='network'?'normal':direction, iterations:trigger === 'scroll'||propagation==='network' ? 1 : iterations, trigger, propagation,
     distance:bounded(input.distance, 16, 0, 100, 'distance'),
     scale:bounded(input.scale, .85, .1, 2, 'scale'),
     rotation:bounded(input.rotation, 360, -720, 720, 'rotation'),
     strokeWidth:bounded(input.strokeWidth, grid ? 2 : 4, .5, 20, 'stroke width'),
-    stagger:trigger === 'scroll' ? 0 : bounded(input.stagger, grid ? 80 : 0, 0, 2000, 'stagger'),
+    stagger:trigger === 'scroll'||propagation==='network' ? 0 : bounded(input.stagger, grid ? 80 : 0, 0, 2000, 'stagger'),
     path:paths.join('\n'), paths, color, trackColor, viewBox:normalizeViewBox(input.viewBox),
     presentation:['stroke','circuit','grid'].includes(entry.kind) ? presentation : 'inline', backgroundColor,
     trackOpacity:bounded(input.trackOpacity,1,0,1,'track opacity'),
-    packetCount, packetLength:bounded(input.packetLength,packetDefault,.01,.25,'packet length'),
+    ...mask, packetCount, packetLength:bounded(input.packetLength,packetDefault,.01,.25,'packet length'),
     signalOpacity:bounded(input.signalOpacity,preset === 'grid-trace-scan' ? .85 : .9,0,1,'signal opacity'),
     frames:entry.kind === 'custom' ? normalizeFrames(input.frames) : null,
   };
@@ -192,14 +243,15 @@ export function buildExport(input, keyframes) {
   const isCircuit = s.kind === 'circuit' || s.kind === 'grid';
   const background = s.presentation === 'hero' || s.presentation === 'card';
   const responsive = s.presentation !== 'inline';
-  const count = isSVG ? s.paths.length : 1;
+  const timings=pathTimings(s);
+  const count=timings.length;
   const hover = s.trigger === 'hover', click = s.trigger === 'click', scroll = s.trigger === 'scroll';
   const toggle = click ? '<label><input type="checkbox"/> Play animation</label>' : '';
   const focus = hover ? ' tabindex="0" role="group" aria-label="Animation preview: hover or focus to play"' : '';
   const svgAttrs = 'xmlns="http://www.w3.org/2000/svg" viewBox="'+s.viewBox+'"'+(responsive?' width="100%" height="100%" preserveAspectRatio="xMidYMid '+(background?'slice':'meet')+'"':' width="160" height="160"');
   const pathAttrs = (path, color, width) => ' d="'+path+'" pathLength="1" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"'+(responsive?' vector-effect="non-scaling-stroke"':'');
   const content = (native) => {
-    const marker = i => native ? 'data-syn-animate="'+s.preset+'" style="'+tokens(s,s.delay+i*s.stagger)+'"' : 'class="'+scope+'-p'+i+'"';
+    const marker = i => native ? 'data-syn-animate="'+s.preset+'" style="'+tokens({...s,duration:timings[i].duration},timings[i].delay)+'"' : 'class="'+scope+'-p'+i+'"';
     if (!isSVG) return '<div '+marker(0)+'>Animated content</div>';
     return s.paths.map((path,i) => (isCircuit ? '<path'+pathAttrs(path,s.trackColor,s.strokeWidth)+(s.trackOpacity===1?'':' opacity="'+s.trackOpacity+'"')+' />\n' : '')+
       '<path '+marker(i)+pathAttrs(path,s.color,isCircuit ? s.strokeWidth*(s.kind === 'grid' ? 1.25 : 1.5) : s.strokeWidth)+(isCircuit ? ' stroke-opacity="0"' : '')+'/>').join('\n');
@@ -214,12 +266,13 @@ export function buildExport(input, keyframes) {
   const rgb = s.backgroundColor.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
   const luminance = rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;
   const foreground = luminance > .179 ? '#0f172a' : '#f8fafc';
+  const artMask = maskCSS(s);
   const layoutCSS = background ?
-    '.'+scope+' { position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; width: 100%; min-height: '+(s.presentation==='hero'?'clamp(16rem, 40vw, 32rem)':'12rem')+'; background: '+s.backgroundColor+'; color: '+foreground+'; display: grid; place-content: center; padding: 2rem; }\n.'+scope+'-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }\n.'+scope+'-content { position: relative; }\n' :
+    '.'+scope+' { position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; width: 100%; min-height: '+(s.presentation==='hero'?'clamp(16rem, 40vw, 32rem)':'12rem')+'; background: '+s.backgroundColor+'; color: '+foreground+'; display: grid; place-content: center; padding: 2rem; }\n.'+scope+'-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; '+artMask+' }\n.'+scope+'-content { position: relative; }\n' :
     responsive ? '.'+scope+(click?' > svg':'')+' { display: block; width: 100%; height: auto; aspect-ratio: '+s.viewBox.split(' ').slice(2).join(' / ')+'; }\n' : '';
   const rule = Array.from({length:count},(_,i)=>{
-      const delay = s.delay+i*s.stagger;
-      return '  .'+scope+(hover?':is(:hover, :focus-within)':click?':has(> label > input:checked)':'')+' .'+scope+'-p'+i+' {\n    '+tokens(s,delay)+';\n    animation: '+animation+' '+s.duration+'ms '+s.easing+' '+delay+'ms '+s.iterations+' '+s.direction+';'+
+      const {delay,duration}=timings[i];
+      return '  .'+scope+(hover?':is(:hover, :focus-within)':click?':has(> label > input:checked)':'')+' .'+scope+'-p'+i+' {\n    '+tokens({...s,duration},delay)+';\n    animation: '+animation+' '+duration+'ms '+s.easing+' '+delay+'ms '+s.iterations+' '+s.direction+';'+
         (scroll?'\n    animation-timeline: --'+scope+'-view;\n    animation-range: entry 0% cover 50%;\n    animation-duration: auto;':'')+'\n  }';
     }).join('\n');
   const scrollRules = '@supports (animation-timeline: view()) and (view-timeline-name: --'+scope+'-view) and (animation-range: entry 0% cover 50%) {\n  .'+scope+' { view-timeline-name: --'+scope+'-view; view-timeline-axis: block; }\n'+rule+'\n  }';
@@ -239,7 +292,9 @@ export function normalizeLayerStack(input) {
   });
   const backgroundColor = input.backgroundColor ?? '#f8fafc';
   if (typeof backgroundColor !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(backgroundColor)) throw new TypeError('Invalid background color');
-  return {layers,backgroundColor};
+  const pathBudget=bounded(input.pathBudget,64,1,64,'path budget');
+  if(!Number.isInteger(pathBudget)||layers.reduce((n,l)=>n+l.paths.length,0)>pathBudget) throw new TypeError('Layer path budget exceeded');
+  return {layers,backgroundColor,pathBudget,...normalizeMask(input.mask,input.maskStrength)};
 }
 export function saveLayerStack(input) {
   const json = JSON.stringify({version:1,stack:normalizeLayerStack(input)},null,2);
@@ -260,6 +315,96 @@ export function buildLayerStack(input, getFrames) {
   const rgb = s.backgroundColor.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
   const fg = rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722 > .179 ? '#0f172a' : '#f8fafc';
   const html = '<section class="'+scope+'"><div class="'+scope+'-layers" aria-hidden="true">'+exports.map(e=>e.html.replace('xMidYMid meet','xMidYMid slice')).join('\n')+'</div><div class="'+scope+'-content">Your content</div></section>';
-  const css = '.'+scope+' { position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; width: 100%; min-height: clamp(16rem, 40vw, 32rem); display: grid; place-content: center; padding: 2rem; background: '+s.backgroundColor+'; color: '+fg+'; }\n.'+scope+'-layers { position: absolute; inset: 0; pointer-events: none; z-index: -1; }\n.'+scope+'-layers > svg { position: absolute; inset: 0; width: 100%; height: 100%; }\n.'+scope+'-content { position: relative; }\n'+exports.map(e=>e.css).join('\n');
+  const artMask = maskCSS(s);
+  const css = '.'+scope+' { position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; width: 100%; min-height: clamp(16rem, 40vw, 32rem); display: grid; place-content: center; padding: 2rem; background: '+s.backgroundColor+'; color: '+fg+'; }\n.'+scope+'-layers { position: absolute; inset: 0; pointer-events: none; z-index: -1; '+artMask+' }\n.'+scope+'-layers > svg { position: absolute; inset: 0; width: 100%; height: 100%; }\n.'+scope+'-content { position: relative; }\n'+exports.map(e=>e.css).join('\n');
   return {html,css,embed:'<style>\n'+css+'\n</style>\n'+html,react:'<>\n  <style>{'+JSON.stringify(css)+'}</style>\n  '+jsx(html)+'\n</>',composition:saveLayerStack(s)};
+}
+
+function normalizeMask(mask='none',maskStrength=60) {
+  if(!['none','edge-fade','clear-center','fade-left','fade-right','fade-top','fade-bottom'].includes(mask)) throw new TypeError('Invalid mask');
+  return {mask,maskStrength:bounded(maskStrength,60,0,100,'mask strength')};
+}
+function maskCSS(s) {
+  if(s.mask==='none'||s.maskStrength===0) return '';
+  const reach=Math.round(s.maskStrength*.65);
+  const gradient=s.mask==='clear-center'?'radial-gradient(ellipse at center, transparent 0%, transparent '+Math.round(reach/2)+'%, black '+(reach+25)+'%)':
+    s.mask==='edge-fade'?'radial-gradient(ellipse at center, black '+(100-reach)+'%, transparent 100%)':
+    'linear-gradient(to '+({ 'fade-left':'right','fade-right':'left','fade-top':'bottom','fade-bottom':'top'}[s.mask])+', transparent 0%, black '+reach+'%)';
+  return '-webkit-mask-image: '+gradient+'; mask-image: '+gradient+';';
+}
+const galleryRecipes=[
+  ['architect','Architectural light','Square grid with a clean central reading area','#f8fafc','clear-center',[['grid-trace-flow','grid-asymmetric','#2563eb','#94a3b8',4000]]],
+  ['night','Midnight network','Subtle electronic signals on a dark canvas','#0f172a','edge-fade',[['electron-flow','mesh','#38bdf8','#334155',3500],['grid-trace-reverse','grid-broken','#818cf8','#1e293b',5400]]],
+  ['paper','Paper lattice','Warm, restrained geometric structure','#faf8f3','fade-left',[['grid-trace-scan','grid-isometric','#78716c','#d6d3d1',6000]]],
+  ['cellular','Cellular map','Irregular cellular network','#071a19','clear-center',[['grid-trace-flow','grid-voronoi','#2dd4bf','#315956',5200]]],
+  ['contour','Contour field','Quiet topographic rings','#f1f5f9','edge-fade',[['grid-trace-pulse','grid-contour','#475569','#cbd5e1',7000]]],
+  ['organic','Organic weave','Soft curving intersecting paths','#f0fdfa','fade-bottom',[['grid-trace-flow','grid-organic','#0f766e','#99f6e4',5000]]],
+  ['triad','Triangular mesh','Angular network with understated accent','#18181b','clear-center',[['grid-trace-reverse','grid-triangular','#c4b5fd','#52525b',4800]]],
+  ['signal','Signal corridor','Layered diagonal and offset routes','#ffffff','fade-right',[['grid-trace-flow','grid-diagonal','#2563eb','#dbeafe',3000],['electron-packet','grid-offset','#0f766e','#e2e8f0',6500]]],
+];
+export const gallery=Object.freeze(galleryRecipes.map(([id,title,description])=>Object.freeze({id,title,description})));
+export function getGalleryComposition(id) {
+  const recipe=galleryRecipes.find(r=>r[0]===id);
+  if(!recipe) throw new TypeError('Invalid gallery recipe');
+  const [,,,backgroundColor,mask,rows]=recipe;
+  return normalizeLayerStack({backgroundColor,mask,layers:rows.map(([preset,layout,color,trackColor,duration])=>({preset,layout,color,trackColor,duration,iterations:'infinite',easing:'linear',strokeWidth:1,stagger:120,trackOpacity:.55,signalOpacity:.7}))});
+}
+export function serializePolylinePaths(paths) {
+  if(!Array.isArray(paths)||paths.length<1||paths.length>16) throw new TypeError('Invalid polyline count');
+  return normalizePaths(paths.map(points=>{
+    if(!Array.isArray(points)||points.length<2||points.length>64) throw new TypeError('Invalid polyline point count');
+    const clean=points.map(p=>{
+      if(!Array.isArray(p)||p.length!==2||p.some(n=>typeof n!=='number'||!Number.isFinite(n)||n<0||n>100)) throw new TypeError('Invalid point');
+      return p.map(n=>Math.round(n*100)/100).join(' ');
+    });
+    if(clean.some((p,i)=>i>0&&p===clean[i-1])) throw new TypeError('Duplicate point');
+    return 'M '+clean.join(' L ');
+  }).join('\n')).join('\n');
+}
+export function parsePolylinePaths(data) {
+  const paths=normalizePaths(data).map(path=>{
+    const tokens=path.match(/[A-Za-z]|[-+]?(?:\d+\.?\d*|\.\d+)/g)||[];
+    if(tokens.join('')!==path.replace(/[\s,]/g,'')) throw new TypeError('Invalid polyline syntax');
+    const points=[];
+    for(let i=0;i<tokens.length;){
+      const command=tokens[i++];
+      const number=()=>{const n=tokens[i++];if(n===undefined||!/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(n)) throw new TypeError('Invalid polyline point');return Number(n);};
+      if((command==='M'&&points.length===0)||(command==='L'&&points.length)) points.push([number(),number()]);
+      else if(command==='H'&&points.length) points.push([number(),points.at(-1)[1]]);
+      else if(command==='V'&&points.length) points.push([points.at(-1)[0],number()]);
+      else throw new TypeError('Unsupported polyline command');
+    }
+    return points;
+  });
+  serializePolylinePaths(paths);
+  return paths;
+}
+
+// Directed endpoint graph: earliest-arrival propagation, with equal speed in viewBox units.
+// Only explicit shared endpoints connect; crossings and curved paths are not inferred.
+export function networkTiming(data,duration=1000,delay=0) {
+  duration=bounded(duration,1000,50,10000,'network speed');
+  delay=bounded(delay,0,0,5000,'network delay');
+  const paths=parsePolylinePaths(data);
+  const edges=paths.map(points=>({from:points[0].join(','),to:points.at(-1).join(','),length:points.slice(1).reduce((sum,p,i)=>sum+Math.hypot(p[0]-points[i][0],p[1]-points[i][1]),0)}));
+  const distance=new Map([[edges[0].from,0]]);
+  for(let i=0;i<edges.length;i++) {
+    for(const e of edges) {
+      if(!distance.has(e.from)) continue;
+      const next=distance.get(e.from)+e.length;
+      if(next<(distance.get(e.to)??Infinity)) distance.set(e.to,next);
+    }
+  }
+  return edges.map(e=>{
+    if(!distance.has(e.from)) throw new TypeError('Disconnected network: orient every trace from the first source');
+    const start=Math.round(distance.get(e.from)*duration/100)+delay;
+    const span=Math.max(1,Math.round(e.length*duration/100));
+    if(start+span>120000) throw new TypeError('Network duration exceeds 120 seconds');
+    return {delay:start,duration:span};
+  });
+}
+export function pathTimings(s) {
+  if(s.propagation==='network') return networkTiming(s.path,s.duration,s.delay);
+  const count=['grid','stroke','circuit'].includes(s.kind)?s.paths.length:1;
+  return Array.from({length:count},(_,i)=>({delay:s.delay+i*s.stagger,duration:s.duration}));
 }

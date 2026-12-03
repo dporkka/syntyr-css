@@ -47,11 +47,15 @@
           </fieldset>
           <fieldset id="stroke-options" hidden class="animation-fields">
             <legend>SVG stroke and circuit geometry</legend>
-            <label class="animation-wide">Trace layout<select id="layout"><option value="">Choose a layout…</option><option value="chip">Chip traces</option><option value="bus">Parallel bus</option><option value="branch">Branching circuit</option><option value="mesh">Network mesh</option><option value="grid-square">Square grid</option><option value="grid-columns">Column grid</option><option value="grid-crosshatch">Crosshatch grid</option><option value="grid-asymmetric">Asymmetric grid</option><option value="grid-broken">Broken segments</option><option value="grid-offset">Offset junctions</option><option value="grid-maze">Maze traces</option><option value="grid-diagonal">Diagonal lattice</option><option value="grid-isometric">Isometric lattice</option><option value="grid-hex">Hexagonal network</option><option value="grid-dots">Dot matrix</option></select></label>
+            <label class="animation-wide">Trace layout<select id="layout"><option value="">Choose a layout…</option><option value="chip">Chip traces</option><option value="bus">Parallel bus</option><option value="branch">Branching circuit</option><option value="mesh">Network mesh</option><option value="grid-square">Square grid</option><option value="grid-columns">Column grid</option><option value="grid-crosshatch">Crosshatch grid</option><option value="grid-asymmetric">Asymmetric grid</option><option value="grid-broken">Broken segments</option><option value="grid-offset">Offset junctions</option><option value="grid-maze">Maze traces</option><option value="grid-diagonal">Diagonal lattice</option><option value="grid-isometric">Isometric lattice</option><option value="grid-hex">Hexagonal network</option><option value="grid-dots">Dot matrix</option><option value="grid-voronoi">Voronoi cells</option><option value="grid-triangular">Triangular mesh</option><option value="grid-contour">Topographic contours</option><option value="grid-organic">Organic weave</option></select></label>
             <button class="syn-button animation-wide" id="grid-style" type="button" hidden>Apply minimalist grid defaults</button>
             <label>Stagger (ms)<input name="stagger" type="number" min="0" max="2000" step="25" value="0"></label>
             <label>Presentation<select name="presentation"><option value="inline">160px inline SVG</option><option value="responsive">Responsive SVG</option><option value="hero">Hero background</option><option value="card">Card background</option></select></label>
             <label>Background color<input name="backgroundColor" type="color" value="#f8fafc"></label>
+            <label>Background mask<select name="mask"><option value="none">None</option><option value="edge-fade">Edge fade</option><option value="clear-center">Clear center</option><option value="fade-left">Fade left</option><option value="fade-right">Fade right</option><option value="fade-top">Fade top</option><option value="fade-bottom">Fade bottom</option></select></label>
+            <label>Mask strength<input name="maskStrength" type="number" min="0" max="100" value="60"></label>
+            <label>Propagation<select name="propagation"><option value="stagger">Staggered</option><option value="network">Connected network</option></select></label>
+            <p class="syn-caption animation-wide">Network mode: forward-flow preset, on-load, directed polylines sharing explicit endpoints. Duration is milliseconds per 100 SVG units.</p>
             <label>Track opacity<input name="trackOpacity" type="number" min="0" max="1" step=".05" value="1"></label>
             <label>Track color<input name="trackColor" type="color" value="#64748b"></label>
             <label class="animation-wide">SVG viewBox<input name="viewBox" value="0 0 100 100"></label>
@@ -60,10 +64,33 @@
             <label class="animation-wide">SVG path data (one path per line)<textarea name="path" rows="5" maxlength="16000" spellcheck="false">M 12 50 L 38 76 L 88 24</textarea></label>
             <label class="animation-wide">Import SVG path geometry<input type="file" id="svg-import" accept=".svg,image/svg+xml"></label>
             <p class="syn-caption animation-wide">Up to 16 paths; import plain paths and groups without transforms or active markup. Colors are set here; imported styling is discarded.</p>
+            <details class="animation-wide" id="visual-path-editor">
+              <summary>Visual polyline editor</summary>
+              <p class="syn-caption">Load simple absolute M/L/H/V paths, or start a new drawing. Select or drag a node; click empty space to append points. Use coordinate controls for keyboard editing. Curved paths remain unchanged unless you explicitly replace them.</p>
+              <div class="syn-cluster">
+                <button id="load-polylines" type="button" class="syn-button">Load current paths</button>
+                <button id="new-polyline" type="button" class="syn-button">New path</button>
+                <button id="clear-polylines" type="button" class="syn-button">Clear drawing</button>
+              </div>
+              <svg id="path-canvas" viewBox="0 0 100 100" role="img" aria-label="Editable trace drawing"></svg>
+              <div class="animation-fields">
+                <label>Path<select id="draw-path"></select></label>
+                <label>Node<select id="draw-node"></select></label>
+                <label>Node X<input id="draw-x" type="number" min="0" max="100" value="0"></label>
+                <label>Node Y<input id="draw-y" type="number" min="0" max="100" value="0"></label>
+              </div>
+              <div class="syn-cluster">
+                <button id="add-node" type="button" class="syn-button">Add node at coordinates</button>
+                <button id="move-node" type="button" class="syn-button">Move node</button>
+                <button id="delete-node" type="button" class="syn-button">Remove node</button>
+                <button id="apply-polylines" type="button" class="syn-button">Apply drawing</button>
+              </div>
+              <p id="drawing-status" class="syn-caption" role="status"></p>
+            </details>
             <p id="import-status" class="syn-caption animation-wide" role="status"></p>
             <fieldset id="grid-generator" class="animation-wide animation-fields" hidden>
               <legend>Generate a grid</legend>
-              <label>Pattern<select id="grid-pattern"><option value="irregular">Irregular segments</option><option value="staggered">Staggered turns</option><option value="orthogonal">Orthogonal</option><option value="diagonal">Diagonal</option></select></label>
+              <label>Pattern<select id="grid-pattern"><option value="irregular">Irregular segments</option><option value="staggered">Staggered turns</option><option value="orthogonal">Orthogonal</option><option value="diagonal">Diagonal</option><option value="voronoi">Voronoi</option><option value="triangular">Triangular</option><option value="contour">Contours</option><option value="organic">Organic curves</option></select></label>
               <label>Lines per axis<input id="grid-density" type="number" min="2" max="8" value="5"></label>
               <label>Seed<input id="grid-seed" type="number" min="0" max="4294967295" value="1"></label>
               <label>Edge spacing<input id="grid-spacing" type="number" min="4" max="24" value="8"></label>
@@ -119,9 +146,17 @@
             <p class="syn-caption">Capture up to four on-load SVG animations from the current editor, each with its own timing, color and geometry.</p>
             <button id="add-layer" type="button" class="syn-button">Add current trace as layer</button>
             <label>Layered background color<input id="layer-background" type="color" value="#f8fafc"></label>
+            <label>Animated path budget<input id="layer-budget" type="number" min="1" max="64" value="64"></label>
+            <label>Layer mask<select id="layer-mask"><option value="none">None</option><option value="edge-fade">Edge fade</option><option value="clear-center">Clear center</option><option value="fade-left">Fade left</option><option value="fade-right">Fade right</option><option value="fade-top">Fade top</option><option value="fade-bottom">Fade bottom</option></select></label>
+            <label>Mask strength<input id="layer-mask-strength" type="number" min="0" max="100" value="60"></label>
+            <label>Composition gallery<select id="gallery-recipe"><option value="">Choose a recipe</option></select></label>
+            <p id="gallery-description" class="syn-caption"></p>
+            <button id="load-gallery" type="button" class="syn-button">Load gallery composition</button>
             <ol id="layers" class="syn-stack"></ol>
             <div id="layer-preview" class="animation-preview" role="group" aria-label="Layered background preview"></div>
+            <label><input id="suspend-offscreen" type="checkbox" checked> Suspend offscreen editor previews</label>
             <button id="replay-layers" type="button" class="syn-button">Replay layers</button>
+            <button id="pause-layers" type="button" class="syn-button">Pause / resume layers</button>
             <label>Layer export<select id="layer-format"><option value="embed">Standalone HTML + CSS</option><option value="html">HTML</option><option value="css">CSS</option><option value="react">React JSX</option><option value="composition">Layer composition JSON</option></select></label>
             <label>Layered code<textarea id="layer-code" readonly rows="5" spellcheck="false"></textarea></label>
             <button id="copy-layers" type="button" class="syn-button">Copy layered code</button>

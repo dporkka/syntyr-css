@@ -215,3 +215,77 @@ test('packet count controls repeated signals without changing the period or allo
   assert.throws(()=>normalize({preset:'grid-trace-flow',packetCount:5}),/packet/i);
   assert.throws(()=>normalize({preset:'grid-trace-flow',packetCount:1.5}),/packet/i);
 });
+
+test('background masks are allowlisted, remain static under reduced motion, and cover the art only', async () => {
+  const {buildLayerStack,loadLayerStack,saveLayerStack} = await import('../examples/animation-editor-model.mjs');
+  const frames = id => '@keyframes syn-animate-'+id+' { from {stroke-opacity:1;} to {stroke-opacity:1;} }';
+  const s = normalize({preset:'grid-trace-flow',presentation:'hero',mask:'clear-center',maskStrength:75});
+  const out=buildExport(s,frames(s.preset));
+  assert.match(out.css,/-art \{[^}]*mask-image: radial-gradient/);
+  assert.ok(out.css.indexOf('mask-image:') < out.css.indexOf('@media (prefers-reduced-motion'));
+  assert.match(out.css,/transparent 0%/);
+  const stack={layers:[s],mask:'edge-fade',maskStrength:50};
+  const composed=buildLayerStack(stack,frames);
+  assert.match(composed.css,/-layers \{[^}]*mask-image: radial-gradient/);
+  assert.equal(loadLayerStack(saveLayerStack(stack)).mask,'edge-fade');
+  assert.throws(()=>normalize({mask:'url(https://example.org)'}),/mask/i);
+  assert.throws(()=>normalize({maskStrength:101}),/mask/i);
+});
+test('gallery recipes are valid, distinct, bounded and exportable without runtime JavaScript', async () => {
+  const {gallery,getGalleryComposition,buildLayerStack} = await import('../examples/animation-editor-model.mjs');
+  assert.ok(gallery.length>=8);
+  const configurations=new Set();
+  for(const recipe of gallery) {
+    const stack=getGalleryComposition(recipe.id);
+    assert.ok(stack.layers.length<=4);
+    configurations.add(JSON.stringify(stack));
+    const out=buildLayerStack(stack,id=>'@keyframes syn-animate-'+id+' { from {stroke-opacity:1;} to {stroke-opacity:1;} }');
+    assert.doesNotMatch(out.embed,/<script|<link/);
+    assert.match(out.html,/Your content/);
+  }
+  assert.equal(configurations.size,gallery.length);
+  assert.throws(()=>getGalleryComposition('__proto__'),/recipe/i);
+});
+test('organic geometry patterns are deterministic, valid and bounded across seeds',async()=>{
+  const {generateGrid,layouts}=await import('../examples/animation-editor-model.mjs');
+  for(const pattern of ['voronoi','triangular','contour','organic']) {
+    assert.ok(Object.hasOwn(layouts,'grid-'+pattern));
+    for(const density of [2,5,8]) {
+      const data=generateGrid({pattern,density,seed:42});
+      assert.equal(data,generateGrid({pattern,density,seed:42}));
+      assert.notEqual(data,generateGrid({pattern,density,seed:43}));
+      assert.ok(normalize({preset:'grid-trace-flow',path:data}).paths.length<=16);
+      assert.doesNotMatch(data,/NaN|Infinity/);
+    }
+  }
+});
+test('visual polylines roundtrip without silently discarding unsupported curves',async()=>{
+  const {parsePolylinePaths,serializePolylinePaths}=await import('../examples/animation-editor-model.mjs');
+  assert.deepEqual(parsePolylinePaths('M 5 6 H 30 V 40 L 80 90'),[[[5,6],[30,6],[30,40],[80,90]]]);
+  assert.equal(serializePolylinePaths([[[5,6],[30,6],[30,40]]]),'M 5 6 L 30 6 L 30 40');
+  assert.throws(()=>parsePolylinePaths('M 1 2 C 3 4 5 6 7 8'),/polyline/i);
+  assert.throws(()=>serializePolylinePaths([[[0,0],[0,0]]]),/point/i);
+  assert.throws(()=>serializePolylinePaths([[[0,0],[101,1]]]),/point/i);
+});
+
+test('network propagation derives connected branch arrival times and rejects disconnected paths', async()=>{
+  const {networkTiming}=await import('../examples/animation-editor-model.mjs');
+  const path='M 10 50 L 40 50\nM 40 50 L 70 50\nM 40 50 L 40 90\nM 70 50 L 40 90';
+  const times=networkTiming(path,1000,100);
+  assert.deepEqual(times.map(t=>t.delay),[100,400,400,700]);
+  assert.deepEqual(times.map(t=>t.duration),[300,300,400,500]);
+  const out=buildExport({preset:'grid-trace-flow',path,propagation:'network',duration:1000,delay:100},'@keyframes syn-animate-grid-trace-flow {from {stroke-opacity:1;} to {stroke-opacity:1;} }');
+  assert.match(out.css,/700ms/);
+  assert.match(out.syntyr,/--syn-animation-duration: 500ms/);
+  assert.throws(()=>networkTiming('M 1 1 L 2 2\nM 9 9 L 10 10',1000,0),/disconnected/i);
+  assert.throws(()=>normalize({preset:'grid-trace-flow',propagation:'network',trigger:'scroll'}),/network/i);
+});
+
+test('layer rendering budget rejects excessive animated paths instead of silently dropping art',async()=>{
+  const {normalizeLayerStack,saveLayerStack,loadLayerStack}=await import('../examples/animation-editor-model.mjs');
+  const layers=[{preset:'grid-trace-flow',layout:'grid-square'},{preset:'grid-trace-flow',layout:'grid-square'}];
+  assert.throws(()=>normalizeLayerStack({layers,pathBudget:16}),/budget/i);
+  assert.equal(normalizeLayerStack({layers,pathBudget:32}).pathBudget,32);
+  assert.equal(loadLayerStack(saveLayerStack({layers,pathBudget:32})).pathBudget,32);
+  assert.throws(()=>normalizeLayerStack({layers,pathBudget:65}),/budget/i);
+});

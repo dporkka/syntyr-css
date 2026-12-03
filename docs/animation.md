@@ -731,3 +731,54 @@ decorative SVGs behind replaceable content. Copy HTML/CSS, JSX or versioned
 layer JSON; restore a saved layer composition independently of the main
 editor. Independent hover, click and scroll triggers are not supported in
 layer stacks. Repeats remain opt-in, and playback needs no runtime library.
+
+### Background masks and composition gallery
+
+Select an edge fade, clear center, or directional left/right/top/bottom
+fade and adjust its strength. The CSS mask applies only to decorative art,
+not the foreground content, and remains outside the reduced-motion media
+query. Unsupported mask implementations retain the unmasked background.
+
+The composition gallery loads eight ready-to-customize backgrounds:
+Architectural light, Midnight network, Paper lattice, Cellular map,
+Contour field, Organic weave, Triangular mesh and Signal corridor.
+Select a recipe and load it into the layered editor, then customize its
+layers, mask and background color or copy the standalone HTML/CSS,
+React JSX or versioned layer JSON.
+
+Four additional named layouts and seeded procedural patterns extend the
+geometry library to 19 layouts and eight generator patterns: clipped
+Voronoi cells, triangulated strips, topographic contour rings and organic
+cubic curves. Voronoi cell boundaries may overlap adjacent cells; contour
+rings are decorative rather than actual elevation measurements.
+
+### Visual polyline editing and connected propagation
+
+Open the visual polyline editor to load simple absolute M/L/H/V geometry,
+start a new drawing, add or remove nodes, drag a point, or edit its X/Y
+coordinates using keyboard-accessible inputs. Apply explicitly replaces
+the active geometry. This editor is bounded to 16 paths and 64 points per
+path in a 0 0 100 100 viewBox. Unsupported curves, closed paths and
+relative commands are rejected rather than silently converted.
+
+Connected network propagation supports on-load forward grid and electron
+flow. It calculates first-arrival delays over directed paths sharing
+explicit endpoints, using the first path's start as the source. Duration
+is milliseconds per 100 SVG units; each trace receives a length-dependent
+duration. Disconnected traces, non-polyline paths and schedules longer
+than 120 seconds are rejected. Network mode uses linear, normal, one-shot
+playback. It does not infer connectivity at geometric crossings, simulate
+electricity, or wait for multiple signals to converge. Split paths at
+junctions and orient them explicitly to create branches. All scheduling
+is baked into exported CSS; no graph traversal runs on the consuming site.
+
+### Preview performance
+
+The layered editor accepts an animated path budget from 1 to 64 paths.
+Exceeding the selected budget disables export with an error rather than
+discarding geometry. Both previews can suspend offscreen timed CSS
+animations using IntersectionObserver and resume automatically when
+visible. Scroll-linked animations are excluded from automatic suspension.
+Manual pause/resume is available for layers as well as the single preview.
+The offscreen observer is editor-only: standalone embeds remain CSS-only
+and do not carry an offscreen runtime controller.
