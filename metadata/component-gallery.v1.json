@@ -278,7 +278,12 @@
         "syn-geo-palette-light",
         "syn-geo-palette-midnight",
         "syn-geo-palette-monochrome",
-        "syn-geo-palette-contrast"
+        "syn-geo-palette-contrast",
+        "syn-geo-inspection",
+        "syn-geo-inspector",
+        "syn-geo-rich-card",
+        "syn-geo-card-media",
+        "syn-geo-card-actions"
       ],
       "notes": "Optional renderer-neutral CSS; load core then geo. The host renderer owns projection, attribution, marker positions, zooming, clustering and screen-reader data alternatives. See docs/geo.md."
     },

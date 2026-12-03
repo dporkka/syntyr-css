@@ -4204,6 +4204,61 @@
   }
   .syn-root .syn-geo-callout > :first-child { margin-block-start: 0; }
   .syn-root .syn-geo-callout > :last-child { margin-block-end: 0; }
+  /* Map and non-modal details share layout space; the host owns selection. */
+  .syn-root .syn-geo-inspection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+    gap: var(--syn-space-2);
+    align-items: start;
+    min-inline-size: 0;
+  }
+  .syn-root .syn-geo-inspector {
+    min-inline-size: 0;
+    padding: var(--syn-space-2);
+    border: 1px solid var(--syn-border-default);
+    border-radius: var(--syn-radius);
+    background: var(--syn-geo-floating);
+    overflow-wrap: anywhere;
+  }
+  .syn-root .syn-geo-rich-card {
+    display: grid;
+    gap: var(--syn-space-2);
+    max-inline-size: 100%;
+  }
+  .syn-root .syn-geo-rich-card :is(h2, h3, p) { margin: 0; }
+  .syn-root .syn-geo-card-media {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--syn-radius);
+    background: var(--syn-geo-land);
+  }
+  .syn-root .syn-geo-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--syn-space-1);
+  }
+  .syn-root .syn-geo-card-actions :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    max-inline-size: 100%;
+    padding: .375rem .65rem;
+    border: 1px solid var(--syn-border-default);
+    border-radius: var(--syn-radius);
+    background: var(--syn-surface);
+    color: var(--syn-text);
+    font: inherit;
+    overflow-wrap: anywhere;
+  }
+  .syn-root .syn-geo-card-actions :is(a, button):focus-visible {
+    outline: 3px solid var(--syn-focus-ring);
+    outline-offset: 2px;
+  }
+  @container syn-geo (max-width: 48rem) {
+    .syn-root .syn-geo-inspection { grid-template-columns: minmax(0, 1fr); }
+  }
   .syn-root .syn-geo-bottom {
     position: absolute;
     inset-inline-start: var(--syn-space-2);
@@ -4319,6 +4374,10 @@
     .syn-root .syn-geo-marker { transition: none; }
   }
   @media (forced-colors: active) {
+    .syn-root .syn-geo-inspector,
+    .syn-root .syn-geo-card-actions :is(a, button) {
+      color: CanvasText; background: Canvas; border-color: CanvasText;
+    }
     .syn-root .syn-geo-viewport { background: Canvas; border-color: CanvasText; }
     .syn-root .syn-geo-sidebar,
     .syn-root .syn-geo-legend,

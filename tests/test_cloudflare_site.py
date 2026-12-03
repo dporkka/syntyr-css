@@ -92,6 +92,9 @@ class CloudflareSiteTests(unittest.TestCase):
                     (page.read_text(encoding="utf-8").replace(
                         '<script src="reference-search.js" defer></script>', '', 1)
                      if page.relative_to(out).as_posix() == "docs/reference.html"
+                     else page.read_text(encoding="utf-8").replace(
+                         '<script type="module" src="geo-basic-editor.mjs"></script>', '', 1)
+                     if page.relative_to(out).as_posix() == "examples/geo-basic-editor.html"
                      else page.read_text(encoding="utf-8")), flags=re.I | re.S
                 ).lower()
                 for page in out.rglob("*.html")
