@@ -1,0 +1,6 @@
+.viz-workbench-preview { min-inline-size:0; margin-block:1rem; border:1px solid var(--syn-frame); border-radius:.5rem; overflow:hidden; }
+.viz-workbench-preview svg { display:block; inline-size:100%; block-size:auto; }
+.viz-workbench-table { max-inline-size:100%; max-block-size:15rem; overflow:auto; margin-block:1rem; }
+.viz-workbench-table table { border-collapse:collapse; inline-size:100%; text-align:start; }
+.viz-workbench-table :is(th,td,caption) { padding:.4rem; text-align:start; overflow-wrap:anywhere; }
+.viz-workbench-table :is(th,td) { border-block-end:1px solid var(--syn-frame); }
