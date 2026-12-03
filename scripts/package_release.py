@@ -86,6 +86,8 @@ FILES = (
     "integrations/dropdown/menu.mjs",
     "integrations/viz/charts.mjs",
     "integrations/viz/charts.d.mts",
+    "integrations/viz/isolation.mjs",
+    "integrations/viz/isolation.d.mts",
 )
 
 

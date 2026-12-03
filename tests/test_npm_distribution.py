@@ -35,6 +35,7 @@ class NpmDistributionContract(unittest.TestCase):
         expected['./shadcn.css'] = './integrations/shadcn/syntyr.tokens.css'
         expected['./headless.css'] = './integrations/headless/interactions.css'
         expected['./htmx.css'] = './integrations/htmx/syntyr.htmx.css'
+        expected['./mermaid-preview'] = {'types': './integrations/viz/isolation.d.mts', 'default': './integrations/viz/isolation.mjs'}
         expected['./charts'] = {'types': './integrations/viz/charts.d.mts', 'default': './integrations/viz/charts.mjs'}
         expected['./menu.mjs'] = './integrations/dropdown/menu.mjs'
         expected['./contract.json'] = './metadata/css-contract.v1.json'
