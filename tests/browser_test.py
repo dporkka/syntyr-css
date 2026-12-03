@@ -108,6 +108,26 @@ class BrowserTests(unittest.TestCase):
                 self.assertGreaterEqual(size['width'], 24)
                 self.assertGreaterEqual(size['height'], 24)
 
+    def test_nav_current_state_ignores_explicit_false(self):
+        """aria-current="false" is the explicit not-current state, not a current one."""
+        core = (ROOT / 'dist/syntyr.core.css').read_text(encoding='utf-8')
+        self.page.set_content(f"""<style>{core}</style>
+          <nav class="syn-root syn-nav" aria-label="Primary">
+            <a id="nav-plain" href="#">Plain</a>
+            <a id="nav-false" href="#" aria-current="false">Not current</a>
+            <a id="nav-empty" href="#" aria-current="">Empty</a>
+            <a id="nav-page" href="#" aria-current="page">Current</a>
+          </nav>""")
+        self.page.mouse.move(1000, 800)
+        colors = {
+            ident: self.page.locator('#' + ident).evaluate(
+                "e => getComputedStyle(e).color")
+            for ident in ('nav-plain', 'nav-false', 'nav-empty', 'nav-page')
+        }
+        self.assertEqual(colors['nav-false'], colors['nav-plain'])
+        self.assertEqual(colors['nav-empty'], colors['nav-plain'])
+        self.assertNotEqual(colors['nav-page'], colors['nav-plain'])
+
     def test_semantic_mode_is_scoped_and_styled(self):
         semantic_button = self.page.locator('#semantic .syn-semantic button')
         self.assertEqual(semantic_button.count(), 1)
