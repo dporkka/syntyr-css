@@ -23,7 +23,7 @@
       <div>
         <p class="syn-eyebrow">DESIGN TOOLS / MOTION</p>
         <h1 class="syn-title">Animation editor</h1>
-        <p class="syn-lede">Choose a CSS or SVG stroke effect, tune its timing, and copy a self-contained HTML/CSS embed. No runtime JavaScript is required in the exported animation.</p>
+        <p class="syn-lede">Choose CSS, SVG stroke or electronic circuit effects, build custom keyframes, and copy a self-contained embed. No runtime JavaScript is required in the exported animation.</p>
         <p class="syn-caption">Source candidate · reduced-motion safe · one-shot by default</p>
       </div>
       <noscript><p>JavaScript is needed only for this editor. <a href="animation.html">Browse the CSS animation examples instead.</a></p></noscript>
@@ -36,6 +36,7 @@
             <label>Delay (ms)<input name="delay" type="number" min="0" max="5000" step="50" value="0"></label>
             <label>Easing<select name="easing"><option>ease-out</option><option>ease</option><option>ease-in</option><option>ease-in-out</option><option>linear</option><option value="cubic-bezier(.22, 1, .36, 1)">Syntyr ease-out</option></select></label>
             <label>Direction<select name="direction"><option>normal</option><option>reverse</option><option>alternate</option><option>alternate-reverse</option></select></label>
+            <label>Trigger<select name="trigger"><option value="load">On load</option><option value="hover">Hover / keyboard focus</option><option value="click">Click / checkbox toggle</option><option value="scroll">Scroll-linked viewport entry</option></select></label>
             <label>Repeat<select name="iterations"><option value="1">Once</option><option value="2">Twice</option><option value="3">3 times</option><option value="5">5 times</option><option value="infinite">Infinite</option></select></label>
           </div>
           <fieldset id="css-options" class="animation-fields">
@@ -45,11 +46,23 @@
             <label>Rotation (deg)<input name="rotation" type="number" min="-720" max="720" step="15" value="360"></label>
           </fieldset>
           <fieldset id="stroke-options" hidden class="animation-fields">
-            <legend>SVG stroke</legend>
+            <legend>SVG stroke and circuit geometry</legend>
+            <label class="animation-wide">Circuit layout<select id="layout"><option value="">Choose a layout…</option><option value="chip">Chip traces</option><option value="bus">Parallel bus</option><option value="branch">Branching circuit</option><option value="mesh">Network mesh</option></select></label>
+            <label>Stagger (ms)<input name="stagger" type="number" min="0" max="2000" step="25" value="0"></label>
+            <label>Track color<input name="trackColor" type="color" value="#64748b"></label>
+            <label class="animation-wide">SVG viewBox<input name="viewBox" value="0 0 100 100"></label>
             <label>Stroke color<input name="color" type="color" value="#2563eb"></label>
             <label>Stroke width<input name="strokeWidth" type="number" min=".5" max="20" step=".5" value="4"></label>
-            <label class="animation-wide">Paste SVG path d (viewBox 0 0 100 100)<textarea name="path" rows="3" maxlength="4000" spellcheck="false">M 12 50 L 38 76 L 88 24</textarea></label>
-            <p class="syn-caption animation-wide">Only path geometry is accepted; scripts and full SVG markup are not imported.</p>
+            <label class="animation-wide">SVG path data (one path per line)<textarea name="path" rows="5" maxlength="16000" spellcheck="false">M 12 50 L 38 76 L 88 24</textarea></label>
+            <label class="animation-wide">Import SVG path geometry<input type="file" id="svg-import" accept=".svg,image/svg+xml"></label>
+            <p class="syn-caption animation-wide">Up to 16 paths; import plain paths and groups without transforms or active markup. Colors are set here; imported styling is discarded.</p>
+            <p id="import-status" class="syn-caption animation-wide" role="status"></p>
+          </fieldset>
+          <fieldset id="keyframe-options" hidden class="syn-stack">
+            <legend>Custom keyframes</legend>
+            <p class="syn-caption">Set 0% and 100% endpoints and intermediate offsets. Frames are sorted by offset when exported.</p>
+            <div id="keyframes" class="syn-stack"></div>
+            <button type="button" id="add-frame" class="syn-button">Add keyframe</button>
           </fieldset>
         </form>
         <div class="syn-stack animation-output">
@@ -69,6 +82,8 @@
               <option value="embed">Standalone HTML + CSS</option>
               <option value="html">HTML only</option>
               <option value="css">CSS only</option>
+              <option value="svg">Standalone animated SVG</option>
+              <option value="react">React JSX</option>
               <option value="syntyr">Syntyr markup (motion.css required)</option>
             </select></label>
             <p class="syn-caption" id="export-help">Paste the whole snippet into an HTML embed. For strict CSP, copy HTML and CSS separately into your own stylesheet.</p>

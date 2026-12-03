@@ -1,42 +1,95 @@
-// Editor-only model. The canonical keyframes live in syntyr.motion.css.
+// Editor-only model. Canonical named keyframes live in syntyr.motion.css.
 export const presets = Object.freeze([
   ...('fade-in fade-out slide-up slide-down slide-left slide-right zoom-in zoom-out pop bounce pulse shake rotate rotate-in flip-in float wiggle heartbeat swing blur-in skew-in expand-in flip-out'.split(' ').map(id => Object.freeze({id, kind:'css'}))),
   ...('stroke-draw stroke-erase stroke-draw-erase stroke-flow stroke-pulse'.split(' ').map(id => Object.freeze({id, kind:'stroke'}))),
+  ...('electron-flow electron-reverse electron-train electron-packet electron-surge electron-scan'.split(' ').map(id => Object.freeze({id, kind:'circuit'}))),
 ]);
 export const defaultPath = 'M 12 50 L 38 76 L 88 24';
+export const layouts = Object.freeze({
+  chip: 'M 5 15 H 25 L 40 30 H 58 L 74 14 H 95\nM 5 38 H 25 L 39 52 H 65 L 80 38 H 95\nM 5 62 H 25 L 40 77 H 58 L 74 62 H 95\nM 5 85 H 18 L 32 71\nM 68 30 L 82 45 H 95',
+  bus: 'M 5 15 H 95\nM 5 35 H 95\nM 5 55 H 95\nM 5 75 H 95\nM 5 95 H 95',
+  branch: 'M 5 50 H 35 L 55 15 H 95\nM 35 50 H 95\nM 35 50 L 55 85 H 95\nM 55 15 V 35 H 80\nM 55 85 V 65 H 80',
+  mesh: 'M 5 15 H 30 L 65 50 H 95\nM 5 85 H 30 L 65 50\nM 5 50 H 35 L 65 15 H 95\nM 35 50 L 65 85 H 95\nM 30 15 V 85',
+});
+export const defaultFrames = Object.freeze([
+  Object.freeze({offset:0,opacity:0,x:0,y:16,scale:.9,rotation:0}),
+  Object.freeze({offset:100,opacity:1,x:0,y:0,scale:1,rotation:0}),
+]);
 const easings = ['ease', 'ease-in', 'ease-out', 'ease-in-out', 'linear', 'cubic-bezier(.22, 1, .36, 1)'];
 const directions = ['normal','reverse','alternate','alternate-reverse'];
-
 function bounded(value, fallback, min, max, label) {
   const n = value === undefined ? fallback : typeof value === 'string' && value.trim() === '' ? NaN : Number(value);
   if (!Number.isFinite(n) || n < min || n > max) throw new TypeError('Invalid ' + label);
   return n;
 }
+export function normalizePaths(path) {
+  if (typeof path !== 'string' || path.length > 16000) throw new TypeError('Invalid SVG path data');
+  const paths = path.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  if (!paths.length || paths.length > 16 || paths.some(s => s.length > 4000 || !/^[Mm][0-9\s.,+\-eEMmLlHhVvCcSsQqTtAaZz]+$/.test(s))) throw new TypeError('Invalid SVG path data (1–16 paths, one per line)');
+  return paths;
+}
+export function normalizeViewBox(value = '0 0 100 100') {
+  if (typeof value !== 'string' || !/^[\d\s.,+\-eE]+$/.test(value)) throw new TypeError('Invalid viewBox');
+  const n = value.trim().split(/[\s,]+/).map(Number);
+  if (n.length !== 4 || n.some(v => !Number.isFinite(v) || Math.abs(v) > 1000000) || n[2] <= 0 || n[3] <= 0) throw new TypeError('Invalid viewBox');
+  return n.join(' ');
+}
+export function normalizeFrames(frames = defaultFrames) {
+  if (!Array.isArray(frames) || frames.length < 2 || frames.length > 12) throw new TypeError('Invalid keyframe count (2–12)');
+  const out = frames.map(f => ({
+    offset:bounded(f.offset, 0, 0, 100, 'keyframe offset'), opacity:bounded(f.opacity, 1, 0, 1, 'opacity'),
+    x:bounded(f.x, 0, -500, 500, 'translate X'), y:bounded(f.y, 0, -500, 500, 'translate Y'),
+    scale:bounded(f.scale, 1, .1, 3, 'scale'), rotation:bounded(f.rotation, 0, -720, 720, 'rotation'),
+  })).sort((a,b)=>a.offset-b.offset);
+  if (out[0].offset !== 0 || out.at(-1).offset !== 100 || new Set(out.map(f=>f.offset)).size !== out.length) throw new TypeError('Invalid keyframes: unique offsets with 0% and 100% required');
+  return out;
+}
 export function normalize(input = {}) {
   const preset = input.preset ?? 'fade-in';
-  const entry = presets.find(p => p.id === preset);
+  const entry = preset === 'custom' ? {kind:'custom'} : presets.find(p => p.id === preset);
   if (!entry) throw new TypeError('Invalid preset');
   const easing = input.easing ?? 'ease-out';
   const direction = input.direction ?? 'normal';
+  const trigger = input.trigger ?? 'load';
   if (!easings.includes(easing)) throw new TypeError('Invalid easing');
   if (!directions.includes(direction)) throw new TypeError('Invalid direction');
+  if (!['load','hover','click','scroll'].includes(trigger)) throw new TypeError('Invalid trigger');
   const iterations = input.iterations === 'infinite' ? 'infinite' : bounded(input.iterations, 1, 1, 20, 'iterations');
   if (iterations !== 'infinite' && !Number.isInteger(iterations)) throw new TypeError('Invalid iterations');
-  const path = input.path ?? defaultPath;
+  const paths = normalizePaths(input.path ?? (entry.kind === 'circuit' ? layouts.chip : defaultPath));
   const color = input.color ?? '#2563eb';
-  if (typeof path !== 'string' || path.length > 4000 || !/^\s*[Mm][0-9\s.,+\-eEMmLlHhVvCcSsQqTtAaZz]+$/.test(path)) throw new TypeError('Invalid SVG path data');
-  if (typeof color !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(color)) throw new TypeError('Invalid color');
+  const trackColor = input.trackColor ?? '#64748b';
+  if (![color,trackColor].every(c => typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c))) throw new TypeError('Invalid color');
   return {
     preset, kind:entry.kind, duration:bounded(input.duration, 800, 50, 10000, 'duration'),
-    delay:bounded(input.delay, 0, 0, 5000, 'delay'), easing, direction, iterations,
+    delay:trigger === 'scroll' ? 0 : bounded(input.delay, 0, 0, 5000, 'delay'), easing, direction, iterations:trigger === 'scroll' ? 1 : iterations, trigger,
     distance:bounded(input.distance, 16, 0, 100, 'distance'),
     scale:bounded(input.scale, .85, .1, 2, 'scale'),
     rotation:bounded(input.rotation, 360, -720, 720, 'rotation'),
-    strokeWidth:bounded(input.strokeWidth, 4, .5, 20, 'stroke width'), path, color,
+    strokeWidth:bounded(input.strokeWidth, 4, .5, 20, 'stroke width'),
+    stagger:trigger === 'scroll' ? 0 : bounded(input.stagger, 0, 0, 2000, 'stagger'),
+    path:paths.join('\n'), paths, color, trackColor, viewBox:normalizeViewBox(input.viewBox),
+    frames:entry.kind === 'custom' ? normalizeFrames(input.frames) : null,
   };
 }
+// Strict geometry-only SVG importer; never insert source XML into the live DOM.
+export function importSVG(source, Parser = globalThis.DOMParser) {
+  if (typeof source !== 'string' || source.length > 65536 || /<!DOCTYPE|<!ENTITY/i.test(source) || !Parser) throw new TypeError('Invalid SVG import');
+  const doc = new Parser().parseFromString(source, 'image/svg+xml');
+  const root = doc.documentElement;
+  if (root.localName !== 'svg' || root.namespaceURI !== 'http://www.w3.org/2000/svg' || doc.querySelector('parsererror')) throw new TypeError('Invalid SVG document');
+  const paths = [];
+  for (const node of [root,...root.querySelectorAll('*')]) {
+    if (!['svg','g','path','title','desc'].includes(node.localName) || node.namespaceURI !== root.namespaceURI || (node !== root && node.localName === 'svg')) throw new TypeError('Unsupported SVG element: ' + node.localName);
+    for (const attr of node.attributes) {
+      if (attr.name === 'xmlns' && node === root) continue;
+      if (attr.namespaceURI || !['viewBox','width','height','d','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-opacity','opacity','pathLength','id','class','role','aria-label','aria-hidden','focusable'].includes(attr.name)) throw new TypeError('Unsupported SVG attribute: ' + attr.name);
+    }
+    if (node.localName === 'path') paths.push((node.getAttribute('d') ?? '').replace(/\s+/g,' ').trim());
+  }
+  return {path:normalizePaths(paths.join('\n')).join('\n'),viewBox:normalizeViewBox(root.getAttribute('viewBox') ?? undefined)};
+}
 function identity(settings) {
-  // Stable settings-derived scope; full preset and settings are used in the hash.
   let a = 2166136261, b = 5381;
   for (const char of JSON.stringify(settings)) {
     const code = char.codePointAt(0);
@@ -45,18 +98,46 @@ function identity(settings) {
   }
   return 'syn-embed-' + (a >>> 0).toString(36) + '-' + (b >>> 0).toString(36);
 }
+function tokens(s, delay) {
+  return '--syn-animation-duration: ' + s.duration + 'ms; --syn-animation-delay: ' + delay + 'ms; --syn-animation-easing: ' + s.easing + '; --syn-animation-iterations: ' + s.iterations + '; --syn-animation-direction: ' + s.direction + '; --syn-animation-distance: ' + s.distance + 'px; --syn-animation-scale: ' + s.scale + '; --syn-animation-rotation: ' + s.rotation + 'deg';
+}
+function jsx(markup) {
+  const attrs = {class:'className', tabindex:'tabIndex','stroke-width':'strokeWidth','stroke-linecap':'strokeLinecap','stroke-linejoin':'strokeLinejoin','stroke-opacity':'strokeOpacity'};
+  return markup.replace(/ (class|tabindex|stroke-width|stroke-linecap|stroke-linejoin|stroke-opacity)=/g, (_,attr)=>' '+attrs[attr]+'=').replace('tabIndex="0"','tabIndex={0}');
+}
 export function buildExport(input, keyframes) {
   const s = normalize(input);
   const name = 'syn-animate-' + s.preset;
+  const custom = s.kind === 'custom';
+  if (custom) keyframes = '@keyframes '+name+' { '+s.frames.map(f=>f.offset+'% { opacity: '+f.opacity+'; translate: '+f.x+'px '+f.y+'px; scale: '+f.scale+'; rotate: '+f.rotation+'deg; }').join(' ')+' }';
   if (typeof keyframes !== 'string' || !keyframes.startsWith('@keyframes ' + name + ' ') || /[<>]/.test(keyframes)) throw new TypeError('Invalid keyframes');
-  const scope = identity(s);
-  const animation = scope + '-motion';
-  const tokens = '--syn-animation-duration: ' + s.duration + 'ms; --syn-animation-delay: ' + s.delay + 'ms; --syn-animation-easing: ' + s.easing + '; --syn-animation-iterations: ' + s.iterations + '; --syn-animation-direction: ' + s.direction + '; --syn-animation-distance: ' + s.distance + 'px; --syn-animation-scale: ' + s.scale + '; --syn-animation-rotation: ' + s.rotation + 'deg';
-  const marker = s.kind === 'stroke'
-    ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="160" height="160" aria-hidden="true" focusable="false"><path CLASS d="' + s.path + '" pathLength="1" fill="none" stroke="' + s.color + '" stroke-width="' + s.strokeWidth + '" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    : '<div CLASS>Animated content</div>';
-  const html = marker.replace('CLASS', 'class="' + scope + '"');
-  const syntyr = '<div class="syn-root">\n  ' + marker.replace('CLASS', 'data-syn-animate="' + s.preset + '" style="' + tokens + '"') + '\n</div>';
-  const css = '@media (prefers-reduced-motion: no-preference) {\n  ' + keyframes.replace('@keyframes ' + name, '@keyframes ' + animation) + '\n  .' + scope + ' {\n    ' + tokens + ';\n    animation: ' + animation + ' ' + s.duration + 'ms ' + s.easing + ' ' + s.delay + 'ms ' + s.iterations + ' ' + s.direction + ';\n  }\n}';
-  return {html, css, embed:'<style>\n' + css + '\n</style>\n' + html, syntyr};
+  const scope = identity(s), animation = scope + '-motion';
+  const isSVG = s.kind === 'stroke' || s.kind === 'circuit';
+  const isCircuit = s.kind === 'circuit';
+  const count = isSVG ? s.paths.length : 1;
+  const hover = s.trigger === 'hover', click = s.trigger === 'click', scroll = s.trigger === 'scroll';
+  const toggle = click ? '<label><input type="checkbox"/> Play animation</label>' : '';
+  const focus = hover ? ' tabindex="0" role="group" aria-label="Animation preview: hover or focus to play"' : '';
+  const svgAttrs = 'xmlns="http://www.w3.org/2000/svg" viewBox="'+s.viewBox+'" width="160" height="160"';
+  const pathAttrs = (path, color, width) => ' d="'+path+'" pathLength="1" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"';
+  const content = (native) => {
+    const marker = i => native ? 'data-syn-animate="'+s.preset+'" style="'+tokens(s,s.delay+i*s.stagger)+'"' : 'class="'+scope+'-p'+i+'"';
+    if (!isSVG) return '<div '+marker(0)+'>Animated content</div>';
+    return s.paths.map((path,i) => (isCircuit ? '<path'+pathAttrs(path,s.trackColor,s.strokeWidth)+' />\n' : '')+
+      '<path '+marker(i)+pathAttrs(path,s.color,isCircuit ? s.strokeWidth*1.5 : s.strokeWidth)+(isCircuit ? ' stroke-opacity="0"' : '')+'/>').join('\n');
+  };
+  const svg = (contents, rootAttrs) => '<svg '+svgAttrs+' '+rootAttrs+'>'+contents+'</svg>';
+  const markup = isSVG && !click ? svg(content(false), 'class="'+scope+'"'+(hover ? focus : ' aria-hidden="true" focusable="false"')) :
+    '<div class="'+scope+'"'+focus+'>'+toggle+(isSVG?svg(content(false),'aria-hidden="true" focusable="false"'):content(false))+'</div>';
+  const nativeContent = isSVG ? svg(content(true), 'aria-hidden="true" focusable="false"') : content(true);
+  const syntyr = custom ? null : '<div class="syn-root"'+(s.trigger !== 'load' ? ' data-syn-animation-trigger="'+s.trigger+'"'+focus : '')+'>\n'+toggle+nativeContent+'\n</div>';
+  const rule = Array.from({length:count},(_,i)=>{
+      const delay = s.delay+i*s.stagger;
+      return '  .'+scope+(hover?':is(:hover, :focus-within)':click?':has(> label > input:checked)':'')+' .'+scope+'-p'+i+' {\n    '+tokens(s,delay)+';\n    animation: '+animation+' '+s.duration+'ms '+s.easing+' '+delay+'ms '+s.iterations+' '+s.direction+';'+
+        (scroll?'\n    animation-timeline: --'+scope+'-view;\n    animation-range: entry 0% cover 50%;\n    animation-duration: auto;':'')+'\n  }';
+    }).join('\n');
+  const scrollRules = '@supports (animation-timeline: view()) and (view-timeline-name: --'+scope+'-view) and (animation-range: entry 0% cover 50%) {\n  .'+scope+' { view-timeline-name: --'+scope+'-view; view-timeline-axis: block; }\n'+rule+'\n  }';
+  const css = '@media (prefers-reduced-motion: no-preference) {\n  '+keyframes.replace('@keyframes '+name,'@keyframes '+animation)+'\n'+(scroll?scrollRules:rule)+'\n}';
+  const embed = '<style>\n'+css+'\n</style>\n'+markup;
+  return {html:markup,css,embed,syntyr,svg:isSVG&&!click?markup.replace('>','>\n<style>\n'+css+'\n</style>\n'):null,react:'<>\n  <style>{'+JSON.stringify(css)+'}</style>\n  '+jsx(markup)+'\n</>'};
 }

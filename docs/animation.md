@@ -576,14 +576,28 @@ until included in a published Syntyr version.
 ## CSS and SVG animation editor
 
 Open the [animation editor](../examples/animation-editor.html) to preview and
-customize all 23 website CSS presets and five SVG stroke presets. Adjust
-duration, delay, easing, repetition and direction; replay, pause or scrub
-the first cycle. Paste SVG path data (not full SVG markup) using a
-`0 0 100 100` viewBox, then set stroke width and color.
+customize 23 website CSS presets, five SVG stroke presets, six electronic
+circuit trace presets, and custom keyframes. Adjust duration, delay, easing,
+repetition, direction, geometry, and stagger. In on-load and click-toggle
+modes, replay, pause or scrub the first cycle across all paths. Hover/focus
+and scroll-linked modes follow their native triggers instead.
 
-Copy standalone HTML + CSS, matching separate HTML/CSS, or Syntyr markup
+Paste up to 16 SVG paths, one per line, or import a geometry-only SVG
+(up to 64 KiB). Import accepts plain SVG path elements and groups, retains
+the viewBox, discards presentation attributes, and rejects transforms,
+scripts, event attributes, external references, and unsupported elements.
+Set stroke width, trace color, and static track color in the editor.
+The default viewBox is 0 0 100 100; adjust it for your own geometry.
+
+The custom keyframe editor supports 2–12 unique offsets, including 0%
+and 100%, with opacity, X/Y translation, scale and rotation. Intermediate
+frames are sorted by offset during export.
+
+Copy standalone HTML + CSS, matching separate HTML/CSS, a standalone SVG,
+a React JSX fragment, or Syntyr markup
 that uses the source-candidate `syntyr.motion.css`. Standalone code needs no
-Syntyr dependency or JavaScript. Use separate CSS for strict content security
+Syntyr dependency or JavaScript. Custom keyframes require standalone CSS;
+the click-toggle trigger requires HTML (not a standalone SVG). Use separate CSS for strict content security
 policies. All exports honor reduced-motion preferences, and the unanimated
 state is visible. Infinite repeats are opt-in; use them only for decorative
 content and provide pause controls in your own application when needed.
@@ -603,3 +617,44 @@ not new presets for the optional JavaScript helper.
     style="--syn-animation-duration: 900ms"/>
 </svg>
 ```
+
+## Electronic circuit traces
+
+The editor includes chip traces, parallel bus, branching circuit and network
+mesh layouts, each with multiple paths. Circuit effects animate a separate
+highlight path over a solid static track. The effect represents a decorative
+signal or charge packet, not a physical simulation of electron movement.
+Use a linear easing and an explicit repeat count or loop for continuous flow.
+
+| Preset | Visual effect |
+|---|---|
+| electron-flow | Single forward charge packet |
+| electron-reverse | Reverse-direction charge packet |
+| electron-train | Repeating train of short pulses |
+| electron-packet | Paired short and long data pulses |
+| electron-surge | Expanding and fading burst |
+| electron-scan | Back-and-forth scanning pulse |
+
+Use a normalized pathLength="1" on the animated overlay and retain an
+ordinary static SVG path beneath it. The animated overlay has a baseline
+stroke-opacity="0", so reduced-motion users and unsupported browsers see
+only the static circuit. Avoid essential information encoded solely in motion.
+
+### Native triggers
+
+| Trigger | Behavior |
+|---|---|
+| On load | Timed animation; delay, stagger and repeats are available |
+| Hover / focus | Timed animation while the wrapper is hovered or focused |
+| Click / checkbox | Accessible native checkbox toggles animation; no script |
+| Scroll-linked viewport entry | A named CSS view timeline drives animation from entry to cover 50% |
+
+The latter three triggers are opt-in wrapper attributes in Syntyr markup:
+`data-syn-animation-trigger="hover"`, `"click"` and `"scroll"`.
+The click wrapper contains a direct label with its checkbox. Scroll motion
+is feature-detected and has no time-based delay, repeat or stagger; browsers
+without scroll-timeline support retain a visible static state. Scroll-linked
+entry is not a one-shot JavaScript viewport observer.
+
+Standalone exports use isolated, settings-derived selectors and keyframes.
+No editor script, CDN or CSS framework is required for playback.

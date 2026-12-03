@@ -20,13 +20,17 @@ def main():
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(url)
             page.locator("#editor").wait_for(state="visible")
-            assert page.locator("select[name=preset] option").count() == 28
+            assert page.locator("select[name=preset] option").count() == 35
             assert page.locator("#code").input_value(), page.locator("#editor-error").inner_text()
             for preset in page.locator("select[name=preset] option").evaluate_all("nodes => nodes.map(n => n.value)"):
                 page.locator("select[name=preset]").select_option(preset)
-                assert page.locator("#preview [data-syn-animate]").evaluate("n => getComputedStyle(n).animationName") == "syn-animate-" + preset, preset
+                if preset == "custom":
+                    assert page.locator("#preview .animation-sample").evaluate("n => getComputedStyle(n).animationName").startswith("syn-embed-")
+                else:
+                    assert page.locator("#preview [data-syn-animate]").first.evaluate("n => getComputedStyle(n).animationName") == "syn-animate-" + preset, preset
                 assert page.locator("#code").input_value(), preset
             page.locator("select[name=preset]").select_option("stroke-draw")
+            page.locator("input[name=stagger]").fill("0")
             page.locator("input[name=duration]").fill("2000")
             page.locator("textarea[name=path]").fill("M 10 10 L 90 90")
             page.locator("#seek").evaluate("n => { n.value = 50; n.dispatchEvent(new Event('input', {bubbles:true})); }")
@@ -49,13 +53,95 @@ def main():
             assert page.locator("#copy").is_disabled()
             assert not page.locator("#preview path").count()
             page.locator("textarea[name=path]").fill("M 10 10 L 90 90")
+            # Exercise the actual circuit workflow and multi-path preview.
+            page.locator("select[name=preset]").select_option("electron-flow")
+            page.locator("#layout").select_option("chip")
+            page.locator("input[name=stagger]").fill("125")
+            page.locator("select[name=easing]").select_option("linear")
+            page.locator("select[name=iterations]").select_option("infinite")
+            traces = page.locator("#preview [data-syn-animate]")
+            assert traces.count() == 5
+            assert page.locator("#preview path").count() == 10
+            assert traces.evaluate_all("nodes => nodes.map(n => getComputedStyle(n).animationDelay)") == ["0s", "0.125s", "0.25s", "0.375s", "0.5s"]
+            page.locator("#seek").evaluate("n => { n.value = 50; n.dispatchEvent(new Event('input', {bubbles:true})); }")
+            assert traces.evaluate_all("nodes => nodes.map(n=>n.getAnimations()[0].playState)") == ["paused"]*5
+            assert traces.evaluate_all("nodes => nodes.map(n=>n.getAnimations()[0].currentTime)") == [1250]*5
+            assert float(traces.first.evaluate("n => parseFloat(getComputedStyle(n).strokeDashoffset)")) < 0
+            page.locator("#format").select_option("svg")
+            svg = page.locator("#code").input_value()
+            assert svg.startswith("<svg") and "<style>" in svg
+            standalone.set_content(svg)
+            standalone.emulate_media(reduced_motion="no-preference")
+            assert standalone.locator("path[stroke-opacity='0']").first.evaluate("n => getComputedStyle(n).animationName").startswith("syn-embed-")
+            standalone.emulate_media(reduced_motion="reduce")
+            assert standalone.locator("path[stroke-opacity='0']").first.evaluate("n => getComputedStyle(n).strokeOpacity") == "0"
+            assert standalone.locator("path:not([stroke-opacity])").first.evaluate("n => getComputedStyle(n).strokeOpacity") == "1"
+            # Import only geometry, retain viewBox, reject executable or transformed content.
+            page.locator("#svg-import").set_input_files({"name":"safe.svg","mimeType":"image/svg+xml","buffer":b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><g><path d="M 1 2 L 3 4"/><path d="M 10 20 H 90"/></g></svg>'})
+            page.wait_for_function("document.getElementById('import-status').textContent === 'Imported path geometry.'")
+            assert page.locator("input[name=viewBox]").input_value() == "0 0 200 100"
+            assert page.locator("#preview [data-syn-animate]").count() == 2
+            page.locator("#svg-import").set_input_files({"name":"unsafe.svg","mimeType":"image/svg+xml","buffer":b'<svg xmlns="http://www.w3.org/2000/svg"><path onload="alert(1)" d="M 1 2 L 3 4"/></svg>'})
+            page.wait_for_function("document.getElementById('import-status').textContent.includes('Unsupported SVG attribute')")
+            assert page.locator("#preview [data-syn-animate]").count() == 2
+            # Custom keyframes and hover/focus export.
+            page.locator("select[name=preset]").select_option("custom")
+            page.locator("#add-frame").click()
+            assert page.locator("#keyframes fieldset").count() == 3
+            page.locator("#format").select_option("css")
+            assert "50%" in page.locator("#code").input_value()
+            page.locator("#format").select_option("react")
+            assert "className=" in page.locator("#code").input_value()
+            page.locator("select[name=trigger]").select_option("hover")
+            page.locator("#format").select_option("embed")
+            standalone.set_content(page.locator("#code").input_value())
+            standalone.emulate_media(reduced_motion="no-preference")
+            item = standalone.locator("[class*='-p0']")
+            assert item.evaluate("n => getComputedStyle(n).animationName") == "none"
+            standalone.locator("[tabindex='0']").focus()
+            assert item.evaluate("n => getComputedStyle(n).animationName").startswith("syn-embed-")
+            page.locator("select[name=trigger]").select_option("click")
+            assert page.locator("#preview input[type=checkbox]").count() == 1
+            assert page.locator("#preview .animation-sample").evaluate("n => getComputedStyle(n).animationName") == "none"
+            page.locator("#preview input[type=checkbox]").check()
+            assert page.locator("#preview .animation-sample").evaluate("n => getComputedStyle(n).animationName").startswith("syn-embed-")
+            standalone.set_content(page.locator("#code").input_value())
+            toggle = standalone.locator("input[type=checkbox]")
+            assert standalone.locator("[class*='-p0']").evaluate("n => getComputedStyle(n).animationName") == "none"
+            toggle.focus()
+            toggle.press("Space")
+            assert standalone.locator("[class*='-p0']").evaluate("n => getComputedStyle(n).animationName").startswith("syn-embed-")
+            toggle.press("Space")
+            assert standalone.locator("[class*='-p0']").evaluate("n => getComputedStyle(n).animationName") == "none"
+            page.locator("select[name=preset]").select_option("electron-flow")
+            page.locator("select[name=trigger]").select_option("scroll")
+            assert page.locator("input[name=duration]").is_disabled()
+            assert page.locator("#seek").is_disabled()
+            assert page.locator("#preview [data-syn-animate]").first.evaluate("n => getComputedStyle(n).animationTimeline") == "--syn-animation-view"
+            standalone.set_content('<div style="height:1000px"></div>'+page.locator("#code").input_value()+'<div style="height:1000px"></div>')
+            assert standalone.locator("path[stroke-opacity='0']").first.evaluate("n => getComputedStyle(n).animationTimeline").startswith("--syn-embed-")
+            animated_path = standalone.locator("path[stroke-opacity='0']").first
+            standalone.evaluate("window.scrollTo(0, 300)")
+            standalone.wait_for_function("document.querySelector('path[stroke-opacity]').getAnimations()[0]?.currentTime != null")
+            before = animated_path.evaluate("n => n.getAnimations()[0].currentTime.value")
+            standalone.evaluate("window.scrollTo(0, 600)")
+            standalone.wait_for_function("(v) => document.querySelector('path[stroke-opacity]').getAnimations()[0]?.currentTime?.value !== v", arg=before)
+            after = animated_path.evaluate("n => n.getAnimations()[0].currentTime.value")
+            assert after > before, (before, after)
+            page.locator("select[name=preset]").select_option("custom")
+            page.locator("select[name=trigger]").select_option("load")
+            page.locator("#keyframes button").last.click()
+            assert page.locator("#keyframes fieldset").count() == 2
+            page.locator("select[name=trigger]").select_option("load")
+            page.locator("select[name=preset]").select_option("stroke-draw")
+            page.locator("textarea[name=path]").fill("M 10 10 L 90 90")
             page.emulate_media(reduced_motion="reduce")
             page.wait_for_function("document.getElementById('seek').disabled")
             assert page.locator("#preview path").evaluate("n => getComputedStyle(n).animationName") == "none"
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
             assert not errors, errors
             browser.close()
-            print("PASS: 28 presets, SVG stroke seek, clipboard, standalone export, unsafe input, reduced motion and mobile reflow")
+            print("PASS: 34 presets + custom keyframes, circuit sequencing, SVG import/export, React, hover/focus, click and scroll triggers, clipboard, reduced motion and mobile reflow")
     finally:
         server.shutdown()
 

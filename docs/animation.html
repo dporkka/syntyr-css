@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="7c0f8117e87f537642a06fdabd1e428dcaaa476347989d424bbafa0a73a34054">
+  <meta name="syntyr-source-sha256" content="54062f532570725727317ea09019fb76ac785f258100e9936285357d11869b10">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -683,13 +683,25 @@ splitting, or component variants. They are <strong>alpha.5 source-candidate APIs
 until included in a published Syntyr version.</p>
 <h2 id="css-and-svg-animation-editor">CSS and SVG animation editor</h2>
 <p>Open the <a href="../examples/animation-editor.html">animation editor</a> to preview and
-customize all 23 website CSS presets and five SVG stroke presets. Adjust
-duration, delay, easing, repetition and direction; replay, pause or scrub
-the first cycle. Paste SVG path data (not full SVG markup) using a
-<code>0 0 100 100</code> viewBox, then set stroke width and color.</p>
-<p>Copy standalone HTML + CSS, matching separate HTML/CSS, or Syntyr markup
+customize 23 website CSS presets, five SVG stroke presets, six electronic
+circuit trace presets, and custom keyframes. Adjust duration, delay, easing,
+repetition, direction, geometry, and stagger. In on-load and click-toggle
+modes, replay, pause or scrub the first cycle across all paths. Hover/focus
+and scroll-linked modes follow their native triggers instead.</p>
+<p>Paste up to 16 SVG paths, one per line, or import a geometry-only SVG
+(up to 64 KiB). Import accepts plain SVG path elements and groups, retains
+the viewBox, discards presentation attributes, and rejects transforms,
+scripts, event attributes, external references, and unsupported elements.
+Set stroke width, trace color, and static track color in the editor.
+The default viewBox is 0 0 100 100; adjust it for your own geometry.</p>
+<p>The custom keyframe editor supports 2–12 unique offsets, including 0%
+and 100%, with opacity, X/Y translation, scale and rotation. Intermediate
+frames are sorted by offset during export.</p>
+<p>Copy standalone HTML + CSS, matching separate HTML/CSS, a standalone SVG,
+a React JSX fragment, or Syntyr markup
 that uses the source-candidate <code>syntyr.motion.css</code>. Standalone code needs no
-Syntyr dependency or JavaScript. Use separate CSS for strict content security
+Syntyr dependency or JavaScript. Custom keyframes require standalone CSS;
+the click-toggle trigger requires HTML (not a standalone SVG). Use separate CSS for strict content security
 policies. All exports honor reduced-motion preferences, and the unanimated
 state is visible. Infinite repeats are opt-in; use them only for decorative
 content and provide pause controls in your own application when needed.</p>
@@ -706,6 +718,85 @@ not new presets for the optional JavaScript helper.</p>
     style=&quot;--syn-animation-duration: 900ms&quot;/&gt;
 &lt;/svg&gt;
 </code></pre>
+<h2 id="electronic-circuit-traces">Electronic circuit traces</h2>
+<p>The editor includes chip traces, parallel bus, branching circuit and network
+mesh layouts, each with multiple paths. Circuit effects animate a separate
+highlight path over a solid static track. The effect represents a decorative
+signal or charge packet, not a physical simulation of electron movement.
+Use a linear easing and an explicit repeat count or loop for continuous flow.</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Visual effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>electron-flow</td>
+<td>Single forward charge packet</td>
+</tr>
+<tr>
+<td>electron-reverse</td>
+<td>Reverse-direction charge packet</td>
+</tr>
+<tr>
+<td>electron-train</td>
+<td>Repeating train of short pulses</td>
+</tr>
+<tr>
+<td>electron-packet</td>
+<td>Paired short and long data pulses</td>
+</tr>
+<tr>
+<td>electron-surge</td>
+<td>Expanding and fading burst</td>
+</tr>
+<tr>
+<td>electron-scan</td>
+<td>Back-and-forth scanning pulse</td>
+</tr>
+</tbody>
+</table>
+<p>Use a normalized pathLength=&quot;1&quot; on the animated overlay and retain an
+ordinary static SVG path beneath it. The animated overlay has a baseline
+stroke-opacity=&quot;0&quot;, so reduced-motion users and unsupported browsers see
+only the static circuit. Avoid essential information encoded solely in motion.</p>
+<h3 id="native-triggers">Native triggers</h3>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On load</td>
+<td>Timed animation; delay, stagger and repeats are available</td>
+</tr>
+<tr>
+<td>Hover / focus</td>
+<td>Timed animation while the wrapper is hovered or focused</td>
+</tr>
+<tr>
+<td>Click / checkbox</td>
+<td>Accessible native checkbox toggles animation; no script</td>
+</tr>
+<tr>
+<td>Scroll-linked viewport entry</td>
+<td>A named CSS view timeline drives animation from entry to cover 50%</td>
+</tr>
+</tbody>
+</table>
+<p>The latter three triggers are opt-in wrapper attributes in Syntyr markup:
+<code>data-syn-animation-trigger=&quot;hover&quot;</code>, <code>&quot;click&quot;</code> and <code>&quot;scroll&quot;</code>.
+The click wrapper contains a direct label with its checkbox. Scroll motion
+is feature-detected and has no time-based delay, repeat or stagger; browsers
+without scroll-timeline support retain a visible static state. Scroll-linked
+entry is not a one-shot JavaScript viewport observer.</p>
+<p>Standalone exports use isolated, settings-derived selectors and keyframes.
+No editor script, CDN or CSS framework is required for playback.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -727,6 +818,8 @@ not new presets for the optional JavaScript helper.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#animated-gradient-wash-composable-css">Animated gradient wash (composable CSS)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#text-accents-no-splitting-or-javascript">Text accents (no splitting or JavaScript)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#css-and-svg-animation-editor">CSS and SVG animation editor</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#electronic-circuit-traces">Electronic circuit traces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-triggers">Native triggers</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -749,6 +842,8 @@ not new presets for the optional JavaScript helper.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#animated-gradient-wash-composable-css">Animated gradient wash (composable CSS)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#text-accents-no-splitting-or-javascript">Text accents (no splitting or JavaScript)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#css-and-svg-animation-editor">CSS and SVG animation editor</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#electronic-circuit-traces">Electronic circuit traces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-triggers">Native triggers</a>
             </nav>
           </details>
         </aside>
