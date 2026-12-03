@@ -165,3 +165,57 @@ not impose arbitrary CSS size budgets. Use the library's existing deterministic
 build and performance tests and measure real browser behavior.
 
 Try the [seven-theme static Viz gallery](../examples/viz.html).
+
+## Optional chart and Mermaid adapter (unreleased)
+
+For applications that want a renderer rather than CSS hooks alone, the
+candidate adds the separately imported `@syntyr/css/charts` ESM module.
+It does not change core or Viz CSS and has no mandatory dependencies.
+
+```js
+import { renderChart, diagramExamples, renderMermaid } from '@syntyr/css/charts';
+
+const svg = renderChart({
+  type: 'bar',
+  title: 'Monthly revenue',
+  data: [{ label: 'Jan', value: 12 }, { label: 'Feb', value: 30 }]
+});
+// Server-render into a themed figure, or save as an SVG file.
+```
+
+Supported numeric charts: vertical and horizontal bars, line, area,
+scatter (optional numeric x coordinates for every point), and donut.
+The bounded input is 1–100 points; values must be finite numbers, and
+donuts require nonnegative values with a positive total. The SVG contains
+a title and complete textual data description. For dense charts, provide
+a visible table or legend with full labels. The renderer has no tooltip,
+zoom, or multi-series interaction; use an optional application engine
+such as ECharts for those needs.
+
+Mermaid is installed and pinned by the consuming application, not Syntyr.
+Supply an isolated Mermaid engine instance and six-digit hexadecimal colors
+resolved from your Syntyr theme. The adapter serializes calls to that
+instance, disables click bindings, rejects source configuration blocks, and
+returns SVG without mounting it.
+
+```js
+import mermaid from 'mermaid';
+const svg = await renderMermaid(mermaid, 'release-plan', diagramExamples.gantt,
+  { surface: '#ffffff', text: '#171717', accent: '#3261b8', border: '#767676' });
+```
+
+Ten examples are included: flowchart, sequence, state, class, ER, Gantt,
+journey, mindmap, pie and timeline. This API is for trusted, application-owned
+diagram source only. Strict Mermaid configuration is not a complete security
+boundary for arbitrary untrusted input. Do not inject returned SVG from
+untrusted source into the parent document. An untrusted editor needs an
+isolated origin, restrictive CSP, resource limits and audited sanitization.
+Use the same adapter exclusively for the supplied Mermaid instance; other
+direct calls can change its global configuration.
+
+The adapter is opt-in and is not part of the currently published immutable
+alpha.4 release.
+
+### Free browser workbench (unreleased)
+
+The [chart and diagram workbench](../tools/viz-workbench.html) imports bounded CSV or JSON locally, previews the six SVG types in a system/light/dark palette, and copies or downloads portable SVG or HTML with a data table. Mermaid source templates are editable and copyable; arbitrary Mermaid source is not executed in this public tool. No paid entitlement, backend or remote chart data is required.

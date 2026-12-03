@@ -389,6 +389,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         ROOT / "integrations/radix/states.css",
         ROOT / "integrations/headless/interactions.css",
         ROOT / "integrations/htmx/syntyr.htmx.css",
+        ROOT / "integrations/viz/charts.mjs",
         ROOT / "examples/ansi_cli.py",
         ROOT / "examples/animation-demo.mjs",
         ROOT / "examples/copy-demo.mjs",
@@ -430,6 +431,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         "css-clamp-generator.html", "responsive-design-tester.html",
         "site.css", "logic.mjs", "site.mjs",
         "ascii-playground.html", "ascii-playground.css", "ascii-playground.mjs", "ascii-logic.mjs",
+        "viz-workbench.html", "viz-workbench.css", "viz-workbench.mjs", "viz-workbench-model.mjs",
     )
     paths.extend(ROOT / "tools" / name for name in public_tools)
     # Self-hosted, exact-version HTMX; docs-only, excluded from npm and core bundles.
