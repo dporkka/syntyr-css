@@ -31,6 +31,8 @@ def expected_files(root: Path) -> dict[str, Path]:
         "integrations/headless/interactions.css",
         "integrations/htmx/syntyr.htmx.css",
         "integrations/dropdown/menu.mjs",
+        "integrations/viz/charts.mjs",
+        "integrations/viz/charts.d.mts",
         "metadata/css-contract.v1.json",
         "metadata/component-gallery.v1.json",
         # Opt-in companions are explicitly exported but never required by CSS.
