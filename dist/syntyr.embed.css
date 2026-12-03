@@ -262,6 +262,64 @@
   }
 
 
+  :where(.syn-root[data-syn-theme="paper"], .syn-root [data-syn-theme="paper"]) {
+    color-scheme: light;
+    --syn-bg: #faf8f4;
+    --syn-surface: #ffffff;
+    --syn-surface-hi: #f0ede6;
+    --syn-text: #292722;
+    --syn-muted: #59564f;
+    --syn-accent: #3d3932;
+    --syn-accent-2: #68533c;
+    --syn-on-accent: #ffffff;
+    --syn-frame: #827c70;
+    --syn-frame-strong: #645f55;
+    --syn-danger: #a32b36;
+    --syn-success: #236044;
+    --syn-warning: #835015;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
+    --syn-radius: .25rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="graphite"], .syn-root [data-syn-theme="graphite"]) {
+    color-scheme: dark;
+    --syn-bg: #141516;
+    --syn-surface: #1c1e20;
+    --syn-surface-hi: #272a2d;
+    --syn-text: #f0f1f2;
+    --syn-muted: #b6bac0;
+    --syn-accent: #c7d0db;
+    --syn-accent-2: #9fb4cc;
+    --syn-on-accent: #181a1c;
+    --syn-frame: #6b7179;
+    --syn-frame-strong: #949ca5;
+    --syn-danger: #ffa9a9;
+    --syn-success: #9ce0b7;
+    --syn-warning: #f2cb86;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
+    --syn-radius: .5rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="sage"], .syn-root [data-syn-theme="sage"]) {
+    color-scheme: light;
+    --syn-bg: #f3f6f2;
+    --syn-surface: #ffffff;
+    --syn-surface-hi: #e7eee6;
+    --syn-text: #203129;
+    --syn-muted: #4c6153;
+    --syn-accent: #315e46;
+    --syn-accent-2: #526c60;
+    --syn-on-accent: #ffffff;
+    --syn-frame: #73877a;
+    --syn-frame-strong: #51695a;
+    --syn-danger: #a32d3b;
+    --syn-success: #22603c;
+    --syn-warning: #80510d;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
+    --syn-radius: .625rem;
+    --syn-cut: 0;
+  }
+
   /* Opt-in system palette: Studio in light mode, Grid in dark mode.
      Engines without light-dark() fall back to the neutral Studio palette. */
   @supports (color: light-dark(white, black)) {

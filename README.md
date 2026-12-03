@@ -65,7 +65,7 @@ stylesheets.
 - **0 JavaScript / 0 runtime dependencies / 0 network assets.** Works with server-rendered HTML, React, HTMX, Go templates, Astro, and other HTML renderers.
 - **Compositional layouts:** native container-query responsive telemetry, empty states and pricing layouts. State styles use ARIA when semantic and data attributes otherwise.
 - **Modern, plain CSS.** Native HTML primitives, cascade layers, color-mix, responsive Grid, accessible contrast targets and scoped theme tokens.
-- **Neutral Studio palette by default:** opt into Grid, Noir, Industrial, Terminal, Corporate, or Minimal with `data-syn-theme`. Seven palettes are in the unreleased alpha.5 candidate; published alpha.4 provides Grid, Noir, and Studio.
+- **Neutral Studio palette by default:** opt into Grid, Noir, Industrial, Terminal, Corporate, Minimal, Paper, Graphite, or Sage with `data-syn-theme`. Ten palettes are in the unreleased alpha.5 candidate; published alpha.4 provides Grid, Noir, and Studio.
 - **Quiet component surfaces by default:** use `.syn-surface--accent` from optional recipes and `.syn-badge--accent` for deliberate visual emphasis.
 - **Independent visual intensity:** optional `data-syn-intensity="quiet|standard|cinematic"` controls decorative effects without changing the theme, component semantics or runtime JavaScript contract.
 - **Two modes:** explicit component classes, and a Pico-like *optional* `.syn-semantic` mode.
@@ -86,7 +86,7 @@ The same CSS foundations support professional, restrained interfaces and optiona
 | [![Light Studio dashboard with KPI cards](assets/readme/flagship-studio.png)](https://syntyr-css.pages.dev/examples/flagship-studio.html) | [![Dark Noir editorial landing page with amber typography](assets/readme/flagship-noir.png)](https://syntyr-css.pages.dev/examples/flagship-noir.html) |
 | [Live demo](https://syntyr-css.pages.dev/examples/flagship-studio.html) · [Source](examples/flagship-studio.html) | [Live demo](https://syntyr-css.pages.dev/examples/flagship-noir.html) · [Source](examples/flagship-noir.html) |
 
-[Compare all seven candidate themes](https://syntyr-css.pages.dev/examples/themes.html) · [Browse component catalog](https://syntyr-css.pages.dev/docs/catalog.html) · [Explore the Grid flagship](https://syntyr-css.pages.dev/examples/flagship-grid.html) · [Visual composition guide](docs/visual-composition.md)
+[Compare all ten candidate themes](https://syntyr-css.pages.dev/examples/themes.html) · [Browse component catalog](https://syntyr-css.pages.dev/docs/catalog.html) · [Explore the Grid flagship](https://syntyr-css.pages.dev/examples/flagship-grid.html) · [Visual composition guide](docs/visual-composition.md)
 
 ## Find your next step
 
@@ -204,7 +204,7 @@ Browse the curated entry points above, or expand the full reference index below.
 - [Preliminary SYNTYR brand-risk review (NOT clearance)](business/syntyr-trademark-screen.md)
 - [Design-partner interview pilot (not yet recruited)](business/design-partner-pilot.md)
 - [Free original Noir resource archive demo](examples/resources.html)
-- [Seven-theme comparison gallery (unreleased)](examples/themes.html)
+- [Ten-theme comparison gallery (unreleased)](examples/themes.html)
 - [Design-system states and typography example](examples/design-states.html): semantic tokens, accessible control states, nested themes and compact density
 - [Minimalist patterns demo (system palette, fluid type, intrinsic layouts and classless form)](examples/minimalist-patterns.html)
 - [Single-file, Pico-style semantic starter (unreleased alpha.5)](examples/semantic-starter.html)

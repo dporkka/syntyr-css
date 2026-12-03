@@ -5,7 +5,7 @@ export const FIELD_TYPES = Object.freeze([
   "textarea", "select", "radio", "checkbox", "file"
 ]);
 export const FORM_THEMES = Object.freeze([
-  "studio", "grid", "noir", "industrial", "terminal", "corporate", "minimal"
+  "studio", "grid", "noir", "industrial", "terminal", "corporate", "minimal", "paper", "graphite", "sage"
 ]);
 export const FORM_TEMPLATES = Object.freeze(["contact", "feedback", "newsletter", "blank"]);
 

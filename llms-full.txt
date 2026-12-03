@@ -26,7 +26,7 @@ Use this guide when creating an application **with** Syntyr. To modify Syntyr it
 | Version | Status | Themes | Notes |
 | --- | --- | --- | --- |
 | `0.3.0-alpha.4` | Published immutable release | `grid`, `noir`, `studio` | Safe to pin for examples below |
-| `0.3.0-alpha.5` | Unreleased source candidate | Seven themes including `industrial`, `terminal`, `corporate`, `minimal` | Do not cite as a downloadable tagged release |
+| `0.3.0-alpha.5` | Unreleased source candidate | Ten themes including `industrial`, `terminal`, `corporate`, `minimal`, `paper`, `graphite`, `sage` | Do not cite as a downloadable tagged release |
 
 For a production application, copy a tagged CSS release to your own origin and pin its version. The CDN URL below is suitable for an initial prototype:
 
@@ -4522,7 +4522,7 @@ python3 -m unittest discover -s tests -p test_mobile_adapters.py -v
 
 The generated files are:
 
-- `metadata/mobile/syntyr.tokens.json`: all seven named Syntyr palettes,
+- `metadata/mobile/syntyr.tokens.json`: all ten named Syntyr palettes,
   with 13 literal SRGB color roles each, per-palette `radius`/`cut`,
   shared spacing `1–5`, font sizes `xs/sm/base`, and control height.
 - `integrations/react-native/tokens.ts`: the **same values** as a standalone
@@ -5316,6 +5316,9 @@ The published alpha.4 tag offers Grid, Noir and Studio. This candidate adds Indu
 - `data-syn-theme="terminal"`
 - `data-syn-theme="corporate"`
 - `data-syn-theme="minimal"`
+- `data-syn-theme="paper"` — warm editorial neutrals, understated controls.
+- `data-syn-theme="graphite"` — neutral dark surfaces and restrained cool accents.
+- `data-syn-theme="sage"` — soft green-gray surfaces and accessible forest accents.
 
 To use finite opt-in layout utilities, load `syntyr.utilities.css` after `syntyr.core.css` (or use the all bundle). Utilities include `.syn-u-flex`, `.syn-u-grid`, `.syn-u-between`, spacing helpers and a visually hidden helper. No compiler or runtime JavaScript is required.
 
