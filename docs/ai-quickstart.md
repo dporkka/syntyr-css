@@ -7,7 +7,7 @@ Use this guide when creating an application **with** Syntyr. To modify Syntyr it
 | Version | Status | Themes | Notes |
 | --- | --- | --- | --- |
 | `0.3.0-alpha.4` | Published immutable release | `grid`, `noir`, `studio` | Safe to pin for examples below |
-| `0.3.0-alpha.5` | Unreleased source candidate | Ten themes including `industrial`, `terminal`, `corporate`, `minimal`, `paper`, `graphite`, `sage` | Do not cite as a downloadable tagged release |
+| `0.3.0-alpha.5` | Unreleased source candidate | Fifteen themes including `industrial`, `terminal`, `corporate`, `minimal`, `paper`, `graphite`, `sage` | Do not cite as a downloadable tagged release |
 
 For a production application, copy a tagged CSS release to your own origin and pin its version. The CDN URL below is suitable for an initial prototype:
 

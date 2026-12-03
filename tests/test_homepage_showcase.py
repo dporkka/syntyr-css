@@ -60,7 +60,7 @@ class HomeShowcaseContract(unittest.TestCase):
         self.assertIn("alpha.5", self.html)
         self.assertIn("unreleased", self.html.lower())
         self.assertIn("alpha.4", self.html)
-        self.assertIn("ten palettes", self.html.lower())
+        self.assertIn("fifteen palettes", self.html.lower())
         self.assertIn("no live data", self.html.lower())
         self.assertIn("MIT", self.html)
         self.assertNotIn("no dependencies, ever", self.html.lower())

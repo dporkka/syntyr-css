@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Customize Syntyr CSS themes and design tokens for SaaS dashboards, accessible business applications, and futuristic interfaces.">
-  <meta name="syntyr-source-sha256" content="04a43f1df6ec24bc20102dc3644e4a2fd17ab843cd91521cbce4b7a8932e482f">
+  <meta name="syntyr-source-sha256" content="08146ddf6af67ee27532f14716e2bb65e5a665ad4b77318cfb0c7f466353a409">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr theme customization — copy, override, ship — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/theme-customization">
@@ -278,7 +278,7 @@ high-contrast/forced-colors, and relevant screen readers in the target app.</p>
 <p><strong>No runtime JavaScript is required for styling.</strong> Search, authentication,
 live data, and server-side form handling are intentionally application
 responsibilities; optional advanced widgets are outside the CSS core.</p>
-<h2 id="ten-theme-palettes-unreleased-alpha5-candidate">Ten theme palettes (unreleased alpha.5 candidate)</h2>
+<h2 id="fifteen-theme-palettes-unreleased-alpha5-candidate">Fifteen theme palettes (unreleased alpha.5 candidate)</h2>
 <p>The published alpha.4 tag offers Grid, Noir and Studio. This candidate adds Industrial, Terminal, Corporate and Minimal. Use the same HTML and change only the theme attribute:</p>
 <ul>
 <li><code>data-syn-theme=&quot;grid&quot;</code></li>
@@ -291,6 +291,11 @@ responsibilities; optional advanced widgets are outside the CSS core.</p>
 <li><code>data-syn-theme=&quot;paper&quot;</code> — warm editorial neutrals, understated controls.</li>
 <li><code>data-syn-theme=&quot;graphite&quot;</code> — neutral dark surfaces and restrained cool accents.</li>
 <li><code>data-syn-theme=&quot;sage&quot;</code> — soft green-gray surfaces and accessible forest accents.</li>
+<li><code>data-syn-theme=&quot;carbon&quot;</code> — cool charcoal with blue accents.</li>
+<li><code>data-syn-theme=&quot;midnight&quot;</code> — deep navy.</li>
+<li><code>data-syn-theme=&quot;dim&quot;</code> — soft elevated charcoal.</li>
+<li><code>data-syn-theme=&quot;obsidian&quot;</code> — near-black surfaces.</li>
+<li><code>data-syn-theme=&quot;amethyst&quot;</code> — muted violet surfaces.</li>
 </ul>
 <p>To use finite opt-in layout utilities, load <code>syntyr.utilities.css</code> after <code>syntyr.core.css</code> (or use the all bundle). Utilities include <code>.syn-u-flex</code>, <code>.syn-u-grid</code>, <code>.syn-u-between</code>, spacing helpers and a visually hidden helper. No compiler or runtime JavaScript is required.</p>
 <h2 id="system-palette-no-javascript-experimental">System palette, no JavaScript (experimental)</h2>
@@ -432,7 +437,7 @@ invalid fields, provide an error message and connect it with
 management, popover activation or announcements, and accessibility requires
 manual keyboard, zoom, forced-colors and assistive-technology testing.</p>
 <h2 id="experimental-opt-in-oklch-mixing">Experimental opt-in OKLCH mixing</h2>
-<p>Syntyr's ten palette primitives and text/foreground contrast pairs remain
+<p>Syntyr's fifteen palette primitives and text/foreground contrast pairs remain
 unchanged. To compare perceptual color mixing on an individual theme region,
 opt in to <code>data-syn-color-space=&quot;oklch&quot;</code>:</p>
 <pre tabindex="0"><code class="language-html">&lt;section class=&quot;syn-root&quot; data-syn-theme=&quot;studio&quot;
@@ -460,7 +465,7 @@ hover backgrounds against text across all palettes and browser engines.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#3-independent-visual-intensity">3. Independent visual intensity</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#4-css-component-mode-versus-native-semantic-mode">4. CSS component mode versus native semantic mode</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#5-responsive-applications-and-accessibility">5. Responsive applications and accessibility</a>
-<a class="docs-article-toc-link docs-article-toc-2" href="#ten-theme-palettes-unreleased-alpha5-candidate">Ten theme palettes (unreleased alpha.5 candidate)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#fifteen-theme-palettes-unreleased-alpha5-candidate">Fifteen theme palettes (unreleased alpha.5 candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#system-palette-no-javascript-experimental">System palette, no JavaScript (experimental)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#typography-density-and-quiet-surfaces">Typography, density, and quiet surfaces</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#semantic-roles-states-and-content-rhythm">Semantic roles, states, and content rhythm</a>
@@ -478,7 +483,7 @@ hover backgrounds against text across all palettes and browser engines.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#3-independent-visual-intensity">3. Independent visual intensity</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#4-css-component-mode-versus-native-semantic-mode">4. CSS component mode versus native semantic mode</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#5-responsive-applications-and-accessibility">5. Responsive applications and accessibility</a>
-<a class="docs-article-toc-link docs-article-toc-2" href="#ten-theme-palettes-unreleased-alpha5-candidate">Ten theme palettes (unreleased alpha.5 candidate)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#fifteen-theme-palettes-unreleased-alpha5-candidate">Fifteen theme palettes (unreleased alpha.5 candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#system-palette-no-javascript-experimental">System palette, no JavaScript (experimental)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#typography-density-and-quiet-surfaces">Typography, density, and quiet surfaces</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#semantic-roles-states-and-content-rhythm">Semantic roles, states, and content rhythm</a>

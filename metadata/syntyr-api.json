@@ -2890,13 +2890,18 @@
     }
   ],
   "themes": [
+    "amethyst",
     "auto",
+    "carbon",
     "corporate",
+    "dim",
     "graphite",
     "grid",
     "industrial",
+    "midnight",
     "minimal",
     "noir",
+    "obsidian",
     "paper",
     "sage",
     "studio",

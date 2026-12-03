@@ -45,7 +45,7 @@ def check(browser, viewport):
     assert page.locator('#contrast-result').get_attribute('data-result') == 'pass'
     assert '--syn-accent: #76e7f7' in page.locator('#generated-css').inner_text()
 
-    for variant in ('grid', 'noir', 'studio', 'industrial', 'terminal', 'corporate', 'minimal', 'paper', 'graphite', 'sage'):
+    for variant in ('grid', 'noir', 'studio', 'industrial', 'terminal', 'corporate', 'minimal', 'paper', 'graphite', 'sage', 'carbon', 'midnight', 'dim', 'obsidian', 'amethyst'):
         page.locator('#theme').select_option(variant)
         assert preview.get_attribute('data-syn-theme') == variant
         assert page.locator('#contrast-result').get_attribute('data-result') == 'pass'
