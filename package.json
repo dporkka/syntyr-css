@@ -63,6 +63,10 @@
       "types": "./integrations/viz/charts.d.mts",
       "default": "./integrations/viz/charts.mjs"
     },
+    "./mermaid-preview": {
+      "types": "./integrations/viz/isolation.d.mts",
+      "default": "./integrations/viz/isolation.mjs"
+    },
     "./menu.mjs": "./integrations/dropdown/menu.mjs"
   },
   "sideEffects": [

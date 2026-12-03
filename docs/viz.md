@@ -219,3 +219,22 @@ alpha.4 release.
 ### Free browser workbench (unreleased)
 
 The [chart and diagram workbench](../tools/viz-workbench.html) imports bounded CSV or JSON locally, previews the six SVG types in a system/light/dark palette, and copies or downloads portable SVG or HTML with a data table. Mermaid source templates are editable and copyable; arbitrary Mermaid source is not executed in this public tool. No paid entitlement, backend or remote chart data is required.
+
+### Isolated Mermaid preview adapter (experimental source candidate)
+
+An opt-in `@syntyr/css/mermaid-preview` module renders a **restricted plain
+flowchart subset** (direction and bounded ASCII node labels with arrows).
+Supply a verified local classic Mermaid bundle to
+`mountMermaidPreview(container, bundle, source, {dark: false})`.
+It creates an opaque-origin iframe with only `allow-scripts`, a hash-pinned
+script CSP and denied network, forms, nested frames and external images.
+It sends source via a frame-bound message and receives only status, never
+diagram HTML or SVG. Unrecognized syntax, directives, links and large input
+are rejected. The browser acceptance uses Mermaid 12.4.1.
+
+This is an application-owned integration, not yet wired into the public
+workbench. A host CSP that forbids inline scripts can block inherited
+srcdoc execution; the adapter fails closed rather than changing that policy.
+Do not use this adapter for unrestricted diagram types or claim complete
+isolation against renderer resource-exhaustion attacks. The host must
+verify the bundle's origin and integrity and independently assess its CSP.
