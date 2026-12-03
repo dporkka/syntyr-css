@@ -48,6 +48,10 @@ def check(browser, viewport):
     for variant in ('grid', 'noir', 'studio', 'industrial', 'terminal', 'corporate', 'minimal', 'paper', 'graphite', 'sage'):
         page.locator('#theme').select_option(variant)
         assert preview.get_attribute('data-syn-theme') == variant
+        expected = {'paper': '#3d3932', 'graphite': '#c7d0db', 'sage': '#315e46'}.get(variant)
+        if expected:
+            assert page.locator('#accent').input_value().lower() == expected, variant
+            assert f'--syn-accent: {expected}' in page.locator('#generated-css').inner_text().lower(), variant
         assert page.locator('#contrast-result').get_attribute('data-result') == 'pass'
 
     # The full-page sample must apply typography, rhythm and semantic colors.

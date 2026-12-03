@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Learn shared UI design principles, accessible component states, semantic HTML compositions, and static palette contrast checks in Syntyr CSS.">
-  <meta name="syntyr-source-sha256" content="f704c5e969515b0d09fcb722067a33031c4552346aa69bf84de493dcda1bf666">
+  <meta name="syntyr-source-sha256" content="2d54dc37d642453367b5407dd544fc2c39cc4ae6bfcf292880f08349675e15f0">
   <meta name="theme-color" content="#f5f7fb">
   <title>Design principles and conformance contract — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/design-principles">
@@ -246,8 +246,8 @@ quality. Respect <code>prefers-reduced-motion</code> and <code>forced-colors</co
 python3 scripts/design_conformance.py --format json
 python3 -m unittest discover -s tests -p 'test_design_conformance.py'
 </code></pre>
-<p>It evaluates <strong>12 defined semantic foreground/background roles across seven
-built-in palettes (84 pair checks)</strong> and fails closed for missing or
+<p>It evaluates <strong>12 defined semantic foreground/background roles across ten
+built-in palettes (120 pair checks)</strong> and fails closed for missing or
 nonliteral colors. Roles are explicit so design changes cannot silently skip a
 required pairing. This checks static source colors, including the primary
 button foreground, link/accent, statuses, visible focus/accent against surfaces,
