@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Status: experimental and unreleased. The MIT-licensed syntyr.geo.css module styles geospatial application chrome : map workspaces, filters, layers, marker…">
-  <meta name="syntyr-source-sha256" content="177ad701a63d07af30926190d57e8a8f234ed2509c25db6b7db3faca7ad9e0a7">
+  <meta name="syntyr-source-sha256" content="9f78e95f1ac5bcb5a9447dae1b0b4618be71580edbf3594f9ad38057d4f7ad24">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr Geo — renderer-neutral geospatial interface styles — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/geo">
@@ -115,6 +115,32 @@
 <p><code>.syn-geo-marker</code> styles a 44 × 44 CSS-pixel target with a smaller visible glyph. With MapLibre, provide a real native <code>button</code> to <code>new maplibregl.Marker({ element: button })</code>, then set the exact <code>LngLat</code> using <code>.setLngLat([longitude, latitude]).addTo(map)</code>. MapLibre owns the marker's geographic positioning; <strong>do not place engine-managed marker elements inside <code>.syn-geo-marker-layer</code></strong>.</p>
 <p>The pure HTML demo instead places links within <code>.syn-geo-marker-layer</code>; only those children use <code>--syn-geo-x</code> and <code>--syn-geo-y</code> for <em>diagram</em> coordinates, not GIS coordinates. These CSS percentages are expressly not a geographic coordinate API.</p>
 <p>Use <code>data-syn-geo-kind=&quot;route&quot;</code> for square markers or <code>&quot;zone&quot;</code> for rotated-square markers; ordinary sites remain round. <code>data-syn-selected=&quot;true&quot;</code> and <code>aria-current=&quot;location&quot;</code> provide a visible selection ring. <code>.syn-geo-cluster</code> styles an already-computed cluster count; <strong>Syntyr never computes clustering</strong>. An app must wire marker activation and popups, synchronize selection with the detail panel, and support keyboard navigation.</p>
+<h3 id="marketplace-marker-labels-and-palettes-free-mit-candidate">Marketplace marker labels and palettes (free MIT candidate)</h3>
+<p>Use a native button or link with the existing marker class and a visible
+label. The application supplies the price, unit, status and accessible name.</p>
+<pre tabindex="0"><code class="language-html">&lt;button class=&quot;syn-geo-marker&quot; aria-label=&quot;Available site B, 125 dollars per month&quot;
+        data-syn-selected=&quot;true&quot;&gt;
+  &lt;span class=&quot;syn-geo-marker-pill&quot;&gt;$125&lt;/span&gt;
+&lt;/button&gt;
+</code></pre>
+<p>The pill replaces the default glyph, keeps the 44px minimum hit area and
+has selection and forced-colors treatment. For static diagram siblings,
+pills layer above dots even when a dot is selected. SDK-managed marker
+wrappers require host-owned stacking; CSS does not choose zoom thresholds,
+resolve geographic collisions or compute prices. Never rely on color alone
+for availability. Keep actual marker names and status in the accompanying list.
+Use <code>--syn-geo-pill-radius</code> to adjust the label shape.</p>
+<p>Apply one of <code>syn-geo-palette-light</code>, <code>syn-geo-palette-midnight</code>,
+<code>syn-geo-palette-monochrome</code> or <code>syn-geo-palette-contrast</code> to the Geo shell
+to override schematic color roles without changing the surrounding Syntyr
+UI theme. These are not vector-tile styles or a guarantee of accessibility
+for arbitrary basemap data. Use the renderer to apply and verify real
+cartographic colors. The contrast palette still requires contrast review
+with application labels and layers.</p>
+<p>Use <code>syn-geo-control-group--row</code> on an existing control group to wrap
+labeled basemap controls. Native buttons must be wired by the host and
+unavailable providers must be disabled or omitted. No provider requests
+are made by these classes.</p>
 <h3 id="map-controls-and-overlays">Map controls and overlays</h3>
 <ul>
 <li><code>.syn-geo-controls</code>, <code>.syn-geo-control-group</code>, <code>.syn-geo-control</code> style the application's real <code>button</code> controls. A displayed control must work: wire zoom/pan to the map SDK, otherwise disable it.</li>
@@ -157,6 +183,7 @@
 <a class="docs-article-toc-link docs-article-toc-2" href="#the-boundary-cartographic-behavior-is-an-application-concern">The boundary: cartographic behavior is an application concern</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#a-map-ready-responsive-shell">A map-ready, responsive shell</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#markers-use-the-renderer-to-position-them">Markers: use the renderer to position them</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#marketplace-marker-labels-and-palettes-free-mit-candidate">Marketplace marker labels and palettes (free MIT candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#map-controls-and-overlays">Map controls and overlays</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#theming-and-accessibility">Theming and accessibility</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#product-fit">Product fit</a>
@@ -170,6 +197,7 @@
 <a class="docs-article-toc-link docs-article-toc-2" href="#the-boundary-cartographic-behavior-is-an-application-concern">The boundary: cartographic behavior is an application concern</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#a-map-ready-responsive-shell">A map-ready, responsive shell</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#markers-use-the-renderer-to-position-them">Markers: use the renderer to position them</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#marketplace-marker-labels-and-palettes-free-mit-candidate">Marketplace marker labels and palettes (free MIT candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#map-controls-and-overlays">Map controls and overlays</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#theming-and-accessibility">Theming and accessibility</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#product-fit">Product fit</a>

@@ -20,6 +20,27 @@
     color: var(--syn-text);
     font: var(--syn-type-sm)/1.5 var(--syn-font-ui);
   }
+  /* Independent schematic palettes; renderer layers are application-owned. */
+  .syn-root .syn-geo-palette-light, .syn-root.syn-geo-palette-light {
+    --syn-geo-land: #f1f2ed; --syn-geo-water: #c7dfeb; --syn-geo-road: #fff;
+    --syn-geo-parcel: #d4dbd1; --syn-geo-point: #2458b5;
+    --syn-geo-route: #145a48; --syn-geo-zone: #8b4a12;
+  }
+  .syn-root .syn-geo-palette-midnight, .syn-root.syn-geo-palette-midnight {
+    --syn-geo-land: #17212e; --syn-geo-water: #0d1725; --syn-geo-road: #516172;
+    --syn-geo-parcel: #344659; --syn-geo-point: #91b8ff;
+    --syn-geo-route: #6fe0c1; --syn-geo-zone: #ffd08a;
+  }
+  .syn-root .syn-geo-palette-monochrome, .syn-root.syn-geo-palette-monochrome {
+    --syn-geo-land: #e3e3e3; --syn-geo-water: #b9b9b9; --syn-geo-road: #fafafa;
+    --syn-geo-parcel: #d0d0d0; --syn-geo-point: #222;
+    --syn-geo-route: #444; --syn-geo-zone: #666;
+  }
+  .syn-root .syn-geo-palette-contrast, .syn-root.syn-geo-palette-contrast {
+    --syn-geo-land: #fff; --syn-geo-water: #b5d3ff; --syn-geo-road: #777;
+    --syn-geo-parcel: #e5e5e5; --syn-geo-point: #003b91;
+    --syn-geo-route: #005c2e; --syn-geo-zone: #802700;
+  }
   .syn-root .syn-geo-workspace {
     display: grid;
     grid-template-columns: minmax(15rem, var(--syn-geo-sidebar-width, 19rem)) minmax(0, 1fr);
@@ -86,6 +107,11 @@
     border-radius: var(--syn-radius);
     background: var(--syn-geo-floating);
     box-shadow: var(--syn-shadow-sm);
+  }
+  .syn-root .syn-geo-control-group--row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-inline-size: 100%;
   }
   .syn-root .syn-geo-control {
     display: grid;
@@ -184,6 +210,31 @@
     box-shadow: 0 0 0 3px var(--syn-surface), 0 0 0 6px var(--syn-geo-marker-color);
   }
 
+  /* Labeled glyphs reuse the native marker target and its accessible name.
+     CSS only orders static siblings; SDK wrappers own real-map z-order. */
+  .syn-root .syn-geo-marker:has(.syn-geo-marker-pill)::before { display: none; }
+  .syn-root .syn-geo-marker-pill {
+    display: inline-block;
+    max-inline-size: 12rem;
+    padding: .4em .65em;
+    border: 2px solid var(--syn-geo-marker-color);
+    border-radius: var(--syn-geo-pill-radius, 999px);
+    background: var(--syn-geo-floating);
+    color: var(--syn-text);
+    font: 700 var(--syn-type-sm)/1.2 var(--syn-font-ui);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    box-shadow: var(--syn-shadow-sm);
+  }
+  .syn-root .syn-geo-marker-layer > .syn-geo-marker { z-index: 1; }
+  .syn-root .syn-geo-marker-layer > .syn-geo-marker:where(:hover, :focus-visible, [data-syn-selected="true"], [aria-current="location"]) { z-index: 2; }
+  .syn-root .syn-geo-marker-layer > .syn-geo-marker:has(.syn-geo-marker-pill) { z-index: 3; }
+  .syn-root .syn-geo-marker-layer > .syn-geo-marker:has(.syn-geo-marker-pill):where(:hover, :focus-visible, [data-syn-selected="true"], [aria-current="location"]) { z-index: 4; }
+  .syn-root .syn-geo-marker:where([data-syn-selected="true"], [aria-current="location"]) .syn-geo-marker-pill {
+    box-shadow: 0 0 0 2px var(--syn-surface), 0 0 0 5px var(--syn-geo-marker-color);
+  }
+  /* Keep controls above static marker tiers without modifying SDK stacking. */
+  .syn-root .syn-geo-overlay { z-index: 5; }
   /* Surface treatment can also be applied to engine-managed popup content. */
   .syn-root .syn-geo-callout {
     max-inline-size: min(21rem, 100%);
@@ -339,6 +390,10 @@
       box-shadow: none;
       outline: 3px solid Highlight;
       outline-offset: 4px;
+    }
+    .syn-root .syn-geo-marker-pill { background: Canvas; color: CanvasText; border-color: CanvasText; }
+    .syn-root .syn-geo-marker:where([data-syn-selected="true"], [aria-current="location"]) .syn-geo-marker-pill {
+      box-shadow: none; outline: 3px solid Highlight; outline-offset: 4px;
     }
     .syn-root .syn-geo-swatch { background: Highlight; border-color: CanvasText; }
     .syn-root .syn-geo-swatch[data-syn-geo-kind="route"] { background: none; border-block-start-color: CanvasText; }

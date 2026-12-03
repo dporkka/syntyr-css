@@ -215,7 +215,13 @@
         "syn-geo-swatch",
         "syn-geo-scale",
         "syn-geo-attribution",
-        "syn-geo-data-list"
+        "syn-geo-data-list",
+        "syn-geo-marker-pill",
+        "syn-geo-control-group--row",
+        "syn-geo-palette-light",
+        "syn-geo-palette-midnight",
+        "syn-geo-palette-monochrome",
+        "syn-geo-palette-contrast"
       ],
       "notes": "Optional renderer-neutral CSS; load core then geo. The host renderer owns projection, attribution, marker positions, zooming, clustering and screen-reader data alternatives. See docs/geo.md."
     },

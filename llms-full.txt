@@ -6118,6 +6118,39 @@ The pure HTML demo instead places links within `.syn-geo-marker-layer`; only tho
 
 Use `data-syn-geo-kind="route"` for square markers or `"zone"` for rotated-square markers; ordinary sites remain round. `data-syn-selected="true"` and `aria-current="location"` provide a visible selection ring. `.syn-geo-cluster` styles an already-computed cluster count; **Syntyr never computes clustering**. An app must wire marker activation and popups, synchronize selection with the detail panel, and support keyboard navigation.
 
+### Marketplace marker labels and palettes (free MIT candidate)
+
+Use a native button or link with the existing marker class and a visible
+label. The application supplies the price, unit, status and accessible name.
+
+```html
+<button class="syn-geo-marker" aria-label="Available site B, 125 dollars per month"
+        data-syn-selected="true">
+  <span class="syn-geo-marker-pill">$125</span>
+</button>
+```
+
+The pill replaces the default glyph, keeps the 44px minimum hit area and
+has selection and forced-colors treatment. For static diagram siblings,
+pills layer above dots even when a dot is selected. SDK-managed marker
+wrappers require host-owned stacking; CSS does not choose zoom thresholds,
+resolve geographic collisions or compute prices. Never rely on color alone
+for availability. Keep actual marker names and status in the accompanying list.
+Use `--syn-geo-pill-radius` to adjust the label shape.
+
+Apply one of `syn-geo-palette-light`, `syn-geo-palette-midnight`,
+`syn-geo-palette-monochrome` or `syn-geo-palette-contrast` to the Geo shell
+to override schematic color roles without changing the surrounding Syntyr
+UI theme. These are not vector-tile styles or a guarantee of accessibility
+for arbitrary basemap data. Use the renderer to apply and verify real
+cartographic colors. The contrast palette still requires contrast review
+with application labels and layers.
+
+Use `syn-geo-control-group--row` on an existing control group to wrap
+labeled basemap controls. Native buttons must be wired by the host and
+unavailable providers must be disabled or omitted. No provider requests
+are made by these classes.
+
 ### Map controls and overlays
 
 - `.syn-geo-controls`, `.syn-geo-control-group`, `.syn-geo-control` style the application's real `button` controls. A displayed control must work: wire zoom/pan to the map SDK, otherwise disable it.
