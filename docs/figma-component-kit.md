@@ -51,7 +51,7 @@ the resulting canvas.
 ## Source-derived design handoff (code-side)
 
 The candidate now generates [a versioned Figma handoff contract](../metadata/figma/syntyr-handoff.v1.json)
-from the **actual Syntyr CSS source**, alongside ten source palette
+from the **actual Syntyr CSS source**, alongside fifteen source palette
 token files (including Paper, Graphite and Sage; the native Figma pilot above still has seven collections). Its foundation entries include the original CSS expression,
 a 16px-root pixel value **only for literal rem/px sizes**, and a
 `requires_browser_validation` flag for expressions such as `clamp()` and

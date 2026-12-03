@@ -208,7 +208,7 @@ high-contrast/forced-colors, and relevant screen readers in the target app.
 live data, and server-side form handling are intentionally application
 responsibilities; optional advanced widgets are outside the CSS core.
 
-## Ten theme palettes (unreleased alpha.5 candidate)
+## Fifteen theme palettes (unreleased alpha.5 candidate)
 
 The published alpha.4 tag offers Grid, Noir and Studio. This candidate adds Industrial, Terminal, Corporate and Minimal. Use the same HTML and change only the theme attribute:
 
@@ -222,6 +222,11 @@ The published alpha.4 tag offers Grid, Noir and Studio. This candidate adds Indu
 - `data-syn-theme="paper"` — warm editorial neutrals, understated controls.
 - `data-syn-theme="graphite"` — neutral dark surfaces and restrained cool accents.
 - `data-syn-theme="sage"` — soft green-gray surfaces and accessible forest accents.
+- `data-syn-theme="carbon"` — cool charcoal with blue accents.
+- `data-syn-theme="midnight"` — deep navy.
+- `data-syn-theme="dim"` — soft elevated charcoal.
+- `data-syn-theme="obsidian"` — near-black surfaces.
+- `data-syn-theme="amethyst"` — muted violet surfaces.
 
 To use finite opt-in layout utilities, load `syntyr.utilities.css` after `syntyr.core.css` (or use the all bundle). Utilities include `.syn-u-flex`, `.syn-u-grid`, `.syn-u-between`, spacing helpers and a visually hidden helper. No compiler or runtime JavaScript is required.
 
@@ -371,7 +376,7 @@ manual keyboard, zoom, forced-colors and assistive-technology testing.
 
 ## Experimental opt-in OKLCH mixing
 
-Syntyr's ten palette primitives and text/foreground contrast pairs remain
+Syntyr's fifteen palette primitives and text/foreground contrast pairs remain
 unchanged. To compare perceptual color mixing on an individual theme region,
 opt in to `data-syn-color-space="oklch"`:
 

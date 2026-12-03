@@ -324,6 +324,11 @@ def assert_page(browser, name: str, viewport: int) -> None:
             "paper": ("#3d3932", "light"),
             "graphite": ("#c7d0db", "dark"),
             "sage": ("#315e46", "light"),
+            "carbon": ("#83B6FF", "dark"),
+            "midnight": ("#89B4FF", "dark"),
+            "dim": ("#B3A5FF", "dark"),
+            "obsidian": ("#A1C9FF", "dark"),
+            "amethyst": ("#C4A4FF", "dark"),
         }
         assert page.locator(".theme-tile").count() == len(expected)
         for theme, (accent, scheme) in expected.items():

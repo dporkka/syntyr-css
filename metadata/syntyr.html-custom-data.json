@@ -1700,10 +1700,19 @@
       "description": "Syntyr theme selector (on syn-root or a nested region).",
       "values": [
         {
+          "name": "amethyst"
+        },
+        {
           "name": "auto"
         },
         {
+          "name": "carbon"
+        },
+        {
           "name": "corporate"
+        },
+        {
+          "name": "dim"
         },
         {
           "name": "graphite"
@@ -1715,10 +1724,16 @@
           "name": "industrial"
         },
         {
+          "name": "midnight"
+        },
+        {
           "name": "minimal"
         },
         {
           "name": "noir"
+        },
+        {
+          "name": "obsidian"
         },
         {
           "name": "paper"
