@@ -47,7 +47,8 @@
           </fieldset>
           <fieldset id="stroke-options" hidden class="animation-fields">
             <legend>SVG stroke and circuit geometry</legend>
-            <label class="animation-wide">Circuit layout<select id="layout"><option value="">Choose a layout…</option><option value="chip">Chip traces</option><option value="bus">Parallel bus</option><option value="branch">Branching circuit</option><option value="mesh">Network mesh</option></select></label>
+            <label class="animation-wide">Trace layout<select id="layout"><option value="">Choose a layout…</option><option value="chip">Chip traces</option><option value="bus">Parallel bus</option><option value="branch">Branching circuit</option><option value="mesh">Network mesh</option><option value="grid-square">Square grid</option><option value="grid-columns">Column grid</option><option value="grid-crosshatch">Crosshatch grid</option></select></label>
+            <button class="syn-button animation-wide" id="grid-style" type="button" hidden>Apply minimalist grid defaults</button>
             <label>Stagger (ms)<input name="stagger" type="number" min="0" max="2000" step="25" value="0"></label>
             <label>Track color<input name="trackColor" type="color" value="#64748b"></label>
             <label class="animation-wide">SVG viewBox<input name="viewBox" value="0 0 100 100"></label>

@@ -577,7 +577,7 @@ until included in a published Syntyr version.
 
 Open the [animation editor](../examples/animation-editor.html) to preview and
 customize 23 website CSS presets, five SVG stroke presets, six electronic
-circuit trace presets, and custom keyframes. Adjust duration, delay, easing,
+circuit trace presets, four minimalist grid trace presets, and custom keyframes. Adjust duration, delay, easing,
 repetition, direction, geometry, and stagger. In on-load and click-toggle
 modes, replay, pause or scrub the first cycle across all paths. Hover/focus
 and scroll-linked modes follow their native triggers instead.
@@ -658,3 +658,29 @@ entry is not a one-shot JavaScript viewport observer.
 
 Standalone exports use isolated, settings-derived selectors and keyframes.
 No editor script, CDN or CSS framework is required for playback.
+
+## Minimalist grid traces
+
+The grid family uses fine orthogonal lines and short, sparse signal packets
+rather than dense glowing circuit art. Choose square grid (10 paths),
+column grid (7 paths), or crosshatch grid (6 paths), then customize the
+geometry using the existing SVG path controls.
+
+| Preset | Effect |
+|---|---|
+| grid-trace-flow | Short forward-moving signal |
+| grid-trace-reverse | Short reverse-moving signal |
+| grid-trace-pulse | Expanding and fading signal |
+| grid-trace-scan | Back-and-forth scanning line |
+
+Default styling is a 2-unit static stroke with a 2.5-unit overlay, slate
+track color #cbd5e1, blue signal #2563eb, linear easing, and 80 ms stagger.
+For a dark dashboard, use #334155 tracks and #e2e8f0 signals. All colors,
+widths, delays, and paths remain editable. The editor offers a dedicated
+style reset without discarding custom geometry. Repeats are opt-in.
+
+Grid traces reuse the normalized path and static track contract of the
+circuit family, support all four native triggers and six applicable export
+formats, and preserve the static tracks under reduced motion. Scroll-linked
+mode intentionally omits time-based stagger; standalone SVG does not include
+the HTML checkbox trigger.

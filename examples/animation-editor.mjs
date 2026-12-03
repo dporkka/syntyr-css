@@ -4,7 +4,7 @@ import { copyText } from '../dist/syntyr.copy.mjs';
 const $ = id => document.getElementById(id);
 const form = $('settings');
 const select = form.elements.preset;
-for (const [kind,label] of [['css','CSS website animations'],['stroke','SVG stroke animations'],['circuit','Electronic circuit traces']]) {
+for (const [kind,label] of [['css','CSS website animations'],['stroke','SVG stroke animations'],['circuit','Electronic circuit traces'],['grid','Minimalist grid traces']]) {
   const group = document.createElement('optgroup');
   group.label = label;
   for (const {id} of presets.filter(p => p.kind === kind)) group.append(new Option(id.replaceAll('-', ' '), id));
@@ -50,7 +50,8 @@ function clearSheet() {
 function render() {
   $('editor-error').textContent = '';
   const circuit = select.value.startsWith('electron-');
-  const stroke = circuit || select.value.startsWith('stroke-');
+  const grid = select.value.startsWith('grid-trace-');
+  const stroke = circuit || grid || select.value.startsWith('stroke-');
   const scroll = form.elements.trigger.value === 'scroll';
   for (const name of ['duration','delay','iterations','stagger']) form.elements[name].disabled = scroll;
   const custom = select.value === 'custom';
@@ -58,6 +59,19 @@ function render() {
     form.elements.path.value = layouts.chip;
     form.elements.stagger.value = '125';
   }
+  if (grid && !lastPreset.startsWith('grid-trace-')) {
+    // Change only untouched/default sample geometry and styling; custom values survive switching presets.
+    if ([defaultPath, ...Object.values(layouts)].includes(form.elements.path.value.trim())) {
+      form.elements.path.value = layouts['grid-square'];
+      form.elements.viewBox.value = '0 0 100 100';
+      $('layout').value = 'grid-square';
+    }
+    if (form.elements.strokeWidth.value === '4') form.elements.strokeWidth.value = '2';
+    if (form.elements.trackColor.value === '#64748b') form.elements.trackColor.value = '#cbd5e1';
+    if (['0','125'].includes(form.elements.stagger.value)) form.elements.stagger.value = '80';
+    if (form.elements.easing.value === 'ease-out') form.elements.easing.value = 'linear';
+  }
+  $('grid-style').hidden = !grid;
   lastPreset = select.value;
   $('stroke-options').hidden = !stroke;
   $('css-options').hidden = stroke || custom;
@@ -131,6 +145,14 @@ $('add-frame').addEventListener('click',()=>{
   paintFrames(); render();
   $('keyframes').lastElementChild.querySelector('input').focus();
 });
+$('grid-style').addEventListener('click',()=>{
+  form.elements.strokeWidth.value = '2';
+  form.elements.trackColor.value = '#cbd5e1';
+  form.elements.color.value = '#2563eb';
+  form.elements.stagger.value = '80';
+  form.elements.easing.value = 'linear';
+  render();
+});
 $('layout').addEventListener('change',()=>{
   if (Object.hasOwn(layouts,$('layout').value)) {
     importGeneration++;
@@ -177,7 +199,7 @@ $('pause').addEventListener('click', () => {
 $('seek').addEventListener('input', () => {
   let active = animations();
   const position = Number($('seek').value);
-  const expected = settings && ['stroke','circuit'].includes(settings.kind) ? settings.paths.length : 1;
+  const expected = settings && ['stroke','circuit','grid'].includes(settings.kind) ? settings.paths.length : 1;
   if (active.length < expected && settings) {
     const wasChecked = $('preview').querySelector('input[type=checkbox]')?.checked;
     render();
@@ -187,7 +209,7 @@ $('seek').addEventListener('input', () => {
     $('seek').value = String(position);
   }
   if (!active.length) return;
-  const span = settings.duration + (settings.kind === 'stroke' || settings.kind === 'circuit' ? (settings.paths.length-1)*settings.stagger : 0);
+  const span = settings.duration + (['stroke','circuit','grid'].includes(settings.kind) ? (settings.paths.length-1)*settings.stagger : 0);
   for (const animation of active) {
     animation.pause();
     animation.currentTime = settings.delay + span * position / 100;

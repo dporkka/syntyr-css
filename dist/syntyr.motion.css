@@ -320,6 +320,12 @@
   @keyframes syn-animate-electron-surge { 0% { stroke-opacity: 0; stroke-dasharray: .03 .97; stroke-dashoffset: 0; } 30% { stroke-opacity: 1; stroke-dasharray: .25 .75; } 80% { stroke-opacity: 1; } 100% { stroke-opacity: 0; stroke-dasharray: .03 .97; stroke-dashoffset: -1; } }
   @keyframes syn-animate-electron-scan { 0%, 100% { stroke-opacity: 1; stroke-dasharray: .16 .84; stroke-dashoffset: 0; } 50% { stroke-opacity: 1; stroke-dasharray: .16 .84; stroke-dashoffset: -1; } }
 
+  /* Minimalist grid traces: short packets over separate thin static tracks. */
+  @keyframes syn-animate-grid-trace-flow { from { stroke-opacity: .9; stroke-dasharray: .06 .94; stroke-dashoffset: 0; } to { stroke-opacity: .9; stroke-dasharray: .06 .94; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-grid-trace-reverse { from { stroke-opacity: .9; stroke-dasharray: .06 .94; stroke-dashoffset: 0; } to { stroke-opacity: .9; stroke-dasharray: .06 .94; stroke-dashoffset: 1; } }
+  @keyframes syn-animate-grid-trace-pulse { 0% { stroke-opacity: 0; stroke-dasharray: .04 .96; stroke-dashoffset: 0; } 35% { stroke-opacity: .9; stroke-dasharray: .16 .84; } 100% { stroke-opacity: 0; stroke-dasharray: .04 .96; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-grid-trace-scan { 0%, 100% { stroke-opacity: .85; stroke-dasharray: .12 .88; stroke-dashoffset: 0; } 50% { stroke-opacity: .85; stroke-dasharray: .12 .88; stroke-dashoffset: -1; } }
+
   /* CSS-only playback controls. Looping is never the default. Reduced motion
      gets a static document because no animation rule is activated for it. */
   @media (prefers-reduced-motion: no-preference) {
@@ -445,6 +451,18 @@
     }
     :where(.syn-root[data-syn-animate="electron-scan"][pathLength="1"], .syn-root [data-syn-animate="electron-scan"][pathLength="1"]) {
       --syn-animation-keyframes: syn-animate-electron-scan;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-flow"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-flow"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-flow;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-reverse"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-reverse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-reverse;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-pulse"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-pulse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-pulse;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-scan"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-scan"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-scan;
     }
     /* Optional wrapper trigger, with equivalent keyboard focus activation. */
     :where(.syn-root[data-syn-animation-trigger="hover"]:not(:hover):not(:focus-within) [data-syn-animate]) {

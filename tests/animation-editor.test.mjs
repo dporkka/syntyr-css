@@ -100,3 +100,44 @@ test('scroll-linked export is guarded by feature detection and normalizes incomp
   assert.equal(normalize({trigger:'scroll',delay:300,iterations:'infinite',stagger:50}).delay,0);
   assert.equal(normalize({trigger:'scroll',stagger:50}).stagger,0);
 });
+
+test('minimalist grid family provides four scoped keyframes and three bounded orthogonal layouts', () => {
+  const grid = presets.filter(p => p.kind === 'grid');
+  assert.deepEqual(grid.map(p=>p.id), ['grid-trace-flow','grid-trace-reverse','grid-trace-pulse','grid-trace-scan']);
+  for (const {id} of grid) {
+    assert.ok(source.includes('@keyframes syn-animate-' + id + ' '));
+    assert.ok(source.includes('data-syn-animate="' + id + '"'));
+  }
+  for (const [name,count] of [['grid-square',10],['grid-columns',7],['grid-crosshatch',6]]) {
+    const s = normalize({preset:'grid-trace-flow', layout:name});
+    assert.equal(s.paths.length,count);
+    assert.ok(s.paths.every(path=>/^M \d+ \d+ [HV] \d+$/.test(path)));
+  }
+});
+test('grid defaults are deliberately thin and sparse, with overridable colors and stagger', () => {
+  const s = normalize({preset:'grid-trace-flow'});
+  assert.equal(s.paths.length,10);
+  assert.equal(s.strokeWidth,2);
+  assert.equal(s.trackColor,'#cbd5e1');
+  assert.equal(s.color,'#2563eb');
+  assert.equal(s.stagger,80);
+  assert.equal(s.easing,'linear');
+  assert.equal(s.iterations,1);
+  const out = buildExport({...s,strokeWidth:1.5,trackColor:'#334155',color:'#e2e8f0'}, '@keyframes syn-animate-grid-trace-flow { from { stroke-opacity: 1; } to { stroke-opacity: 1; } }');
+  assert.equal((out.html.match(/<path /g)||[]).length,20);
+  assert.equal((out.html.match(/stroke-opacity="0"/g)||[]).length,10);
+  assert.match(out.html,/stroke="#334155" stroke-width="1.5"/);
+  assert.match(out.html,/stroke="#e2e8f0" stroke-width="1.875"/);
+  assert.match(out.css,/720ms/);
+  assert.match(out.svg,/<style>/);
+  assert.doesNotMatch(out.embed,/<script|<link/);
+});
+test('grid input preserves explicit path and styling and rejects unknown layouts', () => {
+  const s = normalize({preset:'grid-trace-scan',path:'M 0 0 H 100',strokeWidth:3,stagger:0,easing:'ease-in'});
+  assert.deepEqual(s.paths,['M 0 0 H 100']);
+  assert.equal(s.strokeWidth,3);
+  assert.equal(s.stagger,0);
+  assert.equal(s.easing,'ease-in');
+  assert.throws(()=>normalize({preset:'grid-trace-flow',layout:'bad'}),/layout/i);
+  assert.equal(normalize({preset:'electron-flow'}).strokeWidth,4);
+});

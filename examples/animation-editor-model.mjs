@@ -3,9 +3,13 @@ export const presets = Object.freeze([
   ...('fade-in fade-out slide-up slide-down slide-left slide-right zoom-in zoom-out pop bounce pulse shake rotate rotate-in flip-in float wiggle heartbeat swing blur-in skew-in expand-in flip-out'.split(' ').map(id => Object.freeze({id, kind:'css'}))),
   ...('stroke-draw stroke-erase stroke-draw-erase stroke-flow stroke-pulse'.split(' ').map(id => Object.freeze({id, kind:'stroke'}))),
   ...('electron-flow electron-reverse electron-train electron-packet electron-surge electron-scan'.split(' ').map(id => Object.freeze({id, kind:'circuit'}))),
+  ...('grid-trace-flow grid-trace-reverse grid-trace-pulse grid-trace-scan'.split(' ').map(id => Object.freeze({id, kind:'grid'}))),
 ]);
 export const defaultPath = 'M 12 50 L 38 76 L 88 24';
 export const layouts = Object.freeze({
+  'grid-square': 'M 10 10 H 90\nM 10 30 H 90\nM 10 50 H 90\nM 10 70 H 90\nM 10 90 H 90\nM 10 10 V 90\nM 30 10 V 90\nM 50 10 V 90\nM 70 10 V 90\nM 90 10 V 90',
+  'grid-columns': 'M 20 10 V 90\nM 40 10 V 90\nM 60 10 V 90\nM 80 10 V 90\nM 10 20 H 90\nM 10 50 H 90\nM 10 80 H 90',
+  'grid-crosshatch': 'M 10 20 H 90\nM 10 50 H 90\nM 10 80 H 90\nM 20 10 V 90\nM 50 10 V 90\nM 80 10 V 90',
   chip: 'M 5 15 H 25 L 40 30 H 58 L 74 14 H 95\nM 5 38 H 25 L 39 52 H 65 L 80 38 H 95\nM 5 62 H 25 L 40 77 H 58 L 74 62 H 95\nM 5 85 H 18 L 32 71\nM 68 30 L 82 45 H 95',
   bus: 'M 5 15 H 95\nM 5 35 H 95\nM 5 55 H 95\nM 5 75 H 95\nM 5 95 H 95',
   branch: 'M 5 50 H 35 L 55 15 H 95\nM 35 50 H 95\nM 35 50 L 55 85 H 95\nM 55 15 V 35 H 80\nM 55 85 V 65 H 80',
@@ -48,7 +52,8 @@ export function normalize(input = {}) {
   const preset = input.preset ?? 'fade-in';
   const entry = preset === 'custom' ? {kind:'custom'} : presets.find(p => p.id === preset);
   if (!entry) throw new TypeError('Invalid preset');
-  const easing = input.easing ?? 'ease-out';
+  const grid = entry.kind === 'grid';
+  const easing = input.easing ?? (grid ? 'linear' : 'ease-out');
   const direction = input.direction ?? 'normal';
   const trigger = input.trigger ?? 'load';
   if (!easings.includes(easing)) throw new TypeError('Invalid easing');
@@ -56,9 +61,10 @@ export function normalize(input = {}) {
   if (!['load','hover','click','scroll'].includes(trigger)) throw new TypeError('Invalid trigger');
   const iterations = input.iterations === 'infinite' ? 'infinite' : bounded(input.iterations, 1, 1, 20, 'iterations');
   if (iterations !== 'infinite' && !Number.isInteger(iterations)) throw new TypeError('Invalid iterations');
-  const paths = normalizePaths(input.path ?? (entry.kind === 'circuit' ? layouts.chip : defaultPath));
+  if (input.layout !== undefined && !Object.hasOwn(layouts,input.layout)) throw new TypeError('Invalid layout');
+  const paths = normalizePaths(input.path ?? (input.layout !== undefined ? layouts[input.layout] : grid ? layouts['grid-square'] : entry.kind === 'circuit' ? layouts.chip : defaultPath));
   const color = input.color ?? '#2563eb';
-  const trackColor = input.trackColor ?? '#64748b';
+  const trackColor = input.trackColor ?? (grid ? '#cbd5e1' : '#64748b');
   if (![color,trackColor].every(c => typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c))) throw new TypeError('Invalid color');
   return {
     preset, kind:entry.kind, duration:bounded(input.duration, 800, 50, 10000, 'duration'),
@@ -66,8 +72,8 @@ export function normalize(input = {}) {
     distance:bounded(input.distance, 16, 0, 100, 'distance'),
     scale:bounded(input.scale, .85, .1, 2, 'scale'),
     rotation:bounded(input.rotation, 360, -720, 720, 'rotation'),
-    strokeWidth:bounded(input.strokeWidth, 4, .5, 20, 'stroke width'),
-    stagger:trigger === 'scroll' ? 0 : bounded(input.stagger, 0, 0, 2000, 'stagger'),
+    strokeWidth:bounded(input.strokeWidth, grid ? 2 : 4, .5, 20, 'stroke width'),
+    stagger:trigger === 'scroll' ? 0 : bounded(input.stagger, grid ? 80 : 0, 0, 2000, 'stagger'),
     path:paths.join('\n'), paths, color, trackColor, viewBox:normalizeViewBox(input.viewBox),
     frames:entry.kind === 'custom' ? normalizeFrames(input.frames) : null,
   };
@@ -112,8 +118,8 @@ export function buildExport(input, keyframes) {
   if (custom) keyframes = '@keyframes '+name+' { '+s.frames.map(f=>f.offset+'% { opacity: '+f.opacity+'; translate: '+f.x+'px '+f.y+'px; scale: '+f.scale+'; rotate: '+f.rotation+'deg; }').join(' ')+' }';
   if (typeof keyframes !== 'string' || !keyframes.startsWith('@keyframes ' + name + ' ') || /[<>]/.test(keyframes)) throw new TypeError('Invalid keyframes');
   const scope = identity(s), animation = scope + '-motion';
-  const isSVG = s.kind === 'stroke' || s.kind === 'circuit';
-  const isCircuit = s.kind === 'circuit';
+  const isSVG = ['stroke','circuit','grid'].includes(s.kind);
+  const isCircuit = s.kind === 'circuit' || s.kind === 'grid';
   const count = isSVG ? s.paths.length : 1;
   const hover = s.trigger === 'hover', click = s.trigger === 'click', scroll = s.trigger === 'scroll';
   const toggle = click ? '<label><input type="checkbox"/> Play animation</label>' : '';
@@ -124,7 +130,7 @@ export function buildExport(input, keyframes) {
     const marker = i => native ? 'data-syn-animate="'+s.preset+'" style="'+tokens(s,s.delay+i*s.stagger)+'"' : 'class="'+scope+'-p'+i+'"';
     if (!isSVG) return '<div '+marker(0)+'>Animated content</div>';
     return s.paths.map((path,i) => (isCircuit ? '<path'+pathAttrs(path,s.trackColor,s.strokeWidth)+' />\n' : '')+
-      '<path '+marker(i)+pathAttrs(path,s.color,isCircuit ? s.strokeWidth*1.5 : s.strokeWidth)+(isCircuit ? ' stroke-opacity="0"' : '')+'/>').join('\n');
+      '<path '+marker(i)+pathAttrs(path,s.color,isCircuit ? s.strokeWidth*(s.kind === 'grid' ? 1.25 : 1.5) : s.strokeWidth)+(isCircuit ? ' stroke-opacity="0"' : '')+'/>').join('\n');
   };
   const svg = (contents, rootAttrs) => '<svg '+svgAttrs+' '+rootAttrs+'>'+contents+'</svg>';
   const markup = isSVG && !click ? svg(content(false), 'class="'+scope+'"'+(hover ? focus : ' aria-hidden="true" focusable="false"')) :

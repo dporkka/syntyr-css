@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="54062f532570725727317ea09019fb76ac785f258100e9936285357d11869b10">
+  <meta name="syntyr-source-sha256" content="4f7b891a2abd558f450c407e131a036273575807669e91f5701e1cfa36e6b1a5">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -684,7 +684,7 @@ until included in a published Syntyr version.</p>
 <h2 id="css-and-svg-animation-editor">CSS and SVG animation editor</h2>
 <p>Open the <a href="../examples/animation-editor.html">animation editor</a> to preview and
 customize 23 website CSS presets, five SVG stroke presets, six electronic
-circuit trace presets, and custom keyframes. Adjust duration, delay, easing,
+circuit trace presets, four minimalist grid trace presets, and custom keyframes. Adjust duration, delay, easing,
 repetition, direction, geometry, and stagger. In on-load and click-toggle
 modes, replay, pause or scrub the first cycle across all paths. Hover/focus
 and scroll-linked modes follow their native triggers instead.</p>
@@ -797,6 +797,47 @@ without scroll-timeline support retain a visible static state. Scroll-linked
 entry is not a one-shot JavaScript viewport observer.</p>
 <p>Standalone exports use isolated, settings-derived selectors and keyframes.
 No editor script, CDN or CSS framework is required for playback.</p>
+<h2 id="minimalist-grid-traces">Minimalist grid traces</h2>
+<p>The grid family uses fine orthogonal lines and short, sparse signal packets
+rather than dense glowing circuit art. Choose square grid (10 paths),
+column grid (7 paths), or crosshatch grid (6 paths), then customize the
+geometry using the existing SVG path controls.</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grid-trace-flow</td>
+<td>Short forward-moving signal</td>
+</tr>
+<tr>
+<td>grid-trace-reverse</td>
+<td>Short reverse-moving signal</td>
+</tr>
+<tr>
+<td>grid-trace-pulse</td>
+<td>Expanding and fading signal</td>
+</tr>
+<tr>
+<td>grid-trace-scan</td>
+<td>Back-and-forth scanning line</td>
+</tr>
+</tbody>
+</table>
+<p>Default styling is a 2-unit static stroke with a 2.5-unit overlay, slate
+track color #cbd5e1, blue signal #2563eb, linear easing, and 80 ms stagger.
+For a dark dashboard, use #334155 tracks and #e2e8f0 signals. All colors,
+widths, delays, and paths remain editable. The editor offers a dedicated
+style reset without discarding custom geometry. Repeats are opt-in.</p>
+<p>Grid traces reuse the normalized path and static track contract of the
+circuit family, support all four native triggers and six applicable export
+formats, and preserve the static tracks under reduced motion. Scroll-linked
+mode intentionally omits time-based stagger; standalone SVG does not include
+the HTML checkbox trigger.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -820,6 +861,7 @@ No editor script, CDN or CSS framework is required for playback.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#css-and-svg-animation-editor">CSS and SVG animation editor</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#electronic-circuit-traces">Electronic circuit traces</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#native-triggers">Native triggers</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#minimalist-grid-traces">Minimalist grid traces</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -844,6 +886,7 @@ No editor script, CDN or CSS framework is required for playback.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#css-and-svg-animation-editor">CSS and SVG animation editor</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#electronic-circuit-traces">Electronic circuit traces</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#native-triggers">Native triggers</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#minimalist-grid-traces">Minimalist grid traces</a>
             </nav>
           </details>
         </aside>

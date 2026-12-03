@@ -20,8 +20,51 @@ def main():
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(url)
             page.locator("#editor").wait_for(state="visible")
-            assert page.locator("select[name=preset] option").count() == 35
+            assert page.locator("select[name=preset] option").count() == 39
             assert page.locator("#code").input_value(), page.locator("#editor-error").inner_text()
+            page.locator("select[name=preset]").select_option("grid-trace-flow")
+            assert page.locator("input[name=strokeWidth]").input_value() == "2"
+            assert page.locator("input[name=trackColor]").input_value() == "#cbd5e1"
+            assert page.locator("input[name=stagger]").input_value() == "80"
+            assert page.locator("select[name=easing]").input_value() == "linear"
+            grid = page.locator("#preview [data-syn-animate]")
+            assert grid.count() == 10
+            assert page.locator("#preview path").count() == 20
+            assert grid.evaluate_all("nodes => nodes.map(n => getComputedStyle(n).animationDelay)")[-1] == "0.72s"
+            for layout, count in [("grid-columns",7),("grid-crosshatch",6),("grid-square",10)]:
+                page.locator("#layout").select_option(layout)
+                assert grid.count() == count
+            page.locator("input[name=strokeWidth]").fill("1.5")
+            page.locator("input[name=trackColor]").fill("#334155")
+            page.locator("select[name=preset]").select_option("grid-trace-reverse")
+            assert page.locator("input[name=strokeWidth]").input_value() == "1.5"
+            assert page.locator("input[name=trackColor]").input_value() == "#334155"
+            page.locator("#grid-style").click()
+            assert page.locator("input[name=strokeWidth]").input_value() == "2"
+            assert page.locator("input[name=trackColor]").input_value() == "#cbd5e1"
+            page.locator("input[name=duration]").fill("2000")
+            page.locator("#seek").evaluate("n => { n.value = 50; n.dispatchEvent(new Event('input', {bubbles:true})); }")
+            assert grid.evaluate_all("nodes => nodes.map(n=>n.getAnimations()[0].playState)") == ["paused"]*10
+            page.locator("#format").select_option("svg")
+            grid_svg = page.locator("#code").input_value()
+            grid_export = context.new_page()
+            grid_export.set_content(grid_svg)
+            assert grid_export.locator("path[stroke-opacity='0']").count() == 10
+            grid_export.emulate_media(reduced_motion="reduce")
+            assert grid_export.locator("path[stroke-opacity='0']").first.evaluate("n=>getComputedStyle(n).strokeOpacity") == "0"
+            assert grid_export.locator("path:not([stroke-opacity])").first.evaluate("n=>getComputedStyle(n).strokeOpacity") == "1"
+            page.locator("select[name=trigger]").select_option("scroll")
+            assert page.locator("#preview [data-syn-animate]").first.evaluate("n=>getComputedStyle(n).animationTimeline") == "--syn-animation-view"
+            grid_export.set_content('<div style="height:1000px"></div>'+page.locator("#code").input_value()+'<div style="height:1000px"></div>')
+            grid_export.emulate_media(reduced_motion="no-preference")
+            assert grid_export.locator("path[stroke-opacity='0']").first.evaluate("n=>getComputedStyle(n).animationTimeline").startswith("--syn-embed-")
+            page.emulate_media(reduced_motion="reduce")
+            assert grid.first.evaluate("n=>getComputedStyle(n).animationName") == "none"
+            assert page.locator("#preview path:not([stroke-opacity])").count() == 10
+            grid_export.close()
+            page.emulate_media(reduced_motion="no-preference")
+            page.reload()
+            page.locator("#editor").wait_for(state="visible")
             for preset in page.locator("select[name=preset] option").evaluate_all("nodes => nodes.map(n => n.value)"):
                 page.locator("select[name=preset]").select_option(preset)
                 if preset == "custom":
@@ -141,7 +184,7 @@ def main():
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
             assert not errors, errors
             browser.close()
-            print("PASS: 34 presets + custom keyframes, circuit sequencing, SVG import/export, React, hover/focus, click and scroll triggers, clipboard, reduced motion and mobile reflow")
+            print("PASS: 38 presets + custom keyframes, minimalist grids, circuit sequencing, SVG import/export, React, hover/focus, click and scroll triggers, clipboard, reduced motion and mobile reflow")
     finally:
         server.shutdown()
 
