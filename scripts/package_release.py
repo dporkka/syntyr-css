@@ -33,6 +33,8 @@ FILES = (
     "docs/component-recipes.html",  # Offline integration guide for packaged form-state example.
     "docs/email-components.md",
     "examples/email.html",
+    "docs/chat-components.md",
+    "examples/chat.html",
     "examples/saas.html",  # Offline-openable, no external assets or scripts.
     "examples/form-state-contracts.html",  # Native server-supplied form states.
     "examples/preset-preview.html",
