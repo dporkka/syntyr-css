@@ -8,11 +8,12 @@ const text = (x,y,label,anchor='middle') => '<text x="'+number(x)+'" y="'+number
 const point = (x,y) => number(x)+','+number(y);
 const line = (x1,y1,x2,y2) => '<line x1="'+number(x1)+'" y1="'+number(y1)+'" x2="'+number(x2)+'" y2="'+number(y2)+'" stroke="var(--syn-chart-grid, #909090)" stroke-width="1"/>';
 const rect = (x,y,w,h,fill) => '<rect x="'+number(x)+'" y="'+number(y)+'" width="'+number(w)+'" height="'+number(h)+'" fill="'+fill+'"/>';
+const xmlText = value => /^[\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]*$/u.test(value);
 function validate(spec) {
-  if (!spec || !types.has(spec.type) || typeof spec.title !== 'string' || !spec.title.trim() || spec.title.length>200 ||
+  if (!spec || !types.has(spec.type) || typeof spec.title !== 'string' || !spec.title.trim() || !xmlText(spec.title) || spec.title.length>200 ||
     !Array.isArray(spec.data) || !spec.data.length || spec.data.length>100) throw new TypeError('Invalid chart specification');
   for (const item of spec.data) {
-    if (!item || typeof item.label !== 'string' || !item.label.trim() || item.label.length>100 ||
+    if (!item || typeof item.label !== 'string' || !item.label.trim() || !xmlText(item.label) || item.label.length>100 ||
       typeof item.value !== 'number' || !Number.isFinite(item.value) || Math.abs(item.value)>1e12 ||
       (spec.type==='donut' && item.value<0)) throw new TypeError('Invalid chart point');
   }

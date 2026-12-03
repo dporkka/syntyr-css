@@ -52,3 +52,20 @@ test('scatter supports real numeric x coordinates and rejects mixed axes', () =>
   assert.match(svg, /<circle cx="616"/);
   assert.throws(()=>renderChart({type:'scatter',title:'Correlation',data:[data[0],{label:'b',value:4}]}));
 });
+test('XML 1.0 invalid codepoints fail closed while valid unicode survives', () => {
+  for(const invalid of ['\u0000','\u000B','\uD800','\uFFFE','\uFFFF']) {
+    assert.throws(()=>renderChart({type:'bar',title:'A'+invalid,data}));
+    assert.throws(()=>renderChart({type:'bar',title:'A',data:[{label:'A'+invalid,value:1}]}));
+  }
+  assert.match(renderChart({type:'bar',title:'A & B 😀',data}),/A &amp; B 😀/);
+});
+test('Mermaid second initialization waits until first render really completes',async()=>{
+  let release,entered;const pending=new Promise(r=>release=r),start=new Promise(r=>entered=r);
+  const seen=[];
+  const engine={initialize(c){seen.push(c.themeVariables.primaryTextColor)},async render(id){if(id==='first'){entered();await pending}return {svg:'<svg/>'}}};
+  const a=renderMermaid(engine,'first',diagramExamples.flowchart,{text:'#111111'});
+  await start;
+  const b=renderMermaid(engine,'second',diagramExamples.sequence,{text:'#222222'});
+  try {await new Promise(r=>setImmediate(r));assert.deepEqual(seen,['#111111']);} finally {release()}
+  await Promise.all([a,b]);assert.deepEqual(seen,['#111111','#222222']);
+});
