@@ -6151,6 +6151,26 @@ labeled basemap controls. Native buttons must be wired by the host and
 unavailable providers must be disabled or omitted. No provider requests
 are made by these classes.
 
+### Free basic color editor
+
+[Open the optional basic Geo color editor](../examples/geo-basic-editor.html)
+to change four schematic color roles and copy validated, shell-scoped CSS.
+This separate MIT documentation example needs JavaScript, but the CSS
+runtime does not. No providers, credentials, network requests or vector
+style editing are included.
+
+### Rich location cards and responsive inspection
+
+Use `syn-geo-inspection` around the viewport and an adjacent named
+`syn-geo-inspector` aside. The inspector follows the map at narrow
+container widths rather than covering map controls or attribution.
+Compose a `syn-geo-callout syn-geo-rich-card` with a heading, visible
+status, optional `syn-geo-card-media` image with appropriate alternative
+text, and `syn-geo-card-actions` native links or buttons. No application
+selection, navigation or mutations are implemented by CSS. The host
+must wire actions, preserve accessible names and disable unavailable
+operations. Non-modal inspectors do not trap focus.
+
 ### Map controls and overlays
 
 - `.syn-geo-controls`, `.syn-geo-control-group`, `.syn-geo-control` style the application's real `button` controls. A displayed control must work: wire zoom/pan to the map SDK, otherwise disable it.

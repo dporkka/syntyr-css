@@ -877,6 +877,16 @@
       "description": "Geo callout presentation in the geo.css module; use semantic HTML and consult its component example."
     },
     {
+      "name": "syn-geo-card-actions",
+      "module": "geo.css",
+      "description": "Geo card actions presentation in the geo.css module; use semantic HTML and consult its component example."
+    },
+    {
+      "name": "syn-geo-card-media",
+      "module": "geo.css",
+      "description": "Geo card media presentation in the geo.css module; use semantic HTML and consult its component example."
+    },
+    {
       "name": "syn-geo-cluster",
       "module": "geo.css",
       "description": "Geo cluster presentation in the geo.css module; use semantic HTML and consult its component example."
@@ -905,6 +915,16 @@
       "name": "syn-geo-data-list",
       "module": "geo.css",
       "description": "Geo data list presentation in the geo.css module; use semantic HTML and consult its component example."
+    },
+    {
+      "name": "syn-geo-inspection",
+      "module": "geo.css",
+      "description": "Geo inspection presentation in the geo.css module; use semantic HTML and consult its component example."
+    },
+    {
+      "name": "syn-geo-inspector",
+      "module": "geo.css",
+      "description": "Geo inspector presentation in the geo.css module; use semantic HTML and consult its component example."
     },
     {
       "name": "syn-geo-layer-list",
@@ -970,6 +990,11 @@
       "name": "syn-geo-palette-monochrome",
       "module": "geo.css",
       "description": "Geo palette monochrome presentation in the geo.css module; use semantic HTML and consult its component example."
+    },
+    {
+      "name": "syn-geo-rich-card",
+      "module": "geo.css",
+      "description": "Geo rich card presentation in the geo.css module; use semantic HTML and consult its component example."
     },
     {
       "name": "syn-geo-scale",

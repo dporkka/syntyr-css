@@ -1,0 +1,10 @@
+.geo-basic{max-width:64rem;margin:auto;padding:1rem;overflow-wrap:anywhere}
+.geo-basic-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+.geo-basic-layout section{min-width:0;padding:1rem;border:1px solid var(--syn-border-default);border-radius:var(--syn-radius)}
+.geo-basic-layout svg{width:100%;height:auto;display:block}
+.geo-basic-land{fill:var(--syn-geo-land)}.geo-basic-water{stroke:var(--syn-geo-water);stroke-width:28;fill:none}
+.geo-basic-road{stroke:var(--syn-geo-road);stroke-width:4;fill:none}.geo-basic-point{fill:var(--syn-geo-point);stroke:#fff;stroke-width:1.5}
+#geo-colors{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-items:center;margin-block:.5rem}
+.geo-basic :is(input,button,textarea){min-height:44px;box-sizing:border-box;max-width:100%;font:inherit;color:var(--syn-text);background:var(--syn-surface);border:1px solid var(--syn-border-default);border-radius:.4rem}
+.geo-basic textarea{display:block;width:100%}.geo-basic button{padding:.5rem .75rem;margin-top:.5rem}
+.geo-basic :is(input,button,textarea,a):focus-visible{outline:3px solid var(--syn-focus-ring);outline-offset:2px}

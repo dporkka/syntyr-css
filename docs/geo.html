@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Status: experimental and unreleased. The MIT-licensed syntyr.geo.css module styles geospatial application chrome : map workspaces, filters, layers, marker…">
-  <meta name="syntyr-source-sha256" content="9f78e95f1ac5bcb5a9447dae1b0b4618be71580edbf3594f9ad38057d4f7ad24">
+  <meta name="syntyr-source-sha256" content="7e3509be516bdef00fe9a314ac55aa8436dd9343c22c8400b394b1970565029c">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr Geo — renderer-neutral geospatial interface styles — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/geo">
@@ -141,6 +141,22 @@ with application labels and layers.</p>
 labeled basemap controls. Native buttons must be wired by the host and
 unavailable providers must be disabled or omitted. No provider requests
 are made by these classes.</p>
+<h3 id="free-basic-color-editor">Free basic color editor</h3>
+<p><a href="../examples/geo-basic-editor.html">Open the optional basic Geo color editor</a>
+to change four schematic color roles and copy validated, shell-scoped CSS.
+This separate MIT documentation example needs JavaScript, but the CSS
+runtime does not. No providers, credentials, network requests or vector
+style editing are included.</p>
+<h3 id="rich-location-cards-and-responsive-inspection">Rich location cards and responsive inspection</h3>
+<p>Use <code>syn-geo-inspection</code> around the viewport and an adjacent named
+<code>syn-geo-inspector</code> aside. The inspector follows the map at narrow
+container widths rather than covering map controls or attribution.
+Compose a <code>syn-geo-callout syn-geo-rich-card</code> with a heading, visible
+status, optional <code>syn-geo-card-media</code> image with appropriate alternative
+text, and <code>syn-geo-card-actions</code> native links or buttons. No application
+selection, navigation or mutations are implemented by CSS. The host
+must wire actions, preserve accessible names and disable unavailable
+operations. Non-modal inspectors do not trap focus.</p>
 <h3 id="map-controls-and-overlays">Map controls and overlays</h3>
 <ul>
 <li><code>.syn-geo-controls</code>, <code>.syn-geo-control-group</code>, <code>.syn-geo-control</code> style the application's real <code>button</code> controls. A displayed control must work: wire zoom/pan to the map SDK, otherwise disable it.</li>
@@ -184,6 +200,8 @@ are made by these classes.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#a-map-ready-responsive-shell">A map-ready, responsive shell</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#markers-use-the-renderer-to-position-them">Markers: use the renderer to position them</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#marketplace-marker-labels-and-palettes-free-mit-candidate">Marketplace marker labels and palettes (free MIT candidate)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#free-basic-color-editor">Free basic color editor</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#rich-location-cards-and-responsive-inspection">Rich location cards and responsive inspection</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#map-controls-and-overlays">Map controls and overlays</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#theming-and-accessibility">Theming and accessibility</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#product-fit">Product fit</a>
@@ -198,6 +216,8 @@ are made by these classes.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#a-map-ready-responsive-shell">A map-ready, responsive shell</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#markers-use-the-renderer-to-position-them">Markers: use the renderer to position them</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#marketplace-marker-labels-and-palettes-free-mit-candidate">Marketplace marker labels and palettes (free MIT candidate)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#free-basic-color-editor">Free basic color editor</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#rich-location-cards-and-responsive-inspection">Rich location cards and responsive inspection</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#map-controls-and-overlays">Map controls and overlays</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#theming-and-accessibility">Theming and accessibility</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#product-fit">Product fit</a>
