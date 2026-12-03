@@ -363,7 +363,9 @@
     &.syn-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--syn-header-gap, 1rem); padding-block: var(--syn-header-padding-block, 2rem); }
     &.syn-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-nav-gap, 1rem); }
     &.syn-nav a { color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm) var(--syn-font-ui); }
-    &.syn-nav a:hover, &.syn-nav a[aria-current] { color: var(--syn-accent); }
+    /* aria-current="false" (and an empty value) explicitly means not current. */
+    &.syn-nav a:hover,
+    &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) { color: var(--syn-accent); }
     &.syn-stage {
       --syn-stage-pad: clamp(1.25rem, 4vw, 3rem);
       background: var(--syn-bg);
