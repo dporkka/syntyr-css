@@ -718,6 +718,10 @@
           "description": "Geo control group presentation in the geo.css module; use semantic HTML and consult its component example."
         },
         {
+          "name": "syn-geo-control-group--row",
+          "description": "Row appearance variant of the geo control group component; see geo.css for styles."
+        },
+        {
           "name": "syn-geo-controls",
           "description": "Geo controls presentation in the geo.css module; use semantic HTML and consult its component example."
         },
@@ -754,8 +758,28 @@
           "description": "Static diagram overlay for percentage-positioned markers, not for renderer-managed markers."
         },
         {
+          "name": "syn-geo-marker-pill",
+          "description": "Geo marker pill presentation in the geo.css module; use semantic HTML and consult its component example."
+        },
+        {
           "name": "syn-geo-overlay",
           "description": "Pointer-transparent overlay for application-owned map controls and legends."
+        },
+        {
+          "name": "syn-geo-palette-contrast",
+          "description": "Geo palette contrast presentation in the geo.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-geo-palette-light",
+          "description": "Geo palette light presentation in the geo.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-geo-palette-midnight",
+          "description": "Geo palette midnight presentation in the geo.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-geo-palette-monochrome",
+          "description": "Geo palette monochrome presentation in the geo.css module; use semantic HTML and consult its component example."
         },
         {
           "name": "syn-geo-scale",

@@ -2111,6 +2111,15 @@
       ]
     },
     {
+      "name": "syn-geo-control-group--row",
+      "module": "geo.css",
+      "description": "Row appearance variant of the geo control group component; see geo.css for styles.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.geo.css"
+      ]
+    },
+    {
       "name": "syn-geo-controls",
       "module": "geo.css",
       "description": "Geo controls presentation in the geo.css module; use semantic HTML and consult its component example.",
@@ -2192,9 +2201,54 @@
       ]
     },
     {
+      "name": "syn-geo-marker-pill",
+      "module": "geo.css",
+      "description": "Geo marker pill presentation in the geo.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.geo.css"
+      ]
+    },
+    {
       "name": "syn-geo-overlay",
       "module": "geo.css",
       "description": "Pointer-transparent overlay for application-owned map controls and legends.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.geo.css"
+      ]
+    },
+    {
+      "name": "syn-geo-palette-contrast",
+      "module": "geo.css",
+      "description": "Geo palette contrast presentation in the geo.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.geo.css"
+      ]
+    },
+    {
+      "name": "syn-geo-palette-light",
+      "module": "geo.css",
+      "description": "Geo palette light presentation in the geo.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.geo.css"
+      ]
+    },
+    {
+      "name": "syn-geo-palette-midnight",
+      "module": "geo.css",
+      "description": "Geo palette midnight presentation in the geo.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.geo.css"
+      ]
+    },
+    {
+      "name": "syn-geo-palette-monochrome",
+      "module": "geo.css",
+      "description": "Geo palette monochrome presentation in the geo.css module; use semantic HTML and consult its component example.",
       "stylesheets": [
         "syntyr.all.css",
         "syntyr.geo.css"
@@ -7346,7 +7400,13 @@
         "syn-geo-swatch",
         "syn-geo-scale",
         "syn-geo-attribution",
-        "syn-geo-data-list"
+        "syn-geo-data-list",
+        "syn-geo-marker-pill",
+        "syn-geo-control-group--row",
+        "syn-geo-palette-light",
+        "syn-geo-palette-midnight",
+        "syn-geo-palette-monochrome",
+        "syn-geo-palette-contrast"
       ],
       "notes": "Optional renderer-neutral CSS; load core then geo. The host renderer owns projection, attribution, marker positions, zooming, clustering and screen-reader data alternatives. See docs/geo.md."
     },
