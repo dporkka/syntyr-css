@@ -684,3 +684,50 @@ circuit family, support all four native triggers and six applicable export
 formats, and preserve the static tracks under reduced motion. Scroll-linked
 mode intentionally omits time-based stagger; standalone SVG does not include
 the HTML checkbox trigger.
+
+### Irregular grids and responsive backgrounds
+
+Eight additional layouts expand the editor's geometric library to fifteen:
+asymmetric, broken segments, offset junctions, maze traces, diagonal
+lattice, isometric lattice, hexagonal network and dot matrix.
+
+Use the grid generator to create irregular segments, staggered turns,
+orthogonal lines or diagonal traces. Choose 2–8 lines per axis (at most
+16 paths), an unsigned 32-bit seed and 4–24 viewBox units of edge spacing.
+The same settings produce the same geometry. Generated paths remain
+editable; there is no random generator in the exported code.
+
+The presentation selector offers inline SVG, responsive SVG, hero
+background and card background. Background exports contain a decorative
+SVG behind replaceable content, use non-scaling strokes, preserve aspect
+ratio with crop-to-cover and retain static geometry under reduced motion.
+Layout CSS is outside the motion media query. The SVG cannot intercept
+pointer input. Responsive SVG and background modes use standalone HTML/CSS
+or JSX rather than Syntyr-native markup; a responsive SVG can also be
+exported as SVG when the trigger does not require HTML. Hero and card
+wrappers are HTML-only compositions, not standalone SVG files.
+
+Grid signal controls include packet length (0.01–0.25 of the packet
+period), one to four packets per path, signal opacity, track opacity,
+duration and stagger. The editor emits optional grid-specific custom
+properties for the normalized dash lengths, gaps and opacity. Scroll
+triggers still use viewport progress instead of time-based timing.
+Adjust background and signal contrast for the final page; the geometry
+is decorative rather than a source of essential information.
+
+### Saved and layered compositions
+
+Copy a versioned composition JSON file and paste it into Restore saved
+composition to restore the validated settings and geometry. JSON is an
+editor configuration, not an embeddable animation. Imports are bounded
+and never interpreted as markup or executable code.
+
+Use Layered background to capture up to four independently timed on-load
+SVG stroke, circuit or grid layers. Change settings in the main editor,
+add another layer, or edit/replace/reorder/remove existing layers. Each
+layer retains its preset, geometry, color, duration, delay, easing,
+direction, iteration count and stagger. The exported hero wrapper stacks
+decorative SVGs behind replaceable content. Copy HTML/CSS, JSX or versioned
+layer JSON; restore a saved layer composition independently of the main
+editor. Independent hover, click and scroll triggers are not supported in
+layer stacks. Repeats remain opt-in, and playback needs no runtime library.

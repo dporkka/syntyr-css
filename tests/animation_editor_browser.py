@@ -59,8 +59,115 @@ def main():
             grid_export.emulate_media(reduced_motion="no-preference")
             assert grid_export.locator("path[stroke-opacity='0']").first.evaluate("n=>getComputedStyle(n).animationTimeline").startswith("--syn-embed-")
             page.emulate_media(reduced_motion="reduce")
-            assert grid.first.evaluate("n=>getComputedStyle(n).animationName") == "none"
+            page.wait_for_function("getComputedStyle(document.querySelector('#preview [data-syn-animate]')).animationName === 'none'")
             assert page.locator("#preview path:not([stroke-opacity])").count() == 10
+            page.emulate_media(reduced_motion="no-preference")
+            page.locator("select[name=trigger]").select_option("load")
+            for name, count in [("grid-asymmetric",8),("grid-broken",10),("grid-offset",7),("grid-maze",6),("grid-diagonal",7),("grid-isometric",8),("grid-hex",7),("grid-dots",5)]:
+                page.locator("#layout").select_option(name)
+                assert grid.count() == count, name
+            page.locator("#grid-pattern").select_option("staggered")
+            page.locator("#grid-density").fill("6")
+            page.locator("#grid-seed").fill("42")
+            page.locator("#generate-grid").click()
+            generated = page.locator("textarea[name=path]").input_value()
+            assert grid.count() == 12
+            page.locator("#generate-grid").click()
+            assert page.locator("textarea[name=path]").input_value() == generated
+            page.locator("#grid-seed").fill("43")
+            page.locator("#generate-grid").click()
+            assert page.locator("textarea[name=path]").input_value() != generated
+            page.locator("input[name=packetLength]").fill("0.09")
+            page.locator("input[name=signalOpacity]").fill("0.6")
+            page.locator("input[name=trackOpacity]").fill("0.4")
+            page.locator("select[name=iterations]").select_option("infinite")
+            page.locator("input[name=duration]").fill("3000")
+            page.locator("select[name=preset]").select_option("grid-trace-flow")
+            page.locator("#seek").evaluate("n => { n.value = 50; n.dispatchEvent(new Event('input', {bubbles:true})); }")
+            assert grid.first.evaluate("n=>getComputedStyle(n).strokeOpacity") == "0.6"
+            assert grid.first.evaluate("n=>parseFloat(getComputedStyle(n).strokeDasharray)") == .09
+            page.locator("input[name=packetCount]").fill("3")
+            page.locator("#seek").evaluate("n => { n.value = 50; n.dispatchEvent(new Event('input', {bubbles:true})); }")
+            assert grid.first.evaluate("n=>parseFloat(getComputedStyle(n).strokeDasharray)") == .03
+            page.locator("select[name=presentation]").select_option("hero")
+            page.locator("input[name=backgroundColor]").fill("#0f172a")
+            assert page.locator("#preview section svg").count() == 1
+            assert page.locator("#preview section svg").evaluate("n=>getComputedStyle(n).pointerEvents") == "none"
+            assert page.locator("#preview section").evaluate("n=>n.clientWidth") > 200
+            page.locator("#format").select_option("embed")
+            hero = page.locator("#code").input_value()
+            grid_export.set_content(hero)
+            assert grid_export.locator("section svg").evaluate("n=>getComputedStyle(n).position") == "absolute"
+            assert grid_export.locator("section svg").evaluate("n=>getComputedStyle(n).pointerEvents") == "none"
+            assert grid_export.locator("section svg path[stroke-opacity='0']").first.evaluate("n=>getComputedStyle(n).animationName").startswith("syn-embed-")
+            grid_export.set_viewport_size({"width":1024,"height":768})
+            assert grid_export.locator("section").evaluate("n=>n.clientWidth") > 900
+            grid_export.set_viewport_size({"width":360,"height":800})
+            assert grid_export.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            grid_export.emulate_media(reduced_motion="reduce")
+            grid_export.wait_for_function("getComputedStyle(document.querySelector('section svg path[stroke-opacity]')).animationName === 'none'")
+            assert grid_export.locator("section svg").evaluate("n=>getComputedStyle(n).position") == "absolute"
+            assert grid_export.locator("section svg path:not([stroke-opacity])").first.evaluate("n=>getComputedStyle(n).opacity") == "0.4"
+            assert grid_export.locator("section div").inner_text() == "Your content"
+            page.locator("#format").select_option("composition")
+            saved = page.locator("#code").input_value()
+            page.locator("select[name=presentation]").select_option("card")
+            assert page.locator("#preview section").evaluate("n=>getComputedStyle(n).minHeight") == "192px"
+            page.locator("select[name=presentation]").select_option("responsive")
+            assert page.locator("#preview svg").evaluate("n=>n.clientWidth") > 200
+            page.locator("#format").select_option("svg")
+            assert page.locator("#code").input_value().startswith("<svg")
+            page.locator("details summary").first.click()
+            page.locator("#restore-json").fill(saved)
+            page.locator("#restore-composition").click()
+            assert page.locator("#restore-status").inner_text() == "Composition restored."
+            assert page.locator("select[name=presentation]").input_value() == "hero"
+            assert page.locator("input[name=packetLength]").input_value() == "0.09"
+            page.locator("#format").select_option("composition")
+            assert page.locator("#code").input_value() == saved
+            page.locator("#restore-json").fill('{"version":1,"settings":{"preset":"grid-trace-flow","path":"<script>"}}')
+            page.locator("#restore-composition").click()
+            assert "Invalid SVG path" in page.locator("#restore-status").inner_text()
+            assert page.locator("#code").input_value() == saved
+            # Independent layer timing and geometry, edit/replace/reorder, JSON restoration.
+            page.locator("#add-layer").click()
+            page.locator("select[name=preset]").select_option("electron-reverse")
+            page.locator("#layout").select_option("branch")
+            page.locator("input[name=duration]").fill("1800")
+            page.locator("input[name=delay]").fill("300")
+            page.locator("input[name=color]").fill("#22c55e")
+            page.locator("#add-layer").click()
+            assert page.locator("#layers li").count() == 2
+            assert page.locator("#layer-preview svg").count() == 2
+            page.locator("#layer-format").select_option("embed")
+            grid_export.emulate_media(reduced_motion="no-preference")
+            grid_export.set_content(page.locator("#layer-code").input_value())
+            assert grid_export.locator("section svg").count() == 2
+            assert grid_export.locator("svg").nth(0).locator("path[stroke-opacity]").first.evaluate("n=>getComputedStyle(n).animationDuration") == "3s"
+            assert grid_export.locator("svg").nth(1).locator("path[stroke-opacity]").first.evaluate("n=>getComputedStyle(n).animationDuration") == "1.8s"
+            assert grid_export.locator("svg").nth(1).locator("path[stroke-opacity]").first.evaluate("n=>getComputedStyle(n).animationDelay") == "0.3s"
+            grid_export.emulate_media(reduced_motion="reduce")
+            grid_export.wait_for_function("getComputedStyle(document.querySelector('svg path[stroke-opacity]')).animationName === 'none'")
+            assert grid_export.locator("section svg").count() == 2
+            page.get_by_role("button",name="Edit layer 1",exact=True).click()
+            assert page.locator("select[name=preset]").input_value() == "grid-trace-flow"
+            page.locator("input[name=duration]").fill("2500")
+            page.get_by_role("button",name="Replace layer 1",exact=True).click()
+            assert "2500 ms" in page.locator("#layers li").first.inner_text()
+            page.get_by_role("button",name="Move up layer 2",exact=True).click()
+            assert "electron-reverse" in page.locator("#layers li").first.inner_text()
+            page.locator("#layer-format").select_option("composition")
+            stack = page.locator("#layer-code").input_value()
+            page.get_by_role("button",name="Remove layer 2",exact=True).click()
+            assert page.locator("#layers li").count() == 1
+            page.get_by_text("Restore layered composition",exact=True).click()
+            page.locator("#restore-layers-json").fill(stack)
+            page.locator("#restore-layers").click()
+            assert page.locator("#layers li").count() == 2
+            assert page.locator("#layer-code").input_value() == stack
+            page.locator("#copy-layers").click()
+            page.wait_for_function("document.getElementById('layer-status').textContent === 'Copied layered code.'")
+            assert page.evaluate("navigator.clipboard.readText()") == stack
             grid_export.close()
             page.emulate_media(reduced_motion="no-preference")
             page.reload()
@@ -184,7 +291,7 @@ def main():
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
             assert not errors, errors
             browser.close()
-            print("PASS: 38 presets + custom keyframes, minimalist grids, circuit sequencing, SVG import/export, React, hover/focus, click and scroll triggers, clipboard, reduced motion and mobile reflow")
+            print("PASS: 38 presets + custom keyframes, minimalist/irregular grids, seeded generation, responsive hero/card, signal controls, JSON roundtrip, independent layers, circuit sequencing, SVG import/export, React, hover/focus, click and scroll triggers, clipboard, reduced motion and mobile reflow")
     finally:
         server.shutdown()
 

@@ -1,4 +1,4 @@
-import { presets, normalize, buildExport, layouts, defaultFrames, defaultPath, importSVG } from './animation-editor-model.mjs';
+import { presets, normalize, buildExport, layouts, defaultFrames, defaultPath, importSVG, generateGrid, saveComposition, loadComposition, buildLayerStack, loadLayerStack } from './animation-editor-model.mjs';
 import { copyText } from '../dist/syntyr.copy.mjs';
 
 const $ = id => document.getElementById(id);
@@ -22,6 +22,7 @@ function findFrames(rules, name) {
 }
 let output = null, settings = null, customSheet = null, lastPreset = '', importGeneration = 0;
 let customFrames = defaultFrames.map(f=>({...f}));
+let layers = [], layerSheet = null, layerOutput = null;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function showCode() {
   const formatSelect = $('format');
@@ -38,6 +39,7 @@ function showCode() {
     css: 'Add this CSS to your stylesheet and paste the matching HTML format.',
     svg: 'Save this as an .svg file or paste inline. Embedded animation support depends on the host browser and policy.',
     react: 'Paste this JSX fragment into a React component. No animation library is required.',
+    composition: 'Save this JSON and restore it later in the editor. It is not an embeddable animation.',
     syntyr: 'Load the matching source-candidate syntyr.motion.css locally. Paste this markup into your page.',
   }[format];
 }
@@ -72,23 +74,29 @@ function render() {
     if (form.elements.easing.value === 'ease-out') form.elements.easing.value = 'linear';
   }
   $('grid-style').hidden = !grid;
+  $('grid-generator').hidden = !grid;
+  for (const name of ['packetLength','packetCount','signalOpacity']) form.elements[name].disabled = !grid;
+  form.elements.presentation.disabled = !stroke;
   lastPreset = select.value;
   $('stroke-options').hidden = !stroke;
   $('css-options').hidden = stroke || custom;
   $('keyframe-options').hidden = !custom;
   clearSheet();
   try {
-    settings = normalize({...Object.fromEntries(new FormData(form)), frames:customFrames});
+    const data = Object.fromEntries(new FormData(form));
+    for (const name of ['packetLength','signalOpacity']) if (data[name] === '') delete data[name];
+    settings = normalize({...data, frames:customFrames});
     const frames = custom ? undefined : findFrames($('motion-styles').sheet.cssRules, 'syn-animate-' + settings.preset);
-    output = buildExport(settings, frames);
+    output = {...buildExport(settings, frames),composition:saveComposition(settings)};
     const template = document.createElement('template');
     // Only fixed markup, validated path data and bounded numeric values are emitted.
-    if (custom) {
+    if (custom || !output.syntyr) {
       customSheet = new CSSStyleSheet();
       customSheet.replaceSync(output.css);
       document.adoptedStyleSheets = [...document.adoptedStyleSheets, customSheet];
       template.innerHTML = output.html;
-      template.content.firstElementChild.lastElementChild.classList.add('animation-sample');
+      if (custom) template.content.firstElementChild.lastElementChild.classList.add('animation-sample');
+      else template.content.firstElementChild.classList.add('animation-responsive-preview');
     } else {
       template.innerHTML = output.syntyr;
       if (!stroke) template.content.querySelector('[data-syn-animate]').classList.add('animation-sample');
@@ -110,6 +118,7 @@ function render() {
     $('editor-error').textContent = error instanceof Error ? error.message : 'Unable to generate this animation.';
   }
   showCode();
+  $('add-layer').disabled = !output || layers.length >= 4 || !['stroke','grid','circuit'].includes(settings?.kind) || settings?.trigger !== 'load';
 }
 function paintFrames() {
   const list = $('keyframes');
@@ -151,7 +160,42 @@ $('grid-style').addEventListener('click',()=>{
   form.elements.color.value = '#2563eb';
   form.elements.stagger.value = '80';
   form.elements.easing.value = 'linear';
+  form.elements.trackOpacity.value = '1';
+  form.elements.packetLength.value = '';
+  form.elements.packetCount.value = '1';
+  form.elements.signalOpacity.value = '';
   render();
+});
+$('generate-grid').addEventListener('click',()=>{
+  try {
+    const path = generateGrid({pattern:$('grid-pattern').value,density:$('grid-density').value,seed:$('grid-seed').value,spacing:$('grid-spacing').value});
+    importGeneration++;
+    form.elements.path.value = path;
+    form.elements.viewBox.value = '0 0 100 100';
+    $('layout').value = '';
+    $('generator-status').textContent = 'Generated '+path.split('\n').length+' paths.';
+    render();
+  } catch (error) { $('generator-status').textContent = error.message; }
+});
+function restoreSettings(restored) {
+  importGeneration++;
+  for (const [name,value] of Object.entries(restored)) {
+    const field = form.elements.namedItem(name);
+    if (!field || value === null) continue;
+    if (name === 'iterations' && !Array.from(field.options).some(o=>o.value===String(value))) field.append(new Option(value+' times',String(value)));
+    field.value = String(value);
+  }
+  customFrames = (restored.frames ?? defaultFrames).map(f=>({...f}));
+  lastPreset = restored.preset;
+  $('layout').value = '';
+  paintFrames();
+  render();
+}
+$('restore-composition').addEventListener('click',()=>{
+  try {
+    restoreSettings(loadComposition($('restore-json').value));
+    $('restore-status').textContent = output ? 'Composition restored.' : 'Composition could not be rendered.';
+  } catch (error) { $('restore-status').textContent = error.message; }
 });
 $('layout').addEventListener('change',()=>{
   if (Object.hasOwn(layouts,$('layout').value)) {
@@ -183,7 +227,7 @@ $('svg-import').addEventListener('change',async()=>{
 });
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('input', event => {
-  if (event.target === $('svg-import') || event.target === $('layout')) return;
+  if (['svg-import','layout','grid-pattern','grid-density','grid-seed','grid-spacing'].includes(event.target.id)) return;
   if ([form.elements.path,form.elements.viewBox,select].includes(event.target)) importGeneration++;
   render();
 });
@@ -229,7 +273,65 @@ $('copy').addEventListener('click', async () => {
   }
 });
 $('select').addEventListener('click', () => { $('code').focus(); $('code').select(); });
-reducedMotion.addEventListener('change', render);
+function showLayerCode() {
+  $('layer-code').value = layerOutput?.[$('layer-format').value] ?? '';
+  $('copy-layers').disabled = !layerOutput;
+}
+function renderLayers() {
+  if (layerSheet) document.adoptedStyleSheets = document.adoptedStyleSheets.filter(s=>s!==layerSheet);
+  layerSheet = layerOutput = null;
+  $('layer-preview').replaceChildren();
+  $('layers').replaceChildren();
+  for (const [i,layer] of layers.entries()) {
+    const item = document.createElement('li');
+    const label = document.createElement('span');
+    label.textContent = layer.preset+' · '+layer.duration+' ms · '+layer.color;
+    item.append(label);
+    const controls = document.createElement('div'); controls.className='syn-cluster';
+    for (const [text,action,disabled] of [
+      ['Edit',()=>{ restoreSettings(layer); },false],
+      ['Replace',()=>{if (output && ['stroke','circuit','grid'].includes(settings.kind) && settings.trigger==='load') { layers[i]=settings; renderLayers(); } else $('layer-status').textContent='Choose an on-load SVG trace first.';},false],
+      ['Move up',()=>{[layers[i-1],layers[i]]=[layers[i],layers[i-1]];renderLayers();},i===0],
+      ['Remove',()=>{layers.splice(i,1);renderLayers();},false],
+    ]) {
+      const button=document.createElement('button');
+      button.type='button'; button.className='syn-button'; button.textContent=text; button.disabled=disabled;
+      button.setAttribute('aria-label',text+' layer '+(i+1)); button.addEventListener('click',action); controls.append(button);
+    }
+    item.append(controls); $('layers').append(item);
+  }
+  try {
+    if (layers.length) {
+      layerOutput=buildLayerStack({layers,backgroundColor:$('layer-background').value},id=>findFrames($('motion-styles').sheet.cssRules,'syn-animate-'+id));
+      layerSheet=new CSSStyleSheet(); layerSheet.replaceSync(layerOutput.css);
+      document.adoptedStyleSheets=[...document.adoptedStyleSheets,layerSheet];
+      const template=document.createElement('template');template.innerHTML=layerOutput.html;
+      $('layer-preview').replaceChildren(template.content);
+    }
+    $('layer-status').textContent=layers.length+' / 4 layers';
+  } catch(error) { $('layer-status').textContent=error.message; }
+  $('replay-layers').disabled=!layerOutput;
+  $('add-layer').disabled=!output || layers.length>=4 || !['stroke','grid','circuit'].includes(settings?.kind) || settings?.trigger!=='load';
+  showLayerCode();
+}
+$('add-layer').addEventListener('click',()=>{if (!output || layers.length>=4 || !['stroke','grid','circuit'].includes(settings.kind) || settings.trigger!=='load') return; layers.push(settings); renderLayers();});
+$('layer-background').addEventListener('input',renderLayers);
+$('replay-layers').addEventListener('click',renderLayers);
+$('layer-format').addEventListener('change',showLayerCode);
+$('restore-layers').addEventListener('click',()=>{
+  try {
+    const stack=loadLayerStack($('restore-layers-json').value);
+    layers=stack.layers; $('layer-background').value=stack.backgroundColor;
+    renderLayers();
+  } catch(error) { $('layer-status').textContent=error.message; }
+});
+$('copy-layers').addEventListener('click',async()=>{
+  const code=$('layer-code').value;
+  try { await copyText(code); if ($('layer-code').value===code) $('layer-status').textContent='Copied layered code.'; }
+  catch { if ($('layer-code').value===code) { $('layer-code').focus(); $('layer-code').select(); $('layer-status').textContent='Copy the selected code manually.'; } }
+});
+reducedMotion.addEventListener('change',()=>{render();renderLayers();});
 paintFrames();
 $('editor').hidden = false;
 render();
+renderLayers();

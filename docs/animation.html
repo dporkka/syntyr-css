@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="4f7b891a2abd558f450c407e131a036273575807669e91f5701e1cfa36e6b1a5">
+  <meta name="syntyr-source-sha256" content="7d032ae5a5c705006571525ee32d1b65f408ab094e1c0c7204d8b5c6269c5ae3">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -838,6 +838,45 @@ circuit family, support all four native triggers and six applicable export
 formats, and preserve the static tracks under reduced motion. Scroll-linked
 mode intentionally omits time-based stagger; standalone SVG does not include
 the HTML checkbox trigger.</p>
+<h3 id="irregular-grids-and-responsive-backgrounds">Irregular grids and responsive backgrounds</h3>
+<p>Eight additional layouts expand the editor's geometric library to fifteen:
+asymmetric, broken segments, offset junctions, maze traces, diagonal
+lattice, isometric lattice, hexagonal network and dot matrix.</p>
+<p>Use the grid generator to create irregular segments, staggered turns,
+orthogonal lines or diagonal traces. Choose 2–8 lines per axis (at most
+16 paths), an unsigned 32-bit seed and 4–24 viewBox units of edge spacing.
+The same settings produce the same geometry. Generated paths remain
+editable; there is no random generator in the exported code.</p>
+<p>The presentation selector offers inline SVG, responsive SVG, hero
+background and card background. Background exports contain a decorative
+SVG behind replaceable content, use non-scaling strokes, preserve aspect
+ratio with crop-to-cover and retain static geometry under reduced motion.
+Layout CSS is outside the motion media query. The SVG cannot intercept
+pointer input. Responsive SVG and background modes use standalone HTML/CSS
+or JSX rather than Syntyr-native markup; a responsive SVG can also be
+exported as SVG when the trigger does not require HTML. Hero and card
+wrappers are HTML-only compositions, not standalone SVG files.</p>
+<p>Grid signal controls include packet length (0.01–0.25 of the packet
+period), one to four packets per path, signal opacity, track opacity,
+duration and stagger. The editor emits optional grid-specific custom
+properties for the normalized dash lengths, gaps and opacity. Scroll
+triggers still use viewport progress instead of time-based timing.
+Adjust background and signal contrast for the final page; the geometry
+is decorative rather than a source of essential information.</p>
+<h3 id="saved-and-layered-compositions">Saved and layered compositions</h3>
+<p>Copy a versioned composition JSON file and paste it into Restore saved
+composition to restore the validated settings and geometry. JSON is an
+editor configuration, not an embeddable animation. Imports are bounded
+and never interpreted as markup or executable code.</p>
+<p>Use Layered background to capture up to four independently timed on-load
+SVG stroke, circuit or grid layers. Change settings in the main editor,
+add another layer, or edit/replace/reorder/remove existing layers. Each
+layer retains its preset, geometry, color, duration, delay, easing,
+direction, iteration count and stagger. The exported hero wrapper stacks
+decorative SVGs behind replaceable content. Copy HTML/CSS, JSX or versioned
+layer JSON; restore a saved layer composition independently of the main
+editor. Independent hover, click and scroll triggers are not supported in
+layer stacks. Repeats remain opt-in, and playback needs no runtime library.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -862,6 +901,8 @@ the HTML checkbox trigger.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#electronic-circuit-traces">Electronic circuit traces</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#native-triggers">Native triggers</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#minimalist-grid-traces">Minimalist grid traces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#irregular-grids-and-responsive-backgrounds">Irregular grids and responsive backgrounds</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#saved-and-layered-compositions">Saved and layered compositions</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -887,6 +928,8 @@ the HTML checkbox trigger.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#electronic-circuit-traces">Electronic circuit traces</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#native-triggers">Native triggers</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#minimalist-grid-traces">Minimalist grid traces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#irregular-grids-and-responsive-backgrounds">Irregular grids and responsive backgrounds</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#saved-and-layered-compositions">Saved and layered compositions</a>
             </nav>
           </details>
         </aside>

@@ -141,3 +141,77 @@ test('grid input preserves explicit path and styling and rejects unknown layouts
   assert.throws(()=>normalize({preset:'grid-trace-flow',layout:'bad'}),/layout/i);
   assert.equal(normalize({preset:'electron-flow'}).strokeWidth,4);
 });
+
+test('irregular layouts and seeded procedural patterns are bounded and reproducible', async () => {
+  const {layouts, generateGrid} = await import('../examples/animation-editor-model.mjs');
+  for (const name of ['grid-asymmetric','grid-broken','grid-offset','grid-maze','grid-diagonal','grid-isometric','grid-hex','grid-dots']) {
+    assert.ok(Object.hasOwn(layouts,name),name);
+    assert.ok(normalize({preset:'grid-trace-flow',layout:name}).paths.length <= 16);
+  }
+  const a = generateGrid({pattern:'irregular',density:6,seed:42,spacing:12});
+  assert.equal(a,generateGrid({pattern:'irregular',density:6,seed:42,spacing:12}));
+  assert.notEqual(a,generateGrid({pattern:'irregular',density:6,seed:43,spacing:12}));
+  assert.notEqual(a,generateGrid({pattern:'irregular',density:6,seed:42,spacing:20}));
+  assert.equal(normalize({preset:'grid-trace-flow',path:a}).paths.length,12);
+  assert.equal(normalize({preset:'grid-trace-flow',path:generateGrid({pattern:'orthogonal',density:8})}).paths.length,16);
+  assert.throws(()=>generateGrid({density:9}),/density/i);
+  assert.throws(()=>generateGrid({seed:-1}),/seed/i);
+});
+test('responsive background embeds keep layout outside reduced-motion media and content above the art', () => {
+  const frames = '@keyframes syn-animate-grid-trace-flow { from {stroke-opacity:1;} to {stroke-opacity:1;} }';
+  const out = buildExport({preset:'grid-trace-flow',presentation:'hero',backgroundColor:'#0f172a',trackOpacity:.4,packetLength:.09,signalOpacity:.6},frames);
+  assert.match(out.html,/<svg[^>]*aria-hidden="true"/);
+  assert.match(out.html,/Your content/);
+  assert.match(out.css,/position: absolute/);
+  assert.match(out.css,/pointer-events: none/);
+  assert.ok(out.css.indexOf('position: absolute') < out.css.indexOf('@media (prefers-reduced-motion'));
+  assert.match(out.css,/--syn-grid-packet-length: 0.09/);
+  assert.match(out.css,/--syn-grid-signal-opacity: 0.6/);
+  assert.match(out.html,/opacity="0.4"/);
+  assert.equal(out.svg,null);
+  assert.equal(out.syntyr,null);
+  assert.doesNotMatch(out.embed,/<script|<link/);
+  assert.throws(()=>normalize({preset:'grid-trace-flow',presentation:'hero',backgroundColor:'red;display:none'}),/color/i);
+  assert.throws(()=>normalize({preset:'grid-trace-flow',packetLength:1}),/packet/i);
+});
+test('saved composition JSON round-trips normalized settings and rejects malformed or unsafe inputs', async () => {
+  const {saveComposition, loadComposition} = await import('../examples/animation-editor-model.mjs');
+  const s = normalize({preset:'grid-trace-scan',layout:'grid-asymmetric',presentation:'card',packetLength:.11,signalOpacity:.8});
+  assert.deepEqual(loadComposition(saveComposition(s)),s);
+  assert.throws(()=>loadComposition('{"version":2,"settings":{}}'),/version/i);
+  assert.throws(()=>loadComposition('{"version":1,"settings":{"preset":"grid-trace-flow","path":"<script>"}}'),/path/i);
+  assert.throws(()=>loadComposition('x'.repeat(65537)),/composition/i);
+});
+
+test('layered backgrounds preserve independent timings and preset styling in a bounded composition', async () => {
+  const {buildLayerStack,saveLayerStack,loadLayerStack} = await import('../examples/animation-editor-model.mjs');
+  const layers = [
+    {preset:'grid-trace-flow',layout:'grid-offset',duration:1500,delay:200,color:'#2563eb',iterations:'infinite'},
+    {preset:'electron-reverse',layout:'branch',duration:3200,delay:900,color:'#22c55e',iterations:2}
+  ];
+  const stack = {layers,backgroundColor:'#0f172a'};
+  const frames = {'grid-trace-flow':'@keyframes syn-animate-grid-trace-flow { from {stroke-opacity:1;} to {stroke-opacity:1;} }','electron-reverse':'@keyframes syn-animate-electron-reverse { from {stroke-opacity:1;} to {stroke-opacity:1;} }'};
+  const out = buildLayerStack(stack, id=>frames[id]);
+  assert.match(out.css,/1500ms/);
+  assert.match(out.css,/3200ms/);
+  assert.match(out.css,/900ms/);
+  assert.equal((out.html.match(/<svg /g)||[]).length,2);
+  assert.match(out.html,/Your content/);
+  assert.match(out.css,/pointer-events: none/);
+  assert.doesNotMatch(out.embed,/<script|<link/);
+  assert.deepEqual(loadLayerStack(saveLayerStack(stack)),loadLayerStack(saveLayerStack(loadLayerStack(saveLayerStack(stack)))));
+  assert.throws(()=>buildLayerStack({layers:Array(5).fill(layers[0])},id=>frames[id]),/layer/i);
+  assert.throws(()=>buildLayerStack({layers:[{preset:'fade-in'}]},id=>frames[id]),/layer/i);
+  assert.throws(()=>buildLayerStack({layers:[{...layers[0],trigger:'click'}]},id=>frames[id]),/trigger/i);
+});
+
+test('packet count controls repeated signals without changing the period or allowing unsafe gaps', () => {
+  const frames = '@keyframes syn-animate-grid-trace-flow { from {stroke-opacity:1;} to {stroke-opacity:1;} }';
+  const s = normalize({preset:'grid-trace-flow',packetLength:.08,packetCount:4});
+  assert.equal(s.packetCount,4);
+  const out = buildExport(s,frames);
+  assert.match(out.css,/--syn-grid-packet-length: 0.02;/);
+  assert.match(out.css,/--syn-grid-packet-gap: 0.2300;/);
+  assert.throws(()=>normalize({preset:'grid-trace-flow',packetCount:5}),/packet/i);
+  assert.throws(()=>normalize({preset:'grid-trace-flow',packetCount:1.5}),/packet/i);
+});

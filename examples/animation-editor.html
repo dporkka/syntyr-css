@@ -47,9 +47,12 @@
           </fieldset>
           <fieldset id="stroke-options" hidden class="animation-fields">
             <legend>SVG stroke and circuit geometry</legend>
-            <label class="animation-wide">Trace layout<select id="layout"><option value="">Choose a layout…</option><option value="chip">Chip traces</option><option value="bus">Parallel bus</option><option value="branch">Branching circuit</option><option value="mesh">Network mesh</option><option value="grid-square">Square grid</option><option value="grid-columns">Column grid</option><option value="grid-crosshatch">Crosshatch grid</option></select></label>
+            <label class="animation-wide">Trace layout<select id="layout"><option value="">Choose a layout…</option><option value="chip">Chip traces</option><option value="bus">Parallel bus</option><option value="branch">Branching circuit</option><option value="mesh">Network mesh</option><option value="grid-square">Square grid</option><option value="grid-columns">Column grid</option><option value="grid-crosshatch">Crosshatch grid</option><option value="grid-asymmetric">Asymmetric grid</option><option value="grid-broken">Broken segments</option><option value="grid-offset">Offset junctions</option><option value="grid-maze">Maze traces</option><option value="grid-diagonal">Diagonal lattice</option><option value="grid-isometric">Isometric lattice</option><option value="grid-hex">Hexagonal network</option><option value="grid-dots">Dot matrix</option></select></label>
             <button class="syn-button animation-wide" id="grid-style" type="button" hidden>Apply minimalist grid defaults</button>
             <label>Stagger (ms)<input name="stagger" type="number" min="0" max="2000" step="25" value="0"></label>
+            <label>Presentation<select name="presentation"><option value="inline">160px inline SVG</option><option value="responsive">Responsive SVG</option><option value="hero">Hero background</option><option value="card">Card background</option></select></label>
+            <label>Background color<input name="backgroundColor" type="color" value="#f8fafc"></label>
+            <label>Track opacity<input name="trackOpacity" type="number" min="0" max="1" step=".05" value="1"></label>
             <label>Track color<input name="trackColor" type="color" value="#64748b"></label>
             <label class="animation-wide">SVG viewBox<input name="viewBox" value="0 0 100 100"></label>
             <label>Stroke color<input name="color" type="color" value="#2563eb"></label>
@@ -58,6 +61,19 @@
             <label class="animation-wide">Import SVG path geometry<input type="file" id="svg-import" accept=".svg,image/svg+xml"></label>
             <p class="syn-caption animation-wide">Up to 16 paths; import plain paths and groups without transforms or active markup. Colors are set here; imported styling is discarded.</p>
             <p id="import-status" class="syn-caption animation-wide" role="status"></p>
+            <fieldset id="grid-generator" class="animation-wide animation-fields" hidden>
+              <legend>Generate a grid</legend>
+              <label>Pattern<select id="grid-pattern"><option value="irregular">Irregular segments</option><option value="staggered">Staggered turns</option><option value="orthogonal">Orthogonal</option><option value="diagonal">Diagonal</option></select></label>
+              <label>Lines per axis<input id="grid-density" type="number" min="2" max="8" value="5"></label>
+              <label>Seed<input id="grid-seed" type="number" min="0" max="4294967295" value="1"></label>
+              <label>Edge spacing<input id="grid-spacing" type="number" min="4" max="24" value="8"></label>
+              <button id="generate-grid" type="button" class="syn-button animation-wide">Generate paths</button>
+              <label>Packet length (0.01–0.25)<input name="packetLength" type="number" min=".01" max=".25" step=".01" placeholder="Preset default"></label>
+              <label>Packets per path<input name="packetCount" type="number" min="1" max="4" value="1"></label>
+              <label>Signal opacity<input name="signalOpacity" type="number" min="0" max="1" step=".05" placeholder="Preset default"></label>
+              <p class="syn-caption animation-wide">Same seed and settings produce the same paths. Use duration to change propagation speed.</p>
+              <p id="generator-status" class="syn-caption animation-wide" role="status"></p>
+            </fieldset>
           </fieldset>
           <fieldset id="keyframe-options" hidden class="syn-stack">
             <legend>Custom keyframes</legend>
@@ -84,13 +100,37 @@
               <option value="html">HTML only</option>
               <option value="css">CSS only</option>
               <option value="svg">Standalone animated SVG</option>
-              <option value="react">React JSX</option>
+              <option value="react">React JSX</option><option value="composition">Saved composition (JSON)</option>
               <option value="syntyr">Syntyr markup (motion.css required)</option>
             </select></label>
             <p class="syn-caption" id="export-help">Paste the whole snippet into an HTML embed. For strict CSP, copy HTML and CSS separately into your own stylesheet.</p>
             <label>Generated code<textarea id="code" rows="10" readonly spellcheck="false"></textarea></label>
             <div class="syn-cluster"><button id="copy" type="button" class="syn-button syn-button--primary">Copy code</button><button id="select" type="button" class="syn-button">Select code</button></div>
             <p id="copy-status" role="status" class="syn-caption"></p>
+            <details>
+              <summary>Restore saved composition</summary>
+              <label>Paste composition JSON<textarea id="restore-json" rows="5" maxlength="65536" spellcheck="false"></textarea></label>
+              <button id="restore-composition" type="button" class="syn-button">Restore composition</button>
+              <p id="restore-status" role="status" class="syn-caption"></p>
+            </details>
+          </section>
+          <section class="syn-panel syn-stack">
+            <h2 class="syn-heading">Layered background</h2>
+            <p class="syn-caption">Capture up to four on-load SVG animations from the current editor, each with its own timing, color and geometry.</p>
+            <button id="add-layer" type="button" class="syn-button">Add current trace as layer</button>
+            <label>Layered background color<input id="layer-background" type="color" value="#f8fafc"></label>
+            <ol id="layers" class="syn-stack"></ol>
+            <div id="layer-preview" class="animation-preview" role="group" aria-label="Layered background preview"></div>
+            <button id="replay-layers" type="button" class="syn-button">Replay layers</button>
+            <label>Layer export<select id="layer-format"><option value="embed">Standalone HTML + CSS</option><option value="html">HTML</option><option value="css">CSS</option><option value="react">React JSX</option><option value="composition">Layer composition JSON</option></select></label>
+            <label>Layered code<textarea id="layer-code" readonly rows="5" spellcheck="false"></textarea></label>
+            <button id="copy-layers" type="button" class="syn-button">Copy layered code</button>
+            <details>
+              <summary>Restore layered composition</summary>
+              <label>Paste layer JSON<textarea id="restore-layers-json" rows="5" maxlength="262144" spellcheck="false"></textarea></label>
+              <button id="restore-layers" type="button" class="syn-button">Restore layers</button>
+            </details>
+            <p id="layer-status" role="status" class="syn-caption"></p>
           </section>
         </div>
       </div>

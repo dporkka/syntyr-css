@@ -321,10 +321,10 @@
   @keyframes syn-animate-electron-scan { 0%, 100% { stroke-opacity: 1; stroke-dasharray: .16 .84; stroke-dashoffset: 0; } 50% { stroke-opacity: 1; stroke-dasharray: .16 .84; stroke-dashoffset: -1; } }
 
   /* Minimalist grid traces: short packets over separate thin static tracks. */
-  @keyframes syn-animate-grid-trace-flow { from { stroke-opacity: .9; stroke-dasharray: .06 .94; stroke-dashoffset: 0; } to { stroke-opacity: .9; stroke-dasharray: .06 .94; stroke-dashoffset: -1; } }
-  @keyframes syn-animate-grid-trace-reverse { from { stroke-opacity: .9; stroke-dasharray: .06 .94; stroke-dashoffset: 0; } to { stroke-opacity: .9; stroke-dasharray: .06 .94; stroke-dashoffset: 1; } }
-  @keyframes syn-animate-grid-trace-pulse { 0% { stroke-opacity: 0; stroke-dasharray: .04 .96; stroke-dashoffset: 0; } 35% { stroke-opacity: .9; stroke-dasharray: .16 .84; } 100% { stroke-opacity: 0; stroke-dasharray: .04 .96; stroke-dashoffset: -1; } }
-  @keyframes syn-animate-grid-trace-scan { 0%, 100% { stroke-opacity: .85; stroke-dasharray: .12 .88; stroke-dashoffset: 0; } 50% { stroke-opacity: .85; stroke-dasharray: .12 .88; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-grid-trace-flow { from { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: 0; } to { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: -1; } }
+  @keyframes syn-animate-grid-trace-reverse { from { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: 0; } to { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: 1; } }
+  @keyframes syn-animate-grid-trace-pulse { 0% { stroke-opacity: 0; stroke-dasharray: var(--syn-grid-packet-length, .04) var(--syn-grid-packet-gap, .96); stroke-dashoffset: 0; } 35% { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-pulse-length, .16) var(--syn-grid-pulse-gap, .84); } 100% { stroke-opacity: 0; stroke-dasharray: var(--syn-grid-packet-length, .04) var(--syn-grid-packet-gap, .96); stroke-dashoffset: -1; } }
+  @keyframes syn-animate-grid-trace-scan { 0%, 100% { stroke-opacity: var(--syn-grid-signal-opacity, .85); stroke-dasharray: var(--syn-grid-packet-length, .12) var(--syn-grid-packet-gap, .88); stroke-dashoffset: 0; } 50% { stroke-opacity: var(--syn-grid-signal-opacity, .85); stroke-dasharray: var(--syn-grid-packet-length, .12) var(--syn-grid-packet-gap, .88); stroke-dashoffset: -1; } }
 
   /* CSS-only playback controls. Looping is never the default. Reduced motion
      gets a static document because no animation rule is activated for it. */
