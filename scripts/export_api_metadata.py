@@ -13,8 +13,10 @@ import sys
 
 if __package__:
     from .build import all_distributions, distributions
+    from .theme_registry import named_palettes
 else:
     from build import all_distributions, distributions
+    from theme_registry import named_palettes
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src"
@@ -361,7 +363,7 @@ def collect():
         tokens.setdefault(name, path)
     if not set(SNIPPET_CLASSES).issubset(classes):
         raise ValueError(f"Missing class from snippets: {set(SNIPPET_CLASSES) - set(classes)}")
-    themes = sorted(set(THEME.findall((SOURCE / "tokens.css").read_text(encoding="utf-8"))))
+    themes = sorted((*named_palettes(), "auto"))
     return {
         "version": 1,
         "classes": [{"name": name, "module": classes[name],
@@ -513,6 +515,8 @@ def outputs():
              "values": [{"name": name} for name in ("quiet", "standard", "cinematic")]},
             {"name": "data-syn-density", "description": "Opt-in presentation density.",
              "values": [{"name": name} for name in ("compact", "comfortable", "spacious")]},
+            {"name": "data-syn-auto-dark", "description": "Opt-in neutral dark system palette on an auto-themed root or region.",
+             "values": [{"name": "neutral"}]},
             {"name": "data-syn-color-space", "description": "Experimental opt-in OKLCH hover mixing; default remains sRGB.",
              "values": [{"name": "oklch"}]},
             {"name": "data-syn-state", "description": "Host-managed decorative state, not an ARIA substitute.",

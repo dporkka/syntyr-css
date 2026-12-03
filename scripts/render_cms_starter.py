@@ -16,7 +16,12 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 STARTER = ROOT / "examples/cms-starter"
 DESTINATION = STARTER / "_site"
-THEMES = frozenset(("studio", "grid", "noir", "industrial", "terminal", "corporate", "minimal", "paper", "graphite", "sage", "carbon", "midnight", "dim", "obsidian", "amethyst"))
+if __package__:
+    from .theme_registry import named_palettes
+else:
+    from theme_registry import named_palettes
+
+THEMES = frozenset(named_palettes())
 SECTION_FIELDS = {
     "hero": {"type", "id", "eyebrow", "heading", "description", "button"},
     "features": {"type", "id", "heading", "items"},

@@ -24,6 +24,7 @@ if __package__:
     from .build_section_composer import build as section_catalog
     from .build_catalog_release import build_release_matrix, render_release_matrix, verify_catalog_annotations
     from .static_deploy import validate_site_url
+    from .theme_registry import outputs as theme_inventory
 else:
     from build import all_distributions, javascript_distributions
     from build_shadcn_registry import generate as universal_registry_files
@@ -32,6 +33,7 @@ else:
     from build_section_composer import build as section_catalog
     from build_catalog_release import build_release_matrix, render_release_matrix, verify_catalog_annotations
     from static_deploy import validate_site_url
+    from theme_registry import outputs as theme_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / ".cloudflare-public"
@@ -330,6 +332,9 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         from build_interaction_catalog import load_catalog, render_catalog
     if (ROOT / "docs/interaction-recipes.md").read_text(encoding="utf-8") != render_catalog(load_catalog()):
         raise ValueError("Stale interaction recipe catalog: run scripts/build_interaction_catalog.py")
+    for path, expected in theme_inventory().items():
+        if not path.exists() or path.read_text(encoding="utf-8") != expected:
+            raise ValueError(f"Stale theme inventory: {path.name}; run scripts/theme_registry.py")
     # Both galleries are generated from reviewed, MIT-owned source fragments.
     if (ROOT / "docs/blocks.html").read_text(encoding="utf-8") != blocks_gallery():
         raise ValueError("Stale blocks gallery: run scripts/build_blocks.py")
@@ -364,6 +369,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         ROOT / "ARCHITECTURE.md",
         ROOT / "llms.txt",
         ROOT / "llms-full.txt",
+        ROOT / "metadata/theme-registry.v1.json",
         ROOT / "metadata/components.json",
         ROOT / "metadata/component-gallery.v1.json",
         ROOT / "metadata/interaction-recipes.json",

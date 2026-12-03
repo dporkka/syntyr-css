@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Customize Syntyr CSS themes and design tokens for SaaS dashboards, accessible business applications, and futuristic interfaces.">
-  <meta name="syntyr-source-sha256" content="08146ddf6af67ee27532f14716e2bb65e5a665ad4b77318cfb0c7f466353a409">
+  <meta name="syntyr-source-sha256" content="dc296288722f263ca548cbd71cc63ab9882bbb3584748e170ce866e525906ff6">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr theme customization — copy, override, ship — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/theme-customization">
@@ -309,6 +309,7 @@ palette. No preference is stored or read by Syntyr.</p>
   &lt;section data-syn-theme=&quot;noir&quot;&gt;This remains Noir regardless of OS theme.&lt;/section&gt;
 &lt;/body&gt;
 </code></pre>
+<p>For neutral system dark mode, opt in explicitly on the same auto-themed root or nested region with <code>data-syn-auto-dark=&quot;neutral&quot;</code>. Light preference remains Studio; dark preference uses Graphite colors. Existing auto remains Studio/Grid, and explicit themes ignore the option. Geometry stays stable across preferences.</p>
 <p>Explicit palettes are unchanged. For sensitive applications, test nested
 themes, native form controls, and contrast in both OS preference modes.</p>
 <h2 id="typography-density-and-quiet-surfaces">Typography, density, and quiet surfaces</h2>

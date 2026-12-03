@@ -1780,6 +1780,15 @@
       ]
     },
     {
+      "name": "data-syn-auto-dark",
+      "description": "Opt-in neutral dark system palette on an auto-themed root or region.",
+      "values": [
+        {
+          "name": "neutral"
+        }
+      ]
+    },
+    {
       "name": "data-syn-color-space",
       "description": "Experimental opt-in OKLCH hover mixing; default remains sRGB.",
       "values": [

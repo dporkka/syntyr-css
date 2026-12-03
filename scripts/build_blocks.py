@@ -12,6 +12,11 @@ import re
 from pathlib import Path
 import sys
 
+if __package__:
+    from .theme_registry import theme_options
+else:
+    from theme_registry import theme_options
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs/blocks.html"
 
@@ -361,10 +366,7 @@ def build() -> str:
             {category_options}</select></div>
         <div><label class="syn-label" for="blocks-theme">Preview theme</label>
           <select class="syn-select" id="blocks-theme">
-            <option value="studio">Studio</option><option value="grid">Grid</option>
-            <option value="noir">Noir</option><option value="industrial">Industrial</option>
-            <option value="terminal">Terminal</option><option value="corporate">Corporate</option>
-            <option value="minimal">Minimal</option><option value="paper">Paper</option><option value="graphite">Graphite</option><option value="sage">Sage</option><option value="carbon">Carbon</option><option value="midnight">Midnight</option><option value="dim">Dim</option><option value="obsidian">Obsidian</option><option value="amethyst">Amethyst</option>
+            {theme_options(indent="            ")}
           </select></div>
       </div>
       <div class="blocks-preview-actions">
