@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free local-first SVG chart generator with CSV and JSON inputs, light and dark themes, portable SVG and HTML export, and Mermaid source templates.">
+<title>Free chart generator and Mermaid templates — Syntyr CSS</title>
+<link rel="stylesheet" href="../dist/syntyr.core.css">
+<link rel="stylesheet" href="../dist/syntyr.viz.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="viz-workbench.css">
+<script type="module" src="viz-workbench.mjs"></script>
+</head>
+<body class="syn-root syn-page" data-syn-theme="studio">
+<a class="syn-button tool-skip" href="#main">Skip to main content</a>
+<div class="tool-shell">
+<header class="tool-header"><a class="tool-brand" href="../index.html">SYNTYR <span>/ Viz</span></a><nav class="tool-nav" aria-label="Tools"><a href="index.html">All tools</a><a href="../docs/viz.html">Viz guide</a><a href="../examples/viz.html">Gallery</a></nav></header>
+<main id="main">
+<section class="tool-hero"><p class="tool-eyebrow">FREE / LOCAL-FIRST</p><h1>Chart and diagram workbench</h1><p class="tool-lede">Paste data, choose a chart and copy portable SVG or HTML. Explore editable Mermaid source templates. No account, remote data processing or required chart runtime.</p></section>
+<noscript><p>Enable JavaScript for the local editor, or use the <a href="../examples/viz.html">static chart examples</a>.</p></noscript>
+<div class="tool-layout">
+<section class="tool-card" aria-labelledby="chart-settings">
+<h2 id="chart-settings">Chart settings</h2>
+<div class="tool-form">
+<label class="tool-field">Title<input id="chart-title" maxlength="200" value="Monthly revenue"></label>
+<div class="tool-fields-2">
+<label class="tool-field">Chart type<select id="chart-type"><option value="bar">Bar</option><option value="horizontal-bar">Horizontal bar</option><option value="line">Line</option><option value="area">Area</option><option value="scatter">Scatter</option><option value="donut">Donut</option></select></label>
+<label class="tool-field">Theme<select id="chart-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+</div>
+<label class="tool-field">Data format<select id="data-format"><option value="csv">CSV</option><option value="json">JSON</option></select></label>
+<label class="tool-field">Data<textarea id="chart-data" maxlength="50000" rows="8" aria-describedby="data-help">label,value
+Jan,12
+Feb,30
+Mar,18
+Apr,42</textarea></label>
+<p id="data-help" class="tool-help">1–100 points. CSV header: label,value or label,value,x. JSON: array of label/value objects with optional numeric x for scatter charts.</p>
+<button class="syn-button" id="chart-sample" type="button">Load example data</button>
+</div>
+</section>
+<section class="tool-card" aria-labelledby="chart-preview-title">
+<h2 id="chart-preview-title">Live preview</h2>
+<p id="chart-status" class="tool-status" role="status"></p>
+<div id="chart-preview" class="viz-workbench-preview"></div>
+<div id="chart-table" class="viz-workbench-table"></div>
+<label class="tool-field">Export format<select id="export-format"><option value="svg">SVG</option><option value="html">HTML with data table</option></select></label>
+<label class="tool-field">Export code<textarea id="chart-code" readonly rows="5"></textarea></label>
+<div class="tool-actions"><button class="syn-button syn-button--primary" id="chart-copy" type="button" disabled>Copy code</button><button class="syn-button" id="chart-download" type="button" disabled>Download</button></div>
+<p id="chart-export-status" class="tool-status" role="status"></p>
+</section>
+</div>
+<section class="tool-card" aria-labelledby="diagram-title">
+<h2 id="diagram-title">Mermaid source templates</h2>
+<p>Choose one of ten templates, edit the source and copy it into your own Mermaid-enabled application. This public tool does not execute user-authored Mermaid diagrams.</p>
+<div class="tool-form">
+<label class="tool-field">Diagram type<select id="diagram-type"><option value="flowchart">Flowchart</option><option value="sequence">Sequence</option><option value="state">State</option><option value="class">Class</option><option value="er">Entity relationship</option><option value="gantt">Gantt</option><option value="journey">Journey</option><option value="mindmap">Mindmap</option><option value="pie">Pie</option><option value="timeline">Timeline</option></select></label>
+<label class="tool-field">Mermaid source<textarea id="diagram-source" maxlength="20000" rows="8"></textarea></label>
+<div class="tool-actions"><button class="syn-button syn-button--primary" id="diagram-copy" type="button">Copy Mermaid source</button><button class="syn-button" id="diagram-reset" type="button">Reset template</button></div>
+<p id="diagram-status" class="tool-status" role="status"></p>
+</div>
+</section>
+</main>
+<footer class="tool-footer"><span>Free browser tools · MIT source candidate</span><span><a href="index.html">All tools</a> · <a href="../docs/form-builder.html">Form customizer</a></span></footer>
+</div>
+</body>
+</html>

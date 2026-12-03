@@ -215,3 +215,7 @@ direct calls can change its global configuration.
 
 The adapter is opt-in and is not part of the currently published immutable
 alpha.4 release.
+
+### Free browser workbench (unreleased)
+
+The [chart and diagram workbench](../tools/viz-workbench.html) imports bounded CSV or JSON locally, previews the six SVG types in a system/light/dark palette, and copies or downloads portable SVG or HTML with a data table. Mermaid source templates are editable and copyable; arbitrary Mermaid source is not executed in this public tool. No paid entitlement, backend or remote chart data is required.
