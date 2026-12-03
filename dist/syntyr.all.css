@@ -2804,6 +2804,59 @@
     }
   }
 }
+/* Optional conversational presentation. Transport, sanitization and state are host-owned. */
+@layer syn.chat {
+  :where(.syn-root, .syn-root *) {
+    &.syn-chat-workspace { container: syn-chat / inline-size; min-inline-size: 0; }
+    &.syn-chat-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--syn-space-3); min-inline-size: 0; }
+    &.syn-chat-sidebar { min-inline-size: 0; padding: var(--syn-space-3); background: var(--syn-surface); border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius); }
+    &.syn-chat-history { list-style: none; padding: 0; margin: 0; }
+    &.syn-chat-history a { display: block; padding: .65rem; min-block-size: 44px; color: var(--syn-text); text-decoration: none; overflow-wrap: anywhere; border-radius: var(--syn-radius); }
+    &.syn-chat-history a:hover { background: var(--syn-surface-hover); }
+    &.syn-chat-history a[aria-current="page"] { background: var(--syn-accent-soft); font-weight: 650; }
+    &.syn-chat-main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--syn-space-3); min-inline-size: 0; min-block-size: 0; }
+    &.syn-chat-header, &.syn-chat-actions, &.syn-chat-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--syn-space-2); min-inline-size: 0; }
+    &.syn-chat-header { justify-content: space-between; }
+    &.syn-chat-transcript { display: grid; align-content: start; gap: var(--syn-space-4); min-inline-size: 0; min-block-size: 0; list-style: none; margin: 0; padding: var(--syn-space-2); }
+    &.syn-chat-transcript[data-syn-scroll="contained"] { max-block-size: 55dvh; overflow: auto; overscroll-behavior: contain; }
+    &.syn-chat-message { display: grid; gap: var(--syn-space-2); min-inline-size: 0; inline-size: 100%; max-inline-size: 48rem; justify-self: center; overflow-wrap: anywhere; }
+    &.syn-chat-message[data-syn-role="user"] { inline-size: fit-content; max-inline-size: min(88%, 38rem); justify-self: end; background: var(--syn-surface-recessed); border-radius: calc(var(--syn-radius) * 1.5); padding: var(--syn-space-3); }
+    &.syn-chat-message:is([data-syn-role="tool"], [data-syn-role="system"]) { border-inline-start: 2px solid var(--syn-border-default); padding-inline-start: var(--syn-space-2); }
+    &.syn-chat-author { color: var(--syn-muted); font-size: var(--syn-type-sm); font-weight: 650; }
+    &.syn-chat-content { min-inline-size: 0; line-height: 1.65; overflow-wrap: anywhere; }
+    &.syn-chat-content > :first-child { margin-block-start: 0; }
+    &.syn-chat-content > :last-child { margin-block-end: 0; }
+    &.syn-chat-content :where(img, video) { max-inline-size: 100%; block-size: auto; }
+    &.syn-chat-content pre, &.syn-chat-table { max-inline-size: 100%; overflow-x: auto; }
+    &.syn-chat-content pre { padding: var(--syn-space-3); background: var(--syn-surface-recessed); border: 1px solid var(--syn-border-subtle); border-radius: var(--syn-radius); white-space: pre; overflow-wrap: normal; }
+    &.syn-chat-content[data-syn-format="plain"] { white-space: pre-wrap; }
+    &.syn-chat-artifact, &.syn-chat-receipt, &.syn-chat-composer { min-inline-size: 0; border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius); background: var(--syn-surface); padding: var(--syn-space-3); overflow-wrap: anywhere; }
+    &.syn-chat-artifact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--syn-space-2); }
+    &.syn-chat-composer { display: grid; gap: var(--syn-space-2); inline-size: 100%; max-inline-size: 48rem; justify-self: center; border-radius: calc(var(--syn-radius) * 1.5); }
+    &.syn-chat-composer:focus-within { border-color: var(--syn-focus-ring); }
+    &.syn-chat-composer textarea { inline-size: 100%; min-block-size: 5rem; max-block-size: 16rem; resize: vertical; }
+    &.syn-chat-composer input[type="file"] { max-inline-size: 100%; min-inline-size: 0; }
+    &.syn-chat-attachments { display: flex; flex-wrap: wrap; gap: var(--syn-space-2); list-style: none; padding: 0; margin: 0; }
+    &.syn-chat-attachments > li { min-inline-size: 0; max-inline-size: 100%; border: 1px solid var(--syn-border-subtle); border-radius: var(--syn-radius); padding: .5rem; overflow-wrap: anywhere; }
+    &.syn-chat-toolbar > :last-child { margin-inline-start: auto; }
+    &.syn-chat-status { color: var(--syn-muted); font-size: var(--syn-type-sm); }
+    &.syn-chat-status[data-syn-state="streaming"]::before { content: ""; display: inline-block; inline-size: .55em; block-size: .55em; margin-inline-end: .5em; border-radius: 50%; background: currentColor; animation: syn-chat-pulse 1.3s ease-in-out infinite; }
+    &.syn-chat-status[data-syn-state="error"] { font-weight: 650; }
+    &.syn-chat-status[data-syn-state="cancelled"] { font-style: italic; }
+    &.syn-chat-history a:focus-visible, &.syn-chat-receipt summary:focus-visible, &.syn-chat-content pre:focus-visible, &.syn-chat-table:focus-visible { outline: 2px solid var(--syn-focus-ring); outline-offset: 2px; }
+    @container syn-chat (min-width: 48rem) {
+      &.syn-chat-layout { grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      &.syn-chat-status[data-syn-state="streaming"]::before { animation: none; }
+    }
+    @media (forced-colors: active) {
+      &.syn-chat-sidebar, &.syn-chat-composer, &.syn-chat-artifact, &.syn-chat-receipt, &.syn-chat-message[data-syn-role="user"] { border: 1px solid CanvasText; }
+      &.syn-chat-history a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
+    }
+  }
+  @keyframes syn-chat-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+}
 /* Optional original frame treatments: pure CSS, independently loadable.
    Pair .syn-frame with exactly one shape modifier. No canvas, images or JS.
    The cut shapes paint their own outlines; they do not mask the host's parent. */

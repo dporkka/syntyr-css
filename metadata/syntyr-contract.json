@@ -19,6 +19,7 @@
     "presets/saas.css",
     "syntyr.all.css",
     "syntyr.ascii.css",
+    "syntyr.chat.css",
     "syntyr.core.css",
     "syntyr.css",
     "syntyr.data-grid.css",
@@ -823,6 +824,168 @@
       "stylesheets": [
         "syntyr.all.css",
         "syntyr.viz.css"
+      ]
+    },
+    {
+      "name": "syn-chat-actions",
+      "module": "chat.css",
+      "description": "Chat actions presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-artifact",
+      "module": "chat.css",
+      "description": "Chat artifact presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-attachments",
+      "module": "chat.css",
+      "description": "Chat attachments presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-author",
+      "module": "chat.css",
+      "description": "Chat author presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-composer",
+      "module": "chat.css",
+      "description": "Chat composer presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-content",
+      "module": "chat.css",
+      "description": "Chat content presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-header",
+      "module": "chat.css",
+      "description": "Chat header presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-history",
+      "module": "chat.css",
+      "description": "Chat history presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-layout",
+      "module": "chat.css",
+      "description": "Chat layout presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-main",
+      "module": "chat.css",
+      "description": "Chat main presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-message",
+      "module": "chat.css",
+      "description": "Chat message presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-receipt",
+      "module": "chat.css",
+      "description": "Chat receipt presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-sidebar",
+      "module": "chat.css",
+      "description": "Chat sidebar presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-status",
+      "module": "chat.css",
+      "description": "Chat status presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-table",
+      "module": "chat.css",
+      "description": "Chat table presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-toolbar",
+      "module": "chat.css",
+      "description": "Chat toolbar presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-transcript",
+      "module": "chat.css",
+      "description": "Chat transcript presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-workspace",
+      "module": "chat.css",
+      "description": "Chat workspace presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
       ]
     },
     {
@@ -7117,6 +7280,7 @@
     ],
     "data-syn-state": [
       "active",
+      "cancelled",
       "complete",
       "conflict",
       "degraded",
@@ -7129,6 +7293,7 @@
       "queued",
       "saved",
       "selected",
+      "streaming",
       "unknown",
       "unsaved",
       "uploading"
