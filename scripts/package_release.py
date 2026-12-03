@@ -43,6 +43,10 @@ FILES = (
     "examples/resizable-workspace.html",
     "examples/resizable-workspace.mjs",
     "examples/animation.html",
+    "examples/animation-editor.html",
+    "examples/animation-editor.css",
+    "examples/animation-editor.mjs",
+    "examples/animation-editor-model.mjs",
     "examples/animation-demo.mjs",  # One local CSS file per named preset.
     "examples/copy.html",
     "examples/copy-demo.mjs",

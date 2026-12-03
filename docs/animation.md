@@ -572,3 +572,213 @@ The two effects are independent of the optional JavaScript animation
 companion and do not add timers, DOM cloning, inaccessible character
 splitting, or component variants. They are **alpha.5 source-candidate APIs**
 until included in a published Syntyr version.
+
+## CSS and SVG animation editor
+
+Open the [animation editor](../examples/animation-editor.html) to preview and
+customize 23 website CSS presets, five SVG stroke presets, six electronic
+circuit trace presets, four minimalist grid trace presets, and custom keyframes. Adjust duration, delay, easing,
+repetition, direction, geometry, and stagger. In on-load and click-toggle
+modes, replay, pause or scrub the first cycle across all paths. Hover/focus
+and scroll-linked modes follow their native triggers instead.
+
+Paste up to 16 SVG paths, one per line, or import a geometry-only SVG
+(up to 64 KiB). Import accepts plain SVG path elements and groups, retains
+the viewBox, discards presentation attributes, and rejects transforms,
+scripts, event attributes, external references, and unsupported elements.
+Set stroke width, trace color, and static track color in the editor.
+The default viewBox is 0 0 100 100; adjust it for your own geometry.
+
+The custom keyframe editor supports 2–12 unique offsets, including 0%
+and 100%, with opacity, X/Y translation, scale and rotation. Intermediate
+frames are sorted by offset during export.
+
+Copy standalone HTML + CSS, matching separate HTML/CSS, a standalone SVG,
+a React JSX fragment, or Syntyr markup
+that uses the source-candidate `syntyr.motion.css`. Standalone code needs no
+Syntyr dependency or JavaScript. Custom keyframes require standalone CSS;
+the click-toggle trigger requires HTML (not a standalone SVG). Use separate CSS for strict content security
+policies. All exports honor reduced-motion preferences, and the unanimated
+state is visible. Infinite repeats are opt-in; use them only for decorative
+content and provide pause controls in your own application when needed.
+
+New website CSS presets: `float`, `wiggle`, `heartbeat`, `swing`,
+`blur-in`, `skew-in`, `expand-in`, and `flip-out`.
+SVG presets: `stroke-draw`, `stroke-erase`, `stroke-draw-erase`,
+`stroke-flow`, and `stroke-pulse`. Apply these directly to an SVG path
+with `pathLength="1"` so stroke lengths are normalized. They are CSS-only,
+not new presets for the optional JavaScript helper.
+
+```html
+<svg class="syn-root" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true">
+  <path d="M 12 50 L 38 76 L 88 24" pathLength="1"
+    fill="none" stroke="currentColor" stroke-width="4"
+    data-syn-animate="stroke-draw"
+    style="--syn-animation-duration: 900ms"/>
+</svg>
+```
+
+## Electronic circuit traces
+
+The editor includes chip traces, parallel bus, branching circuit and network
+mesh layouts, each with multiple paths. Circuit effects animate a separate
+highlight path over a solid static track. The effect represents a decorative
+signal or charge packet, not a physical simulation of electron movement.
+Use a linear easing and an explicit repeat count or loop for continuous flow.
+
+| Preset | Visual effect |
+|---|---|
+| electron-flow | Single forward charge packet |
+| electron-reverse | Reverse-direction charge packet |
+| electron-train | Repeating train of short pulses |
+| electron-packet | Paired short and long data pulses |
+| electron-surge | Expanding and fading burst |
+| electron-scan | Back-and-forth scanning pulse |
+
+Use a normalized pathLength="1" on the animated overlay and retain an
+ordinary static SVG path beneath it. The animated overlay has a baseline
+stroke-opacity="0", so reduced-motion users and unsupported browsers see
+only the static circuit. Avoid essential information encoded solely in motion.
+
+### Native triggers
+
+| Trigger | Behavior |
+|---|---|
+| On load | Timed animation; delay, stagger and repeats are available |
+| Hover / focus | Timed animation while the wrapper is hovered or focused |
+| Click / checkbox | Accessible native checkbox toggles animation; no script |
+| Scroll-linked viewport entry | A named CSS view timeline drives animation from entry to cover 50% |
+
+The latter three triggers are opt-in wrapper attributes in Syntyr markup:
+`data-syn-animation-trigger="hover"`, `"click"` and `"scroll"`.
+The click wrapper contains a direct label with its checkbox. Scroll motion
+is feature-detected and has no time-based delay, repeat or stagger; browsers
+without scroll-timeline support retain a visible static state. Scroll-linked
+entry is not a one-shot JavaScript viewport observer.
+
+Standalone exports use isolated, settings-derived selectors and keyframes.
+No editor script, CDN or CSS framework is required for playback.
+
+## Minimalist grid traces
+
+The grid family uses fine orthogonal lines and short, sparse signal packets
+rather than dense glowing circuit art. Choose square grid (10 paths),
+column grid (7 paths), or crosshatch grid (6 paths), then customize the
+geometry using the existing SVG path controls.
+
+| Preset | Effect |
+|---|---|
+| grid-trace-flow | Short forward-moving signal |
+| grid-trace-reverse | Short reverse-moving signal |
+| grid-trace-pulse | Expanding and fading signal |
+| grid-trace-scan | Back-and-forth scanning line |
+
+Default styling is a 2-unit static stroke with a 2.5-unit overlay, slate
+track color #cbd5e1, blue signal #2563eb, linear easing, and 80 ms stagger.
+For a dark dashboard, use #334155 tracks and #e2e8f0 signals. All colors,
+widths, delays, and paths remain editable. The editor offers a dedicated
+style reset without discarding custom geometry. Repeats are opt-in.
+
+Grid traces reuse the normalized path and static track contract of the
+circuit family, support all four native triggers and six applicable export
+formats, and preserve the static tracks under reduced motion. Scroll-linked
+mode intentionally omits time-based stagger; standalone SVG does not include
+the HTML checkbox trigger.
+
+### Irregular grids and responsive backgrounds
+
+Eight additional layouts expand the editor's geometric library to fifteen:
+asymmetric, broken segments, offset junctions, maze traces, diagonal
+lattice, isometric lattice, hexagonal network and dot matrix.
+
+Use the grid generator to create irregular segments, staggered turns,
+orthogonal lines or diagonal traces. Choose 2–8 lines per axis (at most
+16 paths), an unsigned 32-bit seed and 4–24 viewBox units of edge spacing.
+The same settings produce the same geometry. Generated paths remain
+editable; there is no random generator in the exported code.
+
+The presentation selector offers inline SVG, responsive SVG, hero
+background and card background. Background exports contain a decorative
+SVG behind replaceable content, use non-scaling strokes, preserve aspect
+ratio with crop-to-cover and retain static geometry under reduced motion.
+Layout CSS is outside the motion media query. The SVG cannot intercept
+pointer input. Responsive SVG and background modes use standalone HTML/CSS
+or JSX rather than Syntyr-native markup; a responsive SVG can also be
+exported as SVG when the trigger does not require HTML. Hero and card
+wrappers are HTML-only compositions, not standalone SVG files.
+
+Grid signal controls include packet length (0.01–0.25 of the packet
+period), one to four packets per path, signal opacity, track opacity,
+duration and stagger. The editor emits optional grid-specific custom
+properties for the normalized dash lengths, gaps and opacity. Scroll
+triggers still use viewport progress instead of time-based timing.
+Adjust background and signal contrast for the final page; the geometry
+is decorative rather than a source of essential information.
+
+### Saved and layered compositions
+
+Copy a versioned composition JSON file and paste it into Restore saved
+composition to restore the validated settings and geometry. JSON is an
+editor configuration, not an embeddable animation. Imports are bounded
+and never interpreted as markup or executable code.
+
+Use Layered background to capture up to four independently timed on-load
+SVG stroke, circuit or grid layers. Change settings in the main editor,
+add another layer, or edit/replace/reorder/remove existing layers. Each
+layer retains its preset, geometry, color, duration, delay, easing,
+direction, iteration count and stagger. The exported hero wrapper stacks
+decorative SVGs behind replaceable content. Copy HTML/CSS, JSX or versioned
+layer JSON; restore a saved layer composition independently of the main
+editor. Independent hover, click and scroll triggers are not supported in
+layer stacks. Repeats remain opt-in, and playback needs no runtime library.
+
+### Background masks and composition gallery
+
+Select an edge fade, clear center, or directional left/right/top/bottom
+fade and adjust its strength. The CSS mask applies only to decorative art,
+not the foreground content, and remains outside the reduced-motion media
+query. Unsupported mask implementations retain the unmasked background.
+
+The composition gallery loads eight ready-to-customize backgrounds:
+Architectural light, Midnight network, Paper lattice, Cellular map,
+Contour field, Organic weave, Triangular mesh and Signal corridor.
+Select a recipe and load it into the layered editor, then customize its
+layers, mask and background color or copy the standalone HTML/CSS,
+React JSX or versioned layer JSON.
+
+Four additional named layouts and seeded procedural patterns extend the
+geometry library to 19 layouts and eight generator patterns: clipped
+Voronoi cells, triangulated strips, topographic contour rings and organic
+cubic curves. Voronoi cell boundaries may overlap adjacent cells; contour
+rings are decorative rather than actual elevation measurements.
+
+### Visual polyline editing and connected propagation
+
+Open the visual polyline editor to load simple absolute M/L/H/V geometry,
+start a new drawing, add or remove nodes, drag a point, or edit its X/Y
+coordinates using keyboard-accessible inputs. Apply explicitly replaces
+the active geometry. This editor is bounded to 16 paths and 64 points per
+path in a 0 0 100 100 viewBox. Unsupported curves, closed paths and
+relative commands are rejected rather than silently converted.
+
+Connected network propagation supports on-load forward grid and electron
+flow. It calculates first-arrival delays over directed paths sharing
+explicit endpoints, using the first path's start as the source. Duration
+is milliseconds per 100 SVG units; each trace receives a length-dependent
+duration. Disconnected traces, non-polyline paths and schedules longer
+than 120 seconds are rejected. Network mode uses linear, normal, one-shot
+playback. It does not infer connectivity at geometric crossings, simulate
+electricity, or wait for multiple signals to converge. Split paths at
+junctions and orient them explicitly to create branches. All scheduling
+is baked into exported CSS; no graph traversal runs on the consuming site.
+
+### Preview performance
+
+The layered editor accepts an animated path budget from 1 to 64 paths.
+Exceeding the selected budget disables export with an error rather than
+discarding geometry. Both previews can suspend offscreen timed CSS
+animations using IntersectionObserver and resume automatically when
+visible. Scroll-linked animations are excluded from automatic suspension.
+Manual pause/resume is available for layers as well as the single preview.
+The offscreen observer is editor-only: standalone embeds remain CSS-only
+and do not carry an offscreen runtime controller.
