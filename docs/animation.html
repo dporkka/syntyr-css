@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="cf0bfd0a33da2941c05b2bc092532b90cc4c83d8f7c542851be95f65086881ac">
+  <meta name="syntyr-source-sha256" content="7c0f8117e87f537642a06fdabd1e428dcaaa476347989d424bbafa0a73a34054">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -681,6 +681,31 @@ combination's contrast.</p>
 companion and do not add timers, DOM cloning, inaccessible character
 splitting, or component variants. They are <strong>alpha.5 source-candidate APIs</strong>
 until included in a published Syntyr version.</p>
+<h2 id="css-and-svg-animation-editor">CSS and SVG animation editor</h2>
+<p>Open the <a href="../examples/animation-editor.html">animation editor</a> to preview and
+customize all 23 website CSS presets and five SVG stroke presets. Adjust
+duration, delay, easing, repetition and direction; replay, pause or scrub
+the first cycle. Paste SVG path data (not full SVG markup) using a
+<code>0 0 100 100</code> viewBox, then set stroke width and color.</p>
+<p>Copy standalone HTML + CSS, matching separate HTML/CSS, or Syntyr markup
+that uses the source-candidate <code>syntyr.motion.css</code>. Standalone code needs no
+Syntyr dependency or JavaScript. Use separate CSS for strict content security
+policies. All exports honor reduced-motion preferences, and the unanimated
+state is visible. Infinite repeats are opt-in; use them only for decorative
+content and provide pause controls in your own application when needed.</p>
+<p>New website CSS presets: <code>float</code>, <code>wiggle</code>, <code>heartbeat</code>, <code>swing</code>,
+<code>blur-in</code>, <code>skew-in</code>, <code>expand-in</code>, and <code>flip-out</code>.
+SVG presets: <code>stroke-draw</code>, <code>stroke-erase</code>, <code>stroke-draw-erase</code>,
+<code>stroke-flow</code>, and <code>stroke-pulse</code>. Apply these directly to an SVG path
+with <code>pathLength=&quot;1&quot;</code> so stroke lengths are normalized. They are CSS-only,
+not new presets for the optional JavaScript helper.</p>
+<pre tabindex="0"><code class="language-html">&lt;svg class=&quot;syn-root&quot; viewBox=&quot;0 0 100 100&quot; width=&quot;100&quot; height=&quot;100&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;path d=&quot;M 12 50 L 38 76 L 88 24&quot; pathLength=&quot;1&quot;
+    fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;4&quot;
+    data-syn-animate=&quot;stroke-draw&quot;
+    style=&quot;--syn-animation-duration: 900ms&quot;/&gt;
+&lt;/svg&gt;
+</code></pre>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -701,6 +726,7 @@ until included in a published Syntyr version.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#media-hover-zoom-and-existing-hover-lift">Media hover zoom and existing hover lift</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#animated-gradient-wash-composable-css">Animated gradient wash (composable CSS)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#text-accents-no-splitting-or-javascript">Text accents (no splitting or JavaScript)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#css-and-svg-animation-editor">CSS and SVG animation editor</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -722,6 +748,7 @@ until included in a published Syntyr version.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#media-hover-zoom-and-existing-hover-lift">Media hover zoom and existing hover lift</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#animated-gradient-wash-composable-css">Animated gradient wash (composable CSS)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#text-accents-no-splitting-or-javascript">Text accents (no splitting or JavaScript)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#css-and-svg-animation-editor">CSS and SVG animation editor</a>
             </nav>
           </details>
         </aside>

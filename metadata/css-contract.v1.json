@@ -4,9 +4,9 @@
   "presets": {
     "cinematic": {
       "file": "dist/presets/cinematic.css",
-      "gzip_bytes": 32178,
-      "raw_bytes": 174964,
-      "sha256": "858b0d168d838be14e5b658f493535ba90c35b3d3a02be7ef8a33a9cdc430875",
+      "gzip_bytes": 32665,
+      "raw_bytes": 178885,
+      "sha256": "3157189819380bca76d23b85cd806bb8f2c85eb4894bc4d4c0102762d4816fe6",
       "sources": [
         "tokens.css",
         "base.css",

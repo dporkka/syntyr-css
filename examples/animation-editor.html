@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Customize native CSS and SVG stroke animations, preview playback, and copy dependency-free HTML and CSS embeds.">
+  <title>Syntyr — CSS and SVG animation editor</title>
+  <link rel="stylesheet" href="../dist/syntyr.core.css">
+  <link rel="stylesheet" id="motion-styles" href="../dist/syntyr.motion.css">
+  <link rel="stylesheet" href="animation-editor.css">
+  <script type="module" src="animation-editor.mjs"></script>
+</head>
+<body class="syn-root syn-page" data-syn-theme="studio">
+  <div class="syn-shell">
+    <header class="syn-header">
+      <a class="syn-logo" href="../index.html">SYNTYR</a>
+      <nav class="syn-nav" aria-label="Animation navigation">
+        <a href="animation.html">Animation examples</a>
+        <a href="../docs/animation.html">Animation guide</a>
+      </nav>
+    </header>
+    <main class="syn-stage syn-stack">
+      <div>
+        <p class="syn-eyebrow">DESIGN TOOLS / MOTION</p>
+        <h1 class="syn-title">Animation editor</h1>
+        <p class="syn-lede">Choose a CSS or SVG stroke effect, tune its timing, and copy a self-contained HTML/CSS embed. No runtime JavaScript is required in the exported animation.</p>
+        <p class="syn-caption">Source candidate · reduced-motion safe · one-shot by default</p>
+      </div>
+      <noscript><p>JavaScript is needed only for this editor. <a href="animation.html">Browse the CSS animation examples instead.</a></p></noscript>
+      <div id="editor" hidden class="animation-workspace">
+        <form class="syn-panel syn-stack animation-controls" id="settings">
+          <h2 class="syn-heading">Animation settings</h2>
+          <label>Preset<select name="preset" class="syn-select"></select></label>
+          <div class="animation-fields">
+            <label>Duration (ms)<input name="duration" type="number" min="50" max="10000" step="50" value="800"></label>
+            <label>Delay (ms)<input name="delay" type="number" min="0" max="5000" step="50" value="0"></label>
+            <label>Easing<select name="easing"><option>ease-out</option><option>ease</option><option>ease-in</option><option>ease-in-out</option><option>linear</option><option value="cubic-bezier(.22, 1, .36, 1)">Syntyr ease-out</option></select></label>
+            <label>Direction<select name="direction"><option>normal</option><option>reverse</option><option>alternate</option><option>alternate-reverse</option></select></label>
+            <label>Repeat<select name="iterations"><option value="1">Once</option><option value="2">Twice</option><option value="3">3 times</option><option value="5">5 times</option><option value="infinite">Infinite</option></select></label>
+          </div>
+          <fieldset id="css-options" class="animation-fields">
+            <legend>CSS geometry (where applicable)</legend>
+            <label>Distance (px)<input name="distance" type="number" min="0" max="100" value="16"></label>
+            <label>Initial scale<input name="scale" type="number" min=".1" max="2" step=".05" value=".85"></label>
+            <label>Rotation (deg)<input name="rotation" type="number" min="-720" max="720" step="15" value="360"></label>
+          </fieldset>
+          <fieldset id="stroke-options" hidden class="animation-fields">
+            <legend>SVG stroke</legend>
+            <label>Stroke color<input name="color" type="color" value="#2563eb"></label>
+            <label>Stroke width<input name="strokeWidth" type="number" min=".5" max="20" step=".5" value="4"></label>
+            <label class="animation-wide">Paste SVG path d (viewBox 0 0 100 100)<textarea name="path" rows="3" maxlength="4000" spellcheck="false">M 12 50 L 38 76 L 88 24</textarea></label>
+            <p class="syn-caption animation-wide">Only path geometry is accepted; scripts and full SVG markup are not imported.</p>
+          </fieldset>
+        </form>
+        <div class="syn-stack animation-output">
+          <section class="syn-panel syn-stack">
+            <h2 class="syn-heading">Live preview</h2>
+            <div id="preview" class="animation-preview" aria-label="Animation preview"></div>
+            <div class="syn-cluster">
+              <button id="replay" type="button" class="syn-button syn-button--primary">Replay</button>
+              <button id="pause" type="button" class="syn-button">Pause / resume</button>
+            </div>
+            <label>First-cycle timeline <input id="seek" type="range" min="0" max="100" value="0"></label>
+            <p id="preview-status" role="status" class="syn-caption">Adjust a setting to replay.</p>
+          </section>
+          <section class="syn-panel syn-stack">
+            <h2 class="syn-heading">Copy and embed</h2>
+            <label>Export format<select id="format">
+              <option value="embed">Standalone HTML + CSS</option>
+              <option value="html">HTML only</option>
+              <option value="css">CSS only</option>
+              <option value="syntyr">Syntyr markup (motion.css required)</option>
+            </select></label>
+            <p class="syn-caption" id="export-help">Paste the whole snippet into an HTML embed. For strict CSP, copy HTML and CSS separately into your own stylesheet.</p>
+            <label>Generated code<textarea id="code" rows="10" readonly spellcheck="false"></textarea></label>
+            <div class="syn-cluster"><button id="copy" type="button" class="syn-button syn-button--primary">Copy code</button><button id="select" type="button" class="syn-button">Select code</button></div>
+            <p id="copy-status" role="status" class="syn-caption"></p>
+          </section>
+        </div>
+      </div>
+      <p id="editor-error" role="status"></p>
+    </main>
+  </div>
+</body>
+</html>

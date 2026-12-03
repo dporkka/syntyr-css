@@ -1,0 +1,13 @@
+.animation-workspace { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); gap:1rem; align-items:start; }
+.animation-workspace[hidden], .animation-workspace [hidden] { display:none; }
+.animation-workspace label { display:grid; gap:.4rem; min-width:0; }
+.animation-workspace input, .animation-workspace select, .animation-workspace textarea { max-width:100%; width:100%; min-width:0; box-sizing:border-box; }
+.animation-workspace textarea { font-family:monospace; resize:vertical; }
+.animation-fields { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.75rem; min-width:0; }
+.animation-wide { grid-column:1/-1; }
+.animation-output, .animation-controls { min-width:0; }
+.animation-preview { display:grid; place-items:center; min-height:14rem; overflow:hidden; border:1px dashed var(--syn-border, currentColor); border-radius:.75rem; padding:1rem; }
+.animation-preview svg { max-width:100%; }
+.animation-preview .animation-sample { display:grid; place-items:center; min-height:6rem; width:min(100%, 12rem); padding:1rem; border:1px solid currentColor; border-radius:.75rem; }
+@media (max-width: 800px) { .animation-workspace { grid-template-columns:minmax(0,1fr); } }
+@media (max-width: 400px) { .animation-fields { grid-template-columns:minmax(0,1fr); } }

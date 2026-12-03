@@ -572,3 +572,34 @@ The two effects are independent of the optional JavaScript animation
 companion and do not add timers, DOM cloning, inaccessible character
 splitting, or component variants. They are **alpha.5 source-candidate APIs**
 until included in a published Syntyr version.
+
+## CSS and SVG animation editor
+
+Open the [animation editor](../examples/animation-editor.html) to preview and
+customize all 23 website CSS presets and five SVG stroke presets. Adjust
+duration, delay, easing, repetition and direction; replay, pause or scrub
+the first cycle. Paste SVG path data (not full SVG markup) using a
+`0 0 100 100` viewBox, then set stroke width and color.
+
+Copy standalone HTML + CSS, matching separate HTML/CSS, or Syntyr markup
+that uses the source-candidate `syntyr.motion.css`. Standalone code needs no
+Syntyr dependency or JavaScript. Use separate CSS for strict content security
+policies. All exports honor reduced-motion preferences, and the unanimated
+state is visible. Infinite repeats are opt-in; use them only for decorative
+content and provide pause controls in your own application when needed.
+
+New website CSS presets: `float`, `wiggle`, `heartbeat`, `swing`,
+`blur-in`, `skew-in`, `expand-in`, and `flip-out`.
+SVG presets: `stroke-draw`, `stroke-erase`, `stroke-draw-erase`,
+`stroke-flow`, and `stroke-pulse`. Apply these directly to an SVG path
+with `pathLength="1"` so stroke lengths are normalized. They are CSS-only,
+not new presets for the optional JavaScript helper.
+
+```html
+<svg class="syn-root" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true">
+  <path d="M 12 50 L 38 76 L 88 24" pathLength="1"
+    fill="none" stroke="currentColor" stroke-width="4"
+    data-syn-animate="stroke-draw"
+    style="--syn-animation-duration: 900ms"/>
+</svg>
+```
