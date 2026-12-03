@@ -67,6 +67,10 @@
       "types": "./integrations/viz/isolation.d.mts",
       "default": "./integrations/viz/isolation.mjs"
     },
+    "./echarts": {
+      "types": "./integrations/viz/echarts.d.mts",
+      "default": "./integrations/viz/echarts.mjs"
+    },
     "./menu.mjs": "./integrations/dropdown/menu.mjs"
   },
   "sideEffects": [

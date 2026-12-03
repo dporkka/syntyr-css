@@ -104,7 +104,7 @@ For browser readers, use the [human-readable HTML documentation directory](https
 - [Progressive CSS loading](https://syntyr-css.pages.dev/docs/progressive-loading.md): Selective CSS, critical CSS tradeoffs, and measured loading approaches.
 - [Deployed mobile performance audit](https://syntyr-css.pages.dev/docs/live-performance-audit.md): Reproducible LCP, caching, CSP and accessibility evidence for the hosted business and SaaS examples.
 - [Optional visualization styles](https://syntyr-css.pages.dev/docs/viz.md): SVG/HTML rendering and boundaries; optional unreleased chart and Mermaid adapter.
-- [Free chart and diagram workbench](https://syntyr-css.pages.dev/tools/viz-workbench): source-candidate local CSV/JSON charts and copyable Mermaid templates.
+- [Free chart and diagram workbench](https://syntyr-css.pages.dev/tools/viz-workbench): source-candidate local CSV/JSON charts and copyable Mermaid templates; optional isolated flowchart and ECharts adapters in the Viz guide.
 - [Optional geospatial map UI](https://syntyr-css.pages.dev/docs/geo.md): Renderer-neutral markers, legends, accessibility, and a repo-only Python standard-library GET-filtering demo with district drill-down, and a developer-only real-MapLibre map/list/inspector browser harness (with app-owned state and server-owned authorization requirements); alpha.5 source only.
 - [How to use Syntyr with coding agents](https://syntyr-css.pages.dev/docs/agent-integration.md): Recommended prompts, retrieval and validation.
 
