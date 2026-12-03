@@ -26,7 +26,7 @@ Use this guide when creating an application **with** Syntyr. To modify Syntyr it
 | Version | Status | Themes | Notes |
 | --- | --- | --- | --- |
 | `0.3.0-alpha.4` | Published immutable release | `grid`, `noir`, `studio` | Safe to pin for examples below |
-| `0.3.0-alpha.5` | Unreleased source candidate | Seven themes including `industrial`, `terminal`, `corporate`, `minimal` | Do not cite as a downloadable tagged release |
+| `0.3.0-alpha.5` | Unreleased source candidate | Ten themes including `industrial`, `terminal`, `corporate`, `minimal`, `paper`, `graphite`, `sage` | Do not cite as a downloadable tagged release |
 
 For a production application, copy a tagged CSS release to your own origin and pin its version. The CDN URL below is suitable for an initial prototype:
 
@@ -349,8 +349,8 @@ python3 scripts/design_conformance.py --format json
 python3 -m unittest discover -s tests -p 'test_design_conformance.py'
 ```
 
-It evaluates **12 defined semantic foreground/background roles across seven
-built-in palettes (84 pair checks)** and fails closed for missing or
+It evaluates **12 defined semantic foreground/background roles across ten
+built-in palettes (120 pair checks)** and fails closed for missing or
 nonliteral colors. Roles are explicit so design changes cannot silently skip a
 required pairing. This checks static source colors, including the primary
 button foreground, link/accent, statuses, visible focus/accent against surfaces,
@@ -4522,7 +4522,7 @@ python3 -m unittest discover -s tests -p test_mobile_adapters.py -v
 
 The generated files are:
 
-- `metadata/mobile/syntyr.tokens.json`: all seven named Syntyr palettes,
+- `metadata/mobile/syntyr.tokens.json`: all ten named Syntyr palettes,
   with 13 literal SRGB color roles each, per-palette `radius`/`cut`,
   shared spacing `1–5`, font sizes `xs/sm/base`, and control height.
 - `integrations/react-native/tokens.ts`: the **same values** as a standalone
@@ -5305,7 +5305,7 @@ high-contrast/forced-colors, and relevant screen readers in the target app.
 live data, and server-side form handling are intentionally application
 responsibilities; optional advanced widgets are outside the CSS core.
 
-## Seven theme palettes (unreleased alpha.5 candidate)
+## Ten theme palettes (unreleased alpha.5 candidate)
 
 The published alpha.4 tag offers Grid, Noir and Studio. This candidate adds Industrial, Terminal, Corporate and Minimal. Use the same HTML and change only the theme attribute:
 
@@ -5316,6 +5316,9 @@ The published alpha.4 tag offers Grid, Noir and Studio. This candidate adds Indu
 - `data-syn-theme="terminal"`
 - `data-syn-theme="corporate"`
 - `data-syn-theme="minimal"`
+- `data-syn-theme="paper"` — warm editorial neutrals, understated controls.
+- `data-syn-theme="graphite"` — neutral dark surfaces and restrained cool accents.
+- `data-syn-theme="sage"` — soft green-gray surfaces and accessible forest accents.
 
 To use finite opt-in layout utilities, load `syntyr.utilities.css` after `syntyr.core.css` (or use the all bundle). Utilities include `.syn-u-flex`, `.syn-u-grid`, `.syn-u-between`, spacing helpers and a visually hidden helper. No compiler or runtime JavaScript is required.
 
@@ -5465,7 +5468,7 @@ manual keyboard, zoom, forced-colors and assistive-technology testing.
 
 ## Experimental opt-in OKLCH mixing
 
-Syntyr's seven palette primitives and text/foreground contrast pairs remain
+Syntyr's ten palette primitives and text/foreground contrast pairs remain
 unchanged. To compare perceptual color mixing on an individual theme region,
 opt in to `data-syn-color-space="oklch"`:
 
@@ -6132,7 +6135,7 @@ MapLibre and Leaflet already offer their own zoom, scale and attribution control
 
 ## Theming and accessibility
 
-All seven Syntyr palettes resolve the nested tokens `--syn-geo-land`, `--syn-geo-water`, `--syn-geo-road`, `--syn-geo-parcel`, `--syn-geo-point`, `--syn-geo-route` and `--syn-geo-zone`, as well as `--syn-geo-floating`. These are UI/documentation defaults, **not** standardized GIS symbology, hazard categories or validated cartographic color scales. In a real map, assign purpose-specific and contrast-checked symbology to rendered geospatial layers.
+All ten Syntyr palettes resolve the nested tokens `--syn-geo-land`, `--syn-geo-water`, `--syn-geo-road`, `--syn-geo-parcel`, `--syn-geo-point`, `--syn-geo-route` and `--syn-geo-zone`, as well as `--syn-geo-floating`. These are UI/documentation defaults, **not** standardized GIS symbology, hazard categories or validated cartographic color scales. In a real map, assign purpose-specific and contrast-checked symbology to rendered geospatial layers.
 
 For screen reader access, keep the meaningful asset list, labels, live states and a real HTML table or equivalent structured alternative **outside** the map canvas. Give every interactive marker an accessible name, make popup actions usable via keyboard, show an explicit focus ring, and announce state changes where appropriate. SVG diagrams used only as illustration may be `aria-hidden="true"` when the same information exists in text. Do not rely on hue alone for status or selection.
 
