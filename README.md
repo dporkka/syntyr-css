@@ -300,7 +300,7 @@ For a smaller two-file installation, add `syntyr.semantic.css` **after** core:
 </div>
 ```
 
-`syn-semantic` styles unclassed semantic elements inside that subtree. Add `data-syn-semantic` to an element that will receive transient framework classes (for example, HTMX's `htmx-request`) so its appearance survives updates. Elements outside the subtree are unaffected. Core component classes do not rely on semantic mode. Switch `data-syn-theme` among all seven palettes in the unreleased alpha.5 candidate, including nested themed areas.
+`syn-semantic` styles unclassed semantic elements inside that subtree. Add `data-syn-semantic` to an element that will receive transient framework classes (for example, HTMX's `htmx-request`) so its appearance survives updates. Elements outside the subtree are unaffected. Core component classes do not rely on semantic mode. Switch `data-syn-theme` among all ten palettes in the unreleased alpha.5 candidate, including nested themed areas.
 
 ## Standalone, low-maintenance CSS presets (alpha.5 source candidate)
 

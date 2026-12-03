@@ -43,7 +43,7 @@ class ThemeParser(HTMLParser):
 
 
 class ThemeAndUtilitiesContract(unittest.TestCase):
-    def test_seven_palettes_define_complete_accessible_tokens(self):
+    def test_ten_palettes_define_complete_accessible_tokens(self):
         source = (ROOT / "src/tokens.css").read_text()
         for name in THEMES:
             with self.subTest(theme=name):
@@ -99,6 +99,8 @@ class ThemeAndUtilitiesContract(unittest.TestCase):
 
     def test_ten_theme_gallery_is_static_accessible_and_discoverable(self):
         demo = (ROOT / "examples/themes.html").read_text()
+        self.assertIn("Ten visual identities", demo)
+        self.assertIn("Ten Theme Gallery", demo)
         parser = ThemeParser()
         parser.feed(demo)
         self.assertTrue(set(THEMES) <= parser.themes)
