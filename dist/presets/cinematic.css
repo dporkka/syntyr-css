@@ -441,6 +441,26 @@
       --syn-radius: .25rem;
       --syn-cut: .9rem;
     }
+    :where(.syn-root[data-syn-theme="auto"][data-syn-auto-dark="neutral"],
+           .syn-root [data-syn-theme="auto"][data-syn-auto-dark="neutral"]) {
+      color-scheme: light dark;
+      --syn-bg: light-dark(#f5f7fb, #141516);
+      --syn-surface: light-dark(#ffffff, #1c1e20);
+      --syn-surface-hi: light-dark(#eaf0f8, #272a2d);
+      --syn-text: light-dark(#15233a, #f0f1f2);
+      --syn-muted: light-dark(#4b5d76, #b6bac0);
+      --syn-accent: light-dark(#2458c6, #c7d0db);
+      --syn-accent-2: light-dark(#176b80, #9fb4cc);
+      --syn-on-accent: light-dark(#ffffff, #181a1c);
+      --syn-frame: light-dark(#b8c6d8, #6b7179);
+      --syn-frame-strong: light-dark(#6685b2, #949ca5);
+      --syn-danger: light-dark(#ad2637, #ffa9a9);
+      --syn-success: light-dark(#17694b, #9ce0b7);
+      --syn-warning: light-dark(#92500a, #f2cb86);
+      --syn-accent-soft: light-dark(color-mix(in srgb, var(--syn-accent) 9%, transparent), color-mix(in srgb, var(--syn-accent) 9%, transparent));
+      --syn-radius: .25rem;
+      --syn-cut: .9rem;
+    }
   }
   /* Experimental perceptual mixing: explicitly enable per root or themed region.
      The default sRGB role remains intact on unsupported engines and elsewhere.

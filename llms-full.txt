@@ -349,8 +349,8 @@ python3 scripts/design_conformance.py --format json
 python3 -m unittest discover -s tests -p 'test_design_conformance.py'
 ```
 
-It evaluates **12 defined semantic foreground/background roles across seven
-built-in palettes (84 pair checks)** and fails closed for missing or
+It evaluates **12 defined semantic foreground/background roles across fifteen
+built-in palettes (180 pair checks)** and fails closed for missing or
 nonliteral colors. Roles are explicit so design changes cannot silently skip a
 required pairing. This checks static source colors, including the primary
 button foreground, link/accent, statuses, visible focus/accent against surfaces,
@@ -5343,6 +5343,8 @@ palette. No preference is stored or read by Syntyr.
 </body>
 ```
 
+For neutral system dark mode, opt in explicitly on the same auto-themed root or nested region with `data-syn-auto-dark="neutral"`. Light preference remains Studio; dark preference uses Graphite colors. Existing auto remains Studio/Grid, and explicit themes ignore the option. Geometry stays stable across preferences.
+
 Explicit palettes are unchanged. For sensitive applications, test nested
 themes, native form controls, and contrast in both OS preference modes.
 ## Typography, density, and quiet surfaces
@@ -6140,7 +6142,7 @@ MapLibre and Leaflet already offer their own zoom, scale and attribution control
 
 ## Theming and accessibility
 
-All seven Syntyr palettes resolve the nested tokens `--syn-geo-land`, `--syn-geo-water`, `--syn-geo-road`, `--syn-geo-parcel`, `--syn-geo-point`, `--syn-geo-route` and `--syn-geo-zone`, as well as `--syn-geo-floating`. These are UI/documentation defaults, **not** standardized GIS symbology, hazard categories or validated cartographic color scales. In a real map, assign purpose-specific and contrast-checked symbology to rendered geospatial layers.
+All fifteen Syntyr palettes resolve the nested tokens `--syn-geo-land`, `--syn-geo-water`, `--syn-geo-road`, `--syn-geo-parcel`, `--syn-geo-point`, `--syn-geo-route` and `--syn-geo-zone`, as well as `--syn-geo-floating`. These are UI/documentation defaults, **not** standardized GIS symbology, hazard categories or validated cartographic color scales. In a real map, assign purpose-specific and contrast-checked symbology to rendered geospatial layers.
 
 For screen reader access, keep the meaningful asset list, labels, live states and a real HTML table or equivalent structured alternative **outside** the map canvas. Give every interactive marker an accessible name, make popup actions usable via keyboard, show an explicit focus ring, and announce state changes where appropriate. SVG diagrams used only as illustration may be `aria-hidden="true"` when the same information exists in text. Do not rely on hue alone for status or selection.
 

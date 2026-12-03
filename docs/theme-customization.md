@@ -246,6 +246,8 @@ palette. No preference is stored or read by Syntyr.
 </body>
 ```
 
+For neutral system dark mode, opt in explicitly on the same auto-themed root or nested region with `data-syn-auto-dark="neutral"`. Light preference remains Studio; dark preference uses Graphite colors. Existing auto remains Studio/Grid, and explicit themes ignore the option. Geometry stays stable across preferences.
+
 Explicit palettes are unchanged. For sensitive applications, test nested
 themes, native form controls, and contrast in both OS preference modes.
 ## Typography, density, and quiet surfaces
