@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Style server-rendered charts with Syntyr Viz, an optional CSS-only module using theme-aware visualization tokens and native HTML.">
-  <meta name="syntyr-source-sha256" content="637e009f08d6326cbbbbc09ce0f3a3164c1dfaff15a774262c7167816a45c8d0">
+  <meta name="syntyr-source-sha256" content="6e2d28167b80033687bc7744b33bfcda7e03bad9c63f805f456d4a24d674d457">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr Viz: optional, renderer-neutral charts — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/viz">
@@ -246,6 +246,23 @@ srcdoc execution; the adapter fails closed rather than changing that policy.
 Do not use this adapter for unrestricted diagram types or claim complete
 isolation against renderer resource-exhaustion attacks. The host must
 verify the bundle's origin and integrity and independently assess its CSP.</p>
+<h3 id="optional-echarts-adapter-experimental-source-candidate">Optional ECharts adapter (experimental source candidate)</h3>
+<p>The separately imported <code>@syntyr/css/echarts</code> adapter produces bounded,
+theme-aware options for grouped bars, funnels, flat treemaps and acyclic
+Sankey flows. It does not import ECharts or accept arbitrary option objects,
+formatters, URLs or executable callbacks.</p>
+<pre tabindex="0"><code class="language-js">import { buildEChartsOption } from '@syntyr/css/echarts';
+import * as echarts from 'echarts'; // independently pinned by the host
+const chart = echarts.init(container, null, { renderer: 'svg' });
+chart.setOption(buildEChartsOption({
+  type: 'grouped-bar', title: 'Revenue', categories: ['Jan', 'Feb'],
+  series: [{ name: 'Prior', values: [2, 3] }, { name: 'Current', values: [4, 5] }]
+}, 'light'));
+</code></pre>
+<p>The application owns engine versioning, lifecycle/disposal, responsive resize,
+accessible visible data tables, keyboard alternatives and user permissions.
+The browser qualification uses ECharts 6.1.0, with local assets only.
+The adapter is free and does not change the MIT CSS core.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -260,6 +277,7 @@ verify the bundle's origin and integrity and independently assess its CSP.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-chart-and-mermaid-adapter-unreleased">Optional chart and Mermaid adapter (unreleased)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#free-browser-workbench-unreleased">Free browser workbench (unreleased)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#isolated-mermaid-preview-adapter-experimental-source-candidate">Isolated Mermaid preview adapter (experimental source candidate)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-echarts-adapter-experimental-source-candidate">Optional ECharts adapter (experimental source candidate)</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -275,6 +293,7 @@ verify the bundle's origin and integrity and independently assess its CSP.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-chart-and-mermaid-adapter-unreleased">Optional chart and Mermaid adapter (unreleased)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#free-browser-workbench-unreleased">Free browser workbench (unreleased)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#isolated-mermaid-preview-adapter-experimental-source-candidate">Isolated Mermaid preview adapter (experimental source candidate)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-echarts-adapter-experimental-source-candidate">Optional ECharts adapter (experimental source candidate)</a>
             </nav>
           </details>
         </aside>

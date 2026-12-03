@@ -88,6 +88,8 @@ FILES = (
     "integrations/viz/charts.d.mts",
     "integrations/viz/isolation.mjs",
     "integrations/viz/isolation.d.mts",
+    "integrations/viz/echarts.mjs",
+    "integrations/viz/echarts.d.mts",
 )
 
 

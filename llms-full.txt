@@ -6105,6 +6105,28 @@ Do not use this adapter for unrestricted diagram types or claim complete
 isolation against renderer resource-exhaustion attacks. The host must
 verify the bundle's origin and integrity and independently assess its CSP.
 
+### Optional ECharts adapter (experimental source candidate)
+
+The separately imported `@syntyr/css/echarts` adapter produces bounded,
+theme-aware options for grouped bars, funnels, flat treemaps and acyclic
+Sankey flows. It does not import ECharts or accept arbitrary option objects,
+formatters, URLs or executable callbacks.
+
+```js
+import { buildEChartsOption } from '@syntyr/css/echarts';
+import * as echarts from 'echarts'; // independently pinned by the host
+const chart = echarts.init(container, null, { renderer: 'svg' });
+chart.setOption(buildEChartsOption({
+  type: 'grouped-bar', title: 'Revenue', categories: ['Jan', 'Feb'],
+  series: [{ name: 'Prior', values: [2, 3] }, { name: 'Current', values: [4, 5] }]
+}, 'light'));
+```
+
+The application owns engine versioning, lifecycle/disposal, responsive resize,
+accessible visible data tables, keyboard alternatives and user permissions.
+The browser qualification uses ECharts 6.1.0, with local assets only.
+The adapter is free and does not change the MIT CSS core.
+
 ---
 
 ## Source: docs/geo.md
