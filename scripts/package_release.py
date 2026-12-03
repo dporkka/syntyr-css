@@ -90,6 +90,8 @@ FILES = (
 ) + (
     "terminal/palettes.json",
     "integrations/dropdown/menu.mjs",
+    "integrations/viz/charts.mjs",
+    "integrations/viz/charts.d.mts",
 )
 
 

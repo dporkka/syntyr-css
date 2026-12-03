@@ -60,6 +60,10 @@
       "types": "./dist/syntyr.copy.d.mts",
       "default": "./dist/syntyr.copy.mjs"
     },
+    "./charts": {
+      "types": "./integrations/viz/charts.d.mts",
+      "default": "./integrations/viz/charts.mjs"
+    },
     "./menu.mjs": "./integrations/dropdown/menu.mjs"
   },
   "sideEffects": [
@@ -75,7 +79,8 @@
     "metadata/component-gallery.v1.json",
     "README.md",
     "LICENSE",
-    "integrations/dropdown/"
+    "integrations/dropdown/",
+    "integrations/viz/"
   ],
   "publishConfig": {
     "access": "public"
