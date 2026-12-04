@@ -261,7 +261,17 @@ async function run(engine, name, url) {
       await multi.waitForFunction(()=>document.activeElement.id==="multi-leaf");
       await multi.locator("#multi-leaf").click();
       for(const id of ["multi-grand","multi-child","multi-menu"]) assert.equal(await multi.locator("#"+id).evaluate(e=>e.matches(":popover-open")),false);
+      await multi.evaluate(()=>{
+        const d=document.createElement("button");d.id="multi-d";d.setAttribute("popovertarget","multi-child");d.setAttribute("aria-controls","original");d.textContent="Retarget me";document.querySelector("#multi-b").after(d);
+      });
+      await multi.waitForFunction(()=>document.querySelector("#multi-d").getAttribute("aria-controls")==="multi-child");
+      await multi.evaluate(()=>{document.querySelector("#multi-d").setAttribute("popovertarget","multi-menu");});
+      await multi.evaluate(()=>new Promise(resolve=>setTimeout(resolve,0)));
+      assert.equal(await multi.locator("#multi-d").getAttribute("aria-controls"),"multi-menu","handoff between mounted menus preserves new target");
+      assert.equal(await multi.locator("#multi-d").getAttribute("aria-haspopup"),"menu");
       await multi.evaluate(()=>{window.multiDisposers.reverse().forEach(f=>f());});
+      assert.equal(await multi.locator("#multi-d").getAttribute("aria-controls"),"original","handoff preserves original authored attributes");
+      assert.equal(await multi.locator("#multi-d").getAttribute("aria-haspopup"),null);
       assert.equal(await b.getAttribute("aria-haspopup"),null);
       assert.equal(await multi.evaluate(()=>window.removedInvoker.getAttribute("aria-haspopup")),null);
       assert.equal(await multi.locator("#multi-a").getAttribute("aria-expanded"),"false");

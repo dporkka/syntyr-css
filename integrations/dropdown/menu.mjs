@@ -3,6 +3,7 @@
 const ITEM = '[data-syn-menu-item]';
 const mounted = new WeakMap();
 const openingSources = new WeakMap();
+const invokerOwners = new WeakMap();
 
 export function enhanceMenu(menu) {
   if (!menu || !menu.matches?.('[popover][data-syn-menu]')) {
@@ -27,6 +28,10 @@ export function enhanceMenu(menu) {
   const triggerNames = ['aria-haspopup', 'aria-controls', 'aria-expanded'];
   let opener = null;
   function restoreInvoker(el, attributes) {
+    // A retargeted invoker may already have been claimed by another mounted
+    // menu. Only its current owner may restore the original authored state.
+    if (invokerOwners.get(el)?.menu !== menu) return;
+    invokerOwners.delete(el);
     for (const [name, value] of attributes) {
       if (value === null) el.removeAttribute(name);
       else el.setAttribute(name, value);
@@ -44,13 +49,18 @@ export function enhanceMenu(menu) {
       }
     }
     for (const el of current) {
-      if (!invokers.has(el)) invokers.set(el, new Map(triggerNames.map(name => [name, el.getAttribute(name)])));
+      if (!invokers.has(el)) {
+        const original = invokerOwners.get(el)?.attributes ??
+          new Map(triggerNames.map(name => [name, el.getAttribute(name)]));
+        invokers.set(el, original);
+        invokerOwners.set(el, {menu, attributes: original});
+      }
       el.setAttribute('aria-haspopup', 'menu');
       el.setAttribute('aria-controls', menu.id);
       el.setAttribute('aria-expanded', String(menu.matches(':popover-open')));
     }
   }
-  const usable = el => el && invokers.has(el) && el.isConnected &&
+  const usable = el => el && invokerOwners.get(el)?.menu === menu && invokers.has(el) && el.isConnected &&
     !el.matches(':disabled, [aria-disabled="true"]') && !el.closest('[hidden], [inert]') &&
     el.getClientRects().length > 0;
   function returnFocus() {
