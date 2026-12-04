@@ -77,3 +77,61 @@ class AsciiEffectsContract(unittest.TestCase):
         parser.feed((ROOT / "examples/ascii.html").read_text())
         self.assertTrue(parser.art)
         self.assertTrue(all(a.get("tabindex") == "-1" for a in parser.art))
+
+    def test_glyph_sequences_are_optional_and_bounded(self):
+        css = (ROOT / "src/ascii.css").read_text()
+        self.assertIn('syn-glyph-cycle', css)
+        self.assertIn('syn-glyph-cycle__strip', css)
+        self.assertIn('syn-glyph-cycle__frame', css)
+        self.assertIn('syn-glyph-frames', css)
+        for bundle in ("syntyr.core.css", "syntyr.css", "syntyr.symbols.css"):
+            self.assertNotIn("syn-glyph-cycle", (ROOT / "dist" / bundle).read_text())
+        self.assertIn("syn-glyph-cycle", (ROOT / "dist/syntyr.ascii.css").read_text())
+
+    def test_glyph_gallery_has_eighteen_original_sequences_per_family(self):
+        from html.parser import HTMLParser
+        from collections import Counter
+        class Inspect(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.cards = []
+                self.frame = False
+            def handle_starttag(self, tag, attrs):
+                a = dict(attrs)
+                classes = a.get("class", "").split()
+                if tag == "article" and "data-glyph-family" in a:
+                    self.cards.append({"family": a["data-glyph-family"], "id": a["id"], "frames": []})
+                elif "syn-glyph-cycle" in classes:
+                    card = self.cards[-1]
+                    card["attrs"] = a
+                elif "syn-glyph-cycle__frame" in classes:
+                    self.cards[-1]["frames"].append("")
+                    self.frame = True
+            def handle_endtag(self, tag):
+                if tag == "span":
+                    self.frame = False
+            def handle_data(self, data):
+                if self.frame:
+                    self.cards[-1]["frames"][-1] += data
+        parser = Inspect()
+        parser.feed((ROOT / "examples/ascii.html").read_text())
+        self.assertEqual(Counter(c["family"] for c in parser.cards),
+                         {"braille": 18, "ascii": 18, "unicode": 18})
+        self.assertEqual(len({c["id"] for c in parser.cards}), 54)
+        for card in parser.cards:
+            attrs, frames = card["attrs"], card["frames"]
+            self.assertEqual(attrs.get("aria-hidden"), "true")
+            self.assertEqual(attrs.get("tabindex"), "-1")
+            self.assertIn(len(frames), (4, 8))
+            self.assertEqual(int(attrs["data-syn-glyph-frames"]), len(frames))
+            self.assertEqual(len(set(frames)), len(frames))
+            self.assertTrue(all(frame.strip() and len(frame) <= 12 for frame in frames))
+            if card["family"] == "ascii":
+                self.assertTrue(all(frame.isascii() for frame in frames))
+            if card["family"] == "braille":
+                self.assertTrue(all(all(0x2800 <= ord(c) <= 0x28ff for c in frame) for frame in frames))
+
+
+    def test_glyph_gallery_matches_canonical_catalog(self):
+        from scripts.build_glyph_gallery import render
+        self.assertIn(render(), (ROOT / "examples/ascii.html").read_text())

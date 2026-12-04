@@ -53,3 +53,18 @@ without loading HTMX or any application JavaScript.
 The illustrative contacts are not persisted. There are no write endpoints,
 authentication, user accounts or payments; production mutations require
 application-owned authorization, input validation and CSRF protection.
+
+### Optional secure-pattern fixture
+
+The copy-owned secure patterns in secure_patterns.go are deliberately not
+mounted by the default search server. The synthetic loopback contract
+tests provide host-owned current-session and atomic-save callbacks, a native
+settings POST/303/GET flow, bounded current-snapshot SSE, and withdrawal
+redaction. To use the example in an application, supply real session and
+resource authorization, CSRF issuance, atomic persistence, per-session and
+global HTTP admission, callback deadlines, and reviewed pinned assets.
+No credentials, tenant store, or application authorization ship here.
+Without HTMX, the native GET/POST routes still work. To opt into streaming
+in a host app, load the compatible official HTMX SSE extension with a pinned
+integrity value and the documented HTMX 2 configuration. The fixture does
+not claim browser or production authorization acceptance.
