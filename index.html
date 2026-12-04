@@ -24,13 +24,23 @@
     /* Marketing-site layout only. The reusable styling contract stays in src/. */
     .site-skip { position: absolute; inset-block-start: -10rem; inset-inline-start: 1rem; z-index: 20; }
     .site-skip:focus-visible { inset-block-start: 1rem; }
-    .site-header { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: .75rem; border-block-end: 1px solid var(--syn-border-subtle); }
+    .site-header { position: relative; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: .75rem; border-block-end: 1px solid var(--syn-border-subtle); }
     .site-brand { display: inline-flex; align-items: center; min-block-size: 2rem; font: 750 1.15rem/1 var(--syn-font); letter-spacing: -.055em; }
     .site-brand span { color: var(--syn-muted); font-weight: 500; font-size: .8em; letter-spacing: 0; }
     .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
     .site-nav a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm)/1.4 var(--syn-font-ui); }
     .site-nav a:hover, .site-nav a:focus-visible { color: var(--syn-text); }
-    .site-nav a:last-child { color: var(--syn-accent); }
+    .site-nav > a:last-child { color: var(--syn-accent); }
+    .site-nav-group > summary { cursor: pointer; min-block-size: 44px; align-content: center; font: 600 var(--syn-type-sm)/1.4 var(--syn-font-ui); }
+    .site-nav-group[open] > summary { color: var(--syn-accent); }
+    .site-nav { min-inline-size: 0; align-items: flex-start; }
+    .site-nav-group { min-inline-size: 0; }
+    .site-nav-group[open] { flex: 0 1 28rem; }
+    .site-header:has(.site-nav-group[open]) { align-items: flex-start; }
+    .site-nav-panel { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .35rem; padding: .75rem; border: 1px solid var(--syn-border-floating); border-radius: var(--syn-radius); background: var(--syn-surface); box-shadow: var(--syn-shadow-overlay); max-height: 65vh; max-height: 65dvh; overflow: auto; }
+    .site-nav-panel a { min-block-size: 44px; padding-inline: .65rem; overflow-wrap: anywhere; }
+    .site-nav-label { margin: .65rem .75rem .1rem; color: var(--syn-muted); font-weight: 650; font-size: var(--syn-type-xs); }
+    @media (forced-colors: active) { .site-nav-panel { border-color: CanvasText; } }
     .site-tertiary-link { display: inline-flex; align-items: center; min-block-size: 2rem; align-self: center; color: var(--syn-muted); text-underline-offset: .2em; font-size: .9rem; }
     .site-mobile-menu { display: none; position: relative; margin-inline-start: auto; }
     .site-mobile-menu summary { cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 5rem; padding: .55rem .85rem; border: 1px solid var(--syn-border-subtle); border-radius: .4rem; background: var(--syn-surface); list-style: none; color: var(--syn-text); font-weight: 650; }
@@ -147,7 +157,20 @@
     .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 2rem 3rem; border-block-start: 1px solid var(--syn-border-subtle); }
     .site-footer nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
     .site-footer a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--syn-muted); font-size: var(--syn-type-sm); }
-    @media (max-width: 70rem) { .site-nav { display: none; } .site-mobile-menu { display: block; } }
+    @media (max-width: 70rem) {
+      .site-header { flex-wrap: wrap; }
+      .site-nav { display: none; }
+      .site-mobile-menu { display: block; min-inline-size: 0; }
+      .site-mobile-menu[open] { flex: 0 0 100%; }
+      .site-mobile-menu > summary { inline-size: fit-content; margin-inline-start: auto; }
+      .site-mobile-menu > nav {
+        position: static; box-sizing: border-box; min-inline-size: 0; inline-size: 100%;
+        margin-block-start: .45rem; max-height: 70vh;
+        max-height: min(70dvh, calc(100dvh - 2rem - env(safe-area-inset-bottom, 0px)));
+        overflow-y: auto; overscroll-behavior: contain; overflow-wrap: anywhere;
+        padding-block-end: max(.55rem, env(safe-area-inset-bottom, 0px));
+      }
+    }
     @media (max-width: 45rem) {
       .site-nav { display: none; }
       .site-mobile-menu { display: block; }
@@ -187,30 +210,66 @@
     <header class="site-header">
       <a class="site-brand" href="#top" aria-label="Syntyr CSS home">SYNTYR <span>/ CSS</span></a>
       <nav class="site-nav" aria-label="Main navigation">
+        <details class="site-nav-group" name="site-category">
+          <summary>Explore</summary>
+          <div class="site-nav-panel">
+            <a href="docs/catalog.html">Components</a>
+            <a href="docs/blocks.html">Blocks</a>
+            <a href="#themes">Themes</a>
+            <a href="examples/animation-gallery.html">Animations</a>
+            <a href="docs/trust-assets.html">Icons &amp; badges</a>
+            <a href="docs/playground.html">Playground</a>
+          </div>
+        </details>
+        <details class="site-nav-group" name="site-category">
+          <summary>Products</summary>
+          <div class="site-nav-panel">
+            <a href="docs/products.html">Products and roadmap</a>
+            <a href="docs/console-kit.html">Console Kit</a>
+          </div>
+        </details>
+        <details class="site-nav-group" name="site-category">
+          <summary>Developers</summary>
+          <div class="site-nav-panel">
+            <a href="examples/semantic-starter.html">Semantic starter</a>
+            <a href="docs/framework-integrations.html">Framework integrations</a>
+            <a href="tools/">Free tools</a>
+            <a href="https://github.com/dporkka/syntyr-css">GitHub</a>
+          </div>
+        </details>
+        <details class="site-nav-group" name="site-category">
+          <summary>Resources</summary>
+          <div class="site-nav-panel">
+            <a href="docs/">Docs</a>
+            <a href="blog/">Blog</a>
+            <a href="docs/compare.html">Compare</a>
+          </div>
+        </details>
         <a href="#quickstart">Get started</a>
-        <a href="docs/catalog.html">Components</a>
-        <a href="docs/blocks.html">Blocks</a>
-        <a href="tools/">Free tools</a>
-        <a href="docs/">Docs</a>
-        <a href="https://github.com/dporkka/syntyr-css">GitHub</a>
-        <a href="docs/console-kit.html">Console Kit</a>
-        <a href="examples/semantic-starter.html">Semantic starter</a>
       </nav>
       <details class="site-mobile-menu">
         <summary>Menu</summary>
         <nav aria-label="Mobile navigation">
-          <a href="#quickstart">Get started</a>
+          <p class="site-nav-label">Explore</p>
           <a href="docs/catalog.html">Components</a>
           <a href="docs/blocks.html">Blocks</a>
-          <a href="tools/">Free tools</a>
-          <a href="docs/">Docs</a>
-          <a href="https://github.com/dporkka/syntyr-css">GitHub</a>
-          <a href="docs/console-kit.html">Console Kit</a>
-          <a href="examples/semantic-starter.html">Semantic starter</a>
           <a href="#themes">Themes</a>
-          <a href="docs/products.html">Products</a>
+          <a href="examples/animation-gallery.html">Animations</a>
+          <a href="docs/trust-assets.html">Icons &amp; badges</a>
+          <a href="docs/playground.html">Playground</a>
+          <p class="site-nav-label">Products</p>
+          <a href="docs/products.html">Products and roadmap</a>
+          <a href="docs/console-kit.html">Console Kit</a>
+          <p class="site-nav-label">Developers</p>
+          <a href="examples/semantic-starter.html">Semantic starter</a>
+          <a href="docs/framework-integrations.html">Framework integrations</a>
+          <a href="tools/">Free tools</a>
+          <a href="https://github.com/dporkka/syntyr-css">GitHub</a>
+          <p class="site-nav-label">Resources</p>
+          <a href="docs/">Docs</a>
           <a href="blog/">Blog</a>
           <a href="docs/compare.html">Compare</a>
+          <a href="#quickstart">Get started</a>
         </nav>
       </details>
     </header>
@@ -219,12 +278,13 @@
       <section class="site-hero" aria-labelledby="hero-title">
         <div>
           <span class="site-kicker">Native HTML. Intentional design.</span>
-          <h1 id="hero-title">Lightweight CSS. <em>Less machinery.</em></h1>
-          <p class="site-lede">A lightweight CSS framework for accessible SaaS dashboards, business websites and semantic HTML components. Use it with any framework—or none. No required runtime JavaScript.</p>
+          <h1 id="hero-title">Build expressive interfaces. <em>Own the markup.</em></h1>
+          <p class="site-lede">Discover reusable components, website blocks, motion and design tools. Build accessible SaaS dashboards and websites with native HTML, lightweight CSS and any framework—or none.</p>
           <p class="syn-caption">Published now: <a href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css">v0.3.0-alpha.4 core CSS</a>. The alpha.5 playground and additional blocks are unreleased source previews.</p>
           <div class="syn-actions">
-            <a class="syn-button syn-button--primary" href="#quickstart">Get started</a>
-            <a class="syn-button syn-button--outline" href="docs/catalog.html">Explore components</a>
+            <a class="syn-button syn-button--primary" href="docs/catalog.html">Explore the library</a>
+            <a class="syn-button syn-button--outline" href="#quickstart">Get started</a>
+            <a class="syn-button" href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download published alpha.4 CSS</a>
           </div>
           <p class="site-hero-resources">
             <a href="docs/#install">Installation guide</a>
@@ -383,8 +443,8 @@
 
       <section class="site-section" id="themes" aria-labelledby="themes-title">
         <div class="site-section-head">
-          <div><span class="site-kicker">Customizable appearance</span><h2 class="site-section-title" id="themes-title">Seven palettes. One HTML contract.</h2>
-          <p class="site-section-intro">Studio, Grid and Noir are in the published alpha.4 release. All seven palettes shown below belong to the unreleased alpha.5 source candidate. Select themes explicitly for different sections.</p></div>
+          <div><span class="site-kicker">Customizable appearance</span><h2 class="site-section-title" id="themes-title">Fifteen palettes. One HTML contract.</h2>
+          <p class="site-section-intro">Studio, Grid and Noir are in the published alpha.4 release. All fifteen palettes shown below belong to the unreleased alpha.5 source candidate. Select themes explicitly for different sections.</p></div>
           <div class="site-section-links"><a href="#theme-comparison">Compare three themes</a><a href="examples/themes.html">Explore the theme gallery</a></div>
         </div>
         <div id="theme-comparison" class="site-theme-comparison" role="group" aria-label="The same sample dashboard in three themes">
@@ -401,9 +461,17 @@
             <div class="site-compare-main"><small>Monthly revenue · Sample</small><strong>$24,680</strong><div class="site-compare-bars" aria-hidden="true"><i style="--bar:45%"></i><i style="--bar:70%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:100%"></i></div></div>
           </article>
         </div>
-        <div class="site-theme-grid" role="group" aria-label="Seven visual palettes">
+        <div class="site-theme-grid" role="group" aria-label="Fifteen visual palettes">
           <div class="site-theme-swatch" data-syn-theme="studio">Studio</div>
           <div class="site-theme-swatch" data-syn-theme="minimal">Minimal</div>
+          <div class="site-theme-swatch" data-syn-theme="paper">Paper</div>
+          <div class="site-theme-swatch" data-syn-theme="graphite">Graphite</div>
+          <div class="site-theme-swatch" data-syn-theme="sage">Sage</div>
+          <div class="site-theme-swatch" data-syn-theme="carbon">Carbon</div>
+          <div class="site-theme-swatch" data-syn-theme="midnight">Midnight</div>
+          <div class="site-theme-swatch" data-syn-theme="dim">Dim</div>
+          <div class="site-theme-swatch" data-syn-theme="obsidian">Obsidian</div>
+          <div class="site-theme-swatch" data-syn-theme="amethyst">Amethyst</div>
           <div class="site-theme-swatch" data-syn-theme="corporate">Corporate</div>
           <div class="site-theme-swatch" data-syn-theme="grid">Grid</div>
           <div class="site-theme-swatch" data-syn-theme="noir" id="noir">Noir</div>
@@ -505,6 +573,7 @@
         <a href="docs/pro.html">Pro templates research</a>
         <a href="docs/studio.html">Studio website templates research</a>
         <a href="docs/design-resources.html">Design resources</a>
+        <a href="docs/trust-assets.html">Trust badges &amp; payment icons</a>
         <a href="blog/">Blog &amp; articles</a>
         <a href="docs/faq.html">FAQ</a>
         <a href="docs/compare.html">Compare CSS frameworks</a>
