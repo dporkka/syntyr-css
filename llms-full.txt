@@ -3960,12 +3960,14 @@ The bridge is **presentation-only**. It styles the cursor on Syntyr buttons
 during `data-loading`, `.htmx-request`, `.up-active`,
 `.phx-click-loading`, `.phx-submit-loading`, `.phx-change-loading`, or
 `[data-syn-state="loading"]`. It also supports `turbo-frame[busy]` and
-request classes on enclosing HTMX, Unpoly and LiveView forms.
+request classes on enclosing HTMX, Unpoly and LiveView forms, and
+`form[aria-busy="true"]` for Turbo sibling-frame submissions.
 Datastar can explicitly bind `data-syn-state` to its own request-indicator
 signal; Syntyr does not inspect or create Datastar signals. It never manages
 `aria-busy`, disabled state, network requests, focus, announcements,
-morphing, DOM lifecycle, or retries. Native disabled buttons retain
-their disabled cursor; visual feedback does not block double submissions.
+morphing, DOM lifecycle, or retries. Ordinary disabled controls retain their disabled cursor. Explicitly busy submit
+buttons retain a progress cursor even while disabled; the host still owns the
+disabled state and duplicate-submission prevention.
 
 Keep `.syn-root` and `data-syn-theme` on a stable ancestor **outside**
 the element that Turbo/HTMX replaces or that LiveView/Livewire morphs.
@@ -3973,6 +3975,93 @@ Prefer stable, unique input and form IDs. A server-rendered validation
 message must use an associated `aria-describedby` and `aria-invalid`
 on the input. Do not use `phx-update="ignore"` or `wire:ignore` just to
 make styling survive framework patches.
+
+For the same project-search interface rendered in all three backends,
+see the [Go vs Rails vs Laravel comparison](backend-integration-comparison.md).
+
+## Go, Ruby/Rails, and PHP/Laravel: copyable application recipes
+
+The same CSS works without a component runtime or build tool. Copy
+`dist/syntyr.core.css` from the checked-out revision to your application's
+`public/css/syntyr.core.css`; load it once and render HTML under `.syn-root`.
+
+- **Go:** [Runnable Go stdlib search](https://github.com/dporkka/syntyr-css/blob/main/examples/go-stdlib-projects/README.md)
+  with an accessible table and Go runtime tests, plus [Go templ GET search](https://github.com/dporkka/syntyr-css/blob/main/examples/server-rendered/search.templ).
+  Go `html/template` can emit the same `syn-*` classes; no Syntyr Go module
+  is needed.
+- **Ruby on Rails:** [Rails ERB + optional Hotwire/Turbo recipe](https://github.com/dporkka/syntyr-css/blob/main/examples/rails-hotwire/README.md)
+  (`examples/rails-hotwire/README.md`). Copy a controller, ERB view, and a
+  single GET route into your existing Rails app. Search works without Turbo;
+  when present, Turbo replaces only the results frame.
+- **PHP / Laravel:** [Plain Blade recipe](https://github.com/dporkka/syntyr-css/blob/main/examples/laravel-blade/README.md)
+  (`examples/laravel-blade/README.md`). Copy a GET route and an escaped
+  Blade view; no Tailwind, Vite, Livewire, or extra PHP package is required.
+  Livewire users can instead start from the component example below.
+
+These are **zero-JavaScript Syntyr integrations**, not replacements for
+application frameworks. Search routes are non-mutating demonstration data,
+not production data access or authorization. Keep your app's normal CSRF and
+validation on mutations. The checked-in Syntyr alpha.5 code is not the
+published alpha.4 release; vendor a CSS file from one pinned revision.
+
+## Native SSR registry source recipes (unreleased alpha.5)
+
+Select a native source recipe in the [component catalog](catalog.html#catalog-ssr-title),
+or plan a local copy with the existing registry CLI. These are **MIT, copy-owned
+source candidates**, not arbitrary HTML-to-template conversions or framework
+packages. The public registry and MCP discovery expose the same framework,
+template format, lifecycle and source qualification metadata.
+
+| Registry item | Explicit host | Integration |
+| --- | --- | --- |
+| `livewire-form` | `livewire` | Blade form, button and field; host Livewire actions |
+| `liveview-form` | `liveview` | HEEx form and function components; host LiveView events |
+| `laravel-blade-search` | `blade` | Blade project-search route and anonymous components |
+| `rails-hotwire-search` | `hotwire` | ERB view, controller, button partial; optional Turbo |
+| `go-templ-search` | `templ` | Escaped native campaign-search template |
+| `go-html-template-components` | `go-html-template` | Field, notice, button, table and pagination partials |
+| `django-search` | `django` | GET-only project search, view and reusable button |
+
+For example, from this checkout:
+
+```sh
+python3 scripts/registry_install.py livewire-form --host livewire --project /path/to/your/app
+```
+
+The default is a dry run. Add `--apply` only after reviewing the plan. The
+installer copies into the inert `syntyr/server/<host>/` holding directory,
+not directly into routes, autoloaded components or application templates. It
+checks canonical source, digests, version, explicit host, and safe destinations.
+The CSS dependencies are copied under `syntyr/css/`. Review the MIT license
+and integrate into your app manually.
+
+- **Blade / Livewire:** copy the anonymous button and field components to the
+  host's component directory. Supply stable unique IDs, escaped values and
+  server validation messages. Only developer-authored Livewire binding attributes
+  belong in component calls; never construct event expressions from untrusted text.
+  The host supplies the form's `name` property and `save()` action.
+- **LiveView:** copy and import the `Syntyr.ServerComponents` module in the
+  existing Phoenix host. The host owns `validate` and `save` events and
+  provides values and errors; keep the theme root stable through patches.
+- **Rails:** integrate the controller, GET route and ERB partial in the host.
+  The optional Turbo client is host-owned.
+- **Django:** place the templates in the host's `templates/syntyr/` directory,
+  include the example URL patterns once, and serve matching CSS through Django's
+  staticfiles. The example only reads synthetic data. No production authentication
+  or write endpoint is supplied.
+- **Go:** use the native template recipes, or the separate deterministic full
+  Go source bundles described in this guide.
+
+MCP `search_registry(query, release, offset)` and
+`resolve_registry(name, release, host)` require explicit source candidate
+`0.3.0-alpha.5`. The resolver rejects a native recipe when the host does not
+match. No host installation or runtime execution occurs through MCP.
+
+These new reusable native sources are **not yet independently qualified in
+actual Laravel, Phoenix, Rails or Django runtimes**. Static source and registry
+tests, simulated CSS states, and predecessor framework tests are distinct
+evidence. Run actual host-specific compilation, rendering, hostile-input,
+lifecycle, authorization, CSRF and accessibility tests before production use.
 
 ## Phoenix LiveView (HEEx)
 
@@ -4043,10 +4132,10 @@ and [examples/hypertext_server.py](https://github.com/dporkka/syntyr-css/blob/ma
 
 The server must return a matching `<turbo-frame id="campaign-results">`
 element. Turbo toggles `turbo-frame[busy]` while it fetches a replacement. The
-optional CSS bridge styles enabled Syntyr buttons **inside** a busy frame;
-for a button outside that frame, bind an application-owned
-`data-syn-state="loading"` rather than expecting CSS to infer cross-frame
-request ownership.
+optional CSS bridge styles enabled Syntyr buttons **inside** a busy frame.
+Turbo's submitting form can have `aria-busy="true"`, which also styles its
+submit button when the target frame is a sibling. Other unrelated controls
+require an explicit application-owned loading state.
 For the runnable example, start `python3 examples/hypertext_server.py` and
 open `http://127.0.0.1:8767/examples/turbo.html`. The server distinguishes
 `Turbo-Frame: customer-results` from native navigation, returns a matching
@@ -4111,7 +4200,11 @@ survival, and no-JavaScript form fallback in Chromium and Firefox
 (and in WebKit only on a compatible Playwright container). The demo servers
 also have request/response tests. Simulated browser checks confirm that
 Livewire 4's `data-loading` and LiveView's `phx-*loading` cursor selectors
-are scoped to Syntyr and do not override native disabled controls.
+are scoped to Syntyr. Busy submit buttons may show progress while disabled;
+this does not enable them. Run the dedicated CSS/focus regression with
+`python3 tests/server_framework_browser.py --browsers chromium,firefox,webkit`.
+These simulated checks do not substitute for actual framework lifecycle tests.
+The Rails and Laravel recipes also ship native test files for a host app; these have not been requalified here.
 This is **not** a claim that Phoenix,
 Laravel, Rails, or Go application runtime tests have run. Add framework-owned
 end-to-end tests when adopting templates.
