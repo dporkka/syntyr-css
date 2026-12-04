@@ -12,7 +12,7 @@ class InteractionDiscoveryTests(unittest.TestCase):
         result = self.catalog.get_interaction_recipes(release=CANDIDATE)
         self.assertEqual(result["release_status"], "unreleased_candidate")
         self.assertEqual(result["schema_version"], 1)
-        self.assertEqual(len(result["recipes"]), 9)
+        self.assertEqual(len(result["recipes"]), 10)
         self.assertEqual(result, self.catalog.get_interaction_recipes(release=CANDIDATE))
         self.assertNotIn("actions", result)
         self.assertTrue(all("contract_links" in r for r in result["recipes"]))
@@ -21,7 +21,7 @@ class InteractionDiscoveryTests(unittest.TestCase):
     def test_combobox_distinguishes_native_fallback_from_real_widget(self):
         result = self.catalog.get_interaction_recipes("combobox", CANDIDATE)
         recipes = {r["id"]: r for r in result["recipes"]}
-        self.assertEqual(set(recipes), {"native-select", "react-aria-combobox"})
+        self.assertEqual(set(recipes), {"native-select", "react-aria-combobox", "optional-application-controls"})
         self.assertIn({"id": "combobox", "relationship": "fallback"}, recipes["native-select"]["contract_links"])
         self.assertIn({"id": "combobox", "relationship": "implementation"}, recipes["react-aria-combobox"]["contract_links"])
         self.assertIn("headless/interactions.css", recipes["react-aria-combobox"]["stylesheets"])
