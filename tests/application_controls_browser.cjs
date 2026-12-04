@@ -27,6 +27,37 @@ const server=http.createServer((req,res)=>{
       const page=await context.newPage();
       const errors=[]; page.on('pageerror',e=>errors.push(e.message));
       await page.goto(fixture);
+      // Required native select: accessible name, description, invalid focus, and real form serialization.
+      await page.evaluate(async()=>{
+        const {enhanceCombobox}=await import('/integrations/headless/controls.mjs');
+        const form=document.createElement('form');
+        form.id='required-choice-form';
+        form.innerHTML='<span id="required-choice-label">Required city</span><p id="required-choice-help">Select a supported city.</p><select id="required-choice" name="city" required aria-labelledby="required-choice-label" aria-describedby="required-choice-help"><option value="">Choose</option><option value="rome">Rome</option></select><button type="submit">Save required choice</button><button type="reset">Reset required choice</button>';
+        document.querySelector('main').append(form);
+        form.addEventListener('submit',e=>{e.preventDefault();form.dataset.submitted=JSON.stringify([...new FormData(form)]);});
+        window.requiredChoice=enhanceCombobox(form.querySelector('select'));
+      });
+      const required=page.getByRole('combobox',{name:'Required city'});
+      assert.equal(await required.getAttribute('aria-describedby'),'required-choice-help');
+      assert.equal(await required.getAttribute('aria-required'),'true');
+      await page.getByRole('button',{name:'Save required choice'}).click();
+      assert.equal(await page.locator('#required-choice-form').getAttribute('data-submitted'),null);
+      assert.ok(await required.evaluate(el=>el===document.activeElement));
+      await required.fill('Rome');await required.press('ArrowDown');await required.press('Enter');
+      await page.getByRole('button',{name:'Save required choice'}).click();
+      assert.equal(await page.locator('#required-choice-form').getAttribute('data-submitted'),'[["city","rome"]]');
+      await page.evaluate(()=>delete document.querySelector('#required-choice-form').dataset.submitted);
+      await required.fill('Unmatched');
+      await page.getByRole('button',{name:'Save required choice'}).click();
+      assert.equal(await page.locator('#required-choice-form').getAttribute('data-submitted'),null);
+      await required.press('Escape');
+      assert.equal(await required.inputValue(),'Rome');
+      await page.getByRole('button',{name:'Reset required choice'}).click();
+      await page.waitForFunction(()=>document.querySelector('#required-choice-form input[role=combobox]').value==='Choose');
+      await page.evaluate(()=>{window.requiredChoice.destroy();});
+      assert.ok(await page.locator('#required-choice').isVisible());
+      assert.equal(await page.locator('#required-choice').evaluate(el=>el.validity.valueMissing),true);
+      await page.evaluate(()=>document.querySelector('#required-choice-form').remove());
       const combo=page.getByRole('combobox',{name:'City'});
       await combo.fill('ber');
       assert.equal(await page.getByRole('option',{name:'Berlin'}).count(),1);

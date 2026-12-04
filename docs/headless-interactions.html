@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr is a CSS presentation layer with no runtime JavaScript . Interactive menu and combobox ARIA patterns require keyboard, focus, filtering and…">
-  <meta name="syntyr-source-sha256" content="9fc46d13dc6f45ad9d53dd6f416e8b2df19463a672af4ed7cfba746c05d8bacf">
+  <meta name="syntyr-source-sha256" content="f69e2aac84be012547ccec4258af05803b405ab0939bc43ca4b644787a126192">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional accessible menus, comboboxes, data grids and notifications — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/headless-interactions">
@@ -188,9 +188,15 @@ object and call <code>destroy()</code> before removing or replacing its root. Ca
 <code>refresh()</code> on selection controllers after host-driven property updates.</p>
 <p>See the <a href="https://syntyr-css.pages.dev/examples/application-controls.html">local application controls example</a>.
 Load core and headless CSS. The original select remains the submitted state:
-the single-select adapter supports labeled, enabled, non-required, fixed
-choices; required selects, asynchronous search, strict remote validation and
-virtualized lists should use the native control or a dedicated host integration.
+the single-select adapter supports labeled, enabled, fixed choices, including
+required selects. The proxy retains the native accessible name, descriptions,
+and validation state; only the original select contributes its named value to
+FormData. An unmatched query remains invalid until a choice is committed or
+Escape restores the previous choice. Blur closes suggestions without committing
+or silently discarding the query. Required invalid controls focus the proxy;
+native reset and destroy restore the original form semantics. Call refresh()
+after programmatic value or custom validity changes. Asynchronous search,
+remote validation and virtualized lists remain host responsibilities.
 The multiple-select adapter adds a filter and add/remove buttons while keeping
 the native multiple select visible and focusable. Arbitrary new tag values
 are not created by this module. The host must validate submitted IDs.</p>
