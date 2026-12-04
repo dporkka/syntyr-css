@@ -190,3 +190,46 @@ provide remote access to the same loopback authority; do not expose this
 pilot directly to the internet. This shared-secret gate is not per-customer
 OAuth, license entitlement verification, or an approved ChatGPT remote app.
 No external endpoint is provisioned. Stdio remains the default.
+
+### Local Codex, Claude Code, Cursor and Copilot distribution
+
+The public portable Skill is packaged from its canonical source, without CSS,
+credentials, premium assets, hooks, or a marketplace entry. Export a new local
+archive (an existing archive is never overwritten):
+
+```sh
+python3 scripts/export_agent_plugin.py --output /path/to/syntyr-plugin.zip
+```
+
+The archive contains the portable root manifest and compatibility manifests for
+Codex and Claude Code. Extract to a trusted directory and use the respective
+host's local plugin workflow; no automatic installation or publication occurs.
+For optional MCP, generate a separate local stdio configuration from a trusted
+checkout:
+
+```sh
+python3 scripts/export_agent_plugin.py --client codex
+python3 scripts/export_agent_plugin.py --client claude
+python3 scripts/export_agent_plugin.py --client cursor
+python3 scripts/export_agent_plugin.py --client copilot
+```
+
+Review and merge the output into your own configuration, never replace existing
+servers blindly. Codex uses `~/.codex/config.toml`; Claude Code uses project
+`.mcp.json`; Cursor uses `.cursor/mcp.json`; VS Code Copilot editor-managed
+configuration uses `.vscode/mcp.json`. Copilot's portable CLI configuration has
+a separate schema; the `copilot` output is specifically the VS Code form.
+See [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli),
+[Claude Code plugins](https://code.claude.com/docs/en/plugins),
+[Cursor MCP](https://cursor.com/docs/context/mcp), and
+[VS Code MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
+
+For a private tunnel, keep the same local and remote port so the HTTP Host
+allowlist remains exact. An authorized SSH operator can use
+`ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8765:127.0.0.1:8765 user@approved-host`
+with normal host-key verification, then connect to local loopback as above.
+Do not change SSH policy, expose the listener, or forward credentials to an
+untrusted host. Actual tunnel and host-specific client acceptance are separate
+from the local TCP integration test. A ChatGPT hosted interactive integration
+requires a separately registered reachable HTTPS MCP service with OAuth and
+an approved UI contract; this skill archive is not that service.
