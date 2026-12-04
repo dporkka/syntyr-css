@@ -363,9 +363,12 @@ def main(argv=None) -> int:
                    help="Additionally check curated modifier base classes and known conflicting frame shapes.")
     p.add_argument("--stylesheets", action="append", default=None,
                    help="Known loaded Syntyr stylesheets, comma-separated; overrides HTML links.")
-    p.add_argument("--native-shadow", action="store_true", help="Compare with explicitly configured local native inspector; retain Python diagnostics.")
+    native = p.add_mutually_exclusive_group()
+    native.add_argument("--native-shadow", action="store_true", help="Compare with explicitly configured local native inspector; retain Python diagnostics.")
+    native.add_argument("--native-worker", action="store_true", help="Compare using a persistent local native worker; retain Python diagnostics.")
     p.add_argument("--contract", type=Path, default=CONTRACT)
     args = p.parse_args(argv)
+    worker = None
     try:
         contract = json.loads(args.contract.read_text(encoding="utf-8"))
         configured = None
@@ -377,6 +380,14 @@ def main(argv=None) -> int:
                     if found is None:
                         p.error(f"Unrecognized Syntyr stylesheet: {item}")
                     configured.add(found)
+        if args.native_worker and configured is None:
+            import os
+            try:
+                from scripts.native_validator_worker import NativeWorker
+            except ModuleNotFoundError:
+                from native_validator_worker import NativeWorker
+            worker = NativeWorker(os.environ.get("SYNTYR_HTML_INSPECTOR", ""), contract)
+            worker.__enter__()
         results = []
         for file in args.files:
             source = sys.stdin.read() if str(file) == "-" else file.read_text(encoding="utf-8")
@@ -388,11 +399,19 @@ def main(argv=None) -> int:
                 except ModuleNotFoundError:
                     from native_validator_shadow import verify_native
                 diagnostics = verify_native(source, contract, diagnostics, executable=os.environ.get("SYNTYR_HTML_INSPECTOR", ""), semantic=args.semantic, design=args.design)
+            if worker is not None:
+                candidate = worker.diagnostics(source, semantic=args.semantic, design=args.design)
+                status = ("deferred or unavailable" if candidate is None else
+                          "exact match" if candidate == diagnostics else "mismatch; canonical Python retained")
+                print("syntyr native worker: " + status, file=sys.stderr)
             label = "<stdin>" if str(file) == "-" else str(file)
             results += [{"file": label, **diag} for diag in diagnostics]
     except (OSError, UnicodeError, ValueError, KeyError) as exc:
         print(f"syntyr check: {exc}", file=sys.stderr)
         return 2
+    finally:
+        if worker is not None:
+            worker.close()
     if args.format == "json":
         print(json.dumps(results, indent=2))
     else:

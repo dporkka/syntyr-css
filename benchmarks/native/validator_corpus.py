@@ -60,6 +60,35 @@ def corpus():
         "fragment": '<button popovertarget="outside"></button><label for="outside">Label</label>',
     }
     docs.extend({"name": "semantic/"+k, "html": h, "semantic": True} for k,h in semantic_cases.items())
+    # Reproducible typo and semantic adversaries, not generated expectations.
+    import random
+    rng = random.Random(20261204)
+    classes = sorted(c["name"] for c in contract["classes"] if len(c["name"]) > 5)
+    for i, name in enumerate(rng.sample(classes, min(40, len(classes)))):
+        pos = rng.randrange(4, len(name))
+        typo = name[:pos] + "z" + name[pos+1:]
+        docs.append({"name": f"fuzzy/typo-{i}", "html": f'<div class="{typo}"></div>'})
+    semantic_edges = {
+        "nested-table": '<table><tr><td><table><tr><th>Nested</th></tr></table></td></tr></table>',
+        "duplicate-target": '<html><label for="x">X</label><div id="x"></div><input id="x"></html>',
+        "unmatched-scope": '<html><label><aside></bogus><input></label><input></html>',
+        "self-closing": '<html><label/><input></html>',
+        "hidden-and-target": '<html><section hidden><input list="none" aria-describedby="absent"></section></html>',
+        "dynamic-refs": '<html><input aria-labelledby="{{ id }}" aria-describedby="{{ refs }}"></html>',
+        "unicode": 'é🙂\n<html><input aria-describedby="缺"><div id="別"></div></html>',
+        "same-position": '<html><input class="syn-buton" id="x" aria-describedby="y"><input id="x"></html>',
+        "ordinary-duplicate": '<html><input id="old" id="new"><label for="new">Name</label></html>',
+    }
+    semantic_edges.update({
+        "bare-contract-attribute": '<div data-syn-theme></div>',
+        "bare-duplicate-contract-attribute": '<i data-syn-theme="light" data-syn-theme></i>',
+        "explicit-empty-contract-attribute": '<div data-syn-theme=""></div>',
+        "bare-native-targets": '<html><input list aria-label="Q"><button popovertarget commandfor></button></html>',
+        "empty-native-targets": '<html><input list="" aria-label="Q"><button popovertarget="" commandfor=""></button></html>',
+        "bare-selection": '<table><tr aria-selected><th>A</th></tr></table>',
+        "empty-selection": '<table><tr aria-selected=""><th>A</th></tr></table>',
+    })
+    docs.extend({"name": "adversarial/"+k, "html": h, "semantic": True} for k,h in semantic_edges.items())
     for doc in docs:
         doc["expected"] = validate_html(doc["html"], contract, design=doc.get("design",False), semantic=doc.get("semantic",False))
     contract["attribute_order"] = list(contract["attributes"])

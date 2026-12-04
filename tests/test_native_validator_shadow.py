@@ -48,3 +48,14 @@ class NativeShadowTests(unittest.TestCase):
             self.assertEqual(native.returncode,baseline.returncode)
             self.assertEqual(native.stdout,baseline.stdout)
             self.assertIn(status,native.stderr)
+
+    @unittest.skipUnless(os.name=="posix", "bounded POSIX process")
+    def test_oversize_response_stops_child_before_followup_write(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            marker=Path(d)/"completed"
+            binary=Path(d)/"faulty"
+            binary.write_text("#!"+sys.executable+"\nimport sys,time\nfrom pathlib import Path\nsys.stdin.buffer.read()\nsys.stdout.buffer.write(b'x'*(3<<20))\nsys.stdout.flush()\ntime.sleep(0.4)\nPath("+repr(str(marker))+").touch()\n")
+            binary.chmod(0o700)
+            self.assertIsNone(shadow._native_diagnostics("<div></div>",{"attributes":{}},executable=str(binary)))
+            self.assertFalse(marker.exists(), "oversize producer was not stopped immediately")

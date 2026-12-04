@@ -172,3 +172,13 @@ The explicit flag runs the local Go binary on a bounded JSON request and reports
 match, mismatch or deferral on stderr. Python always supplies the result.
 Explicit stylesheet overrides are not shadowed yet. No native server, remote
 tool exposure, automatic binary installation or network calls are added.
+
+
+Use `--native-worker` instead of `--native-shadow` for multi-file local
+comparisons. On POSIX a single owned child receives one release contract
+and up to 256 strictly ordered requests. The client checks the contract
+SHA-256 and sequence on every reply, caps request and response frames at
+2 MiB, and kills/reaps the child on timeout or protocol failure. Non-POSIX,
+unsupported HTML, missing binary, explicit stylesheet overrides and exhausted
+sessions retain canonical Python behavior. No persistent daemon or MCP endpoint
+is created; Python remains authoritative even for an exact match.

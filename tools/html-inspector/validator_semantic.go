@@ -10,6 +10,7 @@ import (
 type semanticNode struct {
 	tag       string
 	attrs     map[string]string
+	bare      map[string]bool
 	parent    *semanticNode
 	line, col int
 }
@@ -18,8 +19,8 @@ type semanticState struct {
 	stack []*semanticNode
 }
 
-func (s *semanticState) open(tag string, a map[string]string, l, c int, void bool) {
-	n := &semanticNode{tag: tag, attrs: a, line: l, col: c}
+func (s *semanticState) open(tag string, a map[string]string, bare map[string]bool, l, c int, void bool) {
+	n := &semanticNode{tag: tag, attrs: a, bare: bare, line: l, col: c}
 	if len(s.stack) > 0 {
 		n.parent = s.stack[len(s.stack)-1]
 	}
@@ -100,7 +101,7 @@ func (s *semanticState) findings(complete bool) []map[string]any {
 			err(n, "summary-outside-details", "summary must be a direct child of details to be an interactive disclosure.")
 		}
 		if complete && tag == "input" {
-			if t, ok := a["list"]; ok && !dynamicProbe(t) {
+			if t, ok := a["list"]; ok && !n.bare["list"] && !dynamicProbe(t) {
 				dest := ids[t]
 				if dest == nil {
 					err(n, "missing-native-target", fmt.Sprintf("input list='%s' does not reference an element.", t))
@@ -112,7 +113,7 @@ func (s *semanticState) findings(complete bool) []map[string]any {
 		if complete {
 			for _, k := range []string{"popovertarget", "commandfor"} {
 				t, ok := a[k]
-				if !ok || dynamicProbe(t) {
+				if !ok || n.bare[k] || dynamicProbe(t) {
 					continue
 				}
 				dest := ids[t]
@@ -182,7 +183,7 @@ func (s *semanticState) findings(complete bool) []map[string]any {
 				}
 			}
 		}
-		if tag == "tr" && hasAttr(n, "aria-selected") {
+		if tag == "tr" && hasAttr(n, "aria-selected") && !n.bare["aria-selected"] {
 			for p := n.parent; p != nil; p = p.parent {
 				if p.tag == "table" {
 					if !probeContains([]string{"grid", "treegrid"}, p.attrs["role"]) {
