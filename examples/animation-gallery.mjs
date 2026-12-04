@@ -84,6 +84,13 @@ const loadingCards = [...document.querySelectorAll('[data-loading-id]')];
 const loadingControl = id => document.getElementById(id);
 const allowedSizes = new Set(['','1em','2em']);
 const allowedSpeeds = new Set(['','.8s','2.5s']);
+const allowedEasings = new Set(['','linear','ease-in-out','ease-out']);
+const allowedStrokes = new Set(['','0.75','1.5']);
+const allowedColors = new Set(['','var(--syn-accent)','custom']);
+function optionalStyle(target,name,value) {
+  if(value) target.style.setProperty(name,value);
+  else target.style.removeProperty(name);
+}
 function filterLoading() {
   const terms = loadingControl('loading-search').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const kind = loadingControl('loading-kind').value;
@@ -99,7 +106,14 @@ function filterLoading() {
 function configureLoading() {
   const size = loadingControl('loading-size').value;
   const speed = loadingControl('loading-speed').value;
-  if (!allowedSizes.has(size) || !allowedSpeeds.has(speed)) return;
+  const easing=loadingControl('loading-easing').value;
+  const stroke=loadingControl('loading-stroke').value;
+  const choice=loadingControl('loading-color').value;
+  const colorInput=loadingControl('loading-custom-color');
+  if (!allowedSizes.has(size) || !allowedSpeeds.has(speed) || !allowedEasings.has(easing) || !allowedStrokes.has(stroke) || !allowedColors.has(choice)) return;
+  colorInput.disabled=choice!=='custom';
+  const color=choice==='custom'?colorInput.value:choice;
+  if(choice==='custom'&&!/^#[0-9a-f]{6}$/i.test(color)) return;
   for (const card of loadingCards) {
     const markup=card.querySelector('.loading-markup');
     for (const target of markup.querySelectorAll('.syn-loader,.syn-skeleton')) {
@@ -107,9 +121,12 @@ function configureLoading() {
         if (size) target.style.setProperty('--syn-loader-size',size);
         else target.style.removeProperty('--syn-loader-size');
       }
-      const duration=target.classList.contains('syn-loader')?'--syn-loader-duration':'--syn-skeleton-duration';
-      if (speed) target.style.setProperty(duration,speed);
-      else target.style.removeProperty(duration);
+      const isLoader=target.classList.contains('syn-loader');
+      optionalStyle(target,isLoader?'--syn-loader-duration':'--syn-skeleton-duration',speed);
+      optionalStyle(target,isLoader?'--syn-loader-easing':'--syn-skeleton-easing',easing);
+      optionalStyle(target,isLoader?'--syn-loader-color':'--syn-skeleton-highlight',color);
+      if(isLoader) optionalStyle(target,'--syn-loader-stroke',stroke);
+      if(target.matches('svg.syn-loader--icon')) target.setAttribute('stroke-width',String(stroke?2*Number(stroke):2));
       if (!target.style.cssText) target.removeAttribute('style');
     }
     card.querySelector('.loading-source code').textContent=markup.innerHTML;
@@ -137,5 +154,52 @@ if (loadingCards.length) {
   loadingControl('loading-kind').addEventListener('change',filterLoading);
   loadingControl('loading-size').addEventListener('change',configureLoading);
   loadingControl('loading-speed').addEventListener('change',configureLoading);
+  for(const id of ['loading-color','loading-easing','loading-stroke']) loadingControl(id).addEventListener('change',configureLoading);
+  loadingControl('loading-custom-color').addEventListener('input',configureLoading);
+  const exportSource=loadingControl('loading-export-source');
+  const exportStatus=loadingControl('loading-export-status');
+  async function bulkExport(text){
+    exportSource.value=text;
+    try { await copyText(text);exportStatus.textContent='Copied export.'; }
+    catch { loadingControl('loading-export-fallback').open=true;exportSource.focus();exportSource.select();exportStatus.textContent='Select and copy the export manually.'; }
+  }
+  loadingControl('loading-copy-visible').addEventListener('click',()=>{
+    const visible=loadingCards.filter(card=>!card.hidden);
+    if(!visible.length){exportSource.value='';exportStatus.textContent='No matching snippets.';return;}
+    bulkExport(visible.map(card=>'<!-- '+card.dataset.loadingId+' -->\n'+card.querySelector('.loading-source code').textContent).join('\n\n'));
+  });
+  loadingControl('loading-copy-sprite').addEventListener('click',()=>{
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg');
+    for(const card of loadingCards.filter(card=>card.dataset.loadingKind==='icon')){
+      const original=card.querySelector('.loading-markup svg');
+      const symbol=document.createElementNS(ns,'symbol');
+      symbol.id='syn-loading-'+card.dataset.loadingId;
+      for(const name of ['viewBox','stroke-width','stroke-linecap']) symbol.setAttribute(name,original.getAttribute(name));
+      symbol.setAttribute('fill','none');symbol.setAttribute('stroke','currentColor');
+      for(const path of original.querySelectorAll('path')) symbol.append(path.cloneNode(true));
+      svg.append(symbol);
+    }
+    bulkExport(new XMLSerializer().serializeToString(svg));
+  });
+  const transition=loadingControl('loading-transition-demo');
+  transition.hidden=false;
+  loadingControl('loading-transition-toggle').addEventListener('click',()=>{
+    const region=loadingControl('loading-transition-region');
+    const content=loadingControl('loading-transition-content');
+    const placeholder=loadingControl('loading-transition-placeholder');
+    const busy=region.getAttribute('aria-busy')==='true';
+    if(busy){
+      placeholder.hidden=true;content.hidden=false;content.dataset.synAnimate='fade-in';
+      region.setAttribute('aria-busy','false');
+      loadingControl('loading-transition-status').textContent='Record ready.';
+      loadingControl('loading-transition-toggle').textContent='Show loading state';
+    }else{
+      delete content.dataset.synAnimate;content.hidden=true;placeholder.hidden=false;
+      region.setAttribute('aria-busy','true');
+      loadingControl('loading-transition-status').textContent='Loading record…';
+      loadingControl('loading-transition-toggle').textContent='Show loaded content';
+    }
+  });
   filterLoading();
 }

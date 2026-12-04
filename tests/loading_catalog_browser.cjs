@@ -16,9 +16,9 @@ const server=http.createServer((req,res)=>{
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto('http://127.0.0.1:'+server.address().port+'/examples/animation-gallery.html');
     await page.locator('#loading-controls').waitFor({state:'visible'});
-    assert.equal(await page.locator('[data-loading-id]:visible').count(),18);
+    assert.equal(await page.locator('[data-loading-id]:visible').count(),23);
     await page.locator('#loading-kind').selectOption('kit');
-    assert.equal(await page.locator('[data-loading-id]:visible').count(),4);
+    assert.equal(await page.locator('[data-loading-id]:visible').count(),7);
     await page.locator('#loading-search').fill('search results');
     assert.equal(await page.locator('[data-loading-id]:visible').count(),1);
     await page.locator('#loading-search').fill('');
@@ -34,6 +34,40 @@ const server=http.createServer((req,res)=>{
     assert.match(copied,/--syn-loader-size: 2em/);
     assert.match(copied,/--syn-loader-duration: 2.5s/);
     assert.match(copied,/role="status"/);
+    await page.locator('#loading-color').selectOption('custom');
+    await page.locator('#loading-custom-color').fill('#336699');
+    await page.locator('#loading-easing').selectOption('ease-out');
+    await page.locator('#loading-stroke').selectOption('1.5');
+    assert.equal(await ring.locator('.syn-loader').evaluate(n=>getComputedStyle(n).color),'rgb(51, 102, 153)');
+    assert.equal(await ring.locator('.syn-loader').evaluate(n=>getComputedStyle(n).animationTimingFunction),'ease-out');
+    assert.equal(await ring.locator('.syn-loader').evaluate(n=>n.style.getPropertyValue('--syn-loader-stroke')),'1.5');
+    await page.locator('#loading-copy-sprite').click();
+    await page.locator('#loading-export-status').getByText('Copied export.').waitFor();
+    const sprite=await page.evaluate(()=>navigator.clipboard.readText());
+    assert.match(sprite,/id="syn-loading-arc"/);
+    assert.match(sprite,/id="syn-loading-refresh"/);
+    assert.match(sprite,/id="syn-loading-ticks"/);
+    assert.equal((sprite.match(/<symbol/g)||[]).length,3);
+    assert.doesNotMatch(sprite,/<script|<foreignObject|<image|onload=/i);
+    await page.locator('#loading-kind').selectOption('kit');
+    await page.locator('#loading-copy-visible').click();
+    await page.waitForFunction(()=>document.querySelector('#loading-export-source').value.includes('<!-- product -->'));
+    const batch=await page.evaluate(()=>navigator.clipboard.readText());
+    assert.match(batch,/<!-- crm -->/);
+    assert.match(batch,/<!-- map -->/);
+    assert.doesNotMatch(batch,/<!-- ring -->/);
+    await page.locator('#loading-kind').selectOption('');
+    const transition=page.locator('#loading-transition-region');
+    assert.equal(await transition.getAttribute('aria-busy'),'false');
+    await page.locator('#loading-transition-toggle').click();
+    assert.equal(await transition.getAttribute('aria-busy'),'true');
+    assert.equal(await page.locator('#loading-transition-placeholder').isVisible(),true);
+    await page.locator('#loading-transition-toggle').click();
+    assert.equal(await transition.getAttribute('aria-busy'),'false');
+    assert.equal(await page.locator('#loading-transition-content').isVisible(),true);
+    assert.equal(await page.locator('#loading-transition-content').getAttribute('data-syn-animate'),'fade-in');
+    await ring.locator('.loading-preview summary').click();
+
     await progress.locator('.loading-preview summary').click();
     await page.waitForFunction(()=>!document.querySelector('[data-loading-id=ring] .loading-preview').open);
     assert.equal(await progress.locator('.syn-loader').evaluate(n=>getComputedStyle(n,'::before').animationName),'syn-loader-travel');
@@ -45,7 +79,7 @@ const server=http.createServer((req,res)=>{
     await progress.locator('.loading-preview summary').click();
     await page.emulateMedia({reducedMotion:'reduce'});
     assert.equal(await progress.locator('.syn-loader').evaluate(n=>getComputedStyle(n,'::before').animationName),'none');
-    for(const id of ['page','dashboard','table','search-results']){
+    for(const id of ['page','dashboard','table','search-results','product','crm','map']){
       await page.locator('[data-loading-id='+id+'] .loading-preview summary').click();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,id);
     }
@@ -54,12 +88,12 @@ const server=http.createServer((req,res)=>{
     try {
       const staticPage=await noJS.newPage();
       await staticPage.goto('http://127.0.0.1:'+server.address().port+'/examples/animation-gallery.html');
-      assert.equal(await staticPage.locator('[data-loading-id]').count(),18);
+      assert.equal(await staticPage.locator('[data-loading-id]').count(),23);
       const card=staticPage.locator('[data-loading-id=table]');
       await card.locator('.loading-source summary').click();
       assert.match(await card.locator('code').textContent(),/aria-busy="true"/);
       assert.equal(await staticPage.locator('#loading-controls').isVisible(),false);
     } finally {await noJS.close();}
-    console.log('PASS 18 examples, category/search, configured clipboard, single preview, progress/reduced motion, four mobile layouts, zero page errors');
+    console.log('PASS 23 examples, category/search, configured clipboard, single preview, progress/reduced motion, seven mobile layouts, zero page errors');
   } finally {await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close()});
