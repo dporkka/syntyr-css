@@ -216,7 +216,7 @@
       "id": "optional-application-controls",
       "title": "Optional local application controllers",
       "kind": "optional",
-      "use_when": "Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags. Static tree selection. Calendar, ordered ranges and radio ratings.",
+      "use_when": "Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags. Static tree selection. Calendar, ordered ranges and radio ratings. Native file queues, local inline edits and mounted bulk selection.",
       "behavior_owner": "Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence.",
       "source": "examples/application-controls.html",
       "docs": "docs/headless-interactions.md",
@@ -235,7 +235,10 @@
         "id=\"resource-tree\"",
         "id=\"sample-calendar\"",
         "id=\"budget-range\"",
-        "id=\"review-rating\""
+        "id=\"review-rating\"",
+        "id=\"demo-attachments\"",
+        "id=\"demo-inline-edit\"",
+        "id=\"demo-bulk\""
       ],
       "test_file": "tests/application_controls_browser.cjs",
       "test_markers": [
@@ -244,7 +247,8 @@
         "Required native select: accessible name, description, invalid focus, and real form serialization.",
         "Free-form tags preserve the native named text control",
         "Native list fallback becomes an explicit single-selection tree.",
-        "Calendar and dual range preserve named native form values."
+        "Calendar and dual range preserve named native form values.",
+        "Native file queue, inline edits and bulk selection preserve form ownership."
       ],
       "keyboard": "Combobox arrows, Enter and Escape; tabs arrows, Home and End; native buttons and inputs.",
       "fallback": "Native select and multiple select, visible content and descriptions, masked password and number input. Native date, sliders and radio choices."

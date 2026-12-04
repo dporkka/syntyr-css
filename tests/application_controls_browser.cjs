@@ -27,6 +27,55 @@ const server=http.createServer((req,res)=>{
       const page=await context.newPage();
       const errors=[]; page.on('pageerror',e=>errors.push(e.message));
       await page.goto(fixture);
+      // Native file queue, inline edits and bulk selection preserve form ownership.
+      await page.evaluate(async()=>{
+        const {enhanceFileQueue,enhanceInlineEdit,enhanceBulkSelection}=await import('/integrations/headless/controls.mjs');
+        const form=document.createElement('form');form.id='editing-fixture';form.enctype='multipart/form-data';
+        form.innerHTML='<label for="upload-files">Attachments</label><input id="upload-files" name="attachments" type="file" multiple required accept=".txt"><label for="edit-name">Display name</label><input id="edit-name" name="display" required value="Original"><fieldset id="bulk-items"><legend>Records</legend><label><input type="checkbox" name="records" value="a">Alpha</label><label><input type="checkbox" name="records" value="b">Beta</label><label><input type="checkbox" name="records" value="c" disabled checked>Unavailable</label></fieldset><button type="reset">Reset editing</button>';
+        document.querySelector('main').append(form);
+        window.upload=enhanceFileQueue(form.querySelector('#upload-files'),{maxFiles:2,maxFileBytes:8});
+        window.inlineEdit=enhanceInlineEdit(form.querySelector('#edit-name'));
+        window.bulk=enhanceBulkSelection(form.querySelector('#bulk-items'));
+        window.commits=[];form.addEventListener('syntyr:inline-commit',e=>window.commits.push(e.detail.value));
+      });
+      const edit=page.locator('#editing-fixture'), upload=edit.locator('#upload-files');
+      const file=(name,mimeType,content)=>({name,mimeType,buffer:Buffer.from(content)});
+      await upload.setInputFiles([file('a.txt','text/plain','abc'),file('large.txt','text/plain','123456789')]);
+      await page.evaluate(async()=>{
+        const {enhanceFileQueue,enhanceBulkSelection}=await import('/integrations/headless/controls.mjs');
+        if(enhanceFileQueue(document.querySelector('#upload-files'))!==window.upload||enhanceBulkSelection(document.querySelector('#bulk-items'))!==window.bulk)throw Error('Repeated mount changed controller');
+      });
+      assert.equal(await upload.evaluate(el=>el.validity.customError),true);
+      await edit.getByRole('button',{name:'Remove large.txt',exact:true}).click();
+      assert.ok(await upload.evaluate(el=>el===document.activeElement));
+      assert.equal(await upload.evaluate(el=>el.validity.valid),true);
+      await page.evaluate(()=>{const snap=window.upload.snapshot();if(!window.upload.reportProgress(snap.generation,0,37))throw Error('progress rejected');});
+      await page.evaluate(()=>window.oldRemove=document.querySelector('#editing-fixture button[aria-label="Remove a.txt"]'));
+      assert.equal(await edit.getByRole('progressbar',{name:'Upload progress for a.txt'}).getAttribute('value'),'37');
+      await page.evaluate(()=>{const old=window.upload.snapshot();window.upload.addFiles([new File(['bad'],'b.exe',{type:'application/octet-stream'})]);if(window.upload.reportProgress(old.generation,0,80))throw Error('stale progress accepted');});
+      assert.equal(await upload.evaluate(el=>el.validity.customError),true);
+      await edit.getByRole('button',{name:'Remove b.exe',exact:true}).click();
+      assert.deepEqual(await upload.evaluate(el=>[...new FormData(el.form).getAll('attachments')].map(f=>f.name)),['a.txt']);
+      await page.evaluate(()=>window.oldRemove.click());
+      assert.deepEqual(await upload.evaluate(el=>[...el.files].map(f=>f.name)),['a.txt']);
+      const editName=edit.getByRole('textbox',{name:'Display name'});
+      await editName.fill('');await edit.getByRole('button',{name:'Save edit',exact:true}).click();
+      assert.deepEqual(await page.evaluate(()=>window.commits),[]);
+      await editName.fill('Changed');await editName.press('Escape');assert.equal(await editName.inputValue(),'Original');
+      await editName.fill('Committed');await edit.getByRole('button',{name:'Save edit',exact:true}).click();
+      assert.deepEqual(await page.evaluate(()=>window.commits),['Committed']);
+      const master=edit.getByRole('checkbox',{name:'Select all available records',exact:true});
+      await master.check();assert.deepEqual(await edit.evaluate(el=>new FormData(el).getAll('records')),['a','b']);
+      await edit.getByRole('checkbox',{name:'Alpha',exact:true}).uncheck();
+      assert.equal(await master.evaluate(el=>el.indeterminate),true);
+      await edit.getByRole('button',{name:'Reset editing'}).click();
+      await page.waitForFunction(()=>!document.querySelector('#upload-files').files.length&&!document.querySelector('#bulk-items input[data-syn-bulk-master]').indeterminate);
+      assert.equal(await editName.inputValue(),'Original');
+      await page.evaluate(()=>[window.upload,window.inlineEdit,window.bulk].forEach(x=>x.destroy()));
+      assert.equal(await edit.getByRole('button',{name:'Save edit',exact:true}).count(),0);
+      assert.equal(await master.count(),0);
+      assert.equal(await edit.getByRole('progressbar').count(),0);
+      await page.evaluate(()=>document.querySelector('#editing-fixture').remove());
       // Calendar and dual range preserve named native form values.
       await page.evaluate(async()=>{
         const {enhanceCalendar,enhanceDualRange,enhanceRating}=await import('/integrations/headless/controls.mjs');
@@ -38,6 +87,16 @@ const server=http.createServer((req,res)=>{
       const advanced=page.locator('#advanced-fixture');
       const day=advanced.getByRole('button',{name:'2026-02-05',exact:true});
       assert.ok(await advanced.getByRole('button',{name:'2026-02-01',exact:true}).isDisabled());
+      await day.focus();await day.press('ArrowRight');
+      assert.ok(await advanced.getByRole('button',{name:'2026-02-06',exact:true}).evaluate(el=>el===document.activeElement));
+      await advanced.getByRole('button',{name:'2026-02-06',exact:true}).press('ArrowDown');
+      assert.ok(await advanced.getByRole('button',{name:'2026-02-13',exact:true}).evaluate(el=>el===document.activeElement));
+      assert.equal(await advanced.locator('input[type=date]').inputValue(),'2026-02-04');
+      await advanced.getByRole('button',{name:'2026-02-13',exact:true}).press('PageDown');
+      assert.ok(await advanced.getByRole('button',{name:'2026-03-10',exact:true}).evaluate(el=>el===document.activeElement));
+      await advanced.getByRole('button',{name:'2026-03-10',exact:true}).press('PageUp');
+      assert.ok(await advanced.getByRole('button',{name:'2026-02-10',exact:true}).evaluate(el=>el===document.activeElement));
+      assert.equal(await advanced.locator('.syn-calendar-days button[tabindex="0"]').count(),1);
       await day.click();assert.equal(await advanced.locator('input[type=date]').inputValue(),'2026-02-05');
       await advanced.getByRole('button',{name:'Next month',exact:true}).click();
       assert.ok(await advanced.getByRole('button',{name:'2026-03-11',exact:true}).isDisabled());
@@ -325,6 +384,7 @@ const server=http.createServer((req,res)=>{
         await page.addScriptTag({path:process.env.SYNTYR_AXE_JS});
         const audit=await page.evaluate(async()=>await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));
         assert.equal(audit.violations.length,0,JSON.stringify(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))));
+        assert.ok(!audit.incomplete.some(v=>v.id==='aria-prohibited-attr'),JSON.stringify(audit.incomplete));
         console.log('AXE',name,JSON.stringify({violations:audit.violations.length,incomplete:audit.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))}));
       }
       await context.close();
@@ -335,6 +395,10 @@ const server=http.createServer((req,res)=>{
       assert.equal(await fallback.locator('#project-tags').inputValue(),'design, review');
       assert.equal(await fallback.locator('#project-tags').getAttribute('name'),'tags');
       assert.equal(await fallback.locator('#sample-calendar').inputValue(),'2026-12-04');
+      assert.equal(await fallback.locator('#demo-attachments').getAttribute('type'),'file');
+      assert.equal(await fallback.locator('#demo-inline-edit').inputValue(),'Example record');
+      assert.equal(await fallback.locator('#demo-bulk input[name=records]').count(),3);
+      assert.equal(await fallback.locator('[data-syn-bulk-master]').count(),0);
       assert.equal(await fallback.locator('#budget-low').inputValue(),'20');
       assert.equal(await fallback.locator('#budget-high').inputValue(),'80');
       assert.equal(await fallback.locator('#review-rating input:checked').inputValue(),'3');
