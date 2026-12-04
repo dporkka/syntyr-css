@@ -46,6 +46,7 @@ SITE_URL = "https://syntyr-css.pages.dev"
 # These pages are illustrative applications or an error response, not search
 # landing pages. Their HTML remains publicly available and linkable.
 NOINDEX_HTML = frozenset({
+    "examples/typography-website.html",
     "404.html", "examples/crm.html", "examples/saas.html", "examples/pricing.html", "examples/preset-preview.html",
     "examples/saas-admin-starter/index.html", "examples/saas-admin-starter/pipeline.html",
     "examples/saas-admin-starter/customers.html", "examples/saas-admin-starter/billing.html",
