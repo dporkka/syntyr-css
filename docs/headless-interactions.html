@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr is a CSS presentation layer with no runtime JavaScript . Interactive menu and combobox ARIA patterns require keyboard, focus, filtering and…">
-  <meta name="syntyr-source-sha256" content="8c6fc9db1329424328d5c24d8fed15249c662b3530bb63eb2c8aab584478aec8">
+  <meta name="syntyr-source-sha256" content="392b2808aa553b8360ca7ed282a09e490fd8a712c591eb8f1e4250adacb24c56">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional accessible menus, comboboxes, data grids and notifications — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/headless-interactions">
@@ -200,7 +200,7 @@ after programmatic value or custom validity changes. Optional asynchronous searc
 The host callback receives <code>(query, {signal})</code> and returns a promise of
 at most 100 unique nonempty string <code>{value, label}</code> pairs. The controller
 debounces queries, aborts superseded requests, rejects late responses even
-when the provider ignores cancellation, and announces loading, result count
+when the provider ignores cancellation, invalidates pending work on IME composition or disabled-fieldset changes, and announces loading, result count
 and generic errors. Only an explicit selection creates a native option;
 the selected option remains available after disposal; superseded controller-created options are removed. Existing disabled
 options cannot be selected remotely. Native reset restores the initial
