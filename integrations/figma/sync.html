@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Syntyr token sync</title>
+<style>body{font:14px system-ui;margin:18px;color:var(--figma-color-text,#20242a);background:var(--figma-color-bg,#fff)}select,button{font:inherit;padding:8px;max-width:100%}label{display:block;margin-bottom:8px}#status{min-height:54px;overflow-wrap:anywhere}button{margin:6px 4px 6px 0}</style>
+<h2>Offline token sync</h2><p>Review a single collection. Adds only missing source tokens; existing drift blocks changes.</p>
+<label for="collection">Collection</label><select id="collection"></select>
+<div><button id="preview">Preview</button><button id="apply" disabled>Add missing variables</button></div><p id="status" role="status" aria-live="polite">Waiting for source inventory.</p>
+<script>
+const select=document.getElementById('collection'),preview=document.getElementById('preview'),apply=document.getElementById('apply'),status=document.getElementById('status');
+function send(type){apply.disabled=true;preview.disabled=true;parent.postMessage({pluginMessage:{type,name:select.value}},'*')}
+preview.onclick=()=>send('preview');apply.onclick=()=>send('apply');select.onchange=()=>{apply.disabled=true;status.textContent='Preview this collection first.'};
+onmessage=e=>{if(e.source!==parent)return;const m=e.data?.pluginMessage;if(!m)return;preview.disabled=false;if(m.type==='inventory'){select.replaceChildren(...m.names.map(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;return o}));status.textContent='Source candidate '+m.version;}else if(m.type==='preview'){status.textContent=m.missing+' missing variables in '+m.name;apply.disabled=m.name!==select.value||m.missing===0;}else if(m.type==='done'){status.textContent=m.count+' variables added.';apply.disabled=true;}else if(m.type==='error'){status.textContent=m.message;apply.disabled=true;}};
+</script></html>

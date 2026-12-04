@@ -80,6 +80,8 @@ def create_resource_app(issuer, resource, introspect):
                public.get_component, public.get_interaction_contracts, public.get_interaction_recipes,
                public.lookup_api, public.get_theme_tokens, public.validate_markup):
         server.add_tool(fn, annotations=public.READ_ONLY, structured_output=True)
+    from .widget import register_widget
+    register_widget(server, public.search_registry, public.READ_ONLY)
     app = server.streamable_http_app(streamable_http_path='/mcp', json_response=True, stateless_http=True,
         max_request_body_size=65536, transport_security=TransportSecuritySettings(
             enable_dns_rebinding_protection=True, allowed_hosts=[authority], allowed_origins=[origin]))
