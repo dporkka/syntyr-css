@@ -3301,7 +3301,7 @@ reviewed consistently before `1.0.0`. It is not a new compatibility guarantee.
 | `syntyr.media.css`: `syn-media-rail--controls`, `syn-media-rail--markers`, `data-syn-scroll-label` | Experimental alpha.5 progressive carousel affordances; require CSS Overflow 5 and anchor positioning | Evaluate cross-browser parity and marker accessibility before v1 |
 | `syntyr.recipes.css`, `syntyr.geometry.css` | Experimental, opt-in | Evaluate for individual stabilization |
 | `syntyr.effects.css`, `syntyr.utilities.css` | Experimental, opt-in | Evaluate for individual stabilization |
-| `syntyr.motion.css` `data-syn-animate` presets, `--syn-animation-*` speed/loop/rotation controls and optional `syntyr.animate.mjs` loops | Experimental alpha.5 opt-in; not published in alpha.4 | Evaluate naming, reduced-motion behavior and semantic exits before stabilization |
+| `syntyr.motion.css` `data-syn-animate` presets, `--syn-animation-*` speed/loop/rotation controls and optional `syntyr.animate.mjs` loops | Experimental alpha.5 opt-in; not published in alpha.4 | Evaluate naming, reduced-motion behavior and semantic exits before stabilization; SVG stroke/electron/grid presets and native wrapper triggers remain experimental |
 | `syn-logo-marquee`, `syn-logo-marquee__row`, group/track selectors and `--syn-logo-*` tokens | Experimental alpha.5 CSS-only logo strip, not in published alpha.4 | Verify seamless looping, responsive sizing, and reduced-motion fallback before stabilization |
 | `syntyr.css`, `syntyr.all.css` | Public convenience bundles | Maintain documented contents/meaning at v1 |
 | `terminal/palettes.json` | Optional example/palette asset | Separate compatibility decision from CSS |
@@ -3334,7 +3334,7 @@ as a permanent compatibility commitment by default.
 | `.syn-button`, `.syn-input`, `.syn-select`, `.syn-textarea`, `.syn-table`, `.syn-table-wrap` | Common native controls and readable tabular content | Advanced widget behavior, grid interaction and framework states |
 | `.syn-heading`, `.syn-muted`, `.syn-badge` | Small portable typographic affordances | Theme-specific graphic treatments and decorative variants |
 | `--syn-bg`, `--syn-surface`, `--syn-text`, `--syn-muted`, `--syn-accent`, `--syn-on-accent`, `--syn-frame` | Minimal semantic palette roles; values may change for contrast fixes | Internal derived shades and theme-specific effect tokens |
-| `--syn-font`, `--syn-radius`, `--syn-space-1` through `--syn-space-4` | Basic typography, shape and spacing customization | Experimental component-local layout overrides |
+| `--syn-font`, `--syn-radius`, `--syn-space-1`, `--syn-space-2`, `--syn-space-3`, `--syn-space-4` | Basic typography, shape and spacing customization | Experimental component-local layout overrides |
 | `data-syn-theme`, native HTML and semantic ARIA states | Token-based theme boundaries and state presentation | Freezing every named palette, intensity and density profile |
 
 The list is deliberately small and **not exhaustive**. Additional existing
@@ -3345,6 +3345,27 @@ two independent, non-showcase consumer contexts, has documented composition and
 extension behavior, passes browser/accessibility review, and has no necessary
 framework-specific coupling. Consider opt-in `.syn-semantic` independently
 once the accessibility and scope review is complete.
+
+### Machine-checked proposal
+
+The maintainer regression suite checks the proposed minimum surface against
+the current generated CSS contract. A reviewed fixture at
+`tests/fixtures/proposed-v1-contract.json` records only the core stylesheet
+entrypoint, the shortlisted selectors and token names provided by core, and
+the presence of the theme attribute (not a frozen set of theme names).
+The tests verify that the fixture agrees with this table and that the
+generated inventory still exports the proposal. Run from the source checkout:
+
+```sh
+python3 -m unittest discover -s tests -p test_api_stability_documentation.py -v
+```
+
+A failure requires explicit review of a proposed change, not automatic
+restoration of an experimental API. The fixture is a minimum-surface
+proposal, not a published release snapshot or a v1 certification. The
+existing full contract diff remains useful for migration analysis; its
+report alone cannot establish visual, behavioral, or accessibility
+compatibility. Browser and consumer adoption evidence remain separate gates.
 
 Versioned release assets and pre-v1 compatibility rules remain unchanged.
 Removal of unnecessary experimental aliases is possible **before** the v1
@@ -3569,7 +3590,7 @@ tarballs in clean consumer apps before upgrading evidence claims.
 
 ## Copy a catalog example into your stack
 
-The [49-example component catalog](catalog.html) has a **Copy HTML** action for
+The [54-example component catalog](catalog.html) has a **Copy HTML** action for
 snippets and an optional **Copy full page** action that includes the
 **actual required stylesheets**, the document shell and `.syn-root` theme
 scope. Copying uses docs-only JavaScript; view the ordinary HTML source
@@ -4160,6 +4181,41 @@ and adopt Datastar's documented nonce-based **CSP** mode when forbidding
 `unsafe-eval`. Syntyr requires neither `unsafe-eval` nor a nonce.
 Neither framework owns the other's initialization lifecycle.
 
+### Export from the component playground
+
+Open the [component playground](playground.html), select an example and choose
+**Datastar Core v1.0.5** as the export format. Copy the configured fragment or
+download a complete HTML document. The same canonical markup, CSS module
+selection, theme and token overrides are used for both formats. HTML remains
+the default; the adapter adds a local script reference, not automatic behavior
+conversion. The isolated preview never executes Datastar or submitted forms.
+
+For a runnable export, place the required Syntyr CSS and the MIT Core bundle
+beside the downloaded document. Obtain the pinned
+[Datastar v1.0.5 release](https://github.com/starfederation/datastar/releases/tag/v1.0.5),
+verify its provenance and retain its license notice. Save its Core bundle as
+`datastar-v1.0.5.js`. Serve the directory over HTTP (for example
+`python3 -m http.server --bind 127.0.0.1 8080`) rather than opening a file URL.
+No Datastar runtime is redistributed by Syntyr.
+
+In the component catalog, the full-page export format selector uses the same pinned runtime adapter and preserves the selected CSS release. Raw snippet copy remains unchanged.
+
+Choose the **Datastar local customer filter** example for a labeled native
+search input with a local-only signal and fixed expressions. Without scripts
+all records remain visible. When embedding repeated filters, give each a
+distinct lowercase instance identifier to namespace its signal and input ID.
+Additional recipes include a native disclosure with optional state feedback, a preference checkbox and a radio-group dashboard view selector. All use fixed expressions and distinct local signal names. Native controls remain operable without the runtime; both dashboard views are readable without JavaScript. The radio group is not an ARIA tab widget. Do not assemble expressions from user input. The examples have no network
+requests; the separate SSE search example above demonstrates a real backend.
+
+For server requests, allowlist expected public signals and bound their sizes;
+never trust signal state as authorization. Use read-only GET for retrieval and
+CSRF-protected non-GET requests for mutations, enforce session and resource
+authorization server-side, and keep tokens and secrets out of signals.
+Use bounded SSE connections, cancel work on disconnect, and escape HTML
+before serialization. Keep the theme root and focused input outside the
+patch target. Review runtime CSP requirements before deployment; the
+playground does not relax its preview CSP.
+
 ## Unpoly
 
 [Runnable Unpoly 3.15.0 demo](https://github.com/dporkka/syntyr-css/blob/main/examples/unpoly.html)
@@ -4209,6 +4265,28 @@ reason to suppress keyboard interaction or hide results. Syntyr does not
 include Unpoly or override its default CSS.
 
 ## React / Next.js
+
+### Copy-owned TSX source (experimental)
+
+[Download primitives.tsx](../packages/react/src/index.tsx) and retain the
+[MIT license](../LICENSE), or install the same source plus its CSS and
+license into an existing React TypeScript project using the optional registry:
+
+```sh
+npx shadcn@latest add https://syntyr-css.pages.dev/registry/r/react-primitives.json
+```
+
+This source-candidate registry item is available after deployment of the
+corresponding site build. It contains SyntyrRoot, Button, Card, Badge, Input,
+Select and Textarea. The registry copies source to
+`syntyr/react/primitives.tsx` and CSS to `syntyr/css/syntyr.core.css`.
+Import the CSS once at the application's root; import the components from the
+copied TSX file. An existing React 18.3 or 19 project with TypeScript is
+required. No Syntyr React package installation or client directive is required
+for these presentational components. The universal local Python installer
+intentionally rejects React items; use the source download or the shadcn CLI.
+The core HTML/CSS workflow is unchanged.
+
 
 ```jsx
 import "./syntyr.core.css";
@@ -5503,6 +5581,35 @@ Use [Typography Studio](typography-studio.html) to select 24 local-font pairings
 
 The optional rendered regression runner is `node tests/typography_studio_browser.cjs chromium` (or `firefox`, `webkit`) with a compatible development-only Playwright installation. It validates every profile, export behavior and nested scope without fetching fonts.
 
+## Inspect token dependencies and component variants (source candidate)
+
+From the source checkout, use the dependency-free Python inspection tool:
+
+```sh
+python3 scripts/inspect_design.py token -- --syn-focus-ring
+python3 scripts/inspect_design.py variants
+```
+
+The token report lists declarations and references by source file, direct
+dependencies, reverse token references, and transitively reachable tokens.
+It scans the public build inputs, ignoring CSS comments and quoted strings.
+Edges combine all theme scopes, conditional rules and fallback branches:
+they describe possible static relationships, not the cascade or computed
+values for any element. A reference without a declaration can represent an
+optional host override. The report is not a CSS parser, cycle validator or
+accessibility audit.
+
+The variant report derives its families from the curated component manifest
+and links each documented modifier to canonical gallery example IDs where
+the base and modifier actually occur on the same HTML element. An empty
+example list means no matching curated example was found, not that the
+modifier is unsupported. This is not a Cartesian combination matrix or
+proof of all valid states. See the [catalog](catalog.html) and
+[playground](playground.html) for rendering and accessibility guidance.
+
+Both commands are read-only, emit JSON, and report the unreleased source
+candidate version. No application runtime dependencies or CSS are added.
+
 ---
 
 ## Source: docs/visual-intensity.md
@@ -6047,6 +6154,56 @@ not impose arbitrary CSS size budgets. Use the library's existing deterministic
 build and performance tests and measure real browser behavior.
 
 Try the [seven-theme static Viz gallery](../examples/viz.html).
+
+## Optional chart and Mermaid adapter (unreleased)
+
+For applications that want a renderer rather than CSS hooks alone, the
+candidate adds the separately imported `@syntyr/css/charts` ESM module.
+It does not change core or Viz CSS and has no mandatory dependencies.
+
+```js
+import { renderChart, diagramExamples, renderMermaid } from '@syntyr/css/charts';
+
+const svg = renderChart({
+  type: 'bar',
+  title: 'Monthly revenue',
+  data: [{ label: 'Jan', value: 12 }, { label: 'Feb', value: 30 }]
+});
+// Server-render into a themed figure, or save as an SVG file.
+```
+
+Supported numeric charts: vertical and horizontal bars, line, area,
+scatter (optional numeric x coordinates for every point), and donut.
+The bounded input is 1–100 points; values must be finite numbers, and
+donuts require nonnegative values with a positive total. The SVG contains
+a title and complete textual data description. For dense charts, provide
+a visible table or legend with full labels. The renderer has no tooltip,
+zoom, or multi-series interaction; use an optional application engine
+such as ECharts for those needs.
+
+Mermaid is installed and pinned by the consuming application, not Syntyr.
+Supply an isolated Mermaid engine instance and six-digit hexadecimal colors
+resolved from your Syntyr theme. The adapter serializes calls to that
+instance, disables click bindings, rejects source configuration blocks, and
+returns SVG without mounting it.
+
+```js
+import mermaid from 'mermaid';
+const svg = await renderMermaid(mermaid, 'release-plan', diagramExamples.gantt,
+  { surface: '#ffffff', text: '#171717', accent: '#3261b8', border: '#767676' });
+```
+
+Ten examples are included: flowchart, sequence, state, class, ER, Gantt,
+journey, mindmap, pie and timeline. This API is for trusted, application-owned
+diagram source only. Strict Mermaid configuration is not a complete security
+boundary for arbitrary untrusted input. Do not inject returned SVG from
+untrusted source into the parent document. An untrusted editor needs an
+isolated origin, restrictive CSP, resource limits and audited sanitization.
+Use the same adapter exclusively for the supplied Mermaid instance; other
+direct calls can change its global configuration.
+
+The adapter is opt-in and is not part of the currently published immutable
+alpha.4 release.
 
 ---
 
@@ -7030,6 +7187,25 @@ selectors are scoped, those classes would otherwise silently render without
 Syntyr styles. Plain HTML fragments are exempt because the embedding app may
 supply the root; dynamic ancestor classes and inert `<template>` contents are
 also exempt because their rendered scope is unknown.
+
+Opt in to design-system consistency checks in the same validator:
+
+```sh
+python3 scripts/syntyr_check.py --design --semantic --format json index.html
+```
+
+The source candidate checks same-element base classes for curated modifiers
+and rejects combinations of the explicitly checked mutually exclusive frame
+shapes (bevel, notch, bracket, facet and step). Additive accent emphasis and
+button size modifiers remain valid. These checks are opt-in, skip dynamic
+class attributes, and report source locations without rewriting HTML. They
+are not a complete CSS compatibility or accessibility checker.
+
+The documentation playground also offers an opt-in comparison of real
+320, 390, 768, 1024, 1440 and 1920 px sandboxed iframes using the same HTML,
+theme and token settings. The overflow report measures horizontal document
+overflow when each frame loads; nested overflow, interactions, keyboard
+navigation and accessibility still need separate application tests.
 
 With `--semantic`, a second standard-library pass checks literal HTML for
 duplicate static IDs, missing form labels (including an unnamed `input

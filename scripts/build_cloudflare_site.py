@@ -17,18 +17,22 @@ import sys
 import tempfile
 
 if __package__:
+    from .localized_site import add_localized_landings
+    from .localized_discovery import add_discovery, SEARCH_PATHS
     from .build import all_distributions, javascript_distributions
     from .build_shadcn_registry import generate as universal_registry_files
-    from .build_playground_catalog import generate as playground_catalog
+    from .build_playground_catalog import generate as playground_catalog, generate_inspection as playground_inspection
     from .build_blocks import build as blocks_gallery
     from .build_section_composer import build as section_catalog
     from .build_catalog_release import build_release_matrix, render_release_matrix, verify_catalog_annotations
     from .static_deploy import validate_site_url
     from .theme_registry import outputs as theme_inventory
 else:
+    from localized_site import add_localized_landings
+    from localized_discovery import add_discovery, SEARCH_PATHS
     from build import all_distributions, javascript_distributions
     from build_shadcn_registry import generate as universal_registry_files
-    from build_playground_catalog import generate as playground_catalog
+    from build_playground_catalog import generate as playground_catalog, generate_inspection as playground_inspection
     from build_blocks import build as blocks_gallery
     from build_section_composer import build as section_catalog
     from build_catalog_release import build_release_matrix, render_release_matrix, verify_catalog_annotations
@@ -67,6 +71,7 @@ NOINDEX_HTML = frozenset({
     "examples/industry-sites/saas-developer/docs.html",
     "docs/htmx-playground.html",  # Interactive app demo, not an SEO landing page.
 })
+NOINDEX_HTML = NOINDEX_HTML | SEARCH_PATHS
 CANONICAL_LINK = re.compile(r'<link\s+rel="canonical"[^>]*>', re.IGNORECASE)
 ROBOTS_META = re.compile(r'<meta\s+name="robots"[^>]*>', re.IGNORECASE)
 
@@ -78,6 +83,38 @@ def canonical_path(name: str, *, portable: bool = False) -> str:
     if name.endswith("/index.html"):
         return "/" + name.removesuffix("index.html")
     return "/" + (name if portable else name.removesuffix(".html"))
+
+
+PUBLIC_LIBRARY_NAV = (
+    ("Search library", "/search/#site-search-input"),
+    ("Components", "/docs/catalog.html"),
+    ("Blocks", "/docs/blocks.html"),
+    ("Animations", "/examples/animation-gallery.html"),
+    ("Icons & badges", "/docs/trust-assets.html"),
+    ("Free tools", "/tools/"),
+    ("Products", "/docs/products.html"),
+)
+
+
+def add_public_library_navigation(files):
+    """Share one browse navigation across English public discovery surfaces."""
+    from html import escape
+    paths = ("index.html", "docs/index.html", "docs/catalog.html", "docs/blocks.html",
+             "docs/trust-assets.html", "examples/animation-gallery.html")
+    paths = (*paths, *(p for p in sorted(files) if p.startswith("library/") and p.endswith("/index.html")))
+    for path in paths:
+        html = files[path].decode()
+        links = []
+        for label, href in PUBLIC_LIBRARY_NAV:
+            current = ' aria-current="page"' if href == "/" + path else ""
+            links.append(f'<a href="{escape(href, quote=True)}"{current}>{escape(label)}</a>')
+        nav = ('<nav class="syn-cluster" aria-label="Browse public library" data-public-library-nav>'
+               + " ".join(links) + '</nav>')
+        html, count = re.subn(r"<main\b[^>]*>", lambda match: match.group() + "\n" + nav,
+                              html, count=1)
+        if count != 1:
+            raise ValueError("Missing public library navigation mount: " + path)
+        files[path] = html.encode("utf-8")
 
 
 def add_seo_metadata(files: dict[str, bytes], site_url: str = SITE_URL, *, portable: bool = False) -> None:
@@ -99,7 +136,7 @@ def add_seo_metadata(files: dict[str, bytes], site_url: str = SITE_URL, *, porta
                 lambda match: match.group().replace(SITE_URL, site_url),
                 html, flags=re.IGNORECASE | re.DOTALL,
             )
-        if name in NOINDEX_HTML:
+        if name in NOINDEX_HTML or name.startswith("library/motion/"):
             if not ROBOTS_META.search(html):
                 html = html.replace("</head>", '  <meta name="robots" content="noindex,follow">\n</head>', 1)
             # Excluded pages should not claim canonical index URLs.
@@ -306,7 +343,7 @@ PUBLIC_DOCS = (
     "media-entertainment.md",
     "accessibility.md", "accessibility-alpha5-review.md", "api-stability.md", "cloudflare-hosting.md", "nulang-cloud-hosting.md",
     "release-freeze.md", "launch-status.md", "component-authoring.md", "components.md", "data-tables.md", "data-grid.md",
-    "console-kit.html", "component-recipes.md", "email-components.md", "design-research-linear-resend.md", "design-reference-matrix.md", "premium-compositions.md", "visual-composition.md",
+    "console-kit.html", "component-recipes.md", "email-components.md", "chat-components.md", "design-research-linear-resend.md", "design-reference-matrix.md", "premium-compositions.md", "visual-composition.md",
     "console-kit.html", "component-recipes.md", "design-research-linear-resend.md", "premium-compositions.md", "visual-composition.md",
     "faq.md", "compare.md", "compare-tailwind.md", "compare-bootstrap.md", "compare-shadcn.md",
     "compare-daisyui.md", "compare-pico.md", "compare-native-css.md",
@@ -314,7 +351,7 @@ PUBLIC_DOCS = (
     "blocks.html", "blocks.css", "blocks.js", "blocks-assets.css", "blocks-guide.md", "headless-interactions.md", "framework-integrations.md", "htmx-components.md", "htmx-playground.html", "mobile-frameworks.md",
     "geometry-terminal.md", "native-browser-apis.md", "interaction-recipes.md", "dropdowns.md", "radix-integration.md", "visual-intensity.md", "performance-and-polish.md",
     "performance-validation.md", "progressive-enhancement.md", "progressive-loading.md", "live-performance-audit.md",
-    "index.html", "design-resources.html", "animation.md", "clipboard.md", "lit-integration.md", "playground.html", "playground.css", "playground.js", "playground-catalog.js", "playground-snippet.js", "playground-editor.js", "playground-editor.licenses.txt", "page-builder-guide.md", "page-builder.html",  "page-builder.css", "page-builder.js", "page-builder-model.mjs", "site-builder-model.mjs", "page-builder-zip.mjs", "page-builder-starters.mjs", "page-builder-site-kits.mjs", "page-builder-section-picker.mjs",
+    "index.html", "design-resources.html", "trust-assets.html", "trust-assets.css", "trust-assets.js", "trust-asset-model.mjs", "trust-asset-editor.mjs", "trust-collections.mjs", "trust-collection-editor.mjs", "animation.md", "clipboard.md", "lit-integration.md", "playground.html", "playground.css", "playground.js", "playground-catalog.js", "playground-design-inspection.js", "playground-snippet.js", "playground-editor.js", "playground-editor.licenses.txt", "page-builder-guide.md", "page-builder.html",  "page-builder.css", "page-builder.js", "page-builder-model.mjs", "site-builder-model.mjs", "page-builder-zip.mjs", "page-builder-starters.mjs", "page-builder-site-kits.mjs", "page-builder-section-picker.mjs",
     "form-builder.html", "form-builder.css", "form-builder.js", "form-builder-model.mjs",
     "editor-integration.md", "recipes.md", "saas-cli-business.md", "products.html", "pro.html", "studio.html", "integration-services.html",
     "cms-integration.md", "site-generator-decision.md", "static-site-generators.md", "site-builders.md", "tailwind-research.md", "tailwind-alternative.html",
@@ -356,10 +393,15 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     # Fail closed if either gallery changes without updating the playground.
     if (ROOT / "docs/playground-catalog.js").read_text(encoding="utf-8") != playground_catalog():
         raise ValueError("Stale playground examples: run scripts/build_playground_catalog.py")
+    if (ROOT / "docs/playground-design-inspection.js").read_text(encoding="utf-8") != playground_inspection():
+        raise ValueError("Stale playground inspection: run scripts/build_playground_catalog.py")
     files: dict[str, bytes] = {}
     paths = [
         ROOT / "index.html",
         ROOT / "assets/syntyr-mark.svg",
+        ROOT / "assets/localized-search.js",
+        ROOT / "assets/search-shortcut.js",
+        ROOT / "assets/catalog-locale.js",
         ROOT / "assets/og-syntyr.png",
         ROOT / "assets/readme/operations-console.png",
         ROOT / "assets/readme/flagship-studio.png",
@@ -388,6 +430,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         ROOT / "integrations/react-native/tokens.ts",
         ROOT / "integrations/react-native/styles.ts",
         ROOT / "examples/react-native/App.tsx",
+        ROOT / "packages/react/src/index.tsx",  # Explicit MIT source download; no package internals.
         ROOT / "metadata/commercial-offers.json",
         ROOT / "agents/syntyr/SKILL.md",
         ROOT / "terminal/palettes.json",
@@ -412,7 +455,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
 
     public_examples = (
         "business.html", "form-state-contracts.html",
-        "media-entertainment.html", "email.html", "common-ui.html", "platform-embed.html", "console.html", "form-composition.html", "geometry-terminal.html", "intensity-geometry.html", "landing.html", "semantic-starter.html",
+        "media-entertainment.html", "email.html", "chat.html", "common-ui.html", "platform-embed.html", "console.html", "form-composition.html", "geometry-terminal.html", "intensity-geometry.html", "landing.html", "semantic-starter.html",
         "minimalist-patterns.html", "design-states.html", "native-elements.html", "semantic-compositions.html", "native-interactions.html", "native-recipes.html", "resource-outline.html", "query-review.html", "command-launcher.html", "command-launcher.mjs", "native-choice-filter-list.html", "composition-adoption.html", "native-apis.html", "dropdowns.html", "performance-first.html",
         "operations-console.css", "operations-console.html", "pricing.html", "workflow-steps.html", "settings-billing.html", "settings-billing.css",
         "app-screens.css", "app-onboarding.html", "app-team.html", "app-notifications.html",
@@ -423,7 +466,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         "saas-admin-starter/customers.html", "saas-admin-starter/billing.html",
         "saas-admin-starter/styles.css", "saas-admin-starter/README.md", "enterprise-compositions.html", "permission-matrix.html", "permission-matrix.css", "crm.html", "resource-workspace.html", "native-workflows.html", "file-lifecycle.html", "resizable-workspace.html", "operation-revisions.html", "saas-workflows.css", "workflow-operations.html", "workflow-operations.css", "premium-compositions.html",
         "terminal.html", "themes.html", "vertigo-admin.html", "vertigo-resource-workflow.html", "vertigo-resource-workflow.css", "symbols.html", "ascii.html", "ascii-heroes.html",
-        "viz.html", "geo.html", "data-grid.html", "animation.html", "copy.html",
+        "viz.html", "geo.html", "data-grid.html", "animation.html", "animation-gallery.html", "animation-gallery.css", "animation-gallery.mjs", "animation-timeline.html", "animation-timeline.css", "animation-timeline.mjs", "animation-editor.html", "animation-editor.css", "animation-editor.mjs", "animation-editor-model.mjs", "copy.html",
         "design-benchmarks/marketing.html", "design-benchmarks/crm.html",
         "design-benchmarks/documentation.html", "design-benchmarks/benchmark.css",
         "site-starters/saas-marketing/index.html", "site-starters/saas-marketing/pricing/index.html",
@@ -449,6 +492,15 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     # Self-hosted, exact-version HTMX; docs-only, excluded from npm and core bundles.
     paths.extend(ROOT / "docs/vendor" / name for name in
                  ("htmx-2.0.11.min.js", "htmx-LICENSE.txt"))
+    if __package__:
+        from .build_trust_assets import outputs as trust_outputs
+    else:
+        from build_trust_assets import outputs as trust_outputs
+    for name, content in trust_outputs().items():
+        if (ROOT / name).read_text(encoding="utf-8") != content:
+            raise ValueError("Stale trust asset: " + name)
+        if name.startswith("assets/trust/"):
+            paths.append(ROOT / name)
     paths.extend(ROOT / "docs" / name for name in PUBLIC_DOCS)
     paths.extend(ROOT / "docs" / (name.removesuffix(".md") + ".html")
                  for name in PUBLIC_DOCS if name.endswith(".md"))
@@ -516,10 +568,14 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     # Keep the sitemap confined to HTML that is useful as a search result.
     # Cloudflare Pages redirects *.html -> clean paths, so only list final 200 URLs.
     from xml.sax.saxutils import escape as escape_xml
+    add_localized_landings(files, site_url)
+    add_discovery(files, site_url, NOINDEX_HTML, json.loads((ROOT / "metadata/syntyr-api.json").read_text(encoding="utf-8")),
+                  json.loads((ROOT / "metadata/locale-revisions.json").read_text(encoding="utf-8")))
+    add_public_library_navigation(files)
     add_seo_metadata(files, site_url, portable=not include_cloudflare_headers)
     indexable = sorted(
         site_url + canonical_path(name, portable=not include_cloudflare_headers)
-        for name in files if name.endswith(".html") and name not in NOINDEX_HTML
+        for name in files if name.endswith(".html") and name not in NOINDEX_HTML and not name.startswith("library/motion/")
     )
     files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

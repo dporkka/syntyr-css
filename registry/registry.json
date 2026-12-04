@@ -2442,6 +2442,28 @@
           "target": "~/syntyr/LICENSE"
         }
       ]
+    },
+    {
+      "name": "react-primitives",
+      "type": "registry:item",
+      "title": "Syntyr React primitives (TSX)",
+      "description": "MIT typed source for seven presentational primitives; requires an existing React app.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://syntyr-css.pages.dev/registry/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/index.tsx",
+          "type": "registry:file",
+          "target": "~/syntyr/react/primitives.tsx"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/syntyr/LICENSE"
+        }
+      ]
     }
   ]
 }
