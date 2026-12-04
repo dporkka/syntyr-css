@@ -58,7 +58,11 @@
         "aria-expanded",
         "aria-activedescendant",
         "aria-selected",
-        "aria-disabled"
+        "aria-disabled",
+        "aria-required",
+        "aria-invalid",
+        "aria-describedby",
+        "aria-labelledby"
       ],
       "intentions": [
         "filter",
@@ -67,9 +71,55 @@
       ],
       "accessibility": [
         "Provide a visible label and correct combobox/listbox relationships.",
-        "Host owns active option, keyboard navigation, IME and focus."
+        "Host owns active option, keyboard navigation, IME and focus.",
+        "For the optional fixed-select controller, preserve accessible naming, descriptions and required validation; uncommitted queries block normal form submission."
       ],
       "fallback": "Use a labeled native select for a short fixed list.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
+      "id": "command-palette",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "syntyr.recipes.css"
+      ],
+      "parts": [
+        {
+          "id": "dialog",
+          "element": "dialog",
+          "classes": [
+            "syn-command-panel"
+          ]
+        },
+        {
+          "id": "query",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "result",
+          "element": "a",
+          "classes": [
+            "syn-command-row"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "open",
+        "hidden"
+      ],
+      "intentions": [
+        "filter",
+        "navigate",
+        "dismiss"
+      ],
+      "accessibility": [
+        "Use a labeled native dialog, real links, live result count, keyboard focus and Escape restoration."
+      ],
+      "fallback": "Ordinary navigation links remain visible.",
       "reference": "docs/headless-interactions.md"
     },
     {
@@ -536,6 +586,51 @@
         "Use labeled local panels and roving focus; arrows follow direction, Home and End select endpoints."
       ],
       "fallback": "Ordinary links to visible sections.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
+      "id": "tag-input",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css"
+      ],
+      "parts": [
+        {
+          "id": "field",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "tags",
+          "element": "div",
+          "classes": [
+            "syn-inline"
+          ]
+        },
+        {
+          "id": "remove",
+          "element": "button",
+          "classes": [
+            "syn-button"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "disabled",
+        "readonly",
+        "required"
+      ],
+      "intentions": [
+        "enter",
+        "remove",
+        "validate"
+      ],
+      "accessibility": [
+        "Use a labeled named text field with visible comma separator instructions; preserve native form validation and focus."
+      ],
+      "fallback": "Native comma-separated text input, with server-side validation.",
       "reference": "docs/headless-interactions.md"
     },
     {

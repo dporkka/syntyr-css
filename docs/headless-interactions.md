@@ -152,9 +152,15 @@ object and call `destroy()` before removing or replacing its root. Call
 
 See the [local application controls example](https://syntyr-css.pages.dev/examples/application-controls.html).
 Load core and headless CSS. The original select remains the submitted state:
-the single-select adapter supports labeled, enabled, non-required, fixed
-choices; required selects, asynchronous search, strict remote validation and
-virtualized lists should use the native control or a dedicated host integration.
+the single-select adapter supports labeled, enabled, fixed choices, including
+required selects. The proxy retains the native accessible name, descriptions,
+and validation state; only the original select contributes its named value to
+FormData. An unmatched query remains invalid until a choice is committed or
+Escape restores the previous choice. Blur closes suggestions without committing
+or silently discarding the query. Required invalid controls focus the proxy;
+native reset and destroy restore the original form semantics. Call refresh()
+after programmatic value or custom validity changes. Asynchronous search,
+remote validation and virtualized lists remain host responsibilities.
 The multiple-select adapter adds a filter and add/remove buttons while keeping
 the native multiple select visible and focusable. Arbitrary new tag values
 are not created by this module. The host must validate submitted IDs.
@@ -170,3 +176,26 @@ durations below five seconds are treated as persistent. Focus, pointer hover and
 document visibility suspend timing. Critical messages must also remain in
 application content. The new stack is in-flow by default to avoid covering
 controls; no release-wide accessibility certification is implied.
+
+
+### Free-form tags and command navigation
+
+`enhanceTagInput(input, {maxTags, maxTagLength})` enhances a labeled named
+native text field. Enter comma-separated tags; the visible text field remains
+the sole submitted control. The adapter renders removable buttons, rejects
+empty interior tokens, duplicates (case-sensitive after trimming), and excess
+count or length, and supports native reset and explicit destroy. It does not
+normalize the submitted value, invent tag IDs, accept literal commas in tags,
+or validate against server data. The host must parse and validate the same
+comma-separated format, including when scripts are disabled. Call refresh()
+after host property changes. Use ordinary labels and describe the separator
+and limits in visible help. The adapter owns its custom validity error only;
+mount on a field without an existing custom error.
+
+The [copy-owned command launcher](../examples/command-launcher.html) uses
+native modal dialog, real anchors, search status and a separate no-script
+navigation list. Arrow Down or Up from the search field focuses a result;
+arrows, Home and End move among visible links; Enter activates a focused
+link, Escape closes and returns focus. Tab remains available. Filtering is
+local text matching only; the example does not authorize or execute
+application mutations.

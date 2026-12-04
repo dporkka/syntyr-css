@@ -216,7 +216,7 @@
       "id": "optional-application-controls",
       "title": "Optional local application controllers",
       "kind": "optional",
-      "use_when": "Enhance fixed single selection, native multiple selection, tabs, descriptions and local feedback.",
+      "use_when": "Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags.",
       "behavior_owner": "Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence.",
       "source": "examples/application-controls.html",
       "docs": "docs/headless-interactions.md",
@@ -230,15 +230,43 @@
         "id=\"demo-tabs\"",
         "id=\"password\"",
         "id=\"quantity\"",
-        "id=\"format-help\""
+        "id=\"format-help\"",
+        "id=\"project-tags\""
       ],
       "test_file": "tests/application_controls_browser.cjs",
       "test_markers": [
         "PASS",
-        "no-JS fallback"
+        "no-JS fallback",
+        "Required native select: accessible name, description, invalid focus, and real form serialization.",
+        "Free-form tags preserve the native named text control"
       ],
       "keyboard": "Combobox arrows, Enter and Escape; tabs arrows, Home and End; native buttons and inputs.",
       "fallback": "Native select and multiple select, visible content and descriptions, masked password and number input."
+    },
+    {
+      "id": "optional-command-launcher",
+      "title": "Optional native command navigation",
+      "kind": "optional",
+      "use_when": "Filter a fixed navigation list in a modal dialog.",
+      "behavior_owner": "Browser owns native dialog and links; copy-owned script handles search and keyboard focus.",
+      "source": "examples/command-launcher.html",
+      "docs": "docs/headless-interactions.md",
+      "css": [
+        "dist/syntyr.core.css",
+        "dist/syntyr.recipes.css"
+      ],
+      "source_markers": [
+        "data-command-dialog",
+        "data-command-query",
+        "data-command-item"
+      ],
+      "test_file": "tests/command_launcher_browser.cjs",
+      "test_markers": [
+        "page.keyboard.press('ArrowDown')",
+        "no-JS fallback PASS"
+      ],
+      "keyboard": "Tab, arrows, Home, End, native Enter activation and Escape dismissal.",
+      "fallback": "Visible ordinary destination links."
     }
   ]
 }
