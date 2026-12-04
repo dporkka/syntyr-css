@@ -190,6 +190,9 @@ async function run(engine, name, url) {
       const rect = await panel.boundingBox();
       assert.ok(rect.x >= 0 && rect.x + rect.width <= 1441);
       assert.equal(await panel.getByText("Console Kit").isVisible(), true);
+      const main = await desktop.locator("main").boundingBox();
+      assert.ok(rect.y + rect.height <= main.y + 1, "open desktop navigation must not obscure page content");
+
     } finally { await desktop.close(); }
 
     const overlays = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 360 } });
@@ -213,6 +216,17 @@ async function run(engine, name, url) {
         if (id === "nav-wide") assert.ok(box.width >= 400, "wide panel has intentional width");
         else assert.ok(box.width <= 200, "compact panel has narrower width");
         await overlays.locator("#" + id).evaluate(el => el.hidePopover());
+      }
+      for (const dir of ["ltr", "rtl"]) {
+        await overlays.locator("html").evaluate((el,dir)=>el.dir=dir,dir);
+        for (const [id,align] of [["nav-wide","start"],["nav-compact","end"]]) {
+          const panel=overlays.locator("#"+id);
+          await panel.evaluate((el,align)=>{el.classList.add("syn-dropdown--align-"+align);el.showPopover();},align);
+          const box=await panel.boundingBox();
+          const left = (dir==="ltr") === (align==="start");
+          assert.ok(left ? box.x<40 : box.x+box.width>1240, align+" "+dir+" logical alignment");
+          await panel.evaluate(el=>el.hidePopover());
+        }
       }
       const slot = await overlays.locator(".syn-dropdown__description").evaluate(el => getComputedStyle(el).display);
       assert.equal(slot, "block", "description wraps onto its own line");

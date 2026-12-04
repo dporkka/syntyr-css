@@ -531,6 +531,20 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
   },
   {
+    "id": "catalog-dropdown-variants-title",
+    "title": "Native dropdown variants",
+    "module": "syntyr.core.css",
+    "description": "Compact and wide action panels with logical alignment and comfortable targets.",
+    "html": "\u003cdiv class=\"syn-stack\">\n  \u003cbutton type=\"button\" class=\"syn-button\" popovertarget=\"catalog-workspace-menu\">Workspace\u003c/button>\n  \u003cdiv id=\"catalog-workspace-menu\" popover class=\"syn-popover syn-dropdown syn-dropdown--wide syn-dropdown--comfortable syn-dropdown--align-start\">\n    \u003cp class=\"syn-dropdown__group-label\">Workspace\u003c/p>\n    \u003ca class=\"syn-dropdown__item\" href=\"../examples/dropdowns.html\">\n      \u003cspan class=\"syn-dropdown__icon\" aria-hidden=\"true\">W\u003c/span>\n      \u003cspan class=\"syn-dropdown__content\">Browse workspace example\u003cspan class=\"syn-dropdown__description\">Native links and actions\u003c/span>\u003c/span>\n    \u003c/a>\n    \u003cbutton type=\"button\" class=\"syn-dropdown__item\" popovertarget=\"catalog-workspace-menu\" popovertargetaction=\"hide\">Close\u003c/button>\n  \u003c/div>\n  \u003cbutton type=\"button\" class=\"syn-button\" popovertarget=\"catalog-compact-menu\">Account actions\u003c/button>\n  \u003cdiv id=\"catalog-compact-menu\" popover class=\"syn-popover syn-dropdown syn-dropdown--compact syn-dropdown--align-end\">\n    \u003ca class=\"syn-dropdown__item\" href=\"../examples/dropdowns.html\">Account example\u003c/a>\n    \u003cbutton type=\"button\" class=\"syn-dropdown__item\" popovertarget=\"catalog-compact-menu\" popovertargetaction=\"hide\">Close\u003c/button>\n  \u003c/div>\n  \u003ca href=\"../examples/dropdowns.html\">Native navigation example and fallback\u003c/a>\n\u003c/div>",
+    "keywords": "dropdown workspace account compact wide comfortable logical alignment rtl native",
+    "source_files": [
+      "src/components/buttons.css",
+      "src/components/layout.css",
+      "src/components/overlays.css"
+    ],
+    "guidance": "Scriptless action panels use Tab/Escape. Optional @syntyr/css/menu.mjs adds ARIA menu keyboard behavior only when explicitly initialized; see docs/dropdowns.md."
+  },
+  {
     "id": "catalog-input-group-title",
     "title": "Connected input groups",
     "module": "syntyr.core.css",

@@ -22,6 +22,8 @@ INVENTORIES = {
     "examples/rust-axum/Cargo.lock": "crates.io",
     "examples/server-components-templ/go.sum": "Go",
     "requirements-docs.txt": "PyPI",
+    "examples/ssr-fixtures/django/requirements.txt": "PyPI",
+    "examples/ssr-fixtures/phoenix/mix.lock": "Hex",
     "examples/ssr-fixtures/laravel/composer.lock": "Packagist",
 }
 PIN = re.compile(r"([A-Za-z0-9_.-]+)==([A-Za-z0-9_.+!-]+)")
@@ -52,6 +54,22 @@ def package_inventory(root: Path) -> dict[tuple[str, str, str], set[str]]:
                 if not checksum.startswith("h1:") or not version.startswith("v"):
                     raise ValueError(f"Invalid Go checksum line in {relative}")
                 entries.add((name, version.removesuffix("/go.mod")))
+        elif ecosystem == "Hex":
+            lines = contents.strip().splitlines()
+            if not lines or lines[0] != "%{" or lines[-1] != "}":
+                raise ValueError(f"Invalid Hex lock: {relative}")
+            # Accept the canonical Mix serialization of public Hex records only.
+            # Never evaluate an Elixir lockfile or accept git/path dependencies.
+            pattern = re.compile(
+                r'  "([a-z0-9_]+)": \{:hex, :([a-z0-9_]+), "([0-9]+(?:\.[0-9]+){2})", '
+                r'"[0-9a-f]{64}", \[.*\], \[.*\], "hexpm", "[0-9a-f]{64}"\},')
+            names = set()
+            for line in lines[1:-1]:
+                match = pattern.fullmatch(line)
+                if not match or match[1] != match[2] or match[1] in names:
+                    raise ValueError(f"Expected an exact public Hex lock entry in {relative}")
+                names.add(match[1])
+                entries.add((match[2], match[3]))
         elif ecosystem == "Packagist":
             lock = json.loads(contents)
             if not isinstance(lock, dict):

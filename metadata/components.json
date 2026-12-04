@@ -341,6 +341,11 @@
       "classes": [
         "syn-popover",
         "syn-dropdown",
+        "syn-dropdown--compact",
+        "syn-dropdown--wide",
+        "syn-dropdown--comfortable",
+        "syn-dropdown--align-start",
+        "syn-dropdown--align-end",
         "syn-dropdown__icon",
         "syn-dropdown__content",
         "syn-dropdown__description",

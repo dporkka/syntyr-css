@@ -652,6 +652,16 @@
       "description": "Dropdown presentation in the components/overlays.css module; use semantic HTML and consult its component example."
     },
     {
+      "name": "syn-dropdown--align-end",
+      "module": "components/overlays.css",
+      "description": "Logical inline-end corner or anchor alignment; supports RTL and native fallback."
+    },
+    {
+      "name": "syn-dropdown--align-start",
+      "module": "components/overlays.css",
+      "description": "Logical inline-start corner or anchor alignment; supports RTL and native fallback."
+    },
+    {
       "name": "syn-dropdown--comfortable",
       "module": "components/overlays.css",
       "description": "Taller action panel items without changing their native semantics."

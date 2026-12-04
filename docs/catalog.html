@@ -38,7 +38,7 @@
   </header>
   <main class="syn-shell catalog-layout">
     <aside class="catalog-sidebar" aria-labelledby="catalog-index-heading">
-      <p class="syn-heading catalog-index-heading" id="catalog-index-heading">Components <span class="syn-badge">64</span></p>
+      <p class="syn-heading catalog-index-heading" id="catalog-index-heading">Components <span class="syn-badge">65</span></p>
       <nav id="catalog-index" aria-label="Component anchor navigation">
         <ol class="catalog-index-list">
           <li><a class="catalog-index-link" href="#catalog-viz-bars-title">Accessible data bars</a></li>
@@ -78,6 +78,7 @@
           <li><a class="catalog-index-link" href="#catalog-interaction-card-4">Meter and output</a></li>
           <li><a class="catalog-index-link" href="#catalog-date-range-title">Native date range</a></li>
           <li><a class="catalog-index-link" href="#catalog-disclosures-title">Native disclosure</a></li>
+          <li><a class="catalog-index-link" href="#catalog-dropdown-variants-title">Native dropdown variants</a></li>
           <li><a class="catalog-index-link" href="#catalog-native-popover-title">Native popover</a></li>
           <li><a class="catalog-index-link" href="#catalog-native-controls-title">Native range, file and color</a></li>
           <li><a class="catalog-index-link" href="#catalog-switch-title">Native switch</a></li>
@@ -108,7 +109,7 @@
         </ol>
       </nav>
       <details class="catalog-mobile-index">
-        <summary>Browse 64 components <span>Jump to component</span></summary>
+        <summary>Browse 65 components <span>Jump to component</span></summary>
         <nav aria-label="Mobile component navigation">
         <ol class="catalog-mobile-index-list">
           <li><a class="catalog-mobile-index-link" href="#catalog-viz-bars-title">Accessible data bars</a></li>
@@ -148,6 +149,7 @@
           <li><a class="catalog-mobile-index-link" href="#catalog-interaction-card-4">Meter and output</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-date-range-title">Native date range</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-disclosures-title">Native disclosure</a></li>
+          <li><a class="catalog-mobile-index-link" href="#catalog-dropdown-variants-title">Native dropdown variants</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-native-popover-title">Native popover</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-native-controls-title">Native range, file and color</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-switch-title">Native switch</a></li>
@@ -361,7 +363,7 @@
         </div>
       </div>
       <p class="syn-caption">For editors and page builders, use the <a href="../metadata/component-gallery.v1.json">generated component and example JSON</a>. It includes curated use cases, required CSS modules and per-example native feature requirements with documented fallbacks, supporting static editors and AI-assisted component discovery. It describes an unreleased source candidate, not a browser-support certification.</p>
-      <p id="catalog-results" class="syn-caption" role="status" aria-live="polite">64 examples available.</p>
+      <p id="catalog-results" class="syn-caption" role="status" aria-live="polite">65 examples available.</p>
       <p id="catalog-feedback" class="syn-caption" role="status" aria-live="polite" aria-atomic="true"></p>
       <p id="catalog-empty" class="syn-alert" hidden>No components match your search. Try a different term.</p>
       <div id="catalog-items" class="catalog-grid">
@@ -1826,6 +1828,61 @@
             <a class="syn-button catalog-live" href="#catalog-native-popover-title-preview">Live View</a>
             <button type="button" class="syn-button catalog-copy" hidden data-catalog-copy>Copy HTML</button>
             <a class="syn-button catalog-edit" href="playground.html#component=catalog-native-popover-title">Edit in playground</a>
+          </div>
+        </article>
+        <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="interactive" data-catalog-keywords="dropdown workspace account compact wide comfortable logical alignment rtl native" aria-labelledby="catalog-dropdown-variants-title" data-catalog-use-cases="navigation saas-dashboard">
+          <div class="catalog-card-top">
+            <h2 class="syn-heading" id="catalog-dropdown-variants-title">Native dropdown variants</h2>
+            <span class="syn-badge">syntyr.core.css</span>
+            <span class="catalog-release-label" title="Unreleased alpha.5 source preview">alpha.5 preview</span>
+          </div>
+          <p class="syn-muted">Compact and wide action panels with logical alignment and comfortable targets.</p>
+          <p class="syn-caption catalog-feature-note"><strong>Browser note:</strong> Native popovers require browser support. Use the ordinary fallback link for essential information. <a href="#catalog-browser-support">Compatibility and fallbacks</a>.</p>
+          <span class="catalog-preview-anchor" id="catalog-dropdown-variants-title-preview" aria-hidden="true"></span>
+          <div class="catalog-preview">
+<div class="syn-stack">
+  <button type="button" class="syn-button" popovertarget="catalog-workspace-menu">Workspace</button>
+  <div id="catalog-workspace-menu" popover class="syn-popover syn-dropdown syn-dropdown--wide syn-dropdown--comfortable syn-dropdown--align-start">
+    <p class="syn-dropdown__group-label">Workspace</p>
+    <a class="syn-dropdown__item" href="../examples/dropdowns.html">
+      <span class="syn-dropdown__icon" aria-hidden="true">W</span>
+      <span class="syn-dropdown__content">Browse workspace example<span class="syn-dropdown__description">Native links and actions</span></span>
+    </a>
+    <button type="button" class="syn-dropdown__item" popovertarget="catalog-workspace-menu" popovertargetaction="hide">Close</button>
+  </div>
+  <button type="button" class="syn-button" popovertarget="catalog-compact-menu">Account actions</button>
+  <div id="catalog-compact-menu" popover class="syn-popover syn-dropdown syn-dropdown--compact syn-dropdown--align-end">
+    <a class="syn-dropdown__item" href="../examples/dropdowns.html">Account example</a>
+    <button type="button" class="syn-dropdown__item" popovertarget="catalog-compact-menu" popovertargetaction="hide">Close</button>
+  </div>
+  <a href="../examples/dropdowns.html">Native navigation example and fallback</a>
+</div>
+          </div>
+          <details class="catalog-code-details">
+            <summary>View HTML source and copy a full page</summary>
+            <pre class="catalog-source"><code>&lt;div class=&quot;syn-stack&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;syn-button&quot; popovertarget=&quot;catalog-workspace-menu&quot;&gt;Workspace&lt;/button&gt;
+  &lt;div id=&quot;catalog-workspace-menu&quot; popover class=&quot;syn-popover syn-dropdown syn-dropdown--wide syn-dropdown--comfortable syn-dropdown--align-start&quot;&gt;
+    &lt;p class=&quot;syn-dropdown__group-label&quot;&gt;Workspace&lt;/p&gt;
+    &lt;a class=&quot;syn-dropdown__item&quot; href=&quot;../examples/dropdowns.html&quot;&gt;
+      &lt;span class=&quot;syn-dropdown__icon&quot; aria-hidden=&quot;true&quot;&gt;W&lt;/span&gt;
+      &lt;span class=&quot;syn-dropdown__content&quot;&gt;Browse workspace example&lt;span class=&quot;syn-dropdown__description&quot;&gt;Native links and actions&lt;/span&gt;&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;button type=&quot;button&quot; class=&quot;syn-dropdown__item&quot; popovertarget=&quot;catalog-workspace-menu&quot; popovertargetaction=&quot;hide&quot;&gt;Close&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;syn-button&quot; popovertarget=&quot;catalog-compact-menu&quot;&gt;Account actions&lt;/button&gt;
+  &lt;div id=&quot;catalog-compact-menu&quot; popover class=&quot;syn-popover syn-dropdown syn-dropdown--compact syn-dropdown--align-end&quot;&gt;
+    &lt;a class=&quot;syn-dropdown__item&quot; href=&quot;../examples/dropdowns.html&quot;&gt;Account example&lt;/a&gt;
+    &lt;button type=&quot;button&quot; class=&quot;syn-dropdown__item&quot; popovertarget=&quot;catalog-compact-menu&quot; popovertargetaction=&quot;hide&quot;&gt;Close&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;a href=&quot;../examples/dropdowns.html&quot;&gt;Native navigation example and fallback&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+            <button type="button" class="syn-button catalog-copy-page" hidden data-catalog-copy-page>Copy full page</button>
+          </details>
+          <div class="catalog-actions">
+            <a class="syn-button catalog-live" href="#catalog-dropdown-variants-title-preview">Live View</a>
+            <button type="button" class="syn-button catalog-copy" hidden data-catalog-copy>Copy HTML</button>
+            <a class="syn-button catalog-edit" href="playground.html#component=catalog-dropdown-variants-title">Edit in playground</a>
           </div>
         </article>
         <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="forms" data-catalog-keywords="form composition prefix addon connected input" aria-labelledby="catalog-input-group-title" data-catalog-use-cases="forms-workflow">

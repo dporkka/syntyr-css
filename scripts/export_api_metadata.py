@@ -114,6 +114,8 @@ CLASS_DOCS.update({
     "syn-bottom-sheet": "Optional bottom-aligned native dialog recipe with viewport-bounded scrolling; host owns opening.",
     "syn-dropdown--compact": "Narrow native action panel variant with the same touch-target height.",
     "syn-dropdown--wide": "Wide native action panel variant bounded by viewport size.",
+    "syn-dropdown--align-start": "Logical inline-start corner or anchor alignment; supports RTL and native fallback.",
+    "syn-dropdown--align-end": "Logical inline-end corner or anchor alignment; supports RTL and native fallback.",
     "syn-dropdown--comfortable": "Taller action panel items without changing their native semantics.",
     "syn-dropdown__icon": "Non-shrinking leading icon slot; decorative icons should be hidden from assistive technology.",
     "syn-dropdown__content": "Flexible wrapping text slot for a dropdown label and description.",
