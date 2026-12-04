@@ -134,7 +134,7 @@ test('observer fallback avoids hiding content when JS features or motion are una
 
 test('package subpath exposes only the optional native animation module', async () => {
   const api = await import('@syntyr/css/animate');
-  assert.deepEqual(Object.keys(api).sort(), ['animate', 'observeReveals', 'stagger']);
+  assert.deepEqual(Object.keys(api).sort(), ['animate', 'observeReveals', 'observeScrollCue', 'stagger']);
 });
 
 
@@ -304,4 +304,34 @@ test('invalid speed and rotation are rejected with clear type errors', () => {
 test('invalid CSS speed tokens fall back to normal playback', () => {
   const { element } = target({ '--syn-animation-speed': 'untrusted-token' });
   assert.equal(animate(element, 'rotate').playbackRate, 1);
+});
+
+test('directional fades and slide exits preserve travel direction and page aliases', () => {
+  const {element,calls}=target();
+  animate(element,'fade-in-right',{distance:'12px'});
+  assert.deepEqual(calls[0].frames,[{opacity:0,translate:'calc(-1 * 12px) 0'},{opacity:1,translate:'0 0'}]);
+  animate(element,'fade-out-up',{distance:'12px'});
+  assert.deepEqual(calls[1].frames,[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 calc(-1 * 12px)'}]);
+  animate(element,'slide-out-left',{distance:'12px'});
+  assert.deepEqual(calls[2].frames,[{opacity:1,translate:'0 0'},{opacity:0,translate:'calc(-1 * 12px) 0'}]);
+  animate(element,'page-fade-in');
+  animate(element,'page-fade-out');
+  assert.deepEqual(calls[3].frames,[{opacity:0},{opacity:1}]);
+  assert.deepEqual(calls[4].frames,[{opacity:1},{opacity:0}]);
+});
+
+test('scroll cue reports actual remaining overflow and cleans up its listener', async () => {
+  const {observeScrollCue}=await import('../src/animate.mjs');
+  const wrapper={dataset:{}};
+  let listener;
+  const scroller={scrollWidth:400,clientWidth:200,scrollLeft:0,addEventListener(name,fn){assert.equal(name,'scroll');listener=fn;},removeEventListener(name,fn){assert.equal(fn,listener);listener=null;}};
+  const cue=observeScrollCue(wrapper,scroller,{axis:'horizontal'});
+  assert.equal(wrapper.dataset.synScrollCue,'more');
+  scroller.scrollLeft=-200;listener();
+  assert.equal(wrapper.dataset.synScrollCue,'end');
+  scroller.scrollWidth=200;scroller.scrollLeft=0;cue.refresh();
+  assert.equal(wrapper.dataset.synScrollCue,'end');
+  cue.disconnect();
+  assert.equal(listener,null);
+  assert.equal(wrapper.dataset.synScrollCue,undefined);
 });

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="7fb7c82dfb17ffb1a6423f6905f9c6d8820c26f26b592c442b43d52289c850e3">
+  <meta name="syntyr-source-sha256" content="587a768a90e33a5fefba453b312caafb3f6b30d4850afe77d8898fd33e501f24">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -919,6 +919,61 @@ visible. Scroll-linked animations are excluded from automatic suspension.
 Manual pause/resume is available for layers as well as the single preview.
 The offscreen observer is editor-only: standalone embeds remain CSS-only
 and do not carry an offscreen runtime controller.</p>
+<h2 id="directional-fades-page-motion-and-scroll-affordances">Directional fades, page motion and scroll affordances</h2>
+<p>The source candidate adds eight directional fades: fade-in-up, fade-in-down,
+fade-in-left, fade-in-right, fade-out-up, fade-out-down, fade-out-left and
+fade-out-right. Directions describe travel (fade-in-right enters from the left).
+Existing slide-up, slide-down, slide-left and slide-right retain their
+opacity-plus-translation behavior. Use slide-out-up, slide-out-down,
+slide-out-left and slide-out-right for exits. All directional presets work
+with the CSS module and the optional typed WAAPI helper.</p>
+<pre tabindex="0"><code>&lt;main class=&quot;syn-root&quot; data-syn-animate=&quot;page-fade-in&quot;
+      style=&quot;--syn-animation-duration: 240ms&quot;&gt;
+  &lt;article data-syn-animate=&quot;fade-in-up&quot;&gt;Content&lt;/article&gt;
+&lt;/main&gt;
+</code></pre>
+<p>Page-fade-in and page-fade-out animate an opted-in page region, not browser
+navigation itself. For an application-owned exit, call
+animate(region, 'page-fade-out', { duration: 180 }) and await the returned
+animation's finished promise before removing the outgoing region. Handle
+cancellation and a null return (including reduced motion) by continuing
+navigation. Do not delay normal links or permanently hide focusable content.
+CSS and WAAPI release animation properties at completion.</p>
+<p>For a decorative bottom box-shadow pulse, select shadow-bottom-pulse in the
+editor. For search filters, sliding rails and scrollable results, prefer a
+state-driven cue: it fades out at the end and does not falsely indicate more
+content when everything fits.</p>
+<pre tabindex="0"><code>&lt;div class=&quot;syn-root&quot; id=&quot;cue&quot; data-syn-scroll-cue=&quot;end&quot;&gt;
+  &lt;div id=&quot;rail&quot; tabindex=&quot;0&quot; aria-label=&quot;Search filters&quot; role=&quot;region&quot;
+       style=&quot;overflow-x:auto&quot;&gt;
+    &lt;div id=&quot;filters&quot; style=&quot;display:flex;width:max-content;gap:1rem&quot;&gt;
+      &lt;button type=&quot;button&quot;&gt;Available&lt;/button&gt;
+      &lt;button type=&quot;button&quot;&gt;Nearby&lt;/button&gt;
+      &lt;button type=&quot;button&quot;&gt;Price range&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+import { observeScrollCue } from '@syntyr/css/animate';
+const cue = observeScrollCue(document.querySelector('#cue'),
+  document.querySelector('#rail'), {
+    axis: 'horizontal', content: document.querySelector('#filters')
+  });
+// Call cue.refresh() after content changes not captured by resizing.
+// Call cue.disconnect() when unmounting.
+</code></pre>
+<p>For vertical content use the default axis. The wrapper is distinct from the
+scroller, so the shadow is stationary and pointer-transparent. The cue remains
+static under reduced motion. Host applications can also set
+data-syn-scroll-cue=&quot;more&quot; or &quot;end&quot; directly without JavaScript from Syntyr.
+Customize with --syn-scroll-shadow-color.</p>
+<p>The <a href="../examples/animation-editor.html">animation editor</a> has searchable
+preset groups; search for fade, slide, page, PCB, scroll shadow, slider, or
+circuit trace. Additional normalized SVG circuit signals include
+electron-burst, electron-dual, electron-dotted and electron-comet,
+with PCB routing, ring bus, fan-out and serpentine layouts. Export standalone
+HTML/CSS, SVG (for trace presets), JSX, or Syntyr markup. The static circuit
+track remains visible with reduced motion and the signal is opt-in.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -948,6 +1003,7 @@ and do not carry an offscreen runtime controller.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#background-masks-and-composition-gallery">Background masks and composition gallery</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#visual-polyline-editing-and-connected-propagation">Visual polyline editing and connected propagation</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#preview-performance">Preview performance</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#directional-fades-page-motion-and-scroll-affordances">Directional fades, page motion and scroll affordances</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -978,6 +1034,7 @@ and do not carry an offscreen runtime controller.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#background-masks-and-composition-gallery">Background masks and composition gallery</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#visual-polyline-editing-and-connected-propagation">Visual polyline editing and connected propagation</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#preview-performance">Preview performance</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#directional-fades-page-motion-and-scroll-affordances">Directional fades, page motion and scroll affordances</a>
             </nav>
           </details>
         </aside>
