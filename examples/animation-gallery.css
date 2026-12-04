@@ -13,3 +13,5 @@
 #loading-cards .loading-markup .syn-table { inline-size:100%;table-layout:fixed; }
 #loading-cards .loading-markup .syn-cluster > .syn-stack { flex:1;min-inline-size:0; }
 #loading-cards .loading-markup .syn-stats { grid-template-columns:minmax(0,1fr); }
+#loading-export-source { display:block;inline-size:100%;min-block-size:8rem;box-sizing:border-box; }
+#loading-transition-region { min-block-size:6rem; }

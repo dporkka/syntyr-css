@@ -1022,7 +1022,7 @@ and remove the animation classes when work ends.
 ### Extended loading catalog
 
 The [loading catalog](../examples/animation-gallery.html#loading-catalog)
-contains 18 copyable examples, including orbital, dual-ring, ripple,
+contains 23 copyable examples, including orbital, dual-ring, ripple,
 hourglass and indeterminate linear progress indicators. Use the
 `syn-loader--orbital`, `syn-loader--dual-ring`, `syn-loader--ripple`,
 `syn-loader--hourglass` and `syn-loader--progress` classes with
@@ -1036,3 +1036,33 @@ For HTMX, keep request-state styling in the optional HTMX adapter.
 Place a decorative `syn-loader` inside `syn-htmx-indicator` and use
 `hx-indicator` to identify the request indicator; keep accessible status
 announcements and `aria-busy` lifecycle owned by your application.
+
+### Advanced loading customization and state transitions
+
+The loading catalog also supports theme-accent or custom hex colors, bounded
+easing choices, and ring/SVG stroke thickness. Use
+`--syn-loader-easing`, `--syn-loader-stroke` (a numeric multiplier),
+and `--syn-skeleton-easing` for CSS variants. SVG stroke thickness is an
+SVG attribute; the hourglass intentionally keeps stepped motion. Custom
+skeleton colors affect the shimmer highlight, not the static placeholder.
+The catalog provides product, CRM-record and map-result placeholders, plus
+AI thinking and generating-response status patterns. These are indicators
+only; applications own the actual generation lifecycle. For streaming
+responses, announce generation start/end separately from token updates;
+do not announce each token through a live status region.
+
+For skeleton-to-content transitions, remove the decorative skeleton after
+the actual result arrives, clear `aria-busy`, and insert content with
+`data-syn-animate="fade-in"` when desired. Keep status outside the busy
+region, preserve layout geometry, and never animate or hide an error
+instead of presenting it. The gallery has an explicit local transition demo
+that uses the existing fade-in primitive and reduced-motion policy.
+
+Copy visible snippets for a batch of examples, or copy the original MIT
+SVG symbol sprite. The sprite contains arc, refresh and radial-tick
+symbols (IDs `syn-loading-arc`, `syn-loading-refresh` and
+`syn-loading-ticks`). Save it as an SVG file and use a same-origin
+`<use href="loading.svg#syn-loading-arc">` inside an accessible
+decorative SVG; apply the existing `syn-loader syn-loader--icon` classes
+to animate it. Copying a batch does not start all animations or imply
+that all snippets should be inserted in a single live region.

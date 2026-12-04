@@ -67,7 +67,7 @@
       </section>
       <section class="syn-stack" id="loading-catalog" aria-labelledby="loading-catalog-title">
         <h2 class="syn-heading" id="loading-catalog-title">Loading catalog and skeleton kits</h2>
-        <p>MIT HTML patterns for the core and motion stylesheets. Open a preview to play it; close to stop. Customize size and speed before copying markup.</p>
+        <p>MIT HTML patterns for the core and motion stylesheets. Open a preview to play it; close to stop. Customize size, speed, color, easing and stroke before copying markup.</p>
         <div id="loading-controls" class="syn-stack" hidden>
           <label for="loading-search">Find loaders and skeletons</label>
           <input id="loading-search" class="syn-input" type="search" placeholder="Spinner, table, search results…">
@@ -77,6 +77,20 @@
           <select id="loading-size" class="syn-select"><option value="">Default</option><option value="1em">Small</option><option value="2em">Large</option></select>
           <label for="loading-speed">Animation speed</label>
           <select id="loading-speed" class="syn-select"><option value="">Default</option><option value=".8s">Fast</option><option value="2.5s">Slow</option></select>
+          <label for="loading-color">Indicator color / shimmer highlight</label>
+          <select id="loading-color" class="syn-select"><option value="">Theme default</option><option value="var(--syn-accent)">Theme accent</option><option value="custom">Custom color</option></select>
+          <label for="loading-custom-color">Custom color</label>
+          <input id="loading-custom-color" type="color" value="#2563eb" disabled>
+          <label for="loading-easing">Easing (hourglass stays stepped)</label>
+          <select id="loading-easing" class="syn-select"><option value="">Default</option><option value="linear">Linear</option><option value="ease-in-out">Ease in/out</option><option value="ease-out">Ease out</option></select>
+          <label for="loading-stroke">Ring and SVG stroke</label>
+          <select id="loading-stroke" class="syn-select"><option value="">Default</option><option value="0.75">Thin</option><option value="1.5">Bold</option></select>
+          <div class="syn-cluster">
+            <button id="loading-copy-visible" class="syn-button" type="button">Copy visible snippets</button>
+            <button id="loading-copy-sprite" class="syn-button" type="button">Copy SVG sprite</button>
+          </div>
+          <details id="loading-export-fallback"><summary>Bulk export source</summary><label for="loading-export-source">Export text</label><textarea id="loading-export-source" readonly></textarea></details>
+          <p id="loading-export-status" role="status"></p>
           <p id="loading-count" role="status"></p>
         </div>
         <div class="motion-gallery-grid" id="loading-cards">
@@ -206,7 +220,52 @@
             <button class="syn-button loading-copy" type="button" hidden aria-label="Copy Search results skeleton HTML">Copy HTML</button>
             <p class="syn-caption loading-copy-status" role="status"></p>
           </article>
+          <article class="syn-panel syn-stack" id="loading-product" data-loading-id="product" data-loading-kind="kit" data-loading-keywords="ecommerce catalog image price inventory">
+            <h3 class="syn-heading">Product listing skeleton</h3>
+            <details class="loading-preview"><summary>Preview Product listing skeleton</summary><div class="loading-markup"><p role="status">Loading products…</p><section aria-busy="true" aria-label="Products"><div class="syn-stack" aria-hidden="true"><div class="syn-panel syn-stack"><span class="syn-skeleton syn-skeleton--shimmer syn-skeleton--media"></span><span class="syn-skeleton syn-skeleton--shimmer"></span><span class="syn-skeleton syn-skeleton--shimmer syn-skeleton--short"></span></div><div class="syn-panel syn-stack"><span class="syn-skeleton syn-skeleton--shimmer syn-skeleton--media"></span><span class="syn-skeleton syn-skeleton--shimmer"></span><span class="syn-skeleton syn-skeleton--shimmer syn-skeleton--short"></span></div></div></section></div></details>
+            <details class="loading-source"><summary>HTML source</summary><pre><code>&lt;p role=&quot;status&quot;&gt;Loading products…&lt;/p&gt;&lt;section aria-busy=&quot;true&quot; aria-label=&quot;Products&quot;&gt;&lt;div class=&quot;syn-stack&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;syn-panel syn-stack&quot;&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer syn-skeleton--media&quot;&gt;&lt;/span&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer&quot;&gt;&lt;/span&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer syn-skeleton--short&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;syn-panel syn-stack&quot;&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer syn-skeleton--media&quot;&gt;&lt;/span&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer&quot;&gt;&lt;/span&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer syn-skeleton--short&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;</code></pre></details>
+            <button class="syn-button loading-copy" type="button" hidden aria-label="Copy Product listing skeleton HTML">Copy HTML</button>
+            <p class="syn-caption loading-copy-status" role="status"></p>
+          </article>
+          <article class="syn-panel syn-stack" id="loading-crm" data-loading-id="crm" data-loading-kind="kit" data-loading-keywords="account customer pipeline contact detail">
+            <h3 class="syn-heading">CRM record skeleton</h3>
+            <details class="loading-preview"><summary>Preview CRM record skeleton</summary><div class="loading-markup"><p role="status">Loading crm record…</p><section aria-busy="true" aria-label="CRM record"><div class="syn-stack" aria-hidden="true"><div class="syn-panel syn-stack"><div class="syn-cluster"><span class="syn-skeleton syn-skeleton--pulse syn-skeleton--avatar"></span><div class="syn-stack"><span class="syn-skeleton syn-skeleton--shimmer"></span><span class="syn-skeleton syn-skeleton--shimmer syn-skeleton--short"></span></div></div></div><div class="syn-panel syn-stack"><span class="syn-skeleton syn-skeleton--shimmer"></span><span class="syn-skeleton syn-skeleton--shimmer syn-skeleton--short"></span><span class="syn-skeleton syn-skeleton--shimmer"></span><span class="syn-skeleton syn-skeleton--shimmer syn-skeleton--short"></span><span class="syn-skeleton syn-skeleton--shimmer"></span><span class="syn-skeleton syn-skeleton--shimmer syn-skeleton--short"></span></div></div></section></div></details>
+            <details class="loading-source"><summary>HTML source</summary><pre><code>&lt;p role=&quot;status&quot;&gt;Loading crm record…&lt;/p&gt;&lt;section aria-busy=&quot;true&quot; aria-label=&quot;CRM record&quot;&gt;&lt;div class=&quot;syn-stack&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;syn-panel syn-stack&quot;&gt;&lt;div class=&quot;syn-cluster&quot;&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--pulse syn-skeleton--avatar&quot;&gt;&lt;/span&gt;&lt;div class=&quot;syn-stack&quot;&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer&quot;&gt;&lt;/span&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer syn-skeleton--short&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;syn-panel syn-stack&quot;&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer&quot;&gt;&lt;/span&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer syn-skeleton--short&quot;&gt;&lt;/span&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer&quot;&gt;&lt;/span&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer syn-skeleton--short&quot;&gt;&lt;/span&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer&quot;&gt;&lt;/span&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer syn-skeleton--short&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;</code></pre></details>
+            <button class="syn-button loading-copy" type="button" hidden aria-label="Copy CRM record skeleton HTML">Copy HTML</button>
+            <p class="syn-caption loading-copy-status" role="status"></p>
+          </article>
+          <article class="syn-panel syn-stack" id="loading-map" data-loading-id="map" data-loading-kind="kit" data-loading-keywords="map geographic location geospatial inventory">
+            <h3 class="syn-heading">Map and inventory skeleton</h3>
+            <details class="loading-preview"><summary>Preview Map and inventory skeleton</summary><div class="loading-markup"><p role="status">Loading map results…</p><section aria-busy="true" aria-label="Map results"><div class="syn-stack" aria-hidden="true"><span class="syn-skeleton syn-skeleton--shimmer syn-skeleton--media"></span><div class="syn-panel syn-stack"><span class="syn-skeleton syn-skeleton--shimmer"></span><span class="syn-skeleton syn-skeleton--shimmer syn-skeleton--short"></span></div><div class="syn-panel syn-stack"><span class="syn-skeleton syn-skeleton--shimmer"></span><span class="syn-skeleton syn-skeleton--shimmer syn-skeleton--short"></span></div></div></section></div></details>
+            <details class="loading-source"><summary>HTML source</summary><pre><code>&lt;p role=&quot;status&quot;&gt;Loading map results…&lt;/p&gt;&lt;section aria-busy=&quot;true&quot; aria-label=&quot;Map results&quot;&gt;&lt;div class=&quot;syn-stack&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer syn-skeleton--media&quot;&gt;&lt;/span&gt;&lt;div class=&quot;syn-panel syn-stack&quot;&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer&quot;&gt;&lt;/span&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer syn-skeleton--short&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;syn-panel syn-stack&quot;&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer&quot;&gt;&lt;/span&gt;&lt;span class=&quot;syn-skeleton syn-skeleton--shimmer syn-skeleton--short&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;</code></pre></details>
+            <button class="syn-button loading-copy" type="button" hidden aria-label="Copy Map and inventory skeleton HTML">Copy HTML</button>
+            <p class="syn-caption loading-copy-status" role="status"></p>
+          </article>
+          <article class="syn-panel syn-stack" id="loading-ai-thinking" data-loading-id="ai-thinking" data-loading-kind="indicator" data-loading-keywords="assistant chat ai thinking waiting">
+            <h3 class="syn-heading">AI thinking indicator</h3>
+            <details class="loading-preview"><summary>Preview AI thinking indicator</summary><div class="loading-markup"><p role="status"><span class="syn-loader syn-loader--dots" aria-hidden="true"><span></span><span></span><span></span></span> Preparing a response…</p></div></details>
+            <details class="loading-source"><summary>HTML source</summary><pre><code>&lt;p role=&quot;status&quot;&gt;&lt;span class=&quot;syn-loader syn-loader--dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; Preparing a response…&lt;/p&gt;</code></pre></details>
+            <button class="syn-button loading-copy" type="button" hidden aria-label="Copy AI thinking indicator HTML">Copy HTML</button>
+            <p class="syn-caption loading-copy-status" role="status"></p>
+          </article>
+          <article class="syn-panel syn-stack" id="loading-ai-streaming" data-loading-id="ai-streaming" data-loading-kind="indicator" data-loading-keywords="assistant chat ai generation streaming">
+            <h3 class="syn-heading">AI streaming indicator</h3>
+            <details class="loading-preview"><summary>Preview AI streaming indicator</summary><div class="loading-markup"><p role="status"><span class="syn-loader syn-loader--bars" aria-hidden="true"><span></span><span></span><span></span></span> Generating a response…</p></div></details>
+            <details class="loading-source"><summary>HTML source</summary><pre><code>&lt;p role=&quot;status&quot;&gt;&lt;span class=&quot;syn-loader syn-loader--bars&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt; Generating a response…&lt;/p&gt;</code></pre></details>
+            <button class="syn-button loading-copy" type="button" hidden aria-label="Copy AI streaming indicator HTML">Copy HTML</button>
+            <p class="syn-caption loading-copy-status" role="status"></p>
+          </article>
         </div>
+        <section id="loading-transition-demo" class="syn-panel syn-stack" aria-labelledby="loading-transition-title" hidden>
+          <h3 id="loading-transition-title" class="syn-heading">Skeleton-to-content transition</h3>
+          <p>Demo only. Your application controls real request completion and errors.</p>
+          <p id="loading-transition-status" role="status">Record ready.</p>
+          <section id="loading-transition-region" aria-label="Example record" aria-busy="false">
+            <div id="loading-transition-placeholder" class="syn-stack" aria-hidden="true" hidden><span class="syn-skeleton syn-skeleton--shimmer"></span><span class="syn-skeleton syn-skeleton--short syn-skeleton--pulse"></span></div>
+            <div id="loading-transition-content" class="syn-stack"><strong>Example record</strong><p>Content is ready.</p></div>
+          </section>
+          <button type="button" id="loading-transition-toggle" class="syn-button">Show loading state</button>
+        </section>
       </section>
       <section id="gallery" class="syn-stack" hidden aria-labelledby="gallery-title">
         <h2 class="syn-heading" id="gallery-title">All presets</h2>
