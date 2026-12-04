@@ -16,6 +16,7 @@
       <a class="syn-logo" href="../index.html">SYNTYR</a>
       <nav class="syn-nav" aria-label="Animation navigation">
         <a href="animation.html">Animation examples</a>
+        <a href="animation-gallery.html">Animation gallery</a>
         <a href="../docs/animation.html">Animation guide</a>
       </nav>
     </header>
@@ -30,7 +31,9 @@
       <div id="editor" hidden class="animation-workspace">
         <form class="syn-panel syn-stack animation-controls" id="settings">
           <h2 class="syn-heading">Animation settings</h2>
-          <label>Preset<select name="preset" class="syn-select"></select></label>
+          <label>Find animations<input id="preset-search" type="search" placeholder="Fade, page, PCB, scroll shadow…" aria-controls="preset-options"></label>
+          <p id="preset-results" class="syn-caption" role="status"></p>
+          <label>Preset<select id="preset-options" name="preset" class="syn-select"></select></label>
           <div class="animation-fields">
             <label>Duration (ms)<input name="duration" type="number" min="50" max="10000" step="50" value="800"></label>
             <label>Delay (ms)<input name="delay" type="number" min="0" max="5000" step="50" value="0"></label>
@@ -47,7 +50,7 @@
           </fieldset>
           <fieldset id="stroke-options" hidden class="animation-fields">
             <legend>SVG stroke and circuit geometry</legend>
-            <label class="animation-wide">Trace layout<select id="layout"><option value="">Choose a layout…</option><option value="chip">Chip traces</option><option value="bus">Parallel bus</option><option value="branch">Branching circuit</option><option value="mesh">Network mesh</option><option value="grid-square">Square grid</option><option value="grid-columns">Column grid</option><option value="grid-crosshatch">Crosshatch grid</option><option value="grid-asymmetric">Asymmetric grid</option><option value="grid-broken">Broken segments</option><option value="grid-offset">Offset junctions</option><option value="grid-maze">Maze traces</option><option value="grid-diagonal">Diagonal lattice</option><option value="grid-isometric">Isometric lattice</option><option value="grid-hex">Hexagonal network</option><option value="grid-dots">Dot matrix</option><option value="grid-voronoi">Voronoi cells</option><option value="grid-triangular">Triangular mesh</option><option value="grid-contour">Topographic contours</option><option value="grid-organic">Organic weave</option></select></label>
+            <label class="animation-wide">Trace layout<select id="layout"><option value="">Choose a layout…</option><option value="chip">Chip traces</option><option value="pcb">PCB routing</option><option value="ring-bus">Ring bus</option><option value="fanout">Signal fan-out</option><option value="serpentine">Serpentine routing</option><option value="bus">Parallel bus</option><option value="branch">Branching circuit</option><option value="mesh">Network mesh</option><option value="grid-square">Square grid</option><option value="grid-columns">Column grid</option><option value="grid-crosshatch">Crosshatch grid</option><option value="grid-asymmetric">Asymmetric grid</option><option value="grid-broken">Broken segments</option><option value="grid-offset">Offset junctions</option><option value="grid-maze">Maze traces</option><option value="grid-diagonal">Diagonal lattice</option><option value="grid-isometric">Isometric lattice</option><option value="grid-hex">Hexagonal network</option><option value="grid-dots">Dot matrix</option><option value="grid-voronoi">Voronoi cells</option><option value="grid-triangular">Triangular mesh</option><option value="grid-contour">Topographic contours</option><option value="grid-organic">Organic weave</option></select></label>
             <button class="syn-button animation-wide" id="grid-style" type="button" hidden>Apply minimalist grid defaults</button>
             <label>Stagger (ms)<input name="stagger" type="number" min="0" max="2000" step="25" value="0"></label>
             <label>Presentation<select name="presentation"><option value="inline">160px inline SVG</option><option value="responsive">Responsive SVG</option><option value="hero">Hero background</option><option value="card">Card background</option></select></label>
