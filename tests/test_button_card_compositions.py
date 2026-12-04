@@ -57,3 +57,19 @@ class ButtonCardCompositions(unittest.TestCase):
             self.assertIn(row["detail_href"].lstrip("/") + "index.html", site)
             for locale in ("", "pt-br/", "ar/"):
                 self.assertIn(ident.encode(), site[locale + "search/index.html"])
+
+    def test_optional_button_motion_and_bento_are_exportable(self):
+        examples = {x['id']: x for x in json.loads((ROOT / 'metadata/component-gallery.v1.json').read_text())['examples']}
+        motion = examples['catalog-button-motion-title']
+        self.assertEqual(motion['required_stylesheets'], ['syntyr.core.css', 'syntyr.motion.css'])
+        for cls in ('syn-button--shimmer', 'syn-button--ripple', 'syn-button--gradient-border', 'syn-button--arrow', 'syn-loader--ring'):
+            self.assertIn(cls, motion['classes'])
+            self.assertIn('.' + cls, (ROOT / 'dist/syntyr.motion.css').read_text())
+            self.assertNotIn('.' + cls, (ROOT / 'dist/syntyr.core.css').read_text())
+        self.assertIn('aria-busy="true"', motion['html'])
+        self.assertIn('disabled', motion['html'])
+        bento = examples['catalog-image-bento-title']
+        self.assertIn('syntyr.recipes.css', bento['required_stylesheets'])
+        self.assertIn('syn-bento-card--wide', bento['classes'])
+        self.assertIn('<img ', bento['html'])
+        self.assertIn('alt=""', bento['html'])

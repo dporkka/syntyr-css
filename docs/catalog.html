@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore 59 free HTML and CSS component patterns for SaaS dashboards and websites. Preview accessible native elements and copy framework-neutral markup.">
+  <meta name="description" content="Explore 61 free HTML and CSS component patterns for SaaS dashboards and websites. Preview accessible native elements and copy framework-neutral markup.">
   <title>Free HTML &amp; CSS Components for SaaS — Syntyr CSS</title>
   <link id="catalog-framework-stylesheet" rel="stylesheet" href="../dist/syntyr.all.css">
   <link rel="stylesheet" href="docs.css">
@@ -38,7 +38,7 @@
   </header>
   <main class="syn-shell catalog-layout">
     <aside class="catalog-sidebar" aria-labelledby="catalog-index-heading">
-      <p class="syn-heading catalog-index-heading" id="catalog-index-heading">Components <span class="syn-badge">59</span></p>
+      <p class="syn-heading catalog-index-heading" id="catalog-index-heading">Components <span class="syn-badge">61</span></p>
       <nav id="catalog-index" aria-label="Component anchor navigation">
         <ol class="catalog-index-list">
           <li><a class="catalog-index-link" href="#catalog-viz-bars-title">Accessible data bars</a></li>
@@ -80,6 +80,7 @@
           <li><a class="catalog-index-link" href="#catalog-native-popover-title">Native popover</a></li>
           <li><a class="catalog-index-link" href="#catalog-native-controls-title">Native range, file and color</a></li>
           <li><a class="catalog-index-link" href="#catalog-table-of-contents-title">On-page table of contents</a></li>
+          <li><a class="catalog-index-link" href="#catalog-button-motion-title">Optional button motion</a></li>
           <li><a class="catalog-index-link" href="#catalog-ordered-and-unordered-lists-title">Ordered and unordered lists</a></li>
           <li><a class="catalog-index-link" href="#catalog-pagination-title">Pagination navigation</a></li>
           <li><a class="catalog-index-link" href="#catalog-panels-title">Panels and token overrides</a></li>
@@ -87,6 +88,7 @@
           <li><a class="catalog-index-link" href="#catalog-primary-nav-title">Primary navigation</a></li>
           <li><a class="catalog-index-link" href="#catalog-progress-title">Progress indicator</a></li>
           <li><a class="catalog-index-link" href="#catalog-quotation-and-source-title">Quotation and source</a></li>
+          <li><a class="catalog-index-link" href="#catalog-image-bento-title">Responsive image bento cards</a></li>
           <li><a class="catalog-index-link" href="#catalog-responsive-image-with-caption-title">Responsive image with caption</a></li>
           <li><a class="catalog-index-link" href="#catalog-metrics-title">Responsive metrics</a></li>
           <li><a class="catalog-index-link" href="#catalog-revisions-title">Revisions and abbreviations</a></li>
@@ -103,7 +105,7 @@
         </ol>
       </nav>
       <details class="catalog-mobile-index">
-        <summary>Browse 59 components <span>Jump to component</span></summary>
+        <summary>Browse 61 components <span>Jump to component</span></summary>
         <nav aria-label="Mobile component navigation">
         <ol class="catalog-mobile-index-list">
           <li><a class="catalog-mobile-index-link" href="#catalog-viz-bars-title">Accessible data bars</a></li>
@@ -145,6 +147,7 @@
           <li><a class="catalog-mobile-index-link" href="#catalog-native-popover-title">Native popover</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-native-controls-title">Native range, file and color</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-table-of-contents-title">On-page table of contents</a></li>
+          <li><a class="catalog-mobile-index-link" href="#catalog-button-motion-title">Optional button motion</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-ordered-and-unordered-lists-title">Ordered and unordered lists</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-pagination-title">Pagination navigation</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-panels-title">Panels and token overrides</a></li>
@@ -152,6 +155,7 @@
           <li><a class="catalog-mobile-index-link" href="#catalog-primary-nav-title">Primary navigation</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-progress-title">Progress indicator</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-quotation-and-source-title">Quotation and source</a></li>
+          <li><a class="catalog-mobile-index-link" href="#catalog-image-bento-title">Responsive image bento cards</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-responsive-image-with-caption-title">Responsive image with caption</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-metrics-title">Responsive metrics</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-revisions-title">Revisions and abbreviations</a></li>
@@ -276,6 +280,7 @@
               <option value="syntyr.semantic.css">Requires Semantic CSS</option>
               <option value="syntyr.geometry.css">Requires Geometry CSS</option>
               <option value="syntyr.viz.css">Requires Visualization CSS</option>
+              <option value="syntyr.motion.css">Requires Motion CSS</option>
             </select>
           </div>
           <div>
@@ -323,10 +328,94 @@
         </div>
       </div>
       <p class="syn-caption">For editors and page builders, use the <a href="../metadata/component-gallery.v1.json">generated component and example JSON</a>. It includes curated use cases, required CSS modules and per-example native feature requirements with documented fallbacks, supporting static editors and AI-assisted component discovery. It describes an unreleased source candidate, not a browser-support certification.</p>
-      <p id="catalog-results" class="syn-caption" role="status" aria-live="polite">59 examples available.</p>
+      <p id="catalog-results" class="syn-caption" role="status" aria-live="polite">61 examples available.</p>
       <p id="catalog-feedback" class="syn-caption" role="status" aria-live="polite" aria-atomic="true"></p>
       <p id="catalog-empty" class="syn-alert" hidden>No components match your search. Try a different term.</p>
       <div id="catalog-items" class="catalog-grid">
+        <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="interactive" data-catalog-keywords="shimmer ripple gradient border sliding arrow busy spinner loading button" aria-labelledby="catalog-button-motion-title" data-catalog-use-cases="forms-workflow saas-dashboard marketing-site">
+          <div class="catalog-card-top">
+            <h2 class="syn-heading" id="catalog-button-motion-title">Optional button motion</h2>
+            <span class="syn-badge">syntyr.core.css + syntyr.motion.css</span>
+            <span class="catalog-release-label" title="Unreleased alpha.5 source preview">alpha.5 preview</span>
+          </div>
+          <p class="syn-muted">Opt-in motion styles preserve native button behavior. The busy example uses the existing ring loader; host code owns the request.</p>
+          <span class="catalog-preview-anchor" id="catalog-button-motion-title-preview" aria-hidden="true"></span>
+          <div class="catalog-preview">
+<div class="syn-stack">
+  <div class="syn-inline">
+    <button type="button" class="syn-button syn-button--primary syn-button--shimmer">Shimmer</button>
+    <button type="button" class="syn-button syn-button--ripple">Press effect</button>
+    <button type="button" class="syn-button syn-button--gradient-border">Gradient border</button>
+    <button type="button" class="syn-button syn-button--arrow">Continue <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="syn-inline">
+    <button type="button" class="syn-button syn-button--primary" aria-busy="true" disabled><span class="syn-loader syn-loader--ring" style="--syn-loader-size:1em" aria-hidden="true"></span>Saving…</button>
+    <span role="status">Request pending (example)</span>
+  </div>
+</div>
+          </div>
+          <details class="catalog-code-details">
+            <summary>View HTML source and copy a full page</summary>
+            <pre class="catalog-source"><code>&lt;div class=&quot;syn-stack&quot;&gt;
+  &lt;div class=&quot;syn-inline&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--primary syn-button--shimmer&quot;&gt;Shimmer&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--ripple&quot;&gt;Press effect&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--gradient-border&quot;&gt;Gradient border&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--arrow&quot;&gt;Continue &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;syn-inline&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--primary&quot; aria-busy=&quot;true&quot; disabled&gt;&lt;span class=&quot;syn-loader syn-loader--ring&quot; style=&quot;--syn-loader-size:1em&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Saving…&lt;/button&gt;
+    &lt;span role=&quot;status&quot;&gt;Request pending (example)&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <button type="button" class="syn-button catalog-copy-page" hidden data-catalog-copy-page>Copy full page</button>
+          </details>
+          <div class="catalog-actions">
+            <a class="syn-button catalog-live" href="#catalog-button-motion-title-preview">Live View</a>
+            <button type="button" class="syn-button catalog-copy" hidden data-catalog-copy>Copy HTML</button>
+            <a class="syn-button catalog-edit" href="playground.html#component=catalog-button-motion-title">Edit in playground</a>
+          </div>
+        </article>
+        <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="layout" data-catalog-keywords="bento image overlay portfolio responsive card feature" aria-labelledby="catalog-image-bento-title" data-catalog-use-cases="marketing-site saas-dashboard">
+          <div class="catalog-card-top">
+            <h2 class="syn-heading" id="catalog-image-bento-title">Responsive image bento cards</h2>
+            <span class="syn-badge">syntyr.recipes.css</span>
+            <span class="catalog-release-label" title="Unreleased alpha.5 source preview">alpha.5 preview</span>
+          </div>
+          <p class="syn-muted">A wide image card uses an opaque caption surface for legible text. Replace the included MIT gallery image with your own media when exporting.</p>
+          <span class="catalog-preview-anchor" id="catalog-image-bento-title-preview" aria-hidden="true"></span>
+          <div class="catalog-preview">
+<div class="syn-bento-grid">
+  <article class="syn-panel syn-bento-card--wide" style="display:grid;grid-template-columns:minmax(0,1fr);--syn-panel-padding:0;overflow:hidden">
+    <img src="../assets/gallery-architecture.svg" alt="" width="480" height="270" style="grid-area:1/1;width:100%;height:100%;min-height:12rem;object-fit:cover">
+    <div class="syn-stack" style="grid-area:1/1;align-self:end;z-index:1;padding:1rem;background:var(--syn-surface);color:var(--syn-text)">
+      <h3>Featured workspace</h3><p>Explore the layout and design.</p>
+      <button type="button" class="syn-button syn-button--outline">View project</button>
+    </div>
+  </article>
+  <article class="syn-panel syn-stack"><h3>Built for teams</h3><p>Flexible composition across different screen widths.</p></article>
+</div>
+          </div>
+          <details class="catalog-code-details">
+            <summary>View HTML source and copy a full page</summary>
+            <pre class="catalog-source"><code>&lt;div class=&quot;syn-bento-grid&quot;&gt;
+  &lt;article class=&quot;syn-panel syn-bento-card--wide&quot; style=&quot;display:grid;grid-template-columns:minmax(0,1fr);--syn-panel-padding:0;overflow:hidden&quot;&gt;
+    &lt;img src=&quot;../assets/gallery-architecture.svg&quot; alt=&quot;&quot; width=&quot;480&quot; height=&quot;270&quot; style=&quot;grid-area:1/1;width:100%;height:100%;min-height:12rem;object-fit:cover&quot;&gt;
+    &lt;div class=&quot;syn-stack&quot; style=&quot;grid-area:1/1;align-self:end;z-index:1;padding:1rem;background:var(--syn-surface);color:var(--syn-text)&quot;&gt;
+      &lt;h3&gt;Featured workspace&lt;/h3&gt;&lt;p&gt;Explore the layout and design.&lt;/p&gt;
+      &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--outline&quot;&gt;View project&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  &lt;article class=&quot;syn-panel syn-stack&quot;&gt;&lt;h3&gt;Built for teams&lt;/h3&gt;&lt;p&gt;Flexible composition across different screen widths.&lt;/p&gt;&lt;/article&gt;
+&lt;/div&gt;</code></pre>
+            <button type="button" class="syn-button catalog-copy-page" hidden data-catalog-copy-page>Copy full page</button>
+          </details>
+          <div class="catalog-actions">
+            <a class="syn-button catalog-live" href="#catalog-image-bento-title-preview">Live View</a>
+            <button type="button" class="syn-button catalog-copy" hidden data-catalog-copy>Copy HTML</button>
+            <a class="syn-button catalog-edit" href="playground.html#component=catalog-image-bento-title">Edit in playground</a>
+          </div>
+        </article>
         <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="data" data-catalog-keywords="integration notification profile inventory cards status avatar" aria-labelledby="catalog-business-cards-title" data-catalog-use-cases="saas-dashboard">
           <div class="catalog-card-top">
             <h2 class="syn-heading" id="catalog-business-cards-title">Business cards</h2>
