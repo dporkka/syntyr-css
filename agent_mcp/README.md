@@ -278,3 +278,7 @@ For exact public source-candidate catalog IDs, `get_component(name, release,
 format="tsx")` returns the same reviewed static React TSX as the source CLI
 and playground download. The default remains HTML. TSX does not accept free
 markup, published-release requests, premium IDs or arbitrary paths.
+
+The process-backed `generate_glyph` tool is intentionally limited to the local
+server. It is not exposed by the OAuth public resource adapter until an approved
+remote execution quota and concurrency policy are qualified.

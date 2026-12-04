@@ -38,11 +38,19 @@ class OAuthResourceTests(unittest.TestCase):
             r=c.post('/mcp',headers=headers,json={'jsonrpc':'2.0','id':1,'method':'tools/list'})
             self.assertEqual(r.status_code,200,r.text)
             names={t['name'] for t in r.json()['result']['tools']}
-            self.assertEqual(names, {'search_assets', 'search_registry', 'resolve_registry', 'get_go_export', 'search_components', 'get_component', 'get_interaction_contracts', 'get_interaction_recipes', 'lookup_api', 'get_theme_tokens', 'validate_markup', 'browse_registry', 'generate_glyph'})
+            self.assertEqual(names, {'search_assets', 'search_registry', 'resolve_registry', 'get_go_export', 'search_components', 'get_component', 'get_interaction_contracts', 'get_interaction_recipes', 'lookup_api', 'get_theme_tokens', 'validate_markup', 'browse_registry'})
             manifest=c.post('/mcp', headers=headers, json={'jsonrpc':'2.0','id':2,'method':'tools/call','params':{'name':'get_go_export','arguments':{'target':'templ','release':'0.3.0-alpha.5'}}})
             self.assertEqual(manifest.status_code,200,manifest.text)
             self.assertFalse(manifest.json()['result'].get('isError',False),manifest.text)
             self.assertNotIn('get_premium_component',names)
+            # Process-backed authoring stays local until a remote quota is approved.
+            self.assertNotIn('generate_glyph',names)
+            denied=c.post('/mcp',headers=headers,json={'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'generate_glyph','arguments':{'release':'0.3.0-alpha.5'}}})
+            self.assertTrue('error' in denied.json() or denied.json().get('result',{}).get('isError'),denied.text)
+            tsx=c.post('/mcp',headers=headers,json={'jsonrpc':'2.0','id':4,'method':'tools/call','params':{'name':'get_component','arguments':{'name':'catalog-buttons-title','release':'0.3.0-alpha.5','format':'tsx'}}})
+            self.assertEqual(tsx.status_code,200,tsx.text)
+            self.assertFalse(tsx.json()['result'].get('isError',False),tsx.text)
+            self.assertIn('tsx',tsx.json()['result']['structuredContent']['component'])
             self.assertGreaterEqual(c.post('/mcp',headers={**headers,'Origin':'https://evil.example'},json={}).status_code,400)
 
     def test_wrong_claims_fail_closed(self):

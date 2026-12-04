@@ -182,3 +182,9 @@ uses Friday, December 4, 2026, and the range/rating preserve the native demo
 values (20–80 and 3 of 5). Existing masters, palettes and review frames are
 unchanged. These editable design specimens are not browser interaction,
 screen-reader conformance or publication claims.
+
+### Additive density and surface specimens
+
+- Default primary buttons `35:4204` and inputs `35:4401` each provide 45 variants (15 themes × 3 densities), editable text, and 45 linked instances in previews `35:4205` and `35:4402`. The 90 switches passed, with 810 verified bindings and exact 36/44/52px heights. Existing visual state families remain unchanged; this is not full state × density parity.
+- Dialog `35:4675`, drawer `35:4907`, and form `35:5184` each provide 15 theme variants and linked previews `35:4676`, `35:4908`, `35:5185`. All 45 theme switches and text overrides passed; 1,410 bindings and 75 linked nested controls verified with no overflow. These are editable visual specimens, not modal, drawer or form runtime semantics.
+- All 377 variable identities, 18 collections and previous component sets are preserved.
