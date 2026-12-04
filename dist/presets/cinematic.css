@@ -3164,6 +3164,35 @@
     to { opacity: 1; rotate: y 0deg; }
   }
 
+  /* SVG stroke lengths use pathLength="1"; static paths remain visible. */
+  @keyframes syn-animate-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(-1 * var(--syn-animation-distance, 1rem)); } }
+  @keyframes syn-animate-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -8deg; } 75% { rotate: 8deg; } }
+  @keyframes syn-animate-heartbeat { 0%, 100% { scale: 1; } 20%, 45% { scale: 1.12; } 32%, 60% { scale: 1; } }
+  @keyframes syn-animate-swing { 0%, 100% { rotate: 0deg; } 30% { rotate: 12deg; } 70% { rotate: -12deg; } }
+  @keyframes syn-animate-blur-in { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
+  @keyframes syn-animate-skew-in { from { opacity: 0; transform: skewX(-12deg); } to { opacity: 1; transform: skewX(0deg); } }
+  @keyframes syn-animate-expand-in { from { opacity: 0; scale: .5 1; } to { opacity: 1; scale: 1 1; } }
+  @keyframes syn-animate-flip-out { from { opacity: 1; rotate: y 0deg; } to { opacity: 0; rotate: y 80deg; } }
+  @keyframes syn-animate-stroke-draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+  @keyframes syn-animate-stroke-erase { from { stroke-dasharray: 1 1; stroke-dashoffset: 0; } to { stroke-dasharray: 1 1; stroke-dashoffset: 1; } }
+  @keyframes syn-animate-stroke-draw-erase { 0%, 100% { stroke-dasharray: 1 1; stroke-dashoffset: 1; } 50% { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+  @keyframes syn-animate-stroke-flow { from { stroke-dasharray: .15 .1; stroke-dashoffset: 1; } to { stroke-dasharray: .15 .1; stroke-dashoffset: 0; } }
+  @keyframes syn-animate-stroke-pulse { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .3; } }
+
+  /* Decorative charge packets travel along normalized SVG paths. A separate static track remains visible. */
+  @keyframes syn-animate-electron-flow { from { stroke-opacity: 1; stroke-dasharray: .08 .92; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .08 .92; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-reverse { from { stroke-opacity: 1; stroke-dasharray: .08 .92; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .08 .92; stroke-dashoffset: 1; } }
+  @keyframes syn-animate-electron-train { from { stroke-opacity: 1; stroke-dasharray: .04 .21; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .04 .21; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-packet { from { stroke-opacity: 1; stroke-dasharray: .12 .04 .04 .8; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .12 .04 .04 .8; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-surge { 0% { stroke-opacity: 0; stroke-dasharray: .03 .97; stroke-dashoffset: 0; } 30% { stroke-opacity: 1; stroke-dasharray: .25 .75; } 80% { stroke-opacity: 1; } 100% { stroke-opacity: 0; stroke-dasharray: .03 .97; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-scan { 0%, 100% { stroke-opacity: 1; stroke-dasharray: .16 .84; stroke-dashoffset: 0; } 50% { stroke-opacity: 1; stroke-dasharray: .16 .84; stroke-dashoffset: -1; } }
+
+  /* Minimalist grid traces: short packets over separate thin static tracks. */
+  @keyframes syn-animate-grid-trace-flow { from { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: 0; } to { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: -1; } }
+  @keyframes syn-animate-grid-trace-reverse { from { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: 0; } to { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: 1; } }
+  @keyframes syn-animate-grid-trace-pulse { 0% { stroke-opacity: 0; stroke-dasharray: var(--syn-grid-packet-length, .04) var(--syn-grid-packet-gap, .96); stroke-dashoffset: 0; } 35% { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-pulse-length, .16) var(--syn-grid-pulse-gap, .84); } 100% { stroke-opacity: 0; stroke-dasharray: var(--syn-grid-packet-length, .04) var(--syn-grid-packet-gap, .96); stroke-dashoffset: -1; } }
+  @keyframes syn-animate-grid-trace-scan { 0%, 100% { stroke-opacity: var(--syn-grid-signal-opacity, .85); stroke-dasharray: var(--syn-grid-packet-length, .12) var(--syn-grid-packet-gap, .88); stroke-dashoffset: 0; } 50% { stroke-opacity: var(--syn-grid-signal-opacity, .85); stroke-dasharray: var(--syn-grid-packet-length, .12) var(--syn-grid-packet-gap, .88); stroke-dashoffset: -1; } }
+
   /* CSS-only playback controls. Looping is never the default. Reduced motion
      gets a static document because no animation rule is activated for it. */
   @media (prefers-reduced-motion: no-preference) {
@@ -3232,6 +3261,102 @@
     }
     :where(.syn-root[data-syn-animate="flip-in"], .syn-root [data-syn-animate="flip-in"]) {
       --syn-animation-keyframes: syn-animate-flip-in;
+    }
+    :where(.syn-root[data-syn-animate="float"], .syn-root [data-syn-animate="float"]) {
+      --syn-animation-keyframes: syn-animate-float;
+    }
+    :where(.syn-root[data-syn-animate="wiggle"], .syn-root [data-syn-animate="wiggle"]) {
+      --syn-animation-keyframes: syn-animate-wiggle;
+    }
+    :where(.syn-root[data-syn-animate="heartbeat"], .syn-root [data-syn-animate="heartbeat"]) {
+      --syn-animation-keyframes: syn-animate-heartbeat;
+    }
+    :where(.syn-root[data-syn-animate="swing"], .syn-root [data-syn-animate="swing"]) {
+      --syn-animation-keyframes: syn-animate-swing;
+    }
+    :where(.syn-root[data-syn-animate="blur-in"], .syn-root [data-syn-animate="blur-in"]) {
+      --syn-animation-keyframes: syn-animate-blur-in;
+    }
+    :where(.syn-root[data-syn-animate="skew-in"], .syn-root [data-syn-animate="skew-in"]) {
+      --syn-animation-keyframes: syn-animate-skew-in;
+    }
+    :where(.syn-root[data-syn-animate="expand-in"], .syn-root [data-syn-animate="expand-in"]) {
+      --syn-animation-keyframes: syn-animate-expand-in;
+    }
+    :where(.syn-root[data-syn-animate="flip-out"], .syn-root [data-syn-animate="flip-out"]) {
+      --syn-animation-keyframes: syn-animate-flip-out;
+    }
+    :where(.syn-root[data-syn-animate="stroke-draw"][pathLength="1"], .syn-root [data-syn-animate="stroke-draw"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-draw;
+    }
+    :where(.syn-root[data-syn-animate="stroke-erase"][pathLength="1"], .syn-root [data-syn-animate="stroke-erase"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-erase;
+    }
+    :where(.syn-root[data-syn-animate="stroke-draw-erase"][pathLength="1"], .syn-root [data-syn-animate="stroke-draw-erase"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-draw-erase;
+    }
+    :where(.syn-root[data-syn-animate="stroke-flow"][pathLength="1"], .syn-root [data-syn-animate="stroke-flow"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-flow;
+    }
+    :where(.syn-root[data-syn-animate="stroke-pulse"][pathLength="1"], .syn-root [data-syn-animate="stroke-pulse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-pulse;
+    }
+    :where(.syn-root[data-syn-animate="electron-flow"][pathLength="1"], .syn-root [data-syn-animate="electron-flow"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-flow;
+    }
+    :where(.syn-root[data-syn-animate="electron-reverse"][pathLength="1"], .syn-root [data-syn-animate="electron-reverse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-reverse;
+    }
+    :where(.syn-root[data-syn-animate="electron-train"][pathLength="1"], .syn-root [data-syn-animate="electron-train"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-train;
+    }
+    :where(.syn-root[data-syn-animate="electron-packet"][pathLength="1"], .syn-root [data-syn-animate="electron-packet"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-packet;
+    }
+    :where(.syn-root[data-syn-animate="electron-surge"][pathLength="1"], .syn-root [data-syn-animate="electron-surge"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-surge;
+    }
+    :where(.syn-root[data-syn-animate="electron-scan"][pathLength="1"], .syn-root [data-syn-animate="electron-scan"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-scan;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-flow"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-flow"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-flow;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-reverse"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-reverse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-reverse;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-pulse"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-pulse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-pulse;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-scan"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-scan"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-scan;
+    }
+    /* Optional wrapper trigger, with equivalent keyboard focus activation. */
+    :where(.syn-root[data-syn-animation-trigger="hover"]:not(:hover):not(:focus-within) [data-syn-animate]) {
+      animation-name: none;
+    }
+    :where(.syn-root[data-syn-animation-trigger="click"] [data-syn-animate],
+           .syn-root[data-syn-animation-trigger="scroll"] [data-syn-animate]) {
+      animation-name: none;
+    }
+    @supports selector(:has(*)) {
+      :where(.syn-root[data-syn-animation-trigger="click"]:has(> label > input:checked) [data-syn-animate]) {
+        animation-name: var(--syn-animation-keyframes);
+      }
+    }
+    @supports (animation-timeline: view()) and (view-timeline-name: --syn-animation-view) and (animation-range: entry 0% cover 50%) {
+      :where(.syn-root[data-syn-animation-trigger="scroll"]) {
+        view-timeline-name: --syn-animation-view;
+        view-timeline-axis: block;
+      }
+      :where(.syn-root[data-syn-animation-trigger="scroll"] [data-syn-animate]) {
+        animation-name: var(--syn-animation-keyframes);
+        animation-timeline: --syn-animation-view;
+        animation-range: entry 0% cover 50%;
+        animation-duration: auto;
+        animation-delay: 0s;
+        animation-iteration-count: 1;
+      }
     }
     :where(.syn-root[data-syn-animate].syn-animate--loop,
            .syn-root [data-syn-animate].syn-animate--loop) {

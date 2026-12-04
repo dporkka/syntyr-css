@@ -33,6 +33,8 @@ FILES = (
     "docs/component-recipes.html",  # Offline integration guide for packaged form-state example.
     "docs/email-components.md",
     "examples/email.html",
+    "docs/chat-components.md",
+    "examples/chat.html",
     "examples/saas.html",  # Offline-openable, no external assets or scripts.
     "examples/form-state-contracts.html",  # Native server-supplied form states.
     "examples/preset-preview.html",
@@ -43,6 +45,10 @@ FILES = (
     "examples/resizable-workspace.html",
     "examples/resizable-workspace.mjs",
     "examples/animation.html",
+    "examples/animation-editor.html",
+    "examples/animation-editor.css",
+    "examples/animation-editor.mjs",
+    "examples/animation-editor-model.mjs",
     "examples/animation-demo.mjs",  # One local CSS file per named preset.
     "examples/copy.html",
     "examples/copy-demo.mjs",
@@ -84,6 +90,8 @@ FILES = (
 ) + (
     "terminal/palettes.json",
     "integrations/dropdown/menu.mjs",
+    "integrations/viz/charts.mjs",
+    "integrations/viz/charts.d.mts",
 )
 
 
