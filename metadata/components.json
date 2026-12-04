@@ -373,6 +373,59 @@
         "syn-bento-card--wide"
       ],
       "notes": "Experimental alpha.5. Container-aware wide card spans; use meaningful article headings and syn-feature-card for surfaces."
+    },
+    {
+      "name": "Native switch",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "div",
+        "input",
+        "label"
+      ],
+      "classes": [
+        "syn-switch-control"
+      ],
+      "notes": "Real checkbox with role switch; browser owns checked state and form submission."
+    },
+    {
+      "name": "Segmented choice",
+      "module": "syntyr.core.css",
+      "elements": [
+        "fieldset",
+        "div",
+        "label",
+        "input"
+      ],
+      "classes": [
+        "syn-filter-choices",
+        "syn-chip"
+      ],
+      "notes": "Use same-name radio controls; browser owns selection. For action buttons, host owns aria-pressed."
+    },
+    {
+      "name": "One-time code",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "label",
+        "input"
+      ],
+      "classes": [
+        "syn-otp-input"
+      ],
+      "notes": "Single text input with numeric inputmode and one-time-code autocomplete; host verifies code. Requires core."
+    },
+    {
+      "name": "Date range",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "div",
+        "label",
+        "input"
+      ],
+      "classes": [
+        "syn-date-range"
+      ],
+      "notes": "Two labeled native date fields; host validates chronological order and timezone. Requires core."
     }
   ],
   "recipes": [

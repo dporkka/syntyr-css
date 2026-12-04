@@ -93,7 +93,7 @@ class AdoptionJourneyTests(unittest.TestCase):
         catalog = (ROOT / "docs/catalog.html").read_text(encoding="utf-8")
         self.assertIn('id="catalog-release-scope"', catalog)
         self.assertIn('href="index.html#install"', catalog)
-        self.assertEqual(catalog.count('class="catalog-release-label"'), 61)
+        self.assertEqual(catalog.count('class="catalog-release-label"'), 64)
         self.assertIn("Unreleased alpha.5", catalog)
 
     def test_blocks_gallery_and_generator_share_unreleased_label(self):

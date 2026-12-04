@@ -5,6 +5,36 @@
   "method": "Conservative frozen alpha.4 stylesheet and CSS class-selector coverage; not visual or behavioral certification.",
   "examples": [
     {
+      "id": "catalog-switch-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [
+        "syntyr.native-recipes.css"
+      ],
+      "missing_classes": [
+        "syn-switch-control"
+      ]
+    },
+    {
+      "id": "catalog-otp-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [
+        "syntyr.native-recipes.css"
+      ],
+      "missing_classes": [
+        "syn-otp-input"
+      ]
+    },
+    {
+      "id": "catalog-date-range-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [
+        "syntyr.native-recipes.css"
+      ],
+      "missing_classes": [
+        "syn-date-range"
+      ]
+    },
+    {
       "id": "catalog-button-motion-title",
       "published_css_covered": false,
       "missing_stylesheets": [
