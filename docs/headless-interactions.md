@@ -152,9 +152,15 @@ object and call `destroy()` before removing or replacing its root. Call
 
 See the [local application controls example](https://syntyr-css.pages.dev/examples/application-controls.html).
 Load core and headless CSS. The original select remains the submitted state:
-the single-select adapter supports labeled, enabled, non-required, fixed
-choices; required selects, asynchronous search, strict remote validation and
-virtualized lists should use the native control or a dedicated host integration.
+the single-select adapter supports labeled, enabled, fixed choices, including
+required selects. The proxy retains the native accessible name, descriptions,
+and validation state; only the original select contributes its named value to
+FormData. An unmatched query remains invalid until a choice is committed or
+Escape restores the previous choice. Blur closes suggestions without committing
+or silently discarding the query. Required invalid controls focus the proxy;
+native reset and destroy restore the original form semantics. Call refresh()
+after programmatic value or custom validity changes. Asynchronous search,
+remote validation and virtualized lists remain host responsibilities.
 The multiple-select adapter adds a filter and add/remove buttons while keeping
 the native multiple select visible and focusable. Arbitrary new tag values
 are not created by this module. The host must validate submitted IDs.
