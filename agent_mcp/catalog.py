@@ -217,7 +217,9 @@ class SyntyrCatalog:
             "radix-menu": [("dropdown", "alternative")],
             "react-aria-combobox": [("combobox", "implementation")],
             "react-aria-sortable-grid": [("sortable-table", "implementation")],
-            "radix-toast": [],
+            "radix-toast": [("toast", "implementation")],
+            "common-native-controls": [(name, "implementation") for name in
+                ("switch", "segmented-control", "one-time-code", "date-range", "multiselect")],
         }
         recipes = manifest["recipes"]
         if len(recipes) != len(links) or {item["id"] for item in recipes} != set(links):

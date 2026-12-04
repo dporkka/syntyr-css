@@ -1,5 +1,43 @@
 window.SYNTYR_PLAYGROUND_CATALOG = [
   {
+    "id": "catalog-switch-title",
+    "title": "Native switch",
+    "module": "syntyr.core.css + syntyr.native-recipes.css",
+    "description": "A real checkbox controls state and can be submitted by a host form.",
+    "html": "\u003cdiv class=\"syn-switch-control\">\n  \u003cinput id=\"catalog-notifications-switch\" type=\"checkbox\" role=\"switch\" name=\"notifications\" value=\"on\" checked>\n  \u003clabel for=\"catalog-notifications-switch\">Email notifications\u003c/label>\n\u003c/div>",
+    "keywords": "switch checkbox toggle preferences settings",
+    "source_files": [
+      "src/native-recipes.css"
+    ],
+    "guidance": "Real checkbox with role switch; browser owns checked state and form submission."
+  },
+  {
+    "id": "catalog-otp-title",
+    "title": "One-time code",
+    "module": "syntyr.core.css + syntyr.native-recipes.css",
+    "description": "One native text field supports paste and leading zeros. Verification belongs to the host.",
+    "html": "\u003clabel class=\"syn-label\" for=\"catalog-code-field\">Example six-digit code\u003c/label>\n\u003cinput class=\"syn-input syn-otp-input\" id=\"catalog-code-field\" type=\"text\" name=\"code\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" pattern=\"[0-9]{6}\" dir=\"ltr\">",
+    "keywords": "otp one time code verification input authentication",
+    "source_files": [
+      "src/components/forms.css",
+      "src/native-recipes.css"
+    ],
+    "guidance": "Real handlers and field validation belong to the application."
+  },
+  {
+    "id": "catalog-date-range-title",
+    "title": "Native date range",
+    "module": "syntyr.core.css + syntyr.native-recipes.css",
+    "description": "Two native date fields; chronological order is validated by the host.",
+    "html": "\u003cfieldset class=\"syn-fieldset\">\u003clegend>Schedule\u003c/legend>\n  \u003cdiv class=\"syn-date-range\">\n    \u003clabel class=\"syn-label\">Start date\u003cinput class=\"syn-input\" type=\"date\" name=\"start\">\u003c/label>\n    \u003clabel class=\"syn-label\">End date\u003cinput class=\"syn-input\" type=\"date\" name=\"end\">\u003c/label>\n  \u003c/div>\n\u003c/fieldset>",
+    "keywords": "date range scheduling calendar input time",
+    "source_files": [
+      "src/components/forms.css",
+      "src/native-recipes.css"
+    ],
+    "guidance": "Real handlers and field validation belong to the application."
+  },
+  {
     "id": "catalog-button-motion-title",
     "title": "Optional button motion",
     "module": "syntyr.core.css + syntyr.motion.css",

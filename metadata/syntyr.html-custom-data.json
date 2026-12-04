@@ -474,6 +474,10 @@
           "description": "Viewport part of the data grid component; see data-grid.css for markup."
         },
         {
+          "name": "syn-date-range",
+          "description": "Date range presentation in the native-recipes.css module; use semantic HTML and consult its component example."
+        },
+        {
           "name": "syn-defer-section",
           "description": "Defer section presentation in the recipes.css module; use semantic HTML and consult its component example."
         },
@@ -1250,6 +1254,10 @@
           "description": "Optional host-managed operation feedback with truthful state text."
         },
         {
+          "name": "syn-otp-input",
+          "description": "Otp input presentation in the native-recipes.css module; use semantic HTML and consult its component example."
+        },
+        {
           "name": "syn-page",
           "description": "Page presentation in the base.css module; use semantic HTML and consult its component example."
         },
@@ -1572,6 +1580,10 @@
         {
           "name": "syn-surface--recessed",
           "description": "Recessed appearance variant of the surface component; see recipes.css for styles."
+        },
+        {
+          "name": "syn-switch-control",
+          "description": "Switch control presentation in the native-recipes.css module; use semantic HTML and consult its component example."
         },
         {
           "name": "syn-switcher",
