@@ -642,19 +642,60 @@ export function enhanceCalendar(input) {
       days.replaceChildren();
       const probe=input.cloneNode(false);probe.removeAttribute('id');probe.removeAttribute('name');
       const end=shift(month,1);
+      let tabbable=null;
       for(let date=new Date(month);date<end;date.setUTCDate(date.getUTCDate()+1)){
         const value=iso(date),day=button(document,value,String(date.getUTCDate()));
         probe.value=value;day.disabled=locked||!probe.validity.valid;
         day.setAttribute('aria-pressed',String(input.value===value));
-        day.dataset.date=value;
+        day.dataset.date=value;day.tabIndex=-1;
+        if(!day.disabled&&(!tabbable||value===(focusValue||input.value)))tabbable=day;
         if(date.getUTCDate()===1)day.style.gridColumnStart=String(date.getUTCDay()+1);
         days.append(day);
       }
-      if(focusValue)days.querySelector('[data-date="'+focusValue+'"]')?.focus();
+      if(tabbable){tabbable.tabIndex=0;if(focusValue)tabbable.focus();}
     }
     function sync(){const value=parse(input.value);if(value)month=first(value);render();}
     on(previous,'click',()=>{if(!previous.disabled){month=shift(month,-1);render();}});
     on(next,'click',()=>{if(!next.disabled){month=shift(month,1);render();}});
+    on(days,'focusin',e=>{
+      if(!e.target.matches('button[data-date]')||e.target.disabled)return;
+      for(const day of days.querySelectorAll('button[data-date]'))day.tabIndex=day===e.target?0:-1;
+    });
+    on(days,'keydown',e=>{
+      const day=e.target.closest('button[data-date]');
+      if(!day||day.disabled||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
+      const current=parse(day.dataset.date),target=new Date(current);
+      const rtl=document.defaultView.getComputedStyle(days).direction==='rtl';
+      let direction=1,monthOnly=false;
+      switch(e.key){
+        case 'ArrowLeft':direction=rtl?1:-1;target.setUTCDate(target.getUTCDate()+direction);break;
+        case 'ArrowRight':direction=rtl?-1:1;target.setUTCDate(target.getUTCDate()+direction);break;
+        case 'ArrowUp':direction=-1;target.setUTCDate(target.getUTCDate()-7);break;
+        case 'ArrowDown':target.setUTCDate(target.getUTCDate()+7);break;
+        case 'Home':target.setUTCDate(target.getUTCDate()-target.getUTCDay());break;
+        case 'End':direction=-1;target.setUTCDate(target.getUTCDate()+6-target.getUTCDay());break;
+        case 'PageUp':case 'PageDown':{
+          direction=e.key==='PageUp'?-1:1;monthOnly=true;
+          target.setUTCDate(1);target.setUTCMonth(target.getUTCMonth()+direction*(e.shiftKey?12:1));
+          const end=shift(target,1);end.setUTCDate(0);
+          target.setUTCDate(Math.min(current.getUTCDate(),end.getUTCDate()));break;
+        }
+        default:return;
+      }
+      e.preventDefault();
+      const min=parse(input.min),max=parse(input.max);
+      if(min&&target<min)target.setTime(min.getTime());
+      if(max&&target>max)target.setTime(max.getTime());
+      const probe=input.cloneNode(false);const targetMonth=first(target).getTime();
+      // Bound sparse native step searches; the native date field remains available.
+      for(let i=0;i<366;i++){
+        if(target.getUTCFullYear()<1||target.getUTCFullYear()>9999||(min&&target<min)||(max&&target>max)||
+           (monthOnly&&first(target).getTime()!==targetMonth))break;
+        const value=iso(target);probe.value=value;
+        if(probe.validity.valid){month=first(target);render(value);return;}
+        target.setUTCDate(target.getUTCDate()+(monthOnly?-direction:direction));
+      }
+    });
     on(days,'click',e=>{const day=e.target.closest('button[data-date]');if(!day||day.disabled||input.matches(':disabled')||input.readOnly)return;input.value=day.dataset.date;emit(input);render(day.dataset.date);});
     on(input,'change',sync);on(input,'input',sync);resetLater(input,on,sync);
     const observer=new document.defaultView.MutationObserver(sync);
@@ -702,5 +743,111 @@ export function enhanceRating(root) {
     function render(){if(!dead)output.textContent=(radios.find(r=>r.checked)?.value||'Not rated')+' / '+radios.length;}
     for(const radio of radios)on(radio,'change',render);
     resetLater(first,on,render);render();return {refresh:render};
+  });
+}
+
+/* The native FileList is the sole queue. Transport and security policy belong to the host. */
+export function enhanceFileQueue(input,{maxFiles=20,maxFileBytes=25*1024*1024}={}) {
+  const existing=states.get(input);if(existing?.key==='file-queue')return existing.api;
+  if(!input?.matches('input[type=file][multiple]')||!input.name||!fieldName(input)||
+     !Number.isSafeInteger(maxFiles)||maxFiles<1||!Number.isSafeInteger(maxFileBytes)||maxFileBytes<1||input.validity.customError)
+    throw new TypeError('Expected a labeled named multiple file input and positive limits');
+  return controller(input,'file-queue',({document,on,cleanups})=>{
+    const win=document.defaultView;
+    if(typeof win.DataTransfer!=='function')throw new TypeError('File queue requires DataTransfer support');
+    const panel=node(document,'div',{class:'syn-stack',role:'group','aria-label':fieldName(input)+' queue'});
+    const status=node(document,'p',{role:'status',class:'syn-caption'});
+    const list=node(document,'ul',{class:'syn-stack'});
+    panel.append(status,list);(input.closest('label')||input).after(panel);
+    let generation=0,dead=false,ownedError='',progress=[];
+    function accepts(file){
+      const tokens=input.accept.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);
+      return !tokens.length||tokens.some(t=>t.startsWith('.')?file.name.toLowerCase().endsWith(t):t.endsWith('/*')?file.type.toLowerCase().startsWith(t.slice(0,-1)):file.type.toLowerCase()===t);
+    }
+    function render(){
+      if(dead)return;
+      const epoch=++generation;
+      const files=[...input.files],locked=input.matches(':disabled');
+      const message=files.length>maxFiles?'Too many attachments.':files.some(f=>f.size>maxFileBytes)?'An attachment exceeds the size limit.':files.some(f=>!accepts(f))?'An attachment has an unsupported file type.':'';
+      if(!input.validity.customError||input.validationMessage===ownedError){input.setCustomValidity(message);ownedError=message;}
+      status.textContent=files.length+' attachment'+(files.length===1?'':'s')+(message?' — '+message:'');
+      list.replaceChildren();progress=[];
+      files.forEach((file,index)=>{
+        const row=node(document,'li',{class:'syn-inline'});
+        const label=node(document,'span',{},file.name+' ('+file.size+' bytes)');
+        const meter=node(document,'progress',{max:'100',value:'0','aria-label':'Upload progress for '+file.name});
+        const remove=button(document,'Remove '+file.name,'Remove');remove.disabled=locked;
+        remove.addEventListener('click',()=>{if(!dead&&epoch===generation&&!input.matches(':disabled')){replace([...input.files].filter((_,i)=>i!==index));input.focus();}});
+        row.append(label,meter,remove);list.append(row);progress.push(meter);
+      });
+    }
+    function replace(files){
+      const transfer=new win.DataTransfer();
+      for(const file of files)transfer.items.add(file);
+      input.files=transfer.files;emit(input);
+    }
+    on(input,'change',render);resetLater(input,on,render);
+    const observer=new win.MutationObserver(render);
+    observer.observe(input,{attributes:true,attributeFilter:['accept','disabled','required']});
+    for(let p=input.parentElement;p;p=p.parentElement)if(p.matches('fieldset'))observer.observe(p,{attributes:true,attributeFilter:['disabled']});
+    cleanups.push(()=>{dead=true;observer.disconnect();panel.remove();if(input.validity.customError&&input.validationMessage===ownedError)input.setCustomValidity('');});
+    render();
+    return {refresh:render,snapshot:()=>({generation,files:[...input.files]}),
+      addFiles(files){if(dead||input.matches(':disabled'))return false;const additions=[...files];if(additions.some(f=>!(f instanceof win.File)))throw new TypeError('Expected File objects');replace([...input.files,...additions]);return true;},
+      reportProgress(epoch,index,value){if(dead||epoch!==generation||!Number.isInteger(index)||!progress[index]||!Number.isFinite(value)||value<0||value>100)return false;progress[index].value=value;return true;}};
+  });
+}
+
+/* Explicit local commit/cancel around a visible native field; no network or hidden state submission. */
+export function enhanceInlineEdit(input) {
+  if(!input?.matches('input[type=text],input:not([type]),textarea')||!input.name||!fieldName(input))
+    throw new TypeError('Expected a labeled named text field');
+  return controller(input,'inline-edit',({document,on,cleanups})=>{
+    let committed=input.value,dead=false;
+    const panel=node(document,'div',{class:'syn-inline'});
+    const save=button(document,'Save edit'),cancel=button(document,'Cancel edit');
+    const status=node(document,'span',{role:'status',class:'syn-caption'});
+    panel.append(save,cancel,status);(input.closest('label')||input).after(panel);
+    function render(){if(dead)return;const locked=input.matches(':disabled')||input.readOnly;save.disabled=cancel.disabled=locked||input.value===committed;}
+    function commit(){if(save.disabled||!input.reportValidity())return;committed=input.value;render();status.textContent='Edit committed locally.';input.dispatchEvent(new document.defaultView.CustomEvent('syntyr:inline-commit',{bubbles:true,detail:{value:committed}}));input.focus();}
+    function restore(){if(cancel.disabled)return;input.value=committed;emit(input);render();status.textContent='Edit canceled.';input.focus();}
+    on(save,'click',commit);on(cancel,'click',restore);
+    on(input,'input',()=>{status.textContent='';render();});on(input,'change',render);
+    on(input,'keydown',e=>{if(!e.isComposing&&e.key==='Escape'&&!cancel.disabled){e.preventDefault();restore();}});
+    function refresh(){if(dead)return;committed=input.value;status.textContent='';render();}
+    resetLater(input,on,refresh);
+    const observer=new document.defaultView.MutationObserver(render);
+    observer.observe(input,{attributes:true,attributeFilter:['disabled','readonly']});
+    for(let p=input.parentElement;p;p=p.parentElement)if(p.matches('fieldset'))observer.observe(p,{attributes:true,attributeFilter:['disabled']});
+    cleanups.push(()=>{dead=true;observer.disconnect();panel.remove();});
+    render();return {refresh};
+  });
+}
+
+/* Select only mounted, enabled native records; never infer server-side selection. */
+export function enhanceBulkSelection(root) {
+  const existing=states.get(root);if(existing?.key==='bulk-selection')return existing.api;
+  const inputs=[...root?.querySelectorAll('input[type=checkbox]')||[]],first=inputs[0];
+  if(!root?.matches('fieldset')||!root.querySelector('legend')?.textContent.trim()||!first?.name||
+     inputs.some(el=>el.name!==first.name||el.form!==first.form||!fieldName(el))||
+     new Set(inputs.map(el=>el.value)).size!==inputs.length)
+    throw new TypeError('Expected labeled checkboxes with one name and unique values');
+  return controller(root,'bulk-selection',({document,on,cleanups})=>{
+    const label=node(document,'label',{class:'syn-inline'});
+    const master=node(document,'input',{type:'checkbox',class:'syn-input','data-syn-bulk-master':'','aria-label':'Select all available records'});
+    const status=node(document,'span',{class:'syn-caption',role:'status'});
+    label.append(master,document.createTextNode('Select all available records'),status);
+    root.querySelector('legend').after(label);
+    const eligible=()=>inputs.filter(el=>!el.matches(':disabled'));
+    let dead=false;
+    function render(){if(dead)return;const list=eligible(),count=list.filter(el=>el.checked).length;if(master.disabled!==!list.length)master.disabled=!list.length;master.checked=!!list.length&&count===list.length;master.indeterminate=count>0&&count<list.length;status.textContent=count+' of '+list.length+' selected';}
+    on(master,'change',()=>{const checked=master.checked;for(const el of eligible())if(el.checked!==checked){el.checked=checked;emit(el);}render();});
+    for(const el of inputs)on(el,'change',render);
+    resetLater(first,on,render);
+    const observer=new document.defaultView.MutationObserver(render);
+    observer.observe(root,{subtree:true,attributes:true,attributeFilter:['disabled']});
+    for(let p=root.parentElement;p;p=p.parentElement)if(p.matches('fieldset'))observer.observe(p,{attributes:true,attributeFilter:['disabled']});
+    cleanups.push(()=>{dead=true;observer.disconnect();label.remove();});
+    render();return {refresh:render};
   });
 }
