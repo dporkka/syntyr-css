@@ -48,6 +48,23 @@ class TrustAssetsTests(unittest.TestCase):
                 self.assertTrue((ROOT / 'assets/trust' / name).exists())
         self.assertEqual(count, 117)
         self.assertEqual(len(list((ROOT / 'assets/trust').glob('*.svg'))), 165)
+    def test_brand_resources_are_metadata_only_and_separately_licensed(self):
+        registry = json.loads(outputs()["assets/trust/provider-rights.json"])
+        self.assertEqual(registry["schema_version"], 1)
+        self.assertEqual(len(registry["resources"]), 12)
+        for r in registry["resources"]:
+            self.assertTrue(r["source"].startswith("https://"))
+            self.assertFalse(r["redistribution_verified"])
+            self.assertEqual(r["delivery"], "official-source-only")
+            self.assertNotIn("asset", r)
+            self.assertNotEqual(r["license"], "MIT")
+            self.assertTrue(r["condition"])
+        reviewed = [r for r in registry["resources"] if r["reviewed_on"]]
+        self.assertEqual({r["id"] for r in reviewed}, {"stripe", "apple-pay", "google-pay", "app-store"})
+        page = outputs()["docs/trust-assets.html"]
+        self.assertIn("../assets/trust/provider-rights.json", page)
+        self.assertIn("Redistribution not verified", page)
+        self.assertNotIn("provider-rights.json", outputs()["assets/trust/manifest.json"])
     def test_discovery_and_distribution(self):
         from scripts.build_cloudflare_site import source_files
         from scripts.package_release import FILES
