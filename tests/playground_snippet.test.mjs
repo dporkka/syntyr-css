@@ -125,3 +125,26 @@ test("curated reactive filters use validated, distinct local signal namespaces",
   assert.match(two, /id="syn-second-query"/);
   assert.throws(() => api.datastarFilter('bad" onclick="x'));
 });
+
+test("shared format head is deterministic and rejects unknown formats", () => {
+  assert.equal(api.formatHead("html"), "");
+  assert.match(api.formatHead("datastar"), /datastar-v1\.0\.5\.js/);
+  assert.throws(() => api.formatHead("external"));
+});
+
+test("reactive recipes preserve native controls and namespace every signal", () => {
+  assert.deepEqual(Array.from(api.reactiveRecipes, entry => entry.id),
+    ["filter", "disclosure", "toggle", "views"]);
+  for (const entry of api.reactiveRecipes) {
+    const first = api.reactiveMarkup(entry.id, "alpha");
+    const second = api.reactiveMarkup(entry.id, "beta");
+    assert.match(first, /_syn_alpha_/);
+    assert.doesNotMatch(second, /_syn_alpha_/);
+    assert.equal(first, api.reactiveMarkup(entry.id, "alpha"));
+    assert.throws(() => api.reactiveMarkup(entry.id, "bad!"));
+  }
+  assert.match(api.reactiveMarkup("disclosure", "alpha"), /<details/);
+  assert.match(api.reactiveMarkup("toggle", "alpha"), /type="checkbox"/);
+  assert.match(api.reactiveMarkup("views", "alpha"), /type="radio"/);
+  assert.throws(() => api.reactiveMarkup("unregistered", "alpha"));
+});

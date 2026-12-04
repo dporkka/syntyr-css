@@ -688,11 +688,13 @@ verify its provenance and retain its license notice. Save its Core bundle as
 `python3 -m http.server --bind 127.0.0.1 8080`) rather than opening a file URL.
 No Datastar runtime is redistributed by Syntyr.
 
+In the component catalog, the full-page export format selector uses the same pinned runtime adapter and preserves the selected CSS release. Raw snippet copy remains unchanged.
+
 Choose the **Datastar local customer filter** example for a labeled native
 search input with a local-only signal and fixed expressions. Without scripts
 all records remain visible. When embedding repeated filters, give each a
 distinct lowercase instance identifier to namespace its signal and input ID.
-Do not assemble expressions from user input. The example has no network
+Additional recipes include a native disclosure with optional state feedback, a preference checkbox and a radio-group dashboard view selector. All use fixed expressions and distinct local signal names. Native controls remain operable without the runtime; both dashboard views are readable without JavaScript. The radio group is not an ARIA tab widget. Do not assemble expressions from user input. The examples have no network
 requests; the separate SSE search example above demonstrates a real backend.
 
 For server requests, allowlist expected public signals and bound their sizes;

@@ -21,8 +21,13 @@ class AgentMcpSdkTests(unittest.TestCase):
                 self.assertGreaterEqual(names, {
                     "search_components", "get_component", "lookup_api",
                     "get_theme_tokens", "validate_markup", "get_interaction_contracts",
-                    "get_interaction_recipes", "search_registry", "resolve_registry",
+                    "get_interaction_recipes", "search_registry", "resolve_registry", "search_assets",
                 })
+                assets = await client.call_tool("search_assets", {
+                    "kind": "icon", "query": "search", "release": "0.3.0-alpha.5",
+                })
+                self.assertFalse(assets.is_error)
+                self.assertIn("search", [i["id"] for i in assets.structured_content["items"]])
                 registry = await client.call_tool("search_registry", {
                     "query": "activity", "release": "0.3.0-alpha.5",
                 })
