@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr is a CSS presentation layer with no runtime JavaScript . Interactive menu and combobox ARIA patterns require keyboard, focus, filtering and…">
-  <meta name="syntyr-source-sha256" content="f69e2aac84be012547ccec4258af05803b405ab0939bc43ca4b644787a126192">
+  <meta name="syntyr-source-sha256" content="8c6fc9db1329424328d5c24d8fed15249c662b3530bb63eb2c8aab584478aec8">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional accessible menus, comboboxes, data grids and notifications — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/headless-interactions">
@@ -90,7 +90,7 @@ content inherits theme tokens and CSS rules. In other apps mount portals
 within a stable styled <code>.syn-root</code>. Without this, unscoped portal content
 will look unstyled. Keep root scope stable across updates.</p>
 <h2 id="choosing-the-behavior-owner">Choosing the behavior owner</h2>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Need</th>
@@ -195,11 +195,21 @@ FormData. An unmatched query remains invalid until a choice is committed or
 Escape restores the previous choice. Blur closes suggestions without committing
 or silently discarding the query. Required invalid controls focus the proxy;
 native reset and destroy restore the original form semantics. Call refresh()
-after programmatic value or custom validity changes. Asynchronous search,
-remote validation and virtualized lists remain host responsibilities.
+after programmatic value or custom validity changes. Optional asynchronous search is provided by the same controller:
+<code>enhanceCombobox(select, {search, minChars: 1, debounceMs: 150})</code>.
+The host callback receives <code>(query, {signal})</code> and returns a promise of
+at most 100 unique nonempty string <code>{value, label}</code> pairs. The controller
+debounces queries, aborts superseded requests, rejects late responses even
+when the provider ignores cancellation, and announces loading, result count
+and generic errors. Only an explicit selection creates a native option;
+the selected option remains available after disposal; superseded controller-created options are removed. Existing disabled
+options cannot be selected remotely. Native reset restores the initial
+selection. The host must authorize requests, validate IDs at submission,
+handle privacy and network policy, and provide a useful server-rendered
+native select when JavaScript is disabled. No transport is built in.
+Virtualized lists remain a host responsibility.
 The multiple-select adapter adds a filter and add/remove buttons while keeping
-the native multiple select visible and focusable. Arbitrary new tag values
-are not created by this module. The host must validate submitted IDs.</p>
+the native multiple select visible and focusable. Free-form values use the separate native tag field described below. The host must validate submitted IDs.</p>
 <p><code>enhanceTabs(root)</code> enhances same-page links and labeled panels; without it all
 panels remain visible. <code>enhanceTooltip(trigger, description)</code> requires adjacent,
 noninteractive descriptive text and an existing aria-describedby relationship.
@@ -211,6 +221,60 @@ durations below five seconds are treated as persistent. Focus, pointer hover and
 document visibility suspend timing. Critical messages must also remain in
 application content. The new stack is in-flow by default to avoid covering
 controls; no release-wide accessibility certification is implied.</p>
+<h3 id="free-form-tags-and-command-navigation">Free-form tags and command navigation</h3>
+<p><code>enhanceTagInput(input, {maxTags, maxTagLength})</code> enhances a labeled named
+native text field. Enter comma-separated tags; the visible text field remains
+the sole submitted control. The adapter renders removable buttons, rejects
+empty interior tokens, duplicates (case-sensitive after trimming), and excess
+count or length, and supports native reset and explicit destroy. It does not
+normalize the submitted value, invent tag IDs, accept literal commas in tags,
+or validate against server data. The host must parse and validate the same
+comma-separated format, including when scripts are disabled. Call refresh()
+after host property changes. Use ordinary labels and describe the separator
+and limits in visible help. The adapter owns its custom validity error only;
+mount on a field without an existing custom error.</p>
+<p>The <a href="../examples/command-launcher.html">copy-owned command launcher</a> uses
+native modal dialog, real anchors, search status and a separate no-script
+navigation list. Arrow Down or Up from the search field focuses a result;
+arrows, Home and End move among visible links; Enter activates a focused
+link, Escape closes and returns focus. Tab remains available. Filtering is
+local text matching only; the example does not authorize or execute
+application mutations.</p>
+<h3 id="optional-tree-selection-and-reusable-workspaces">Optional tree selection and reusable workspaces</h3>
+<p><code>enhanceTreeview(root)</code> mounts a single-selection tree on a labeled static
+nested list. Each list item must contain a plain text span and optionally
+one nested list. Load headless CSS and use <code>syn-treeview</code> on the root. Arrow
+keys navigate visible items and expand/collapse branches; Home, End and
+typeahead move focus. Enter/Space select; clicking a branch also toggles it.
+Listen for the bubbling <code>syntyr:tree-select</code> event (detail.item is the label
+element) to implement application behavior. Destroy restores plain list
+semantics and visible nested content. The separate native resource outline
+remains preferable for ordinary navigation. No dynamic tree mutation, lazy
+loading, multi-selection or application persistence is implemented.</p>
+<p><code>enhanceCommandPalette(dialog,{trigger,shortcut:false})</code> explicitly mounts
+the existing native dialog/link pattern; opt into the document-level shortcut
+only for one palette. <code>enhanceResizableWorkspace(workspace)</code> mounts the
+existing keyboard/pointer separator pattern with bounded numeric values.
+Both are exported from <code>@syntyr/css/controls.mjs</code> and expose idempotent
+destroy(). Load recipes CSS for the workspace and command palette.
+The demos call these same controllers; importing the module is inert.</p>
+<h3 id="calendar-ordered-range-and-rating">Calendar, ordered range and rating</h3>
+<p><code>enhanceCalendar(input)</code> adds a local month browser to a labeled named date
+input. Native min/max/step constraints determine available days. The date
+input remains visible, owns validity and is the only submitted date value.
+Month navigation and date buttons use native keyboard activation; no custom
+ARIA grid, locale-specific week-start selection, or booking logic is included.
+The grid uses Sunday as its first column and ISO date labels.</p>
+<p><code>enhanceDualRange(fieldset)</code> enhances two named labeled native sliders
+with identical bounds and steps. The changed endpoint is clamped at the
+other endpoint rather than crossing it. Two values are submitted, with
+a live numeric summary. The no-script fallback exposes both sliders;
+the server must enforce ordering and bounds for every submission.</p>
+<p><code>enhanceRating(fieldset)</code> uses labeled native radio choices numbered from
+one, with one shared field name and a live numeric summary. Native radio
+keyboard behavior, required validation, and form submission are preserved.
+All three controllers support reset, refresh after host value changes, and
+destroy without deleting the native controls. The host owns persistence.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -220,6 +284,9 @@ controls; no release-wide accessibility certification is implied.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#native-alternatives-that-need-no-headless-dependencies">Native alternatives that need no headless dependencies</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#toast-boundaries-and-accessibility">Toast boundaries and accessibility</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-local-application-controllers">Optional local application controllers</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#free-form-tags-and-command-navigation">Free-form tags and command navigation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-tree-selection-and-reusable-workspaces">Optional tree selection and reusable workspaces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#calendar-ordered-range-and-rating">Calendar, ordered range and rating</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -230,6 +297,9 @@ controls; no release-wide accessibility certification is implied.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#native-alternatives-that-need-no-headless-dependencies">Native alternatives that need no headless dependencies</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#toast-boundaries-and-accessibility">Toast boundaries and accessibility</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-local-application-controllers">Optional local application controllers</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#free-form-tags-and-command-navigation">Free-form tags and command navigation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-tree-selection-and-reusable-workspaces">Optional tree selection and reusable workspaces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#calendar-ordered-range-and-rating">Calendar, ordered range and rating</a>
             </nav>
           </details>
         </aside>

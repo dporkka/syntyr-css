@@ -15,10 +15,16 @@
 <select class="syn-select" id="city" name="city"><option value="london" selected>London</option><option value="berlin">Berlin</option><option value="paris">Paris</option></select>
 <label class="syn-label" for="categories">Categories</label>
 <select class="syn-select" id="categories" name="categories" multiple size="3"><option value="design">Design</option><option value="engineering">Engineering</option><option value="support">Support</option></select>
+<label class="syn-label" for="project-tags">Project tags (comma-separated)</label>
+<input class="syn-input" id="project-tags" name="tags" value="design, review" maxlength="200">
 <label class="syn-label" for="password">Example password</label>
 <input id="password" class="syn-input" type="password" autocomplete="current-password" name="password">
 <label class="syn-label" for="quantity">Quantity</label>
 <input id="quantity" class="syn-input" type="number" name="quantity" min="1" max="2" step="1" value="1">
+<label class="syn-label" for="sample-calendar">Appointment date</label>
+<input class="syn-input" id="sample-calendar" name="appointment" type="date" value="2026-12-04">
+<fieldset id="budget-range"><legend>Budget range</legend><label for="budget-low">Minimum budget</label><input class="syn-input" id="budget-low" name="budget_low" type="range" min="0" max="100" step="5" value="20"><label for="budget-high">Maximum budget</label><input class="syn-input" id="budget-high" name="budget_high" type="range" min="0" max="100" step="5" value="80"></fieldset>
+<fieldset id="review-rating"><legend>Experience rating</legend><div class="syn-inline"><label><input class="syn-input" type="radio" name="rating" value="1"> 1</label><label><input class="syn-input" type="radio" name="rating" value="2"> 2</label><label><input class="syn-input" type="radio" name="rating" value="3" checked> 3</label><label><input class="syn-input" type="radio" name="rating" value="4"> 4</label><label><input class="syn-input" type="radio" name="rating" value="5"> 5</label></div></fieldset>
 <button type="reset" class="syn-button">Reset</button><button type="submit" class="syn-button">Submit example</button>
 </form>
 <div id="demo-tabs">
@@ -26,6 +32,7 @@
 <section id="overview-panel" aria-labelledby="overview-tab"><h2>Overview content</h2></section>
 <section id="details-panel" aria-labelledby="details-tab"><h2>Details content</h2></section>
 </div>
+<section aria-labelledby="tree-heading"><h2 id="tree-heading">Resource hierarchy</h2><p>Browse the hierarchy; when enhanced, use arrows to expand and Space to select a resource.</p><ul id="resource-tree" class="syn-treeview" aria-labelledby="tree-heading"><li><span>Assets</span><ul><li><span>Billboards</span></li><li><span>Digital screens</span></li></ul></li><li><span>Campaigns</span></li></ul></section>
 <div id="help-group"><button class="syn-button" type="button" aria-describedby="format-help">Format help</button><p id="format-help">Enter a local example value.</p></div>
 <button id="notify" type="button" class="syn-button" hidden>Notify</button>
 <div id="notifications"></div>

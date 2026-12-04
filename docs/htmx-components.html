@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Copy 15 HTMX component patterns for search, tables, forms, dialogs, infinite scroll and server-rendered SaaS interfaces with optional Syntyr CSS.">
-  <meta name="syntyr-source-sha256" content="4675f8f6e2926bc63ce0e8ce0d2e25ef6c4190b491f87a620342a04547e6bde1">
+  <meta name="syntyr-source-sha256" content="b54a2a287c6a542d2e6a2a1e4bf08ce5cdb2d0d42b437b679ad8373b31b7568c">
   <meta name="theme-color" content="#f5f7fb">
   <title>HTMX Components &amp; Patterns | Syntyr CSS</title>
   <meta property="og:type" content="article">
@@ -278,13 +278,14 @@
            hx-get=&quot;/secure/events&quot; hx-trigger=&quot;every 15s&quot;
            hx-select=&quot;#event-panel&quot; hx-swap=&quot;outerHTML&quot; hx-target=&quot;this&quot;&gt;
     &lt;div hx-ext=&quot;sse&quot; sse-connect=&quot;/secure/stream&quot;
-         sse-swap=&quot;snapshot&quot; sse-close=&quot;complete&quot; role=&quot;status&quot;&gt;
+         sse-swap=&quot;snapshot&quot; sse-close=&quot;complete&quot;
+         hx-target=&quot;this&quot; hx-swap=&quot;innerHTML&quot; role=&quot;status&quot;&gt;
       &lt;p&gt;Current status is available through native refresh.&lt;/p&gt;
     &lt;/div&gt;
   &lt;/section&gt;
 &lt;/main&gt;
 </code></pre>
-<p>For an explicitly bounded persistent stream, omit the polling attributes and <code>sse-close=&quot;complete&quot;</code> if automatic reconnect is desired. The host must bound connection admission, per-session limits, lifetime, socket writes and total work; cancel on disconnect and recheck current authorization before every disclosure. Unchanged views can send heartbeat comments instead of repeated announcements. A reconnect must reconstruct the currently authorized view. If the host uses <code>Last-Event-ID</code>, make it an opaque integrity-protected cursor bound to the current rights epoch, not a raw private resource ID; never use a cursor to authorize historical disclosure. A full current snapshot can instead ignore bounded cursors entirely. Escape HTML and remove CR/LF from each SSE data line before framing it.</p>
+<p>Set the SSE element's own target and swap mode explicitly; inherited outer-region polling attributes must not remove the stream. For an explicitly bounded persistent stream, omit the polling attributes and <code>sse-close=&quot;complete&quot;</code> if automatic reconnect is desired. The host must bound connection admission, per-session limits, lifetime, socket writes and total work; cancel on disconnect and recheck current authorization before every disclosure. Unchanged views can send heartbeat comments instead of repeated announcements. A reconnect must reconstruct the currently authorized view. If the host uses <code>Last-Event-ID</code>, make it an opaque integrity-protected cursor bound to the current rights epoch, not a raw private resource ID; never use a cursor to authorize historical disclosure. A full current snapshot can instead ignore bounded cursors entirely. Escape HTML and remove CR/LF from each SSE data line before framing it.</p>
 <h3 id="15-unavailable-state">15. Unavailable state</h3>
 <p>Return a redacted representation when an authenticated viewer loses the right to a resource. A successful enhanced replacement may be necessary with HTMX 2, which normally does not swap error responses; the ordinary navigation can still report 403 or 503. Use the same target region and never include the previously visible content.</p>
 <pre tabindex="0"><code class="language-html">&lt;section id=&quot;event-panel&quot; class=&quot;syn-panel&quot;&gt;
@@ -292,7 +293,7 @@
   &lt;a href=&quot;/secure/events&quot; class=&quot;syn-button&quot;&gt;Refresh status&lt;/a&gt;
 &lt;/section&gt;
 </code></pre>
-<p>On streaming withdrawal, send a redacted snapshot, reset any event cursor and terminate the stream. This cannot retract data already received or guarantee that a disconnected browser clears its DOM. Do not use SSE delivery as an authorization, mutation or acknowledgment mechanism.</p>
+<p>For an origin-checked connection that has already lost access, return only a generic redacted SSE snapshot with the terminal event; enhanced refreshes may similarly return a redacted region while native denied navigation remains 403. Invalid origins still receive 403. On streaming withdrawal, send a redacted snapshot, reset any event cursor and terminate the stream. This cannot retract data already received or guarantee that a disconnected browser clears its DOM. Do not use SSE delivery as an authorization, mutation or acknowledgment mechanism.</p>
 <p>The <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/go-htmx">optional standard-library Go fixture</a> exercises these host-owned contracts with synthetic session callbacks in tests. It is not mounted by default, does not ship credentials or production authorization, and adds no Syntyr runtime dependency.</p>
 <h2 id="runnable-server-examples-and-recipes">Runnable server examples and recipes</h2>
 <p>The repository already contains <a href="https://github.com/dporkka/syntyr-css/tree/main/examples">a real Python HTTP-server HTMX search demo</a>, <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/go-htmx">a Go standard-library HTMX starter</a>, and <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/server-components-node/fragments">a Node.js fragment server</a>. They test concrete server response behavior and do not require Syntyr runtime JavaScript.</p>

@@ -19,7 +19,7 @@ import (
 
 type exampleGrant struct{ Epoch, CSRF, Label string }
 
-var secureViews = template.Must(template.New("views").Parse(`{{define "settings"}}<section id="settings" class="syn-panel"><h2>Display preferences</h2><form action="/secure/settings" method="post" hx-post="/secure/settings" hx-target="#settings" hx-select="#settings" hx-swap="outerHTML" hx-push-url="false"><input type="hidden" name="csrf" value="{{.CSRF}}"><label for="display-label">Display label</label><input id="display-label" class="syn-input" name="label" value="{{.Label}}" maxlength="80" required><button class="syn-button" type="submit">Save preferences</button></form></section>{{end}}{{define "events"}}<section id="event-panel" class="syn-panel"><div hx-ext="sse" sse-connect="/secure/stream" sse-swap="snapshot" role="status"><p>{{.Label}}</p></div></section>{{end}}{{define "settings-page"}}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private settings</title><link rel="stylesheet" href="/assets/syntyr.core.css"></head><body><main class="syn-root" hx-history="false">{{template "settings" .}}</main></body></html>{{end}}{{define "events-page"}}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Current status</title><link rel="stylesheet" href="/assets/syntyr.core.css"></head><body><main class="syn-root" hx-history="false"><a href="/secure/events">Refresh status</a>{{template "events" .}}</main></body></html>{{end}}{{define "snapshot"}}<p>{{.Label}}</p>{{end}}`))
+var secureViews = template.Must(template.New("views").Parse(`{{define "settings"}}<section id="settings" class="syn-panel"><h2>Display preferences</h2><form action="/secure/settings" method="post" hx-post="/secure/settings" hx-target="#settings" hx-select="#settings" hx-swap="outerHTML" hx-push-url="false"><input type="hidden" name="csrf" value="{{.CSRF}}"><label for="display-label">Display label</label><input id="display-label" class="syn-input" name="label" value="{{.Label}}" maxlength="80" required><button class="syn-button" type="submit">Save preferences</button></form></section>{{end}}{{define "events"}}<section id="event-panel" class="syn-panel"><div hx-ext="sse" sse-connect="/secure/stream" sse-swap="snapshot" sse-close="complete" hx-target="this" hx-swap="innerHTML" role="status"><p>{{.Label}}</p></div></section>{{end}}{{define "settings-page"}}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private settings</title><link rel="stylesheet" href="/assets/syntyr.core.css"></head><body><main class="syn-root" hx-history="false">{{template "settings" .}}</main></body></html>{{end}}{{define "events-page"}}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Current status</title><link rel="stylesheet" href="/assets/syntyr.core.css"></head><body><main class="syn-root" hx-history="false"><a href="/secure/events">Refresh status</a>{{template "events" .}}</main></body></html>{{end}}{{define "snapshot"}}<p>{{.Label}}</p>{{end}}`))
 
 func newSecurePatterns(origin string, current func(*http.Request) (exampleGrant, bool), save func(*http.Request, exampleGrant, string) bool, interval, lifetime time.Duration) http.Handler {
 	u, e := url.Parse(origin)
@@ -63,12 +63,12 @@ func newSecurePatterns(origin string, current func(*http.Request) (exampleGrant,
 			http.Error(w, "Invalid request", 400)
 			return
 		}
+		partial := r.Header.Get("HX-Request") == "true" && r.Header.Get("HX-History-Restore-Request") != "true"
 		grant, ok := current(r)
 		if !ok || !exampleGrantValid(grant) {
-			http.Error(w, "Forbidden", 403)
+			renderDeniedSecure(w, r, partial)
 			return
 		}
-		partial := r.Header.Get("HX-Request") == "true" && r.Header.Get("HX-History-Restore-Request") != "true"
 		switch r.URL.Path {
 		case "/secure/settings":
 			if r.Method == http.MethodPost {
@@ -144,7 +144,7 @@ func exampleGrantValid(g exampleGrant) bool {
 func renderSecure(w http.ResponseWriter, r *http.Request, current func(*http.Request) (exampleGrant, bool), original exampleGrant, name string) {
 	g, ok := current(r)
 	if !ok || !exampleGrantValid(g) || g.Epoch != original.Epoch {
-		http.Error(w, "Forbidden", 403)
+		renderDeniedSecure(w, r, name == "events" || name == "settings")
 		return
 	}
 	var b bytes.Buffer
@@ -154,6 +154,32 @@ func renderSecure(w http.ResponseWriter, r *http.Request, current func(*http.Req
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	_, _ = w.Write(b.Bytes())
+}
+
+// Only already origin-checked GETs may receive generic, non-sensitive
+// redaction fragments. Native denied navigation and mutation remain 403.
+func renderDeniedSecure(w http.ResponseWriter, r *http.Request, partial bool) {
+	if r.Method == http.MethodGet {
+		switch r.URL.Path {
+		case "/secure/stream":
+			w.Header().Set("Content-Type", "text/event-stream; charset=utf-8")
+			w.Header().Set("X-Accel-Buffering", "no")
+			ctl := http.NewResponseController(w)
+			if ctl.SetWriteDeadline(time.Now().Add(2*time.Second)) != nil {
+				http.Error(w, "Unavailable", 503)
+				return
+			}
+			_, _ = fmt.Fprint(w, "id:\nevent: snapshot\ndata: <p>Unavailable. Refresh after checking your access.</p>\n\nevent: complete\ndata: done\n\n")
+			return
+		case "/secure/events":
+			if partial {
+				w.Header().Set("Content-Type", "text/html; charset=utf-8")
+				_, _ = fmt.Fprint(w, `<section id="event-panel" class="syn-panel"><p role="status">Unavailable. Refresh after checking your access.</p><a href="/secure/events">Refresh status</a></section>`)
+				return
+			}
+		}
+	}
+	http.Error(w, "Forbidden", 403)
 }
 
 func streamSecure(w http.ResponseWriter, r *http.Request, current func(*http.Request) (exampleGrant, bool), original exampleGrant, interval, lifetime time.Duration) {

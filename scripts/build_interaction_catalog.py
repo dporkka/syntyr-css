@@ -81,7 +81,7 @@ def validate_catalog(catalog: dict) -> None:
             if entry["test_file"] != NATIVE_TEST or source.suffix != ".html":
                 raise ValueError(f"{ident}: native recipe needs HTML + native browser regression")
         elif kind == "optional":
-            if entry["test_file"] != "tests/application_controls_browser.cjs" or entry["source"] != "examples/application-controls.html":
+            if (entry["test_file"], entry["source"]) not in {("tests/application_controls_browser.cjs", "examples/application-controls.html"), ("tests/command_launcher_browser.cjs", "examples/command-launcher.html"), ("tests/resizable_workspace_browser.js", "examples/resizable-workspace.html")}:
                 raise ValueError(f"{ident}: optional recipe needs the allowlisted local DOM browser fixture")
         elif entry["test_file"] != EXAMPLE or source.suffix != ".tsx":
             raise ValueError(f"{ident}: headless recipe needs React source + real browser regression")

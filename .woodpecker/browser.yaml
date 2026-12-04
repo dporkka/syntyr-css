@@ -16,6 +16,8 @@ steps:
       - python3 tests/browser_matrix.py --browsers chromium firefox webkit
       - python3 tests/interaction_recipe_browser.py --browsers chromium firefox webkit
       - python3 tests/application_controls_browser.py
+      - python3 tests/command_launcher_browser.py
+      - python3 tests/resizable_workspace_browser.py
       - python3 tests/progressive_reliability_browser.py --browsers chromium firefox webkit
       - python3 tests/accessibility_regression_browser.py --browsers chromium firefox webkit
       - python3 tests/catalog_footer_browser.py --browsers chromium firefox webkit
