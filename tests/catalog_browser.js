@@ -30,6 +30,18 @@ const engines = {chromium, firefox, webkit};
         assert.equal(await page.locator('.catalog-card:not([hidden])').count(), 42);
         assert.equal(await page.locator('.catalog-card[aria-labelledby="catalog-viz-bars-title"]:not([hidden])').count(), 0);
         assert.ok((await page.locator('#catalog-framework-stylesheet').getAttribute('href')).includes('site-releases/0.3.0-alpha.4/'));
+        const minimalist = {paper: '#3d3932', graphite: '#c7d0db', sage: '#315e46'};
+        for (const theme of Object.keys(minimalist)) {
+          assert.equal(await page.locator(`#catalog-theme option[value="${theme}"]`).isDisabled(), true);
+        }
+        await page.locator('#catalog-release-filter').selectOption('source-alpha5');
+        for (const [theme, accent] of Object.entries(minimalist)) {
+          await page.locator('#catalog-theme').selectOption(theme);
+          await page.waitForFunction(expected =>
+            getComputedStyle(document.body).getPropertyValue('--syn-accent').trim() === expected, accent);
+        }
+        await page.locator('#catalog-release-filter').selectOption('published-alpha4');
+        assert.equal(await page.locator('#catalog-theme').inputValue(), 'studio');
         await page.locator('#catalog-release-filter').selectOption('source-alpha5');
         assert.equal((await page.locator('#catalog-release-title').innerText()).trim(), 'Unreleased alpha.5 component examples');
         assert.equal(await page.locator('.catalog-card:not([hidden])').count(), total);

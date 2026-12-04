@@ -39,10 +39,10 @@ class CommercialOfferCatalogTests(unittest.TestCase):
     def test_private_prototype_inventory_is_consistent_with_product_cards(self):
         expected = {
             'console-kit': (12, 36),
-            'pro': (25, 75),
-            'studio': (42, 126),
+            'pro': (26, 78),
+            'studio': (43, 129),
         }
-        self.assertEqual(self.catalog['prototype_inventory_snapshot_date'], '2026-11-18')
+        self.assertEqual(self.catalog['prototype_inventory_snapshot_date'], '2026-12-03')
         products = {product['id']: product for product in self.catalog['products']}
         for slug, (screens, variants) in expected.items():
             with self.subTest(product=slug):
@@ -60,24 +60,36 @@ class CommercialOfferCatalogTests(unittest.TestCase):
                 self.assertIsNotNone(card)
                 self.assertRegex(card.group(1), rf'(?<![0-9]){screens} screen types\b')
                 self.assertRegex(card.group(1), rf'(?<![0-9]){variants} static variants\b')
-        self.assertIn('Additional Pro application screen types</th><td>—</td><td>—</td><td>13</td><td>13</td>', self.html)
-        self.assertIn('November 18, 2026', self.html)
+        self.assertIn('Additional Pro application screen types</th><td>—</td><td>—</td><td>14</td><td>14</td>', self.html)
+        self.assertIn('December 3, 2026', self.html)
         self.assertNotIn('prototype_screen_types', products['agency'])
         self.assertNotIn('prototype_screen_types', products['core'])
 
     def test_counts_with_extra_leading_digit_are_rejected(self):
-        # An expected "25 screen types" must not match "125 screen types".
-        original = 'to 25 screen types and 75 static variants'
+        # An expected "26 screen types" must not match "126 screen types".
+        original = 'to 26 screen types and 78 static variants'
         self.assertIn(original, self.html)
         class MutatedCatalog(CommercialOfferCatalogTests):
             def setUp(self):
                 super().setUp()
-                self.html = self.html.replace(original, 'to 125 screen types and 75 static variants', 1)
+                self.html = self.html.replace(original, 'to 126 screen types and 78 static variants', 1)
 
         mutated = MutatedCatalog('test_private_prototype_inventory_is_consistent_with_product_cards')
         result = unittest.TestResult()
         mutated.run(result)  # subTest collects failures in the result, not as exceptions.
         self.assertTrue(result.failures, 'A prefixed count must invalidate the card')
+
+    def test_inventory_provenance_and_individual_product_pages(self):
+        self.assertEqual(self.catalog['prototype_inventory_source_commit'],
+                         'eace612b59a9ec2e3a4fc3ca7f8c0a5ef540a9ce')
+        pro = (ROOT / 'docs/pro.html').read_text()
+        studio = (ROOT / 'docs/studio.html').read_text()
+        self.assertIn('26 application screen types and 78 static variants', pro)
+        self.assertIn('43 screen types and 129 static variants', studio)
+        self.assertIn('26 application screens and 17', studio)
+        self.assertIn('separate experimental local-first editor', studio)
+        self.assertIn('Enterprise is not a released SKU', self.html)
+        self.assertNotIn('data-product-id="enterprise"', self.html)
 
     def test_studio_offer_describes_three_merged_website_kits(self):
         studio = next(p for p in self.catalog['products'] if p['id'] == 'studio')
