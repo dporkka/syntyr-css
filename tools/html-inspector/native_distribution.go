@@ -166,6 +166,8 @@ func runNativeCLI(args []string, output io.Writer) error {
 	var result map[string]any
 	var err error
 	switch {
+	case len(args) == 3 && probeContains([]string{"search", "man", "show", "deps"}, args[0]):
+		result, err = nativeDiscovery(args[0], args[1], args[2])
 	case len(args) == 3 && args[0] == "lookup":
 		var c *catalogSnapshot
 		c, err = embeddedCatalog(args[1])
@@ -181,7 +183,7 @@ func runNativeCLI(args []string, output io.Writer) error {
 	case len(args) == 4 && args[0] == "plan":
 		result, err = embeddedPlan(args[1], args[2], args[3])
 	default:
-		return fmt.Errorf("usage: --native-cli version | lookup RELEASE NAME | resolve RELEASE ITEM HOST | plan ITEM HOST PROJECT (read-only)")
+		return fmt.Errorf("usage: --native-cli version | search/man/show/deps RELEASE NAME | lookup RELEASE NAME | resolve RELEASE ITEM HOST | plan ITEM HOST PROJECT (read-only)")
 	}
 	if err != nil {
 		return err

@@ -31,4 +31,7 @@ steps:
       - python3 -m unittest discover -s tests -p test_native_validator_worker.py -v
       - python3 -m unittest discover -s tests -p test_native_catalog_snapshot.py -v
       - python3 -m unittest discover -s tests -p test_native_readonly_distribution.py -v
+      - python3 -m unittest discover -s tests -p test_native_discovery_commands.py -v
+      - python3 -m unittest discover -s tests -p test_native_contract_diff.py -v
+      - python3 -m unittest discover -s tests -p test_native_seeded_differential.py -v
       - rm tools/html-inspector/.ci-inspector tools/html-inspector/.ci-validator-oracle.json

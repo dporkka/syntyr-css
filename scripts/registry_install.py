@@ -285,6 +285,12 @@ def _apply_install(plan: dict, project: Path) -> None:
             raise RegistryError("Would overwrite existing file: " + relative)
         if relative in planned_bytes or entry["sha256"] != _digest(content) or entry["bytes"] != len(content):
             raise RegistryError("Install plan content digest mismatch")
+        if not target.exists():
+            parent = target.parent
+            while not parent.exists():
+                parent = parent.parent
+            if parent.stat().st_dev != project.stat().st_dev:
+                raise RegistryError("Cannot publish " + relative + ": hard links require the destination to share the project staging filesystem")
         planned_bytes[relative] = content
     files = dict(existing["files"]) if existing else {}
     files.update({path: _digest(data) for path, data in planned_bytes.items()})
@@ -358,7 +364,7 @@ def apply_install(plan: dict, project: Path) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Plan, install, or verify a local Syntyr registry item")
+    parser = argparse.ArgumentParser(description="Plan, install, or verify a local Syntyr registry item", epilog="Apply requires hard-link support and destinations on the project staging filesystem. Retry identical complete assets; never remove a live installer guard.")
     parser.add_argument("item", help="Name from registry/registry.json")
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--host", choices=sorted({"html", *SSR_HOSTS}), default="html")
