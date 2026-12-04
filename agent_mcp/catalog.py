@@ -118,6 +118,10 @@ class SyntyrCatalog:
                 return file
         return None
 
+    def search_assets(self, kind: str, query: str = "", release: str = PUBLISHED, offset: int = 0):
+        from .assets import search
+        return search(self.root, kind, query, release, offset)
+
     def search_registry(self, query: str = "", release: str = PUBLISHED, offset: int = 0):
         from .registry import search
         return search(self.root, query, release, offset)
