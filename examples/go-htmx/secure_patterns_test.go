@@ -71,12 +71,17 @@ func TestSecurePatternFixture(t *testing.T) {
 		return string(b)
 	}
 	read(req("GET", "/secure/settings", "", false, false, nil), 403)
-	page := read(req("GET", "/secure/settings", "", false, true, nil), 200)
+	nativePage := req("GET", "/secure/settings", "", false, true, nil)
+	if nativePage.Header.Get("Referrer-Policy") != "same-origin" {
+		t.Fatal("native form origin preservation")
+	}
+	page := read(nativePage, 200)
 	if !strings.Contains(page, "<!doctype html") || !strings.Contains(page, "&lt;img src=x&gt;") || strings.Contains(page, "<img src=x>") {
 		t.Fatal(page)
 	}
 	form := url.Values{"csrf": {"fixture-csrf"}, "label": {"Updated"}}
 	read(req("POST", "/secure/settings", "https://foreign.invalid", true, true, form), 403)
+	read(req("POST", "/secure/settings", "null", false, true, form), 403)
 	form.Set("csrf", "bad")
 	read(req("POST", "/secure/settings", origin, true, true, form), 403)
 	form.Set("csrf", "fixture-csrf")
