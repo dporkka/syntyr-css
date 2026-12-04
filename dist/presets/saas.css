@@ -69,6 +69,12 @@
     --syn-border-subtle: color-mix(in srgb, var(--syn-frame) 60%, transparent);
     /* These aliases recompute in nested themed regions. */
     --syn-text-subtle: var(--syn-muted);
+    --syn-type-surface: var(--syn-bg);
+    --syn-text-heading: var(--syn-text);
+    --syn-text-subheading: var(--syn-muted);
+    --syn-text-body: var(--syn-text);
+    --syn-text-caption: var(--syn-text-subtle);
+    --syn-text-link: var(--syn-accent);
     --syn-border-default: var(--syn-frame);
     --syn-border-hover: var(--syn-frame-strong);
     --syn-border-focus: var(--syn-accent);
@@ -482,13 +488,14 @@
 
   /* One canonical UI default, including explicit application-profile scopes. */
   :where(.syn-root, .syn-root [data-syn-theme],
-         .syn-root[data-syn-typography="application"], .syn-root [data-syn-typography="application"]) {
+         .syn-root[data-syn-typography="application"], .syn-root [data-syn-typography="application"],
+         .syn-root[data-syn-font], .syn-root [data-syn-font]) {
     --syn-font-ui: var(--syn-font);
   }
-  :where(.syn-root[data-syn-theme="grid"]:not([data-syn-typography="application"]),
-         .syn-root [data-syn-theme="grid"]:not([data-syn-typography="application"]),
-         .syn-root[data-syn-theme="terminal"]:not([data-syn-typography="application"]),
-         .syn-root [data-syn-theme="terminal"]:not([data-syn-typography="application"])) {
+  :where(.syn-root[data-syn-theme="grid"]:not([data-syn-typography="application"]):not([data-syn-font]),
+         .syn-root [data-syn-theme="grid"]:not([data-syn-typography="application"]):not([data-syn-font]),
+         .syn-root[data-syn-theme="terminal"]:not([data-syn-typography="application"]):not([data-syn-font]),
+         .syn-root [data-syn-theme="terminal"]:not([data-syn-typography="application"]):not([data-syn-font])) {
     --syn-font-ui: var(--syn-mono);
   }
 
@@ -506,6 +513,249 @@
       --syn-horizon-alpha: 0%;
       --syn-scanline-alpha: 0%;
     }
+  }
+
+  /* Opt-in typography profiles; named fonts are local/host-provided, never downloaded. */
+  :where(.syn-root[data-syn-font="modern-minimal"], .syn-root [data-syn-font="modern-minimal"]) {
+    --syn-font: "Inter", system-ui, sans-serif;
+    --syn-font-display: "Inter", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="precision"], .syn-root [data-syn-font="precision"]) {
+    --syn-font: "Geist", system-ui, sans-serif;
+    --syn-font-display: "Geist", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="modern-product"], .syn-root [data-syn-font="modern-product"]) {
+    --syn-font: "Inter", system-ui, sans-serif;
+    --syn-font-display: "Manrope", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="soft-modern"], .syn-root [data-syn-font="soft-modern"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="friendly-saas"], .syn-root [data-syn-font="friendly-saas"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Outfit", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="professional"], .syn-root [data-syn-font="professional"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="contemporary"], .syn-root [data-syn-font="contemporary"]) {
+    --syn-font: "Inter", system-ui, sans-serif;
+    --syn-font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="clean-enterprise"], .syn-root [data-syn-font="clean-enterprise"]) {
+    --syn-font: "Public Sans", system-ui, sans-serif;
+    --syn-font-display: "Public Sans", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="bold-modern"], .syn-root [data-syn-font="bold-modern"]) {
+    --syn-font: "Inter", system-ui, sans-serif;
+    --syn-font-display: "Space Grotesk", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="creative-studio"], .syn-root [data-syn-font="creative-studio"]) {
+    --syn-font: "Manrope", system-ui, sans-serif;
+    --syn-font-display: "Syne", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="architectural"], .syn-root [data-syn-font="architectural"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "Montserrat", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="geometric"], .syn-root [data-syn-font="geometric"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Sora", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="approachable"], .syn-root [data-syn-font="approachable"]) {
+    --syn-font: "Open Sans", system-ui, sans-serif;
+    --syn-font-display: "Poppins", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="product-launch"], .syn-root [data-syn-font="product-launch"]) {
+    --syn-font: "Inter", system-ui, sans-serif;
+    --syn-font-display: "Inter Tight", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="editorial"], .syn-root [data-syn-font="editorial"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "Playfair Display", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="luxury-minimal"], .syn-root [data-syn-font="luxury-minimal"]) {
+    --syn-font: "Inter", system-ui, sans-serif;
+    --syn-font-display: "Instrument Serif", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="refined"], .syn-root [data-syn-font="refined"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Cormorant Garamond", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="contemporary-serif"], .syn-root [data-syn-font="contemporary-serif"]) {
+    --syn-font: "Manrope", system-ui, sans-serif;
+    --syn-font-display: "Fraunces", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="publishing"], .syn-root [data-syn-font="publishing"]) {
+    --syn-font: "Inter", system-ui, sans-serif;
+    --syn-font-display: "Newsreader", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="academic"], .syn-root [data-syn-font="academic"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "Source Serif 4", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="professional-editorial"], .syn-root [data-syn-font="professional-editorial"]) {
+    --syn-font: "Lato", system-ui, sans-serif;
+    --syn-font-display: "Libre Baskerville", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="wellness"], .syn-root [data-syn-font="wellness"]) {
+    --syn-font: "Nunito Sans", system-ui, sans-serif;
+    --syn-font-display: "Lora", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="developer"], .syn-root [data-syn-font="developer"]) {
+    --syn-font: "Geist", system-ui, sans-serif;
+    --syn-font-display: "Geist", system-ui, sans-serif;
+    --syn-mono: "Geist Mono", ui-monospace, monospace;
+  }
+  :where(.syn-root[data-syn-font="engineering"], .syn-root [data-syn-font="engineering"]) {
+    --syn-font: "IBM Plex Sans", system-ui, sans-serif;
+    --syn-font-display: "IBM Plex Sans", system-ui, sans-serif;
+    --syn-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  :where(.syn-root[data-syn-text-palette="pure-minimal"], .syn-root [data-syn-text-palette="pure-minimal"]) {
+    --syn-type-surface: #FFFFFF;
+    --syn-text-heading: #000000;
+    --syn-text-subheading: #404040;
+    --syn-text-body: #404040;
+    --syn-text-caption: #595959;
+    --syn-text-link: #1D4ED8;
+  }
+  :where(.syn-root[data-syn-text-palette="soft-monochrome"], .syn-root [data-syn-text-palette="soft-monochrome"]) {
+    --syn-type-surface: #FAFAFA;
+    --syn-text-heading: #171717;
+    --syn-text-subheading: #525252;
+    --syn-text-body: #525252;
+    --syn-text-caption: #666666;
+    --syn-text-link: #404040;
+  }
+  :where(.syn-root[data-syn-text-palette="slate-professional"], .syn-root [data-syn-text-palette="slate-professional"]) {
+    --syn-type-surface: #FFFFFF;
+    --syn-text-heading: #0F172A;
+    --syn-text-subheading: #334155;
+    --syn-text-body: #475569;
+    --syn-text-caption: #586579;
+    --syn-text-link: #1D4ED8;
+  }
+  :where(.syn-root[data-syn-text-palette="warm-editorial"], .syn-root [data-syn-text-palette="warm-editorial"]) {
+    --syn-type-surface: #FAF8F4;
+    --syn-text-heading: #292524;
+    --syn-text-subheading: #57534E;
+    --syn-text-body: #57534E;
+    --syn-text-caption: #6B625B;
+    --syn-text-link: #92400E;
+  }
+  :where(.syn-root[data-syn-text-palette="corporate-navy"], .syn-root [data-syn-text-palette="corporate-navy"]) {
+    --syn-type-surface: #FFFFFF;
+    --syn-text-heading: #10213E;
+    --syn-text-subheading: #1E3A5F;
+    --syn-text-body: #475569;
+    --syn-text-caption: #586579;
+    --syn-text-link: #1D4ED8;
+  }
+  :where(.syn-root[data-syn-text-palette="natural-sage"], .syn-root [data-syn-text-palette="natural-sage"]) {
+    --syn-type-surface: #F7F9F5;
+    --syn-text-heading: #1A2E22;
+    --syn-text-subheading: #243D30;
+    --syn-text-body: #43594A;
+    --syn-text-caption: #526659;
+    --syn-text-link: #166534;
+  }
+  :where(.syn-root[data-syn-text-palette="graphite-dark"], .syn-root [data-syn-text-palette="graphite-dark"]) {
+    --syn-type-surface: #121212;
+    --syn-text-heading: #FAFAFA;
+    --syn-text-subheading: #E5E5E5;
+    --syn-text-body: #B3B3B3;
+    --syn-text-caption: #999999;
+    --syn-text-link: #93C5FD;
+  }
+  :where(.syn-root[data-syn-text-palette="midnight-blue"], .syn-root [data-syn-text-palette="midnight-blue"]) {
+    --syn-type-surface: #0B1120;
+    --syn-text-heading: #F8FAFC;
+    --syn-text-subheading: #E2E8F0;
+    --syn-text-body: #CBD5E1;
+    --syn-text-caption: #94A3B8;
+    --syn-text-link: #60A5FA;
+  }
+  :where(.syn-root[data-syn-text-palette="warm-dark"], .syn-root [data-syn-text-palette="warm-dark"]) {
+    --syn-type-surface: #1C1917;
+    --syn-text-heading: #FAFAF9;
+    --syn-text-subheading: #E7E5E4;
+    --syn-text-body: #D6D3D1;
+    --syn-text-caption: #A8A29E;
+    --syn-text-link: #FBBF24;
+  }
+  :where(.syn-root[data-syn-text-palette="oled-minimal"], .syn-root [data-syn-text-palette="oled-minimal"]) {
+    --syn-type-surface: #000000;
+    --syn-text-heading: #FFFFFF;
+    --syn-text-subheading: #E5E5E5;
+    --syn-text-body: #BDBDBD;
+    --syn-text-caption: #A3A3A3;
+    --syn-text-link: #FFFFFF;
+  }
+  :where(.syn-root[data-syn-type-scale="compact-dashboard"], .syn-root [data-syn-type-scale="compact-dashboard"]) {
+    --syn-type-display: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-section: clamp(1.0625rem, 0.9732rem + 0.4464vi, 1.375rem);
+    --syn-type-heading: clamp(1rem, 0.9643rem + 0.1786vi, 1.125rem);
+    --syn-type-body: 0.875rem;
+    --syn-type-page-title: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8750rem + 0.0000vi, 0.875rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="standard-application"], .syn-root [data-syn-type-scale="standard-application"]) {
+    --syn-type-display: clamp(1.5rem, 1.2857rem + 1.0714vi, 2.25rem);
+    --syn-type-section: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-heading: clamp(1.0625rem, 0.9732rem + 0.4464vi, 1.375rem);
+    --syn-type-body: 1rem;
+    --syn-type-page-title: clamp(1.5rem, 1.2857rem + 1.0714vi, 2.25rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8393rem + 0.1786vi, 1rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="marketing"], .syn-root [data-syn-type-scale="marketing"]) {
+    --syn-type-display: clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem);
+    --syn-type-section: clamp(1.875rem, 1.5536rem + 1.6071vi, 3rem);
+    --syn-type-heading: clamp(1.375rem, 1.1964rem + 0.8929vi, 2rem);
+    --syn-type-body: 1.125rem;
+    --syn-type-page-title: clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem);
+    --syn-type-card-heading: clamp(1rem, 0.8571rem + 0.7143vi, 1.5rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="editorial"], .syn-root [data-syn-type-scale="editorial"]) {
+    --syn-type-display: clamp(2.125rem, 1.7321rem + 1.9643vi, 3.5rem);
+    --syn-type-section: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-heading: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-body: 1.125rem;
+    --syn-type-page-title: clamp(2.125rem, 1.7321rem + 1.9643vi, 3.5rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.7500rem + 0.6250vi, 1.3125rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="expressive-display"], .syn-root [data-syn-type-scale="expressive-display"]) {
+    --syn-type-display: clamp(3.375rem, 2.6250rem + 3.7500vi, 6rem);
+    --syn-type-section: clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem);
+    --syn-type-heading: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-body: 1.125rem;
+    --syn-type-page-title: clamp(3.375rem, 2.6250rem + 3.7500vi, 6rem);
+    --syn-type-card-heading: clamp(1.1875rem, 0.9911rem + 0.9821vi, 1.875rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="documentation"], .syn-root [data-syn-type-scale="documentation"]) {
+    --syn-type-display: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-section: clamp(1.3125rem, 1.1518rem + 0.8036vi, 1.875rem);
+    --syn-type-heading: clamp(1.125rem, 1.0179rem + 0.5357vi, 1.5rem);
+    --syn-type-body: 1rem;
+    --syn-type-page-title: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8036rem + 0.3571vi, 1.125rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="reading-optimized"], .syn-root [data-syn-type-scale="reading-optimized"]) {
+    --syn-type-display: clamp(1.6875rem, 1.4196rem + 1.3393vi, 2.625rem);
+    --syn-type-section: clamp(1.375rem, 1.1964rem + 0.8929vi, 2rem);
+    --syn-type-heading: clamp(1.125rem, 1.0179rem + 0.5357vi, 1.5rem);
+    --syn-type-body: 1.25rem;
+    --syn-type-page-title: clamp(1.6875rem, 1.4196rem + 1.3393vi, 2.625rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8036rem + 0.3571vi, 1.125rem);
+    --syn-leading-body: 1.75;
   }
 }
 @layer syn.base {
@@ -679,6 +929,61 @@
     &.syn-alert--warning { border-inline-start-color: var(--syn-warning); }
     &.syn-code { font: .85em/1.5 var(--syn-mono); overflow-wrap: anywhere; background: var(--syn-surface-hi); padding: .12em .35em; }
     @media (forced-colors: active) { &.syn-badge, &.syn-alert { border-color: CanvasText; } }
+
+    /* Opt-in role classes compose with the existing semantic heading classes. */
+    &.syn-type-heading { color: var(--syn-text-heading); min-inline-size: 0; overflow-wrap: anywhere; }
+    &.syn-type-subheading { color: var(--syn-text-subheading); font-family: var(--syn-font-ui); font-size: var(--syn-type-body); line-height: var(--syn-leading-body); max-inline-size: 65ch; overflow-wrap: anywhere; }
+    &.syn-type-body { color: var(--syn-text-body); font: 400 var(--syn-type-body)/var(--syn-leading-body) var(--syn-font-ui); overflow-wrap: anywhere; }
+    &.syn-type-caption { color: var(--syn-text-caption); font-size: var(--syn-type-xs); }
+    &.syn-type-link { color: var(--syn-text-link); text-decoration: underline; }
+    &.syn-type-heading--minimal-bold { font-weight: 700; letter-spacing: -.035em; }
+    &.syn-type-heading--balanced { text-wrap: balance; font-weight: 650; }
+    &.syn-type-heading--centered { text-align: center; margin-inline: auto; text-wrap: balance; }
+    &.syn-type-heading--enterprise { font-family: var(--syn-font-ui); font-weight: 650; letter-spacing: -.02em; }
+    &.syn-type-heading--technical { font-family: var(--syn-mono); letter-spacing: -.04em; }
+    &.syn-type-heading--accent { color: var(--syn-text-link); }
+    &.syn-type-heading--vertical-accent { border-inline-start: .2em solid currentColor; padding-inline-start: .45em; }
+    &.syn-type-heading--numbered { font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+    &.syn-type-heading--editorial-serif { font-family: Georgia, serif; font-weight: 500; line-height: 1.18; }
+    &.syn-type-heading--ultralight { font-weight: 300; letter-spacing: -.035em; }
+    &.syn-type-heading--heavy { font-weight: 900; letter-spacing: -.04em; }
+    &.syn-type-heading--condensed { font-family: 'Arial Narrow', 'Roboto Condensed', sans-serif; font-weight: 700; }
+    &.syn-type-heading--wide { letter-spacing: .065em; font-weight: 600; }
+    &.syn-type-heading--uppercase { text-transform: uppercase; letter-spacing: .06em; }
+    &.syn-type-heading--underline { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .07em; }
+    &.syn-type-heading--section-rule { border-block-end: 1px solid currentColor; padding-block-end: .45em; }
+    &.syn-type-heading--top-rule { border-block-start: 1px solid currentColor; padding-block-start: .45em; }
+    &.syn-type-heading--double-rule { border-block: 3px double currentColor; padding-block: .35em; }
+    &.syn-type-heading--compact { font-size: var(--syn-type-heading); line-height: 1.2; }
+    &.syn-type-heading--large-display { font-size: var(--syn-type-display); line-height: 1.06; }
+    &.syn-type-heading--italic { font-style: italic; font-weight: 500; }
+    &.syn-type-heading--small-caps { font-variant-caps: small-caps; letter-spacing: .04em; }
+    &.syn-type-heading--flush-end { text-align: end; }
+    &.syn-type-heading--monospace { font-family: var(--syn-mono); font-weight: 500; }
+    &.syn-type-heading--relaxed { line-height: 1.4; letter-spacing: 0; }
+    &.syn-type-heading--tight { line-height: 1.05; letter-spacing: -.055em; }
+    &.syn-type-heading--short-measure { max-inline-size: 14ch; text-wrap: balance; }
+    &.syn-type-heading--long-measure { max-inline-size: 34ch; text-wrap: pretty; }
+    &.syn-type-heading--accent-rule { border-block-end: .12em solid var(--syn-text-link); padding-block-end: .3em; }
+    &.syn-type-heading--quiet { font-weight: 500; letter-spacing: -.015em; }
+    &.syn-type-subheading--standard { font-weight: 400; }
+    &.syn-type-subheading--lead { font-size: calc(var(--syn-type-body) * 1.125); line-height: 1.55; }
+    &.syn-type-subheading--compact { font-size: var(--syn-type-sm); line-height: 1.4; }
+    &.syn-type-subheading--centered { text-align: center; margin-inline: auto; }
+    &.syn-type-subheading--eyebrow { font-size: var(--syn-type-xs); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+    &.syn-type-subheading--accent { color: var(--syn-text-link); }
+    &.syn-type-subheading--strong { font-weight: 650; }
+    &.syn-type-subheading--editorial { font-family: Georgia, serif; line-height: 1.7; }
+    &.syn-type-subheading--italic { font-style: italic; }
+    &.syn-type-subheading--technical { font-family: var(--syn-mono); }
+    &.syn-type-subheading--rule { border-block-start: 1px solid currentColor; padding-block-start: .6em; }
+    &.syn-type-subheading--vertical-accent { border-inline-start: 2px solid currentColor; padding-inline-start: .75em; }
+    &.syn-type-subheading--short-measure { max-inline-size: 40ch; text-wrap: balance; }
+    &.syn-type-subheading--long-measure { max-inline-size: 72ch; text-wrap: pretty; }
+    &.syn-type-subheading--spaced { letter-spacing: .04em; line-height: 1.75; }
+    &[data-syn-text-palette] { background-color: var(--syn-type-surface); color: var(--syn-text-body); }
+    &[data-syn-font] { font-family: var(--syn-font-ui); }
+    &[data-syn-type-scale] { font-size: var(--syn-type-body); line-height: var(--syn-leading-body); }
   }
 }
 @layer syn.components {

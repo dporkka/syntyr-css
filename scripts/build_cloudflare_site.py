@@ -319,7 +319,7 @@ PUBLIC_DOCS = (
     "editor-integration.md", "recipes.md", "saas-cli-business.md", "products.html", "pro.html", "studio.html", "integration-services.html",
     "cms-integration.md", "site-generator-decision.md", "static-site-generators.md", "site-builders.md", "tailwind-research.md", "tailwind-alternative.html",
     "wordpress.md", "shopify.md", "wix.md", "webflow.md", "framer.md", "squarespace.md", "ghost.md", "hubspot.md", "drupal.md", "joomla.md", "carrd.md", "duda.md", "tilda.md",
-    "theme-customization.md", "theme-editor.html", "theme-editor.js", "symbols.md", "ascii-effects.md",
+    "theme-customization.md", "theme-editor.html", "theme-editor.js", "typography-studio.html", "typography-studio.css", "typography-studio.js", "symbols.md", "ascii-effects.md",
     "vertigo-integration.md", "rust-saas-integration.md", "viz.md", "geo.md",
 )
 
@@ -335,6 +335,13 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     for path, expected in theme_inventory().items():
         if not path.exists() or path.read_text(encoding="utf-8") != expected:
             raise ValueError(f"Stale theme inventory: {path.name}; run scripts/theme_registry.py")
+    if __package__:
+        from .typography_registry import outputs as typography_inventory
+    else:
+        from typography_registry import outputs as typography_inventory
+    for path, expected in typography_inventory().items():
+        if not path.exists() or path.read_text(encoding="utf-8") != expected:
+            raise ValueError(f"Stale typography inventory: {path.name}; run scripts/typography_registry.py")
     # Both galleries are generated from reviewed, MIT-owned source fragments.
     if (ROOT / "docs/blocks.html").read_text(encoding="utf-8") != blocks_gallery():
         raise ValueError("Stale blocks gallery: run scripts/build_blocks.py")
@@ -370,6 +377,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         ROOT / "llms.txt",
         ROOT / "llms-full.txt",
         ROOT / "metadata/theme-registry.v1.json",
+        ROOT / "metadata/typography-registry.v1.json",
         ROOT / "metadata/components.json",
         ROOT / "metadata/component-gallery.v1.json",
         ROOT / "metadata/interaction-recipes.json",

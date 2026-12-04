@@ -566,6 +566,26 @@
       "description": "Default foreground text color; check contrast against the current surface."
     },
     {
+      "name": "--syn-text-body",
+      "description": "Text body design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-text-caption",
+      "description": "Text caption design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-text-heading",
+      "description": "Text heading design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-text-link",
+      "description": "Text link design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-text-subheading",
+      "description": "Text subheading design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
       "name": "--syn-text-subtle",
       "description": "Text subtle design token from tokens.css; override in the appropriate Syntyr scope when needed."
     },
@@ -608,6 +628,10 @@
     {
       "name": "--syn-type-sm",
       "description": "Typography scale role type sm; use consistently within the theme."
+    },
+    {
+      "name": "--syn-type-surface",
+      "description": "Typography scale role type surface; use consistently within the theme."
     },
     {
       "name": "--syn-type-xs",
