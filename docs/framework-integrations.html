@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Integrate Syntyr CSS with server-rendered HTML, HTMX, LiveView, Livewire, and frontend frameworks without requiring client-side JavaScript.">
-  <meta name="syntyr-source-sha256" content="bcae641fb1f31d6270846d60356cd4e0357501ceabdd692a4d6eb3465043bf75">
+  <meta name="syntyr-source-sha256" content="f4bb61041a171d5b409d3b2720f6f9bf273aa1e1695cba4df25a387771df3722">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr CSS integration guide: server-rendered HTML and frontend stacks — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/framework-integrations">
@@ -412,6 +412,28 @@ runtime packages. They reuse <code>syntyr.core.css</code> and the same semantic 
 none adds a JavaScript controller, hydration requirement, new <code>syn-*</code> class,
 CSS module or runtime to Syntyr's core. Each server must still handle its own
 user permissions, CSRF defenses for mutations, status codes, and navigation.</p>
+<h3 id="downloadable-go-source-bundles-candidate">Downloadable Go source bundles (candidate)</h3>
+<p>From a checkout of the unreleased alpha.5 source, export the existing five
+components and the exact core CSS as a self-contained, copy-owned Go project:</p>
+<pre tabindex="0"><code class="language-sh">python3 scripts/export_go.py stdlib --release 0.3.0-alpha.5 --output syntyr-stdlib.zip
+python3 scripts/export_go.py templ --release 0.3.0-alpha.5 --output syntyr-templ.zip
+python3 scripts/export_go.py templ --release 0.3.0-alpha.5 --describe
+</code></pre>
+<p>Each deterministic ZIP retains the MIT license, exact source and CSS hashes,
+and an asset shim using Go embed. Unpack, use patched Go 1.26.11 or later,
+run the included tests, and build the binary; the templ project also requires
+its pinned compiler (run its included README commands). The standard-library
+project has no third-party module dependency. The executable can serve the
+embedded stylesheet without a working-directory dependency. The CLI will not
+replace an existing file. MCP exposes read-only manifest discovery via
+get_go_export with an explicit candidate release.</p>
+<p>These bundles cover the native GET-only component fixtures, not arbitrary
+playground-to-Go translation, private kits, or a published Go module.
+The templ bundle also includes the optional Go Datastar Core example; the
+verified, pinned runtime must be supplied separately with the datastar-runtime
+flag. HTMX and Datastar remain opt-in; follow the fragment and authorization
+guidance below rather than treating the exported demo as an authenticated
+reactive application.</p>
 <h3 id="htmx-and-datastar-fragments-built-from-the-same-components">HTMX and Datastar fragments built from the same components</h3>
 <p>The <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/server-components-node/fragments">Node.js HTML fragment demo</a>
 reuses the <strong>same copy-owned</strong> <code>field</code>, <code>notice</code>, <code>button</code>, <code>table</code> and
@@ -830,6 +852,7 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-4-migration-separate-from-syntyr">HTMX 4 migration (separate from Syntyr)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#composable-server-html-components-go-standard-library">Composable server HTML components (Go standard library)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#additional-copy-owned-server-component-adapters">Additional copy-owned server component adapters</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#downloadable-go-source-bundles-candidate">Downloadable Go source bundles (candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-and-datastar-fragments-built-from-the-same-components">HTMX and Datastar fragments built from the same components</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#server-driven-html-optional-request-state-bridge">Server-driven HTML: optional request-state bridge</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#phoenix-liveview-heex">Phoenix LiveView (HEEx)</a>
@@ -865,6 +888,7 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-4-migration-separate-from-syntyr">HTMX 4 migration (separate from Syntyr)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#composable-server-html-components-go-standard-library">Composable server HTML components (Go standard library)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#additional-copy-owned-server-component-adapters">Additional copy-owned server component adapters</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#downloadable-go-source-bundles-candidate">Downloadable Go source bundles (candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-and-datastar-fragments-built-from-the-same-components">HTMX and Datastar fragments built from the same components</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#server-driven-html-optional-request-state-bridge">Server-driven HTML: optional request-state bridge</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#phoenix-liveview-heex">Phoenix LiveView (HEEx)</a>
