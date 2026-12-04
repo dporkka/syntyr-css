@@ -28,6 +28,12 @@ class GoExportTests(unittest.TestCase):
                     self.assertIn(b"//go:embed assets/syntyr.core.css", z.read("embedded_assets.go"))
                     manifest = json.loads(z.read("manifest.json"))
                     self.assertEqual(manifest, describe(target, CANDIDATE))
+                    self.assertEqual(manifest["optional_adapters"],
+                                     ["datastar-core-v1.0.5"] if target == "templ" else [])
+                    if target == "templ":
+                        for name in ("datastar.go", "datastar.templ", "datastar_test.go"):
+                            self.assertEqual(z.read(name), (ROOT / "examples" / example / name).read_bytes())
+                        self.assertFalse(any(name.endswith(".js") for name in names))
                     self.assertEqual(manifest["license"], "MIT")
                     self.assertEqual(manifest["release_status"], "unreleased_candidate")
                     self.assertEqual(names, set(manifest["files"]) | {"manifest.json"})

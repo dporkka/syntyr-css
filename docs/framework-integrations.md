@@ -389,9 +389,11 @@ get_go_export with an explicit candidate release.
 
 These bundles cover the native GET-only component fixtures, not arbitrary
 playground-to-Go translation, private kits, or a published Go module.
-HTMX and Datastar integration remains separately opt-in; follow the fragment
-and authorization guidance below rather than treating the exported demo as an
-authenticated reactive application.
+The templ bundle also includes the optional Go Datastar Core example; the
+verified, pinned runtime must be supplied separately with the datastar-runtime
+flag. HTMX and Datastar remain opt-in; follow the fragment and authorization
+guidance below rather than treating the exported demo as an authenticated
+reactive application.
 
 ### HTMX and Datastar fragments built from the same components
 
