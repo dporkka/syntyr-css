@@ -59,6 +59,20 @@ const server = http.createServer((req, res) => {
     await page.locator("#catalog-language").selectOption("es");
     await page.waitForURL("**/docs/blocks.html?lang=es");
     assert.equal(await page.locator("#block-title-hero-product").textContent(),"Portada de lanzamiento de producto");
+    for (const [language, title] of [["zh-CN","按钮"],["ja","ボタン"],["de","Schaltflächen"],["fr","Boutons"],["ar","الأزرار"]]) {
+      await page.goto(base+"/docs/catalog.html?lang="+language);
+      assert.equal(await page.locator("#catalog-language").inputValue(),language);
+      assert.equal(await page.locator("#catalog-buttons-title").textContent(),title);
+      assert.equal(await page.locator("#catalog-buttons-title").getAttribute("lang"),language);
+    }
+    await page.goto(base+"/ar/search/");
+    await page.locator('[data-site-language="ja"]').click();
+    await page.waitForURL("**/ja/search/");
+    await page.goto(base+"/docs/components.html");
+    assert.equal(new URL(page.url()).pathname,"/docs/components.html");
+    await page.keyboard.press("Control+k");
+    await page.waitForURL("**/ja/search/#site-search-input");
+    await page.waitForFunction(()=>document.activeElement.id==="site-search-input");
     await page.goto(base+"/ar/start/");
     await page.keyboard.press("Control+k");
     await page.waitForURL("**/ar/search/#site-search-input");
@@ -71,6 +85,6 @@ const server = http.createServer((req, res) => {
     assert.equal(await staticPage.locator("#site-search-controls").isVisible(),false);
     assert.ok(await staticPage.locator('[data-search-kind="component"]:visible').count()>40);
     await staticContext.close();
-    console.log("PASS: 21 localized mobile routes; component/token/Arabic search; Ctrl+K focus; no-JS Arabic directory; actual catalogs and persisted language; no page errors");
+    console.log("PASS: 21 localized mobile routes; component/token/Arabic search; Ctrl+K focus; no-JS Arabic directory; eight catalog locales; explicit preference across documentation; no page errors");
   } finally { if(browser) await browser.close(); server.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});

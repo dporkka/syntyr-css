@@ -5,12 +5,12 @@ if __package__:
     from .localized_site import LOCALES, COPY
     from . import locale_expansion as expansion
     from .locale_integrity import validate
-    from .component_discovery import search_sections, add_shortcuts, add_catalog_locale, LABELS
+    from .component_discovery import records, search_sections, add_shortcuts, add_catalog_locale, LABELS
 else:
     from localized_site import LOCALES, COPY
     import locale_expansion as expansion
     from locale_integrity import validate
-    from component_discovery import search_sections, add_shortcuts, add_catalog_locale, LABELS
+    from component_discovery import records, search_sections, add_shortcuts, add_catalog_locale, LABELS
 
 # Localize human-facing terms, never the stable CSS class names.
 TEXT = {
@@ -68,7 +68,7 @@ def path_href(path):
 def nav(language, section):
     copy = TEXT[language]
     links = " · ".join(
-        f'<a href="/{prefix}{section}/" lang="{code}" hreflang="{code}"'
+        f'<a href="/{prefix}{section}/" lang="{code}" hreflang="{code}" data-site-language="{code}"'
         + (' aria-current="page"' if code == language else "") + f'>{escape(label)}</a>'
         for code, (prefix, label) in LOCALES.items()
     )
@@ -148,6 +148,7 @@ def add_discovery(files, site_url, noindex, api, revisions):
         entries.append((path, language, unescape(title.group(1)).strip(),
                         unescape(desc.group(1)).strip() if desc else ""))
 
+    component_records = tuple(records(files, api))
     for language, copy in TEXT.items():
         prefix = route_prefix(language)
         rows = []
@@ -163,9 +164,9 @@ def add_discovery(files, site_url, noindex, api, revisions):
                 f'<div id="site-search-controls" hidden><label for="site-search-input">{escape(copy["query"])}</label>'
                 '<input type="search" id="site-search-input" class="syn-input" autocomplete="off">'
                 f'<p role="status" id="site-search-status" data-empty="{escape(copy["empty"], quote=True)}" data-count="{escape(copy["count"], quote=True)}"></p></div>'
-                '<ul id="site-search-list">' + "".join(rows) + '</ul>' + search_sections(files, api, language))
+                '<ul id="site-search-list">' + "".join(rows) + '</ul>' + search_sections(component_records, language))
         files[prefix + "search/index.html"] = page(language, "search", copy["search"], copy["note"], body,
-                                                    '<script src="/assets/localized-search.js" defer></script>').encode()
+                                                    '<script src="/assets/localized-search.js" defer></script>\n<script src="/assets/search-shortcut.js" defer></script>').encode()
 
     add_shortcuts(files)
     add_catalog_locale(files)
