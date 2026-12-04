@@ -23,8 +23,8 @@ const server = http.createServer((req, res) => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(origin + '/docs/trust-assets.html');
-    assert.equal(await page.locator('.asset-card:visible').count(), 24);
-    assert.equal(await page.locator('.asset-card img').evaluateAll(imgs => imgs.filter(i => i.complete && i.naturalWidth > 0).length), 48);
+    assert.equal(await page.locator('.asset-card:visible').count(), 36);
+    assert.equal(await page.locator('.asset-card img').evaluateAll(imgs => imgs.filter(i => i.complete && i.naturalWidth > 0).length), 72);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.locator('#asset-search').fill('30-day');
     assert.equal(await page.locator('.asset-card:visible').count(), 1);
@@ -39,7 +39,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#asset-search').fill('no match 123');
     assert.equal(await page.locator('.asset-card:visible').count(), 0);
     await page.locator('#asset-search').fill('');
-    assert.equal(await page.locator('.asset-card:visible').count(), 24);
+    assert.equal(await page.locator('.asset-card:visible').count(), 36);
     await page.locator('#asset-editor').waitFor({state:'visible'});
     await page.locator('#edit-shape').selectOption('shield');
     await page.locator('#edit-theme').selectOption('dark');
@@ -94,7 +94,7 @@ const server = http.createServer((req, res) => {
     const noJS = await browser.newContext({javaScriptEnabled:false});
     const plain = await noJS.newPage();
     await plain.goto(origin + '/docs/trust-assets.html');
-    assert.equal(await plain.locator('.asset-card:visible').count(), 24);
+    assert.equal(await plain.locator('.asset-card:visible').count(), 36);
     await plain.locator('summary').first().click();
     assert.match(await plain.locator('textarea:visible').first().inputValue(), /<img/);
     console.log('PASS: baseline gallery, mobile, CSP-safe editor, localized text, dark shield, responsive trust bar, SVG/PNG/WebP downloads, localized collection ZIP/sprite/JSON and guarded restoration');

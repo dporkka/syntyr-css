@@ -358,6 +358,174 @@
         "icon-dark": "warranty-icon-dark.svg",
         "icon-mono": "warranty-icon-mono.svg"
       }
+    },
+    {
+      "id": "verified-purchase",
+      "label": "Verified purchase",
+      "category": "Marketplace and social proof",
+      "condition": "Only for a review tied to a verified completed purchase.",
+      "icon": "verified-purchase-icon.svg",
+      "badge": "verified-purchase-badge.svg",
+      "variants": {
+        "badge-dark": "verified-purchase-badge-dark.svg",
+        "badge-mono": "verified-purchase-badge-mono.svg",
+        "icon-dark": "verified-purchase-icon-dark.svg",
+        "icon-mono": "verified-purchase-icon-mono.svg"
+      }
+    },
+    {
+      "id": "seller-verification",
+      "label": "Seller verification",
+      "category": "Marketplace and social proof",
+      "condition": "Link to the actual identity verification process and its limitations.",
+      "icon": "seller-verification-icon.svg",
+      "badge": "seller-verification-badge.svg",
+      "variants": {
+        "badge-dark": "seller-verification-badge-dark.svg",
+        "badge-mono": "seller-verification-badge-mono.svg",
+        "icon-dark": "seller-verification-icon-dark.svg",
+        "icon-mono": "seller-verification-icon-mono.svg"
+      }
+    },
+    {
+      "id": "buyer-protection",
+      "label": "Buyer protection",
+      "category": "Marketplace and social proof",
+      "condition": "Link to the actual buyer protection terms, eligibility and exclusions.",
+      "icon": "buyer-protection-icon.svg",
+      "badge": "buyer-protection-badge.svg",
+      "variants": {
+        "badge-dark": "buyer-protection-badge-dark.svg",
+        "badge-mono": "buyer-protection-badge-mono.svg",
+        "icon-dark": "buyer-protection-icon-dark.svg",
+        "icon-mono": "buyer-protection-icon-mono.svg"
+      }
+    },
+    {
+      "id": "customer-reviews",
+      "label": "Customer reviews",
+      "category": "Marketplace and social proof",
+      "condition": "Link to genuine customer reviews; do not imply ratings or endorsements.",
+      "icon": "customer-reviews-icon.svg",
+      "badge": "customer-reviews-badge.svg",
+      "variants": {
+        "badge-dark": "customer-reviews-badge-dark.svg",
+        "badge-mono": "customer-reviews-badge-mono.svg",
+        "icon-dark": "customer-reviews-icon-dark.svg",
+        "icon-mono": "customer-reviews-icon-mono.svg"
+      }
+    },
+    {
+      "id": "api-available",
+      "label": "API available",
+      "category": "SaaS and integrations",
+      "condition": "Link to current API documentation and availability conditions.",
+      "icon": "api-available-icon.svg",
+      "badge": "api-available-badge.svg",
+      "variants": {
+        "badge-dark": "api-available-badge-dark.svg",
+        "badge-mono": "api-available-badge-mono.svg",
+        "icon-dark": "api-available-icon-dark.svg",
+        "icon-mono": "api-available-icon-mono.svg"
+      }
+    },
+    {
+      "id": "sso-available",
+      "label": "SSO available",
+      "category": "SaaS and integrations",
+      "condition": "Only for supported sign-in methods and eligible plans.",
+      "icon": "sso-available-icon.svg",
+      "badge": "sso-available-badge.svg",
+      "variants": {
+        "badge-dark": "sso-available-badge-dark.svg",
+        "badge-mono": "sso-available-badge-mono.svg",
+        "icon-dark": "sso-available-icon-dark.svg",
+        "icon-mono": "sso-available-icon-mono.svg"
+      }
+    },
+    {
+      "id": "data-export",
+      "label": "Data export",
+      "category": "SaaS and integrations",
+      "condition": "Describe supported formats, scope and plan limitations.",
+      "icon": "data-export-icon.svg",
+      "badge": "data-export-badge.svg",
+      "variants": {
+        "badge-dark": "data-export-badge-dark.svg",
+        "badge-mono": "data-export-badge-mono.svg",
+        "icon-dark": "data-export-icon-dark.svg",
+        "icon-mono": "data-export-icon-mono.svg"
+      }
+    },
+    {
+      "id": "webhooks-available",
+      "label": "Webhooks available",
+      "category": "SaaS and integrations",
+      "condition": "Link to documented webhook events and delivery behavior.",
+      "icon": "webhooks-available-icon.svg",
+      "badge": "webhooks-available-badge.svg",
+      "variants": {
+        "badge-dark": "webhooks-available-badge-dark.svg",
+        "badge-mono": "webhooks-available-badge-mono.svg",
+        "icon-dark": "webhooks-available-icon-dark.svg",
+        "icon-mono": "webhooks-available-icon-mono.svg"
+      }
+    },
+    {
+      "id": "dpa-available",
+      "label": "DPA available",
+      "category": "Privacy and compliance information",
+      "condition": "Link to the actual data processing agreement and eligibility.",
+      "icon": "dpa-available-icon.svg",
+      "badge": "dpa-available-badge.svg",
+      "variants": {
+        "badge-dark": "dpa-available-badge-dark.svg",
+        "badge-mono": "dpa-available-badge-mono.svg",
+        "icon-dark": "dpa-available-icon-dark.svg",
+        "icon-mono": "dpa-available-icon-mono.svg"
+      }
+    },
+    {
+      "id": "subprocessor-list",
+      "label": "Subprocessor list",
+      "category": "Privacy and compliance information",
+      "condition": "Link to the current list of subprocessors.",
+      "icon": "subprocessor-list-icon.svg",
+      "badge": "subprocessor-list-badge.svg",
+      "variants": {
+        "badge-dark": "subprocessor-list-badge-dark.svg",
+        "badge-mono": "subprocessor-list-badge-mono.svg",
+        "icon-dark": "subprocessor-list-icon-dark.svg",
+        "icon-mono": "subprocessor-list-icon-mono.svg"
+      }
+    },
+    {
+      "id": "data-deletion",
+      "label": "Data deletion",
+      "category": "Privacy and compliance information",
+      "condition": "Explain actual deletion processes, retention and lawful exceptions.",
+      "icon": "data-deletion-icon.svg",
+      "badge": "data-deletion-badge.svg",
+      "variants": {
+        "badge-dark": "data-deletion-badge-dark.svg",
+        "badge-mono": "data-deletion-badge-mono.svg",
+        "icon-dark": "data-deletion-icon-dark.svg",
+        "icon-mono": "data-deletion-icon-mono.svg"
+      }
+    },
+    {
+      "id": "security-documentation",
+      "label": "Security documentation",
+      "category": "Privacy and compliance information",
+      "condition": "Link to current security documentation; not a certification.",
+      "icon": "security-documentation-icon.svg",
+      "badge": "security-documentation-badge.svg",
+      "variants": {
+        "badge-dark": "security-documentation-badge-dark.svg",
+        "badge-mono": "security-documentation-badge-mono.svg",
+        "icon-dark": "security-documentation-icon-dark.svg",
+        "icon-mono": "security-documentation-icon-mono.svg"
+      }
     }
   ]
 }

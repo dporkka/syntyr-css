@@ -4,10 +4,12 @@ import {assets} from '../assets/trust/editor-data.mjs';
 import {localizedLabel, collectionEntries, renderSprite, renderSection, serializeCollection, parseCollection} from '../docs/trust-collections.mjs';
 import {createTrustZip,createStoredZip} from '../docs/page-builder-zip.mjs';
 const selection={ids:['money-back','secure-checkout'],locale:'pt-BR',theme:'dark',shape:'shield',layout:'checkout'};
-test('all 24 labels have four non-English presets',()=>{
- for(const lang of ['pt-BR','es','fr','de']) for(const a of assets) assert.notEqual(localizedLabel(a.id,lang),a.label);
+test('all 36 labels have four non-English presets',()=>{
+ for(const lang of ['pt-BR','es','fr','de']) for(const a of assets) {assert.equal(typeof localizedLabel(a.id,lang),"string");assert.notEqual(localizedLabel(a.id,lang),a.label);}
  assert.equal(localizedLabel('money-back','pt-BR'),'Garantia de reembolso');
  assert.throws(()=>localizedLabel('money-back','xx'));
+ assert.equal(localizedLabel('verified-purchase','pt-BR'),'Compra verificada');
+ assert.equal(localizedLabel('data-export','de'),'Datenexport');
 });
 test('collection serializes and validates instead of accepting arbitrary SVG or paths',()=>{
  assert.deepEqual(parseCollection(serializeCollection(selection)),selection);
