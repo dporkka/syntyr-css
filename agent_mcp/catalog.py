@@ -165,6 +165,11 @@ class SyntyrCatalog:
 
     def get_component(self, name: str, release: str = PUBLISHED):
         base = self._release(release)
+        if name.startswith("catalog-"):
+            from .assets import get_gallery_example
+            component = get_gallery_example(self.root, name, release)
+            return {**base, "component": component,
+                    "note": "Public source candidate snippet; application behavior remains host-owned."}
         component = next((entry for entry in self.component_data["components"]
                           if entry["name"].casefold() == name.strip().casefold()), None)
         if component is None:
