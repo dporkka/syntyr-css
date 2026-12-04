@@ -164,7 +164,7 @@ after programmatic value or custom validity changes. Optional asynchronous searc
 The host callback receives `(query, {signal})` and returns a promise of
 at most 100 unique nonempty string `{value, label}` pairs. The controller
 debounces queries, aborts superseded requests, rejects late responses even
-when the provider ignores cancellation, and announces loading, result count
+when the provider ignores cancellation, invalidates pending work on IME composition or disabled-fieldset changes, and announces loading, result count
 and generic errors. Only an explicit selection creates a native option;
 the selected option remains available after disposal; superseded controller-created options are removed. Existing disabled
 options cannot be selected remotely. Native reset restores the initial
