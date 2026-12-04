@@ -62,3 +62,21 @@ class AssetDiscoveryTests(unittest.TestCase):
         self.assertTrue(all('frames' not in i for i in result['items']))
         with self.assertRaises(CatalogError):
             self.catalog.search_assets('animation','braille orbit',PUBLISHED)
+
+    def test_opt_in_exact_catalog_tsx_export(self):
+        from scripts.export_catalog_tsx import examples, export_example
+        for row in examples(CANDIDATE):
+            ident = row["id"]
+            result = self.catalog.get_component(ident, CANDIDATE, format="tsx")["component"]
+            self.assertEqual(result["tsx"], export_example(ident, CANDIDATE))
+            self.assertEqual(result["stylesheets"], row["required_stylesheets"])
+            self.assertNotIn("html", result)
+            self.assertNotIn("tsx", self.catalog.get_component(ident, CANDIDATE)["component"])
+        for name, release, fmt in [
+            ("catalog-buttons-title", PUBLISHED, "tsx"),
+            ("catalog-../private", CANDIDATE, "tsx"),
+            ("catalog-buttons-title", CANDIDATE, "javascript"),
+            ("Button", CANDIDATE, "tsx"),
+        ]:
+            with self.assertRaises(CatalogError):
+                self.catalog.get_component(name, release, format=fmt)

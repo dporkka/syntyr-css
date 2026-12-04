@@ -148,7 +148,9 @@
             <button class="syn-button syn-button--primary" id="playground-render" type="button">RENDER PREVIEW</button>
             <button class="syn-button" id="playground-copy" type="button">COPY CONFIGURED HTML</button>
             <button class="syn-button" id="playground-download" type="button">DOWNLOAD HTML</button>
+            <button class="syn-button" id="playground-download-tsx" type="button" aria-describedby="playground-tsx-help" disabled>Download canonical TSX</button>
           </div>
+          <p class="syn-caption" id="playground-tsx-help">Canonical TSX exports the original public source example, not edited markup, selected theme or token overrides. Available for component catalog examples only. Import the required stylesheets and adapt host-owned assets and actions.</p>
           <p id="playground-status" role="status" aria-live="polite" class="syn-caption">Ready to preview.</p>
           <textarea id="playground-copy-fallback" class="syn-textarea" aria-label="Configured HTML for manual copying" readonly rows="9" spellcheck="false" hidden></textarea>
         </section>
