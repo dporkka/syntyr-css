@@ -3732,7 +3732,7 @@
        With no animation (including after completion), the first frame remains. */
     &.syn-glyph-cycle:where([aria-hidden="true"]) {
       display: inline-block;
-      block-size: 1.4em;
+      block-size: calc(1.4em * clamp(1, var(--syn-glyph-rows, 1), 4));
       max-inline-size: 100%;
       overflow: hidden;
       vertical-align: middle;
@@ -3746,7 +3746,7 @@
       & > .syn-glyph-cycle__strip { display: block; }
       & > .syn-glyph-cycle__strip > .syn-glyph-cycle__frame {
         display: block;
-        block-size: 1.4em;
+        block-size: calc(1.4em * clamp(1, var(--syn-glyph-rows, 1), 4));
       }
       &[data-syn-glyph-frames="4"] > .syn-glyph-cycle__strip {
         animation: syn-glyph-frames clamp(2s, var(--syn-glyph-duration, 2.4s), 5s) steps(4, end);
@@ -5738,15 +5738,26 @@
       .phx-click-loading,        /* Phoenix LiveView */
       .phx-change-loading,
       .phx-submit-loading,
-      [data-syn-state="loading"] /* universal SSR state */
+      [data-syn-state="loading"], /* universal SSR state */
+      [aria-busy="true"]
     ):not(:disabled):not([aria-disabled="true"]) {
       cursor: progress;
     }
   }
 
+  /* Explicitly busy submit controls can be disabled by the host while in flight.
+     Preserve the disabled cursor on unrelated controls and never change behavior. */
+  :where(.syn-root, .syn-root *) {
+    &.syn-button[type="submit"]:is([data-loading], .htmx-request, .up-active,
+      .phx-click-loading, .phx-change-loading, .phx-submit-loading,
+      [data-syn-state="loading"], [aria-busy="true"]) {
+      cursor: progress;
+    }
+  }
+
   /* HTMX, Unpoly and LiveView often mark the enclosing form during submission. */
-  .syn-root :where(form.htmx-request, form.up-active, form.phx-submit-loading)
-    :where(.syn-button[type="submit"]:not(:disabled):not([aria-disabled="true"])) {
+  .syn-root :where(form.htmx-request, form.up-active, form.phx-submit-loading, form[aria-busy="true"])
+    .syn-button[type="submit"] {
     cursor: progress;
   }
 

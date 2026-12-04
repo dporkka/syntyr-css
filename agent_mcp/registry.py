@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
-from scripts.build_shadcn_registry import DEFAULT_REGISTRY_URL, generate
+from scripts.build_shadcn_registry import DEFAULT_REGISTRY_URL, SSR_HOSTS, generate
 from .catalog import CANDIDATE, CatalogError, MAX_RESULTS, ROOT
 
 
@@ -40,7 +40,9 @@ def _items(root: Path, release: str) -> dict:
             "formats": sorted({Path(f["path"]).suffix[1:] for f in item["files"]
                                if f["path"] != "LICENSE"}),
             "dependencies": deps,
-            "host": "react" if meta.get("requiresExistingReact") else "html",
+            "host": meta.get("framework", "html"),
+            **({"template_format": meta["templateFormat"], "lifecycle": meta["lifecycle"],
+                "qualification": meta["qualification"]} if meta.get("requiresExistingHost") else {}),
             "runtime_javascript": meta["runtimeJavaScript"],
             "registry_path": f"registry/r/{name}.json",
             "file_digests": meta["fileDigests"],
@@ -60,15 +62,15 @@ def search(root: Path, query: str, release: str, offset: int = 0) -> dict:
         raise CatalogError("Invalid search offset or query")
     term = query.strip().casefold()
     items = [i for i in _items(root, release).values() if term in
-             " ".join((i["id"], i["title"], i["description"], *i["formats"])).casefold()]
+             " ".join((i["id"], i["title"], i["description"], *i["formats"], i["host"], i.get("template_format", ""))).casefold()]
     page = items[offset:offset + MAX_RESULTS]
     return {**_base(release), "items": page, "total": len(items),
             "next_offset": offset + MAX_RESULTS if offset + MAX_RESULTS < len(items) else None}
 
 
 def resolve(root: Path, name: str, release: str, host: str = "html") -> dict:
-    if host not in ("html", "react"):
-        raise CatalogError("Unsupported host; choose html or react")
+    if host not in {"html", "react", *SSR_HOSTS}:
+        raise CatalogError("Unsupported host; choose html, react or a documented SSR host")
     items = _items(root, release)
     ordered = []
     visiting = set()
@@ -82,8 +84,8 @@ def resolve(root: Path, name: str, release: str, host: str = "html") -> dict:
         item = items.get(ident)
         if item is None:
             raise CatalogError("Unknown public registry item")
-        if item["host"] == "react" and host != "react":
-            raise CatalogError("Registry item requires an existing React host")
+        if item["host"] != "html" and host != item["host"]:
+            raise CatalogError("Registry item requires its explicit matching host: " + item["host"])
         visiting.add(ident)
         for dep in item["dependencies"]:
             visit(dep)

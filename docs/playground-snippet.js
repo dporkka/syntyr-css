@@ -135,6 +135,21 @@
     }
   }
 
+  // Bounded presentation controls. No arbitrary CSS or property names accepted.
+  function buttonCardTokens(values) {
+    const definitions = [
+      ["buttonRadius", "--syn-button-radius", 0, 40],
+      ["buttonPadding", "--syn-button-padding-inline", 8, 32],
+      ["buttonBorder", "--syn-button-border-width", 1, 4],
+      ["panelBorder", "--syn-panel-border-width", 0, 4],
+    ];
+    return definitions.map(([key, property, min, max]) => {
+      const value = values?.[key];
+      if (typeof value !== "number" || !Number.isFinite(value)) throw new Error("Invalid studio value");
+      return property + ": " + Math.min(max, Math.max(min, Math.round(value))) + "px;";
+    }).join(" ");
+  }
+
   function exportParts({ theme, tokens = "", module, markup = "", format = "html" }) {
     if (!THEMES.has(theme)) throw new Error("Unsupported Syntyr theme");
     // Values originate from the documentation sliders, not pasted HTML.
@@ -167,6 +182,6 @@
   window.SYNTYR_PLAYGROUND_SNIPPET = Object.freeze({
     requiredStylesheets,
     previewStylesheets,
-    configuredSnippet, configuredDocument, formats, formatHead, datastarFilter, reactiveRecipes, reactiveMarkup
+    configuredSnippet, configuredDocument, buttonCardTokens, formats, formatHead, datastarFilter, reactiveRecipes, reactiveMarkup
   });
 })();

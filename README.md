@@ -174,6 +174,7 @@ Browse the curated entry points above, or expand the full reference index below.
 - [WordPress, Wix, Shopify, Webflow, Framer and CMS/site-builder installation](docs/site-builders.md) (13 platform-specific SEO guides, unlayered alpha.5 embed CSS, WordPress/Shopify source examples, and host-theme isolation fixture).
 - [Framework-independent CMS starter (Sveltia CMS + Pages CMS)](examples/cms-starter/README.md): portable JSON blocks, native HTML/CSS renderer and optional Git-backed editors ([integration guide](docs/cms-integration.md)); experimental alpha.5 source.
 - [Framework integrations: LiveView, Livewire, Hotwire/Turbo, HTMX, Go templ and frontend stacks](docs/framework-integrations.md)
+- [Go vs Rails vs Laravel: same project-search interface](docs/backend-integration-comparison.md) — runnable [Go stdlib server](examples/go-stdlib-projects/README.md), copyable [Rails ERB + Turbo](examples/rails-hotwire/README.md), and [Laravel Blade](examples/laravel-blade/README.md) recipes. [Go templ](examples/server-rendered/search.templ) remains available.
 - [Mobile integration: React Native / Expo native tokens, plus Flutter, SwiftUI, Compose and Ionic](docs/mobile-frameworks.md) (opt-in alpha.5 source adapter; no native CSS runtime)
 - [Runnable Expo SDK 58 native test fixture](examples/expo-native-smoke/README.md) (native component tests, Android/iOS Metro exports; native simulator/device verification still required)
 - [JSX and TSX with React, Preact and Solid: copy-owned recipes and verified builds](docs/jsx-tsx-integration.md)
@@ -387,6 +388,8 @@ python3 scripts/build.py
 python3 scripts/build.py --check
 python3 scripts/export_api_metadata.py --check # editor metadata stays in sync
 python3 scripts/asset_report.py # informational raw/gzip sizes, no hard ceiling
+# Optional: after installing Playwright in a development test environment:
+python3 tests/server_framework_browser.py --browsers chromium,firefox,webkit
 python3 -m unittest discover -s tests -v
 python3 scripts/package_release.py
 ```

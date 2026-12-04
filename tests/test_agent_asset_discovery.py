@@ -32,3 +32,25 @@ class AssetDiscoveryTests(unittest.TestCase):
             ids.extend(i['id'] for i in result['items']); offset=result['next_offset']
         self.assertEqual(len(ids),result['total'])
         self.assertEqual(len(ids),len(set(ids)))
+
+    def test_component_gallery_discovery_and_exact_candidate_retrieval(self):
+        from pathlib import Path
+        import json
+        manifest=json.loads((Path(__file__).resolve().parents[1]/"metadata/component-gallery.v1.json").read_text())
+        for query,ident,css in (
+            ("shimmer","catalog-button-motion-title","syntyr.motion.css"),
+            ("bento","catalog-image-bento-title","syntyr.recipes.css"),
+        ):
+            result=self.catalog.search_assets("component",query,CANDIDATE)
+            self.assertIn(ident,[row["id"] for row in result["items"]])
+            self.assertTrue(all("html" not in row for row in result["items"]))
+            entry=self.catalog.get_component(ident,CANDIDATE)["component"]
+            original=next(row for row in manifest["examples"] if row["id"]==ident)
+            self.assertEqual(entry["html"],original["html"])
+            self.assertEqual(entry["stylesheets"],original["required_stylesheets"])
+            self.assertIn(css,entry["stylesheets"])
+            with self.assertRaises(CatalogError):
+                self.catalog.get_component(ident,PUBLISHED)
+        for name in ("catalog-../premium","catalog-nonexistent-title"):
+            with self.assertRaises(CatalogError):
+                self.catalog.get_component(name,CANDIDATE)

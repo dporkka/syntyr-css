@@ -16,7 +16,7 @@ def package_files():
     identity = {'name': 'syntyr-css', 'version': '0.3.0-alpha.5',
                 'description': 'Version-pinned public Syntyr CSS guidance and semantic UI patterns.'}
     return {'plugin.json': encode({'$schema': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json', **identity}),
-            '.claude-plugin/plugin.json': encode(identity),
+            '.claude-plugin/plugin.json': encode({**identity, 'author': {'name': 'Syntyr CSS contributors'}}),
             '.codex-plugin/plugin.json': encode({**identity, 'skills': './skills/'}),
             'skills/syntyr/SKILL.md': (ROOT/'agents/syntyr/SKILL.md').read_bytes(),
             'LICENSE': (ROOT/'LICENSE').read_bytes()}

@@ -49,8 +49,26 @@ const server=http.createServer((req,res)=>{
      assert.equal(await page.locator('#glyph-frames').inputValue(),'<\n>\n&\n{x}');
      await page.emulateMedia({reducedMotion:'reduce'});
      await page.locator('#glyph-replay').click();
-     assert.equal(await page.locator('#glyph-preview .syn-glyph-cycle__strip').evaluate(e=>getComputedStyle(e).animationName),'none');
+     await page.waitForFunction(()=>{const e=document.querySelector('#glyph-preview .syn-glyph-cycle__strip');return e&&getComputedStyle(e).animationName==='none';});
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),JSON.stringify(await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>[e.tagName,e.id,e.className,e.getBoundingClientRect().right])}))));
+     await page.emulateMedia({reducedMotion:'no-preference'});
+     await page.locator('#glyph-generator summary').click();
+     await page.locator('#glyph-gen-family').selectOption('braille');
+     await page.locator('#glyph-gen-pattern').selectOption('ripple');
+     await page.locator('#glyph-gen-seed').fill('42');
+     await page.locator('#glyph-generate').click();
+     const generated=await page.locator('#glyph-frames').inputValue();
+     assert.equal(generated.split('\n\n').length,8);
+     await page.locator('#glyph-generate').click();
+     assert.equal(await page.locator('#glyph-frames').inputValue(),generated);
+     const geometry=await page.locator('#glyph-preview .syn-glyph-cycle').evaluate(n=>{
+       const strip=n.firstElementChild, frames=[...strip.children], a=strip.getAnimations()[0];
+       a.pause();const duration=a.effect.getComputedTiming().duration;
+       return frames.map((f,i)=>{a.currentTime=(i+.5)*duration/frames.length;return [Math.abs(n.getBoundingClientRect().top-f.getBoundingClientRect().top),Math.abs(n.getBoundingClientRect().height-f.getBoundingClientRect().height)]});
+     });
+     assert.ok(geometry.every(([offset,height])=>offset<1&&height<1),JSON.stringify(geometry));
+     await page.emulateMedia({reducedMotion:'reduce'});
+     await page.waitForFunction(()=>{const e=document.querySelector('#glyph-preview .syn-glyph-cycle__strip');return e&&getComputedStyle(e).animationName==='none';});
      assert.deepEqual(errors,[]);
      await page.close();
      console.log('PASS',name,width,'catalog filter, custom frames, status recipe, timeline, invalidation, JSON roundtrip, reduced motion, reflow');

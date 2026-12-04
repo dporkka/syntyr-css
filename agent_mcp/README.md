@@ -90,6 +90,13 @@ This is a local stdio tool, *not* an HTTP MCP server, paid API, hosted service,
 chatbot, code execution endpoint, or license checker. It never reads user
 projects or network resources and does not handle payment credentials.
 
+## Go source exports (candidate only)
+
+Call get_go_export with target stdlib or templ and release 0.3.0-alpha.5.
+It returns the same manifest as the local export_go.py CLI, including public
+MIT file hashes and explicit unreleased status. The tool never writes a ZIP,
+installs a dependency, accepts a path, or accesses private kits.
+
 ## Tests
 
 Run the metadata contract tests with Python's standard library:
@@ -159,16 +166,27 @@ for actual source files. Candidate registry items are not available through
 the immutable alpha.4 contract. Pro and Studio repositories, paid
 entitlements, third-party brands and untrusted URLs are outside this adapter.
 
+Native SSR source recipes require an explicit matching host:
+`livewire`, `liveview`, `blade`, `hotwire`, `templ`,
+`go-html-template`, or `django`. Discovery returns the template format,
+lifecycle and `source-recipe` qualification, not an assertion of compiled
+framework compatibility. The local copy planner accepts the same host
+through `--host`; no runtime is installed, and actual app integration is
+manual. See the framework integration guide for the complete contract.
+
 The canonical shadcn generator remains the only registry inventory; this
 projection does not duplicate component sources.
 
 ### Public asset discovery
 
-`search_assets(kind, query, release, offset)` accepts `animation`, `icon`, or
+`search_assets(kind, query, release, offset)` accepts `component`, `animation`, `icon`, or
 `template` (block templates, not arbitrary full sites). It projects the same
 public website catalog and first-party icon manifest. Explicitly select
 `0.3.0-alpha.5`; results are paginated source references, not raw SVG or paid
-assets. No third-party or premium source is searched.
+assets. No third-party or premium source is searched. For a component result,
+pass its exact `catalog-…` ID to `get_component(name, release)` with the
+explicit source candidate release. The response contains the canonical HTML,
+classes and required stylesheets (not an arbitrary path or executable action).
 
 ### Optional authenticated Streamable HTTP (private self-hosting pilot)
 
@@ -233,3 +251,24 @@ untrusted host. Actual tunnel and host-specific client acceptance are separate
 from the local TCP integration test. A ChatGPT hosted interactive integration
 requires a separately registered reachable HTTPS MCP service with OAuth and
 an approved UI contract; this skill archive is not that service.
+
+### OAuth-compatible public resource adapter and optional UI
+
+`agent_mcp.oauth.create_resource_app(issuer, resource, introspect)` creates a
+separate public-only SDK resource server. The deployment operator must supply
+an approved asynchronous introspection callable that authenticates to the
+trusted issuer and verifies the access token (never trusts decoded JWT claims).
+It requires canonical HTTPS URLs, exact issuer/audience, a nonexpired token,
+nonempty subject/client identity, and `catalog:read`. The SDK publishes
+protected resource metadata; invalid credentials fail before tool execution.
+The adapter neither provisions an authorization server nor implements a login
+flow or commercial entitlement. Configure TLS, bounded concurrency and trusted
+proxy forwarding externally before any authorized hosting. No production server
+is enabled. Synthetic introspection fixtures are not live provider acceptance.
+
+`browse_registry` is an optional presentation tool linked to
+`ui://syntyr/registry-v1.html`. The underlying public search remains usable
+without UI. The widget uses the MCP Apps message bridge, filters the returned
+bounded page locally and inserts metadata as text only, without external
+resources or network requests. Hosted ChatGPT connection, UI review and
+marketplace submission are separate gates.

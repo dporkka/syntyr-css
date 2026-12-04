@@ -153,8 +153,23 @@ class SyntyrCatalog:
         return {**base, "components": matches[:MAX_RESULTS],
                 "note": "Curated examples only, not a complete class inventory."}
 
+    def get_go_export(self, target: str, release: str = PUBLISHED):
+        """Inspect the public Go archive manifest without writing or exporting files."""
+        from scripts.export_go import describe, GoExportError
+        if self.root.resolve() != ROOT.resolve():
+            raise CatalogError("Go export discovery requires the canonical public source checkout")
+        try:
+            return describe(target, release)
+        except GoExportError as error:
+            raise CatalogError(str(error)) from None
+
     def get_component(self, name: str, release: str = PUBLISHED):
         base = self._release(release)
+        if name.startswith("catalog-"):
+            from .assets import get_gallery_example
+            component = get_gallery_example(self.root, name, release)
+            return {**base, "component": component,
+                    "note": "Public source candidate snippet; application behavior remains host-owned."}
         component = next((entry for entry in self.component_data["components"]
                           if entry["name"].casefold() == name.strip().casefold()), None)
         if component is None:

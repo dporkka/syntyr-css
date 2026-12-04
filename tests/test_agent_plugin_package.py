@@ -13,6 +13,7 @@ class AgentPackageTests(unittest.TestCase):
         self.assertEqual(files['LICENSE'],(ROOT/'LICENSE').read_bytes())
         for name in ('plugin.json','.claude-plugin/plugin.json','.codex-plugin/plugin.json'):
             self.assertEqual(json.loads(files[name])['name'],'syntyr-css')
+        self.assertEqual(json.loads(files['.claude-plugin/plugin.json'])['author']['name'],'Syntyr CSS contributors')
         self.assertEqual(files,package_files())
 
     def test_configs_use_absolute_checkout_and_no_secrets(self):

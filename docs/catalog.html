@@ -200,6 +200,24 @@
           <a class="syn-button syn-button--outline" href="distribution.html">Read release compatibility guidance</a>
         </div>
       </aside>
+      <section class="syn-panel" aria-labelledby="catalog-ssr-title">
+        <h2 class="syn-heading" id="catalog-ssr-title">Native SSR source recipes</h2>
+        <p class="syn-caption" id="catalog-ssr-note">MIT, unreleased alpha.5 source candidate only. These are native copy-owned starter recipes, not automatic translations of every catalog component. Install and validate in your own framework.</p>
+        <div id="catalog-ssr-selector" hidden>
+          <label class="syn-label" for="catalog-ssr-recipe">Framework and source recipe</label>
+          <select class="syn-input" id="catalog-ssr-recipe" aria-describedby="catalog-ssr-note">
+            <option value="livewire-form">Laravel Livewire / Blade form</option>
+            <option value="liveview-form">Phoenix LiveView / HEEx form</option>
+            <option value="laravel-blade-search">Laravel Blade project search</option>
+            <option value="rails-hotwire-search">Rails ERB / Hotwire search</option>
+            <option value="go-templ-search">Go templ search</option>
+            <option value="go-html-template-components">Go html/template components</option>
+            <option value="django-search">Django project search</option>
+          </select>
+          <a class="syn-button" id="catalog-ssr-source" href="../registry/r/livewire-form.json">Open selected source recipe JSON</a>
+        </div>
+        <p><a href="../registry/registry.json">Browse public registry</a> · <a href="framework-integrations.html">Host setup and qualification limits</a></p>
+      </section>
       <p class="syn-caption">Load <code>syntyr.core.css</code> and place components within a <code>syn-root</code> scope. The examples below use the existing component API—no hydration or framework wrappers. Optional recipe, geometry and visualization examples require the named CSS module after core, or the all-in-one stylesheet.</p>
       <p class="syn-caption">For larger tables and enterprise-style interfaces, compare the <a href="../examples/data-grid.html">read-only data grid example</a>, <a href="../examples/data-tables.html">accessible data tables</a> and <a href="data-grid.html">data grid integration guidance</a>. These examples do not implement application sorting, virtualization or persistence.</p>
       <p class="syn-caption">For responsive layout patterns, see the <a href="composition-adoption.html">intrinsic layout cookbook</a>: fluid spacing, stacks, wrapping clusters, sidecars and grids, all with copyable HTML.</p>
@@ -2020,7 +2038,7 @@
   <h3 id="catalog-footer-example-title">Documentation</h3>
   <footer>
     <nav aria-label="Footer resources">
-      <ul class="syn-inline">
+      <ul class="syn-stack">
         <li><a href="guides.html">Guides</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="distribution.html">Installation</a></li>
@@ -2036,7 +2054,7 @@
   &lt;h3 id=&quot;catalog-footer-example-title&quot;&gt;Documentation&lt;/h3&gt;
   &lt;footer&gt;
     &lt;nav aria-label=&quot;Footer resources&quot;&gt;
-      &lt;ul class=&quot;syn-inline&quot;&gt;
+      &lt;ul class=&quot;syn-stack&quot;&gt;
         &lt;li&gt;&lt;a href=&quot;guides.html&quot;&gt;Guides&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a href=&quot;faq.html&quot;&gt;FAQ&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a href=&quot;distribution.html&quot;&gt;Installation&lt;/a&gt;&lt;/li&gt;

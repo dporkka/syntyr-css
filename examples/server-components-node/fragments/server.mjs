@@ -121,12 +121,66 @@ function ssePatch(html) {
 
 // This optional mode expects an already-established host authority. It never
 // interprets Datastar signals as identity or grants access on truthy values.
+// Scope is supplied exclusively by the host. Never accept a tenant identifier
+// from a query string or a signal. Callbacks must be synchronous and bounded.
+function syncDecision(callback, ...args) {
+  const value = callback(...args);
+  if (value && typeof value.then === 'function') {
+    Promise.resolve(value).catch(() => {});
+    throw new TypeError('Asynchronous authority is not supported');
+  }
+  return value;
+}
+
+function scopedPrincipal(scope, req) {
+  const principal = syncDecision(scope.resolvePrincipal, req);
+  const valid = value => typeof value === 'string' && value.length > 0 && value.length <= 128;
+  if (!principal || !valid(principal.id) || !valid(principal.tenantId)) return null;
+  return Object.freeze({id: principal.id, tenantId: principal.tenantId});
+}
+
+function scopedRows(scope, principal) {
+  const rows = syncDecision(scope.listResources, principal);
+  if (!Array.isArray(rows) || rows.length > 256) throw new TypeError('Resource limit exceeded');
+  const visible = [];
+  const ids = new Set();
+  for (const row of rows) {
+    if (!row || row.tenantId !== principal.tenantId) continue;
+    if (typeof row.id !== 'string' || !row.id || row.id.length > 128 || ids.has(row.id)) throw new TypeError('Invalid resource identity');
+    ids.add(row.id);
+    if (typeof row.title !== 'string' || row.title.length > 256 || typeof row.description !== 'string' || row.description.length > 1024) throw new TypeError('Invalid resource');
+    const candidate = Object.freeze({id: row.id, tenantId: row.tenantId, title: row.title, description: row.description});
+    if (syncDecision(scope.canReadResource, principal, candidate) === true) visible.push(candidate);
+  }
+  return visible;
+}
+
+function scopedQuery(url, isStream) {
+  const allowed = isStream ? ['datastar'] : ['q','page'];
+  for (const key of url.searchParams.keys()) {
+    if (!allowed.includes(key) || url.searchParams.getAll(key).length !== 1) return null;
+  }
+  if (!isStream) return url.searchParams.get('q') ?? '';
+  const raw = url.searchParams.get('datastar');
+  const q = parseSignals(raw);
+  if (q === null) return null;
+  return Object.keys(JSON.parse(raw)).length === 1 ? q : null;
+}
+
+export function createScopedFragmentServer({resolvePrincipal, listResources, canReadResource, runtime} = {}) {
+  if (![resolvePrincipal,listResources,canReadResource].every(fn => typeof fn === 'function')) {
+    throw new TypeError('Scoped authority callbacks are required');
+  }
+  return createFragmentServer({authorize: () => false, runtime,
+    scope: Object.freeze({resolvePrincipal, listResources, canReadResource})});
+}
+
 export function createAuthenticatedFragmentServer({ authorize, runtime } = {}) {
   if (typeof authorize !== 'function') throw new TypeError('authorize callback required');
   return createFragmentServer({ authorize, runtime });
 }
 
-export function createFragmentServer({ authorize = null, runtime } = {}) {
+export function createFragmentServer({ authorize = null, runtime, scope = null } = {}) {
   const protectedMode = authorize !== null;
   if (protectedMode && typeof authorize !== 'function') throw new TypeError('authorize callback required');
   let localRuntime = null;
@@ -168,17 +222,23 @@ export function createFragmentServer({ authorize = null, runtime } = {}) {
       response(res, 200, 'text/javascript; charset=utf-8', localRuntime, { head, headers: privateHeaders });
       return;
     }
-    if (protectedMode && url.pathname !== '/datastar' && url.pathname !== '/assets/syntyr.core.css') {
+    if (protectedMode && url.pathname !== '/datastar' && !(scope && url.pathname === '/datastar/stream') && url.pathname !== '/assets/syntyr.core.css') {
       response(res, 404, 'text/plain; charset=utf-8', 'Not found', { head, headers: privateHeaders });
       return;
     }
-    if (protectedMode && url.pathname === '/datastar') {
+    let principal = null;
+    if (protectedMode && (url.pathname === '/datastar' || url.pathname === '/datastar/stream')) {
       let allowed = false;
       try {
+        if (scope) {
+          principal = scopedPrincipal(scope, req);
+          allowed = principal !== null;
+        } else {
         const decision = authorize(req);
         // Do not accept promises; consume rejected promises defensively.
         if (decision && typeof decision.then === 'function') Promise.resolve(decision).catch(() => {});
         allowed = decision === true;
+        }
       } catch { /* Fail closed without disclosing authority errors. */ }
       if (!allowed) {
         response(res, 403, 'text/plain; charset=utf-8', 'Access denied', { head, headers: privateHeaders });
@@ -194,7 +254,7 @@ export function createFragmentServer({ authorize = null, runtime } = {}) {
       response(res, 200, asset.type, asset.body, { head });
       return;
     }
-    if (url.pathname !== '/htmx' && url.pathname !== '/datastar') {
+    if (url.pathname !== '/htmx' && url.pathname !== '/datastar' && !(scope && url.pathname === '/datastar/stream')) {
       response(res, 404, 'text/plain; charset=utf-8', 'Not found', { head });
       return;
     }
@@ -215,12 +275,47 @@ export function createFragmentServer({ authorize = null, runtime } = {}) {
       return;
     }
     const isStream = req.headers.accept?.toLowerCase().includes('text/event-stream') === true;
-    const q = isStream ? parseSignals(url.searchParams.get('datastar')) : url.searchParams.get('q') ?? '';
+    const q = scope ? scopedQuery(url, isStream) : isStream ? parseSignals(url.searchParams.get('datastar')) : url.searchParams.get('q') ?? '';
     if (q === null) {
       response(res, 400, 'text/plain; charset=utf-8', 'Invalid Datastar signals', { head, headers: privateHeaders });
       return;
     }
-    const data = pageData(q, isStream ? '' : url.searchParams.get('page') ?? '');
+    if (scope && url.pathname === '/datastar/stream' && (!isStream || head)) {
+      response(res, 400, 'text/plain; charset=utf-8', 'Streaming GET required', {head, headers: privateHeaders});
+      return;
+    }
+    let visible;
+    try { if (scope) visible = scopedRows(scope, principal); }
+    catch {
+      response(res, 403, 'text/plain; charset=utf-8', 'Access denied', {head, headers: privateHeaders});
+      return;
+    }
+    const data = pageData(q, isStream ? '' : url.searchParams.get('page') ?? '', visible);
+    if (scope && url.pathname === '/datastar/stream') {
+      // Finite snapshot updates: recheck the same principal and every row before
+      // each event. No queue, replay, or unbounded subscription is permitted.
+      res.writeHead(200, {'Content-Type':streamType,'Cache-Control':'no-store',
+        'X-Content-Type-Options':'nosniff', ...privateHeaders});
+      let timer, count = 0;
+      const deadline = Date.now() + 5000;
+      const cleanup = () => { if (timer) clearTimeout(timer); };
+      const finish = () => { cleanup(); if (!res.destroyed && !res.writableEnded) res.end(); };
+      res.once('close', cleanup);
+      res.once('error', cleanup);
+      const emit = () => {
+        if (res.destroyed || res.writableEnded || Date.now() >= deadline) return finish();
+        try {
+          const current = scopedPrincipal(scope, req);
+          if (!current || current.id !== principal.id || current.tenantId !== principal.tenantId) return finish();
+          const patch = ssePatch(renderWorkspace('datastar', pageData(q, '', scopedRows(scope,current))));
+          if (Buffer.byteLength(patch) > 65536 || !res.write(patch)) return finish();
+          if (++count >= 3) return finish();
+          timer = setTimeout(emit,250);
+        } catch { finish(); }
+      };
+      emit();
+      return;
+    }
     const body = isStream ? ssePatch(renderWorkspace(mode, data)) : renderDocument(mode, data, { protectedMode, hasRuntime: localRuntime !== null });
     // One finite patch, not an unbounded subscription. Limit rendered output.
     if (protectedMode && Buffer.byteLength(body) > 65536) {

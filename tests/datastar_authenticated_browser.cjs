@@ -2,7 +2,9 @@
 "use strict";
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const { chromium } = require("playwright");
+const playwright = require("playwright");
+const engine = process.env.SYNTYR_BROWSER || "chromium";
+assert.ok(["chromium","firefox","webkit"].includes(engine));
 
 (async () => {
   const {createAuthenticatedFragmentServer} = await import("../examples/server-components-node/fragments/server.mjs");
@@ -14,8 +16,8 @@ const { chromium } = require("playwright");
   const origin = "http://127.0.0.1:" + server.address().port;
   let browser;
   try {
-    browser = await chromium.launch({headless:true,
-      ...(process.env.SYNTYR_CHROMIUM_EXECUTABLE ? {executablePath:process.env.SYNTYR_CHROMIUM_EXECUTABLE} : {})});
+    browser = await playwright[engine].launch({headless:true,
+      ...(engine === "chromium" && process.env.SYNTYR_CHROMIUM_EXECUTABLE ? {executablePath:process.env.SYNTYR_CHROMIUM_EXECUTABLE} : {})});
     const denied = await browser.newPage();
     assert.equal((await denied.goto(origin + "/datastar")).status(), 403);
     assert.equal(await denied.locator("#resource-workspace").count(), 0);
@@ -41,6 +43,15 @@ const { chromium } = require("playwright");
     assert.equal(await page.locator("body").getAttribute("data-syn-theme"), "studio");
     assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
+    if (process.env.SYNTYR_AXE_PATH) {
+      await page.addScriptTag({path:process.env.SYNTYR_AXE_PATH});
+      const result = await page.evaluate(async () => {
+        const r=await axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});
+        return {violations:r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),incomplete:r.incomplete.reduce((n,v)=>n+v.nodes.length,0)};
+      });
+      console.log("AXE "+engine+" authenticated "+JSON.stringify(result));
+      assert.deepEqual(result.violations,[]);
+    }
     await context.close();
     const fallback = await browser.newContext({javaScriptEnabled:false,extraHTTPHeaders:{Authorization:"Bearer fixture-only"}});
     const plain = await fallback.newPage();
@@ -50,7 +61,7 @@ const { chromium } = require("playwright");
     await plain.getByRole("rowheader",{name:"CRM",exact:true}).waitFor();
     assert.match(plain.url(), /q=CRM/);
     await fallback.close();
-    console.log("PASS authenticated native GET and real pinned Datastar SSE, denial and self-hosted asset boundary");
+    console.log("PASS "+engine+" authenticated native GET and real pinned Datastar SSE, denial and self-hosted asset boundary");
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));
