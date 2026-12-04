@@ -5,6 +5,30 @@
   "method": "Conservative frozen alpha.4 stylesheet and CSS class-selector coverage; not visual or behavioral certification.",
   "examples": [
     {
+      "id": "catalog-button-motion-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [
+        "syntyr.motion.css"
+      ],
+      "missing_classes": [
+        "syn-button--arrow",
+        "syn-button--gradient-border",
+        "syn-button--ripple",
+        "syn-button--shimmer",
+        "syn-loader",
+        "syn-loader--ring"
+      ]
+    },
+    {
+      "id": "catalog-image-bento-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-bento-card--wide",
+        "syn-bento-grid"
+      ]
+    },
+    {
       "id": "catalog-business-cards-title",
       "published_css_covered": false,
       "missing_stylesheets": [],
