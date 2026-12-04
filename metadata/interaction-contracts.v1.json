@@ -72,7 +72,8 @@
       "accessibility": [
         "Provide a visible label and correct combobox/listbox relationships.",
         "Host owns active option, keyboard navigation, IME and focus.",
-        "For the optional fixed-select controller, preserve accessible naming, descriptions and required validation; uncommitted queries block normal form submission."
+        "For the optional fixed-select controller, preserve accessible naming, descriptions and required validation; uncommitted queries block normal form submission.",
+        "Optional host-supplied asynchronous search must announce progress/results/errors, cancel stale requests, keep the native selected value and reject unmatched submissions."
       ],
       "fallback": "Use a labeled native select for a short fixed list.",
       "reference": "docs/headless-interactions.md"
