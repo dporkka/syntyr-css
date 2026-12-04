@@ -57,6 +57,27 @@ const server = http.createServer((req, res) => {
       if(ext==='webp') {assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');}
       if(ext==='svg') assert.match(bytes.toString(),/Garantia de satisfação/);
     }
+    await page.locator('#edit-locale').selectOption('pt-BR');
+    assert.equal(await page.locator('#edit-label').inputValue(),'Garantia de reembolso');
+    await page.locator('#collection-layout').selectOption('pricing');
+    await page.locator('#collection-preset').click();
+    assert.match(await page.locator('#collection-html').inputValue(),/Teste gratuito/);
+    assert.match(await page.locator('#collection-html').inputValue(),/assets\/free-trial.svg/);
+    const files={};
+    for(const [button,ext] of [['collection-zip','zip'],['collection-sprite','svg'],['collection-json','json']]){
+      const event=page.waitForEvent('download'); await page.locator('#'+button).click();
+      const d=await event;const bytes=fs.readFileSync(await d.path());files[ext]=bytes;
+      if(ext==='zip') {assert.equal(bytes.readUInt32LE(0),0x04034b50);assert.ok(bytes.includes(Buffer.from('LICENSE')));assert.ok(bytes.includes(Buffer.from('Teste gratuito')));}
+      if(ext==='svg') assert.match(bytes.toString(),/syn-trust-free-trial/);
+      if(ext==='json') assert.equal(JSON.parse(bytes).locale,'pt-BR');
+    }
+    await page.locator('#edit-locale').selectOption('de');
+    await page.locator('#collection-import').setInputFiles({name:'collection.json',mimeType:'application/json',buffer:files.json});
+    await page.waitForFunction(()=>document.querySelector('#collection-status').textContent==='Collection restored.');
+    assert.equal(await page.locator('#edit-locale').inputValue(),'pt-BR');
+    await page.locator('#collection-import').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"ids":["../x"]}')});
+    await page.waitForFunction(()=>document.querySelector('#collection-status').textContent==='Invalid collection');
+    assert.equal(await page.locator('#edit-locale').inputValue(),'pt-BR');
     await page.locator('#edit-label').fill('');
     assert.equal(await page.locator('[data-export="svg"]').isDisabled(),true);
     assert.deepEqual(errors, []);
@@ -66,7 +87,7 @@ const server = http.createServer((req, res) => {
     assert.equal(await plain.locator('.asset-card:visible').count(), 24);
     await plain.locator('summary').first().click();
     assert.match(await plain.locator('textarea:visible').first().inputValue(), /<img/);
-    console.log('PASS: baseline gallery, mobile, CSP-safe editor, localized text, dark shield, responsive trust bar and SVG/PNG/WebP downloads');
+    console.log('PASS: baseline gallery, mobile, CSP-safe editor, localized text, dark shield, responsive trust bar, SVG/PNG/WebP downloads, localized collection ZIP/sprite/JSON and guarded restoration');
   } finally {
     if (browser) await browser.close();
     server.close();

@@ -1,5 +1,6 @@
 import {assets} from '../assets/trust/editor-data.mjs';
 import {renderBadge,rasterSize,renderTrustBar} from './trust-asset-model.mjs';
+import {localizedLabel} from './trust-collections.mjs';
 const $=id=>document.getElementById(id);
 const root=$('asset-editor'), template=$('edit-template'), label=$('edit-label'), theme=$('edit-theme'), shape=$('edit-shape'), accent=$('edit-accent'), status=$('edit-status'), preview=$('edit-preview'), code=$('edit-code'), bar=$('bar-code');
 const imageURL=svg=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
@@ -49,7 +50,8 @@ async function download(format) {
   }
  } catch(e) {status.textContent=e.message;}
 }
-template.addEventListener('change',()=>{label.value=opts.get(template.value).label;update();});
+template.addEventListener('change',()=>{label.value=localizedLabel(template.value,$('edit-locale').value);update();});
+$('edit-locale').addEventListener('change',()=>{label.value=localizedLabel(template.value,$('edit-locale').value);update();});
 theme.addEventListener('change',()=>{accent.value=({light:'#334155',dark:'#e2e8f0',mono:'#111111'})[theme.value];update();});
 for(const el of [label,shape,accent,$('bar-choices')]) el.addEventListener('input',update);
 $('edit-copy').addEventListener('click',()=>copy(code));$('bar-copy').addEventListener('click',()=>copy(bar));
