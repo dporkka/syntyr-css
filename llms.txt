@@ -92,12 +92,13 @@ For browser readers, use the [human-readable HTML documentation directory](https
 - [Three-page SaaS marketing site starter](https://syntyr-css.pages.dev/examples/site-starters/saas-marketing/): Original Syntyr CSS hero, features, workflow, pricing, about, native FAQ, and local static export; fictional illustrative content and unreleased alpha.5 source only. No runtime JavaScript or network assets.
 - [Static-site generator compatibility](https://syntyr-css.pages.dev/docs/static-site-generators.md): Waypoint starter export, Eleventy, Astro, Hugo (CMS JSON plus personal/business/documentation Markdown presets with standalone checksummed source export, published license, warning-free Hugo compatibility), Jekyll and Zola self-hosting, deploy-prefix verification, source-candidate release boundaries and zero-required-browser-JavaScript guidance.
 - [Mobile and native UI integrations](https://syntyr-css.pages.dev/docs/mobile-frameworks.md): Opt-in source adapters for React Native / Expo and portable tokens for Flutter, SwiftUI, Compose, Ionic / Capacitor.
-- [Theme tokens and customization](https://syntyr-css.pages.dev/docs/theme-customization.md): Supported design token overrides, shared layout roles, shell gutters, and nested density guidance.
+- [Theme tokens and customization](https://syntyr-css.pages.dev/docs/theme-customization.md): Supported design token overrides, shared layout roles, shell gutters, nested density guidance, application typography roles and opt-in proportional UI profiles.
 - [Visual-intensity and frame-composition guide](https://syntyr-css.pages.dev/docs/visual-intensity.md): Quiet, standard and cinematic effects; zero-JavaScript geometry rules (alpha.5 candidate).
 - [Web design reference matrix and benchmark applications](https://syntyr-css.pages.dev/docs/design-reference-matrix.md): Ranked design research, licensing boundaries and three reproducible HTML/CSS benchmarks (alpha.5 source candidate).
 - [Visual composition and flagship showcases](https://syntyr-css.pages.dev/docs/visual-composition.md): Premium restraint, accessible surfaces and responsive Studio, Noir and Grid page examples (alpha.5 candidate).
 - [Optional advanced geometry guide](https://syntyr-css.pages.dev/docs/geometry-terminal.md): Seven frame shapes, per-corner cuts, gradient borders, inlays and integration boundaries (alpha.5 source candidate only).
 - [Experimental visual page composer](https://syntyr-css.pages.dev/docs/page-builder-guide.md): Local-only Syntyr page block editor, versioned JSON projects, safe static HTML export and separate CSS file; unreleased alpha.5 source candidate.
+- [Typography and wrapping lab](https://syntyr-css.pages.dev/docs/playground.html#typography-title): Native CSS wrapping controls, DOM diagnostics, and optional [Pretext development adapter](https://github.com/dporkka/syntyr-css/blob/main/integrations/pretext/README.md); unreleased alpha.5 source candidate, no runtime dependency.
 - [Interactive geometry mixer](https://syntyr-css.pages.dev/docs/playground.html#geometry-title): Documentation-only editor with copyable HTML and no consumer runtime JavaScript (alpha.5 source candidate).
 - [Accessibility guide](https://syntyr-css.pages.dev/docs/accessibility.md): Practical verification, release-aware catalog audit context, and manual-review boundaries.
 - [Alpha.5 accessibility review](https://syntyr-css.pages.dev/docs/accessibility-alpha5-review.md): Pinned automated evidence, unresolved contrast targets, and manual release gates.
@@ -127,3 +128,5 @@ For browser readers, use the [human-readable HTML documentation directory](https
 - [Syntyr CSS Blog](https://syntyr-css.pages.dev/blog/): Practical articles on CSS-first design, semantic HTML, accessibility, and copy-owned UI blocks.
 
 - Guided first-project starter wizard: https://syntyr-css.pages.dev/docs/starter-wizard.html (docs-only optional JavaScript; published alpha.4 assets)
+
+- Source candidate minimalist palettes: `paper`, `graphite`, `sage`, `carbon`, `midnight`, `dim`, `obsidian`, `amethyst` (unreleased alpha.5); see docs/theme-customization.md.

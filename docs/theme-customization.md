@@ -208,7 +208,7 @@ high-contrast/forced-colors, and relevant screen readers in the target app.
 live data, and server-side form handling are intentionally application
 responsibilities; optional advanced widgets are outside the CSS core.
 
-## Seven theme palettes (unreleased alpha.5 candidate)
+## Fifteen theme palettes (unreleased alpha.5 candidate)
 
 The published alpha.4 tag offers Grid, Noir and Studio. This candidate adds Industrial, Terminal, Corporate and Minimal. Use the same HTML and change only the theme attribute:
 
@@ -219,6 +219,14 @@ The published alpha.4 tag offers Grid, Noir and Studio. This candidate adds Indu
 - `data-syn-theme="terminal"`
 - `data-syn-theme="corporate"`
 - `data-syn-theme="minimal"`
+- `data-syn-theme="paper"` — warm editorial neutrals, understated controls.
+- `data-syn-theme="graphite"` — neutral dark surfaces and restrained cool accents.
+- `data-syn-theme="sage"` — soft green-gray surfaces and accessible forest accents.
+- `data-syn-theme="carbon"` — cool charcoal with blue accents.
+- `data-syn-theme="midnight"` — deep navy.
+- `data-syn-theme="dim"` — soft elevated charcoal.
+- `data-syn-theme="obsidian"` — near-black surfaces.
+- `data-syn-theme="amethyst"` — muted violet surfaces.
 
 To use finite opt-in layout utilities, load `syntyr.utilities.css` after `syntyr.core.css` (or use the all bundle). Utilities include `.syn-u-flex`, `.syn-u-grid`, `.syn-u-between`, spacing helpers and a visually hidden helper. No compiler or runtime JavaScript is required.
 
@@ -238,6 +246,8 @@ palette. No preference is stored or read by Syntyr.
 </body>
 ```
 
+For neutral system dark mode, opt in explicitly on the same auto-themed root or nested region with `data-syn-auto-dark="neutral"`. Light preference remains Studio; dark preference uses Graphite colors. Existing auto remains Studio/Grid, and explicit themes ignore the option. Geometry stays stable across preferences.
+
 Explicit palettes are unchanged. For sensitive applications, test nested
 themes, native form controls, and contrast in both OS preference modes.
 ## Typography, density, and quiet surfaces
@@ -246,7 +256,7 @@ Control and navigation text uses `--syn-font-ui`. Display headings use
 `--syn-font-display`, while code and CLI regions retain `--syn-mono`.
 Grid and Terminal choose monospace UI explicitly; Studio is the implicit default; light themes and Noir use
 system sans-serif controls. Replace the font variables if a product has its
-own typeface, without introducing required external fonts.
+own typeface, without introducing required external fonts. For a proportional UI in Grid or Terminal, opt in with `data-syn-typography="application"` on the theme root or a descendant. Display and technical code fonts remain unchanged. An explicit nested theme establishes its own font defaults; apply the profile there if desired.
 
 The `--syn-surface-recessed`, `--syn-surface-raised`, and
 `--syn-border-subtle` tokens derive from the active theme palette and
@@ -271,7 +281,7 @@ Both use local fonts and static CSS without runtime dependencies.
 
 ## Semantic roles, states, and content rhythm
 
-Use `.syn-display` (also available as `.syn-title`), `.syn-section-heading` for section titles, `.syn-heading` for card headings,
+Use `.syn-display` (also available as `.syn-title`) for marketing display text, `.syn-page-title` for application page titles, `.syn-section-heading` for section titles, and `.syn-card-heading` for compact application cards. The existing `.syn-heading` retains its original sizing. Override `--syn-type-page-title` and `--syn-type-card-heading` for the new roles. Other roles include
 `.syn-body`, `.syn-text-support`, and the opt-in `.syn-prose` content
 container. Typography roles inherit theme fonts and allow applications to
 override type scale without rewriting individual component selectors.
@@ -368,7 +378,7 @@ manual keyboard, zoom, forced-colors and assistive-technology testing.
 
 ## Experimental opt-in OKLCH mixing
 
-Syntyr's seven palette primitives and text/foreground contrast pairs remain
+Syntyr's fifteen palette primitives and text/foreground contrast pairs remain
 unchanged. To compare perceptual color mixing on an individual theme region,
 opt in to `data-syn-color-space="oklch"`:
 
@@ -389,3 +399,9 @@ recompute their own tokens; add the opt-in attribute to each theme scope
 you intentionally want to compare. Do not generalize this experiment to text
 colors or primary buttons without a contrast audit, and check the resulting
 hover backgrounds against text across all palettes and browser engines.
+
+## Opt-in typography profiles (source candidate)
+
+Use [Typography Studio](typography-studio.html) to select 24 local-font pairings, ten coordinated text surfaces, seven fluid scales and 45 heading/subheading treatments. Existing theme defaults remain unchanged. Named fonts are suggestions only: install or self-host separately under their own licenses. No font binaries or network fetches are supplied. Text palettes pair their semantic role colors with their own background; verify custom card backgrounds independently. Use the existing heading classes with the additive `syn-type-heading` role and selected modifier. The CSS-authoritative inventory is generated by `python3 scripts/typography_registry.py`.
+
+The optional rendered regression runner is `node tests/typography_studio_browser.cjs chromium` (or `firefox`, `webkit`) with a compatible development-only Playwright installation. It validates every profile, export behavior and nested scope without fetching fonts.

@@ -13,8 +13,10 @@ import sys
 
 if __package__:
     from .build import all_distributions, distributions
+    from .theme_registry import named_palettes
 else:
     from build import all_distributions, distributions
+    from theme_registry import named_palettes
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src"
@@ -72,6 +74,9 @@ CLASS_DOCS = {
     "syn-semantic": "Opt-in styling of native HTML elements.",
     "syn-u-flex": "Opt-in flexbox layout utility.",
     "syn-u-w-full": "Opt-in full-width utility.",
+    "syn-u-text-safe": "Prevent unbroken text from overflowing narrow containers.",
+    "syn-u-text-balance": "Native balanced heading wraps when supported.",
+    "syn-u-text-pretty": "Native improved paragraph wrapping when supported.",
 }
 # Human-reviewed descriptions for the high-frequency interface surface.
 # Keep actual interaction responsibilities explicit: these classes only style HTML.
@@ -115,6 +120,8 @@ CLASS_DOCS.update({
     "syn-floating-label": "Floating label appearance; keep the input's accessible label.",
     "syn-form": "Consistent spacing and structure for semantic HTML forms.",
     "syn-form-actions": "Form submit/cancel action layout; server validation remains host-owned.",
+    "syn-page-title": "Application page title with responsive UI typography; use a semantic heading.",
+    "syn-card-heading": "Compact application card heading independent of marketing display typography.",
     "syn-heading": "Default component or card heading typography.",
     "syn-help": "Supporting form help text; connect it with aria-describedby where appropriate.",
     "syn-inline": "Inline, wrapping layout for small groups of peers.",
@@ -361,7 +368,7 @@ def collect():
         tokens.setdefault(name, path)
     if not set(SNIPPET_CLASSES).issubset(classes):
         raise ValueError(f"Missing class from snippets: {set(SNIPPET_CLASSES) - set(classes)}")
-    themes = sorted(set(THEME.findall((SOURCE / "tokens.css").read_text(encoding="utf-8"))))
+    themes = sorted((*named_palettes(), "auto"))
     return {
         "version": 1,
         "classes": [{"name": name, "module": classes[name],
@@ -511,8 +518,12 @@ def outputs():
              "values": [{"name": theme} for theme in themes]},
             {"name": "data-syn-intensity", "description": "Opt-in decorative intensity independent of theme and density.",
              "values": [{"name": name} for name in ("quiet", "standard", "cinematic")]},
+            {"name": "data-syn-typography", "description": "Optional proportional application UI typography; preserves display and code fonts.",
+             "values": [{"name": "application"}]},
             {"name": "data-syn-density", "description": "Opt-in presentation density.",
              "values": [{"name": name} for name in ("compact", "comfortable", "spacious")]},
+            {"name": "data-syn-auto-dark", "description": "Opt-in neutral dark system palette on an auto-themed root or region.",
+             "values": [{"name": "neutral"}]},
             {"name": "data-syn-color-space", "description": "Experimental opt-in OKLCH hover mixing; default remains sRGB.",
              "values": [{"name": "oklch"}]},
             {"name": "data-syn-state", "description": "Host-managed decorative state, not an ARIA substitute.",

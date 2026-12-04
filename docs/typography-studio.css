@@ -1,0 +1,11 @@
+.type-studio { max-inline-size: 72rem; margin-inline: auto; padding: clamp(1rem, 3vw, 2rem); }
+.type-studio nav { margin-block-end: 2rem; }
+.type-controls { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 1rem; margin-block: 1.5rem; }
+.type-controls label { display:grid; gap:.4rem; font-weight:600; min-inline-size:0; }
+.type-controls :is(select,input), .type-studio textarea { inline-size:100%; min-inline-size:0; max-inline-size:100%; padding:.65rem; border:1px solid var(--syn-frame-strong); background:var(--syn-bg); color:var(--syn-text); border-radius:.25rem; }
+.type-specimen { border:1px solid var(--syn-frame); padding:clamp(1rem,4vw,3rem); min-inline-size:0; }
+.type-studio button { padding:.6rem 1rem; }
+.type-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1rem; margin-block:1rem; }
+.type-example { padding:1rem; border:1px solid var(--syn-frame); min-inline-size:0; overflow-wrap:anywhere; }
+.type-studio details { margin-block:1rem; }
+.type-studio summary { cursor:pointer; font-weight:600; }
