@@ -20,7 +20,7 @@ class InteractionRecipeCatalogTests(unittest.TestCase):
         recipes = catalog["recipes"]
         self.assertGreaterEqual(len(recipes), 8)
         self.assertEqual(len({r["id"] for r in recipes}), len(recipes))
-        self.assertEqual({r["kind"] for r in recipes}, {"native", "headless"})
+        self.assertEqual({r["kind"] for r in recipes}, {"native", "headless", "optional"})
         output = (ROOT / "docs/interaction-recipes.md").read_text(encoding="utf-8")
         self.assertEqual(output, render_catalog(catalog))
         self.assertIn("does not certify accessibility", output)
@@ -85,6 +85,8 @@ class InteractionRecipeCatalogTests(unittest.TestCase):
                 self.assertTrue(recipe["test_markers"])
                 if recipe["kind"] == "native":
                     self.assertEqual(recipe["test_file"], "tests/interaction_recipe_browser.py")
+                elif recipe["kind"] == "optional":
+                    self.assertEqual(recipe["test_file"], "tests/application_controls_browser.cjs")
                 else:
                     self.assertEqual(recipe["test_file"], "examples/headless-react/tests/interactions.spec.ts")
 
