@@ -199,3 +199,24 @@ arrows, Home and End move among visible links; Enter activates a focused
 link, Escape closes and returns focus. Tab remains available. Filtering is
 local text matching only; the example does not authorize or execute
 application mutations.
+
+### Optional tree selection and reusable workspaces
+
+`enhanceTreeview(root)` mounts a single-selection tree on a labeled static
+nested list. Each list item must contain a plain text span and optionally
+one nested list. Load headless CSS and use `syn-treeview` on the root. Arrow
+keys navigate visible items and expand/collapse branches; Home, End and
+typeahead move focus. Enter/Space select; clicking a branch also toggles it.
+Listen for the bubbling `syntyr:tree-select` event (detail.item is the label
+element) to implement application behavior. Destroy restores plain list
+semantics and visible nested content. The separate native resource outline
+remains preferable for ordinary navigation. No dynamic tree mutation, lazy
+loading, multi-selection or application persistence is implemented.
+
+`enhanceCommandPalette(dialog,{trigger,shortcut:false})` explicitly mounts
+the existing native dialog/link pattern; opt into the document-level shortcut
+only for one palette. `enhanceResizableWorkspace(workspace)` mounts the
+existing keyboard/pointer separator pattern with bounded numeric values.
+Both are exported from `@syntyr/css/controls.mjs` and expose idempotent
+destroy(). Load recipes CSS for the workspace and command palette.
+The demos call these same controllers; importing the module is inert.

@@ -150,3 +150,35 @@
     overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
 }
+
+
+@layer syn.components {
+  :where(.syn-root, .syn-root *) .syn-treeview { padding-inline-start: 0; }
+  :where(.syn-root, .syn-root *) .syn-treeview ul { padding-inline-start: min(1rem, 3vw); }
+  :where(.syn-root, .syn-root *) .syn-treeview ul ul ul ul { padding-inline-start: 0; }
+  :where(.syn-root, .syn-root *) .syn-treeview [role="treeitem"] { list-style: none; }
+  :where(.syn-root, .syn-root *) .syn-treeview [role="treeitem"] > span {
+    display: block; padding: .5rem .75rem; min-block-size: 2.75rem;
+    border: 1px solid transparent; border-radius: var(--syn-radius);
+    overflow-wrap: anywhere; cursor: pointer;
+  }
+  :where(.syn-root, .syn-root *) .syn-treeview [role="treeitem"][aria-expanded] > span::before {
+    content: ""; display: inline-block; inline-size: .45em; block-size: .45em;
+    margin-inline-end: .6em; border-block-end: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor; transform: rotate(-45deg);
+  }
+  :where(.syn-root, .syn-root *) .syn-treeview [role="treeitem"][aria-expanded="true"] > span::before {
+    transform: rotate(45deg);
+  }
+  :where(.syn-root, .syn-root *) .syn-treeview [role="treeitem"][aria-selected="true"] > span {
+    border-color: var(--syn-border-hover); background: var(--syn-surface-pressed);
+  }
+  :where(.syn-root, .syn-root *) .syn-treeview [role="treeitem"]:focus-visible > span {
+    outline: 2px solid var(--syn-focus-ring); outline-offset: -2px;
+  }
+  @media (forced-colors: active) {
+    :where(.syn-root, .syn-root *) .syn-treeview [role="treeitem"][aria-selected="true"] > span {
+      border-color: Highlight;
+    }
+  }
+}

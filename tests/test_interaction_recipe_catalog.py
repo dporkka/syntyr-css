@@ -86,7 +86,7 @@ class InteractionRecipeCatalogTests(unittest.TestCase):
                 if recipe["kind"] == "native":
                     self.assertEqual(recipe["test_file"], "tests/interaction_recipe_browser.py")
                 elif recipe["kind"] == "optional":
-                    self.assertIn(recipe["test_file"], {"tests/application_controls_browser.cjs", "tests/command_launcher_browser.cjs"})
+                    self.assertIn(recipe["test_file"], {"tests/application_controls_browser.cjs", "tests/command_launcher_browser.cjs", "tests/resizable_workspace_browser.js"})
                 else:
                     self.assertEqual(recipe["test_file"], "examples/headless-react/tests/interactions.spec.ts")
 

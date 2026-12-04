@@ -14,8 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Explicit allowlist: neither the manifest nor user input can supply commands.
 GROUPS = (
-    ("optional-controls", ("tabs", "tooltip", "password-visibility", "numeric-stepper", "tag-input"), ".",
+    ("optional-controls", ("tabs", "tooltip", "password-visibility", "numeric-stepper", "tag-input", "treeview"), ".",
      "tests/application_controls_browser.cjs", (sys.executable, "tests/application_controls_browser.py")),
+    ("resizable-workspace", ("resizable-workspace",), ".", "tests/resizable_workspace_browser.js", (sys.executable, "tests/resizable_workspace_browser.py")),
     ("command-launcher", ("command-palette",), ".", "tests/command_launcher_browser.cjs", (sys.executable, "tests/command_launcher_browser.py")),
     ("common-native", ("switch", "segmented-control", "one-time-code", "date-range", "multiselect"), ".",
      "tests/interaction_recipe_browser.py", (sys.executable, "tests/interaction_recipe_browser.py")),
