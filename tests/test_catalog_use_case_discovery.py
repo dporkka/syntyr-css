@@ -14,7 +14,7 @@ class CatalogUseCaseDiscoveryTests(unittest.TestCase):
     def test_all_examples_have_bounded_curated_use_cases(self):
         page = (ROOT / "docs/catalog.html").read_text(encoding="utf-8")
         cards = list(OPEN_CARD.finditer(page))
-        self.assertEqual(len(cards), 61)
+        self.assertEqual(len(cards), 64)
         for match in cards:
             tags = re.search(r'data-catalog-use-cases="([^"]+)"', match.group("attrs"))
             self.assertIsNotNone(tags)
