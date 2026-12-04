@@ -78,6 +78,51 @@
       "reference": "docs/headless-interactions.md"
     },
     {
+      "id": "command-palette",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "syntyr.recipes.css"
+      ],
+      "parts": [
+        {
+          "id": "dialog",
+          "element": "dialog",
+          "classes": [
+            "syn-command-panel"
+          ]
+        },
+        {
+          "id": "query",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "result",
+          "element": "a",
+          "classes": [
+            "syn-command-row"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "open",
+        "hidden"
+      ],
+      "intentions": [
+        "filter",
+        "navigate",
+        "dismiss"
+      ],
+      "accessibility": [
+        "Use a labeled native dialog, real links, live result count, keyboard focus and Escape restoration."
+      ],
+      "fallback": "Ordinary navigation links remain visible.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
       "id": "date-range",
       "behavior_owner": "browser-and-host",
       "stylesheets": [
@@ -374,6 +419,51 @@
       "reference": "docs/headless-interactions.md"
     },
     {
+      "id": "resizable-workspace",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "syntyr.recipes.css"
+      ],
+      "parts": [
+        {
+          "id": "workspace",
+          "element": "section",
+          "classes": [
+            "syn-resizable-workspace"
+          ]
+        },
+        {
+          "id": "panes",
+          "element": "div",
+          "classes": [
+            "syn-resizable-workspace__panes"
+          ]
+        },
+        {
+          "id": "separator",
+          "element": "div",
+          "classes": [
+            "syn-resizable-workspace__separator"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "aria-valuenow",
+        "aria-valuemin",
+        "aria-valuemax",
+        "hidden"
+      ],
+      "intentions": [
+        "resize"
+      ],
+      "accessibility": [
+        "Labeled separator, bounded keyboard and pointer resizing, RTL and stacked narrow layout."
+      ],
+      "fallback": "Both panes visible; separator hidden.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
       "id": "segmented-control",
       "behavior_owner": "browser",
       "stylesheets": [
@@ -544,6 +634,51 @@
       "reference": "docs/headless-interactions.md"
     },
     {
+      "id": "tag-input",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css"
+      ],
+      "parts": [
+        {
+          "id": "field",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "tags",
+          "element": "div",
+          "classes": [
+            "syn-inline"
+          ]
+        },
+        {
+          "id": "remove",
+          "element": "button",
+          "classes": [
+            "syn-button"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "disabled",
+        "readonly",
+        "required"
+      ],
+      "intentions": [
+        "enter",
+        "remove",
+        "validate"
+      ],
+      "accessibility": [
+        "Use a labeled named text field with visible comma separator instructions; preserve native form validation and focus."
+      ],
+      "fallback": "Native comma-separated text input, with server-side validation.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
       "id": "toast",
       "behavior_owner": "host",
       "stylesheets": [
@@ -618,6 +753,54 @@
         "Keep content noninteractive; associate description, support Escape and touch."
       ],
       "fallback": "Visible help text.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
+      "id": "treeview",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "headless/interactions.css"
+      ],
+      "parts": [
+        {
+          "id": "tree",
+          "element": "ul",
+          "classes": [
+            "syn-treeview"
+          ]
+        },
+        {
+          "id": "item",
+          "element": "li",
+          "classes": []
+        },
+        {
+          "id": "label",
+          "element": "span",
+          "classes": []
+        },
+        {
+          "id": "group",
+          "element": "ul",
+          "classes": []
+        }
+      ],
+      "state_hooks": [
+        "aria-expanded",
+        "aria-selected",
+        "tabindex",
+        "hidden"
+      ],
+      "intentions": [
+        "navigate",
+        "expand",
+        "select"
+      ],
+      "accessibility": [
+        "Labeled static tree, roving focus, visible-item navigation, typeahead and single selection; host owns application actions."
+      ],
+      "fallback": "Visible nested list; use native resource outline for links.",
       "reference": "docs/headless-interactions.md"
     }
   ]

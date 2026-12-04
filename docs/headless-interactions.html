@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr is a CSS presentation layer with no runtime JavaScript . Interactive menu and combobox ARIA patterns require keyboard, focus, filtering and…">
-  <meta name="syntyr-source-sha256" content="f69e2aac84be012547ccec4258af05803b405ab0939bc43ca4b644787a126192">
+  <meta name="syntyr-source-sha256" content="2e4ebea977c861d1a514e44a7e7836f03baa99e39da5550b7d34856c41c927aa">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional accessible menus, comboboxes, data grids and notifications — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/headless-interactions">
@@ -211,6 +211,43 @@ durations below five seconds are treated as persistent. Focus, pointer hover and
 document visibility suspend timing. Critical messages must also remain in
 application content. The new stack is in-flow by default to avoid covering
 controls; no release-wide accessibility certification is implied.</p>
+<h3 id="free-form-tags-and-command-navigation">Free-form tags and command navigation</h3>
+<p><code>enhanceTagInput(input, {maxTags, maxTagLength})</code> enhances a labeled named
+native text field. Enter comma-separated tags; the visible text field remains
+the sole submitted control. The adapter renders removable buttons, rejects
+empty interior tokens, duplicates (case-sensitive after trimming), and excess
+count or length, and supports native reset and explicit destroy. It does not
+normalize the submitted value, invent tag IDs, accept literal commas in tags,
+or validate against server data. The host must parse and validate the same
+comma-separated format, including when scripts are disabled. Call refresh()
+after host property changes. Use ordinary labels and describe the separator
+and limits in visible help. The adapter owns its custom validity error only;
+mount on a field without an existing custom error.</p>
+<p>The <a href="../examples/command-launcher.html">copy-owned command launcher</a> uses
+native modal dialog, real anchors, search status and a separate no-script
+navigation list. Arrow Down or Up from the search field focuses a result;
+arrows, Home and End move among visible links; Enter activates a focused
+link, Escape closes and returns focus. Tab remains available. Filtering is
+local text matching only; the example does not authorize or execute
+application mutations.</p>
+<h3 id="optional-tree-selection-and-reusable-workspaces">Optional tree selection and reusable workspaces</h3>
+<p><code>enhanceTreeview(root)</code> mounts a single-selection tree on a labeled static
+nested list. Each list item must contain a plain text span and optionally
+one nested list. Load headless CSS and use <code>syn-treeview</code> on the root. Arrow
+keys navigate visible items and expand/collapse branches; Home, End and
+typeahead move focus. Enter/Space select; clicking a branch also toggles it.
+Listen for the bubbling <code>syntyr:tree-select</code> event (detail.item is the label
+element) to implement application behavior. Destroy restores plain list
+semantics and visible nested content. The separate native resource outline
+remains preferable for ordinary navigation. No dynamic tree mutation, lazy
+loading, multi-selection or application persistence is implemented.</p>
+<p><code>enhanceCommandPalette(dialog,{trigger,shortcut:false})</code> explicitly mounts
+the existing native dialog/link pattern; opt into the document-level shortcut
+only for one palette. <code>enhanceResizableWorkspace(workspace)</code> mounts the
+existing keyboard/pointer separator pattern with bounded numeric values.
+Both are exported from <code>@syntyr/css/controls.mjs</code> and expose idempotent
+destroy(). Load recipes CSS for the workspace and command palette.
+The demos call these same controllers; importing the module is inert.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -220,6 +257,8 @@ controls; no release-wide accessibility certification is implied.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#native-alternatives-that-need-no-headless-dependencies">Native alternatives that need no headless dependencies</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#toast-boundaries-and-accessibility">Toast boundaries and accessibility</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-local-application-controllers">Optional local application controllers</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#free-form-tags-and-command-navigation">Free-form tags and command navigation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-tree-selection-and-reusable-workspaces">Optional tree selection and reusable workspaces</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -230,6 +269,8 @@ controls; no release-wide accessibility certification is implied.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#native-alternatives-that-need-no-headless-dependencies">Native alternatives that need no headless dependencies</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#toast-boundaries-and-accessibility">Toast boundaries and accessibility</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-local-application-controllers">Optional local application controllers</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#free-form-tags-and-command-navigation">Free-form tags and command navigation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-tree-selection-and-reusable-workspaces">Optional tree selection and reusable workspaces</a>
             </nav>
           </details>
         </aside>
