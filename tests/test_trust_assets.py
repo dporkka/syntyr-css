@@ -46,8 +46,8 @@ class TrustAssetsTests(unittest.TestCase):
                 count += 1
                 self.assertIn('../assets/trust/' + name, page)
                 self.assertTrue((ROOT / 'assets/trust' / name).exists())
-        self.assertEqual(count, 117)
-        self.assertEqual(len(list((ROOT / 'assets/trust').glob('*.svg'))), 165)
+        self.assertEqual(count, 165)
+        self.assertEqual(len(list((ROOT / 'assets/trust').glob('*.svg'))), 237)
     def test_brand_resources_are_metadata_only_and_separately_licensed(self):
         registry = json.loads(outputs()["assets/trust/provider-rights.json"])
         self.assertEqual(registry["schema_version"], 1)
@@ -73,6 +73,19 @@ class TrustAssetsTests(unittest.TestCase):
         self.assertIn("../assets/trust/provider-rights.json", page)
         self.assertIn("Redistribution not verified", page)
         self.assertNotIn("provider-rights.json", outputs()["assets/trust/manifest.json"])
+    def test_commercial_claims_are_conditional(self):
+        manifest = json.loads((ROOT / 'assets/trust/manifest.json').read_text())
+        by_id = {a['id']: a for a in manifest['assets']}
+        expected = {
+            'verified-purchase', 'seller-verification', 'buyer-protection', 'customer-reviews',
+            'api-available', 'sso-available', 'data-export', 'webhooks-available',
+            'dpa-available', 'subprocessor-list', 'data-deletion', 'security-documentation',
+        }
+        self.assertEqual(len(by_id), 36)
+        self.assertTrue(expected <= by_id.keys())
+        for ident in expected:
+            self.assertTrue(by_id[ident]['condition'])
+            self.assertNotIn('certified', by_id[ident]['label'].lower())
     def test_discovery_and_distribution(self):
         from scripts.build_cloudflare_site import source_files
         from scripts.package_release import FILES

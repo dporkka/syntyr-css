@@ -233,3 +233,24 @@ untrusted host. Actual tunnel and host-specific client acceptance are separate
 from the local TCP integration test. A ChatGPT hosted interactive integration
 requires a separately registered reachable HTTPS MCP service with OAuth and
 an approved UI contract; this skill archive is not that service.
+
+### OAuth-compatible public resource adapter and optional UI
+
+`agent_mcp.oauth.create_resource_app(issuer, resource, introspect)` creates a
+separate public-only SDK resource server. The deployment operator must supply
+an approved asynchronous introspection callable that authenticates to the
+trusted issuer and verifies the access token (never trusts decoded JWT claims).
+It requires canonical HTTPS URLs, exact issuer/audience, a nonexpired token,
+nonempty subject/client identity, and `catalog:read`. The SDK publishes
+protected resource metadata; invalid credentials fail before tool execution.
+The adapter neither provisions an authorization server nor implements a login
+flow or commercial entitlement. Configure TLS, bounded concurrency and trusted
+proxy forwarding externally before any authorized hosting. No production server
+is enabled. Synthetic introspection fixtures are not live provider acceptance.
+
+`browse_registry` is an optional presentation tool linked to
+`ui://syntyr/registry-v1.html`. The underlying public search remains usable
+without UI. The widget uses the MCP Apps message bridge, filters the returned
+bounded page locally and inserts metadata as text only, without external
+resources or network requests. Hosted ChatGPT connection, UI review and
+marketplace submission are separate gates.
