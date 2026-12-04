@@ -132,3 +132,21 @@
     }
   }
 }
+
+@layer syn.components {
+  :where(.syn-root, .syn-root *) .syn-nav-tabs a[role="tab"][aria-selected="true"] {
+    color: var(--syn-text); border-block-end: 2px solid var(--syn-accent);
+  }
+  :where(.syn-root, .syn-root *) .syn-toast-region { overflow-y: auto; }
+}
+
+@layer syn.components {
+  :where(.syn-root, .syn-root *) .syn-toast-region[data-syn-toast-inline] {
+    position: static; inline-size: 100%; max-inline-size: 100%;
+    max-block-size: none;
+  }
+  :where(.syn-root, .syn-root *) [data-syn-toast-announcer] {
+    position: absolute; inline-size: 1px; block-size: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}

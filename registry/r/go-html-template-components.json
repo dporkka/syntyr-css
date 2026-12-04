@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "go-html-template-components",
+  "type": "registry:item",
+  "title": "Go standard-library reusable HTML templates",
+  "description": "MIT gohtml source recipe for an existing go-html-template host; host owns rendering, validation, security and lifecycle.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://syntyr-css.pages.dev/registry/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "examples/server-components-go/templates/components.html",
+      "type": "registry:file",
+      "target": "~/syntyr/server/go-html-template/components.gohtml",
+      "content": "{{/* Copy-owned server components. All values are plain strings escaped by html/template. */}}\n{{define \"syn.field\"}}\n<div class=\"syn-field\" {{if .Error}}data-syn-state=\"error\"{{end}}>\n  <label class=\"syn-label\" for=\"{{.ID}}\">{{.Label}}</label>\n  <input class=\"syn-input\" type=\"search\" id=\"{{.ID}}\" name=\"{{.Name}}\" value=\"{{.Value}}\"\n         {{if .Error}}aria-invalid=\"true\" aria-describedby=\"{{.ID}}-error\"{{else if .Help}}aria-describedby=\"{{.ID}}-help\"{{end}}>\n  {{if .Error}}<p class=\"syn-error\" id=\"{{.ID}}-error\">{{.Error}}</p>\n  {{else if .Help}}<p class=\"syn-help\" id=\"{{.ID}}-help\">{{.Help}}</p>{{end}}\n</div>\n{{end}}\n\n{{define \"syn.notice\"}}\n<p class=\"syn-alert{{if .Danger}} syn-alert--danger{{end}}\" role=\"{{if .Danger}}alert{{else}}status{{end}}\">{{.Message}}</p>\n{{end}}\n\n{{define \"syn.button\"}}\n<button class=\"syn-button{{if .Primary}} syn-button--primary{{end}}\" type=\"{{if .Submit}}submit{{else}}button{{end}}\">{{.Label}}</button>\n{{end}}\n\n{{define \"syn.table\"}}\n{{if .}}\n<div class=\"syn-table-wrap\">\n  <table class=\"syn-table\">\n    <caption>Matching resources</caption>\n    <thead><tr><th scope=\"col\">Resource</th><th scope=\"col\">Description</th></tr></thead>\n    <tbody>{{range .}}<tr><th scope=\"row\">{{.Title}}</th><td>{{.Description}}</td></tr>{{end}}</tbody>\n  </table>\n</div>\n{{else}}<p role=\"status\">No matching resources.</p>{{end}}\n{{end}}\n\n{{define \"syn.pagination\"}}\n<nav aria-label=\"Resource pages\" class=\"syn-inline\">\n  {{if .PrevURL}}<a class=\"syn-button\" href=\"{{.PrevURL}}\" rel=\"prev\">Previous</a>{{end}}\n  <span aria-current=\"page\">Page {{.Page}} of {{.Total}}</span>\n  {{if .NextURL}}<a class=\"syn-button\" href=\"{{.NextURL}}\" rel=\"next\">Next</a>{{end}}\n</nav>\n{{end}}\n"
+    },
+    {
+      "path": "LICENSE",
+      "type": "registry:file",
+      "target": "~/syntyr/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Syntyr CSS contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    }
+  ],
+  "meta": {
+    "syntyrVersion": "0.3.0-alpha.5",
+    "source": "MIT source candidate",
+    "runtimeJavaScript": false,
+    "framework": "go-html-template",
+    "templateFormat": "gohtml",
+    "lifecycle": "native",
+    "qualification": "source-recipe",
+    "requiresExistingHost": true,
+    "fileDigests": {
+      "~/syntyr/server/go-html-template/components.gohtml": "17235b7b81a679f42de47b19a0cc39306dfa792f4f3d043f19d22f991b8b2f22",
+      "~/syntyr/LICENSE": "42f56369ac06362dbfe433d2d50b178bf74c369a55ea22337ab40fd9433521bf"
+    }
+  },
+  "docs": "Experimental source-candidate asset. Review exact version, HTML routes, keyboard behavior and integration before production use. Native recipe: host integration and runtime qualification required."
+}

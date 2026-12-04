@@ -1,0 +1,492 @@
+{
+  "pt-BR": {
+    "labels": [
+      "Encontrar componente",
+      "Buscar blocos",
+      "Categoria",
+      "CSS necessário",
+      "Criar",
+      "Recursos nativos do navegador",
+      "Tema da prévia",
+      "Largura do exemplo"
+    ],
+    "placeholders": [
+      "Buscar botões, tabelas, alertas…",
+      "Buscar preços, configurações, telemetria…"
+    ],
+    "options": {
+      "All categories": "Todas as categorias",
+      "Typography": "Tipografia",
+      "Forms": "Formulários",
+      "Layout": "Layout",
+      "Navigation": "Navegação",
+      "Data and tables": "Dados e tabelas",
+      "Media": "Mídia",
+      "Interactive": "Interativo",
+      "Marketing": "Marketing",
+      "Applications": "Aplicações",
+      "Technical": "Técnico",
+      "Services": "Serviços",
+      "Portfolio": "Portfólio",
+      "Editorial": "Editorial",
+      "Publishing": "Publicação",
+      "Commerce": "Comércio",
+      "Company": "Empresa",
+      "Any CSS module": "Qualquer módulo CSS",
+      "Core CSS only": "Somente CSS principal",
+      "Any use case": "Qualquer caso de uso",
+      "Marketing website": "Site de marketing",
+      "SaaS dashboard": "Painel SaaS",
+      "Form or onboarding workflow": "Formulário ou fluxo de onboarding",
+      "Documentation or content site": "Site de documentação ou conteúdo",
+      "Navigation experience": "Experiência de navegação",
+      "All examples": "Todos os exemplos",
+      "Fluid (container)": "Fluido (contêiner)",
+      "Compact (23rem)": "Compacto (23rem)"
+    },
+    "empty": [
+      "Nenhum componente encontrado. Tente outro termo.",
+      "Nenhum bloco encontrado. Tente outra busca ou categoria."
+    ],
+    "items": {
+      "catalog-buttons-title": [
+        "Botões",
+        "Use botões nativos para ações; as variantes alteram apenas a aparência."
+      ],
+      "catalog-forms-title": [
+        "Campos com rótulos",
+        "Use rótulos reais e validação nativa; o envio do formulário pertence à aplicação."
+      ],
+      "block-title-hero-product": [
+        "Destaque de lançamento de produto",
+        "Uma introdução concisa ao produto com chamadas para ação reais."
+      ]
+    },
+    "notice": "Interface parcialmente traduzida; exemplos, outros itens e mensagens podem estar em inglês.",
+    "revisions": {
+      "catalog-buttons-title": "9108cd92d7b5931d210f62dc129a85606000882031868439413f0c72a648f500",
+      "catalog-forms-title": "be2c1c86ad4f1b1e313c988e8dad5ae68f0c15b6b5d1e8c736c46f21df347f4b",
+      "block-title-hero-product": "af769933f2e63a22275e4ccb5f4ff3756736046cd3534cf3ea3f5384686233a7"
+    }
+  },
+  "es": {
+    "labels": [
+      "Encontrar un componente",
+      "Buscar bloques",
+      "Categoría",
+      "CSS necesario",
+      "Crear",
+      "Funciones nativas del navegador",
+      "Tema de vista previa",
+      "Ancho del ejemplo"
+    ],
+    "placeholders": [
+      "Buscar botones, tablas, alertas…",
+      "Buscar precios, ajustes, telemetría…"
+    ],
+    "options": {
+      "All categories": "Todas las categorías",
+      "Typography": "Tipografía",
+      "Forms": "Formularios",
+      "Layout": "Diseño",
+      "Navigation": "Navegación",
+      "Data and tables": "Datos y tablas",
+      "Media": "Multimedia",
+      "Interactive": "Interactivo",
+      "Marketing": "Marketing",
+      "Applications": "Aplicaciones",
+      "Technical": "Técnico",
+      "Services": "Servicios",
+      "Portfolio": "Portafolio",
+      "Editorial": "Editorial",
+      "Publishing": "Publicación",
+      "Commerce": "Comercio",
+      "Company": "Empresa",
+      "Any CSS module": "Cualquier módulo CSS",
+      "Core CSS only": "Solo CSS principal",
+      "Any use case": "Cualquier caso de uso",
+      "Marketing website": "Sitio de marketing",
+      "SaaS dashboard": "Panel SaaS",
+      "Form or onboarding workflow": "Formulario o flujo de incorporación",
+      "Documentation or content site": "Sitio de documentación o contenido",
+      "Navigation experience": "Experiencia de navegación",
+      "All examples": "Todos los ejemplos",
+      "Fluid (container)": "Fluido (contenedor)",
+      "Compact (23rem)": "Compacto (23rem)"
+    },
+    "empty": [
+      "No se encontraron componentes. Prueba otro término.",
+      "No se encontraron bloques. Prueba otra búsqueda o categoría."
+    ],
+    "items": {
+      "catalog-buttons-title": [
+        "Botones",
+        "Usa botones nativos para las acciones; las variantes solo cambian la apariencia."
+      ],
+      "catalog-forms-title": [
+        "Campos con etiquetas",
+        "Usa etiquetas reales y validación nativa; el envío del formulario corresponde a la aplicación."
+      ],
+      "block-title-hero-product": [
+        "Portada de lanzamiento de producto",
+        "Una introducción concisa al producto con llamadas a la acción reales."
+      ]
+    },
+    "notice": "Interfaz parcialmente traducida; los ejemplos, otros elementos y mensajes pueden estar en inglés.",
+    "revisions": {
+      "catalog-buttons-title": "9108cd92d7b5931d210f62dc129a85606000882031868439413f0c72a648f500",
+      "catalog-forms-title": "be2c1c86ad4f1b1e313c988e8dad5ae68f0c15b6b5d1e8c736c46f21df347f4b",
+      "block-title-hero-product": "af769933f2e63a22275e4ccb5f4ff3756736046cd3534cf3ea3f5384686233a7"
+    }
+  },
+  "zh-CN": {
+    "labels": [
+      "查找组件",
+      "搜索区块",
+      "类别",
+      "所需 CSS",
+      "构建",
+      "浏览器原生功能",
+      "预览主题",
+      "示例宽度"
+    ],
+    "placeholders": [
+      "搜索按钮、表格、提醒…",
+      "搜索定价、设置、遥测…"
+    ],
+    "options": {
+      "All categories": "全部类别",
+      "Typography": "排版",
+      "Forms": "表单",
+      "Layout": "布局",
+      "Navigation": "导航",
+      "Data and tables": "数据与表格",
+      "Media": "媒体",
+      "Interactive": "交互",
+      "Marketing": "营销",
+      "Applications": "应用",
+      "Technical": "技术",
+      "Services": "服务",
+      "Portfolio": "作品集",
+      "Editorial": "编辑内容",
+      "Publishing": "出版",
+      "Commerce": "商务",
+      "Company": "公司",
+      "Any CSS module": "任意 CSS 模块",
+      "Core CSS only": "仅核心 CSS",
+      "Any use case": "任意用途",
+      "Marketing website": "营销网站",
+      "SaaS dashboard": "SaaS 仪表板",
+      "Form or onboarding workflow": "表单或引导流程",
+      "Documentation or content site": "文档或内容网站",
+      "Navigation experience": "导航体验",
+      "All examples": "所有示例",
+      "Fluid (container)": "流动（容器）",
+      "Compact (23rem)": "紧凑（23rem）"
+    },
+    "empty": [
+      "未找到组件，请尝试其他搜索词。",
+      "未找到区块，请尝试其他搜索词或类别。"
+    ],
+    "items": {
+      "catalog-buttons-title": [
+        "按钮",
+        "操作使用原生按钮；变体只改变外观。"
+      ],
+      "catalog-forms-title": [
+        "带标签的字段",
+        "使用真实标签和原生验证；表单提交由应用处理。"
+      ],
+      "block-title-hero-product": [
+        "产品发布首屏",
+        "简洁介绍产品并提供实际行动入口。"
+      ]
+    },
+    "notice": "界面为部分翻译；示例、其他条目和消息可能仍为英文。",
+    "revisions": {
+      "catalog-buttons-title": "9108cd92d7b5931d210f62dc129a85606000882031868439413f0c72a648f500",
+      "catalog-forms-title": "be2c1c86ad4f1b1e313c988e8dad5ae68f0c15b6b5d1e8c736c46f21df347f4b",
+      "block-title-hero-product": "af769933f2e63a22275e4ccb5f4ff3756736046cd3534cf3ea3f5384686233a7"
+    }
+  },
+  "ja": {
+    "labels": [
+      "コンポーネントを探す",
+      "ブロックを検索",
+      "カテゴリ",
+      "必要な CSS",
+      "作成するもの",
+      "ブラウザーのネイティブ機能",
+      "プレビューテーマ",
+      "例の幅"
+    ],
+    "placeholders": [
+      "ボタン、表、通知を検索…",
+      "価格、設定、テレメトリーを検索…"
+    ],
+    "options": {
+      "All categories": "すべてのカテゴリ",
+      "Typography": "タイポグラフィ",
+      "Forms": "フォーム",
+      "Layout": "レイアウト",
+      "Navigation": "ナビゲーション",
+      "Data and tables": "データと表",
+      "Media": "メディア",
+      "Interactive": "インタラクティブ",
+      "Marketing": "マーケティング",
+      "Applications": "アプリケーション",
+      "Technical": "技術",
+      "Services": "サービス",
+      "Portfolio": "ポートフォリオ",
+      "Editorial": "編集",
+      "Publishing": "出版",
+      "Commerce": "コマース",
+      "Company": "企業",
+      "Any CSS module": "任意の CSS モジュール",
+      "Core CSS only": "コア CSS のみ",
+      "Any use case": "任意の用途",
+      "Marketing website": "マーケティングサイト",
+      "SaaS dashboard": "SaaS ダッシュボード",
+      "Form or onboarding workflow": "フォームまたは導入フロー",
+      "Documentation or content site": "ドキュメントまたはコンテンツサイト",
+      "Navigation experience": "ナビゲーション体験",
+      "All examples": "すべての例",
+      "Fluid (container)": "可変幅（コンテナ）",
+      "Compact (23rem)": "コンパクト（23rem）"
+    },
+    "empty": [
+      "一致するコンポーネントがありません。別の語句をお試しください。",
+      "ブロックが見つかりません。別の語句やカテゴリをお試しください。"
+    ],
+    "items": {
+      "catalog-buttons-title": [
+        "ボタン",
+        "操作にはネイティブボタンを使用し、バリエーションは外観のみを変更します。"
+      ],
+      "catalog-forms-title": [
+        "ラベル付きフィールド",
+        "実際のラベルとネイティブ検証を使用します。フォーム送信はアプリが担当します。"
+      ],
+      "block-title-hero-product": [
+        "製品発表ヒーロー",
+        "製品を簡潔に紹介し、実際の行動への導線を示します。"
+      ]
+    },
+    "notice": "一部のみ翻訳されています。例、その他の項目、メッセージは英語の場合があります。",
+    "revisions": {
+      "catalog-buttons-title": "9108cd92d7b5931d210f62dc129a85606000882031868439413f0c72a648f500",
+      "catalog-forms-title": "be2c1c86ad4f1b1e313c988e8dad5ae68f0c15b6b5d1e8c736c46f21df347f4b",
+      "block-title-hero-product": "af769933f2e63a22275e4ccb5f4ff3756736046cd3534cf3ea3f5384686233a7"
+    }
+  },
+  "de": {
+    "labels": [
+      "Komponente finden",
+      "Blöcke suchen",
+      "Kategorie",
+      "Benötigtes CSS",
+      "Erstellen",
+      "Native Browserfunktionen",
+      "Vorschauthema",
+      "Beispielbreite"
+    ],
+    "placeholders": [
+      "Schaltflächen, Tabellen, Hinweise suchen…",
+      "Preise, Einstellungen, Telemetrie suchen…"
+    ],
+    "options": {
+      "All categories": "Alle Kategorien",
+      "Typography": "Typografie",
+      "Forms": "Formulare",
+      "Layout": "Layout",
+      "Navigation": "Navigation",
+      "Data and tables": "Daten und Tabellen",
+      "Media": "Medien",
+      "Interactive": "Interaktiv",
+      "Marketing": "Marketing",
+      "Applications": "Anwendungen",
+      "Technical": "Technisch",
+      "Services": "Dienstleistungen",
+      "Portfolio": "Portfolio",
+      "Editorial": "Redaktion",
+      "Publishing": "Publikation",
+      "Commerce": "Handel",
+      "Company": "Unternehmen",
+      "Any CSS module": "Beliebiges CSS-Modul",
+      "Core CSS only": "Nur Kern-CSS",
+      "Any use case": "Beliebiger Anwendungsfall",
+      "Marketing website": "Marketing-Website",
+      "SaaS dashboard": "SaaS-Dashboard",
+      "Form or onboarding workflow": "Formular oder Onboarding-Ablauf",
+      "Documentation or content site": "Dokumentations- oder Inhaltsseite",
+      "Navigation experience": "Navigationserlebnis",
+      "All examples": "Alle Beispiele",
+      "Fluid (container)": "Flexibel (Container)",
+      "Compact (23rem)": "Kompakt (23rem)"
+    },
+    "empty": [
+      "Keine Komponenten gefunden. Versuchen Sie einen anderen Begriff.",
+      "Keine Blöcke gefunden. Versuchen Sie einen anderen Begriff oder eine Kategorie."
+    ],
+    "items": {
+      "catalog-buttons-title": [
+        "Schaltflächen",
+        "Verwenden Sie native Schaltflächen für Aktionen; Varianten ändern nur das Aussehen."
+      ],
+      "catalog-forms-title": [
+        "Beschriftete Felder",
+        "Verwenden Sie echte Beschriftungen und native Validierung; die Anwendung übernimmt das Absenden."
+      ],
+      "block-title-hero-product": [
+        "Hero zur Produkteinführung",
+        "Eine kurze Produkteinführung mit echten Handlungsaufforderungen."
+      ]
+    },
+    "notice": "Teilweise übersetzte Oberfläche; Beispiele, weitere Einträge und Meldungen können auf Englisch bleiben.",
+    "revisions": {
+      "catalog-buttons-title": "9108cd92d7b5931d210f62dc129a85606000882031868439413f0c72a648f500",
+      "catalog-forms-title": "be2c1c86ad4f1b1e313c988e8dad5ae68f0c15b6b5d1e8c736c46f21df347f4b",
+      "block-title-hero-product": "af769933f2e63a22275e4ccb5f4ff3756736046cd3534cf3ea3f5384686233a7"
+    }
+  },
+  "fr": {
+    "labels": [
+      "Trouver un composant",
+      "Rechercher des blocs",
+      "Catégorie",
+      "CSS requis",
+      "Créer",
+      "Fonctionnalités natives du navigateur",
+      "Thème de prévisualisation",
+      "Largeur de l’exemple"
+    ],
+    "placeholders": [
+      "Rechercher boutons, tableaux, alertes…",
+      "Rechercher tarifs, réglages, télémétrie…"
+    ],
+    "options": {
+      "All categories": "Toutes les catégories",
+      "Typography": "Typographie",
+      "Forms": "Formulaires",
+      "Layout": "Mise en page",
+      "Navigation": "Navigation",
+      "Data and tables": "Données et tableaux",
+      "Media": "Médias",
+      "Interactive": "Interactif",
+      "Marketing": "Marketing",
+      "Applications": "Applications",
+      "Technical": "Technique",
+      "Services": "Services",
+      "Portfolio": "Portfolio",
+      "Editorial": "Éditorial",
+      "Publishing": "Publication",
+      "Commerce": "Commerce",
+      "Company": "Entreprise",
+      "Any CSS module": "Tout module CSS",
+      "Core CSS only": "CSS de base uniquement",
+      "Any use case": "Tout cas d’usage",
+      "Marketing website": "Site marketing",
+      "SaaS dashboard": "Tableau de bord SaaS",
+      "Form or onboarding workflow": "Formulaire ou parcours d’accueil",
+      "Documentation or content site": "Site de documentation ou de contenu",
+      "Navigation experience": "Expérience de navigation",
+      "All examples": "Tous les exemples",
+      "Fluid (container)": "Fluide (conteneur)",
+      "Compact (23rem)": "Compact (23rem)"
+    },
+    "empty": [
+      "Aucun composant trouvé. Essayez un autre terme.",
+      "Aucun bloc trouvé. Essayez un autre terme ou une autre catégorie."
+    ],
+    "items": {
+      "catalog-buttons-title": [
+        "Boutons",
+        "Utilisez des boutons natifs pour les actions ; les variantes ne changent que l’apparence."
+      ],
+      "catalog-forms-title": [
+        "Champs avec libellés",
+        "Utilisez de vrais libellés et la validation native ; l’envoi du formulaire relève de l’application."
+      ],
+      "block-title-hero-product": [
+        "Bannière de lancement produit",
+        "Une présentation concise du produit avec de vrais appels à l’action."
+      ]
+    },
+    "notice": "Interface partiellement traduite ; les exemples, autres éléments et messages peuvent rester en anglais.",
+    "revisions": {
+      "catalog-buttons-title": "9108cd92d7b5931d210f62dc129a85606000882031868439413f0c72a648f500",
+      "catalog-forms-title": "be2c1c86ad4f1b1e313c988e8dad5ae68f0c15b6b5d1e8c736c46f21df347f4b",
+      "block-title-hero-product": "af769933f2e63a22275e4ccb5f4ff3756736046cd3534cf3ea3f5384686233a7"
+    }
+  },
+  "ar": {
+    "labels": [
+      "ابحث عن مكون",
+      "ابحث عن الكتل",
+      "الفئة",
+      "CSS المطلوب",
+      "أنشئ",
+      "ميزات المتصفح الأصلية",
+      "سمة المعاينة",
+      "عرض المثال"
+    ],
+    "placeholders": [
+      "ابحث عن الأزرار والجداول والتنبيهات…",
+      "ابحث عن الأسعار والإعدادات والقياسات…"
+    ],
+    "options": {
+      "All categories": "كل الفئات",
+      "Typography": "الطباعة",
+      "Forms": "النماذج",
+      "Layout": "التخطيط",
+      "Navigation": "التنقل",
+      "Data and tables": "البيانات والجداول",
+      "Media": "الوسائط",
+      "Interactive": "تفاعلي",
+      "Marketing": "التسويق",
+      "Applications": "التطبيقات",
+      "Technical": "تقني",
+      "Services": "الخدمات",
+      "Portfolio": "معرض الأعمال",
+      "Editorial": "تحريري",
+      "Publishing": "النشر",
+      "Commerce": "التجارة",
+      "Company": "الشركة",
+      "Any CSS module": "أي وحدة CSS",
+      "Core CSS only": "CSS الأساسي فقط",
+      "Any use case": "أي حالة استخدام",
+      "Marketing website": "موقع تسويقي",
+      "SaaS dashboard": "لوحة SaaS",
+      "Form or onboarding workflow": "نموذج أو مسار إعداد",
+      "Documentation or content site": "موقع توثيق أو محتوى",
+      "Navigation experience": "تجربة التنقل",
+      "All examples": "كل الأمثلة",
+      "Fluid (container)": "مرن (الحاوية)",
+      "Compact (23rem)": "مدمج (23rem)"
+    },
+    "empty": [
+      "لم يتم العثور على مكونات. جرّب عبارة أخرى.",
+      "لم يتم العثور على كتل. جرّب عبارة أو فئة أخرى."
+    ],
+    "items": {
+      "catalog-buttons-title": [
+        "الأزرار",
+        "استخدم أزرار المتصفح الأصلية للإجراءات؛ تغير الأنواع المظهر فقط."
+      ],
+      "catalog-forms-title": [
+        "حقول ذات تسميات",
+        "استخدم تسميات حقيقية والتحقق الأصلي؛ يتولى التطبيق إرسال النموذج."
+      ],
+      "block-title-hero-product": [
+        "واجهة إطلاق المنتج",
+        "مقدمة موجزة للمنتج مع دعوات فعلية إلى اتخاذ إجراء."
+      ]
+    },
+    "notice": "الواجهة مترجمة جزئياً؛ قد تظل الأمثلة والعناصر الأخرى والرسائل باللغة الإنجليزية.",
+    "revisions": {
+      "catalog-buttons-title": "9108cd92d7b5931d210f62dc129a85606000882031868439413f0c72a648f500",
+      "catalog-forms-title": "be2c1c86ad4f1b1e313c988e8dad5ae68f0c15b6b5d1e8c736c46f21df347f4b",
+      "block-title-hero-product": "af769933f2e63a22275e4ccb5f4ff3756736046cd3534cf3ea3f5384686233a7"
+    }
+  }
+}
