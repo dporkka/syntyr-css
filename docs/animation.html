@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="7e2c0c4863efc0741e1d61343b375391b63a6864d26e533d8501a69da8037928">
+  <meta name="syntyr-source-sha256" content="abec705342db5b238dae630eba6cd456ab2dca2cef9198db1f9a0b551d007ddd">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -1164,6 +1164,21 @@ in the host application. Use native progress for known percentages. Adjust
 <code>--syn-skeleton-size</code> and <code>--syn-skeleton-ratio</code> on the relevant element.
 For long-lived decorative animations, provide a pause or stop mechanism
 and remove the animation classes when work ends.</p>
+<h3 id="extended-loading-catalog">Extended loading catalog</h3>
+<p>The <a href="../examples/animation-gallery.html#loading-catalog">loading catalog</a>
+contains 18 copyable examples, including orbital, dual-ring, ripple,
+hourglass and indeterminate linear progress indicators. Use the
+<code>syn-loader--orbital</code>, <code>syn-loader--dual-ring</code>, <code>syn-loader--ripple</code>,
+<code>syn-loader--hourglass</code> and <code>syn-loader--progress</code> classes with
+<code>syn-loader</code>. The progress variant reserves full width by default, and does
+not imply a percentage. The gallery also provides page, dashboard, table
+and search-result skeleton kits, filtered by category and search. Change
+size and speed, preview one example at a time, and copy its HTML.
+The copy requires core and motion stylesheets, not the gallery's JavaScript.</p>
+<p>For HTMX, keep request-state styling in the optional HTMX adapter.
+Place a decorative <code>syn-loader</code> inside <code>syn-htmx-indicator</code> and use
+<code>hx-indicator</code> to identify the request indicator; keep accessible status
+announcements and <code>aria-busy</code> lifecycle owned by your application.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -1200,6 +1215,7 @@ and remove the animation classes when work ends.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#framework-adoption">Framework adoption</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#move-repeat-and-generate">Move, repeat and generate</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#loading-indicators-and-skeletons">Loading indicators and skeletons</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#extended-loading-catalog">Extended loading catalog</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -1237,6 +1253,7 @@ and remove the animation classes when work ends.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#framework-adoption">Framework adoption</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#move-repeat-and-generate">Move, repeat and generate</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#loading-indicators-and-skeletons">Loading indicators and skeletons</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#extended-loading-catalog">Extended loading catalog</a>
             </nav>
           </details>
         </aside>
