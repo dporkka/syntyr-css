@@ -21,8 +21,15 @@ class AgentMcpSdkTests(unittest.TestCase):
                 self.assertGreaterEqual(names, {
                     "search_components", "get_component", "lookup_api",
                     "get_theme_tokens", "validate_markup", "get_interaction_contracts",
-                    "get_interaction_recipes", "search_registry", "resolve_registry", "search_assets", "get_go_export",
+                    "get_interaction_recipes", "search_registry", "resolve_registry", "search_assets", "get_go_export", "generate_glyph",
                 })
+                import shutil
+                if shutil.which("node"):
+                    glyph = await client.call_tool("generate_glyph", {"release": "0.3.0-alpha.5", "pattern": "fractal", "count": 4})
+                    self.assertFalse(glyph.is_error)
+                    self.assertEqual(len(glyph.structured_content["composition"]["frames"]), 4)
+                    denied = await client.call_tool("generate_glyph", {"release": "0.3.0-alpha.4"})
+                    self.assertTrue(denied.is_error)
                 from scripts.export_go import describe
                 for target in ("stdlib", "templ"):
                     export = await client.call_tool("get_go_export", {

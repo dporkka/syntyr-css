@@ -33,6 +33,14 @@ server = MCPServer("Syntyr CSS", instructions=(
 
 
 @server.tool(annotations=READ_ONLY, structured_output=True)
+def generate_glyph(release: str, format: str = "json", family: str = "braille",
+                   pattern: str = "wave", columns: int = 8, rows: int = 3,
+                   count: int = 8, seed: int = 1) -> dict[str, Any]:
+    """Generate bounded deterministic public alpha.5 candidate glyph assets locally. No files or network."""
+    return checked(catalog.generate_glyph, release, format, family, pattern, columns, rows, count, seed)
+
+
+@server.tool(annotations=READ_ONLY, structured_output=True)
 def search_assets(kind: str, query: str = "", release: str = PUBLISHED, offset: int = 0) -> dict[str, Any]:
     """Discover public source-candidate component examples, animations, icons and block templates."""
     return checked(catalog.search_assets, kind, query, release, offset)
