@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Integrate Syntyr CSS with server-rendered HTML, HTMX, LiveView, Livewire, and frontend frameworks without requiring client-side JavaScript.">
-  <meta name="syntyr-source-sha256" content="635da51c88229291b50e938b7501213709dc129935aef8ad779b3673f7247963">
+  <meta name="syntyr-source-sha256" content="290143e10b42155981c4c9faa4c845270aecd5fdd23a8ce2e896965736297638">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr CSS integration guide: server-rendered HTML and frontend stacks — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/framework-integrations">
@@ -733,6 +733,22 @@ outside any fragment Unpoly replaces; do not interpret <code>.up-loading</code> 
 reason to suppress keyboard interaction or hide results. Syntyr does not
 include Unpoly or override its default CSS.</p>
 <h2 id="react-nextjs">React / Next.js</h2>
+<h3 id="copy-owned-tsx-source-experimental">Copy-owned TSX source (experimental)</h3>
+<p><a href="../packages/react/src/index.tsx">Download primitives.tsx</a> and retain the
+<a href="../LICENSE">MIT license</a>, or install the same source plus its CSS and
+license into an existing React TypeScript project using the optional registry:</p>
+<pre tabindex="0"><code class="language-sh">npx shadcn@latest add https://syntyr-css.pages.dev/registry/r/react-primitives.json
+</code></pre>
+<p>This source-candidate registry item is available after deployment of the
+corresponding site build. It contains SyntyrRoot, Button, Card, Badge, Input,
+Select and Textarea. The registry copies source to
+<code>syntyr/react/primitives.tsx</code> and CSS to <code>syntyr/css/syntyr.core.css</code>.
+Import the CSS once at the application's root; import the components from the
+copied TSX file. An existing React 18.3 or 19 project with TypeScript is
+required. No Syntyr React package installation or client directive is required
+for these presentational components. The universal local Python installer
+intentionally rejects React items; use the source download or the shadcn CLI.
+The core HTML/CSS workflow is unchanged.</p>
 <pre tabindex="0"><code class="language-jsx">import &quot;./syntyr.core.css&quot;;
 
 export function StatusCard({ status }) {
@@ -827,6 +843,7 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#export-from-the-component-playground">Export from the component playground</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#unpoly">Unpoly</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#react-nextjs">React / Next.js</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#copy-owned-tsx-source-experimental">Copy-owned TSX source (experimental)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#vue-nuxt-and-svelte-sveltekit">Vue / Nuxt and Svelte / SvelteKit</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#runnable-sveltekit-3-form-action-and-nested-layout-reference">Runnable SvelteKit 3 form-action and nested-layout reference</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#astro-hugo-zola-django-rails-gotempl-and-rust-templates">Astro, Hugo, Zola, Django, Rails, Go/templ and Rust templates</a>
@@ -861,6 +878,7 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#export-from-the-component-playground">Export from the component playground</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#unpoly">Unpoly</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#react-nextjs">React / Next.js</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#copy-owned-tsx-source-experimental">Copy-owned TSX source (experimental)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#vue-nuxt-and-svelte-sveltekit">Vue / Nuxt and Svelte / SvelteKit</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#runnable-sveltekit-3-form-action-and-nested-layout-reference">Runnable SvelteKit 3 form-action and nested-layout reference</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#astro-hugo-zola-django-rails-gotempl-and-rust-templates">Astro, Hugo, Zola, Django, Rails, Go/templ and Rust templates</a>

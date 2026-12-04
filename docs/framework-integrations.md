@@ -756,6 +756,28 @@ include Unpoly or override its default CSS.
 
 ## React / Next.js
 
+### Copy-owned TSX source (experimental)
+
+[Download primitives.tsx](../packages/react/src/index.tsx) and retain the
+[MIT license](../LICENSE), or install the same source plus its CSS and
+license into an existing React TypeScript project using the optional registry:
+
+```sh
+npx shadcn@latest add https://syntyr-css.pages.dev/registry/r/react-primitives.json
+```
+
+This source-candidate registry item is available after deployment of the
+corresponding site build. It contains SyntyrRoot, Button, Card, Badge, Input,
+Select and Textarea. The registry copies source to
+`syntyr/react/primitives.tsx` and CSS to `syntyr/css/syntyr.core.css`.
+Import the CSS once at the application's root; import the components from the
+copied TSX file. An existing React 18.3 or 19 project with TypeScript is
+required. No Syntyr React package installation or client directive is required
+for these presentational components. The universal local Python installer
+intentionally rejects React items; use the source download or the shadcn CLI.
+The core HTML/CSS workflow is unchanged.
+
+
 ```jsx
 import "./syntyr.core.css";
 
