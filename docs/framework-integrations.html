@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Integrate Syntyr CSS with server-rendered HTML, HTMX, LiveView, Livewire, and frontend frameworks without requiring client-side JavaScript.">
-  <meta name="syntyr-source-sha256" content="f216724ea9f6933abccee499a93ee5912e5338e245a86a32b00d77a2d26b023f">
+  <meta name="syntyr-source-sha256" content="8cb8ef9a5b9eb806fc88d08efbef516577899e10639f03127c612b4d2235db53">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr CSS integration guide: server-rendered HTML and frontend stacks — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/framework-integrations">
@@ -619,7 +619,15 @@ disabled controls and GET-only/CSRF boundaries. Actual Chromium and Firefox
 browser checks verify no-JavaScript search, reset, escaped input, table
 and status semantics, and successful CSS loading. This is focused,
 version-specific evidence, not independent or full accessibility review.</p>
-<p>Phoenix and Rails native runtime qualification remains outstanding.
+<p>The optional <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/phoenix">Phoenix / LiveView native acceptance fixture</a>
+uses Elixir 1.19.7, OTP 28, Phoenix 1.8.17 and LiveView 1.2.15. Three native
+ExUnit tests and actual Chromium, Firefox and WebKit browser checks exercise
+the canonical HEEx template and field, real connected LiveView validation
+and submission, escaped status and accessible errors, plus tokenless HTTP
+POST rejection (403) on a synthetic route. Hex audit reported no retired
+or advisory packages in its locked inventory. The local browser and
+runtime are optional and host-owned.</p>
+<p>Rails native runtime qualification remains outstanding.
 Static source and registry tests, simulated CSS states, and native framework
 tests are distinct evidence. Run actual host-specific compilation, rendering,
 hostile-input, lifecycle, authorization, CSRF and accessibility tests before

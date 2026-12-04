@@ -4102,7 +4102,16 @@ browser checks verify no-JavaScript search, reset, escaped input, table
 and status semantics, and successful CSS loading. This is focused,
 version-specific evidence, not independent or full accessibility review.
 
-Phoenix and Rails native runtime qualification remains outstanding.
+The optional [Phoenix / LiveView native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/phoenix)
+uses Elixir 1.19.7, OTP 28, Phoenix 1.8.17 and LiveView 1.2.15. Three native
+ExUnit tests and actual Chromium, Firefox and WebKit browser checks exercise
+the canonical HEEx template and field, real connected LiveView validation
+and submission, escaped status and accessible errors, plus tokenless HTTP
+POST rejection (403) on a synthetic route. Hex audit reported no retired
+or advisory packages in its locked inventory. The local browser and
+runtime are optional and host-owned.
+
+Rails native runtime qualification remains outstanding.
 Static source and registry tests, simulated CSS states, and native framework
 tests are distinct evidence. Run actual host-specific compilation, rendering,
 hostile-input, lifecycle, authorization, CSRF and accessibility tests before

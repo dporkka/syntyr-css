@@ -14,10 +14,13 @@ ROOT = Path(__file__).resolve().parents[1]
 class NonNpmAuditTest(unittest.TestCase):
     def test_inventory_has_distinct_public_ecosystems_and_pinned_versions(self):
         packages = package_inventory(ROOT)
-        self.assertEqual({key[0] for key in packages}, {"crates.io", "Go", "PyPI", "Packagist"})
+        self.assertEqual({key[0] for key in packages}, {"crates.io", "Go", "PyPI", "Packagist", "Hex"})
         self.assertIn(("PyPI", "markdown-it-py", "3.0.0"), packages)
         self.assertIn(("PyPI", "mdurl", "0.1.2"), packages)
         self.assertIn(("PyPI", "Django", "5.2.20"), packages)
+        self.assertIn(("Hex", "phoenix", "1.8.17"), packages)
+        self.assertIn(("Hex", "phoenix_live_view", "1.2.15"), packages)
+        self.assertIn(("Hex", "lazy_html", "0.1.16"), packages)
         self.assertIn(("Packagist", "laravel/framework", "13.45.0"), packages)
         self.assertIn(("Packagist", "livewire/livewire", "4.4.11"), packages)
         self.assertIn(("Packagist", "phpunit/phpunit", "12.5.47"), packages)
@@ -28,7 +31,7 @@ class NonNpmAuditTest(unittest.TestCase):
     @unittest.skipUnless(shutil.which("git"), "Tracked-file discovery requires optional Git")
     def test_all_tracked_non_npm_dependency_inventories_are_listed(self):
         paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
-        expected = {path for path in paths if Path(path).name in ("Cargo.lock", "go.sum", "composer.lock")
+        expected = {path for path in paths if Path(path).name in ("Cargo.lock", "go.sum", "composer.lock", "mix.lock")
                     or Path(path).name.startswith("requirements") and path.endswith(".txt")}
         self.assertEqual(expected, set(INVENTORIES), "Review new public dependency inventory coverage")
 
@@ -58,6 +61,22 @@ class NonNpmAuditTest(unittest.TestCase):
             lock.write_text(json.dumps(data))
             with self.assertRaises(ValueError):
                 package_inventory(root)
+
+    def test_hex_inventory_rejects_unpinned_or_nonregistry_sources(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative in INVENTORIES:
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / relative).read_bytes())
+            lock = root / "examples/ssr-fixtures/phoenix/mix.lock"
+            original = lock.read_text()
+            for modified in (original.replace('{:hex, :phoenix, "1.8.17"', '{:git, :phoenix, "1.8.17"'),
+                             original.replace('{:hex, :phoenix, "1.8.17"', '{:hex, :phoenix, "dev"'),
+                             original.replace('], "hexpm", "', '], "private", "', 1)):
+                lock.write_text(modified)
+                with self.assertRaises(ValueError):
+                    package_inventory(root)
 
     def test_batch_preserves_coordinate_mapping_and_pagination(self):
         keys = {("Go", "public/module", "v1.2.3"): {"go.sum"}, ("PyPI", "public-lib", "1.0"): {"requirements.txt"}}
