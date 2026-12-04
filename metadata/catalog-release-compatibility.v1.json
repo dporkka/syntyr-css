@@ -5,6 +5,29 @@
   "method": "Conservative frozen alpha.4 stylesheet and CSS class-selector coverage; not visual or behavioral certification.",
   "examples": [
     {
+      "id": "catalog-button-styles-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-button--icon",
+        "syn-button-group"
+      ]
+    },
+    {
+      "id": "catalog-card-styles-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-panel--raised"
+      ]
+    },
+    {
+      "id": "catalog-application-cards-title",
+      "published_css_covered": true,
+      "missing_stylesheets": [],
+      "missing_classes": []
+    },
+    {
       "id": "catalog-buttons-title",
       "published_css_covered": true,
       "missing_stylesheets": [],
