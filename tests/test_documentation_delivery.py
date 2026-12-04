@@ -38,11 +38,13 @@ class DocumentationDeliveryTests(unittest.TestCase):
             self.assertIn(f'href="{Path(html).name}"', directory)
             digest = hashlib.sha256(files[guide]).hexdigest()
             self.assertIn(f'content="{digest}"', page, html)
-            self.assertEqual(
-                re.findall(r'<script\b[^>]*>', page, re.I),
-                ['<script type="application/ld+json">'],
-                "Only non-executable JSON-LD metadata may be embedded in docs"
-            )
+            # Keep executable documentation code limited to the explicitly
+            # opted-in, first-party search shortcut; no inline executable JS.
+            from scripts.component_discovery import shortcut_pages
+            allowed = ['<script type="application/ld+json">']
+            if html in shortcut_pages(files):
+                allowed.append('<script src="/assets/search-shortcut.js" defer>')
+            self.assertCountEqual(re.findall(r'<script\b[^>]*>', page, re.I), allowed, html)
 
     def test_release_readiness_summary_is_public_and_discoverable(self):
         files = source_files()
