@@ -219,7 +219,7 @@ class SyntyrCatalog:
             "react-aria-sortable-grid": [("sortable-table", "implementation")],
             "radix-toast": [("toast", "implementation")],
             "optional-application-controls": [(name, "alternative") for name in
-                ("combobox", "multiselect", "toast", "tabs", "tooltip", "password-visibility", "numeric-stepper", "tag-input", "treeview")],
+                ("combobox", "multiselect", "toast", "tabs", "tooltip", "password-visibility", "numeric-stepper", "tag-input", "treeview", "calendar", "dual-range", "rating")],
             "optional-command-launcher": [("command-palette", "implementation")],
             "optional-resizable-workspace": [("resizable-workspace", "implementation")],
             "common-native-controls": [(name, "implementation") for name in

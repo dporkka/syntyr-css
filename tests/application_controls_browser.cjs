@@ -27,6 +27,34 @@ const server=http.createServer((req,res)=>{
       const page=await context.newPage();
       const errors=[]; page.on('pageerror',e=>errors.push(e.message));
       await page.goto(fixture);
+      // Calendar and dual range preserve named native form values.
+      await page.evaluate(async()=>{
+        const {enhanceCalendar,enhanceDualRange,enhanceRating}=await import('/integrations/headless/controls.mjs');
+        const form=document.createElement('form');form.id='advanced-fixture';
+        form.innerHTML='<label for="sample-date">Date</label><input id="sample-date" type="date" name="date" min="2026-02-03" max="2026-03-10" value="2026-02-04"><fieldset id="sample-range"><legend>Budget</legend><label>Minimum<input type="range" name="low" min="0" max="100" step="5" value="20"></label><label>Maximum<input type="range" name="high" min="0" max="100" step="5" value="80"></label></fieldset><fieldset id="sample-rating"><legend>Rating</legend><label><input type="radio" name="rating" value="1" required>1</label><label><input type="radio" name="rating" value="2" required checked>2</label><label><input type="radio" name="rating" value="3" required>3</label></fieldset><button type="reset">Reset advanced</button>';
+        document.querySelector('main').append(form);
+        window.advanced=[enhanceCalendar(form.querySelector('input[type=date]')),enhanceDualRange(form.querySelector('#sample-range')),enhanceRating(form.querySelector('#sample-rating'))];
+      });
+      const advanced=page.locator('#advanced-fixture');
+      const day=advanced.getByRole('button',{name:'2026-02-05',exact:true});
+      assert.ok(await advanced.getByRole('button',{name:'2026-02-01',exact:true}).isDisabled());
+      await day.click();assert.equal(await advanced.locator('input[type=date]').inputValue(),'2026-02-05');
+      await advanced.getByRole('button',{name:'Next month',exact:true}).click();
+      assert.ok(await advanced.getByRole('button',{name:'2026-03-11',exact:true}).isDisabled());
+      await advanced.getByRole('button',{name:'2026-03-10',exact:true}).click();
+      const min=advanced.getByRole('slider',{name:'Minimum'}),max=advanced.getByRole('slider',{name:'Maximum'});
+      await min.focus();await min.press('End');assert.equal(await min.inputValue(),'80');assert.equal(await max.inputValue(),'80');
+      await max.press('Home');assert.equal(await max.inputValue(),'80');
+      await advanced.getByRole('radio',{name:'3',exact:true}).check();
+      assert.deepEqual(await advanced.evaluate(el=>[...new FormData(el)]),[['date','2026-03-10'],['low','80'],['high','80'],['rating','3']]);
+      assert.equal(await advanced.locator('#sample-rating output').textContent(),'3 / 3');
+      await advanced.getByRole('button',{name:'Reset advanced'}).click();
+      await page.waitForFunction(()=>document.querySelector('#sample-rating output').textContent==='2 / 3');
+      assert.deepEqual(await advanced.evaluate(el=>[...new FormData(el)]),[['date','2026-02-04'],['low','20'],['high','80'],['rating','2']]);
+      await page.evaluate(()=>window.advanced.forEach(x=>x.destroy()));
+      assert.equal(await advanced.locator('output').count(),0);
+      assert.equal(await advanced.getByRole('button',{name:'Next month',exact:true}).count(),0);
+      await page.evaluate(()=>document.querySelector('#advanced-fixture').remove());
       // Reusable controllers must mount explicitly and restore their original DOM on destroy.
       await page.evaluate(async()=>{
         const {enhanceCommandPalette,enhanceResizableWorkspace}=await import('/integrations/headless/controls.mjs');
@@ -268,6 +296,9 @@ const server=http.createServer((req,res)=>{
       await page.clock.runFor(6000);
       assert.ok(await timed.isVisible());
       await page.getByRole('button',{name:'Notify'}).focus();
+      // Isolate focus-pause behavior from pointer hover after scrolling.
+      await page.mouse.move(0,0);
+      assert.equal(await timed.evaluate(el=>el.closest('.syn-toast').matches(':hover')),false);
       await page.clock.runFor(5001);
       assert.equal(await timed.count(),0);
       const errorToast=page.getByRole('button',{name:'Dismiss Persistent error'});
@@ -303,6 +334,11 @@ const server=http.createServer((req,res)=>{
       assert.ok(await fallback.locator('#categories').isVisible());
       assert.equal(await fallback.locator('#project-tags').inputValue(),'design, review');
       assert.equal(await fallback.locator('#project-tags').getAttribute('name'),'tags');
+      assert.equal(await fallback.locator('#sample-calendar').inputValue(),'2026-12-04');
+      assert.equal(await fallback.locator('#budget-low').inputValue(),'20');
+      assert.equal(await fallback.locator('#budget-high').inputValue(),'80');
+      assert.equal(await fallback.locator('#review-rating input:checked').inputValue(),'3');
+      assert.equal(await fallback.locator('.syn-calendar').count(),0);
       assert.equal(await fallback.locator('#resource-tree').getAttribute('role'),null);
       assert.ok(await fallback.getByText('Digital screens',{exact:true}).isVisible());
       assert.ok(await fallback.locator('#overview-panel').isVisible());

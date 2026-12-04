@@ -608,3 +608,99 @@ export function enhanceResizableWorkspace(workspace) {
   return {};
   });
 }
+
+/* Native date input remains visible and owns submitted value and constraints. */
+export function enhanceCalendar(input) {
+  if(!input?.matches('input[type=date]')||!fieldName(input)||!input.name)
+    throw new TypeError('Expected a labeled named date input');
+  return controller(input,'calendar',({document,on,cleanups})=>{
+    const parse=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')&&Number.isFinite(Date.parse(value+'T00:00:00Z'))?new Date(value+'T00:00:00Z'):null;
+    const iso=date=>date.toISOString().slice(0,10);
+    const first=date=>{const copy=new Date(date);copy.setUTCDate(1);return copy;};
+    const shift=(date,amount)=>{const copy=first(date);copy.setUTCMonth(copy.getUTCMonth()+amount);return copy;};
+    const today=()=>{const now=new Date();return parse([String(now.getFullYear()).padStart(4,'0'),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-'));};
+    let month=first(parse(input.value)||parse(input.min)||today()),dead=false;
+    const panel=node(document,'section',{class:'syn-calendar','aria-label':fieldName(input)+' calendar'});
+    const bar=node(document,'div',{class:'syn-inline'});
+    const previous=button(document,'Previous month','Previous'),next=button(document,'Next month','Next');
+    const title=node(document,'p',{role:'status','aria-live':'polite'});
+    bar.append(previous,title,next);
+    const days=node(document,'div',{class:'syn-calendar-days',role:'group','aria-label':'Days of month'});
+    panel.append(bar,days);(input.closest('label')||input).after(panel);
+    cleanups.push(()=>{dead=true;panel.remove();});
+    const format=new Intl.DateTimeFormat(document.documentElement.lang||undefined,{month:'long',year:'numeric',timeZone:'UTC'});
+    function available(date){
+      const min=parse(input.min),max=parse(input.max),end=shift(date,1);
+      return date.getUTCFullYear()>=1&&date.getUTCFullYear()<=9999&&(!min||end>min)&&(!max||date<=max);
+    }
+    function render(focusValue=null){
+      if(dead)return;
+      const locked=input.matches(':disabled')||input.readOnly;
+      previous.disabled=locked||!available(shift(month,-1));
+      next.disabled=locked||!available(shift(month,1));
+      title.textContent=format.format(month);
+      days.replaceChildren();
+      const probe=input.cloneNode(false);probe.removeAttribute('id');probe.removeAttribute('name');
+      const end=shift(month,1);
+      for(let date=new Date(month);date<end;date.setUTCDate(date.getUTCDate()+1)){
+        const value=iso(date),day=button(document,value,String(date.getUTCDate()));
+        probe.value=value;day.disabled=locked||!probe.validity.valid;
+        day.setAttribute('aria-pressed',String(input.value===value));
+        day.dataset.date=value;
+        if(date.getUTCDate()===1)day.style.gridColumnStart=String(date.getUTCDay()+1);
+        days.append(day);
+      }
+      if(focusValue)days.querySelector('[data-date="'+focusValue+'"]')?.focus();
+    }
+    function sync(){const value=parse(input.value);if(value)month=first(value);render();}
+    on(previous,'click',()=>{if(!previous.disabled){month=shift(month,-1);render();}});
+    on(next,'click',()=>{if(!next.disabled){month=shift(month,1);render();}});
+    on(days,'click',e=>{const day=e.target.closest('button[data-date]');if(!day||day.disabled||input.matches(':disabled')||input.readOnly)return;input.value=day.dataset.date;emit(input);render(day.dataset.date);});
+    on(input,'change',sync);on(input,'input',sync);resetLater(input,on,sync);
+    const observer=new document.defaultView.MutationObserver(sync);
+    observer.observe(input,{attributes:true,attributeFilter:['min','max','step','disabled','readonly']});
+    for(let p=input.parentElement;p;p=p.parentElement)if(p.matches('fieldset'))observer.observe(p,{attributes:true,attributeFilter:['disabled']});
+    cleanups.push(()=>observer.disconnect());
+    render();return {refresh:sync};
+  });
+}
+
+/* Two native sliders, one ordered interval. No custom slider roles or hidden inputs. */
+export function enhanceDualRange(root) {
+  const inputs=[...root?.querySelectorAll('input[type=range]')||[]], [low,high]=inputs;
+  if(!root?.matches('fieldset')||inputs.length!==2||!low.name||!high.name||low.name===high.name||
+     !fieldName(low)||!fieldName(high)||low.form!==high.form||
+     ['min','max','step'].some(a=>low.getAttribute(a)!==high.getAttribute(a))||
+     low.valueAsNumber>high.valueAsNumber)
+    throw new TypeError('Expected two labeled ordered range inputs with identical bounds and steps');
+  return controller(root,'dual-range',({document,on,cleanups})=>{
+    const output=node(document,'output',{class:'syn-caption','aria-live':'polite'});
+    root.append(output);let dead=false;
+    cleanups.push(()=>{dead=true;output.remove();});
+    function render(changed=low){
+      if(dead)return;
+      if(low.valueAsNumber>high.valueAsNumber){
+        if(changed===high)high.value=low.value;else low.value=high.value;
+      }
+      output.textContent=low.value+' – '+high.value;
+    }
+    for(const el of inputs){on(el,'input',()=>render(el));on(el,'change',()=>render(el));}
+    resetLater(low,on,()=>render());render();return {refresh:()=>render()};
+  });
+}
+
+/* Native radio semantics, with a visible numeric selection summary. */
+export function enhanceRating(root) {
+  const radios=[...root?.querySelectorAll('input[type=radio]')||[]],first=radios[0];
+  if(!root?.matches('fieldset')||!root.querySelector('legend')?.textContent.trim()||!first?.name||
+     radios.some((r,i)=>r.name!==first.name||r.form!==first.form||r.value!==String(i+1)||!fieldName(r)))
+    throw new TypeError('Expected labeled radio ratings numbered from one');
+  return controller(root,'rating',({document,on,cleanups})=>{
+    const output=node(document,'output',{class:'syn-caption','aria-live':'polite'});
+    root.append(output);let dead=false;
+    cleanups.push(()=>{dead=true;output.remove();});
+    function render(){if(!dead)output.textContent=(radios.find(r=>r.checked)?.value||'Not rated')+' / '+radios.length;}
+    for(const radio of radios)on(radio,'change',render);
+    resetLater(first,on,render);render();return {refresh:render};
+  });
+}

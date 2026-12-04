@@ -230,3 +230,24 @@ existing keyboard/pointer separator pattern with bounded numeric values.
 Both are exported from `@syntyr/css/controls.mjs` and expose idempotent
 destroy(). Load recipes CSS for the workspace and command palette.
 The demos call these same controllers; importing the module is inert.
+
+### Calendar, ordered range and rating
+
+`enhanceCalendar(input)` adds a local month browser to a labeled named date
+input. Native min/max/step constraints determine available days. The date
+input remains visible, owns validity and is the only submitted date value.
+Month navigation and date buttons use native keyboard activation; no custom
+ARIA grid, locale-specific week-start selection, or booking logic is included.
+The grid uses Sunday as its first column and ISO date labels.
+
+`enhanceDualRange(fieldset)` enhances two named labeled native sliders
+with identical bounds and steps. The changed endpoint is clamped at the
+other endpoint rather than crossing it. Two values are submitted, with
+a live numeric summary. The no-script fallback exposes both sliders;
+the server must enforce ordering and bounds for every submission.
+
+`enhanceRating(fieldset)` uses labeled native radio choices numbered from
+one, with one shared field name and a live numeric summary. Native radio
+keyboard behavior, required validation, and form submission are preserved.
+All three controllers support reset, refresh after host value changes, and
+destroy without deleting the native controls. The host owns persistence.
