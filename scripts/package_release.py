@@ -57,6 +57,12 @@ FILES = (
     "examples/animation-editor.css",
     "examples/animation-editor.mjs",
     "examples/animation-editor-model.mjs",
+    "examples/glyph-editor.mjs",
+    "examples/glyph-editor-model.mjs",
+    "examples/glyph-presets.json",
+    "examples/ascii.html",
+    "docs/ascii-effects.md",
+    "docs/ascii-effects.html",
     "examples/animation-demo.mjs",  # One local CSS file per named preset.
     "examples/copy.html",
     "examples/copy-demo.mjs",
