@@ -59,3 +59,26 @@ steps:
       - npm run build --prefix examples/next-app-router
       - npm ci --prefix examples/node-express --ignore-scripts --no-audit --no-fund
       - npm test --prefix examples/node-express
+
+  - name: localized-static-search
+    when:
+      - event: manual
+      - event: [pull_request, push]
+        path:
+          include:
+            - assets/localized-search.js
+            - assets/search-shortcut.js
+            - tests/search-shortcut.test.mjs
+            - scripts/component_discovery.py
+            - scripts/localized_site.py
+            - scripts/locale_integrity.py
+            - scripts/locale_expansion.py
+            - metadata/locale-revisions.json
+            - tests/localized-search.test.mjs
+            - scripts/localized_discovery.py
+            - scripts/build_cloudflare_site.py
+            - .woodpecker/js-adoption.yaml
+          on_empty: true
+    image: node:24-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54
+    commands:
+      - node --test tests/localized-search.test.mjs tests/search-shortcut.test.mjs

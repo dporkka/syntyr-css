@@ -1,0 +1,62 @@
+/* Run against a local generated site: node tests/localized_discovery_browser.cjs /path/to/preview
+   Optional PLAYWRIGHT_MODULE and CHROMIUM_EXECUTABLE override installed developer tooling. */
+const assert = require("node:assert/strict");
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
+const root = path.resolve(process.argv[2]);
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  let file = path.resolve(root, "." + pathname);
+  if (file !== root && !file.startsWith(root + path.sep)) {res.writeHead(403).end(); return;}
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+  const types = {".html":"text/html; charset=utf-8", ".js":"text/javascript", ".css":"text/css", ".svg":"image/svg+xml"};
+  if (!fs.existsSync(file)) {res.writeHead(404).end(); return;}
+  res.setHeader("Content-Type", types[path.extname(file)] || "application/octet-stream");
+  fs.createReadStream(file).pipe(res);
+});
+(async () => {
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  let browser;
+  try {
+    browser = await chromium.launch({headless:true, ...(process.env.CHROMIUM_EXECUTABLE ? {executablePath:process.env.CHROMIUM_EXECUTABLE} : {})});
+    const base = "http://127.0.0.1:" + server.address().port;
+    const context = await browser.newContext({viewport:{width:320,height:800}});
+    const page = await context.newPage();
+    const errors=[];
+    page.on("pageerror", err => errors.push(err.message));
+    for (const [prefix,dir] of [["pt-br","ltr"],["es","ltr"],["zh-cn","ltr"],["ja","ltr"],["de","ltr"],["fr","ltr"],["ar","rtl"]]) {
+      for (const section of ["","start/","search/"]) {
+        const response = await page.goto(base + "/" + prefix + "/" + section);
+        assert.equal(response.status(),200);
+        assert.equal(await page.locator("html").getAttribute("dir"),dir);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),true,prefix+"/"+section);
+      }
+    }
+    await page.goto(base+"/pt-br/search/");
+    const search=page.locator("#site-search-input");
+    await search.fill("formulario");
+    assert.ok(await page.locator("[data-search-entry]:visible").count()>0);
+    await search.fill("--syn-accent");
+    assert.ok(await page.locator('[data-search-kind="token"]:visible').count()>0);
+    await search.fill("syn-button--primary");
+    assert.ok(await page.locator('[data-search-kind="component"]:visible').count()>0);
+    await page.goto(base+"/ar/search/");
+    await page.locator("#site-search-input").fill("نماذج");
+    assert.ok(await page.locator('[data-search-kind="component"]:visible').count()>0);
+    await page.goto(base+"/");
+    await page.keyboard.press("Control+k");
+    await page.waitForURL("**/search/#site-search-input");
+    await page.waitForFunction(()=>document.activeElement.id==="site-search-input");
+    assert.deepEqual(errors,[]);
+    await context.close();
+    const staticContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:800}});
+    const staticPage=await staticContext.newPage();
+    await staticPage.goto(base+"/ar/search/");
+    assert.equal(await staticPage.locator("#site-search-controls").isVisible(),false);
+    assert.ok(await staticPage.locator('[data-search-kind="component"]:visible').count()>40);
+    await staticContext.close();
+    console.log("PASS: 21 localized mobile routes; component/token/Arabic search; Ctrl+K focus; no-JS Arabic directory; no page errors");
+  } finally { if(browser) await browser.close(); server.close(); }
+})().catch(err=>{console.error(err);process.exitCode=1;});
