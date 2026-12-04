@@ -11,6 +11,9 @@
   const releaseTitle = document.getElementById('catalog-release-title');
   const releaseDetails = document.getElementById('catalog-release-details');
   const releaseFilter = document.getElementById('catalog-release-filter');
+  const exportFormat = document.getElementById('catalog-export-format');
+  const snippet = window.SYNTYR_PLAYGROUND_SNIPPET;
+  if (exportFormat && !snippet) exportFormat.disabled = true;
   const releaseNote = document.getElementById('catalog-release-note');
   const frameworkStylesheet = document.getElementById('catalog-framework-stylesheet');
   const controls = document.getElementById('catalog-controls');
@@ -239,7 +242,7 @@
   // implying that a partial component snippet includes its CSS dependencies.
   const knownStylesheets = new Set([
     'syntyr.core.css', 'syntyr.recipes.css', 'syntyr.geometry.css',
-    'syntyr.viz.css', 'syntyr.semantic.css', 'syntyr.utilities.css',
+    'syntyr.viz.css', 'syntyr.semantic.css', 'syntyr.utilities.css', 'syntyr.motion.css',
   ]);
   function standalonePage(card, markup) {
     const badge = card.querySelector('.catalog-card-top .syn-badge');
@@ -258,9 +261,10 @@
       ? 'Self-host the pinned 0.3.0-alpha.4 stylesheets in production; class coverage is not an accessibility or behavior guarantee.'
       : 'Self-host matching unreleased alpha.5 CSS under /dist/ or adjust these paths.';
     const links = [...required].map(name => `<link rel="stylesheet" href="${prefix}${name}">`).join('\n');
+    const adapterHead = snippet ? snippet.formatHead(exportFormat?.value || 'html') : '';
     const heading = card.querySelector('h2')?.textContent || 'Syntyr example';
     const title = heading.replace(/[&<>"']/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[ch]));
-    return `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width,initial-scale=1">\n  <title>${title} — Syntyr CSS</title>\n  <!-- ${releaseComment} -->\n  ${links}\n</head>\n<body class="syn-root" data-syn-theme="studio">\n${markup}\n</body>\n</html>`;
+    return `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width,initial-scale=1">\n  <title>${title} — Syntyr CSS</title>\n  <!-- ${releaseComment} -->\n  ${links}${adapterHead ? "\n  " + adapterHead : ""}\n</head>\n<body class="syn-root" data-syn-theme="studio">\n${markup}\n</body>\n</html>`;
   }
 
   for (const card of cards) {

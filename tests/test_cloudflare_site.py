@@ -83,33 +83,48 @@ class CloudflareSiteTests(unittest.TestCase):
                 self.assertTrue((out / "docs" / name).is_file(), name)
             for name in ("form-builder.html", "form-builder.css", "form-builder.js", "form-builder-model.mjs"):
                 self.assertTrue((out / "docs" / name).is_file(), name)
-            # JSON-LD is inert data, not browser-executed JavaScript.
-            self.assertFalse(any(
-                "<script" in re.sub(
-                    r'<script type="application/ld\+json">.*?</script>', "",
-                    # The reference directory opts into exactly one first-party
-                    # deferred search script; all other script tags still fail.
-                    (page.read_text(encoding="utf-8").replace(
-                        '<script src="reference-search.js" defer></script>', '', 1)
-                     if page.relative_to(out).as_posix() == "docs/reference.html"
-                     else page.read_text(encoding="utf-8")), flags=re.I | re.S
-                ).lower()
-                for page in out.rglob("*.html")
-                if page.relative_to(out).as_posix() not in {
-                    "docs/form-builder.html", "docs/theme-editor.html", "docs/catalog.html",
-                    "tools/color-contrast-checker.html", "tools/css-theme-generator.html",
-                    "tools/css-clamp-generator.html", "tools/responsive-design-tester.html",
-                    "tools/ascii-playground.html",  # Local-only first-party ASCII tool.
-                    "docs/playground.html", "docs/page-builder.html", "docs/blocks.html",
-                    "docs/htmx-playground.html",  # Explicit first-party HTMX demo with vendored JS.
-                    "docs/how-to.html",  # Docs-only search, same CSP as the catalog.
-                    "docs/starter-wizard.html",  # Docs-only generator, no runtime dependency.
-                    "examples/animation.html", "examples/copy.html",
-                    "examples/resizable-workspace.html",
-                    "examples/command-launcher.html",
-                    # Explicitly opted-in first-party ESM examples only.
-                }
-            ))
+            # JSON-LD is inert data. For reviewed motion and trust tools, permit
+            # only the exact first-party script tags, not arbitrary scripts.
+            exact_scripts = {
+                "docs/reference.html": ('<script src="reference-search.js" defer></script>',),
+                "docs/typography-studio.html": ('<script src="typography-studio.js" defer></script>',),
+                "examples/animation-editor.html": ('<script type="module" src="animation-editor.mjs"></script>',),
+                "examples/animation-gallery.html": ('<script type="module" src="animation-gallery.mjs"></script>',),
+                "examples/animation-timeline.html": ('<script type="module" src="animation-timeline.mjs"></script>',),
+                "docs/trust-assets.html": ('<script src="trust-assets.js" defer></script>',
+                                           '<script type="module" src="trust-asset-editor.mjs"></script>',
+                                           '<script type="module" src="trust-collection-editor.mjs"></script>'),
+            }
+            existing_interactive_pages = {
+                "docs/form-builder.html", "docs/theme-editor.html", "docs/catalog.html",
+                "tools/color-contrast-checker.html", "tools/css-theme-generator.html",
+                "tools/css-clamp-generator.html", "tools/responsive-design-tester.html",
+                "tools/ascii-playground.html",
+                "docs/playground.html", "docs/page-builder.html", "docs/blocks.html",
+                "docs/htmx-playground.html", "docs/how-to.html", "docs/starter-wizard.html",
+                "examples/animation.html", "examples/copy.html",
+                "examples/resizable-workspace.html", "examples/command-launcher.html",
+            }
+            from scripts.localized_site import LOCALES
+            from scripts.component_discovery import shortcut_pages
+            published = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
+            shortcut_targets = shortcut_pages(dict.fromkeys(published))
+            for page in out.rglob("*.html"):
+                name = page.relative_to(out).as_posix()
+                if name in existing_interactive_pages:
+                    continue
+                html = page.read_text(encoding="utf-8")
+                approved_scripts = exact_scripts.get(name, ())
+                if name in shortcut_targets:
+                    approved_scripts += ('<script src="/assets/search-shortcut.js" defer></script>',)
+                if name in {prefix + "search/index.html" for prefix, _ in LOCALES.values()}:
+                    approved_scripts += ('<script src="/assets/localized-search.js" defer></script>', '<script src="/assets/search-shortcut.js" defer></script>')
+                for approved in approved_scripts:
+                    self.assertEqual(html.count(approved), 1, name)
+                    html = html.replace(approved, "", 1)
+                html = re.sub(r'<script type="application/ld\+json">.*?</script>',
+                              "", html, flags=re.I | re.S)
+                self.assertNotIn("<script", html.lower(), name)
 
     def test_cache_contract_and_version_snapshot(self):
         with TemporaryDirectory() as temp:
