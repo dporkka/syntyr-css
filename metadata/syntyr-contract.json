@@ -2993,6 +2993,26 @@
       ]
     },
     {
+      "name": "syn-loader--dual-ring",
+      "module": "motion.css",
+      "description": "Dual ring appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--hourglass",
+      "module": "motion.css",
+      "description": "Hourglass appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
       "name": "syn-loader--icon",
       "module": "motion.css",
       "description": "Icon appearance variant of the loader component; see motion.css for styles.",
@@ -3003,9 +3023,39 @@
       ]
     },
     {
+      "name": "syn-loader--orbital",
+      "module": "motion.css",
+      "description": "Orbital appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--progress",
+      "module": "motion.css",
+      "description": "Progress appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
       "name": "syn-loader--ring",
       "module": "motion.css",
       "description": "Ring appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--ripple",
+      "module": "motion.css",
+      "description": "Ripple appearance variant of the loader component; see motion.css for styles.",
       "stylesheets": [
         "presets/cinematic.css",
         "syntyr.all.css",

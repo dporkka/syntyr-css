@@ -1018,3 +1018,21 @@ in the host application. Use native progress for known percentages. Adjust
 `--syn-skeleton-size` and `--syn-skeleton-ratio` on the relevant element.
 For long-lived decorative animations, provide a pause or stop mechanism
 and remove the animation classes when work ends.
+
+### Extended loading catalog
+
+The [loading catalog](../examples/animation-gallery.html#loading-catalog)
+contains 18 copyable examples, including orbital, dual-ring, ripple,
+hourglass and indeterminate linear progress indicators. Use the
+`syn-loader--orbital`, `syn-loader--dual-ring`, `syn-loader--ripple`,
+`syn-loader--hourglass` and `syn-loader--progress` classes with
+`syn-loader`. The progress variant reserves full width by default, and does
+not imply a percentage. The gallery also provides page, dashboard, table
+and search-result skeleton kits, filtered by category and search. Change
+size and speed, preview one example at a time, and copy its HTML.
+The copy requires core and motion stylesheets, not the gallery's JavaScript.
+
+For HTMX, keep request-state styling in the optional HTMX adapter.
+Place a decorative `syn-loader` inside `syn-htmx-indicator` and use
+`hx-indicator` to identify the request indicator; keep accessible status
+announcements and `aria-busy` lifecycle owned by your application.
