@@ -80,7 +80,7 @@ tarballs in clean consumer apps before upgrading evidence claims.
 
 ## Copy a catalog example into your stack
 
-The [54-example component catalog](catalog.html) has a **Copy HTML** action for
+The [59-example component catalog](catalog.html) has a **Copy HTML** action for
 snippets and an optional **Copy full page** action that includes the
 **actual required stylesheets**, the document shell and `.syn-root` theme
 scope. Copying uses docs-only JavaScript; view the ordinary HTML source

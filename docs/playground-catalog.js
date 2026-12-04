@@ -1,5 +1,50 @@
 window.SYNTYR_PLAYGROUND_CATALOG = [
   {
+    "id": "catalog-business-cards-title",
+    "title": "Business cards",
+    "module": "syntyr.core.css",
+    "description": "Four practical business cards with native headings, status labels and application-owned actions.",
+    "html": "\u003cdiv class=\"syn-grid\" style=\"--syn-grid-min:14rem\">\n  \u003carticle class=\"syn-panel syn-stack\">\u003ch3>Calendar integration\u003c/h3>\u003cp class=\"syn-status syn-status--success\">Connected\u003c/p>\u003cp class=\"syn-muted\">Last synced 5 minutes ago.\u003c/p>\u003cbutton type=\"button\" class=\"syn-button syn-button--outline\">Manage connection\u003c/button>\u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\">\u003ch3>New notification\u003c/h3>\u003cp class=\"syn-status syn-status--warning\">Unread\u003c/p>\u003cp>Review the latest account activity.\u003c/p>\u003cbutton type=\"button\" class=\"syn-button syn-button--ghost\">Mark as read\u003c/button>\u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\">\u003cdiv class=\"syn-inline\">\u003cspan class=\"syn-avatar\" aria-hidden=\"true\">AM\u003c/span>\u003ch3>Alex Morgan\u003c/h3>\u003c/div>\u003cp class=\"syn-muted\">Account administrator\u003c/p>\u003cbutton type=\"button\" class=\"syn-button\">View profile\u003c/button>\u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\">\u003ch3>Inventory item\u003c/h3>\u003cp class=\"syn-stat-value\">24\u003c/p>\u003cp class=\"syn-status syn-status--success\">In stock\u003c/p>\u003cbutton type=\"button\" class=\"syn-button syn-button--outline\">View details\u003c/button>\u003c/article>\n\u003c/div>",
+    "keywords": "integration notification profile inventory cards status avatar",
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+  },
+  {
+    "id": "catalog-segmented-controls-title",
+    "title": "Segmented and busy controls",
+    "module": "syntyr.core.css",
+    "description": "Native radio and checkbox controls maintain real selection state; the disabled busy button illustrates an application-owned pending request.",
+    "html": "\u003cdiv class=\"syn-stack\">\n  \u003cform class=\"syn-stack\">\n    \u003cfieldset class=\"syn-fieldset\">\u003clegend>Display density\u003c/legend>\u003cdiv class=\"syn-filter-choices\">\n      \u003clabel class=\"syn-chip\">\u003cinput type=\"radio\" name=\"density\" value=\"comfortable\" checked>Comfortable\u003c/label>\n      \u003clabel class=\"syn-chip\">\u003cinput type=\"radio\" name=\"density\" value=\"compact\">Compact\u003c/label>\n    \u003c/div>\u003c/fieldset>\n    \u003cfieldset class=\"syn-fieldset\">\u003clegend>Preferences\u003c/legend>\u003cdiv class=\"syn-filter-choices\">\u003clabel class=\"syn-chip\">\u003cinput type=\"checkbox\" name=\"include-archived\">Include archived\u003c/label>\u003c/div>\u003c/fieldset>\n  \u003c/form>\n  \u003cdiv class=\"syn-inline\">\u003cbutton type=\"button\" class=\"syn-button syn-button--primary\" aria-busy=\"true\" disabled>Saving\u2026\u003c/button>\u003cspan role=\"status\">Request pending (example)\u003c/span>\u003c/div>\n\u003c/div>",
+    "keywords": "radio segmented toggle checkbox busy loading disabled button",
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+  },
+  {
+    "id": "catalog-expandable-card-title",
+    "title": "Expandable card",
+    "module": "syntyr.core.css",
+    "description": "Use native details and summary for an expandable card that works without JavaScript.",
+    "html": "\u003carticle class=\"syn-panel syn-stack\">\n  \u003ch3>Account activity\u003c/h3>\n  \u003cp>Recent changes are ready to review.\u003c/p>\n  \u003cdetails>\u003csummary>View activity details\u003c/summary>\u003cul class=\"syn-list\">\u003cli>Account preferences updated\u003c/li>\u003cli>Weekly report generated\u003c/li>\u003c/ul>\u003c/details>\n\u003c/article>",
+    "keywords": "card expandable native details disclosure progressive",
+    "guidance": "Choose native headings and accessible labels."
+  },
+  {
+    "id": "catalog-expressive-surfaces-title",
+    "title": "Expressive card surfaces",
+    "module": "syntyr.core.css",
+    "description": "Token-based decorative surfaces keep text on theme-relative backgrounds. Translucency is optional; the frosted treatment is not a contrast guarantee over arbitrary media.",
+    "html": "\u003cdiv class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:color-mix(in srgb,var(--syn-surface) 92%,transparent); --syn-panel-radius:1rem; backdrop-filter:blur(8px)\">\u003ch3>Frosted\u003c/h3>\u003cp>Subtle translucent surface.\u003c/p>\u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-border-width:3px; --syn-panel-border-color:var(--syn-text); box-shadow:4px 4px 0 var(--syn-text)\">\u003ch3>Brutalist\u003c/h3>\u003cp>Strong graphic outline.\u003c/p>\u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:radial-gradient(circle at top left,var(--syn-accent-soft),transparent 75%) var(--syn-surface); --syn-panel-radius:.75rem\">\u003ch3>Spotlight\u003c/h3>\u003cp>Soft thematic emphasis.\u003c/p>\u003c/article>\n\u003c/div>",
+    "keywords": "card glass frosted translucent brutalist spotlight gradient surface",
+    "guidance": "Choose native headings and accessible labels."
+  },
+  {
+    "id": "catalog-editorial-cards-title",
+    "title": "Editorial card compositions",
+    "module": "syntyr.core.css",
+    "description": "Combine semantic editorial panels into a flexible bento-style collection. The example quote is fictional.",
+    "html": "\u003cdiv class=\"syn-grid\" style=\"--syn-grid-min:14rem\">\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem; --syn-panel-bg:var(--syn-surface-hi)\">\u003ch3>Featured project\u003c/h3>\u003cp>Explore the design system behind a new workspace.\u003c/p>\u003cbutton type=\"button\" class=\"syn-button syn-button--outline\">View project\u003c/button>\u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem\">\u003ch3>Example testimonial\u003c/h3>\u003cblockquote>\u201cThe consistent interface made onboarding simpler.\u201d\u003c/blockquote>\u003cp class=\"syn-caption\">Illustrative quote, not customer evidence.\u003c/p>\u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem\">\u003ch3>Built for teams\u003c/h3>\u003cp>Reusable layouts and straightforward theme controls.\u003c/p>\u003c/article>\n\u003c/div>",
+    "keywords": "bento portfolio testimonial feature editorial card",
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+  },
+  {
     "id": "catalog-selectable-cards-title",
     "title": "Selectable cards",
     "module": "syntyr.core.css",
@@ -174,7 +219,7 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "id": "catalog-progress-title",
     "title": "Progress indicator",
     "module": "syntyr.core.css",
-    "description": "Native progress exposes a meaningful value to assistive technology.",
+    "description": "Native progress exposes a meaningful value to assistive technology. For indeterminate loading, browse loading icons and animated skeletons.",
     "html": "\u003clabel class=\"syn-label\" for=\"catalog-progress\">Uploading files\u003c/label>\n\u003cprogress id=\"catalog-progress\" class=\"syn-meter\" value=\"65\" max=\"100\">65%\u003c/progress>",
     "keywords": "meter native progress loading",
     "guidance": "Real handlers and field validation belong to the application."

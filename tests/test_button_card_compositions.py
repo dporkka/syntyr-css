@@ -44,3 +44,16 @@ class ButtonCardCompositions(unittest.TestCase):
         self.assertIn('id="catalog-split-options" popover', split)
         self.assertNotIn('role="menu"', split)
         self.assertNotIn('<script', choices + split)
+
+    def test_business_and_native_control_collections_in_public_index(self):
+        from scripts.build_cloudflare_site import source_files
+        site = source_files()
+        index = json.loads(site["metadata/public-asset-index.v1.json"])
+        ids = ("business-cards", "segmented-controls", "expandable-card", "expressive-surfaces", "editorial-cards")
+        entries = {r["href"]: r for r in index["entries"] if r["kind"] == "component"}
+        for slug in ids:
+            ident = "catalog-" + slug + "-title"
+            row = entries["/docs/catalog.html#" + ident]
+            self.assertIn(row["detail_href"].lstrip("/") + "index.html", site)
+            for locale in ("", "pt-br/", "ar/"):
+                self.assertIn(ident.encode(), site[locale + "search/index.html"])
