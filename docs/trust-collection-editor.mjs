@@ -2,8 +2,16 @@ import {localizedLabel,presets,renderSection,renderSprite,collectionEntries,seri
 import {createTrustZip} from './page-builder-zip.mjs';
 const $=id=>document.getElementById(id), root=$('collection-tools'), status=$('collection-status'), field=$('collection-html');
 const boxes=()=>[...$('bar-choices').querySelectorAll('input[type=checkbox]')];
-const snapshot=()=>({ids:boxes().filter(n=>n.checked).map(n=>n.value),locale:$('edit-locale').value,theme:$('edit-theme').value,shape:$('edit-shape').value,layout:$('collection-layout').value});
-function select(ids){for(const b of boxes())b.checked=ids.includes(b.value);$('bar-choices').dispatchEvent(new Event('input',{bubbles:true}));}
+// Maintain the portable collection's explicit order independently of DOM order.
+let orderedIds=boxes().filter(n=>n.checked).map(n=>n.value);
+function selectedIds(){
+ const checked=boxes().filter(n=>n.checked).map(n=>n.value);
+ orderedIds=orderedIds.filter(id=>checked.includes(id));
+ for(const id of checked)if(!orderedIds.includes(id))orderedIds.push(id);
+ return [...orderedIds];
+}
+const snapshot=()=>({ids:selectedIds(),locale:$('edit-locale').value,theme:$('edit-theme').value,shape:$('edit-shape').value,layout:$('collection-layout').value});
+function select(ids){orderedIds=[...ids];for(const b of boxes())b.checked=ids.includes(b.value);$('bar-choices').dispatchEvent(new Event('input',{bubbles:true}));}
 function update(){
  try{field.value=renderSection(snapshot());status.textContent='';root.querySelectorAll('.asset-actions button').forEach(b=>b.disabled=false);}
  catch(e){field.value='';status.textContent=e.message;root.querySelectorAll('.asset-actions button').forEach(b=>b.disabled=true);}
