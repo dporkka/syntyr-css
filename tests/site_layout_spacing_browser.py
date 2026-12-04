@@ -107,7 +107,7 @@ class SiteLayoutSpacingBrowserTests(unittest.TestCase):
             self.assertFalse(disclosure.evaluate("e=>e.open"))
             self.assertLess(mobile.locator("#catalog-title").bounding_box()["y"], 350)
             disclosure.locator("summary").click()
-            self.assertEqual(disclosure.locator("a[href^='#catalog-']").count(), 49)
+            self.assertEqual(disclosure.locator("a[href^='#catalog-']").count(), 52)
         finally:
             mobile.close()
         desktop = self.page_at("docs/catalog.html", 1440)
