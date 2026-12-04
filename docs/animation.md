@@ -782,3 +782,151 @@ visible. Scroll-linked animations are excluded from automatic suspension.
 Manual pause/resume is available for layers as well as the single preview.
 The offscreen observer is editor-only: standalone embeds remain CSS-only
 and do not carry an offscreen runtime controller.
+
+## Directional fades, page motion and scroll affordances
+
+The source candidate adds eight directional fades: fade-in-up, fade-in-down,
+fade-in-left, fade-in-right, fade-out-up, fade-out-down, fade-out-left and
+fade-out-right. Directions describe travel (fade-in-right enters from the left).
+Existing slide-up, slide-down, slide-left and slide-right retain their
+opacity-plus-translation behavior. Use slide-out-up, slide-out-down,
+slide-out-left and slide-out-right for exits. All directional presets work
+with the CSS module and the optional typed WAAPI helper.
+
+    <main class="syn-root" data-syn-animate="page-fade-in"
+          style="--syn-animation-duration: 240ms">
+      <article data-syn-animate="fade-in-up">Content</article>
+    </main>
+
+Page-fade-in and page-fade-out animate an opted-in page region, not browser
+navigation itself. For an application-owned exit, call
+animate(region, 'page-fade-out', { duration: 180 }) and await the returned
+animation's finished promise before removing the outgoing region. Handle
+cancellation and a null return (including reduced motion) by continuing
+navigation. Do not delay normal links or permanently hide focusable content.
+CSS and WAAPI release animation properties at completion.
+
+For a decorative bottom box-shadow pulse, select shadow-bottom-pulse in the
+editor. For search filters, sliding rails and scrollable results, prefer a
+state-driven cue: it fades out at the end and does not falsely indicate more
+content when everything fits.
+
+    <div class="syn-root" id="cue" data-syn-scroll-cue="end">
+      <div id="rail" tabindex="0" aria-label="Search filters" role="region"
+           style="overflow-x:auto">
+        <div id="filters" style="display:flex;width:max-content;gap:1rem">
+          <button type="button">Available</button>
+          <button type="button">Nearby</button>
+          <button type="button">Price range</button>
+        </div>
+      </div>
+    </div>
+
+    import { observeScrollCue } from '@syntyr/css/animate';
+    const cue = observeScrollCue(document.querySelector('#cue'),
+      document.querySelector('#rail'), {
+        axis: 'horizontal', content: document.querySelector('#filters')
+      });
+    // Call cue.refresh() after content changes not captured by resizing.
+    // Call cue.disconnect() when unmounting.
+
+For vertical content use the default axis. The wrapper is distinct from the
+scroller, so the shadow is stationary and pointer-transparent. The cue remains
+static under reduced motion. Host applications can also set
+data-syn-scroll-cue="more" or "end" directly without JavaScript from Syntyr.
+Customize with --syn-scroll-shadow-color.
+
+The [animation editor](../examples/animation-editor.html) has searchable
+preset groups; search for fade, slide, page, PCB, scroll shadow, slider, or
+circuit trace. Additional normalized SVG circuit signals include
+electron-burst, electron-dual, electron-dotted and electron-comet,
+with PCB routing, ring bus, fan-out and serpentine layouts. Export standalone
+HTML/CSS, SVG (for trace presets), JSX, or Syntyr markup. The static circuit
+track remains visible with reduced motion and the signal is opt-in.
+
+## Visual gallery and directional overflow shadows
+
+Browse the [animation gallery](../examples/animation-gallery.html) to find
+every canonical named preset, play an isolated one-shot preview, copy its
+standalone HTML/CSS embed, or open the editor with that preset selected.
+The gallery and editor share the same preset inventory. No animation
+autoplays across the gallery; reduced motion keeps previews static.
+
+For card carousels, compose the existing syn-scroll-rail recipe from the
+optional recipes stylesheet with directional scroll cues from the motion
+stylesheet. Keep the wrapper separate from the scrolling element:
+
+    <div class="syn-root" id="edges">
+      <div class="syn-scroll-rail" id="cards" role="region"
+           aria-label="Product highlights" tabindex="0">
+        <article class="syn-panel">First card</article>
+        <article class="syn-panel">Second card</article>
+        <article class="syn-panel">Third card</article>
+      </div>
+    </div>
+
+    const cue = observeScrollCue(document.querySelector('#edges'),
+      document.querySelector('#cards'), {axis: 'horizontal', edges: true});
+    // On unmount: cue.disconnect();
+
+With edges enabled, the wrapper receives data-syn-scroll-axis and
+data-syn-scroll-edges. Start and end shadows independently reflect actual
+remaining overflow, including RTL horizontal scrolling. The existing bottom
+cue remains the default when edges is omitted. Use axis: 'vertical' for
+top and bottom shadows. Native scroll snapping, keyboard scrolling and
+ordinary links work without JavaScript; only the affordance is enhanced.
+
+## Native same-document view transitions
+
+The optional transitionPage helper uses the browser View Transition API when
+available and reduced motion is not requested. It otherwise invokes the
+application's update directly, once. No routing framework is required.
+
+    import { transitionPage } from '@syntyr/css/animate';
+    await transitionPage(() => {
+      // Commit the new page content here using your application's renderer.
+    });
+
+The promise resolves after the host's update callback completes, not after
+the animation finishes. Host update errors are propagated. A skipped native
+animation does not prevent a successful update. For asynchronous framework
+renderers, return a promise that resolves only after the DOM commit.
+Keep navigation, focus management and announcements in the application.
+This helper does not enable cross-document navigation transitions or change
+global CSS.
+
+## Animation sequences and synchronized circuit sources
+
+The [timeline editor](../examples/animation-timeline.html) composes the
+existing CSS motion presets across one to eight targets, with explicit start
+times, durations, easing and optional stagger. Start with the staggered cards,
+enter/hold/exit or page sections recipe. Preview and scrub the first cycle,
+export standalone HTML/CSS or JSX, or save a versioned composition JSON.
+Up to 16 steps and 30 seconds are supported; overlapping steps on a single
+target are rejected rather than silently overriding animation properties.
+Every target remains visible when CSS animation is unavailable or reduced
+motion is enabled. Exit effects release properties when finished; removing
+content and managing focus remain the application's responsibility.
+
+The single-animation editor supports a custom cubic-bezier curve with a
+visual graph and four bounded control-point inputs. It validates X coordinates
+within 0–1 and Y coordinates within -2–2. Exported timing is native CSS.
+
+Connected network propagation supports one or more explicit source paths.
+Select the connected fan-out, connected tree or dual-source network layout,
+then specify comma-separated 1-based source path numbers (for example 1,2).
+The existing directed endpoint graph computes earliest arrivals at a common
+junction and preserves equal signal speed per SVG distance. Only explicit
+shared endpoints connect; crossings and curved paths are not inferred.
+Networks remain one-shot, linear and bounded, with static tracks under
+reduced motion.
+
+### Framework adoption
+
+In React, put the data-syn-animate attribute on the rendered element and
+include the motion stylesheet; for same-document updates, call transitionPage
+with an update callback that resolves after the DOM commit. For HTMX and
+Datastar, include motion attributes in swapped server-rendered fragments;
+for Alpine, apply the attributes to the element rendered by the existing
+state transition. Use application-owned removal/focus logic for exits.
+No framework adapter is required for the CSS-only presets.
