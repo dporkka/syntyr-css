@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="a9fc8c9ccb961a8ca15b9206a234cca15360253b8c591d6b5f2847f805a71abf">
+  <meta name="syntyr-source-sha256" content="7e2c0c4863efc0741e1d61343b375391b63a6864d26e533d8501a69da8037928">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -1062,6 +1062,108 @@ dashboard reveal and attention wave recipes complement the original three.</p>
 generate a directed connected tree from a seed and one to three branching
 levels. The generated trunk and branches share exact integer endpoints,
 use the existing network timing model, and remain editable as SVG paths.</p>
+<h2 id="loading-indicators-and-skeletons">Loading indicators and skeletons</h2>
+<p>These Community (MIT), CSS-only patterns use the optional <code>syntyr.motion.css</code>
+alongside <code>syntyr.core.css</code>. They are candidate APIs, not part of the published
+alpha.4 release. Every indicator remains visible without animation under
+<code>prefers-reduced-motion</code>. Use the host request lifecycle to insert and remove
+loading states; CSS does not detect network activity.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Classes</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ring</td>
+<td><code>syn-loader syn-loader--ring</code></td>
+<td>Compact inline or button loading</td>
+</tr>
+<tr>
+<td>Dashed ring</td>
+<td><code>syn-loader syn-loader--dashed</code></td>
+<td>Alternate spinner</td>
+</tr>
+<tr>
+<td>Bouncing dots</td>
+<td><code>syn-loader syn-loader--dots</code></td>
+<td>Typing or background work</td>
+</tr>
+<tr>
+<td>Equalizer bars</td>
+<td><code>syn-loader syn-loader--bars</code></td>
+<td>Processing</td>
+</tr>
+<tr>
+<td>SVG icon</td>
+<td><code>syn-loader syn-loader--icon</code></td>
+<td>Custom inline vector icon</td>
+</tr>
+<tr>
+<td>Shimmer skeleton</td>
+<td><code>syn-skeleton syn-skeleton--shimmer</code></td>
+<td>Content placeholders</td>
+</tr>
+<tr>
+<td>Pulse skeleton</td>
+<td><code>syn-skeleton syn-skeleton--pulse</code></td>
+<td>Low-distraction placeholders</td>
+</tr>
+<tr>
+<td>Avatar / media</td>
+<td><code>syn-skeleton--avatar</code> / <code>syn-skeleton--media</code></td>
+<td>Preserve content geometry</td>
+</tr>
+</tbody>
+</table>
+<p>Open the <a href="../examples/animation-gallery.html#loading-gallery-title">loading preview in the animation gallery</a>.
+Copy any of these original, dependency-free indicator snippets into a
+<code>syn-root</code>. Hide decorative shapes from assistive technology and expose a
+single meaningful status message. Do not rely on motion to communicate state.</p>
+<pre tabindex="0"><code class="language-html">&lt;p role=&quot;status&quot;&gt;
+  &lt;span class=&quot;syn-loader syn-loader--ring&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  Loading results…
+&lt;/p&gt;
+&lt;span class=&quot;syn-loader syn-loader--dashed&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;syn-loader syn-loader--dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;syn-loader syn-loader--bars&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;
+&lt;svg class=&quot;syn-loader syn-loader--icon&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;
+     viewBox=&quot;0 0 24 24&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;&gt;
+  &lt;path d=&quot;M12 3a9 9 0 1 1-9 9&quot;/&gt;
+&lt;/svg&gt;
+&lt;!-- Refresh arrows --&gt;
+&lt;svg class=&quot;syn-loader syn-loader--icon&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;
+     viewBox=&quot;0 0 24 24&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;&gt;
+  &lt;path d=&quot;M20 8a8 8 0 0 0-14-2L3 9m0-5v5h5M4 16a8 8 0 0 0 14 2l3-3m0 5v-5h-5&quot;/&gt;
+&lt;/svg&gt;
+&lt;!-- Radial ticks --&gt;
+&lt;svg class=&quot;syn-loader syn-loader--icon&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;
+     viewBox=&quot;0 0 24 24&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;&gt;
+  &lt;path d=&quot;M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3&quot;/&gt;
+&lt;/svg&gt;
+</code></pre>
+<p>For data cards, tables and lists, reserve the same space as the final content.
+Keep the status outside the busy region so announcements are not deferred.</p>
+<pre tabindex="0"><code class="language-html">&lt;p role=&quot;status&quot;&gt;Loading profiles…&lt;/p&gt;
+&lt;section aria-busy=&quot;true&quot; aria-label=&quot;Profiles&quot;&gt;
+  &lt;div class=&quot;syn-stack&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;span class=&quot;syn-skeleton syn-skeleton--avatar syn-skeleton--pulse&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;syn-skeleton syn-skeleton--shimmer&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;syn-skeleton syn-skeleton--short syn-skeleton--shimmer&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;syn-skeleton syn-skeleton--media syn-skeleton--pulse&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+</code></pre>
+<p>For buttons, preserve an accessible label and manage disabled/retry state
+in the host application. Use native progress for known percentages. Adjust
+<code>--syn-loader-size</code>, <code>--syn-loader-color</code>, <code>--syn-loader-duration</code>,
+<code>--syn-skeleton-duration</code>, <code>--syn-skeleton-highlight</code>,
+<code>--syn-skeleton-size</code> and <code>--syn-skeleton-ratio</code> on the relevant element.
+For long-lived decorative animations, provide a pause or stop mechanism
+and remove the animation classes when work ends.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -1097,6 +1199,7 @@ use the existing network timing model, and remain editable as SVG paths.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#animation-sequences-and-synchronized-circuit-sources">Animation sequences and synchronized circuit sources</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#framework-adoption">Framework adoption</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#move-repeat-and-generate">Move, repeat and generate</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#loading-indicators-and-skeletons">Loading indicators and skeletons</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -1133,6 +1236,7 @@ use the existing network timing model, and remain editable as SVG paths.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#animation-sequences-and-synchronized-circuit-sources">Animation sequences and synchronized circuit sources</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#framework-adoption">Framework adoption</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#move-repeat-and-generate">Move, repeat and generate</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#loading-indicators-and-skeletons">Loading indicators and skeletons</a>
             </nav>
           </details>
         </aside>

@@ -947,3 +947,74 @@ In the single-animation editor, choose electron-flow or grid-trace-flow and
 generate a directed connected tree from a seed and one to three branching
 levels. The generated trunk and branches share exact integer endpoints,
 use the existing network timing model, and remain editable as SVG paths.
+
+## Loading indicators and skeletons
+
+These Community (MIT), CSS-only patterns use the optional `syntyr.motion.css`
+alongside `syntyr.core.css`. They are candidate APIs, not part of the published
+alpha.4 release. Every indicator remains visible without animation under
+`prefers-reduced-motion`. Use the host request lifecycle to insert and remove
+loading states; CSS does not detect network activity.
+
+| Pattern | Classes | Use |
+| --- | --- | --- |
+| Ring | `syn-loader syn-loader--ring` | Compact inline or button loading |
+| Dashed ring | `syn-loader syn-loader--dashed` | Alternate spinner |
+| Bouncing dots | `syn-loader syn-loader--dots` | Typing or background work |
+| Equalizer bars | `syn-loader syn-loader--bars` | Processing |
+| SVG icon | `syn-loader syn-loader--icon` | Custom inline vector icon |
+| Shimmer skeleton | `syn-skeleton syn-skeleton--shimmer` | Content placeholders |
+| Pulse skeleton | `syn-skeleton syn-skeleton--pulse` | Low-distraction placeholders |
+| Avatar / media | `syn-skeleton--avatar` / `syn-skeleton--media` | Preserve content geometry |
+
+Open the [loading preview in the animation gallery](../examples/animation-gallery.html#loading-gallery-title).
+Copy any of these original, dependency-free indicator snippets into a
+`syn-root`. Hide decorative shapes from assistive technology and expose a
+single meaningful status message. Do not rely on motion to communicate state.
+
+```html
+<p role="status">
+  <span class="syn-loader syn-loader--ring" aria-hidden="true"></span>
+  Loading results…
+</p>
+<span class="syn-loader syn-loader--dashed" aria-hidden="true"></span>
+<span class="syn-loader syn-loader--dots" aria-hidden="true"><span></span><span></span><span></span></span>
+<span class="syn-loader syn-loader--bars" aria-hidden="true"><span></span><span></span><span></span></span>
+<svg class="syn-loader syn-loader--icon" aria-hidden="true" focusable="false"
+     viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round">
+  <path d="M12 3a9 9 0 1 1-9 9"/>
+</svg>
+<!-- Refresh arrows -->
+<svg class="syn-loader syn-loader--icon" aria-hidden="true" focusable="false"
+     viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round">
+  <path d="M20 8a8 8 0 0 0-14-2L3 9m0-5v5h5M4 16a8 8 0 0 0 14 2l3-3m0 5v-5h-5"/>
+</svg>
+<!-- Radial ticks -->
+<svg class="syn-loader syn-loader--icon" aria-hidden="true" focusable="false"
+     viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round">
+  <path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/>
+</svg>
+```
+
+For data cards, tables and lists, reserve the same space as the final content.
+Keep the status outside the busy region so announcements are not deferred.
+
+```html
+<p role="status">Loading profiles…</p>
+<section aria-busy="true" aria-label="Profiles">
+  <div class="syn-stack" aria-hidden="true">
+    <span class="syn-skeleton syn-skeleton--avatar syn-skeleton--pulse"></span>
+    <span class="syn-skeleton syn-skeleton--shimmer"></span>
+    <span class="syn-skeleton syn-skeleton--short syn-skeleton--shimmer"></span>
+    <span class="syn-skeleton syn-skeleton--media syn-skeleton--pulse"></span>
+  </div>
+</section>
+```
+
+For buttons, preserve an accessible label and manage disabled/retry state
+in the host application. Use native progress for known percentages. Adjust
+`--syn-loader-size`, `--syn-loader-color`, `--syn-loader-duration`,
+`--syn-skeleton-duration`, `--syn-skeleton-highlight`,
+`--syn-skeleton-size` and `--syn-skeleton-ratio` on the relevant element.
+For long-lived decorative animations, provide a pause or stop mechanism
+and remove the animation classes when work ends.
