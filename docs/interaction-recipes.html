@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Version: unreleased alpha.5 source candidate (0.3.0-alpha.5). The currently published immutable alpha.4 release does not contain every candidate adapter…">
-  <meta name="syntyr-source-sha256" content="0180ff2e7f052c32c96ebd4069faebffffcaeac999c35c1b7900fa8e591dc11d">
+  <meta name="syntyr-source-sha256" content="b1c06e86cdce1c0f775ac52c565ddfd67d8888b459b93b1e0d9eeeb4a5360e5f">
   <meta name="theme-color" content="#f5f7fb">
   <title>Interaction recipes: native first, headless when necessary — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/interaction-recipes">
@@ -46,7 +46,7 @@ the presence of regression tests does not certify accessibility, nor
 does it claim that every browser or assistive technology has been tested.
 The canonical data is <a href="../metadata/interaction-recipes.json">interaction-recipes.json</a>.</p>
 <h2 id="choose-the-lightest-behavior-owner">Choose the lightest behavior owner</h2>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Recipe</th>
@@ -112,7 +112,7 @@ The canonical data is <a href="../metadata/interaction-recipes.json">interaction
 </tr>
 <tr>
 <td><a href="#optional-local-application-controllers">Optional local application controllers</a></td>
-<td>Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags. Static tree selection. Calendar, ordered ranges and radio ratings.</td>
+<td>Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags. Static tree selection. Calendar, ordered ranges and radio ratings. Native file queues, local inline edits and mounted bulk selection.</td>
 <td>Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence.</td>
 <td><a href="https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs">test source</a></td>
 </tr>

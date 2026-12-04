@@ -99,7 +99,7 @@ DESCRIPTION_OVERRIDES = {
     "components.md": "Reference Syntyr CSS components, class names, design tokens, scopes, and semantic HTML patterns for lightweight application interfaces.",
     "framework-integrations.md": "Integrate Syntyr CSS with server-rendered HTML, HTMX, LiveView, Livewire, and frontend frameworks without requiring client-side JavaScript.",
     "backend-integration-comparison.md": "Build the same accessible Syntyr project search and data table with Go standard library, Rails ERB/Turbo and Laravel Blade, without a frontend build runtime.",
-    "htmx-components.md": "Copy 12 HTMX component patterns for search, tables, forms, dialogs, infinite scroll and server-rendered SaaS interfaces with optional Syntyr CSS.",
+    "htmx-components.md": "Copy 15 HTMX component patterns for search, tables, forms, dialogs, infinite scroll and server-rendered SaaS interfaces with optional Syntyr CSS.",
     "from-pico.md": "Migrate from Pico CSS to Syntyr with semantic HTML, explicit component styling, theme tokens, and minimal runtime dependencies.",
     "distribution.md": "Install and self-host Syntyr CSS using versioned stylesheets, optional modules, and immutable releases for production websites.",
     "theme-customization.md": "Customize Syntyr CSS themes and design tokens for SaaS dashboards, accessible business applications, and futuristic interfaces.",
@@ -197,6 +197,9 @@ def render_guide(name: str, allowed: set[str]) -> str:
     # Preserve native pre/code semantics while making horizontal scrolling
     # keyboard reachable without a documentation runtime or ARIA role.
     article = article.replace("<pre><code", '<pre tabindex="0"><code')
+    # Generated Markdown tables use display:block and overflow-x:auto.
+    # Keep native table semantics while exposing the scroll surface to Tab.
+    article = article.replace("<table>", '<table tabindex="0">')
     toc = "\n".join(
         f'<a class="docs-article-toc-link docs-article-toc-{level}" href="#{escape(anchor)}">{escape(label)}</a>'
         for level, anchor, label in headings

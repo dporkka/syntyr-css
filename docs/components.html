@@ -71,7 +71,7 @@ radio controls using the explicit styling API retain a minimum 24 CSS px box;
 the surrounding label should provide additional activation area.</p>
 <p>For optional effects, load <code>syntyr.effects.css</code>. <code>syntyr.css</code> is the convenient core + effects entry point. <code>syntyr.all.css</code> combines everything (semantic styling still requires <code>.syn-semantic</code>). <code>syn-root</code> should wrap any themed subtree; nested <code>data-syn-theme</code> overrides color tokens. The separate <code>data-syn-intensity=&quot;quiet|standard|cinematic&quot;</code> attribute controls decorative strength on a root or nested region. Load <code>syntyr.geometry.css</code> for a <code>.syn-frame</code> with one shape and optional <code>.syn-frame--accent</code>. See the <a href="visual-intensity.html">visual-intensity guide</a>.</p>
 <h2 id="components">Components</h2>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Area</th>
@@ -236,7 +236,7 @@ the semantic file is intentionally optional to avoid restyling host apps.
 The browser supplies state/validation/focus behavior. This is the baseline
 inventory of everyday UI needs, not an assertion that CSS implements
 application-specific interactions.</p>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Need</th>
@@ -402,7 +402,7 @@ forced colors, mobile overflow, and actual server form behavior in consumers.</p
 <p>For large server-rendered tables, see the <a href="data-tables.html">enterprise tables guide</a> and <a href="../examples/data-tables.html">static example</a>. Sorting and filtering remain application responsibilities.</p>
 <h2 id="native-html-elements-optional-semantic-mode">Native HTML elements (optional semantic mode)</h2>
 <p>Syntyr styles common HTML primitives within <code>.syn-root.syn-semantic</code> or a <code>.syn-semantic</code> subtree of <code>.syn-root</code>. Load <code>syntyr.semantic.css</code> <strong>after</strong> <code>syntyr.core.css</code>. Without the semantic stylesheet and scope, ordinary HTML remains untouched.</p>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Native elements</th>
@@ -466,7 +466,7 @@ markings, media aspect ratios, and browser controls remain intact.</p>
 Structural landmarks, <code>script</code>, and metadata do not need cosmetic component
 APIs. <strong>Not every HTML element benefits from a CSS reset.</strong></p>
 <p>The core CSS adds these intentionally small presentation compositions:</p>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>CSS API</th>
@@ -532,7 +532,7 @@ announcements, not because a box has a particular color. More complex
 interactions (autocomplete, rich text editor, sortable tables, custom menus,
 toast lifecycles) belong to the host app, not a CSS runtime.</p>
 <h2 id="theme-tokens">Theme tokens</h2>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Token</th>
@@ -616,7 +616,7 @@ python3 -m unittest discover -s tests -v
 </code></pre>
 <h2 id="v03-compositional-patterns-no-build-step">v0.3 compositional patterns (no build step)</h2>
 <p>The following are ordinary CSS classes in <code>syntyr.core.css</code>:</p>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Class</th>
@@ -668,7 +668,7 @@ python3 -m unittest discover -s tests -v
 <p>See <a href="theme-customization.html">theme customization and token overrides</a>, <a href="recipes.html">MIT composition recipes</a> and <a href="tailwind-research.html">Tailwind architectural research</a>.</p>
 <h2 id="optional-saas-business-and-cli-compositions-development-branch">Optional SaaS, business and CLI compositions (development branch)</h2>
 <p>Load <code>syntyr.core.css</code> first and <code>syntyr.recipes.css</code> second. The core remains separate from optional recipes; measure each bundle instead of enforcing a fixed byte cap.</p>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Context</th>

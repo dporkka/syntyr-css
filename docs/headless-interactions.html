@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr is a CSS presentation layer with no runtime JavaScript . Interactive menu and combobox ARIA patterns require keyboard, focus, filtering and…">
-  <meta name="syntyr-source-sha256" content="8c6fc9db1329424328d5c24d8fed15249c662b3530bb63eb2c8aab584478aec8">
+  <meta name="syntyr-source-sha256" content="b1859f39c45eb282078272a62179ad3b14e6503130987127690bcfaca2b769ee">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional accessible menus, comboboxes, data grids and notifications — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/headless-interactions">
@@ -90,7 +90,7 @@ content inherits theme tokens and CSS rules. In other apps mount portals
 within a stable styled <code>.syn-root</code>. Without this, unscoped portal content
 will look unstyled. Keep root scope stable across updates.</p>
 <h2 id="choosing-the-behavior-owner">Choosing the behavior owner</h2>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Need</th>
@@ -262,8 +262,7 @@ The demos call these same controllers; importing the module is inert.</p>
 <p><code>enhanceCalendar(input)</code> adds a local month browser to a labeled named date
 input. Native min/max/step constraints determine available days. The date
 input remains visible, owns validity and is the only submitted date value.
-Month navigation and date buttons use native keyboard activation; no custom
-ARIA grid, locale-specific week-start selection, or booking logic is included.
+Date buttons use roving focus, logical arrows, Home/End and PageUp/PageDown (Shift for years). Enter/Space selects. No custom ARIA grid or booking logic is included.
 The grid uses Sunday as its first column and ISO date labels.</p>
 <p><code>enhanceDualRange(fieldset)</code> enhances two named labeled native sliders
 with identical bounds and steps. The changed endpoint is clamped at the
@@ -275,6 +274,25 @@ one, with one shared field name and a live numeric summary. Native radio
 keyboard behavior, required validation, and form submission are preserved.
 All three controllers support reset, refresh after host value changes, and
 destroy without deleting the native controls. The host owns persistence.</p>
+<h3 id="file-queues-inline-edits-and-bulk-selection">File queues, inline edits and bulk selection</h3>
+<p><code>enhanceFileQueue(input,{maxFiles,maxFileBytes})</code> enhances a labeled named
+multiple file field. The picker replaces the FileList; addFiles appends
+local File objects, and removal rebuilds the native FileList. Count,
+per-file size and accept matching are client-side checks, not a security
+boundary. The adapter initiates no network requests. The host owns all
+transport, content validation and storage. snapshot returns a generation
+and files; reportProgress(generation,index,percent) rejects stale epochs.
+Queue changes, reset and refresh invalidate old progress.</p>
+<p><code>enhanceInlineEdit(input)</code> adds local Save and Cancel to a named visible
+text field. Save checks native validity and emits syntyr:inline-commit;
+Escape restores the last local commitment. Ordinary form submission uses
+the current native value, even if not locally committed. The host owns
+persistence; refresh adopts the current value as a new baseline.</p>
+<p><code>enhanceBulkSelection(fieldset)</code> adds an unnamed select-all checkbox,
+mixed state and count for mounted enabled checkboxes sharing one name
+and unique values. It does not select remote records. Remount when the
+membership changes; refresh after host value changes. All three
+controllers have explicit destruction and native fallback.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -287,6 +305,7 @@ destroy without deleting the native controls. The host owns persistence.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#free-form-tags-and-command-navigation">Free-form tags and command navigation</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#optional-tree-selection-and-reusable-workspaces">Optional tree selection and reusable workspaces</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#calendar-ordered-range-and-rating">Calendar, ordered range and rating</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#file-queues-inline-edits-and-bulk-selection">File queues, inline edits and bulk selection</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -300,6 +319,7 @@ destroy without deleting the native controls. The host owns persistence.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#free-form-tags-and-command-navigation">Free-form tags and command navigation</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#optional-tree-selection-and-reusable-workspaces">Optional tree selection and reusable workspaces</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#calendar-ordered-range-and-rating">Calendar, ordered range and rating</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#file-queues-inline-edits-and-bulk-selection">File queues, inline edits and bulk selection</a>
             </nav>
           </details>
         </aside>
