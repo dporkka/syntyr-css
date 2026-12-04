@@ -115,3 +115,10 @@ class RegistryCliReconciliationTests(unittest.TestCase):
             with self.assertRaises(RegistryError):
                 apply_install(plan, p)
             self.assertEqual(list(p.iterdir()), [])
+
+    def test_server_category_does_not_misclassify_native_recipes_as_css(self):
+        server = self.run_cli("list", "--category", "server", "--format", "json")
+        css = self.run_cli("list", "--category", "css", "--format", "json")
+        self.assertEqual(server.returncode, 0, server.stderr)
+        self.assertIn("livewire-form", [row["name"] for row in json.loads(server.stdout)])
+        self.assertNotIn("livewire-form", [row["name"] for row in json.loads(css.stdout)])

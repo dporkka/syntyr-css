@@ -139,7 +139,7 @@ def _list_items(category: str) -> list[dict]:
     items = []
     for item in manifest["items"]:
         files = item.get("files", [])
-        item_category = "server" if item.get("meta", {}).get("requiresExistingHost") else "blocks" if any("/blocks/" in file.get("target", "") for file in files) else "css"
+        item_category = "server" if any("/server/" in file.get("target", "") for file in files) else "blocks" if any("/blocks/" in file.get("target", "") for file in files) else "css"
         if category != "all" and item_category != category:
             continue
         items.append({
