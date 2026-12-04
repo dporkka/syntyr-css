@@ -51,6 +51,12 @@ def resolve_registry(name: str, release: str = PUBLISHED, host: str = "html") ->
 
 
 @server.tool(annotations=READ_ONLY, structured_output=True)
+def get_go_export(target: str, release: str = PUBLISHED) -> dict[str, Any]:
+    """Inspect a public source-candidate Go export manifest (stdlib or templ)."""
+    return checked(catalog.get_go_export, target, release)
+
+
+@server.tool(annotations=READ_ONLY, structured_output=True)
 def search_components(query: str = "", release: str = PUBLISHED) -> dict[str, Any]:
     """Search curated, verified Syntyr components and required CSS files."""
     return checked(catalog.search_components, query, release)

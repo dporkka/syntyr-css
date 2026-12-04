@@ -90,6 +90,13 @@ This is a local stdio tool, *not* an HTTP MCP server, paid API, hosted service,
 chatbot, code execution endpoint, or license checker. It never reads user
 projects or network resources and does not handle payment credentials.
 
+## Go source exports (candidate only)
+
+Call get_go_export with target stdlib or templ and release 0.3.0-alpha.5.
+It returns the same manifest as the local export_go.py CLI, including public
+MIT file hashes and explicit unreleased status. The tool never writes a ZIP,
+installs a dependency, accepts a path, or accesses private kits.
+
 ## Tests
 
 Run the metadata contract tests with Python's standard library:
