@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {assets} from '../assets/trust/editor-data.mjs';
-import {localizedLabel, collectionEntries, renderSprite, renderSection, serializeCollection, parseCollection} from '../docs/trust-collections.mjs';
-import {createTrustZip,createStoredZip} from '../docs/page-builder-zip.mjs';
+import {localizedLabel, collectionEntries, renderSprite, renderSection, serializeCollection, parseCollection, renderReactCollection, rasterCollectionEntries} from '../docs/trust-collections.mjs';
+import {createTrustZip,createStoredZip,createTrustRasterZip} from '../docs/page-builder-zip.mjs';
 const selection={ids:['money-back','secure-checkout'],locale:'pt-BR',theme:'dark',shape:'shield',layout:'checkout'};
 test('all 36 labels have four non-English presets',()=>{
  for(const lang of ['pt-BR','es','fr','de']) for(const a of assets) {assert.equal(typeof localizedLabel(a.id,lang),"string");assert.notEqual(localizedLabel(a.id,lang),a.label);}
@@ -37,4 +37,30 @@ test('layouts and sprite maintain selection and reject invalid ids',()=>{
  assert.match(renderSprite(selection),/viewBox="0 0 200 200"/);
  assert.throws(()=>renderSection({...selection,layout:'bad'}));
  assert.throws(()=>renderSprite({...selection,ids:[]}));
+});
+
+test('React and TSX source preserves localized order without raw HTML injection',()=>{
+ for(const typescript of [false,true]){
+  const source=renderReactCollection(selection,{typescript});
+  assert.match(source,/export default function TrustCollection/);
+  assert.match(source,/data:image\/svg\+xml/);
+  assert.match(source,/Garantia de reembolso/);
+  assert.ok(source.indexOf('Garantia de reembolso')<source.indexOf('Pagamento seguro'));
+  assert.doesNotMatch(source,/dangerouslySetInnerHTML|<script/);
+  assert.equal(source.includes('className?: string'),typescript);
+ }
+ assert.throws(()=>renderReactCollection({...selection,ids:['../x']}));
+});
+test('batch raster files have validated names, signatures and bounded settings',async()=>{
+ const png=Uint8Array.of(137,80,78,71,13,10,26,10,0);
+ const calls=[];
+ const entries=await rasterCollectionEntries(selection,'png',2,async(svg,format,w,h)=>{calls.push([format,w,h]);assert.match(svg,/<svg/);return png;});
+ assert.deepEqual(calls,[['png',400,400],['png',400,400]]);
+ assert.deepEqual(entries.slice(0,2).map(e=>e.name),['assets/money-back.png','assets/secure-checkout.png']);
+ assert.equal(new DataView(createTrustRasterZip(entries).buffer).getUint32(0,true),0x04034b50);
+ await assert.rejects(()=>rasterCollectionEntries(selection,'jpg',2,async()=>png));
+ await assert.rejects(()=>rasterCollectionEntries(selection,'png',4,async()=>png));
+ await assert.rejects(()=>rasterCollectionEntries(selection,'webp',1,async()=>png));
+ assert.throws(()=>createTrustRasterZip([{name:'../x.png',content:png}]));
+ assert.throws(()=>createTrustZip([{name:'assets/money-back.png',content:png}]));
 });
