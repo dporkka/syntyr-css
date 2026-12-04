@@ -89,6 +89,66 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('#async-choice').inputValue(),'ab');
       assert.ok(await page.evaluate(()=>window.searchCalls[7].signal.aborted));
       await page.evaluate(()=>document.querySelector('#async-form').remove());
+      // Reusable controllers must mount explicitly and restore their original DOM on destroy.
+      await page.evaluate(async()=>{
+        const {enhanceCommandPalette,enhanceResizableWorkspace}=await import('/integrations/headless/controls.mjs');
+        const host=document.createElement('section');host.id='lifecycle-fixture';
+        host.innerHTML='<button type="button" data-command-open hidden>Open test palette</button><dialog data-command-dialog aria-label="Test palette"><input data-command-query aria-label="Query"><p data-command-status></p><ul><li><a data-command-item href="#test-dest">Destination</a></li></ul><p data-command-empty hidden>No matches</p><button type="button" data-command-close>Close</button></dialog><section data-syn-resizable><div class="syn-resizable-workspace__panes"><div id="leading-pane">Leading</div><div class="syn-resizable-workspace__separator" hidden tabindex="-1" role="separator" aria-label="Resize" aria-controls="leading-pane" aria-valuemin="20" aria-valuemax="70" aria-valuenow="35"></div><div>Trailing</div></div></section>';
+        document.querySelector('main').append(host);
+        const dialog=host.querySelector('dialog'),trigger=host.querySelector('[data-command-open]'),workspace=host.querySelector('[data-syn-resizable]');
+        window.paletteLifecycle=enhanceCommandPalette(dialog,{trigger});
+        window.resizeLifecycle=enhanceResizableWorkspace(workspace);
+        if(enhanceCommandPalette(dialog,{trigger})!==window.paletteLifecycle||enhanceResizableWorkspace(workspace)!==window.resizeLifecycle)throw Error('mount not idempotent');
+      });
+      await page.getByRole('button',{name:'Open test palette'}).click();
+      assert.ok(await page.getByRole('dialog',{name:'Test palette'}).isVisible());
+      await page.evaluate(()=>window.paletteLifecycle.destroy());
+      assert.equal(await page.locator('#lifecycle-fixture dialog').evaluate(el=>el.open),false);
+      assert.ok(await page.locator('#lifecycle-fixture [data-command-open]').evaluate(el=>el.hidden));
+      const grip=page.locator('#lifecycle-fixture [role=separator]');
+      await grip.focus();await grip.press('End');assert.equal(await grip.getAttribute('aria-valuenow'),'70');
+      await page.evaluate(()=>window.resizeLifecycle.destroy());
+      assert.equal(await grip.getAttribute('aria-valuenow'),'35');
+      assert.equal(await grip.getAttribute('tabindex'),'-1');
+      assert.ok(await grip.evaluate(el=>el.hidden));
+      await page.evaluate(()=>document.querySelector('#lifecycle-fixture').remove());
+      // Native list fallback becomes an explicit single-selection tree.
+      await page.evaluate(async()=>{
+        const {enhanceTreeview}=await import('/integrations/headless/controls.mjs');
+        const root=document.createElement('ul');root.id='tree-fixture';root.className='syn-treeview';root.setAttribute('aria-label','Resource selection');
+        root.innerHTML='<li><span>North</span><ul><li><span>Billboards</span></li><li><span>Campaigns</span></li></ul></li><li><span>South</span><ul><li><span>Inventory</span></li></ul></li>';
+        document.querySelector('main').append(root);
+        window.treeEvents=[];root.addEventListener('syntyr:tree-select',e=>window.treeEvents.push(e.detail.item.textContent.trim()));
+        window.treeController=enhanceTreeview(root);
+      });
+      const tree=page.getByRole('tree',{name:'Resource selection'});
+      const north=tree.getByRole('treeitem',{name:'North',exact:true});
+      const billboards=tree.getByRole('treeitem',{name:'Billboards',exact:true});
+      const campaigns=tree.getByRole('treeitem',{name:'Campaigns',exact:true});
+      const south=tree.getByRole('treeitem',{name:'South',exact:true});
+      await north.focus();
+      assert.equal(await north.getAttribute('aria-expanded'),'false');
+      await north.press('ArrowRight');assert.equal(await north.getAttribute('aria-expanded'),'true');
+      await north.press('ArrowRight');assert.ok(await billboards.evaluate(el=>el===document.activeElement));
+      await billboards.press('ArrowDown');assert.ok(await campaigns.evaluate(el=>el===document.activeElement));
+      await campaigns.press('Space');assert.equal(await campaigns.getAttribute('aria-selected'),'true');
+      assert.deepEqual(await page.evaluate(()=>window.treeEvents),['Campaigns']);
+      await campaigns.press('ArrowLeft');assert.ok(await north.evaluate(el=>el===document.activeElement));
+      await north.press('ArrowLeft');assert.equal(await north.getAttribute('aria-expanded'),'false');
+      await north.press('End');assert.ok(await south.evaluate(el=>el===document.activeElement));
+      await south.press('Enter');assert.equal(await south.getAttribute('aria-selected'),'true');
+      assert.equal(await tree.locator('[aria-selected=true]').count(),1);
+      await south.press('Home');assert.ok(await north.evaluate(el=>el===document.activeElement));
+      await north.press('s');assert.ok(await south.evaluate(el=>el===document.activeElement));
+      await south.click();assert.equal(await south.getAttribute('aria-expanded'),'true');
+      await tree.getByRole('treeitem',{name:'Inventory',exact:true}).click();
+      assert.equal(await tree.getByRole('treeitem',{name:'Inventory',exact:true}).getAttribute('aria-selected'),'true');
+      if(process.env.SYNTYR_AXE_JS){await page.addScriptTag({path:process.env.SYNTYR_AXE_JS});const audit=await page.evaluate(async()=>axe.run('#tree-fixture',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));assert.equal(audit.violations.length,0,JSON.stringify(audit.violations));console.log('TREE AXE',name,JSON.stringify({violations:audit.violations.length,incomplete:audit.incomplete.map(v=>v.id)}));}
+      await page.evaluate(()=>window.treeController.destroy());
+      assert.equal(await page.locator('#tree-fixture').getAttribute('role'),null);
+      assert.equal(await page.locator('#tree-fixture [hidden]').count(),0);
+      assert.equal(await page.locator('#tree-fixture [tabindex]').count(),0);
+      await page.evaluate(()=>document.querySelector('#tree-fixture').remove());
       // Free-form tags preserve the native named text control and block duplicates.
       await page.evaluate(async()=>{
         const {enhanceTagInput}=await import('/integrations/headless/controls.mjs');
@@ -243,6 +303,8 @@ const server=http.createServer((req,res)=>{
       assert.ok(await fallback.locator('#categories').isVisible());
       assert.equal(await fallback.locator('#project-tags').inputValue(),'design, review');
       assert.equal(await fallback.locator('#project-tags').getAttribute('name'),'tags');
+      assert.equal(await fallback.locator('#resource-tree').getAttribute('role'),null);
+      assert.ok(await fallback.getByText('Digital screens',{exact:true}).isVisible());
       assert.ok(await fallback.locator('#overview-panel').isVisible());
       assert.ok(await fallback.locator('#details-panel').isVisible());
       assert.equal(await fallback.locator('#password').getAttribute('type'),'password');
