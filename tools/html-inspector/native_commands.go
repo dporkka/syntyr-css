@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
+	"unicode/utf8"
 )
 
 type componentSearchEntry struct {
@@ -30,7 +31,7 @@ func embeddedCommands(release string) (commandIndex, error) {
 	return result, err
 }
 func nativeDiscovery(command, release, name string) (map[string]any, error) {
-	if len(name) > 256 {
+	if !utf8.ValidString(name) || utf8.RuneCountInString(name) > 256 {
 		return nil, fmt.Errorf("query exceeds limit")
 	}
 	if command == "man" && (strings.HasPrefix(name, "syn-") || strings.HasPrefix(name, "--syn-")) {
@@ -47,13 +48,11 @@ func nativeDiscovery(command, release, name string) (map[string]any, error) {
 	var raw json.RawMessage
 	switch command {
 	case "search":
-		// Explicit ASCII query scope; Unicode casefold remains Python-only.
-		for _, r := range name {
-			if r > 127 {
-				return nil, fmt.Errorf("non-ASCII search requires Python CLI")
-			}
+		fold, err := loadPythonFold()
+		if err != nil {
+			return nil, err
 		}
-		term := strings.ToLower(strings.TrimSpace(name))
+		term := fold.query(name)
 		var rows []json.RawMessage
 		if err := json.Unmarshal(index.Search["components"], &rows); err != nil {
 			return nil, err
@@ -64,7 +63,7 @@ func nativeDiscovery(command, release, name string) (map[string]any, error) {
 			if err := json.Unmarshal(row, &e); err != nil {
 				return nil, err
 			}
-			if strings.Contains(strings.ToLower(e.Name+" "+e.Notes+" "+strings.Join(e.Classes, " ")), term) {
+			if strings.Contains(fold.fold(e.Name+" "+e.Notes+" "+strings.Join(e.Classes, " ")), term) {
 				matches = append(matches, row)
 			}
 			if len(matches) == 40 {
@@ -81,12 +80,11 @@ func nativeDiscovery(command, release, name string) (map[string]any, error) {
 		if strings.HasPrefix(name, "catalog-") {
 			raw = index.Manuals[name]
 		} else {
-			for _, r := range name {
-				if r > 127 {
-					return nil, fmt.Errorf("non-ASCII manual query requires Python CLI")
-				}
+			fold, err := loadPythonFold()
+			if err != nil {
+				return nil, err
 			}
-			raw = index.Manuals[strings.ToLower(strings.TrimSpace(name))]
+			raw = index.Manuals[fold.query(name)]
 		}
 	case "show", "deps":
 		raw = index.Examples[name]

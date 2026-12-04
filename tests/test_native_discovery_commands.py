@@ -56,7 +56,16 @@ class NativeDiscoveryCommandsTests(unittest.TestCase):
             for args in [("show","0.3.0-alpha.4","catalog-breadcrumbs-title"),
                          ("man","0.3.0-alpha.4","Content list"),
                          ("deps","0.3.0-alpha.5","../README.md"),
-                         ("search","0.3.0-alpha.5","ß")]:
+                         ("search","0.3.0-alpha.5","x"*257)]:
                 result=subprocess.run([self.binary,"--native-cli",*args],cwd=tmp,capture_output=True,timeout=5)
                 self.assertNotEqual(result.returncode,0)
                 self.assertEqual(result.stdout,b"")
+
+    def test_unicode_casefold_and_python_strip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for release in RELEASES:
+                for query in ("ß", "ſyn", "K", "İ", "ﬃ", "Σςσ", "\u00a0BUTTON\u2003", "\x1cbutton\x1f", "𐐀", "é", "🧪"):
+                    with self.subTest(release=release,query=query):
+                        self.assertEqual(self.invoke(tmp,"search",release,query),self.catalog.search_components(query,release))
+                for name in ("\u00a0BUTTON\u2003", "\x1cButton\x1f"):
+                    self.assertEqual(self.invoke(tmp,"man",release,name),self.catalog.get_component(name,release))
