@@ -8,7 +8,7 @@ from .catalog import CANDIDATE, CatalogError, MAX_RESULTS, ROOT
 PUBLIC_INPUTS = ('metadata/component-gallery.v1.json', 'metadata/section-composer.v1.json',
     'docs/catalog.html', 'docs/blocks.html', 'docs/components.html',
     'docs/theme-customization.html', 'docs/animation.html', 'docs/symbols.html',
-    'docs/trust-assets.html', 'assets/trust/manifest.json', 'examples/animation-gallery.html')
+    'docs/trust-assets.html', 'assets/trust/manifest.json', 'examples/animation-gallery.html', 'examples/ascii.html', 'examples/glyph-presets.json')
 
 
 def gallery_examples(root: Path, release: str):

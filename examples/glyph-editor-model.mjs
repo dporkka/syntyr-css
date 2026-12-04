@@ -43,7 +43,7 @@ export function formatGlyphFrames(frames){
 }
 // Deterministic bounded procedural authoring; consumers receive literal frames only.
 export function generateGlyphFrames({family='braille',pattern='wave',columns=8,rows=3,count=8,seed=1}={}){
-  if(!['braille','ascii','unicode'].includes(family)||!['wave','ripple','scan','network','equalizer','starfield'].includes(pattern))throw new TypeError('Invalid glyph generator family or pattern');
+  if(!['braille','ascii','unicode'].includes(family)||!['wave','ripple','scan','network','equalizer','starfield','plasma','rain','particles','circuits','terrain','orbit'].includes(pattern))throw new TypeError('Invalid glyph generator family or pattern');
   if(!Number.isInteger(columns)||columns<4||columns>12||!Number.isInteger(rows)||rows<2||rows>4||![4,8].includes(count)||!Number.isInteger(seed)||seed<0||seed>4294967295)throw new TypeError('Invalid glyph generator dimensions, frame count or seed');
   const hash=(x,y)=>{let n=(Math.imul(x+17,374761393)+Math.imul(y+31,668265263)+seed)>>>0;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296;};
   const phase=hash(0,0)*Math.PI*2;
@@ -56,6 +56,12 @@ export function generateGlyphFrames({family='braille',pattern='wave',columns=8,r
       case 'network': return (Math.abs(v-.5)<.14||Math.abs(v-u)<.12||Math.abs(v-(1-u))<.12)&&Math.sin(u*10-a+phase)>.05;
       case 'equalizer': return v>1-(.2+.75*(.5+.5*Math.sin(u*13+a+phase)));
       case 'starfield': return hash((x+t)%w,y)>.72;
+      case 'plasma': return Math.sin(u*8+a+phase)+Math.cos(v*7-a)+Math.sin((u+v)*9+a)>.65;
+      case 'rain': return ((v+t/count+hash(x,0))%1)<.35 && hash(x,1)>.22;
+      case 'particles': return hash((x+t)%w,(y+t)%h)>.84;
+      case 'circuits': return (x%3===0||y%3===0)&&((x+y+t)%5)<2;
+      case 'terrain': return v>.55+.22*Math.sin(u*9+a+phase)+.12*Math.cos(u*17-a);
+      case 'orbit': return Math.hypot(u-(.5+.32*Math.cos(a+phase)),v-(.5+.32*Math.sin(a+phase)))<.22;
     }
   };
   const bits=[[1,8],[2,16],[4,32],[64,128]];

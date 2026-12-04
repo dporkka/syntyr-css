@@ -110,6 +110,21 @@ def asset_records(files, api):
                keywords + " loading animation skeleton carregamento animación")
 
 
+    path = "examples/ascii.html"
+    if "examples/glyph-presets.json" in files:
+        anchors = Anchors(files[path].decode()).ids
+        glyphs = json.loads(files["examples/glyph-presets.json"])
+        if not isinstance(glyphs, list) or len(files["examples/glyph-presets.json"]) > 1_000_000:
+            raise ValueError("Invalid public glyph catalog")
+        seen = set()
+        for item in glyphs:
+            key, family, name = item["id"], item["family"], item["name"]
+            if not re.fullmatch(r"[a-z0-9-]+", key) or key in seen or key not in anchors or family not in ("braille", "ascii", "unicode"):
+                raise ValueError("Invalid public glyph anchor")
+            seen.add(key)
+            yield ("motion", "/" + path + "#" + key, name, "Literal CSS glyph animation preview", family + " " + key.replace("-", " ") + " glyph animation")
+
+
 INDEX_PATH = "metadata/public-asset-index.v1.json"
 
 
