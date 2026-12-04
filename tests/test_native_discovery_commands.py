@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 
-from agent_mcp.catalog import SyntyrCatalog, RELEASES
+from agent_mcp.catalog import CatalogError, SyntyrCatalog, RELEASES
 from scripts.syntyr_cli import _example_command
 from benchmarks.native.build_distribution import DEST
 
@@ -69,3 +69,20 @@ class NativeDiscoveryCommandsTests(unittest.TestCase):
                         self.assertEqual(self.invoke(tmp,"search",release,query),self.catalog.search_components(query,release))
                 for name in ("\u00a0BUTTON\u2003", "\x1cButton\x1f"):
                     self.assertEqual(self.invoke(tmp,"man",release,name),self.catalog.get_component(name,release))
+
+    def test_catalog_ids_are_exact_not_folded_component_aliases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for release in RELEASES:
+                index=json.loads((DEST/f"commands-{release}.json").read_text())
+                ids=[name for name in index["manuals"] if name.startswith("catalog-")]
+                if release == "0.3.0-alpha.5":
+                    self.assertTrue(ids)
+                for name in ids:
+                    self.assertEqual(self.invoke(tmp,"man",release,name),self.catalog.get_component(name,release))
+                    for alias in (name.upper(), " "+name+" ", "\u00a0"+name+"\u00a0", "Catalog-"+name[8:]):
+                        with self.subTest(release=release,alias=alias):
+                            with self.assertRaises(CatalogError):
+                                self.catalog.get_component(alias,release)
+                            result=subprocess.run([self.binary,"--native-cli","man",release,alias],cwd=tmp,capture_output=True,timeout=5)
+                            self.assertNotEqual(result.returncode,0)
+                            self.assertEqual(result.stdout,b"")
