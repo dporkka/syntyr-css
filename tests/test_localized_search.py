@@ -4,6 +4,7 @@ from xml.etree import ElementTree
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from scripts.build_cloudflare_site import SITE_URL, source_files
+from scripts.localized_site import LOCALES
 
 class LocalizedSearchTests(unittest.TestCase):
     @classmethod
@@ -12,7 +13,7 @@ class LocalizedSearchTests(unittest.TestCase):
         cls.sitemap = {n.text for n in ElementTree.fromstring(cls.site["sitemap.xml"]).findall("{*}url/{*}loc")}
 
     def test_quickstart_equivalents_are_indexed_with_reciprocal_alternates(self):
-        routes = {"en": "start/", "pt-BR": "pt-br/start/", "es": "es/start/"}
+        routes = {code: prefix + "start/" for code, (prefix, _) in LOCALES.items()}
         for code, route in routes.items():
             page = self.site[route + "index.html"].decode()
             self.assertIn(f'<html lang="{code}"', page)

@@ -2,6 +2,7 @@ import re
 import unittest
 from xml.etree import ElementTree
 from scripts.build_cloudflare_site import source_files, SITE_URL
+from scripts.localized_site import LOCALES
 
 class MultilingualDiscovery(unittest.TestCase):
     @classmethod
@@ -9,8 +10,8 @@ class MultilingualDiscovery(unittest.TestCase):
         cls.files = source_files()
 
     def test_localized_homepages_have_reciprocal_alternates_and_canonicals(self):
-        paths = {"en": "index.html", "pt-BR": "pt-br/index.html", "es": "es/index.html"}
-        locs = {"en": "/", "pt-BR": "/pt-br/", "es": "/es/"}
+        paths = {code: prefix + "index.html" for code, (prefix, _) in LOCALES.items()}
+        locs = {code: "/" + prefix for code, (prefix, _) in LOCALES.items()}
         sitemap = ElementTree.fromstring(self.files["sitemap.xml"])
         indexed = {node.text for node in sitemap.findall("{*}url/{*}loc")}
         for language, path in paths.items():

@@ -2,9 +2,15 @@
 from html import escape, unescape
 import re
 if __package__:
-    from .localized_site import LOCALES
+    from .localized_site import LOCALES, COPY
+    from . import locale_expansion as expansion
+    from .locale_integrity import validate
+    from .component_discovery import search_sections, add_shortcuts, LABELS
 else:
-    from localized_site import LOCALES
+    from localized_site import LOCALES, COPY
+    import locale_expansion as expansion
+    from locale_integrity import validate
+    from component_discovery import search_sections, add_shortcuts, LABELS
 
 # Localize human-facing terms, never the stable CSS class names.
 TEXT = {
@@ -30,6 +36,8 @@ TEXT = {
                note="Busca páginas públicas por título, descripción o palabra clave. Las páginas en inglés están identificadas.",
                english="Inglés", home="Inicio"),
 }
+
+TEXT.update(expansion.pack(expansion.QUICK_FIELDS, expansion.QUICK))
 
 # Curated cross-language search vocabulary keyed by real public paths.
 ALIASES = {
@@ -68,7 +76,7 @@ def page(language, section, title, description, body, extra_head=""):
     prefix = route_prefix(language)
     page_title = title if "Syntyr CSS" in title else title + " | Syntyr CSS"
     return f"""<!doctype html>
-<html lang="{language}" dir="ltr">
+<html lang="{language}" dir="{'rtl' if language == 'ar' else 'ltr'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -97,7 +105,8 @@ def page(language, section, title, description, body, extra_head=""):
 </html>
 """
 
-def add_discovery(files, site_url, noindex):
+def add_discovery(files, site_url, noindex, api, revisions):
+    validate(LOCALES, COPY, TEXT, LABELS, revisions)
     for language, copy in TEXT.items():
         prefix = route_prefix(language)
         steps = "".join(f"<li>{escape(step)}</li>" for step in copy["steps"])
@@ -107,7 +116,7 @@ def add_discovery(files, site_url, noindex):
         ) + f'<link rel="alternate" hreflang="x-default" href="{site_url}/start/">'
         body = (f'<p>{escape(copy["description"])}</p><ol>{steps}</ol>'
                 '<p><a href="https://github.com/dporkka/syntyr-css/releases">GitHub Releases</a></p>'
-                f'<h2>{escape(copy["example"])}</h2><pre><code>{escape(EXAMPLE)}</code></pre>'
+                f'<h2>{escape(copy["example"])}</h2><pre dir="ltr"><code>{escape(EXAMPLE)}</code></pre>'
                 f'<p><a href="/docs/distribution.html" hreflang="en">{escape(copy["more"])}</a></p>'
                 f'<p><a href="/{prefix}search/">{escape(copy["search"])}</a></p>')
         files[prefix + "start/index.html"] = page(language, "start", copy["start"], copy["description"], body, alternate).encode()
@@ -151,6 +160,8 @@ def add_discovery(files, site_url, noindex):
                 f'<div id="site-search-controls" hidden><label for="site-search-input">{escape(copy["query"])}</label>'
                 '<input type="search" id="site-search-input" class="syn-input" autocomplete="off">'
                 f'<p role="status" id="site-search-status" data-empty="{escape(copy["empty"], quote=True)}" data-count="{escape(copy["count"], quote=True)}"></p></div>'
-                '<ul id="site-search-list">' + "".join(rows) + '</ul>')
+                '<ul id="site-search-list">' + "".join(rows) + '</ul>' + search_sections(files, api, language))
         files[prefix + "search/index.html"] = page(language, "search", copy["search"], copy["note"], body,
                                                     '<script src="/assets/localized-search.js" defer></script>').encode()
+
+    add_shortcuts(files)

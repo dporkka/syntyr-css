@@ -1,11 +1,16 @@
 """Explicit, build-time localized public landing pages; no client dependency."""
 from html import escape
+if __package__:
+    from . import locale_expansion as expansion
+else:
+    import locale_expansion as expansion
 
 LOCALES = {
     "en": ("", "English"),
     "pt-BR": ("pt-br/", "Português (Brasil)"),
     "es": ("es/", "Español"),
 }
+LOCALES.update(expansion.LOCALES)
 # Translate useful public content, not CSS identifiers or unreviewed release claims.
 COPY = {
     "pt-BR": {
@@ -37,6 +42,7 @@ COPY = {
         "skip": "Ir al contenido",
     },
 }
+COPY.update(expansion.pack(expansion.LANDING_FIELDS, expansion.LANDING))
 RESOURCES = (
     ("docs/catalog.html", "Component catalog"),
     ("docs/blocks.html", "UI blocks"),
@@ -63,7 +69,7 @@ def landing(language: str) -> str:
         for path, name in RESOURCES
     )
     return f"""<!doctype html>
-<html lang="{language}" dir="ltr">
+<html lang="{language}" dir="{'rtl' if language == 'ar' else 'ltr'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

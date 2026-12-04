@@ -24,4 +24,5 @@
   input.addEventListener("search", update);
   update();
   controls.hidden = false;
+  if (typeof location !== "undefined" && location.hash === "#site-search-input") input.focus();
 })();
