@@ -34,6 +34,7 @@ class CatalogNativeFeatureIndexTests(unittest.TestCase):
             "catalog-interaction-card-0": ["details-name"],
             "catalog-interaction-card-2": ["invoker-commands"],
             "catalog-native-popover-title": ["popover"],
+            "catalog-dropdown-variants-title": ["popover"],
             "catalog-split-actions-title": ["popover"],
         })
         for example in manifest["examples"]:
@@ -54,7 +55,7 @@ class CatalogNativeFeatureIndexTests(unittest.TestCase):
         self.assertIn("details[name]", js)
         self.assertIn("card.hidden = !match", js)
         self.assertIn('id="catalog-controls" class="catalog-controls" hidden', html)
-        self.assertEqual(html.count('<article class="catalog-card syn-panel"'), 64)
+        self.assertEqual(html.count('<article class="catalog-card syn-panel"'), 65)
 
 
 if __name__ == "__main__":

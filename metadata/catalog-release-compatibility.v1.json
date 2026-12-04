@@ -304,6 +304,24 @@
       "missing_classes": []
     },
     {
+      "id": "catalog-dropdown-variants-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-dropdown",
+        "syn-dropdown--align-end",
+        "syn-dropdown--align-start",
+        "syn-dropdown--comfortable",
+        "syn-dropdown--compact",
+        "syn-dropdown--wide",
+        "syn-dropdown__content",
+        "syn-dropdown__description",
+        "syn-dropdown__group-label",
+        "syn-dropdown__icon",
+        "syn-dropdown__item"
+      ]
+    },
+    {
       "id": "catalog-input-group-title",
       "published_css_covered": false,
       "missing_stylesheets": [],
