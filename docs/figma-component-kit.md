@@ -7,15 +7,16 @@ complete accessible component library, or a pixel-perfect mirror of CSS.
 
 ## Created in Figma
 
-- Seven independent **single-mode** collections: Studio, Grid, Noir,
-  Industrial, Terminal, Corporate and Minimal; 13 literal palette colors,
+- Fifteen independent **single-mode** theme collections: Studio, Grid, Noir,
+  Industrial, Terminal, Corporate, Minimal, Paper, Graphite, Sage, Carbon,
+  Midnight, Dim, Obsidian and Amethyst; 13 literal palette colors,
   two literal palette dimensions and seven direct semantic color aliases
-  per collection (**154 variables**). Code syntax maps to `var(--syn-*)`.
-  The 91 palette colors were checked against the source candidate, including
+  per collection (**330 variables**). Code syntax maps to `var(--syn-*)`.
+  The original 91 and 104 additional palette colors were checked against the source candidate, including
   opacity and CSS syntax; all existing color variable identities were preserved.
 - Three independent density collections (compact/comfortable/spacious) contain
   47 additional literal typography/spacing/control values and dimension aliases
-  (16/15/16), all read back from the editable kit. Total: **201 variables**.
+  (16/15/16), all read back from the editable kit. Total: **377 variables**.
   Control heights are 36/44/52px with a 16px root assumption.
 - Existing four Studio components: primary and outline button, panel, and
   success status, plus their original review.
@@ -54,14 +55,14 @@ Component instances are visual examples only; they are not interactive UI.
 
 Live inspection confirmed the palette values, variable IDs and repaired
 input instance. Literal typography and density foundations are present; fluid typography,
-component bindings and the eight newer source palettes require further
-verification.
+component bindings require further verification. The eight newer palettes
+were added and all 176 new variables read back without discrepancies.
 
 ## Source-derived design handoff (code-side)
 
 The candidate now generates [a versioned Figma handoff contract](../metadata/figma/syntyr-handoff.v1.json)
 from the **actual Syntyr CSS source**, alongside fifteen source palette
-token files (including Paper, Graphite and Sage; the native Figma pilot above still has seven collections). Its foundation entries include the original CSS expression,
+token files (all fifteen palettes now represented in the native Figma pilot). Its foundation entries include the original CSS expression,
 a 16px-root pixel value **only for literal rem/px sizes**, and a
 `requires_browser_validation` flag for expressions such as `clamp()` and
 `var()`. Density-mode control heights are derived independently. Component
@@ -89,8 +90,8 @@ separate evidence.
 ## Remaining designer release gates
 
 1. Preserve the repaired invalid input width and qualify accurate focus-visible rings.
-2. Qualify fluid typography, newer palettes and component-level semantic bindings.
-3. Validate color and layout against browser screenshots at all seven themes,
+2. Qualify fluid typography, component-level semantic bindings.
+3. Validate color and layout against browser screenshots at all fifteen themes,
    both default and high contrast / disabled states.
 4. Add form label/error/description relationships, responsive tables and
    navigation variants; audit accessibility semantics during handoff.
@@ -150,3 +151,9 @@ modified; review changes manually and run browser accessibility checks before
 adopting them.
 
 Local development tooling and Code Connect candidates: see [Figma integration guide](../integrations/figma/README.md).
+
+### Optional motion and image-bento candidate review
+
+The editable pilot now includes [motion treatment variants](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=14-29), an [image card](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=14-41) and a [review frame](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=14-55). Five static button treatments use existing Studio color and radius variables; the featured card uses the original MIT gallery architecture artwork, an opaque caption and an existing outline button instance. Existing components and input instance 5:45 remain intact.
+
+These are editable source-candidate references, not a Figma library publication or a prototype of actual CSS animations. Gradient border is represented by an outline; browser motion, native busy state and responsive bento spanning are qualified in code. The optional motion and recipes stylesheets remain separate from core CSS.
