@@ -33,7 +33,7 @@ class NativeCSSComposition(unittest.TestCase):
         source = read("src/components/overlays.css")
         self.assertIn("inset-block-end: 1rem;", source)
         self.assertIn("inset-inline-end: 1rem;", source)
-        self.assertIn("position-try-fallbacks: flip-block, flip-inline;", source)
+        self.assertIn("position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;", source)
         self.assertNotIn("inset: auto 1rem 1rem auto;", source)
 
     def test_activity_timeline_markers_use_logical_properties(self):

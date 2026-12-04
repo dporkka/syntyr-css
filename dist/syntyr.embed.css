@@ -1253,7 +1253,7 @@
         margin: .5rem 0 0;
         position-anchor: auto;
         position-area: bottom;
-        position-try-fallbacks: flip-block, flip-inline;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
       }
     }
     /* Compact, scriptless action-panel presentation. Links/buttons retain Tab behavior.
@@ -1376,7 +1376,7 @@
     @supports (position-area: block-end) {
       &.syn-popover.syn-popover--anchored {
         position-area: block-end span-inline-end;
-        position-try-fallbacks: flip-block, flip-inline;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
         inset: auto;
         margin: .5rem 0;
         /* Base overlay max-width/max-height already bound physical axes. */
@@ -1389,10 +1389,8 @@
         inset: auto;
         position-area: block-end span-inline-start;
       }
-      /* Preserve the compact dropdown width even with logical anchor placement. */
-      &.syn-popover.syn-dropdown.syn-popover--anchored {
-        max-inline-size: min(22rem, calc(100vw - 2rem));
-      }
+      /* Keep the base or explicit width variant; anchor placement must not
+         override the compact/wide constraints. */
     }
     /* At browser zoom or in a short landscape viewport, neither side of
        the trigger may have room for a menu. Center the scrollable native

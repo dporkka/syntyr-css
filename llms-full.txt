@@ -5376,11 +5376,37 @@ When using a bundler instead, import from the package subpath
 URL by the CSS framework. The adapter rejects popover="manual" because
 manual popovers do not natively dismiss on Escape.
 
-The adapter sets and restores the trigger's `aria-haspopup`, `aria-controls`, and `aria-expanded` attributes. It enables `role="menu"`, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. While mounted, the adapter observes added and removed marked items and restores their previous attributes when they leave the menu. Repeated initialization returns the same disposer; dispose once when the host unmounts the menu, then initialize any replacement menu explicitly. Checkboxes, radio groups, nested submenus and searchable comboboxes are **not** provided; don't use their ARIA roles without implementing and testing their full behavior.
+The adapter sets and restores the trigger's `aria-haspopup`, `aria-controls`, and `aria-expanded` attributes. It enables `role="menu"`, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. While mounted, the adapter observes added and removed marked items and restores their previous attributes when they leave the menu. Repeated initialization returns the same disposer; dispose once when the host unmounts the menu, then initialize any replacement menu explicitly. Checkbox and radio menuitems and searchable combobox behavior are not provided by this adapter; use native form controls or the separate opt-in application control recipes.
+
+### Nested submenus (unreleased alpha.5)
+
+For a nested menu, place a named auto popover inside its parent menu and give its ordinary button invoker both `data-syn-menu-item` and `popovertarget`. Mount each menu explicitly using `enhanceMenu`; dispose children before their parent. The nested adapter handles logical forward/backward arrows (reversed for RTL), independent child arrow navigation, Escape to return to the parent invoker, and leaf action dismissal of the mounted hierarchy. Native pointer and keyboard button activation still work. Do not use manual popovers or unrelated external targets as submenus. Each submenu needs a unique ID and an accessible name; mount a single invoker per menu. Avoid deep or hover-only menus. A separate ordinary disclosure or navigation link remains available without popover support or enhancement. The [scriptless example](https://syntyr-css.pages.dev/examples/dropdowns.html) includes nested workspace actions and a native GET filter form. Host authorization, routing, and real account or workspace switching remain application-owned.
+
+```html
+<button type="button" popovertarget="workspace-menu">Workspace actions</button>
+<div id="workspace-menu" popover data-syn-menu role="group" aria-label="Workspace actions" class="syn-popover syn-dropdown">
+  <button type="button" data-syn-menu-item popovertarget="manage-menu" class="syn-dropdown__item">Manage</button>
+  <div id="manage-menu" popover data-syn-menu role="group" aria-label="Manage workspace" class="syn-popover syn-dropdown syn-popover--anchored">
+    <a href="/settings" data-syn-menu-item class="syn-dropdown__item">Settings</a>
+  </div>
+  <a href="/help" data-syn-menu-item class="syn-dropdown__item">Help</a>
+</div>
+<details><summary>Workspace links</summary><a href="/settings">Settings</a> <a href="/help">Help</a></details>
+```
+
+```js
+const disposeParent = enhanceMenu(document.getElementById('workspace-menu'));
+const disposeChild = enhanceMenu(document.getElementById('manage-menu'));
+// On unmount:
+disposeChild();
+disposeParent();
+```
+
+Browser keyboard and pointer tests are not a screen reader certification.
 
 ## Size, content and mobile overlay recipes (unreleased alpha.5)
 
-Use `syn-dropdown--compact` for short action labels, `syn-dropdown--wide` for richer workspace or account navigation, and `syn-dropdown--comfortable` for taller targets. Use `syn-dropdown--align-start` or `syn-dropdown--align-end` for logical corner placement and corresponding native anchor alignment where supported; short anchored panels retain the centered fallback. They preserve ordinary native Tab navigation. Inside an item, compose `syn-dropdown__icon`, `syn-dropdown__content`, `syn-dropdown__description` and `syn-dropdown__indicator`; keep text labels visible and mark purely decorative icons with `aria-hidden="true"`.
+Use `syn-dropdown--compact` for short action labels, `syn-dropdown--wide` for richer workspace or account navigation, and `syn-dropdown--comfortable` for taller targets. Use `syn-dropdown--align-start` or `syn-dropdown--align-end` for logical corner placement and corresponding native anchor alignment where supported; short anchored panels retain the centered fallback. Native anchor positioning tries block, inline and combined block/inline flips. Explicit wide and compact sizing survives anchoring; a short viewport uses a centered scrollable panel. They preserve ordinary native Tab navigation. Inside an item, compose `syn-dropdown__icon`, `syn-dropdown__content`, `syn-dropdown__description` and `syn-dropdown__indicator`; keep text labels visible and mark purely decorative icons with `aria-hidden="true"`.
 
 Load core and the optional `syntyr.native-recipes.css` for `<dialog class="syn-dialog syn-drawer">` (inline-end drawer) or `<dialog class="syn-dialog syn-bottom-sheet">` (bottom sheet). These are layout recipes, not a new modal controller. Use a named native dialog with a visible close action in a `<form method="dialog">`. Native `commandfor` / `command="show-modal"` can open the dialog where supported; always offer a working ordinary link or disclosure fallback. The host can alternatively use the native showModal API. Modal focus containment and Escape remain browser-owned. Safe-area padding and scrolling bound the panel. The layouts target horizontal writing modes; test RTL, short viewports and zoom. Do not use a drawer to replace the only access to essential navigation.
 

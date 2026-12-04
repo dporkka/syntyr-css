@@ -11,3 +11,10 @@ class DiscoveryCodeKeyboard(unittest.TestCase):
         gallery = json.loads((ROOT / "metadata/component-gallery.v1.json").read_text())
         sample = next(x for x in gallery["examples"] if x["id"] == "catalog-code-and-keyboard-input-title")
         self.assertIn('<pre tabindex="0">', sample["html"])
+
+    def test_generated_guide_scrollable_tables_are_keyboard_focusable(self):
+        import re
+        guide = (ROOT / "docs/dropdowns.html").read_text()
+        tables = re.findall(r"<table(?:\s[^>]*)?>", guide)
+        self.assertTrue(tables)
+        self.assertTrue(all('tabindex="0"' in t for t in tables), tables)

@@ -197,6 +197,9 @@ def render_guide(name: str, allowed: set[str]) -> str:
     # Preserve native pre/code semantics while making horizontal scrolling
     # keyboard reachable without a documentation runtime or ARIA role.
     article = article.replace("<pre><code", '<pre tabindex="0"><code')
+    # Generated Markdown tables use display:block and overflow-x:auto.
+    # Keep native table semantics while exposing the scroll surface to Tab.
+    article = article.replace("<table>", '<table tabindex="0">')
     toc = "\n".join(
         f'<a class="docs-article-toc-link docs-article-toc-{level}" href="#{escape(anchor)}">{escape(label)}</a>'
         for level, anchor, label in headings
