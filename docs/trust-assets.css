@@ -1,0 +1,11 @@
+.asset-shell { max-width: 76rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+.asset-shell section { margin-block: 2rem; }
+.asset-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 19rem),1fr)); gap: 1rem; }
+.asset-card { min-width: 0; padding: 1rem; border: 1px solid var(--syn-frame); border-radius: .75rem; }
+.asset-card h3 { margin-top: 0; }
+.asset-variant { display: grid; gap: .5rem; padding-block: .75rem; align-items: start; }
+.asset-variant img { max-width: 100%; height: auto; }
+.asset-variant label { display: grid; gap: .25rem; margin-block: .5rem; }
+.asset-variant textarea { width: 100%; box-sizing: border-box; font: .8rem monospace; }
+.asset-shell [hidden] { display: none !important; }
+#asset-search { max-width: 100%; }
