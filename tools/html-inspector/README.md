@@ -139,3 +139,23 @@ an existing candidate.
  Use the existing
 `python3 scripts/syntyr_check.py FILE` for canonical class, attribute,
 stylesheet and optional semantic validation.
+
+### Experimental native literal validation
+
+The validator probe is developer-only and deliberately not wired to the shipped
+CLI or MCP transport. Python remains authoritative for all public diagnostics,
+especially semantic checks and ambiguous source syntax. The Python oracle
+generates the original 100 example documents and edge/design/semantic cases,
+and the Go differential test asserts exact diagnostic objects or specifically
+enumerated deferrals. From the repository root:
+
+```sh
+oracle=$(mktemp)
+PYTHONHASHSEED=0 python3 -B benchmarks/native/validator_corpus.py > "$oracle"
+(cd tools/html-inspector && SYNTYR_PROBE_CORPUS="$oracle" go test -count=1 -race ./...)
+rm "$oracle"
+```
+
+This is a diagnostic parity gate, not a throughput threshold. Performance
+measurement is opt-in and requires a separate explicit output path via
+SYNTYR_PROBE_SUPPORTED. No new CSS or browser runtime dependencies.
