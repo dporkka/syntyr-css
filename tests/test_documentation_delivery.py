@@ -26,6 +26,8 @@ class DocumentationDeliveryTests(unittest.TestCase):
         guides = sorted(name for name in files if name.startswith('docs/') and name.endswith('.md'))
         self.assertGreater(len(guides), 30)
         directory = files['docs/reference.html'].decode()
+        from scripts.component_discovery import shortcut_pages
+        shortcut_targets = shortcut_pages(files)
         for guide in guides:
             html = guide.removesuffix('.md') + '.html'
             self.assertIn(html, files, guide)
@@ -38,13 +40,15 @@ class DocumentationDeliveryTests(unittest.TestCase):
             self.assertIn(f'href="{Path(html).name}"', directory)
             digest = hashlib.sha256(files[guide]).hexdigest()
             self.assertIn(f'content="{digest}"', page, html)
-            # Keep executable documentation code limited to the explicitly
-            # opted-in, first-party search shortcut; no inline executable JS.
-            from scripts.component_discovery import shortcut_pages
-            allowed = ['<script type="application/ld+json">']
-            if html in shortcut_pages(files):
-                allowed.append('<script src="/assets/search-shortcut.js" defer>')
-            self.assertCountEqual(re.findall(r'<script\b[^>]*>', page, re.I), allowed, html)
+            # Only the explicitly selected pages may use the reviewed local
+            # search shortcut. Require its exact tag; never permit arbitrary JS.
+            expected = ['<script type="application/ld+json">']
+            if html in shortcut_targets:
+                shortcut = '<script src="/assets/search-shortcut.js" defer></script>'
+                self.assertEqual(page.count(shortcut), 1, html)
+                page = page.replace(shortcut, "", 1)
+            self.assertEqual(re.findall(r'<script\b[^>]*>', page, re.I),
+                             expected, html)
 
     def test_release_readiness_summary_is_public_and_discoverable(self):
         files = source_files()
