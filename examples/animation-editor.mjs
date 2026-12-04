@@ -1,16 +1,37 @@
-import { presets, normalize, buildExport, layouts, defaultFrames, defaultPath, importSVG, generateGrid, saveComposition, loadComposition, buildLayerStack, loadLayerStack, gallery, getGalleryComposition, parsePolylinePaths, serializePolylinePaths, pathTimings } from './animation-editor-model.mjs';
+import { presets, searchPresets, normalize, buildExport, layouts, defaultFrames, defaultPath, importSVG, generateGrid, saveComposition, loadComposition, buildLayerStack, loadLayerStack, gallery, getGalleryComposition, parsePolylinePaths, serializePolylinePaths, pathTimings } from './animation-editor-model.mjs';
 import { copyText } from '../dist/syntyr.copy.mjs';
 
 const $ = id => document.getElementById(id);
 const form = $('settings');
 const select = form.elements.preset;
-for (const [kind,label] of [['css','CSS website animations'],['stroke','SVG stroke animations'],['circuit','Electronic circuit traces'],['grid','Minimalist grid traces']]) {
-  const group = document.createElement('optgroup');
-  group.label = label;
-  for (const {id} of presets.filter(p => p.kind === kind)) group.append(new Option(id.replaceAll('-', ' '), id));
-  select.append(group);
+const categories = [
+  ['Fades and slides',p=>p.kind==='css' && /^(fade|slide)-/.test(p.id)],
+  ['Page transitions',p=>p.id.startsWith('page-')],
+  ['Scroll and shadow hints',p=>p.id.startsWith('shadow-')],
+  ['Other CSS motion',p=>p.kind==='css' && !/^(fade|slide|page|shadow)-/.test(p.id)],
+  ['SVG stroke animations',p=>p.kind==='stroke'],
+  ['Electronic circuit traces',p=>p.kind==='circuit'],
+  ['Minimalist grid traces',p=>p.kind==='grid'],
+];
+function populatePresets(query='') {
+  const selected = select.value || 'fade-in';
+  const matches = searchPresets(query);
+  const visible = matches.some(p=>p.id===selected) || selected==='custom' ? matches : [...matches,...presets.filter(p=>p.id===selected)];
+  select.replaceChildren();
+  for (const [label,filter] of categories) {
+    const entries=visible.filter(filter);
+    if (!entries.length) continue;
+    const group=document.createElement('optgroup');
+    group.label=label;
+    for (const {id} of entries) group.append(new Option(id.replaceAll('-',' '),id));
+    select.append(group);
+  }
+  select.append(new Option('Custom keyframes','custom'));
+  select.value=selected;
+  $('preset-results').textContent=matches.length+' matching presets'+(query && !matches.some(p=>p.id===selected) && selected!=='custom'?' · current selection retained':'');
 }
-select.append(new Option('Custom keyframes','custom'));
+populatePresets();
+$('preset-search').addEventListener('input',()=>populatePresets($('preset-search').value));
 function findFrames(rules, name) {
   for (const rule of rules) {
     if (rule.type === CSSRule.KEYFRAMES_RULE && rule.name === name) return rule.cssText;
@@ -183,6 +204,8 @@ $('generate-grid').addEventListener('click',()=>{
   } catch (error) { $('generator-status').textContent = error.message; }
 });
 function restoreSettings(restored) {
+  $('preset-search').value='';
+  populatePresets();
   importGeneration++;
   for (const [name,value] of Object.entries(restored)) {
     const field = form.elements.namedItem(name);
@@ -232,7 +255,7 @@ $('svg-import').addEventListener('change',async()=>{
 });
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('input', event => {
-  if (['svg-import','layout','grid-pattern','grid-density','grid-seed','grid-spacing'].includes(event.target.id)) return;
+  if (['preset-search','svg-import','layout','grid-pattern','grid-density','grid-seed','grid-spacing'].includes(event.target.id)) return;
   if ([form.elements.path,form.elements.viewBox,select].includes(event.target)) importGeneration++;
   render();
 });

@@ -21,7 +21,24 @@ def main():
             page.goto(url)
             page.locator("#editor").wait_for(state="visible")
             page.locator("#suspend-offscreen").uncheck()
-            assert page.locator("select[name=preset] option").count() == 39
+            expected = page.evaluate("async () => (await import('./animation-editor-model.mjs')).presets.length + 1")
+            assert page.locator("select[name=preset] option").count() == expected
+            page.locator("#preset-search").fill("PCB")
+            assert "10 matching" in page.locator("#preset-results").inner_text()
+            page.locator("select[name=preset]").select_option("electron-comet")
+            page.locator("#layout").select_option("fanout")
+            assert page.locator("#preview path").count() == 8
+            assert "stroke-dasharray" in page.locator("#code").input_value()
+            page.locator("#preset-search").fill("page fade")
+            page.locator("select[name=preset]").select_option("page-fade-in")
+            assert page.locator("#preview [data-syn-animate]").evaluate("n=>getComputedStyle(n).animationName") == "syn-animate-page-fade-in"
+            page.emulate_media(reduced_motion="reduce")
+            page.wait_for_function("document.querySelector('#preview [data-syn-animate]') && getComputedStyle(document.querySelector('#preview [data-syn-animate]')).animationName === 'none'")
+            page.emulate_media(reduced_motion="no-preference")
+            page.locator("#preset-search").fill("")
+            page.reload()
+            page.locator("#editor").wait_for(state="visible")
+            page.locator("#suspend-offscreen").uncheck()
             assert page.locator("#code").input_value(), page.locator("#editor-error").inner_text()
             page.locator("select[name=preset]").select_option("grid-trace-flow")
             assert page.locator("input[name=strokeWidth]").input_value() == "2"
