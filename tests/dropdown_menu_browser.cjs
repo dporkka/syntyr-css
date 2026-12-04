@@ -154,6 +154,80 @@ async function run(engine, name, url) {
     assert.deepEqual(lifecycle, { enhanced: true, removedRestored: true, disposed: true },
       "dynamic SSR items and repeat initialization must preserve original semantics");
 
+    const nested = await browser.newPage({viewport:{width:640,height:600}});
+    try {
+      await nested.goto(url+"/examples/dropdowns.html");
+      await nested.evaluate(async()=>{
+        const {enhanceMenu}=await import("/integrations/dropdown/menu.mjs");
+        const parent=document.querySelector("#nested-parent"),child=document.querySelector("#nested-child");
+        const disposeParent=enhanceMenu(parent),disposeChild=enhanceMenu(child);
+        window.disposeNested=()=>{disposeChild();disposeParent();};
+      });
+      const parent=nested.locator("#nested-parent"),child=nested.locator("#nested-child"),opener=nested.locator("#nested-open");
+      const isOpen=l=>l.evaluate(el=>el.matches(":popover-open"));
+      for(const dir of ["ltr","rtl"]){
+        await nested.locator("html").evaluate((e,d)=>e.dir=d,dir);
+        await nested.locator("#nested-trigger").click();
+        await opener.focus();
+        await nested.keyboard.press(dir==="ltr"?"ArrowRight":"ArrowLeft");
+        assert.equal(await isOpen(child),true,"logical forward arrow opens child");
+        assert.equal(await isOpen(parent),true,"parent remains open");
+        await nested.waitForFunction(()=>document.activeElement.id==="nested-settings");
+        assert.equal(await opener.getAttribute("aria-haspopup"),"menu");
+        await nested.waitForFunction(()=>document.querySelector("#nested-open").getAttribute("aria-expanded")==="true");
+        assert.match(await child.ariaSnapshot(), /menu "Manage workspace"/);
+        assert.match(await child.ariaSnapshot(), /menuitem "Settings"/);
+
+        await nested.keyboard.press("ArrowDown");
+        assert.equal(await nested.evaluate(()=>document.activeElement.id),"nested-members","child owns arrow navigation");
+        await nested.keyboard.press(dir==="ltr"?"ArrowLeft":"ArrowRight");
+        assert.equal(await isOpen(child),false);
+        assert.equal(await isOpen(parent),true);
+        assert.equal(await nested.evaluate(()=>document.activeElement.id),"nested-open");
+        await opener.click();
+        assert.equal(await isOpen(child),true,"native pointer invoker opens child");
+        assert.equal(await isOpen(parent),true,"pointer opening keeps parent");
+        await nested.waitForFunction(()=>document.activeElement.id==="nested-settings");
+        await nested.keyboard.press("Escape");
+        assert.equal(await isOpen(child),false);
+        assert.equal(await isOpen(parent),true);
+        assert.equal(await nested.evaluate(()=>document.activeElement.id),"nested-open");
+        await opener.click();
+        await nested.locator("#nested-members").click();
+        assert.equal(await isOpen(child),false);
+        assert.equal(await isOpen(parent),false,"leaf closes entire menu hierarchy");
+      }
+      await nested.evaluate(()=>window.disposeNested());
+      assert.equal(await opener.getAttribute("role"),null);
+      assert.equal(await opener.getAttribute("aria-haspopup"),null);
+      assert.equal(await child.getAttribute("role"),"group");
+      assert.equal(await parent.getAttribute("role"),"group");
+      console.log(name+": nested submenu keyboard, pointer, RTL and teardown passed");
+    } finally { await nested.close(); }
+
+    const nativeNested=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:800}});
+    try{
+      await nativeNested.goto(url+"/examples/dropdowns.html");
+      await nativeNested.locator("#nested-trigger").click();
+      await nativeNested.locator("#nested-open").click();
+      assert.equal(await nativeNested.locator("#nested-child").evaluate(el=>el.matches(":popover-open")),true);
+      assert.equal(await nativeNested.locator("#nested-parent").evaluate(el=>el.matches(":popover-open")),true);
+      assert.equal(await nativeNested.locator("#nested-child").getAttribute("role"),"group");
+      await nativeNested.keyboard.press("Escape");
+      await nativeNested.keyboard.press("Escape");
+      await nativeNested.locator("#nested-fallback summary").click();
+      assert.equal(await nativeNested.locator("#nested-fallback nav a").count(),3);
+      assert.equal(await nativeNested.locator("#nested-fallback nav a").last().isVisible(),true);
+      await nativeNested.locator("#workspace-scope").selectOption("current");
+      await nativeNested.getByRole("checkbox",{name:"Available",exact:true}).last().check();
+      await nativeNested.getByRole("button",{name:"Apply example filters"}).click();
+      const submitted=new URL(nativeNested.url());
+      assert.equal(submitted.searchParams.get("scope"),"current");
+      assert.equal(submitted.searchParams.get("availability"),"available");
+      console.log(name+": no-JS nested popover, disclosure fallback and GET filter passed");
+    } finally {await nativeNested.close();}
+
+
     const native = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 360 } });
     try {
       for (const route of ["/index.html", "/docs/index.html"]) {
