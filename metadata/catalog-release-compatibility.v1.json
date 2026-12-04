@@ -5,6 +5,23 @@
   "method": "Conservative frozen alpha.4 stylesheet and CSS class-selector coverage; not visual or behavioral certification.",
   "examples": [
     {
+      "id": "catalog-selectable-cards-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-choice-card"
+      ]
+    },
+    {
+      "id": "catalog-split-actions-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-button--icon",
+        "syn-button-group"
+      ]
+    },
+    {
       "id": "catalog-button-styles-title",
       "published_css_covered": false,
       "missing_stylesheets": [],

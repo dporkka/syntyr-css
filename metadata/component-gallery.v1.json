@@ -659,6 +659,94 @@
   ],
   "examples": [
     {
+      "id": "catalog-selectable-cards-title",
+      "title": "Selectable cards",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "Native choice cards support exclusive and multiple selection. Disabled options are not interactive.",
+      "keywords": [
+        "card",
+        "radio",
+        "checkbox",
+        "selectable",
+        "plan",
+        "settings",
+        "choices"
+      ],
+      "category": "forms",
+      "use_cases": [
+        "forms-workflow",
+        "saas-dashboard"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-selectable-cards-title",
+      "playground_url": "docs/playground.html#component=catalog-selectable-cards-title",
+      "elements": [
+        "div",
+        "fieldset",
+        "form",
+        "input",
+        "label",
+        "legend",
+        "small",
+        "span",
+        "strong"
+      ],
+      "classes": [
+        "syn-choice-card",
+        "syn-fieldset",
+        "syn-grid",
+        "syn-input",
+        "syn-stack"
+      ],
+      "native_feature_requirements": [],
+      "html": "<form class=\"syn-stack\">\n  <fieldset class=\"syn-fieldset\">\n    <legend>Choose a plan</legend>\n    <div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"starter\" checked><span><strong>Starter</strong><small>For small teams</small></span></label>\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"growth\"><span><strong>Growth</strong><small>For larger teams</small></span></label>\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"enterprise\" disabled><span><strong>Enterprise</strong><small>Not available</small></span></label>\n    </div>\n  </fieldset>\n  <fieldset class=\"syn-fieldset\">\n    <legend>Optional features</legend>\n    <div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"checkbox\" name=\"catalog-features\" value=\"reports\"><span><strong>Reports</strong><small>Weekly summaries</small></span></label>\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"checkbox\" name=\"catalog-features\" value=\"alerts\"><span><strong>Alerts</strong><small>Activity updates</small></span></label>\n    </div>\n  </fieldset>\n</form>"
+    },
+    {
+      "id": "catalog-split-actions-title",
+      "title": "Split actions",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "A primary action and separate native popover trigger. The browser owns disclosure; application code owns the export actions.",
+      "keywords": [
+        "button",
+        "split",
+        "actions",
+        "popover",
+        "dropdown",
+        "export",
+        "disclosure"
+      ],
+      "category": "interactive",
+      "use_cases": [
+        "forms-workflow",
+        "saas-dashboard"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-split-actions-title",
+      "playground_url": "docs/playground.html#component=catalog-split-actions-title",
+      "elements": [
+        "button",
+        "div",
+        "span"
+      ],
+      "classes": [
+        "syn-button",
+        "syn-button--ghost",
+        "syn-button--icon",
+        "syn-button--primary",
+        "syn-button-group",
+        "syn-popover",
+        "syn-stack"
+      ],
+      "native_feature_requirements": [
+        "popover"
+      ],
+      "html": "<div class=\"syn-button-group\" role=\"group\" aria-label=\"Export actions\">\n  <button class=\"syn-button syn-button--primary\" type=\"button\">Export CSV</button>\n  <button class=\"syn-button syn-button--icon\" type=\"button\" popovertarget=\"catalog-split-options\" aria-label=\"More export options\"><span aria-hidden=\"true\">▾</span></button>\n  <div id=\"catalog-split-options\" popover class=\"syn-popover\">\n    <div class=\"syn-stack\">\n      <button class=\"syn-button\" type=\"button\">Export JSON</button>\n      <button class=\"syn-button\" type=\"button\">Export PDF</button>\n      <button class=\"syn-button syn-button--ghost\" type=\"button\" popovertarget=\"catalog-split-options\" popovertargetaction=\"hide\">Close options</button>\n    </div>\n  </div>\n</div>"
+    },
+    {
       "id": "catalog-button-styles-title",
       "title": "Button styles",
       "module": "syntyr.core.css",

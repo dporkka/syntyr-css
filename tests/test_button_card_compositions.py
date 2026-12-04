@@ -28,3 +28,19 @@ class ButtonCardCompositions(unittest.TestCase):
                 self.assertIn(f'"id": "{ident}"', playground)
                 self.assertNotIn("<script", example["html"])
                 self.assertNotIn('role="button"', example["html"])
+
+    def test_functional_patterns_are_native_and_discoverable(self):
+        examples = {x["id"]: x for x in json.loads(
+            (ROOT / "metadata/component-gallery.v1.json").read_text()
+        )["examples"]}
+        choices = examples["catalog-selectable-cards-title"]["html"]
+        self.assertIn('class="syn-choice-card"', choices)
+        self.assertIn('type="radio"', choices)
+        self.assertIn('type="checkbox"', choices)
+        self.assertIn('<legend>', choices)
+        self.assertIn('disabled', choices)
+        split = examples["catalog-split-actions-title"]["html"]
+        self.assertIn('popovertarget="catalog-split-options"', split)
+        self.assertIn('id="catalog-split-options" popover', split)
+        self.assertNotIn('role="menu"', split)
+        self.assertNotIn('<script', choices + split)
