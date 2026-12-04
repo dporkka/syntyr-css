@@ -60,6 +60,8 @@ FILES = (
     "examples/glyph-editor.mjs",
     "examples/glyph-editor-model.mjs",
     "examples/glyph-visual-model.mjs",
+    "examples/glyph-layer-model.mjs",
+    "examples/glyph-layer-editor.mjs",
     "scripts/glyph.mjs",
     "examples/glyph-presets.json",
     "examples/ascii.html",

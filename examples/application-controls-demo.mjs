@@ -1,4 +1,4 @@
-import {enhanceCombobox,enhanceMultiselect,enhanceTabs,enhanceTooltip,enhancePassword,enhanceNumber,enhanceTagInput,enhanceTreeview,enhanceCalendar,enhanceDualRange,enhanceRating,createToastRegion} from '../integrations/headless/controls.mjs';
+import {enhanceCombobox,enhanceMultiselect,enhanceTabs,enhanceTooltip,enhancePassword,enhanceNumber,enhanceTagInput,enhanceTreeview,enhanceCalendar,enhanceDualRange,enhanceRating,enhanceFileQueue,enhanceInlineEdit,enhanceBulkSelection,createToastRegion} from '../integrations/headless/controls.mjs';
 const get=id=>document.getElementById(id);
 enhanceCombobox(get('city'));
 enhanceMultiselect(get('categories'));
@@ -11,6 +11,9 @@ enhanceTreeview(get('resource-tree'));
 enhanceCalendar(get('sample-calendar'));
 enhanceDualRange(get('budget-range'));
 enhanceRating(get('review-rating'));
+enhanceFileQueue(get('demo-attachments'));
+enhanceInlineEdit(get('demo-inline-edit'));
+enhanceBulkSelection(get('demo-bulk'));
 const region=createToastRegion(get('notifications'));
 get('notify').hidden=false;
 get('notify').addEventListener('click',()=>region.notify('Example notification'));

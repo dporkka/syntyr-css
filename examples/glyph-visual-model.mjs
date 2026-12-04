@@ -86,7 +86,15 @@ export function buildBrailleGIF(input){
  const {frames,duration}=normalizeGlyph(input);
  const grids=frames.map(field),h=grids[0].length,w=grids[0][0].length;
  if(grids.some(p=>p.length!==h||p[0].length!==w))throw new TypeError('GIF requires matching rectangular Braille frames');
- const scale=4,width=w*scale,height=h*scale,bytes=[];
+ const scale=4;
+ const rasters=grids.map(grid=>Array.from({length:h*scale},(_,y)=>Array.from({length:w*scale},(_,x)=>grid[Math.floor(y/scale)][Math.floor(x/scale)]&&y%scale<2&&x%scale<2?1:0)));
+ return buildRasterGIF(rasters,duration);
+}
+export function buildRasterGIF(grids,duration){
+ if(!Array.isArray(grids)||![4,8].includes(grids.length)||!Number.isInteger(duration)||duration<grids.length*500||duration>5000)throw new TypeError('Invalid raster frame count or duration');
+ const height=grids[0]?.length,width=grids[0]?.[0]?.length;
+ if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width>256||height>128||grids.some(g=>!Array.isArray(g)||g.length!==height||g.some(row=>!Array.isArray(row)||row.length!==width||row.some(v=>v!==0&&v!==1))))throw new TypeError('Invalid binary raster dimensions or pixels');
+ const frames=grids,bytes=[];
  const word=n=>bytes.push(n&255,(n>>>8)&255);
  bytes.push(...[... 'GIF89a'].map(c=>c.charCodeAt(0)));word(width);word(height);
  bytes.push(0x80,0,0,255,255,255,0,0,0);
@@ -98,7 +106,7 @@ export function buildBrailleGIF(input){
   let bits=0,used=0;const packed=[];
   const code=n=>{bits|=n<<used;used+=3;while(used>=8){packed.push(bits&255);bits>>>=8;used-=8;}};
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-   code(4);code(grid[Math.floor(y/scale)][Math.floor(x/scale)]&&y%scale<2&&x%scale<2?1:0);
+   code(4);code(grid[y][x]);
   }
   code(5);if(used)packed.push(bits&255);
   for(let i=0;i<packed.length;i+=255){const block=packed.slice(i,i+255);bytes.push(block.length,...block);}

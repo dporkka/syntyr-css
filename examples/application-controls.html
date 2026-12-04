@@ -27,6 +27,14 @@
 <fieldset id="review-rating"><legend>Experience rating</legend><div class="syn-inline"><label><input class="syn-input" type="radio" name="rating" value="1"> 1</label><label><input class="syn-input" type="radio" name="rating" value="2"> 2</label><label><input class="syn-input" type="radio" name="rating" value="3" checked> 3</label><label><input class="syn-input" type="radio" name="rating" value="4"> 4</label><label><input class="syn-input" type="radio" name="rating" value="5"> 5</label></div></fieldset>
 <button type="reset" class="syn-button">Reset</button><button type="submit" class="syn-button">Submit example</button>
 </form>
+<section class="syn-form" aria-labelledby="editing-heading">
+<h2 id="editing-heading">Attachment and record controls</h2>
+<label class="syn-label" for="demo-attachments">Example attachments (.txt)</label>
+<input class="syn-input" type="file" id="demo-attachments" name="attachments" accept=".txt" multiple>
+<p class="syn-caption">Local selection only. No file is uploaded by this demo.</p>
+<label class="syn-label" for="demo-inline-edit">Record name</label><input class="syn-input" id="demo-inline-edit" name="record_name" value="Example record" required>
+<fieldset id="demo-bulk"><legend>Available records</legend><label><input class="syn-input" type="checkbox" name="records" value="one"> Record one</label><label><input class="syn-input" type="checkbox" name="records" value="two"> Record two</label><label><input class="syn-input" type="checkbox" name="records" value="three" disabled> Unavailable record</label></fieldset>
+</section>
 <div id="demo-tabs">
 <nav class="syn-nav-tabs" aria-label="Example sections"><ul><li><a id="overview-tab" href="#overview-panel">Overview</a></li><li><a id="details-tab" href="#details-panel">Details</a></li></ul></nav>
 <section id="overview-panel" aria-labelledby="overview-tab"><h2>Overview content</h2></section>
