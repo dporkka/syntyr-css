@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Source candidate only (alpha.5); not available in published alpha.4. Load core, symbols, then ASCII effects. For an npm package built from this candidate:">
-  <meta name="syntyr-source-sha256" content="e8268039b1f36cdeff13cbe250d77e6d94e459ee4ed54a769765994c412c7f06">
+  <meta name="syntyr-source-sha256" content="73d9e87797b5f9316e03589b890b543791984a2d9e1f7c8ddba5a0d5502cfca3">
   <meta name="theme-color" content="#f5f7fb">
   <title>ASCII effects (optional) — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/ascii-effects">
@@ -111,7 +111,7 @@
 <p>Keep meaningful text visible outside decorative art. Avoid focusable children inside hidden art. Keep scrollable meaningful code outside these decorative patterns; never replace actual progress, errors or status with a character image. Quiet intensity turns off the phosphor glow via the existing token; omit decorative motion classes for quiet application surfaces. Do not stack multiple motion or masking modifiers; each owns a single CSS property.</p>
 <p>For new designs, compose existing <code>syn-ascii</code>, geometric frames, theme tokens and semantic HTML before adding a modifier. This module adds only treatments not supplied by the existing alignment and panel utilities. Procedural animation, real text scrambling and media conversion are deferred to optional tooling.</p>
 <h2 id="lightweight-glyph-sequences">Lightweight glyph sequences</h2>
-<p>The <a href="../examples/ascii.html#glyph-animations">glyph gallery</a> includes six Braille, six ASCII and six Unicode sequences (open a preview to play or close and reopen to replay): orbits, sweeps, waves, density and terminal activity. The reusable primitive displays literal DOM frames with a single stepped CSS transform. It introduces no runtime, external fonts, images, or pseudo-element text.</p>
+<p>The <a href="../examples/ascii.html#glyph-animations">glyph gallery</a> includes 18 Braille, 18 ASCII and 18 Unicode sequences (open a preview to play or close and reopen to replay): orbits, sweeps, waves, density and terminal activity. The reusable primitive displays literal DOM frames with a single stepped CSS transform. It introduces no runtime, external fonts, images, or pseudo-element text.</p>
 <pre tabindex="0"><code class="language-html">&lt;span class=&quot;syn-glyph-cycle&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot; data-syn-glyph-frames=&quot;4&quot;&gt;
   &lt;span class=&quot;syn-glyph-cycle__strip&quot;&gt;
     &lt;span class=&quot;syn-glyph-cycle__frame&quot;&gt;|&lt;/span&gt;
@@ -123,6 +123,7 @@
 </code></pre>
 <p>Supply exactly four or eight short, single-line frames, with a visible first frame. Set <code>data-syn-glyph-frames</code> to the matching count; unsupported counts do not animate. The optional <code>--syn-glyph-duration</code> token is clamped to 2–5 seconds (four frames) or 4–5 seconds (eight frames). The animation changes at most twice per second, runs once and returns to the first frame. The first frame is also the static fallback for reduced motion, increased contrast, forced colors and print. Use plain ASCII when glyph coverage is uncertain; Braille patterns are visual decoration, not Braille-language content.</p>
 <p>Use only with <code>aria-hidden=&quot;true&quot;</code> on the entire noninteractive glyph strip. Actual loading state, status text, progress and completion must be supplied by the application separately. Do not replay automatically, flash high-contrast colors, or use these sequences as the only status indicator. The optional ASCII bundle contains all styles; core remains unchanged.</p>
+<p>The <a href="../examples/animation-editor.html#glyph-editor">glyph animation editor</a> searches all 54 presets by family, edits literal frame text and duration, inspects individual frames, and exports standalone HTML/CSS, Syntyr markup, JSX or versioned composition JSON. Twelve status recipes pair a decorative glyph with real, visible status text; the application owns when to announce, update or remove the status. The editor requires JavaScript but exports do not. The CSS export is the existing optional ASCII stylesheet; no new consumer module is required.</p>
 <h2 id="optional-build-time-ascii-cli">Optional build-time ASCII CLI</h2>
 <p>From a checkout of this source candidate, with Node.js 22 or later, run the dependency-free CLI. It reuses the playground's deterministic renderer and export logic. It is a source-checkout tool, not part of the published npm CSS package or browser runtime.</p>
 <pre tabindex="0"><code class="language-sh">node scripts/ascii.mjs --help
