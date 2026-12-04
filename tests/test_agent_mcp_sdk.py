@@ -21,8 +21,36 @@ class AgentMcpSdkTests(unittest.TestCase):
                 self.assertGreaterEqual(names, {
                     "search_components", "get_component", "lookup_api",
                     "get_theme_tokens", "validate_markup", "get_interaction_contracts",
-                    "get_interaction_recipes",
+                    "get_interaction_recipes", "search_registry", "resolve_registry", "search_assets", "get_go_export",
                 })
+                from scripts.export_go import describe
+                for target in ("stdlib", "templ"):
+                    export = await client.call_tool("get_go_export", {
+                        "target": target, "release": "0.3.0-alpha.5",
+                    })
+                    self.assertFalse(export.is_error)
+                    self.assertEqual(export.structured_content, describe(target, "0.3.0-alpha.5"))
+                denied_export = await client.call_tool("get_go_export", {"target": "templ"})
+                self.assertTrue(denied_export.is_error)
+                assets = await client.call_tool("search_assets", {
+                    "kind": "icon", "query": "search", "release": "0.3.0-alpha.5",
+                })
+                self.assertFalse(assets.is_error)
+                self.assertIn("search", [i["id"] for i in assets.structured_content["items"]])
+                registry = await client.call_tool("search_registry", {
+                    "query": "activity", "release": "0.3.0-alpha.5",
+                })
+                self.assertFalse(registry.is_error)
+                self.assertEqual(registry.structured_content["license"], "MIT")
+                resolved = await client.call_tool("resolve_registry", {
+                    "name": "react-primitives", "release": "0.3.0-alpha.5", "host": "react",
+                })
+                self.assertFalse(resolved.is_error)
+                self.assertEqual(resolved.structured_content["order"], ["core", "react-primitives"])
+                denied = await client.call_tool("resolve_registry", {
+                    "name": "react-primitives", "release": "0.3.0-alpha.5",
+                })
+                self.assertTrue(denied.is_error)
                 contracts = await client.call_tool("get_interaction_contracts", {
                     "name": "dialog", "release": "0.3.0-alpha.5",
                 })

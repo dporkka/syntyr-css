@@ -134,7 +134,7 @@ export function createSyntyrHomepageGlobal(
       text('description', 'Meta description', 500),
       { name: 'theme', type: 'select', label: 'Syntyr theme', required: true,
         defaultValue: 'studio',
-        options: ['studio', 'grid', 'noir', 'industrial', 'terminal', 'corporate', 'minimal'] },
+        options: ['studio', 'grid', 'noir', 'industrial', 'terminal', 'corporate', 'minimal', 'paper', 'graphite', 'sage', 'carbon', 'midnight', 'dim', 'obsidian', 'amethyst'] },
       syntyrPageSections,
     ],
   };

@@ -118,6 +118,18 @@ class SyntyrCatalog:
                 return file
         return None
 
+    def search_assets(self, kind: str, query: str = "", release: str = PUBLISHED, offset: int = 0):
+        from .assets import search
+        return search(self.root, kind, query, release, offset)
+
+    def search_registry(self, query: str = "", release: str = PUBLISHED, offset: int = 0):
+        from .registry import search
+        return search(self.root, query, release, offset)
+
+    def resolve_registry(self, name: str, release: str = PUBLISHED, host: str = "html"):
+        from .registry import resolve
+        return resolve(self.root, name, release, host)
+
     def search_components(self, query: str = "", release: str = PUBLISHED):
         info = self._catalog(release)
         base = self._release(release)
@@ -140,6 +152,16 @@ class SyntyrCatalog:
             })
         return {**base, "components": matches[:MAX_RESULTS],
                 "note": "Curated examples only, not a complete class inventory."}
+
+    def get_go_export(self, target: str, release: str = PUBLISHED):
+        """Inspect the public Go archive manifest without writing or exporting files."""
+        from scripts.export_go import describe, GoExportError
+        if self.root.resolve() != ROOT.resolve():
+            raise CatalogError("Go export discovery requires the canonical public source checkout")
+        try:
+            return describe(target, release)
+        except GoExportError as error:
+            raise CatalogError(str(error)) from None
 
     def get_component(self, name: str, release: str = PUBLISHED):
         base = self._release(release)
