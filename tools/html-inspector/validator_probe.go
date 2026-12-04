@@ -168,15 +168,16 @@ func (p *probe) validateOptions(source string, design, semantic bool) ([]map[str
 			}
 			a[v.Key] = v.Val
 		}
-		if !ordinaryAttributes(rawCopy, len(tok.Attr)) {
+		bare, ordinary := ordinaryAttributes(rawCopy, len(tok.Attr))
+		if !ordinary {
 			var ok bool
-			a, ok = duplicateLiteralAttributes(rawCopy, len(tok.Attr))
+			a, bare, ok = duplicateLiteralAttributes(rawCopy, len(tok.Attr))
 			if !ok {
 				return nil, errDeferred
 			}
 		}
 		if semantic {
-			sem.open(tag, a, l, c, probeContains([]string{"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}, tag))
+			sem.open(tag, a, bare, l, c, probeContains([]string{"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}, tag))
 		}
 		if tag == "html" {
 			complete = true
@@ -286,7 +287,7 @@ func (p *probe) validateOptions(source string, design, semantic bool) ([]map[str
 		}
 		for _, k := range p.keys {
 			allowed := p.attrs[k]
-			if v, ok := a[k]; ok && !dynamicProbe(v) && len(allowed) > 0 && !probeContains(allowed, v) {
+			if v, ok := a[k]; ok && !bare[k] && !dynamicProbe(v) && len(allowed) > 0 && !probeContains(allowed, v) {
 				add(l, c, "invalid-attribute-value", fmt.Sprintf("Invalid %s='%s'; expected one of: %s.", k, v, strings.Join(allowed, ", ")), map[string]any{"attribute": k, "allowed_values": append([]string{}, allowed...)})
 			}
 		}
