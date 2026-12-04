@@ -7,6 +7,7 @@ premium source. The host installs its own pinned dependencies.
 from __future__ import annotations
 import argparse
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -94,19 +95,16 @@ def read_source(relative: str) -> bytes:
     return path.read_bytes()
 
 
-def export_starter(host: str, output: Path) -> Path:
+def build_archive(host: str, reader=read_source) -> bytes:
     if host not in HOSTS:
         raise ValueError("Unknown native SSR framework")
-    output = Path(output)
-    if output.exists() or output.is_symlink():
-        raise FileExistsError(output)
     spec = HOSTS[host]
     files = {
-        f"fixture/{name}": read_source(f"examples/ssr-fixtures/{host}/{name}")
+        f"fixture/{name}": reader(f"examples/ssr-fixtures/{host}/{name}")
         for name in spec["fixture"]
     }
     for name in (*COMMON, *spec["source"]):
-        files[f"source/{name}"] = read_source(name)
+        files[f"source/{name}"] = reader(name)
     files["README.md"] = (
         f"# Syntyr {host} native SSR starter (source candidate)\n\n"
         "Extract into a new directory. Follow fixture/README.md to install locked host dependencies.\n"
@@ -119,16 +117,28 @@ def export_starter(host: str, output: Path) -> Path:
     manifest = {"schema":1, "framework":host, "qualification":"source-candidate",
                 "files":{name:hashlib.sha256(data).hexdigest() for name,data in sorted(files.items())}}
     files["manifest.json"] = (json.dumps(manifest,sort_keys=True,indent=2)+"\n").encode()
-    # Stored entries avoid compressor-version variation. Atomic no-overwrite
-    # hard-link publication ensures a failed build cannot replace a user file.
+    # Stored entries avoid compressor-version variation.
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer,"w",compression=zipfile.ZIP_STORED) as archive:
+        for name,data in sorted(files.items()):
+            entry=zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0))
+            entry.create_system=3
+            entry.external_attr=(stat.S_IFREG|0o644)<<16
+            archive.writestr(entry,data)
+    return buffer.getvalue()
+
+
+def export_starter(host: str, output: Path) -> Path:
+    if host not in HOSTS:
+        raise ValueError("Unknown native SSR framework")
+    output=Path(output)
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(output)
+    data=build_archive(host)
+    # Atomic no-overwrite hard-link publication.
     with tempfile.TemporaryDirectory(prefix=".syntyr-ssr-",dir=output.parent) as temporary:
         staged=Path(temporary)/"starter.zip"
-        with zipfile.ZipFile(staged,"w",compression=zipfile.ZIP_STORED) as archive:
-            for name,data in sorted(files.items()):
-                entry=zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0))
-                entry.create_system=3
-                entry.external_attr=(stat.S_IFREG|0o644)<<16
-                archive.writestr(entry,data)
+        staged.write_bytes(data)
         os.link(staged,output)
     return output
 
