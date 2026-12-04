@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Integrate Syntyr CSS with server-rendered HTML, HTMX, LiveView, Livewire, and frontend frameworks without requiring client-side JavaScript.">
-  <meta name="syntyr-source-sha256" content="c077e3ae748c8c9f10eeea782ebaf28617ebf6ba3fa3e1e2bbe6bc219523ccd7">
+  <meta name="syntyr-source-sha256" content="8cb8ef9a5b9eb806fc88d08efbef516577899e10639f03127c612b4d2235db53">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr CSS integration guide: server-rendered HTML and frontend stacks — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/framework-integrations">
@@ -612,7 +612,22 @@ covers four native tests (16 assertions), tokenless HTTP update rejection
 status rendering. The fixture has its own Composer lock and adds no core
 runtime. This is version-specific evidence, not independent review or a full
 production or accessibility certification.</p>
-<p>Phoenix, Rails and Django native runtime qualification remains outstanding.
+<p>The optional <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/django">Django native acceptance fixture</a>
+uses pinned Django 5.2.20 and exact canonical templates and CSS. Five native
+tests verify filtered rendering, escaped hostile input, bounded queries,
+disabled controls and GET-only/CSRF boundaries. Actual Chromium and Firefox
+browser checks verify no-JavaScript search, reset, escaped input, table
+and status semantics, and successful CSS loading. This is focused,
+version-specific evidence, not independent or full accessibility review.</p>
+<p>The optional <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/phoenix">Phoenix / LiveView native acceptance fixture</a>
+uses Elixir 1.19.7, OTP 28, Phoenix 1.8.17 and LiveView 1.2.15. Three native
+ExUnit tests and actual Chromium, Firefox and WebKit browser checks exercise
+the canonical HEEx template and field, real connected LiveView validation
+and submission, escaped status and accessible errors, plus tokenless HTTP
+POST rejection (403) on a synthetic route. Hex audit reported no retired
+or advisory packages in its locked inventory. The local browser and
+runtime are optional and host-owned.</p>
+<p>Rails native runtime qualification remains outstanding.
 Static source and registry tests, simulated CSS states, and native framework
 tests are distinct evidence. Run actual host-specific compilation, rendering,
 hostile-input, lifecycle, authorization, CSRF and accessibility tests before
