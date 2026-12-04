@@ -62,3 +62,16 @@ class AssetDiscoveryTests(unittest.TestCase):
         self.assertTrue(all('frames' not in i for i in result['items']))
         with self.assertRaises(CatalogError):
             self.catalog.search_assets('animation','braille orbit',PUBLISHED)
+
+    def test_bounded_glyph_generation_and_export(self):
+        import shutil
+        if not shutil.which('node'):
+            self.skipTest('Optional local glyph generator requires Node')
+        opts=dict(family='ascii',pattern='gradient',columns=8,rows=3,count=4,seed=42)
+        out=self.catalog.generate_glyph(CANDIDATE,'json',**opts)
+        self.assertEqual(out,self.catalog.generate_glyph(CANDIDATE,'json',**opts))
+        self.assertEqual(len(out['composition']['frames']),4)
+        self.assertEqual(out['license'],'MIT')
+        self.assertIn('syn-glyph-cycle',self.catalog.generate_glyph(CANDIDATE,'html',**opts)['content'])
+        for release,fmt,overrides in [(PUBLISHED,'json',{}),(CANDIDATE,'../../private',{}),(CANDIDATE,'html',{'columns':10000}),(CANDIDATE,'gif',{}),(CANDIDATE,'json',{'seed':-1})]:
+            with self.assertRaises(CatalogError):self.catalog.generate_glyph(release,fmt,**(opts|overrides))

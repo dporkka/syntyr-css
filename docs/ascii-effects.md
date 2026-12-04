@@ -65,11 +65,15 @@ The [glyph animation editor](../examples/animation-editor.html#glyph-editor) sea
 
 ### Procedural glyph fields
 
-The editor generates waves, ripples, scanners, network traces, equalizers, starfields, plasma, matrix rain, particles, circuits, terrain and orbital fields in Braille, ASCII or Unicode. Choose 4–12 columns, 2–4 rows, four or eight frames and a 32-bit integer seed. Braille generation samples an actual 2×4 dot lattice per cell. Separate multiline frames with a blank line in the editor; one-line presets remain compatible. Generated frames are decorative illustrations, not measured signals. All patterns export literal text, and no generator ships in consumer CSS.
+The editor generates waves, ripples, scanners, network traces, equalizers, starfields, plasma, matrix rain, particles, circuits, terrain, orbital fields, gradients, noise and fractals in Braille, ASCII or Unicode. Choose 4–12 columns, 2–4 rows, four or eight frames and a 32-bit integer seed. Braille generation samples an actual 2×4 dot lattice per cell. Separate multiline frames with a blank line in the editor; one-line presets remain compatible. Generated frames are decorative illustrations, not measured signals. All patterns export literal text, and no generator ships in consumer CSS.
 
 ### Visual Braille editing
 
 Select a frame and cell, then toggle its eight dots by pointer or keyboard; erase or fill the cell with dedicated controls. Duplicate, insert blank, delete or reorder draft frames. One to eight draft frames are allowed while editing; only four or eight valid frames can export. Transform rectangular Braille fields with pixel-level mirroring, inversion, shifting or 90-degree rotation (only if the result fits whole Braille cells). Combine matching generated fields by bitwise dot union; this is a flattened composition, not independent runtime layers. Static SVG sprite sheets use local monospace text, so glyph coverage depends on the viewer. The TSX export includes a React CSSProperties type assertion for CSS custom properties.
+
+### Full-field drawing and independent layers
+
+The full-field Braille editor supports drag drawing and erasing, keyboard arrow navigation and Space toggles. Undo/redo retains up to 50 history entries; a drag is one entry. Save up to four independent decorative layers with their own frames, duration and nonnegative column/row offsets. Version 2 JSON retains the original layers; standalone HTML exports independent literal CSS strips, with no runtime JavaScript. Version 1 single-sequence exports remain unchanged. Loading a saved layer into a draft does not mutate the saved layer until explicitly replaced. Use normal application text for status.
 
 ### Optional glyph animation CLI
 
@@ -80,7 +84,7 @@ node scripts/glyph.mjs --family braille --pattern orbit --seed 42 --format json
 node scripts/glyph.mjs --family ascii --pattern rain --count 4 --format embed
 ```
 
-Formats: json, html, embed, css, jsx, tsx, svg (one-shot animation), sheet (static SVG) and gif (binary Braille raster). Use `--format gif > animation.gif` for a matching rectangular Braille field. GIF plays once and rests on the first frame but cannot respect reduced motion; prefer CSS or SVG with static alternatives for web use. SVG uses local monospace fonts and includes reduced-motion/contrast/print fallbacks. SVG/GIF are decorative assets; application status semantics belong outside them. Optional flags: columns, rows, count, seed, duration and label. Output goes to stdout; the generator is local and needs no network. MCP candidate animation search exposes the 54 original public glyph presets without embedding frame payloads or accessing private assets.
+Formats: json, html, embed, css, jsx, tsx, svg (one-shot animation), sheet (static SVG) and gif (binary Braille raster). Use `--format gif > animation.gif` for a matching rectangular Braille field. Browser GIF exports also rasterize ASCII and Unicode using the local monospace font (glyph coverage varies). GIF plays once and rests on the first frame but cannot respect reduced motion; prefer CSS or SVG with static alternatives for web use. SVG uses local monospace fonts and includes reduced-motion/contrast/print fallbacks. SVG/GIF are decorative assets; application status semantics belong outside them. Optional flags: columns, rows, count, seed, duration and label. Output goes to stdout; the generator is local and needs no network. The bounded local MCP generate_glyph tool requires an explicit alpha.5 candidate, optional Node, and fixed family/pattern/dimension/seed arguments. It returns JSON, HTML, SVG, sheet or TSX only (no writes or binary output). MCP candidate animation search exposes the 54 original public glyph presets without embedding frame payloads or accessing private assets.
 
 ## Optional build-time ASCII CLI
 
