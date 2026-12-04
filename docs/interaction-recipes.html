@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Version: unreleased alpha.5 source candidate (0.3.0-alpha.5). The currently published immutable alpha.4 release does not contain every candidate adapter…">
-  <meta name="syntyr-source-sha256" content="e250a02dd8dda5090ddf409e2a31510f1127110389a2550cb4ffe3b1276eaaee">
+  <meta name="syntyr-source-sha256" content="0bb6beee559ccfc486b0e16dd8a99a67512824dac703b60abd27d60aa2d2ecae">
   <meta name="theme-color" content="#f5f7fb">
   <title>Interaction recipes: native first, headless when necessary — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/interaction-recipes">
@@ -112,9 +112,15 @@ The canonical data is <a href="../metadata/interaction-recipes.json">interaction
 </tr>
 <tr>
 <td><a href="#optional-local-application-controllers">Optional local application controllers</a></td>
-<td>Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback.</td>
+<td>Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags.</td>
 <td>Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence.</td>
 <td><a href="https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs">test source</a></td>
+</tr>
+<tr>
+<td><a href="#optional-native-command-navigation">Optional native command navigation</a></td>
+<td>Filter a fixed navigation list in a modal dialog.</td>
+<td>Browser owns native dialog and links; copy-owned script handles search and keyboard focus.</td>
+<td><a href="https://github.com/dporkka/syntyr-css/blob/main/tests/command_launcher_browser.cjs">test source</a></td>
 </tr>
 </tbody>
 </table>
@@ -209,6 +215,15 @@ The canonical data is <a href="../metadata/interaction-recipes.json">interaction
 <li><strong>Fallback:</strong> Native select and multiple select, visible content and descriptions, masked password and number input.</li>
 <li><strong>Regression source:</strong> <a href="https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs">tests/application_controls_browser.cjs</a>.</li>
 </ul>
+<h3 id="optional-native-command-navigation">Optional native command navigation</h3>
+<ul>
+<li><strong>Type:</strong> optional — <strong>behavior:</strong> Browser owns native dialog and links; copy-owned script handles search and keyboard focus..</li>
+<li><strong>Source:</strong> <a href="../examples/command-launcher.html">examples/command-launcher.html</a>; <a href="headless-interactions.html">guide</a>.</li>
+<li><strong>CSS:</strong> <code>dist/syntyr.core.css + dist/syntyr.recipes.css</code>.</li>
+<li><strong>Keyboard:</strong> Tab, arrows, Home, End, native Enter activation and Escape dismissal..</li>
+<li><strong>Fallback:</strong> Visible ordinary destination links.</li>
+<li><strong>Regression source:</strong> <a href="https://github.com/dporkka/syntyr-css/blob/main/tests/command_launcher_browser.cjs">tests/command_launcher_browser.cjs</a>.</li>
+</ul>
 <h2 id="run-the-regressions">Run the regressions</h2>
 <p>For browser-native recipes (<strong>No JavaScript</strong> in the page):</p>
 <pre tabindex="0"><code class="language-sh">python3 tests/interaction_recipe_browser.py --browsers chromium firefox
@@ -265,6 +280,7 @@ with your chosen browser versions. Automated results are not certification.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#radix-noncritical-notification">Radix noncritical notification</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#native-application-controls">Native application controls</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#optional-local-application-controllers">Optional local application controllers</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-native-command-navigation">Optional native command navigation</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#run-the-regressions">Run the regressions</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#responsibilities-that-css-cannot-satisfy">Responsibilities that CSS cannot satisfy</a>
           </nav>
@@ -283,6 +299,7 @@ with your chosen browser versions. Automated results are not certification.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#radix-noncritical-notification">Radix noncritical notification</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#native-application-controls">Native application controls</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#optional-local-application-controllers">Optional local application controllers</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-native-command-navigation">Optional native command navigation</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#run-the-regressions">Run the regressions</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#responsibilities-that-css-cannot-satisfy">Responsibilities that CSS cannot satisfy</a>
             </nav>

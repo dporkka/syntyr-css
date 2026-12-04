@@ -58,6 +58,23 @@ if (typeof document !== "undefined") {
         dialog.close();
       }
     });
+    // Real links retain native activation and focus. No fake listbox roles.
+    dialog.addEventListener("keydown", (event) => {
+      if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const visible = links.filter(link => !link.closest("li")?.hidden && !link.hidden);
+      const index = visible.indexOf(document.activeElement);
+      let next = null;
+      if (document.activeElement === input) {
+        if (event.key === "ArrowDown") next = visible[0];
+        if (event.key === "ArrowUp") next = visible.at(-1);
+      } else if (index >= 0) {
+        if (event.key === "ArrowDown") next = visible[index + 1] || input;
+        if (event.key === "ArrowUp") next = visible[index - 1] || input;
+        if (event.key === "Home") next = visible[0];
+        if (event.key === "End") next = visible.at(-1);
+      }
+      if (next) { event.preventDefault(); next.focus(); }
+    });
     dialog.addEventListener("close", () => {
       if (previousFocus?.isConnected && typeof previousFocus.focus === "function") {
         previousFocus.focus();
