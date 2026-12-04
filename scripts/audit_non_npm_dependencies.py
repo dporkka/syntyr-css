@@ -1,7 +1,8 @@
 """Query OSV for Syntyr's public non-npm dependency inventories.
 
 Checks registry crates, every Go checksum entry (a conservative inventory,
-not a reachability claim), and pinned docs-maintainer Python dependencies.
+not a reachability claim), pinned docs-maintainer Python dependencies, and
+the optional Laravel fixture's locked public Composer dependencies.
 Only package coordinates are transmitted; no source, credentials or Git data.
 Requires network access to the OSV querybatch API, not registry installs.
 """
@@ -21,6 +22,7 @@ INVENTORIES = {
     "examples/rust-axum/Cargo.lock": "crates.io",
     "examples/server-components-templ/go.sum": "Go",
     "requirements-docs.txt": "PyPI",
+    "examples/ssr-fixtures/laravel/composer.lock": "Packagist",
 }
 PIN = re.compile(r"([A-Za-z0-9_.-]+)==([A-Za-z0-9_.+!-]+)")
 ADVISORY_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
@@ -50,6 +52,24 @@ def package_inventory(root: Path) -> dict[tuple[str, str, str], set[str]]:
                 if not checksum.startswith("h1:") or not version.startswith("v"):
                     raise ValueError(f"Invalid Go checksum line in {relative}")
                 entries.add((name, version.removesuffix("/go.mod")))
+        elif ecosystem == "Packagist":
+            lock = json.loads(contents)
+            if not isinstance(lock, dict):
+                raise ValueError(f"Invalid Composer lock: {relative}")
+            for group in ("packages", "packages-dev"):
+                records = lock.get(group)
+                if not isinstance(records, list):
+                    raise ValueError(f"Missing Composer inventory group: {group}")
+                for entry in records:
+                    if not isinstance(entry, dict):
+                        raise ValueError(f"Invalid Composer package in {relative}")
+                    name, version = entry.get("name"), entry.get("version")
+                    if (not isinstance(name, str) or
+                            not re.fullmatch(r"[a-z0-9_.-]+/[a-z0-9_.-]+", name) or
+                            not isinstance(version, str) or
+                            not re.fullmatch(r"v?[0-9]+(?:\.[0-9]+){1,3}", version)):
+                        raise ValueError(f"Expected an exact public Composer coordinate in {relative}")
+                    entries.add((name, version.removeprefix("v")))
         else:
             for line in contents.splitlines():
                 value = line.split("#", 1)[0].strip()

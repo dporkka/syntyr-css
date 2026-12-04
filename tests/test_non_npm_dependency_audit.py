@@ -1,6 +1,7 @@
 """Offline contract for the exact-inventory OSV pilot; no network in unit tests."""
 from pathlib import Path
 import tempfile
+import json
 import shutil
 import subprocess
 import unittest
@@ -13,9 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 class NonNpmAuditTest(unittest.TestCase):
     def test_inventory_has_distinct_public_ecosystems_and_pinned_versions(self):
         packages = package_inventory(ROOT)
-        self.assertEqual({key[0] for key in packages}, {"crates.io", "Go", "PyPI"})
+        self.assertEqual({key[0] for key in packages}, {"crates.io", "Go", "PyPI", "Packagist"})
         self.assertIn(("PyPI", "markdown-it-py", "3.0.0"), packages)
         self.assertIn(("PyPI", "mdurl", "0.1.2"), packages)
+        self.assertIn(("Packagist", "laravel/framework", "13.45.0"), packages)
+        self.assertIn(("Packagist", "livewire/livewire", "4.4.11"), packages)
+        self.assertIn(("Packagist", "phpunit/phpunit", "12.5.47"), packages)
         self.assertFalse(any(key[1] == "syntyr-axum-example" for key in packages))
         self.assertFalse(any(key[2].endswith("/go.mod") for key in packages))
         self.assertEqual({path for paths in packages.values() for path in paths}, set(INVENTORIES))
@@ -23,7 +27,7 @@ class NonNpmAuditTest(unittest.TestCase):
     @unittest.skipUnless(shutil.which("git"), "Tracked-file discovery requires optional Git")
     def test_all_tracked_non_npm_dependency_inventories_are_listed(self):
         paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
-        expected = {path for path in paths if Path(path).name in ("Cargo.lock", "go.sum")
+        expected = {path for path in paths if Path(path).name in ("Cargo.lock", "go.sum", "composer.lock")
                     or Path(path).name.startswith("requirements") and path.endswith(".txt")}
         self.assertEqual(expected, set(INVENTORIES), "Review new public dependency inventory coverage")
 
@@ -37,6 +41,20 @@ class NonNpmAuditTest(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes((ROOT / relative).read_bytes())
             (root / "requirements-docs.txt").write_text("markdown-it-py>=3\n")
+            with self.assertRaises(ValueError):
+                package_inventory(root)
+
+    def test_composer_inventory_rejects_non_exact_versions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative in INVENTORIES:
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / relative).read_bytes())
+            lock = root / "examples/ssr-fixtures/laravel/composer.lock"
+            data = json.loads(lock.read_text())
+            data["packages"][0]["version"] = "dev-main"
+            lock.write_text(json.dumps(data))
             with self.assertRaises(ValueError):
                 package_inventory(root)
 

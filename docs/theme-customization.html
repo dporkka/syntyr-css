@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Customize Syntyr CSS themes and design tokens for SaaS dashboards, accessible business applications, and futuristic interfaces.">
-  <meta name="syntyr-source-sha256" content="d28fa32efe9cc95ec982ab7b5aea35bf352be6bc489178d67a686ca5232277fa">
+  <meta name="syntyr-source-sha256" content="e9689c82a21a36c9145cd4b17d93bb06faba564d216da7d11f92bc656e9167ea">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr theme customization — copy, override, ship — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/theme-customization">
@@ -278,7 +278,7 @@ high-contrast/forced-colors, and relevant screen readers in the target app.</p>
 <p><strong>No runtime JavaScript is required for styling.</strong> Search, authentication,
 live data, and server-side form handling are intentionally application
 responsibilities; optional advanced widgets are outside the CSS core.</p>
-<h2 id="seven-theme-palettes-unreleased-alpha5-candidate">Seven theme palettes (unreleased alpha.5 candidate)</h2>
+<h2 id="fifteen-theme-palettes-unreleased-alpha5-candidate">Fifteen theme palettes (unreleased alpha.5 candidate)</h2>
 <p>The published alpha.4 tag offers Grid, Noir and Studio. This candidate adds Industrial, Terminal, Corporate and Minimal. Use the same HTML and change only the theme attribute:</p>
 <ul>
 <li><code>data-syn-theme=&quot;grid&quot;</code></li>
@@ -288,6 +288,14 @@ responsibilities; optional advanced widgets are outside the CSS core.</p>
 <li><code>data-syn-theme=&quot;terminal&quot;</code></li>
 <li><code>data-syn-theme=&quot;corporate&quot;</code></li>
 <li><code>data-syn-theme=&quot;minimal&quot;</code></li>
+<li><code>data-syn-theme=&quot;paper&quot;</code> — warm editorial neutrals, understated controls.</li>
+<li><code>data-syn-theme=&quot;graphite&quot;</code> — neutral dark surfaces and restrained cool accents.</li>
+<li><code>data-syn-theme=&quot;sage&quot;</code> — soft green-gray surfaces and accessible forest accents.</li>
+<li><code>data-syn-theme=&quot;carbon&quot;</code> — cool charcoal with blue accents.</li>
+<li><code>data-syn-theme=&quot;midnight&quot;</code> — deep navy.</li>
+<li><code>data-syn-theme=&quot;dim&quot;</code> — soft elevated charcoal.</li>
+<li><code>data-syn-theme=&quot;obsidian&quot;</code> — near-black surfaces.</li>
+<li><code>data-syn-theme=&quot;amethyst&quot;</code> — muted violet surfaces.</li>
 </ul>
 <p>To use finite opt-in layout utilities, load <code>syntyr.utilities.css</code> after <code>syntyr.core.css</code> (or use the all bundle). Utilities include <code>.syn-u-flex</code>, <code>.syn-u-grid</code>, <code>.syn-u-between</code>, spacing helpers and a visually hidden helper. No compiler or runtime JavaScript is required.</p>
 <h2 id="system-palette-no-javascript-experimental">System palette, no JavaScript (experimental)</h2>
@@ -301,6 +309,7 @@ palette. No preference is stored or read by Syntyr.</p>
   &lt;section data-syn-theme=&quot;noir&quot;&gt;This remains Noir regardless of OS theme.&lt;/section&gt;
 &lt;/body&gt;
 </code></pre>
+<p>For neutral system dark mode, opt in explicitly on the same auto-themed root or nested region with <code>data-syn-auto-dark=&quot;neutral&quot;</code>. Light preference remains Studio; dark preference uses Graphite colors. Existing auto remains Studio/Grid, and explicit themes ignore the option. Geometry stays stable across preferences.</p>
 <p>Explicit palettes are unchanged. For sensitive applications, test nested
 themes, native form controls, and contrast in both OS preference modes.</p>
 <h2 id="typography-density-and-quiet-surfaces">Typography, density, and quiet surfaces</h2>
@@ -308,7 +317,7 @@ themes, native form controls, and contrast in both OS preference modes.</p>
 <code>--syn-font-display</code>, while code and CLI regions retain <code>--syn-mono</code>.
 Grid and Terminal choose monospace UI explicitly; Studio is the implicit default; light themes and Noir use
 system sans-serif controls. Replace the font variables if a product has its
-own typeface, without introducing required external fonts.</p>
+own typeface, without introducing required external fonts. For a proportional UI in Grid or Terminal, opt in with <code>data-syn-typography=&quot;application&quot;</code> on the theme root or a descendant. Display and technical code fonts remain unchanged. An explicit nested theme establishes its own font defaults; apply the profile there if desired.</p>
 <p>The <code>--syn-surface-recessed</code>, <code>--syn-surface-raised</code>, and
 <code>--syn-border-subtle</code> tokens derive from the active theme palette and
 recompute in nested themed regions. Strong borders remain available for
@@ -325,7 +334,7 @@ For an optional editorial hero, combine <code>syn-site-heading--editorial</code>
 <code>syntyr.recipes.css</code> with <code>syn-gradient-wash</code> from <code>syntyr.effects.css</code>.
 Both use local fonts and static CSS without runtime dependencies.</p>
 <h2 id="semantic-roles-states-and-content-rhythm">Semantic roles, states, and content rhythm</h2>
-<p>Use <code>.syn-display</code> (also available as <code>.syn-title</code>), <code>.syn-section-heading</code> for section titles, <code>.syn-heading</code> for card headings,
+<p>Use <code>.syn-display</code> (also available as <code>.syn-title</code>) for marketing display text, <code>.syn-page-title</code> for application page titles, <code>.syn-section-heading</code> for section titles, and <code>.syn-card-heading</code> for compact application cards. The existing <code>.syn-heading</code> retains its original sizing. Override <code>--syn-type-page-title</code> and <code>--syn-type-card-heading</code> for the new roles. Other roles include
 <code>.syn-body</code>, <code>.syn-text-support</code>, and the opt-in <code>.syn-prose</code> content
 container. Typography roles inherit theme fonts and allow applications to
 override type scale without rewriting individual component selectors.</p>
@@ -429,7 +438,7 @@ invalid fields, provide an error message and connect it with
 management, popover activation or announcements, and accessibility requires
 manual keyboard, zoom, forced-colors and assistive-technology testing.</p>
 <h2 id="experimental-opt-in-oklch-mixing">Experimental opt-in OKLCH mixing</h2>
-<p>Syntyr's seven palette primitives and text/foreground contrast pairs remain
+<p>Syntyr's fifteen palette primitives and text/foreground contrast pairs remain
 unchanged. To compare perceptual color mixing on an individual theme region,
 opt in to <code>data-syn-color-space=&quot;oklch&quot;</code>:</p>
 <pre tabindex="0"><code class="language-html">&lt;section class=&quot;syn-root&quot; data-syn-theme=&quot;studio&quot;
@@ -447,6 +456,38 @@ recompute their own tokens; add the opt-in attribute to each theme scope
 you intentionally want to compare. Do not generalize this experiment to text
 colors or primary buttons without a contrast audit, and check the resulting
 hover backgrounds against text across all palettes and browser engines.</p>
+<h2 id="opt-in-typography-profiles-source-candidate">Opt-in typography profiles (source candidate)</h2>
+<p>Use <a href="typography-studio.html">Typography Studio</a> to select 24 local-font pairings, ten coordinated text surfaces, seven fluid scales and 45 heading/subheading treatments. Existing theme defaults remain unchanged. Named fonts are suggestions only: install or self-host separately under their own licenses. No font binaries or network fetches are supplied. Text palettes pair their semantic role colors with their own background; verify custom card backgrounds independently. Use the existing heading classes with the additive <code>syn-type-heading</code> role and selected modifier. The CSS-authoritative inventory is generated by <code>python3 scripts/typography_registry.py</code>.</p>
+<p>The optional rendered regression runner is <code>node tests/typography_studio_browser.cjs chromium</code> (or <code>firefox</code>, <code>webkit</code>) with a compatible development-only Playwright installation. It validates every profile, export behavior and nested scope without fetching fonts.</p>
+<h2 id="inspect-token-dependencies-and-component-variants-source-candidate">Inspect token dependencies and component variants (source candidate)</h2>
+<p>From the source checkout, use the dependency-free Python inspection tool:</p>
+<pre tabindex="0"><code class="language-sh">python3 scripts/inspect_design.py token -- --syn-focus-ring
+python3 scripts/inspect_design.py variants
+</code></pre>
+<p>The token report lists declarations and references by source file, direct
+dependencies, reverse token references, and transitively reachable tokens.
+It scans the public build inputs, ignoring CSS comments and quoted strings.
+Edges combine all theme scopes, conditional rules and fallback branches:
+they describe possible static relationships, not the cascade or computed
+values for any element. A reference without a declaration can represent an
+optional host override. The report is not a CSS parser, cycle validator or
+accessibility audit.</p>
+<p>The variant report derives its families from the curated component manifest
+and links each documented modifier to canonical gallery example IDs where
+the base and modifier actually occur on the same HTML element. An empty
+example list means no matching curated example was found, not that the
+modifier is unsupported. This is not a Cartesian combination matrix or
+proof of all valid states. See the <a href="catalog.html">catalog</a> and
+<a href="playground.html">playground</a> for rendering and accessibility guidance.</p>
+<p>Both commands are read-only, emit JSON, and report the unreleased source
+candidate version. No application runtime dependencies or CSS are added.</p>
+<p>The Typography Studio supports filtering font profiles, side-by-side comparison, and HTML, CSS, TSX, JSON preset and DTCG exports. DTCG snapshots preserve fluid expressions as explicitly namespaced extensions; fixed rem values are not converted to pixels. The source-generated Figma handoff in <code>metadata/figma/syntyr-typography.v1.json</code> provides suggested role sizes at a 16px root, font families, weights and line-height ratios; it is not a claim that live Figma styles or fonts are installed. The specimen includes Latin, Portuguese, Greek, Arabic and Simplified Chinese; actual glyph support depends on the installed face and fallbacks.</p>
+<h3 id="optional-self-hosted-woff2-packs">Optional self-hosted WOFF2 packs</h3>
+<p>The source checkout includes an offline, checksum-pinned pack builder for Inter and Manrope 5.2.8 (upstream Fontsource variable packages, SIL OFL 1.1). Acquire the exact tarball from its official npm registry URL, then run:</p>
+<pre tabindex="0"><code class="language-sh">python3 scripts/build_typography_font_pack.py inter inter-5.2.8.tgz inter-fonts.zip --glyph-report
+python3 scripts/build_typography_font_pack.py manrope manrope-5.2.8.tgz manrope-fonts.zip --glyph-report
+</code></pre>
+<p>The optional glyph report uses installed Fontconfig to inspect real upright WOFF2 cmap coverage of named language specimens. It is not a shaping or whole-language guarantee. Copy the unpacked stylesheet, relative <code>files/</code> directory and original OFL license together to a local host. Load the stylesheet explicitly; the core never requests fonts. Inter also includes the original optional weight-italic CSS. Do not rename or alter the font files. The <code>modern-minimal</code> and <code>modern-product</code> profiles recognize the bundled upstream variable family names. Arabic and Chinese require a separate, appropriately licensed fallback face. No fonts are automatically bundled into core or published by Syntyr.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -457,13 +498,16 @@ hover backgrounds against text across all palettes and browser engines.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#3-independent-visual-intensity">3. Independent visual intensity</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#4-css-component-mode-versus-native-semantic-mode">4. CSS component mode versus native semantic mode</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#5-responsive-applications-and-accessibility">5. Responsive applications and accessibility</a>
-<a class="docs-article-toc-link docs-article-toc-2" href="#seven-theme-palettes-unreleased-alpha5-candidate">Seven theme palettes (unreleased alpha.5 candidate)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#fifteen-theme-palettes-unreleased-alpha5-candidate">Fifteen theme palettes (unreleased alpha.5 candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#system-palette-no-javascript-experimental">System palette, no JavaScript (experimental)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#typography-density-and-quiet-surfaces">Typography, density, and quiet surfaces</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#semantic-roles-states-and-content-rhythm">Semantic roles, states, and content rhythm</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#component-local-layouts-without-compilation-experimental-alpha5">Component-local layouts without compilation (experimental alpha.5)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#native-state-styling-and-accessibility">Native state styling and accessibility</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#experimental-opt-in-oklch-mixing">Experimental opt-in OKLCH mixing</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#opt-in-typography-profiles-source-candidate">Opt-in typography profiles (source candidate)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#inspect-token-dependencies-and-component-variants-source-candidate">Inspect token dependencies and component variants (source candidate)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-self-hosted-woff2-packs">Optional self-hosted WOFF2 packs</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -475,13 +519,16 @@ hover backgrounds against text across all palettes and browser engines.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#3-independent-visual-intensity">3. Independent visual intensity</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#4-css-component-mode-versus-native-semantic-mode">4. CSS component mode versus native semantic mode</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#5-responsive-applications-and-accessibility">5. Responsive applications and accessibility</a>
-<a class="docs-article-toc-link docs-article-toc-2" href="#seven-theme-palettes-unreleased-alpha5-candidate">Seven theme palettes (unreleased alpha.5 candidate)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#fifteen-theme-palettes-unreleased-alpha5-candidate">Fifteen theme palettes (unreleased alpha.5 candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#system-palette-no-javascript-experimental">System palette, no JavaScript (experimental)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#typography-density-and-quiet-surfaces">Typography, density, and quiet surfaces</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#semantic-roles-states-and-content-rhythm">Semantic roles, states, and content rhythm</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#component-local-layouts-without-compilation-experimental-alpha5">Component-local layouts without compilation (experimental alpha.5)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#native-state-styling-and-accessibility">Native state styling and accessibility</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#experimental-opt-in-oklch-mixing">Experimental opt-in OKLCH mixing</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#opt-in-typography-profiles-source-candidate">Opt-in typography profiles (source candidate)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#inspect-token-dependencies-and-component-variants-source-candidate">Inspect token dependencies and component variants (source candidate)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-self-hosted-woff2-packs">Optional self-hosted WOFF2 packs</a>
             </nav>
           </details>
         </aside>
