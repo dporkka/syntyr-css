@@ -88,7 +88,7 @@ class CloudflareSiteTests(unittest.TestCase):
             exact_scripts = {
                 "docs/reference.html": ('<script src="reference-search.js" defer></script>',),
                 "docs/typography-studio.html": ('<script src="typography-studio.js" defer></script>',),
-                "examples/animation-editor.html": ('<script type="module" src="animation-editor.mjs"></script>',),
+                "examples/animation-editor.html": ('<script type="module" src="animation-editor.mjs"></script>', '<script type="module" src="glyph-editor.mjs"></script>'),
                 "examples/animation-gallery.html": ('<script type="module" src="animation-gallery.mjs"></script>',),
                 "examples/animation-timeline.html": ('<script type="module" src="animation-timeline.mjs"></script>',),
                 "docs/trust-assets.html": ('<script src="trust-assets.js" defer></script>',
