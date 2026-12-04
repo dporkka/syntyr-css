@@ -8,6 +8,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 import re
 
@@ -17,8 +20,17 @@ else:
     from build_shadcn_registry import ROOT, OUTPUT, DEFAULT_REGISTRY_URL, SSR_HOSTS, SSR_RECIPES, ssr_targets
 
 
+LOCKFILE = "syntyr.lock.json"
+ITEM_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+
+
 class RegistryError(ValueError):
     """Invalid registry data, unsafe target, or existing-file conflict."""
+
+
+def _digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
 
 
 def _safe_destination(project: Path, target: str) -> Path:
@@ -156,39 +168,196 @@ def plan_install(name: str, project: Path, registry_root: Path = OUTPUT, *, host
     return {"item": name, "version": version, "project": str(project), "files": files}
 
 
-def apply_install(plan: dict, project: Path) -> None:
-    """Explicit opt-in copy; never replaces or follows an existing target."""
+def _read_lock(project: Path) -> tuple[dict | None, bytes | None]:
+    if not project.is_dir() or project.is_symlink():
+        raise RegistryError("Installation project must be an existing real directory")
+    path = project / LOCKFILE
+    if path.is_symlink():
+        raise RegistryError("Symlinked Syntyr lockfile")
+    if not path.exists():
+        return None, None
+    if not path.is_file():
+        raise RegistryError("Non-file Syntyr lockfile")
+    original = path.read_bytes()
+    try:
+        data = json.loads(original)
+    except (ValueError, UnicodeError) as exc:
+        raise RegistryError("Invalid Syntyr lockfile; refusing to overwrite") from exc
+    if not isinstance(data, dict) or data.get("schema") != 1:
+        raise RegistryError("Unsupported Syntyr lockfile schema")
+    if not isinstance(data.get("version"), str):
+        raise RegistryError("Invalid Syntyr lockfile version")
+    if not isinstance(data.get("files"), dict) or not isinstance(data.get("items"), list):
+        raise RegistryError("Invalid Syntyr lockfile contents")
+    for relative, digest in data["files"].items():
+        if not isinstance(relative, str) or not isinstance(digest, str) or not SHA256.fullmatch(digest):
+            raise RegistryError("Invalid Syntyr lockfile digest")
+        _safe_destination(project, "~/" + relative)
+    if any(not isinstance(item, str) or not ITEM_NAME.fullmatch(item) for item in data["items"]):
+        raise RegistryError("Invalid Syntyr lockfile item")
+    return data, original
+
+
+def verify_install(project: Path) -> list[dict]:
+    """Diagnose installed-file drift without mutating the consumer project."""
+    project = Path(project).absolute()
+    lock, _ = _read_lock(project)
+    if lock is None:
+        raise RegistryError("No syntyr.lock.json found; install a registry item first")
+    results = []
+    current_version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    if lock["version"] != current_version:
+        results.append({"code": "version-mismatch", "path": LOCKFILE,
+                        "severity": "error", "message": "Lockfile was created by a different Syntyr version"})
+    for relative, expected in sorted(lock["files"].items()):
+        target = _safe_destination(project, "~/" + relative)
+        if not target.exists() or not target.is_file():
+            code, message = "missing-file", "Installed Syntyr file is missing"
+        elif _digest(target.read_bytes()) != expected:
+            code, message = "modified-file", "Installed Syntyr file differs from lockfile"
+        else:
+            continue
+        results.append({"code": code, "path": relative, "severity": "error", "message": message})
+    return results
+
+
+def _write_new_file(target: Path, data: bytes) -> tuple[int, int]:
+    """Exclusive create; never follow an already-existing file."""
+    flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(target, flags, 0o644)
+    owned = os.fstat(fd)
+    try:
+        with os.fdopen(fd, "wb") as output:
+            output.write(data)
+    except BaseException:
+        # Remove a partial write only if the target still refers to our inode.
+        try:
+            current = target.stat(follow_symlinks=False)
+            if (current.st_dev, current.st_ino) == (owned.st_dev, owned.st_ino):
+                target.unlink()
+        except FileNotFoundError:
+            pass
+        raise
+    return owned.st_dev, owned.st_ino
+
+
+def _write_lock(project: Path, content: bytes, previous: bytes | None) -> None:
+    """Stage lock bytes then atomically publish if no external change is observed."""
+    lockfile = project / LOCKFILE
+    candidate = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="wb", prefix=".syntyr-lock-",
+                                         suffix=".tmp", dir=project, delete=False) as stream:
+            candidate = Path(stream.name)
+            stream.write(content)
+        if lockfile.is_symlink():
+            raise RegistryError("Symlinked Syntyr lockfile")
+        if previous is None:
+            try:
+                os.link(candidate, lockfile)
+            except FileExistsError as exc:
+                raise RegistryError("Lockfile concurrently created") from exc
+        else:
+            if not lockfile.is_file() or lockfile.read_bytes() != previous:
+                raise RegistryError("Lockfile changed since preflight")
+            os.replace(candidate, lockfile)
+            candidate = None
+    finally:
+        if candidate is not None:
+            candidate.unlink(missing_ok=True)
+
+
+def _apply_install(plan: dict, project: Path) -> None:
+    """Copy missing files and write integrity metadata; roll back new files on failure."""
     project = Path(project).absolute()
     if plan.get("project") != str(project):
         raise RegistryError("Installation target does not match the reviewed plan")
+    if not project.is_dir() or project.is_symlink():
+        raise RegistryError("Installation project must be an existing real directory")
+    if plan.get("version") != (ROOT / "VERSION").read_text(encoding="utf-8").strip():
+        raise RegistryError("Install plan version mismatch")
+    if not isinstance(plan.get("item"), str) or not ITEM_NAME.fullmatch(plan["item"]):
+        raise RegistryError("Invalid install plan item")
+    existing, prior_bytes = _read_lock(project)
+    if existing is not None and existing["version"] != plan["version"]:
+        raise RegistryError("Existing lockfile tracks another Syntyr version")
+    if existing is not None and verify_install(project):
+        raise RegistryError("Existing Syntyr installation has drift; resolve before adding items")
+    planned_bytes = {}
     for entry in plan["files"]:
-        target = _safe_destination(project, "~/" + entry["path"])
-        if entry["status"] == "conflict" or (target.exists() and
-              (not target.is_file() or target.read_bytes() != entry["_content"].encode("utf-8"))):
-            raise RegistryError("Would overwrite existing file: " + entry["path"])
-    for entry in plan["files"]:
-        target = _safe_destination(project, "~/" + entry["path"])
-        target.parent.mkdir(parents=True, exist_ok=True)
-        _safe_destination(project, "~/" + entry["path"])
+        relative = entry["path"]
+        target = _safe_destination(project, "~/" + relative)
         content = entry["_content"].encode("utf-8")
-        if target.exists():
-            # Another process can modify a once-identical target after preflight.
-            if not target.is_file() or target.read_bytes() != content:
-                raise RegistryError("Changed during installation: " + entry["path"])
-            continue
-        created = False
+        if entry["status"] == "conflict" or (target.exists() and (not target.is_file() or target.read_bytes() != content)):
+            raise RegistryError("Would overwrite existing file: " + relative)
+        if relative in planned_bytes or entry["sha256"] != _digest(content) or entry["bytes"] != len(content):
+            raise RegistryError("Install plan content digest mismatch")
+        planned_bytes[relative] = content
+    files = dict(existing["files"]) if existing else {}
+    files.update({path: _digest(data) for path, data in planned_bytes.items()})
+    items = sorted(set((existing["items"] if existing else []) + [plan["item"]]))
+    lock_data = {"schema": 1, "version": plan["version"],
+                 "items": items, "files": dict(sorted(files.items()))}
+    serialized = (json.dumps(lock_data, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    created: list[tuple[Path, bytes, tuple[int, int]]] = []
+    try:
+        for relative, content in planned_bytes.items():
+            target = _safe_destination(project, "~/" + relative)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target = _safe_destination(project, "~/" + relative)
+            if target.exists():
+                if target.read_bytes() != content:
+                    raise RegistryError("Existing target changed during installation: " + relative)
+                continue
+            identity = _write_new_file(target, content)
+            created.append((target, content, identity))
+        # Revalidate all tracked assets immediately before publishing the lock.
+        for relative, expected in files.items():
+            target = _safe_destination(project, "~/" + relative)
+            if not target.is_file() or _digest(target.read_bytes()) != expected:
+                raise RegistryError("Tracked asset changed during installation: " + relative)
+        _write_lock(project, serialized, prior_bytes)
+    except BaseException:
+        for target, content, identity in reversed(created):
+            # Never delete a file whose bytes were modified after creation.
+            try:
+                current = target.stat(follow_symlinks=False)
+                if ((current.st_dev, current.st_ino) == identity and not target.is_symlink()
+                        and target.is_file() and target.read_bytes() == content):
+                    target.unlink()
+            except OSError:
+                pass  # preserve the original exception and unrelated assets
+        raise
+
+
+@contextmanager
+def _installation_guard(project: Path):
+    if not project.is_dir() or project.is_symlink():
+        raise RegistryError("Installation project must be an existing real directory")
+    guard = project / ".syntyr-installing"
+    try:
+        fd = os.open(guard, os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0), 0o600)
+    except FileExistsError as exc:
+        raise RegistryError("Another install is active or left a recovery guard") from exc
+    owned = os.fstat(fd)
+    try:
+        yield
+    finally:
         try:
-            with target.open("xb") as stream:
-                created = True
-                stream.write(content)
-        except FileExistsError as error:
-            raise RegistryError("Concurrent installation conflict: " + entry["path"]) from error
-        except BaseException:
-            # Exclusive create succeeded: discard our partial file on write/close
-            # failure. Never remove files that existed before this attempt.
-            if created:
-                target.unlink(missing_ok=True)
-            raise
+            current = guard.stat(follow_symlinks=False)
+            if (current.st_dev, current.st_ino) == (owned.st_dev, owned.st_ino):
+                guard.unlink()
+        except FileNotFoundError:
+            pass
+        finally:
+            os.close(fd)
+
+
+def apply_install(plan: dict, project: Path) -> None:
+    """Serialize cooperating installers; keep existing files and lock on failure."""
+    project = Path(project).absolute()
+    with _installation_guard(project):
+        _apply_install(plan, project)
 
 
 def main() -> int:
@@ -206,7 +375,7 @@ def main() -> int:
         print(f"Syntyr {plan['version']} / {len(plan['files'])} files")
         if args.apply:
             apply_install(plan, args.project)
-            print("Installed; existing identical files untouched")
+            print("Installed; existing identical files untouched; syntyr.lock.json updated")
         else:
             print("Dry run only. Pass --apply to copy missing files.")
         return 0

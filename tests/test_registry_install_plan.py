@@ -1,5 +1,6 @@
 """An optional local installation planner must be safe without a Node runtime."""
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -108,7 +109,7 @@ class RegistryInstallPlanTests(unittest.TestCase):
             project = Path(tmp)
             plan = plan_install("core", project)
             target = project / plan["files"][0]["path"]
-            original_open = Path.open
+            original_open = os.fdopen
             class FailWritingStream:
                 def __init__(self, stream):
                     self.stream = stream
@@ -119,12 +120,9 @@ class RegistryInstallPlanTests(unittest.TestCase):
                 def write(self, data):
                     self.stream.write(data[:3])
                     raise OSError("simulated disk failure")
-            def injected_open(path, *args, **kwargs):
-                stream = original_open(path, *args, **kwargs)
-                if path == target and args and args[0] == "xb":
-                    return FailWritingStream(stream)
-                return stream
-            with patch.object(Path, "open", injected_open):
+            def injected_open(fd, *args, **kwargs):
+                return FailWritingStream(original_open(fd, *args, **kwargs))
+            with patch.object(os, "fdopen", injected_open):
                 with self.assertRaises(OSError):
                     apply_install(plan, project)
             self.assertFalse(target.exists(), "failed creation must not leave a partial asset")

@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from agent_mcp.catalog import CANDIDATE, MAX_RESULTS, PUBLISHED, RELEASES, SyntyrCatalog  # noqa: E402
-from scripts import contract_diff, syntyr_agent, syntyr_check  # noqa: E402
+from scripts import contract_diff, syntyr_agent, syntyr_check, registry_install  # noqa: E402
 
 
 def _catalog_command(options) -> int:
@@ -125,6 +125,36 @@ def _example_command(options) -> int:
     return 0
 
 
+def _print(value, output_format="text"):
+    if output_format == "json":
+        print(json.dumps(value, indent=2, sort_keys=True))
+    elif isinstance(value, str):
+        print(value)
+    else:
+        print(json.dumps(value, indent=2, sort_keys=True))
+
+
+def _list_items(category: str) -> list[dict]:
+    manifest = json.loads((registry_install.OUTPUT / "registry.json").read_text(encoding="utf-8"))
+    items = []
+    for item in manifest["items"]:
+        files = item.get("files", [])
+        item_category = "server" if item.get("meta", {}).get("requiresExistingHost") else "blocks" if any("/blocks/" in file.get("target", "") for file in files) else "css"
+        if category != "all" and item_category != category:
+            continue
+        items.append({
+            "name": item["name"],
+            "title": item["title"],
+            "description": item["description"],
+            "category": item_category,
+            "dependencies": [
+                dep.rsplit("/", 1)[-1].removesuffix(".json")
+                for dep in item.get("registryDependencies", [])
+            ],
+        })
+    return sorted(items, key=lambda item: item["name"])
+
+
 def main(argv=None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     delegates = {
@@ -159,7 +189,64 @@ def main(argv=None) -> int:
         command.add_argument("--format", choices=("text", "json"), default="text")
     for name, (_, _, help_text) in delegates.items():
         sub.add_parser(name, help=help_text)
+    listed = sub.add_parser("list", help="Discover available copy-owned items")
+    listed.add_argument("--category", choices=("all", "css", "blocks", "server"), default="all")
+    listed.add_argument("--format", choices=("text", "json"), default="text")
+
+    add = sub.add_parser("add", help="Preview an offline installation; --apply writes new files")
+    add.add_argument("item")
+    add.add_argument("--project", type=Path, default=Path("."))
+    add.add_argument("--host", choices=sorted({"html", *registry_install.SSR_HOSTS}), default="html")
+    add.add_argument("--apply", action="store_true")
+    add.add_argument("--format", choices=("text", "json"), default="text")
+
+    verify = sub.add_parser("verify", help="Check installed files against syntyr.lock.json")
+    verify.add_argument("--project", type=Path, default=Path("."))
+    verify.add_argument("--format", choices=("text", "json"), default="text")
+
     options = parser.parse_args(args)
+    try:
+        if options.command == "list":
+            items = _list_items(options.category)
+            if options.format == "json":
+                _print(items, options.format)
+            else:
+                for item in items:
+                    deps = ",".join(item["dependencies"]) or "none"
+                    print(f"{item['name']:28} {item['category']:7} CSS: {deps}  {item['description']}")
+            return 0
+        if options.command == "add":
+            plan = registry_install.plan_install(options.item, options.project, host=options.host)
+            if options.apply:
+                registry_install.apply_install(plan, options.project)
+            published = {key: value for key, value in plan.items() if key != "files"}
+            published["files"] = [{key: value for key, value in entry.items() if key != "_content"}
+                                  for entry in plan["files"]]
+            published["applied"] = options.apply
+            if options.format == "json":
+                _print(published, options.format)
+            else:
+                for entry in published["files"]:
+                    print(f"{entry['status']:9} {entry['path']}")
+                if options.apply:
+                    print("Installed with integrity lockfile; existing content was not overwritten.")
+                else:
+                    print("Dry run only; pass --apply to create missing files.")
+            return 0
+        if options.command == "verify":
+            diagnostics = registry_install.verify_install(options.project)
+            report = {"status": "error" if diagnostics else "ok", "diagnostics": diagnostics}
+            if options.format == "json":
+                _print(report, options.format)
+            else:
+                for item in diagnostics:
+                    print(f"{item['path']}: {item['code']}: {item['message']}")
+                if not diagnostics:
+                    print("OK: installed Syntyr files match syntyr.lock.json")
+            return 1 if diagnostics else 0
+    except (registry_install.RegistryError, OSError, ValueError, KeyError) as exc:
+        print(f"syntyr {options.command}: {exc}", file=sys.stderr)
+        return 2
     if options.command in ("show", "deps"):
         return _example_command(options)
     if options.command in ("search", "man"):
