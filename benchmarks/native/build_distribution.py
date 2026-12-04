@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -50,7 +51,18 @@ def command_snapshot(release):
 
 
 def generate():
-    outputs = {}
+    if unicodedata.unidata_version != "16.0.0":
+        raise ValueError("Native distribution generation requires Unicode 16.0.0 (canonical Python 3.14)")
+    characters = (chr(i) for i in range(0x110000) if not 0xd800 <= i <= 0xdfff)
+    folds = {}
+    whitespace = []
+    for char in characters:
+        if char.casefold() != char:
+            folds[char] = char.casefold()
+        if char.isspace():
+            whitespace.append(char)
+    outputs = {"unicode-fold.json": encode({"unicode_version": unicodedata.unidata_version,
+                                           "casefold": folds, "whitespace": whitespace})}
     for release in RELEASES:
         data = snapshot(release)
         outputs[release+".json"] = encode(data)
