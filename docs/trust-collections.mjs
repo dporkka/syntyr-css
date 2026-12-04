@@ -6,6 +6,65 @@ const translations = {
  fr: ['Cartes de crédit acceptées','Cartes de débit acceptées','Portefeuilles numériques acceptés','Virement bancaire accepté','Paiements instantanés','Paiement sécurisé','Connexion chiffrée','Authentification à deux facteurs','Politique de confidentialité','Politique de sécurité','Informations de conformité','Déclaration d’accessibilité','Politique de remboursement','Garantie de remboursement','Remboursement sous 30 jours','Garantie de satisfaction','Retours faciles','Annulez à tout moment','Essai gratuit','Livraison gratuite','Livraison suivie','Service client','Assistance 24 h/24','Informations de garantie'],
  de: ['Kreditkarten akzeptiert','Debitkarten akzeptiert','Digitale Geldbörsen akzeptiert','Banküberweisung akzeptiert','Sofortzahlungen','Sicherer Checkout','Verschlüsselte Verbindung','Zwei-Faktor-Authentifizierung','Datenschutzerklärung','Sicherheitsrichtlinie','Compliance-Informationen','Erklärung zur Barrierefreiheit','Erstattungsrichtlinie','Geld-zurück-Garantie','30 Tage Rückerstattung','Zufriedenheitsgarantie','Einfache Rückgabe','Jederzeit kündbar','Kostenlose Testphase','Kostenloser Versand','Sendungsverfolgung','Kundendienst','Rund-um-die-Uhr-Support','Garantieinformationen']
 };
+const originalIds=["credit-card", "debit-card", "digital-wallet", "bank-transfer", "instant-payment", "secure-checkout", "encrypted-connection", "two-factor", "privacy-policy", "security-policy", "compliance-information", "accessibility-statement", "refund-policy", "money-back", "30-day-refund", "satisfaction", "easy-returns", "cancel-anytime", "free-trial", "free-shipping", "tracked-delivery", "customer-support", "24-hour-support", "warranty"];
+const extraTranslations={
+  "pt-BR": {
+    "verified-purchase": "Compra verificada",
+    "seller-verification": "Verificação de vendedores",
+    "buyer-protection": "Proteção ao comprador",
+    "customer-reviews": "Avaliações de clientes",
+    "api-available": "API disponível",
+    "sso-available": "SSO disponível",
+    "data-export": "Exportação de dados",
+    "webhooks-available": "Webhooks disponíveis",
+    "dpa-available": "DPA disponível",
+    "subprocessor-list": "Lista de subprocessadores",
+    "data-deletion": "Exclusão de dados",
+    "security-documentation": "Documentação de segurança"
+  },
+  "es": {
+    "verified-purchase": "Compra verificada",
+    "seller-verification": "Verificación de vendedores",
+    "buyer-protection": "Protección al comprador",
+    "customer-reviews": "Reseñas de clientes",
+    "api-available": "API disponible",
+    "sso-available": "SSO disponible",
+    "data-export": "Exportación de datos",
+    "webhooks-available": "Webhooks disponibles",
+    "dpa-available": "DPA disponible",
+    "subprocessor-list": "Lista de subencargados",
+    "data-deletion": "Eliminación de datos",
+    "security-documentation": "Documentación de seguridad"
+  },
+  "fr": {
+    "verified-purchase": "Achat vérifié",
+    "seller-verification": "Vérification des vendeurs",
+    "buyer-protection": "Protection des acheteurs",
+    "customer-reviews": "Avis clients",
+    "api-available": "API disponible",
+    "sso-available": "SSO disponible",
+    "data-export": "Exportation des données",
+    "webhooks-available": "Webhooks disponibles",
+    "dpa-available": "DPA disponible",
+    "subprocessor-list": "Liste des sous-traitants",
+    "data-deletion": "Suppression des données",
+    "security-documentation": "Documentation de sécurité"
+  },
+  "de": {
+    "verified-purchase": "Verifizierter Kauf",
+    "seller-verification": "Verkäuferprüfung",
+    "buyer-protection": "Käuferschutz",
+    "customer-reviews": "Kundenbewertungen",
+    "api-available": "API verfügbar",
+    "sso-available": "SSO verfügbar",
+    "data-export": "Datenexport",
+    "webhooks-available": "Webhooks verfügbar",
+    "dpa-available": "AVV verfügbar",
+    "subprocessor-list": "Unterauftragsverarbeiter",
+    "data-deletion": "Datenlöschung",
+    "security-documentation": "Sicherheitsdokumentation"
+  }
+};
 const index=new Map(assets.map((a,i)=>[a.id,i]));
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const titles={en:['Payment and service information','Shop with confidence','Payment and service details'], 'pt-BR':['Informações de pagamento e serviço','Compre com confiança','Detalhes de pagamento e serviço'],es:['Información de pago y servicio','Compra con confianza','Detalles de pago y servicio'],fr:['Informations de paiement et de service','Achetez en confiance','Détails de paiement et de service'],de:['Zahlungs- und Serviceinformationen','Sicher einkaufen','Zahlungs- und Servicedetails']};
@@ -17,7 +76,10 @@ export const presets=Object.freeze({
 export function localizedLabel(id,locale='en'){
  const i=index.get(id);
  if(i===undefined||!Object.hasOwn(titles,locale)) throw Error('Unsupported template or language');
- return locale==='en'?assets[i].label:translations[locale][i];
+ if(locale==='en')return assets[i].label;
+ const label=extraTranslations[locale][id]??translations[locale][originalIds.indexOf(id)];
+ if(typeof label!=='string')throw Error('Missing localized label');
+ return label;
 }
 function validate(s) {
  if(!s||typeof s!=='object'||Object.keys(s).sort().join(',')!=='ids,layout,locale,shape,theme'||!Array.isArray(s.ids)||!s.ids.length||s.ids.length>assets.length||new Set(s.ids).size!==s.ids.length||s.ids.some(id=>!index.has(id))||!Object.hasOwn(titles,s.locale)||!['light','dark','mono'].includes(s.theme)||!['bar','circle','shield','ribbon'].includes(s.shape)||!Object.hasOwn(presets,s.layout)) throw Error('Invalid collection');
