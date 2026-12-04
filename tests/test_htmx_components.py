@@ -55,6 +55,7 @@ class HtmxComponentCatalogTests(unittest.TestCase):
         for token in ('hx-history="false"', 'hx-push-url="false"', 'hx-ext="sse"', 'sse-connect=', 'sse-swap=', 'sse-close="complete"', "303 See Other", "Last-Event-ID", "current authorization", "no-store", "allowEval", "allowScriptTags", "historyCacheSize", "redacted"):
             self.assertIn(token,guide)
         self.assertIn("not a production authentication",guide)
+        self.assertIn('hx-target="this" hx-swap="innerHTML"',guide)
 
     def test_catalog_is_discoverable_in_static_site_and_agent_index(self):
         self.assertIn("htmx-components", (ROOT / "llms.txt").read_text())

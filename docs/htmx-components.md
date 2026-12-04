@@ -315,14 +315,15 @@ Native GET remains the refresh fallback. The optional official HTMX SSE extensio
            hx-get="/secure/events" hx-trigger="every 15s"
            hx-select="#event-panel" hx-swap="outerHTML" hx-target="this">
     <div hx-ext="sse" sse-connect="/secure/stream"
-         sse-swap="snapshot" sse-close="complete" role="status">
+         sse-swap="snapshot" sse-close="complete"
+         hx-target="this" hx-swap="innerHTML" role="status">
       <p>Current status is available through native refresh.</p>
     </div>
   </section>
 </main>
 ```
 
-For an explicitly bounded persistent stream, omit the polling attributes and `sse-close="complete"` if automatic reconnect is desired. The host must bound connection admission, per-session limits, lifetime, socket writes and total work; cancel on disconnect and recheck current authorization before every disclosure. Unchanged views can send heartbeat comments instead of repeated announcements. A reconnect must reconstruct the currently authorized view. If the host uses `Last-Event-ID`, make it an opaque integrity-protected cursor bound to the current rights epoch, not a raw private resource ID; never use a cursor to authorize historical disclosure. A full current snapshot can instead ignore bounded cursors entirely. Escape HTML and remove CR/LF from each SSE data line before framing it.
+Set the SSE element's own target and swap mode explicitly; inherited outer-region polling attributes must not remove the stream. For an explicitly bounded persistent stream, omit the polling attributes and `sse-close="complete"` if automatic reconnect is desired. The host must bound connection admission, per-session limits, lifetime, socket writes and total work; cancel on disconnect and recheck current authorization before every disclosure. Unchanged views can send heartbeat comments instead of repeated announcements. A reconnect must reconstruct the currently authorized view. If the host uses `Last-Event-ID`, make it an opaque integrity-protected cursor bound to the current rights epoch, not a raw private resource ID; never use a cursor to authorize historical disclosure. A full current snapshot can instead ignore bounded cursors entirely. Escape HTML and remove CR/LF from each SSE data line before framing it.
 
 ### 15. Unavailable state
 
@@ -335,7 +336,7 @@ Return a redacted representation when an authenticated viewer loses the right to
 </section>
 ```
 
-On streaming withdrawal, send a redacted snapshot, reset any event cursor and terminate the stream. This cannot retract data already received or guarantee that a disconnected browser clears its DOM. Do not use SSE delivery as an authorization, mutation or acknowledgment mechanism.
+For an origin-checked connection that has already lost access, return only a generic redacted SSE snapshot with the terminal event; enhanced refreshes may similarly return a redacted region while native denied navigation remains 403. Invalid origins still receive 403. On streaming withdrawal, send a redacted snapshot, reset any event cursor and terminate the stream. This cannot retract data already received or guarantee that a disconnected browser clears its DOM. Do not use SSE delivery as an authorization, mutation or acknowledgment mechanism.
 
 The [optional standard-library Go fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/go-htmx) exercises these host-owned contracts with synthetic session callbacks in tests. It is not mounted by default, does not ship credentials or production authorization, and adds no Syntyr runtime dependency.
 
