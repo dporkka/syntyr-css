@@ -55,12 +55,20 @@ class TrustAssetsTests(unittest.TestCase):
         for r in registry["resources"]:
             self.assertTrue(r["source"].startswith("https://"))
             self.assertFalse(r["redistribution_verified"])
-            self.assertEqual(r["delivery"], "official-source-only")
+            self.assertEqual(r["delivery"], "guidance-only" if r["id"] == "pci-ssc" else "official-source-only")
             self.assertNotIn("asset", r)
             self.assertNotEqual(r["license"], "MIT")
             self.assertTrue(r["condition"])
         reviewed = [r for r in registry["resources"] if r["reviewed_on"]]
-        self.assertEqual({r["id"] for r in reviewed}, {"stripe", "apple-pay", "google-pay", "app-store"})
+        self.assertEqual(len(reviewed), 12)
+        for r in reviewed:
+            self.assertTrue(r["guidance_source"].startswith("https://"))
+            self.assertFalse(r["redistribution_verified"])
+        pci = next(r for r in reviewed if r["id"] == "pci-ssc")
+        self.assertEqual(pci["delivery"], "guidance-only")
+        self.assertIn("does not issue", pci["condition"])
+        self.assertEqual(next(r for r in reviewed if r["id"] == "google-play")["source"],
+                         "https://google.play/business/brand-and-marketing/")
         page = outputs()["docs/trust-assets.html"]
         self.assertIn("../assets/trust/provider-rights.json", page)
         self.assertIn("Redistribution not verified", page)
