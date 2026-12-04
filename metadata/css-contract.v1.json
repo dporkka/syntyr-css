@@ -4,7 +4,7 @@
   "presets": {
     "cinematic": {
       "file": "dist/presets/cinematic.css",
-      "gzip_bytes": 40108,
+      "gzip_bytes": 40246,
       "raw_bytes": 232962,
       "sha256": "4dcf2565e3fc2103f8ea6cd238114157d9f969ccb0156da1d6c148d3b98fecfd",
       "sources": [
@@ -28,7 +28,7 @@
     },
     "minimal": {
       "file": "dist/presets/minimal.css",
-      "gzip_bytes": 21855,
+      "gzip_bytes": 21953,
       "raw_bytes": 120787,
       "sha256": "1aea15f3c920fb33aef4e991805e54336419d3920c104144308e39435d742eb3",
       "sources": [
@@ -47,7 +47,7 @@
     },
     "saas": {
       "file": "dist/presets/saas.css",
-      "gzip_bytes": 32663,
+      "gzip_bytes": 32771,
       "raw_bytes": 177749,
       "sha256": "f2216bc537b7afd67e1c0241c52f221c300ecb62d0cf6e63b6c00946e6f13039",
       "sources": [

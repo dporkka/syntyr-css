@@ -75,3 +75,21 @@ class AssetDiscoveryTests(unittest.TestCase):
         self.assertIn('syn-glyph-cycle',self.catalog.generate_glyph(CANDIDATE,'html',**opts)['content'])
         for release,fmt,overrides in [(PUBLISHED,'json',{}),(CANDIDATE,'../../private',{}),(CANDIDATE,'html',{'columns':10000}),(CANDIDATE,'gif',{}),(CANDIDATE,'json',{'seed':-1})]:
             with self.assertRaises(CatalogError):self.catalog.generate_glyph(release,fmt,**(opts|overrides))
+
+    def test_opt_in_exact_catalog_tsx_export(self):
+        from scripts.export_catalog_tsx import examples, export_example
+        for row in examples(CANDIDATE):
+            ident = row["id"]
+            result = self.catalog.get_component(ident, CANDIDATE, format="tsx")["component"]
+            self.assertEqual(result["tsx"], export_example(ident, CANDIDATE))
+            self.assertEqual(result["stylesheets"], row["required_stylesheets"])
+            self.assertNotIn("html", result)
+            self.assertNotIn("tsx", self.catalog.get_component(ident, CANDIDATE)["component"])
+        for name, release, fmt in [
+            ("catalog-buttons-title", PUBLISHED, "tsx"),
+            ("catalog-../private", CANDIDATE, "tsx"),
+            ("catalog-buttons-title", CANDIDATE, "javascript"),
+            ("Button", CANDIDATE, "tsx"),
+        ]:
+            with self.assertRaises(CatalogError):
+                self.catalog.get_component(name, release, format=fmt)

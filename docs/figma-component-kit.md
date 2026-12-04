@@ -38,6 +38,7 @@ complete accessible component library, or a pixel-perfect mirror of CSS.
 - Additive **Theme-bound Button** set [`25:664`](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=25-664): fifteen themes × two styles × three states (90 variants), with editable Label.
 - Additive **Theme-bound Input** set [`25:981`](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=25-981): fifteen themes × four states (60 variants), with editable Placeholder.
   Both have 44px comfortable-density geometry, bound font-size and palette radius roles. All 150 variant switches and text overrides passed; 1,305 component bindings verified, zero discrepancies. Preview sheets `25:665` and `25:982` have 150 linked instances and palette-bound row backgrounds. Original 377 variables, 18 collections, prior specimen and original component identities remain intact. These are visual states, not runtime accessibility or responsive-type parity.
+- Additive **Theme-density Card** set [`30:1049`](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=30-1049), **Navigation** set [`30:1621`](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=30-1621), and **Table** set [`30:2463`](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=30-2463). Each has fifteen palettes × three density choices (45 variants), editable text and a linked 45-instance preview (`30:1050`, `30:1622`, `30:2464`). All 135 switches passed, 4,230 palette/density bindings verified, and auto-sized content fits the roots. Navigation control heights 36/44/52px, card padding 12/18/28px and table row padding 6.4/11.2/16px follow the existing literal foundations at the 16px root assumption. Original sets and all 377 variables preserved. These are design specimens, not runtime semantics or responsive typography certification.
 
 Both new review frames were inspected visually. The invalid input preview instance `5:45` was repaired and rechecked at
 280 × 44 px, with original component `5:17` preserved. The primary focus
@@ -168,3 +169,22 @@ Local development tooling and Code Connect candidates: see [Figma integration gu
 The editable pilot now includes [motion treatment variants](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=14-29), an [image card](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=14-41) and a [review frame](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=14-55). Five static button treatments use existing Studio color and radius variables; the featured card uses the original MIT gallery architecture artwork, an opaque caption and an existing outline button instance. Existing components and input instance 5:45 remain intact.
 
 These are editable source-candidate references, not a Figma library publication or a prototype of actual CSS animations. Gradient border is represented by an outline; browser motion, native busy state and responsive bento spanning are qualified in code. The optional motion and recipes stylesheets remain separate from core CSS.
+
+
+### Native overlay and advanced control theme specimens
+
+The [editable fifteen-theme review](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=31-1853)
+uses the existing compact/wide dropdown, drawer and bottom-sheet masters, plus
+new static calendar, dual range and radio rating masters. 105 instances were
+checked for 5,610 theme-specific aliases and 780 unchanged shared foundation
+bindings. The Studio and Noir specimens were visually inspected; the calendar
+uses Friday, December 4, 2026, and the range/rating preserve the native demo
+values (20–80 and 3 of 5). Existing masters, palettes and review frames are
+unchanged. These editable design specimens are not browser interaction,
+screen-reader conformance or publication claims.
+
+### Additive density and surface specimens
+
+- Default primary buttons `35:4204` and inputs `35:4401` each provide 45 variants (15 themes × 3 densities), editable text, and 45 linked instances in previews `35:4205` and `35:4402`. The 90 switches passed, with 810 verified bindings and exact 36/44/52px heights. Existing visual state families remain unchanged; this is not full state × density parity.
+- Dialog `35:4675`, drawer `35:4907`, and form `35:5184` each provide 15 theme variants and linked previews `35:4676`, `35:4908`, `35:5185`. All 45 theme switches and text overrides passed; 1,410 bindings and 75 linked nested controls verified with no overflow. These are editable visual specimens, not modal, drawer or form runtime semantics.
+- All 377 variable identities, 18 collections and previous component sets are preserved.

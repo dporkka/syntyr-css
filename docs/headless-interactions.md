@@ -164,7 +164,7 @@ after programmatic value or custom validity changes. Optional asynchronous searc
 The host callback receives `(query, {signal})` and returns a promise of
 at most 100 unique nonempty string `{value, label}` pairs. The controller
 debounces queries, aborts superseded requests, rejects late responses even
-when the provider ignores cancellation, and announces loading, result count
+when the provider ignores cancellation, invalidates pending work on IME composition or disabled-fieldset changes, and announces loading, result count
 and generic errors. Only an explicit selection creates a native option;
 the selected option remains available after disposal; superseded controller-created options are removed. Existing disabled
 options cannot be selected remotely. Native reset restores the initial
@@ -236,8 +236,7 @@ The demos call these same controllers; importing the module is inert.
 `enhanceCalendar(input)` adds a local month browser to a labeled named date
 input. Native min/max/step constraints determine available days. The date
 input remains visible, owns validity and is the only submitted date value.
-Month navigation and date buttons use native keyboard activation; no custom
-ARIA grid, locale-specific week-start selection, or booking logic is included.
+Date buttons use roving focus, logical arrows, Home/End and PageUp/PageDown (Shift for years). Enter/Space selects. No custom ARIA grid or booking logic is included.
 The grid uses Sunday as its first column and ISO date labels.
 
 `enhanceDualRange(fieldset)` enhances two named labeled native sliders
@@ -251,3 +250,26 @@ one, with one shared field name and a live numeric summary. Native radio
 keyboard behavior, required validation, and form submission are preserved.
 All three controllers support reset, refresh after host value changes, and
 destroy without deleting the native controls. The host owns persistence.
+
+### File queues, inline edits and bulk selection
+
+`enhanceFileQueue(input,{maxFiles,maxFileBytes})` enhances a labeled named
+multiple file field. The picker replaces the FileList; addFiles appends
+local File objects, and removal rebuilds the native FileList. Count,
+per-file size and accept matching are client-side checks, not a security
+boundary. The adapter initiates no network requests. The host owns all
+transport, content validation and storage. snapshot returns a generation
+and files; reportProgress(generation,index,percent) rejects stale epochs.
+Queue changes, reset and refresh invalidate old progress.
+
+`enhanceInlineEdit(input)` adds local Save and Cancel to a named visible
+text field. Save checks native validity and emits syntyr:inline-commit;
+Escape restores the last local commitment. Ordinary form submission uses
+the current native value, even if not locally committed. The host owns
+persistence; refresh adopts the current value as a new baseline.
+
+`enhanceBulkSelection(fieldset)` adds an unnamed select-all checkbox,
+mixed state and count for mounted enabled checkboxes sharing one name
+and unique values. It does not select remote records. Remount when the
+membership changes; refresh after host value changes. All three
+controllers have explicit destruction and native fallback.

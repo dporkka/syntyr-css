@@ -55,6 +55,14 @@ class AgentMcpSdkTests(unittest.TestCase):
                     self.assertFalse(example.is_error)
                     self.assertIn(module, example.structured_content["component"]["stylesheets"])
                     self.assertTrue(example.structured_content["component"]["html"])
+                    typed = await client.call_tool("get_component", {
+                        "name": ident, "release": "0.3.0-alpha.5", "format": "tsx",
+                    })
+                    self.assertFalse(typed.is_error)
+                    self.assertIn("export default function CatalogExample()", typed.structured_content["component"]["tsx"])
+                    self.assertNotIn("html", typed.structured_content["component"])
+                    rejected = await client.call_tool("get_component", {"name": ident, "format": "tsx"})
+                    self.assertTrue(rejected.is_error)
                     denied = await client.call_tool("get_component", {"name": ident})
                     self.assertTrue(denied.is_error)
                 registry = await client.call_tool("search_registry", {

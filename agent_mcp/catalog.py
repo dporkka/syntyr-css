@@ -202,11 +202,20 @@ class SyntyrCatalog:
         except GoExportError as error:
             raise CatalogError(str(error)) from None
 
-    def get_component(self, name: str, release: str = PUBLISHED):
+    def get_component(self, name: str, release: str = PUBLISHED, format: str = "html"):
         base = self._release(release)
+        if format not in ("html", "tsx") or (format == "tsx" and not name.startswith("catalog-")):
+            raise CatalogError("Choose html, or tsx for an exact public candidate catalog ID")
         if name.startswith("catalog-"):
             from .assets import get_gallery_example
             component = get_gallery_example(self.root, name, release)
+            if format == "tsx":
+                from scripts.export_catalog_tsx import export_example, ExportError
+                try:
+                    component["tsx"] = export_example(name, release)
+                except (ExportError, OSError, KeyError, TypeError, ValueError) as error:
+                    raise CatalogError("Canonical TSX export refused") from error
+                del component["html"]
             return {**base, "component": component,
                     "note": "Public source candidate snippet; application behavior remains host-owned."}
         component = next((entry for entry in self.component_data["components"]
@@ -258,7 +267,7 @@ class SyntyrCatalog:
             "react-aria-sortable-grid": [("sortable-table", "implementation")],
             "radix-toast": [("toast", "implementation")],
             "optional-application-controls": [(name, "alternative") for name in
-                ("combobox", "multiselect", "toast", "tabs", "tooltip", "password-visibility", "numeric-stepper", "tag-input", "treeview", "calendar", "dual-range", "rating")],
+                ("combobox", "multiselect", "toast", "tabs", "tooltip", "password-visibility", "numeric-stepper", "tag-input", "treeview", "calendar", "dual-range", "rating", "file-queue", "inline-edit", "bulk-selection")],
             "optional-command-launcher": [("command-palette", "implementation")],
             "optional-resizable-workspace": [("resizable-workspace", "implementation")],
             "common-native-controls": [(name, "implementation") for name in
