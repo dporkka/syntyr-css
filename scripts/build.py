@@ -127,6 +127,7 @@ def distributions():
         'syntyr.media.css': ('media.css',),
         'syntyr.native-recipes.css': ('native-recipes.css',),
         'syntyr.email.css': ('email.css',),
+        'syntyr.chat.css': ('chat.css',),
         'syntyr.effects.css': ('effects.css',),
         'syntyr.motion.css': ('motion.css',),
         'syntyr.geometry.css': ('geometry.css',),
@@ -138,7 +139,7 @@ def distributions():
         'syntyr.utilities.css': ('utilities.css',),
         'syntyr.print.css': ('print.css',),
         'syntyr.css': core + ('effects.css',),
-        'syntyr.all.css': core + ('semantic.css', 'recipes.css', 'native-recipes.css', 'email.css', 'geometry.css', 'symbols.css', 'ascii.css', 'effects.css', 'motion.css', 'viz.css', 'geo.css', 'data-grid.css', 'utilities.css', 'print.css', 'server.css'),
+        'syntyr.all.css': core + ('semantic.css', 'recipes.css', 'native-recipes.css', 'email.css', 'chat.css', 'geometry.css', 'symbols.css', 'ascii.css', 'effects.css', 'motion.css', 'viz.css', 'geo.css', 'data-grid.css', 'utilities.css', 'print.css', 'server.css'),
         **preset_distributions(),
     }
     return primary

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "scope": "resource metadata only; no artwork or redistribution grant",
+  "resources": [
+    {
+      "id": "visa",
+      "name": "Visa",
+      "source": "https://merchantsignage.visa.com/brandguidelines",
+      "condition": "Only represent payment methods actually accepted.",
+      "reviewed_on": null,
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "mastercard",
+      "name": "Mastercard",
+      "source": "https://www.mastercard.com/brandcenter/us/en/download-artwork.html",
+      "condition": "Use the provider's approved acceptance artwork and merchant terms.",
+      "reviewed_on": null,
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe: official Powered by Stripe badge and brand assets",
+      "source": "https://stripe.com/newsroom/information",
+      "condition": "Use official Powered by Stripe artwork subject to Stripe's Marks Usage Agreement.",
+      "reviewed_on": "2026-12-04",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "apple-pay",
+      "name": "Apple Pay",
+      "source": "https://developer.apple.com/apple-pay/marketing/",
+      "condition": "Use the Apple Pay mark only in connection with Apple Pay payment options.",
+      "reviewed_on": "2026-12-04",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "google-pay",
+      "name": "Google Pay",
+      "source": "https://developers.google.com/pay/api/web/guides/brand-guidelines",
+      "condition": "Use approved acceptance marks; payment buttons must invoke the Google Pay API.",
+      "reviewed_on": "2026-12-04",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "stripe-card-marks",
+      "name": "Stripe: accepted card marks and provider links",
+      "source": "https://support.stripe.com/questions/where-to-find-logos-for-accepted-credit-card-types",
+      "condition": "Check each card network's terms before using its mark.",
+      "reviewed_on": null,
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal: merchant checkout and button guidance",
+      "source": "https://developer.paypal.com/payment-links-buttons/customize/",
+      "condition": "Use provider-approved checkout and button integration; verify applicable terms.",
+      "reviewed_on": null,
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "amex",
+      "name": "American Express: merchant signage",
+      "source": "https://www.americanexpress.com/en-us/business/merchant/supplies/",
+      "condition": "Confirm merchant eligibility and applicable signage terms.",
+      "reviewed_on": null,
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "discover",
+      "name": "Discover: digital acceptance marks",
+      "source": "https://www.discoverglobalnetwork.com/resources/businesses/signage/",
+      "condition": "Confirm actual acceptance and applicable network signage terms.",
+      "reviewed_on": null,
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "app-store",
+      "name": "App Store: official badges and usage agreement",
+      "source": "https://developer.apple.com/app-store/marketing/guidelines/",
+      "condition": "Promote actual App Store availability; observe the marketing agreement.",
+      "reviewed_on": "2026-12-04",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "google-play",
+      "name": "Google Play: official badge builder",
+      "source": "https://play.google.com/intl/pt-BR_ALL/console/about/brand-and-marketing/",
+      "condition": "Confirm actual store availability and applicable badge terms.",
+      "reviewed_on": null,
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "pci-ssc",
+      "name": "PCI SSC: official seal policy",
+      "source": "https://www.pcisecuritystandards.org/faqs/1325/",
+      "condition": "Consult official seal guidance; do not create a generic merchant certification seal.",
+      "reviewed_on": null,
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    }
+  ]
+}
