@@ -1018,6 +1018,50 @@
           "description": "Media part of the list row component; see components/patterns.css for markup."
         },
         {
+          "name": "syn-loader",
+          "description": "Loader presentation in the motion.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-loader--bars",
+          "description": "Bars appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--dashed",
+          "description": "Dashed appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--dots",
+          "description": "Dots appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--dual-ring",
+          "description": "Dual ring appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--hourglass",
+          "description": "Hourglass appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--icon",
+          "description": "Icon appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--orbital",
+          "description": "Orbital appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--progress",
+          "description": "Progress appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--ring",
+          "description": "Ring appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--ripple",
+          "description": "Ripple appearance variant of the loader component; see motion.css for styles."
+        },
+        {
           "name": "syn-logo",
           "description": "Logo presentation in the components/typography.css module; use semantic HTML and consult its component example."
         },
@@ -1384,6 +1428,22 @@
         {
           "name": "syn-skeleton",
           "description": "Visual loading placeholder; do not mistake styling for live loading state."
+        },
+        {
+          "name": "syn-skeleton--avatar",
+          "description": "Avatar appearance variant of the skeleton component; see motion.css for styles."
+        },
+        {
+          "name": "syn-skeleton--media",
+          "description": "Media appearance variant of the skeleton component; see motion.css for styles."
+        },
+        {
+          "name": "syn-skeleton--pulse",
+          "description": "Pulse appearance variant of the skeleton component; see motion.css for styles."
+        },
+        {
+          "name": "syn-skeleton--shimmer",
+          "description": "Shimmer appearance variant of the skeleton component; see motion.css for styles."
         },
         {
           "name": "syn-skeleton--short",
