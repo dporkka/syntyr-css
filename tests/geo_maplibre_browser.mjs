@@ -29,6 +29,7 @@ const workerBuild = await build({
 });
 const workerScript = workerBuild.outputFiles[0].text;
 const publicFiles = new Map([
+  ["/theme-adapter.mjs", {content: await readFile(path.join(root, "integrations/maplibre/theme-adapter.mjs")), type: "text/javascript; charset=utf-8"}],
   ["/tests/fixtures/geo-maplibre.html", {content: await readFile(path.join(root, "tests/fixtures/geo-maplibre.html")), type: "text/html; charset=utf-8"}],
   ["/tests/fixtures/geo-maplibre-app.js", {content: await readFile(path.join(root, "tests/fixtures/geo-maplibre-app.js")), type: "text/javascript; charset=utf-8"}],
   ["/dist/syntyr.core.css", {content: await readFile(path.join(root, "dist/syntyr.core.css")), type: "text/css; charset=utf-8"}],
@@ -147,6 +148,33 @@ try {
     assert.equal(await page.evaluate(() => window.__geoFixture.selectSite("site-missing")),false,
       "Client UI must not select an unknown record; real authorization still belongs on the server");
     assert.equal(await page.locator("#site-selected-name").textContent(),"Site B");
+
+    // Real same-schema paint updates must not recreate MapLibre sources, alter
+    // operational filters or clear the host's marker and selected-record state.
+    const themeProof=await page.evaluate(async()=>{
+      const {readGeoColors,applyGeoColors}=await import('/theme-adapter.mjs');
+      const map=window.__geoMap, shell=document.querySelector('.syn-geo-shell');
+      map.addSource('synthetic-inventory',{type:'geojson',cluster:true,clusterRadius:50,data:{type:'FeatureCollection',features:[{type:'Feature',id:1,geometry:{type:'Point',coordinates:[-73.95,40.77]},properties:{status:'active'}}]}});
+      map.addLayer({id:'synthetic-inventory',type:'circle',source:'synthetic-inventory',filter:['==',['get','status'],'active'],paint:{'circle-color':'#123456'}});
+      map.setFeatureState({source:'synthetic-inventory',id:1},{selected:true});
+      const source=map.getSource('synthetic-inventory');
+      const state=()=>({camera:[map.getCenter().toArray(),map.getZoom(),map.getBearing(),map.getPitch()],selected:window.__geoFixture.getSelected(),filter:map.getFilter('synthetic-inventory'),featureState:map.getFeatureState({source:'synthetic-inventory',id:1}),cluster:map.getStyle().sources['synthetic-inventory'].cluster,paint:map.getPaintProperty('synthetic-inventory','circle-color')});
+      const before=state();
+      let expected;
+      for(const palette of ['light','midnight','monochrome','light']){
+        shell.classList.remove('syn-geo-palette-light','syn-geo-palette-midnight','syn-geo-palette-monochrome');
+        shell.classList.add('syn-geo-palette-'+palette);
+        const colors=readGeoColors(getComputedStyle(shell));
+        applyGeoColors(map,colors,[{id:'offline-background',role:'land',property:'background-color'}]);
+        expected=colors.land;
+      }
+      const result={before,after:state(),sameSource:source===map.getSource('synthetic-inventory'),expected,background:map.getPaintProperty('offline-background','background-color')};
+      map.removeLayer('synthetic-inventory');map.removeSource('synthetic-inventory');
+      return result;
+    });
+    assert.deepEqual(themeProof.after,themeProof.before);
+    assert.equal(themeProof.sameSource,true);
+    assert.equal(themeProof.background,themeProof.expected);
 
     const before = await page.evaluate(()=>window.__geoMap.getZoom());
     await page.getByRole("button",{name:"Zoom in"}).click();
