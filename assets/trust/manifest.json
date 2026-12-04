@@ -8,7 +8,13 @@
       "category": "Payment methods",
       "condition": "Only where credit cards are accepted.",
       "icon": "credit-card-icon.svg",
-      "badge": "credit-card-badge.svg"
+      "badge": "credit-card-badge.svg",
+      "variants": {
+        "badge-dark": "credit-card-badge-dark.svg",
+        "badge-mono": "credit-card-badge-mono.svg",
+        "icon-dark": "credit-card-icon-dark.svg",
+        "icon-mono": "credit-card-icon-mono.svg"
+      }
     },
     {
       "id": "debit-card",
@@ -16,7 +22,13 @@
       "category": "Payment methods",
       "condition": "Only where debit cards are accepted.",
       "icon": "debit-card-icon.svg",
-      "badge": "debit-card-badge.svg"
+      "badge": "debit-card-badge.svg",
+      "variants": {
+        "badge-dark": "debit-card-badge-dark.svg",
+        "badge-mono": "debit-card-badge-mono.svg",
+        "icon-dark": "debit-card-icon-dark.svg",
+        "icon-mono": "debit-card-icon-mono.svg"
+      }
     },
     {
       "id": "digital-wallet",
@@ -24,7 +36,13 @@
       "category": "Payment methods",
       "condition": "Only where supported wallets are accepted.",
       "icon": "digital-wallet-icon.svg",
-      "badge": "digital-wallet-badge.svg"
+      "badge": "digital-wallet-badge.svg",
+      "variants": {
+        "badge-dark": "digital-wallet-badge-dark.svg",
+        "badge-mono": "digital-wallet-badge-mono.svg",
+        "icon-dark": "digital-wallet-icon-dark.svg",
+        "icon-mono": "digital-wallet-icon-mono.svg"
+      }
     },
     {
       "id": "bank-transfer",
@@ -32,7 +50,13 @@
       "category": "Payment methods",
       "condition": "Only where bank transfers are supported.",
       "icon": "bank-transfer-icon.svg",
-      "badge": "bank-transfer-badge.svg"
+      "badge": "bank-transfer-badge.svg",
+      "variants": {
+        "badge-dark": "bank-transfer-badge-dark.svg",
+        "badge-mono": "bank-transfer-badge-mono.svg",
+        "icon-dark": "bank-transfer-icon-dark.svg",
+        "icon-mono": "bank-transfer-icon-mono.svg"
+      }
     },
     {
       "id": "instant-payment",
@@ -40,7 +64,13 @@
       "category": "Payment methods",
       "condition": "Only where the payment method supports instant payment.",
       "icon": "instant-payment-icon.svg",
-      "badge": "instant-payment-badge.svg"
+      "badge": "instant-payment-badge.svg",
+      "variants": {
+        "badge-dark": "instant-payment-badge-dark.svg",
+        "badge-mono": "instant-payment-badge-mono.svg",
+        "icon-dark": "instant-payment-icon-dark.svg",
+        "icon-mono": "instant-payment-icon-mono.svg"
+      }
     },
     {
       "id": "secure-checkout",
@@ -48,7 +78,13 @@
       "category": "Security and privacy",
       "condition": "Only when checkout security controls support this statement.",
       "icon": "secure-checkout-icon.svg",
-      "badge": "secure-checkout-badge.svg"
+      "badge": "secure-checkout-badge.svg",
+      "variants": {
+        "badge-dark": "secure-checkout-badge-dark.svg",
+        "badge-mono": "secure-checkout-badge-mono.svg",
+        "icon-dark": "secure-checkout-icon-dark.svg",
+        "icon-mono": "secure-checkout-icon-mono.svg"
+      }
     },
     {
       "id": "encrypted-connection",
@@ -56,7 +92,13 @@
       "category": "Security and privacy",
       "condition": "Only for connections protected by encryption.",
       "icon": "encrypted-connection-icon.svg",
-      "badge": "encrypted-connection-badge.svg"
+      "badge": "encrypted-connection-badge.svg",
+      "variants": {
+        "badge-dark": "encrypted-connection-badge-dark.svg",
+        "badge-mono": "encrypted-connection-badge-mono.svg",
+        "icon-dark": "encrypted-connection-icon-dark.svg",
+        "icon-mono": "encrypted-connection-icon-mono.svg"
+      }
     },
     {
       "id": "two-factor",
@@ -64,7 +106,13 @@
       "category": "Security and privacy",
       "condition": "Only where two-factor authentication is available.",
       "icon": "two-factor-icon.svg",
-      "badge": "two-factor-badge.svg"
+      "badge": "two-factor-badge.svg",
+      "variants": {
+        "badge-dark": "two-factor-badge-dark.svg",
+        "badge-mono": "two-factor-badge-mono.svg",
+        "icon-dark": "two-factor-icon-dark.svg",
+        "icon-mono": "two-factor-icon-mono.svg"
+      }
     },
     {
       "id": "privacy-policy",
@@ -72,7 +120,13 @@
       "category": "Security and privacy",
       "condition": "Link to your actual privacy policy.",
       "icon": "privacy-policy-icon.svg",
-      "badge": "privacy-policy-badge.svg"
+      "badge": "privacy-policy-badge.svg",
+      "variants": {
+        "badge-dark": "privacy-policy-badge-dark.svg",
+        "badge-mono": "privacy-policy-badge-mono.svg",
+        "icon-dark": "privacy-policy-icon-dark.svg",
+        "icon-mono": "privacy-policy-icon-mono.svg"
+      }
     },
     {
       "id": "security-policy",
@@ -80,7 +134,13 @@
       "category": "Security and privacy",
       "condition": "Link to your actual security policy.",
       "icon": "security-policy-icon.svg",
-      "badge": "security-policy-badge.svg"
+      "badge": "security-policy-badge.svg",
+      "variants": {
+        "badge-dark": "security-policy-badge-dark.svg",
+        "badge-mono": "security-policy-badge-mono.svg",
+        "icon-dark": "security-policy-icon-dark.svg",
+        "icon-mono": "security-policy-icon-mono.svg"
+      }
     },
     {
       "id": "compliance-information",
@@ -88,7 +148,13 @@
       "category": "Security and privacy",
       "condition": "Link to scoped, current compliance evidence; not a certification.",
       "icon": "compliance-information-icon.svg",
-      "badge": "compliance-information-badge.svg"
+      "badge": "compliance-information-badge.svg",
+      "variants": {
+        "badge-dark": "compliance-information-badge-dark.svg",
+        "badge-mono": "compliance-information-badge-mono.svg",
+        "icon-dark": "compliance-information-icon-dark.svg",
+        "icon-mono": "compliance-information-icon-mono.svg"
+      }
     },
     {
       "id": "accessibility-statement",
@@ -96,7 +162,13 @@
       "category": "Security and privacy",
       "condition": "Link to your actual accessibility statement.",
       "icon": "accessibility-statement-icon.svg",
-      "badge": "accessibility-statement-badge.svg"
+      "badge": "accessibility-statement-badge.svg",
+      "variants": {
+        "badge-dark": "accessibility-statement-badge-dark.svg",
+        "badge-mono": "accessibility-statement-badge-mono.svg",
+        "icon-dark": "accessibility-statement-icon-dark.svg",
+        "icon-mono": "accessibility-statement-icon-mono.svg"
+      }
     },
     {
       "id": "refund-policy",
@@ -104,7 +176,16 @@
       "category": "Refunds and guarantees",
       "condition": "Link to your current refund policy.",
       "icon": "refund-policy-icon.svg",
-      "badge": "refund-policy-badge.svg"
+      "badge": "refund-policy-badge.svg",
+      "variants": {
+        "badge-dark": "refund-policy-badge-dark.svg",
+        "badge-mono": "refund-policy-badge-mono.svg",
+        "icon-dark": "refund-policy-icon-dark.svg",
+        "icon-mono": "refund-policy-icon-mono.svg",
+        "circle": "refund-policy-circle.svg",
+        "shield": "refund-policy-shield.svg",
+        "ribbon": "refund-policy-ribbon.svg"
+      }
     },
     {
       "id": "money-back",
@@ -112,7 +193,16 @@
       "category": "Refunds and guarantees",
       "condition": "Only where your terms provide a money-back guarantee.",
       "icon": "money-back-icon.svg",
-      "badge": "money-back-badge.svg"
+      "badge": "money-back-badge.svg",
+      "variants": {
+        "badge-dark": "money-back-badge-dark.svg",
+        "badge-mono": "money-back-badge-mono.svg",
+        "icon-dark": "money-back-icon-dark.svg",
+        "icon-mono": "money-back-icon-mono.svg",
+        "circle": "money-back-circle.svg",
+        "shield": "money-back-shield.svg",
+        "ribbon": "money-back-ribbon.svg"
+      }
     },
     {
       "id": "30-day-refund",
@@ -120,7 +210,16 @@
       "category": "Refunds and guarantees",
       "condition": "Only where the published refund period is 30 days.",
       "icon": "30-day-refund-icon.svg",
-      "badge": "30-day-refund-badge.svg"
+      "badge": "30-day-refund-badge.svg",
+      "variants": {
+        "badge-dark": "30-day-refund-badge-dark.svg",
+        "badge-mono": "30-day-refund-badge-mono.svg",
+        "icon-dark": "30-day-refund-icon-dark.svg",
+        "icon-mono": "30-day-refund-icon-mono.svg",
+        "circle": "30-day-refund-circle.svg",
+        "shield": "30-day-refund-shield.svg",
+        "ribbon": "30-day-refund-ribbon.svg"
+      }
     },
     {
       "id": "satisfaction",
@@ -128,7 +227,16 @@
       "category": "Refunds and guarantees",
       "condition": "Only where your published guarantee supports this claim.",
       "icon": "satisfaction-icon.svg",
-      "badge": "satisfaction-badge.svg"
+      "badge": "satisfaction-badge.svg",
+      "variants": {
+        "badge-dark": "satisfaction-badge-dark.svg",
+        "badge-mono": "satisfaction-badge-mono.svg",
+        "icon-dark": "satisfaction-icon-dark.svg",
+        "icon-mono": "satisfaction-icon-mono.svg",
+        "circle": "satisfaction-circle.svg",
+        "shield": "satisfaction-shield.svg",
+        "ribbon": "satisfaction-ribbon.svg"
+      }
     },
     {
       "id": "easy-returns",
@@ -136,7 +244,16 @@
       "category": "Refunds and guarantees",
       "condition": "Only where the actual returns process supports this claim.",
       "icon": "easy-returns-icon.svg",
-      "badge": "easy-returns-badge.svg"
+      "badge": "easy-returns-badge.svg",
+      "variants": {
+        "badge-dark": "easy-returns-badge-dark.svg",
+        "badge-mono": "easy-returns-badge-mono.svg",
+        "icon-dark": "easy-returns-icon-dark.svg",
+        "icon-mono": "easy-returns-icon-mono.svg",
+        "circle": "easy-returns-circle.svg",
+        "shield": "easy-returns-shield.svg",
+        "ribbon": "easy-returns-ribbon.svg"
+      }
     },
     {
       "id": "cancel-anytime",
@@ -144,7 +261,16 @@
       "category": "Refunds and guarantees",
       "condition": "Only where cancellation terms permit cancellation at any time.",
       "icon": "cancel-anytime-icon.svg",
-      "badge": "cancel-anytime-badge.svg"
+      "badge": "cancel-anytime-badge.svg",
+      "variants": {
+        "badge-dark": "cancel-anytime-badge-dark.svg",
+        "badge-mono": "cancel-anytime-badge-mono.svg",
+        "icon-dark": "cancel-anytime-icon-dark.svg",
+        "icon-mono": "cancel-anytime-icon-mono.svg",
+        "circle": "cancel-anytime-circle.svg",
+        "shield": "cancel-anytime-shield.svg",
+        "ribbon": "cancel-anytime-ribbon.svg"
+      }
     },
     {
       "id": "free-trial",
@@ -152,7 +278,16 @@
       "category": "Refunds and guarantees",
       "condition": "Disclose trial duration, eligibility and any automatic renewal.",
       "icon": "free-trial-icon.svg",
-      "badge": "free-trial-badge.svg"
+      "badge": "free-trial-badge.svg",
+      "variants": {
+        "badge-dark": "free-trial-badge-dark.svg",
+        "badge-mono": "free-trial-badge-mono.svg",
+        "icon-dark": "free-trial-icon-dark.svg",
+        "icon-mono": "free-trial-icon-mono.svg",
+        "circle": "free-trial-circle.svg",
+        "shield": "free-trial-shield.svg",
+        "ribbon": "free-trial-ribbon.svg"
+      }
     },
     {
       "id": "free-shipping",
@@ -160,7 +295,13 @@
       "category": "Service and delivery",
       "condition": "Disclose applicable thresholds, territories and exclusions.",
       "icon": "free-shipping-icon.svg",
-      "badge": "free-shipping-badge.svg"
+      "badge": "free-shipping-badge.svg",
+      "variants": {
+        "badge-dark": "free-shipping-badge-dark.svg",
+        "badge-mono": "free-shipping-badge-mono.svg",
+        "icon-dark": "free-shipping-icon-dark.svg",
+        "icon-mono": "free-shipping-icon-mono.svg"
+      }
     },
     {
       "id": "tracked-delivery",
@@ -168,7 +309,13 @@
       "category": "Service and delivery",
       "condition": "Only when tracking is provided.",
       "icon": "tracked-delivery-icon.svg",
-      "badge": "tracked-delivery-badge.svg"
+      "badge": "tracked-delivery-badge.svg",
+      "variants": {
+        "badge-dark": "tracked-delivery-badge-dark.svg",
+        "badge-mono": "tracked-delivery-badge-mono.svg",
+        "icon-dark": "tracked-delivery-icon-dark.svg",
+        "icon-mono": "tracked-delivery-icon-mono.svg"
+      }
     },
     {
       "id": "customer-support",
@@ -176,7 +323,13 @@
       "category": "Service and delivery",
       "condition": "Only where customer support is offered.",
       "icon": "customer-support-icon.svg",
-      "badge": "customer-support-badge.svg"
+      "badge": "customer-support-badge.svg",
+      "variants": {
+        "badge-dark": "customer-support-badge-dark.svg",
+        "badge-mono": "customer-support-badge-mono.svg",
+        "icon-dark": "customer-support-icon-dark.svg",
+        "icon-mono": "customer-support-icon-mono.svg"
+      }
     },
     {
       "id": "24-hour-support",
@@ -184,7 +337,13 @@
       "category": "Service and delivery",
       "condition": "Only when support is available around the clock every day.",
       "icon": "24-hour-support-icon.svg",
-      "badge": "24-hour-support-badge.svg"
+      "badge": "24-hour-support-badge.svg",
+      "variants": {
+        "badge-dark": "24-hour-support-badge-dark.svg",
+        "badge-mono": "24-hour-support-badge-mono.svg",
+        "icon-dark": "24-hour-support-icon-dark.svg",
+        "icon-mono": "24-hour-support-icon-mono.svg"
+      }
     },
     {
       "id": "warranty",
@@ -192,7 +351,13 @@
       "category": "Service and delivery",
       "condition": "Link to actual warranty terms and exclusions.",
       "icon": "warranty-icon.svg",
-      "badge": "warranty-badge.svg"
+      "badge": "warranty-badge.svg",
+      "variants": {
+        "badge-dark": "warranty-badge-dark.svg",
+        "badge-mono": "warranty-badge-mono.svg",
+        "icon-dark": "warranty-icon-dark.svg",
+        "icon-mono": "warranty-icon-mono.svg"
+      }
     }
   ]
 }

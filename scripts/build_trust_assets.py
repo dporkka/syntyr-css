@@ -53,6 +53,11 @@ BRANDS = (
     ("Apple Pay", "https://developer.apple.com/apple-pay/marketing/"),
     ("Google Pay", "https://developers.google.com/pay/api/web/guides/brand-guidelines"),
     ("Stripe: accepted card marks and provider links", "https://support.stripe.com/questions/where-to-find-logos-for-accepted-credit-card-types"),
+    ("PayPal: merchant checkout and button guidance", "https://developer.paypal.com/payment-links-buttons/customize/"),
+    ("American Express: merchant signage", "https://www.americanexpress.com/en-us/business/merchant/supplies/"),
+    ("Discover: digital acceptance marks", "https://www.discoverglobalnetwork.com/resources/businesses/signage/"),
+    ("App Store: official badges and usage agreement", "https://developer.apple.com/app-store/marketing/guidelines/"),
+    ("Google Play: official badge builder", "https://play.google.com/intl/pt-BR_ALL/console/about/brand-and-marketing/"),
     ("PCI SSC: official seal policy", "https://www.pcisecuritystandards.org/faqs/1325/"),
 )
 
@@ -63,30 +68,69 @@ def svg(label, glyph, badge):
         return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="{title}"><title>{title}</title><g fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{body}</g></svg>\n'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 48" width="264" height="48" role="img" aria-label="{title}"><title>{title}</title><rect x="0.5" y="0.5" width="263" height="47" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><g transform="translate(12 12)" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{body}</g><text x="46" y="29" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#0f172a">{title}</text></svg>\n'
 
+PALETTES = {
+    "dark": {"#f8fafc": "#0f172a", "#cbd5e1": "#64748b", "#334155": "#e2e8f0", "#0f172a": "#f8fafc"},
+    "mono": {"#f8fafc": "#ffffff", "#cbd5e1": "#333333", "#334155": "#111111", "#0f172a": "#111111"},
+}
+
+def variant(content, theme):
+    # One pass prevents replacement values from being remapped.
+    import re
+    return re.sub(r"#[0-9a-f]{6}", lambda m: PALETTES[theme].get(m[0], m[0]), content)
+
+def seal(label, glyph, shape):
+    title = html.escape(label)
+    backgrounds = {
+        "circle": '<circle cx="100" cy="100" r="96" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>',
+        "shield": '<path d="M100 5 190 28v68c0 43-39 77-90 99C49 173 10 139 10 96V28z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>',
+        "ribbon": '<path d="M45 125 30 196l40-20 30 18 30-18 40 20-15-71z" fill="#cbd5e1"/><circle cx="100" cy="84" r="78" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>',
+    }
+    words = label.split()
+    if len(words) > 1:
+        split = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i]))-len(" ".join(words[i:]))))
+        lines = [" ".join(words[:split]), " ".join(words[split:])]
+    else:
+        lines = words
+    text = "".join(f'<text x="100" y="{101+i*19}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="#0f172a">{html.escape(line)}</text>' for i,line in enumerate(lines))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="{title}"><title>{title}</title>{backgrounds[shape]}<g transform="translate(82 42) scale(1.5)" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{GLYPHS[glyph]}</g>{text}</svg>\n'
+
 def outputs():
     result = {}
     manifest = []
     sections = {}
     for ident, label, category, glyph, condition in ASSETS:
         entry = dict(id=ident, label=label, category=category, condition=condition, icon=ident+'-icon.svg', badge=ident+'-badge.svg')
+        entry["variants"] = {}
         manifest.append(entry)
         cards = []
         for kind in ("badge", "icon"):
             name = entry[kind]
             content = svg(label, glyph, kind == "badge")
             result["assets/trust/" + name] = content
+            for theme in PALETTES:
+                vname = name.removesuffix(".svg") + "-" + theme + ".svg"
+                result["assets/trust/" + vname] = variant(content, theme)
+                entry["variants"][kind + "-" + theme] = vname
             href = "../assets/trust/" + name
             width, height = (264, 48) if kind == "badge" else (24, 24)
             embed = f'<img src="/assets/trust/{name}" alt="{html.escape(label)}" width="{width}" height="{height}">'
             # No external dependency; editable snippets remain selectable without JS.
             cards.append(f'<div class="asset-variant"><img src="{href}" alt="{html.escape(label)} ({kind})" width="{width}" height="{height}"><a href="{href}" download>Download {kind} SVG</a><details><summary>Embed {kind}</summary><label>HTML image (self-host file)<textarea readonly rows="3">{html.escape(embed)}</textarea></label><button type="button" hidden>Copy HTML</button><label>Inline SVG<textarea readonly rows="4">{html.escape(content.strip())}</textarea></label><button type="button" hidden>Copy SVG</button></details></div>')
+        if category == "Refunds and guarantees":
+            for shape in ("circle", "shield", "ribbon"):
+                name = ident + "-" + shape + ".svg"
+                result["assets/trust/" + name] = seal(label, glyph, shape)
+                entry["variants"][shape] = name
+        variants = " ".join(f'<a href="../assets/trust/{name}" download>{html.escape(key.replace("-", " "))}</a>' for key, name in entry["variants"].items())
+        cards.append(f'<details><summary>More styles ({len(entry["variants"])})</summary><p>{variants}</p></details>')
         sections.setdefault(category, []).append(f'<article class="asset-card"><h3>{html.escape(label)}</h3><p>{html.escape(condition)}</p>{"".join(cards)}</article>')
     result["assets/trust/manifest.json"] = json.dumps({"version": 1, "license": "MIT", "assets": manifest}, indent=2, ensure_ascii=False) + "\n"
+    result["assets/trust/editor-data.mjs"] = "export const assets = " + json.dumps([dict(id=i,label=l,glyph=GLYPHS[g],condition=c) for i,l,_,g,c in ASSETS], ensure_ascii=False) + ";\n"
     groups = "".join(f'<section><h2>{html.escape(category)}</h2><div class="asset-grid">{"".join(cards)}</div></section>' for category, cards in sections.items())
     links = "".join(f'<li><a href="{url}">{html.escape(name)}</a></li>' for name, url in BRANDS)
     result["docs/trust-assets.html"] = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Original embeddable SVG payment, privacy, refund and service badges and icons."><title>Trust badges and payment icons — Syntyr</title><link rel="canonical" href="https://syntyr-css.pages.dev/docs/trust-assets"><link rel="stylesheet" href="../dist/syntyr.core.css"><link rel="stylesheet" href="trust-assets.css"><script src="trust-assets.js" defer></script></head>
-<body class="syn-root syn-page" data-syn-theme="studio"><main class="asset-shell"><nav aria-label="Breadcrumb"><a href="../index.html">Syntyr</a> / <a href="design-resources.html">Design resources</a></nav><h1>Trust badges &amp; payment icons</h1><p>24 original MIT-licensed Community templates. Download SVG images or copy inline SVG and HTML. No Syntyr runtime is required to embed them.</p><p>These are templates, not evidence of security, certification or a guarantee. No official certification seal or provider artwork is included. Use only when the stated condition is true. Link claims to actual policies or evidence.</p><p><a href="../assets/trust/manifest.json">Machine-readable asset manifest</a> · <a href="../LICENSE">MIT license</a></p><label id="asset-search-label" hidden>Search assets <input id="asset-search" type="search" placeholder="Refund, card, privacy…"></label><p id="asset-status" role="status"></p>{groups}<section><h2>Official payment marks and compliance guidance</h2><p>Obtain authorized marks directly from providers. Do not recolor, redraw or redistribute third-party marks under Syntyr's MIT license. PCI SSC does not issue a generic merchant compliance seal.</p><ul>{links}</ul></section></main></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Original embeddable SVG payment, privacy, refund and service badges and icons."><title>Trust badges and payment icons — Syntyr</title><link rel="canonical" href="https://syntyr-css.pages.dev/docs/trust-assets"><link rel="stylesheet" href="../dist/syntyr.core.css"><link rel="stylesheet" href="trust-assets.css"><script src="trust-assets.js" defer></script><script type="module" src="trust-asset-editor.mjs"></script></head>
+<body class="syn-root syn-page" data-syn-theme="studio"><main class="asset-shell"><nav aria-label="Breadcrumb"><a href="../index.html">Syntyr</a> / <a href="design-resources.html">Design resources</a></nav><h1>Trust badges &amp; payment icons</h1><p>24 original MIT-licensed Community templates with 165 downloadable SVGs. Download SVG images or copy inline SVG and HTML. No Syntyr runtime is required to embed them.</p><p>These are templates, not evidence of security, certification or a guarantee. No official certification seal or provider artwork is included. Use only when the stated condition is true. Link claims to actual policies or evidence.</p><p><a href="../assets/trust/manifest.json">Machine-readable asset manifest</a> · <a href="../LICENSE">MIT license</a></p><label id="asset-search-label" hidden>Search assets <input id="asset-search" type="search" placeholder="Refund, card, privacy…"></label><p id="asset-status" role="status"></p><section id="asset-editor" hidden><h2>Customize an original badge</h2><p>Local preview and export. Custom labels are your own claims; verify them before publishing.</p><div class="asset-controls"><label>Template<select id="edit-template"></select></label><label>Label<input id="edit-label" maxlength="80"></label><label>Shape<select id="edit-shape"><option value="bar">Bar</option><option value="circle">Circle</option><option value="shield">Shield</option><option value="ribbon">Ribbon</option></select></label><label>Appearance<select id="edit-theme"><option value="light">Light</option><option value="dark">Dark</option><option value="mono">Monochrome</option></select></label><label>Accent color<input id="edit-accent" type="color" value="#334155"></label><label>Raster scale<select id="edit-scale"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option></select></label></div><p id="edit-condition"></p><div class="asset-preview"><img id="edit-preview" alt="Badge preview"></div><label>Inline SVG<textarea id="edit-code" readonly rows="4"></textarea></label><div class="asset-actions"><button type="button" id="edit-copy">Copy SVG</button><button type="button" data-export="svg">Download SVG</button><button type="button" data-export="png">Download PNG</button><button type="button" data-export="webp">Download WebP</button></div><p id="edit-status" role="status"></p><h3>Compose a trust bar</h3><p>Choose the original claims that apply to your site, then copy the responsive HTML. Self-host the matching assets.</p><div id="bar-choices"></div><label>Trust bar HTML<textarea id="bar-code" readonly rows="4"></textarea></label><button type="button" id="bar-copy">Copy trust bar</button></section>{groups}<section><h2>Official payment marks and compliance guidance</h2><p>Obtain authorized marks directly from providers. Do not recolor, redraw or redistribute third-party marks under Syntyr's MIT license. PCI SSC does not issue a generic merchant compliance seal.</p><ul>{links}</ul></section></main></body></html>
 """
     return result
 
