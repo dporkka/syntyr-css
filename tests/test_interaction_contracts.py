@@ -18,7 +18,7 @@ class InteractionContractTests(unittest.TestCase):
         self.assertEqual(result["schema_version"], 1)
         self.assertEqual(result["release_status"], "unreleased_candidate")
         self.assertEqual([c["id"] for c in result["contracts"]],
-                         ["combobox", "dialog", "disclosure", "dropdown", "sortable-table"])
+                         ["combobox", "date-range", "dialog", "disclosure", "dropdown", "multiselect", "one-time-code", "segmented-control", "sortable-table", "switch", "toast"])
         self.assertEqual(result, self.catalog.get_interaction_contracts(release=CANDIDATE))
 
     def test_lookup_and_unknown_contract(self):

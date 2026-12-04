@@ -143,7 +143,7 @@ def build_manifest() -> dict:
         badge_modules = module[1].split(" + ")
         valid_modules = {"syntyr.core.css", "syntyr.recipes.css",
                          "syntyr.geometry.css", "syntyr.viz.css",
-                         "syntyr.semantic.css", "syntyr.utilities.css", "syntyr.motion.css"}
+                         "syntyr.semantic.css", "syntyr.utilities.css", "syntyr.motion.css", "syntyr.native-recipes.css"}
         if not badge_modules or any(name not in valid_modules for name in badge_modules):
             raise ValueError(f"Unexpected CSS module: {module[1]}")
         # Keep the stable primary-module field for existing gallery consumers.
