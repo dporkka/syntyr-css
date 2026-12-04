@@ -1,0 +1,13 @@
+package main
+
+import "strconv"
+
+templ choice(version int) {
+ <div id="region" data-version={ strconv.Itoa(version) }>
+  <label for="remote">City { strconv.Itoa(version) }</label>
+  <select id="remote" name="city" required>
+   <option value="">Choose</option>
+   <option value="native">Native</option>
+  </select>
+ </div>
+}
