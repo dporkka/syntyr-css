@@ -659,6 +659,459 @@
   ],
   "examples": [
     {
+      "id": "catalog-business-cards-title",
+      "title": "Business cards",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "Four practical business cards with native headings, status labels and application-owned actions.",
+      "keywords": [
+        "integration",
+        "notification",
+        "profile",
+        "inventory",
+        "cards",
+        "status",
+        "avatar"
+      ],
+      "category": "data",
+      "use_cases": [
+        "saas-dashboard"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-business-cards-title",
+      "playground_url": "docs/playground.html#component=catalog-business-cards-title",
+      "elements": [
+        "article",
+        "button",
+        "div",
+        "h3",
+        "p",
+        "span"
+      ],
+      "classes": [
+        "syn-avatar",
+        "syn-button",
+        "syn-button--ghost",
+        "syn-button--outline",
+        "syn-grid",
+        "syn-inline",
+        "syn-muted",
+        "syn-panel",
+        "syn-stack",
+        "syn-stat-value",
+        "syn-status",
+        "syn-status--success",
+        "syn-status--warning"
+      ],
+      "native_feature_requirements": [],
+      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:14rem\">\n  <article class=\"syn-panel syn-stack\"><h3>Calendar integration</h3><p class=\"syn-status syn-status--success\">Connected</p><p class=\"syn-muted\">Last synced 5 minutes ago.</p><button type=\"button\" class=\"syn-button syn-button--outline\">Manage connection</button></article>\n  <article class=\"syn-panel syn-stack\"><h3>New notification</h3><p class=\"syn-status syn-status--warning\">Unread</p><p>Review the latest account activity.</p><button type=\"button\" class=\"syn-button syn-button--ghost\">Mark as read</button></article>\n  <article class=\"syn-panel syn-stack\"><div class=\"syn-inline\"><span class=\"syn-avatar\" aria-hidden=\"true\">AM</span><h3>Alex Morgan</h3></div><p class=\"syn-muted\">Account administrator</p><button type=\"button\" class=\"syn-button\">View profile</button></article>\n  <article class=\"syn-panel syn-stack\"><h3>Inventory item</h3><p class=\"syn-stat-value\">24</p><p class=\"syn-status syn-status--success\">In stock</p><button type=\"button\" class=\"syn-button syn-button--outline\">View details</button></article>\n</div>"
+    },
+    {
+      "id": "catalog-segmented-controls-title",
+      "title": "Segmented and busy controls",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "Native radio and checkbox controls maintain real selection state; the disabled busy button illustrates an application-owned pending request.",
+      "keywords": [
+        "radio",
+        "segmented",
+        "toggle",
+        "checkbox",
+        "busy",
+        "loading",
+        "disabled",
+        "button"
+      ],
+      "category": "forms",
+      "use_cases": [
+        "forms-workflow",
+        "saas-dashboard"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-segmented-controls-title",
+      "playground_url": "docs/playground.html#component=catalog-segmented-controls-title",
+      "elements": [
+        "button",
+        "div",
+        "fieldset",
+        "form",
+        "input",
+        "label",
+        "legend",
+        "span"
+      ],
+      "classes": [
+        "syn-button",
+        "syn-button--primary",
+        "syn-chip",
+        "syn-fieldset",
+        "syn-filter-choices",
+        "syn-inline",
+        "syn-stack"
+      ],
+      "native_feature_requirements": [],
+      "html": "<div class=\"syn-stack\">\n  <form class=\"syn-stack\">\n    <fieldset class=\"syn-fieldset\"><legend>Display density</legend><div class=\"syn-filter-choices\">\n      <label class=\"syn-chip\"><input type=\"radio\" name=\"density\" value=\"comfortable\" checked>Comfortable</label>\n      <label class=\"syn-chip\"><input type=\"radio\" name=\"density\" value=\"compact\">Compact</label>\n    </div></fieldset>\n    <fieldset class=\"syn-fieldset\"><legend>Preferences</legend><div class=\"syn-filter-choices\"><label class=\"syn-chip\"><input type=\"checkbox\" name=\"include-archived\">Include archived</label></div></fieldset>\n  </form>\n  <div class=\"syn-inline\"><button type=\"button\" class=\"syn-button syn-button--primary\" aria-busy=\"true\" disabled>Saving…</button><span role=\"status\">Request pending (example)</span></div>\n</div>"
+    },
+    {
+      "id": "catalog-expandable-card-title",
+      "title": "Expandable card",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "Use native details and summary for an expandable card that works without JavaScript.",
+      "keywords": [
+        "card",
+        "expandable",
+        "native",
+        "details",
+        "disclosure",
+        "progressive"
+      ],
+      "category": "interactive",
+      "use_cases": [
+        "saas-dashboard",
+        "content-docs"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-expandable-card-title",
+      "playground_url": "docs/playground.html#component=catalog-expandable-card-title",
+      "elements": [
+        "article",
+        "details",
+        "h3",
+        "li",
+        "p",
+        "summary",
+        "ul"
+      ],
+      "classes": [
+        "syn-list",
+        "syn-panel",
+        "syn-stack"
+      ],
+      "native_feature_requirements": [],
+      "html": "<article class=\"syn-panel syn-stack\">\n  <h3>Account activity</h3>\n  <p>Recent changes are ready to review.</p>\n  <details><summary>View activity details</summary><ul class=\"syn-list\"><li>Account preferences updated</li><li>Weekly report generated</li></ul></details>\n</article>"
+    },
+    {
+      "id": "catalog-expressive-surfaces-title",
+      "title": "Expressive card surfaces",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "Token-based decorative surfaces keep text on theme-relative backgrounds. Translucency is optional; the frosted treatment is not a contrast guarantee over arbitrary media.",
+      "keywords": [
+        "card",
+        "glass",
+        "frosted",
+        "translucent",
+        "brutalist",
+        "spotlight",
+        "gradient",
+        "surface"
+      ],
+      "category": "layout",
+      "use_cases": [
+        "marketing-site",
+        "saas-dashboard"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-expressive-surfaces-title",
+      "playground_url": "docs/playground.html#component=catalog-expressive-surfaces-title",
+      "elements": [
+        "article",
+        "div",
+        "h3",
+        "p"
+      ],
+      "classes": [
+        "syn-grid",
+        "syn-panel",
+        "syn-stack"
+      ],
+      "native_feature_requirements": [],
+      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:color-mix(in srgb,var(--syn-surface) 92%,transparent); --syn-panel-radius:1rem; backdrop-filter:blur(8px)\"><h3>Frosted</h3><p>Subtle translucent surface.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-border-width:3px; --syn-panel-border-color:var(--syn-text); box-shadow:4px 4px 0 var(--syn-text)\"><h3>Brutalist</h3><p>Strong graphic outline.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:radial-gradient(circle at top left,var(--syn-accent-soft),transparent 75%) var(--syn-surface); --syn-panel-radius:.75rem\"><h3>Spotlight</h3><p>Soft thematic emphasis.</p></article>\n</div>"
+    },
+    {
+      "id": "catalog-editorial-cards-title",
+      "title": "Editorial card compositions",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "Combine semantic editorial panels into a flexible bento-style collection. The example quote is fictional.",
+      "keywords": [
+        "bento",
+        "portfolio",
+        "testimonial",
+        "feature",
+        "editorial",
+        "card"
+      ],
+      "category": "marketing",
+      "use_cases": [
+        "marketing-site",
+        "content-docs"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-editorial-cards-title",
+      "playground_url": "docs/playground.html#component=catalog-editorial-cards-title",
+      "elements": [
+        "article",
+        "blockquote",
+        "button",
+        "div",
+        "h3",
+        "p"
+      ],
+      "classes": [
+        "syn-button",
+        "syn-button--outline",
+        "syn-caption",
+        "syn-grid",
+        "syn-panel",
+        "syn-stack"
+      ],
+      "native_feature_requirements": [],
+      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:14rem\">\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem; --syn-panel-bg:var(--syn-surface-hi)\"><h3>Featured project</h3><p>Explore the design system behind a new workspace.</p><button type=\"button\" class=\"syn-button syn-button--outline\">View project</button></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem\"><h3>Example testimonial</h3><blockquote>“The consistent interface made onboarding simpler.”</blockquote><p class=\"syn-caption\">Illustrative quote, not customer evidence.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem\"><h3>Built for teams</h3><p>Reusable layouts and straightforward theme controls.</p></article>\n</div>"
+    },
+    {
+      "id": "catalog-selectable-cards-title",
+      "title": "Selectable cards",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "Native choice cards support exclusive and multiple selection. Disabled options are not interactive.",
+      "keywords": [
+        "card",
+        "radio",
+        "checkbox",
+        "selectable",
+        "plan",
+        "settings",
+        "choices"
+      ],
+      "category": "forms",
+      "use_cases": [
+        "forms-workflow",
+        "saas-dashboard"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-selectable-cards-title",
+      "playground_url": "docs/playground.html#component=catalog-selectable-cards-title",
+      "elements": [
+        "div",
+        "fieldset",
+        "form",
+        "input",
+        "label",
+        "legend",
+        "small",
+        "span",
+        "strong"
+      ],
+      "classes": [
+        "syn-choice-card",
+        "syn-fieldset",
+        "syn-grid",
+        "syn-input",
+        "syn-stack"
+      ],
+      "native_feature_requirements": [],
+      "html": "<form class=\"syn-stack\">\n  <fieldset class=\"syn-fieldset\">\n    <legend>Choose a plan</legend>\n    <div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"starter\" checked><span><strong>Starter</strong><small>For small teams</small></span></label>\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"growth\"><span><strong>Growth</strong><small>For larger teams</small></span></label>\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"enterprise\" disabled><span><strong>Enterprise</strong><small>Not available</small></span></label>\n    </div>\n  </fieldset>\n  <fieldset class=\"syn-fieldset\">\n    <legend>Optional features</legend>\n    <div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"checkbox\" name=\"catalog-features\" value=\"reports\"><span><strong>Reports</strong><small>Weekly summaries</small></span></label>\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"checkbox\" name=\"catalog-features\" value=\"alerts\"><span><strong>Alerts</strong><small>Activity updates</small></span></label>\n    </div>\n  </fieldset>\n</form>"
+    },
+    {
+      "id": "catalog-split-actions-title",
+      "title": "Split actions",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "A primary action and separate native popover trigger. The browser owns disclosure; application code owns the export actions.",
+      "keywords": [
+        "button",
+        "split",
+        "actions",
+        "popover",
+        "dropdown",
+        "export",
+        "disclosure"
+      ],
+      "category": "interactive",
+      "use_cases": [
+        "forms-workflow",
+        "saas-dashboard"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-split-actions-title",
+      "playground_url": "docs/playground.html#component=catalog-split-actions-title",
+      "elements": [
+        "button",
+        "div",
+        "span"
+      ],
+      "classes": [
+        "syn-button",
+        "syn-button--ghost",
+        "syn-button--icon",
+        "syn-button--primary",
+        "syn-button-group",
+        "syn-popover",
+        "syn-stack"
+      ],
+      "native_feature_requirements": [
+        "popover"
+      ],
+      "html": "<div class=\"syn-button-group\" role=\"group\" aria-label=\"Export actions\">\n  <button class=\"syn-button syn-button--primary\" type=\"button\">Export CSV</button>\n  <button class=\"syn-button syn-button--icon\" type=\"button\" popovertarget=\"catalog-split-options\" aria-label=\"More export options\"><span aria-hidden=\"true\">▾</span></button>\n  <div id=\"catalog-split-options\" popover class=\"syn-popover\">\n    <div class=\"syn-stack\">\n      <button class=\"syn-button\" type=\"button\">Export JSON</button>\n      <button class=\"syn-button\" type=\"button\">Export PDF</button>\n      <button class=\"syn-button syn-button--ghost\" type=\"button\" popovertarget=\"catalog-split-options\" popovertargetaction=\"hide\">Close options</button>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "id": "catalog-button-styles-title",
+      "title": "Button styles",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "Theme-aware button styles composed from existing variants and local tokens. Native disabled and icon-only controls retain their semantics.",
+      "keywords": [
+        "pill",
+        "rounded",
+        "soft",
+        "ghost",
+        "outline",
+        "danger",
+        "compact",
+        "icon",
+        "button",
+        "group",
+        "actions"
+      ],
+      "category": "interactive",
+      "use_cases": [
+        "forms-workflow",
+        "saas-dashboard",
+        "marketing-site"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-button-styles-title",
+      "playground_url": "docs/playground.html#component=catalog-button-styles-title",
+      "elements": [
+        "button",
+        "div",
+        "span"
+      ],
+      "classes": [
+        "syn-button",
+        "syn-button--danger",
+        "syn-button--ghost",
+        "syn-button--icon",
+        "syn-button--outline",
+        "syn-button--primary",
+        "syn-button--small",
+        "syn-button-group",
+        "syn-inline",
+        "syn-stack"
+      ],
+      "native_feature_requirements": [],
+      "html": "<div class=\"syn-stack\">\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--primary\" style=\"--syn-button-radius:999px\">Pill</button>\n    <button type=\"button\" class=\"syn-button\" style=\"--syn-button-radius:.75rem; --syn-button-border-width:2px\">Bold border</button>\n    <button type=\"button\" class=\"syn-button\" style=\"--syn-button-bg:var(--syn-accent-soft); --syn-button-hover-bg:var(--syn-surface-hover)\">Soft tint</button>\n    <button type=\"button\" class=\"syn-button syn-button--ghost\">Ghost</button>\n    <button type=\"button\" class=\"syn-button syn-button--danger\">Remove</button>\n  </div>\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--small\">Compact</button>\n    <button type=\"button\" class=\"syn-button\" style=\"--syn-button-padding-inline:1.75rem; min-block-size:3.25rem\">Large</button>\n    <button type=\"button\" class=\"syn-button syn-button--icon\" aria-label=\"Add item\"><span aria-hidden=\"true\">+</span></button>\n    <button type=\"button\" class=\"syn-button syn-button--primary\" disabled>Unavailable</button>\n  </div>\n  <div class=\"syn-button-group\" role=\"group\" aria-label=\"Example actions\">\n    <button type=\"button\" class=\"syn-button syn-button--primary\">Save</button>\n    <button type=\"button\" class=\"syn-button syn-button--outline\">Preview</button>\n  </div>\n</div>"
+    },
+    {
+      "id": "catalog-card-styles-title",
+      "title": "Card styles",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "Six surface treatments use existing panel tokens; no new card class or optional stylesheet is required.",
+      "keywords": [
+        "card",
+        "panel",
+        "flat",
+        "rounded",
+        "elevated",
+        "raised",
+        "outlined",
+        "tinted",
+        "recessed",
+        "cut",
+        "surface"
+      ],
+      "category": "layout",
+      "use_cases": [
+        "marketing-site",
+        "saas-dashboard",
+        "content-docs"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-card-styles-title",
+      "playground_url": "docs/playground.html#component=catalog-card-styles-title",
+      "elements": [
+        "article",
+        "div",
+        "h3",
+        "p"
+      ],
+      "classes": [
+        "syn-grid",
+        "syn-panel",
+        "syn-panel--raised",
+        "syn-stack"
+      ],
+      "native_feature_requirements": [],
+      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n  <article class=\"syn-panel syn-stack\"><h3>Flat</h3><p>Neutral content surface.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem\"><h3>Rounded</h3><p>Soft editorial surface.</p></article>\n  <article class=\"syn-panel syn-panel--raised syn-stack\" style=\"--syn-panel-radius:.75rem\"><h3>Elevated</h3><p>Emphasized content.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-border-width:2px; --syn-panel-border-color:var(--syn-accent)\"><h3>Outlined</h3><p>Strong visual boundary.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:var(--syn-surface-recessed)\"><h3>Recessed</h3><p>Secondary information.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:var(--syn-surface-hi); --syn-panel-radius:.5rem\"><h3>Tinted</h3><p>Theme-relative color.</p></article>\n</div>"
+    },
+    {
+      "id": "catalog-application-cards-title",
+      "title": "Application cards",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "Reusable metric, product, and task cards with real headings, readable status text, and native actions. Example data is illustrative.",
+      "keywords": [
+        "dashboard",
+        "metric",
+        "kpi",
+        "status",
+        "product",
+        "feature",
+        "task",
+        "action",
+        "pricing",
+        "card",
+        "grid"
+      ],
+      "category": "data",
+      "use_cases": [
+        "saas-dashboard",
+        "marketing-site"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-application-cards-title",
+      "playground_url": "docs/playground.html#component=catalog-application-cards-title",
+      "elements": [
+        "article",
+        "button",
+        "div",
+        "h3",
+        "p"
+      ],
+      "classes": [
+        "syn-button",
+        "syn-button--ghost",
+        "syn-button--outline",
+        "syn-button--primary",
+        "syn-caption",
+        "syn-grid",
+        "syn-inline",
+        "syn-muted",
+        "syn-panel",
+        "syn-stack",
+        "syn-stat-label",
+        "syn-stat-value",
+        "syn-status",
+        "syn-status--success",
+        "syn-status--warning"
+      ],
+      "native_feature_requirements": [],
+      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:14rem\">\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:.75rem\">\n    <h3 class=\"syn-stat-label\">Active projects</h3>\n    <p class=\"syn-stat-value\">24</p>\n    <p class=\"syn-status syn-status--success\">4 more this month</p>\n  </article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:.75rem\">\n    <h3>Team workspace</h3>\n    <p class=\"syn-muted\">Organize projects and collaborate.</p>\n    <p class=\"syn-stat-value\">$19</p>\n    <p class=\"syn-caption\">Per month, example plan</p>\n    <button type=\"button\" class=\"syn-button syn-button--primary\">Choose plan</button>\n  </article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:.75rem\">\n    <p class=\"syn-status syn-status--warning\">Needs review</p>\n    <h3>Quarterly report</h3>\n    <p class=\"syn-muted\">Review the draft before sharing.</p>\n    <div class=\"syn-inline\">\n      <button type=\"button\" class=\"syn-button syn-button--outline\">Review</button>\n      <button type=\"button\" class=\"syn-button syn-button--ghost\">Defer</button>\n    </div>\n  </article>\n</div>"
+    },
+    {
       "id": "catalog-buttons-title",
       "title": "Buttons",
       "module": "syntyr.core.css",
@@ -685,12 +1138,14 @@
       ],
       "classes": [
         "syn-button",
+        "syn-button--danger",
+        "syn-button--ghost",
         "syn-button--outline",
         "syn-button--primary",
         "syn-inline"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-inline\">\n  <button type=\"button\" class=\"syn-button syn-button--primary\">Save changes</button>\n  <button type=\"button\" class=\"syn-button syn-button--outline\">Preview</button>\n  <button type=\"button\" class=\"syn-button\" disabled>Disabled</button>\n</div>"
+      "html": "<div class=\"syn-inline\">\n  <button type=\"button\" class=\"syn-button syn-button--primary\">Save changes</button>\n  <button type=\"button\" class=\"syn-button syn-button--outline\">Preview</button>\n  <button type=\"button\" class=\"syn-button syn-button--danger\">Remove draft</button>\n  <button type=\"button\" class=\"syn-button syn-button--ghost\">Cancel</button>\n  <button type=\"button\" class=\"syn-button\" disabled>Disabled</button>\n</div>"
     },
     {
       "id": "catalog-forms-title",
@@ -994,10 +1449,11 @@
       ],
       "classes": [
         "syn-heading",
-        "syn-panel"
+        "syn-panel",
+        "syn-panel--cut"
       ],
       "native_feature_requirements": [],
-      "html": "<article class=\"syn-panel\" style=\"--syn-surface: var(--syn-surface-hi)\">\n  <h3 class=\"syn-heading\">Workspace settings</h3>\n  <p>Use scoped CSS properties to customize an individual panel.</p>\n</article>"
+      "html": "<article class=\"syn-panel syn-panel--cut\" style=\"--syn-surface: var(--syn-surface-hi)\">\n  <h3 class=\"syn-heading\">Workspace settings</h3>\n  <p>Use scoped CSS properties to customize an individual panel.</p>\n</article>"
     },
     {
       "id": "catalog-metrics-title",
@@ -1187,7 +1643,7 @@
       "required_stylesheets": [
         "syntyr.core.css"
       ],
-      "description": "Native progress exposes a meaningful value to assistive technology.",
+      "description": "Native progress exposes a meaningful value to assistive technology. For indeterminate loading, browse loading icons and animated skeletons.",
       "keywords": [
         "meter",
         "native",
@@ -1323,7 +1779,7 @@
       ],
       "classes": [],
       "native_feature_requirements": [],
-      "html": "<section aria-label=\"Code sample\">\n  <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search.</p>\n  <pre><code>&lt;button type=\"button\"&gt;Save&lt;/button&gt;</code></pre>\n</section>"
+      "html": "<section aria-label=\"Code sample\">\n  <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search.</p>\n  <pre tabindex=\"0\"><code>&lt;button type=\"button\"&gt;Save&lt;/button&gt;</code></pre>\n</section>"
     },
     {
       "id": "catalog-ordered-and-unordered-lists-title",
@@ -1355,10 +1811,13 @@
         "ul"
       ],
       "classes": [
-        "syn-grid"
+        "syn-grid",
+        "syn-list",
+        "syn-list--accent",
+        "syn-list--compact"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-grid\">\n  <ul><li>Accessible markup</li><li>Scoped styling</li></ul>\n  <ol><li>Add the stylesheet</li><li>Choose a theme</li></ol>\n</div>"
+      "html": "<div class=\"syn-grid\">\n  <ul class=\"syn-list syn-list--accent\"><li>Accessible markup</li><li>Scoped styling</li></ul>\n  <ol class=\"syn-list syn-list--compact\"><li>Add the stylesheet</li><li>Choose a theme</li></ol>\n</div>"
     },
     {
       "id": "catalog-definition-list-title",
@@ -1802,17 +2261,22 @@
       "playground_url": "docs/playground.html#component=catalog-geometry-frame-title",
       "elements": [
         "article",
+        "div",
         "h3",
         "p"
       ],
       "classes": [
         "syn-frame",
+        "syn-frame--accent",
+        "syn-frame--bevel",
         "syn-frame--bracket",
+        "syn-frame--notch",
+        "syn-grid",
         "syn-heading",
         "syn-panel"
       ],
       "native_feature_requirements": [],
-      "html": "<article class=\"syn-panel syn-frame syn-frame--bracket\" aria-labelledby=\"catalog-frame-title\">\n  <h3 class=\"syn-heading\" id=\"catalog-frame-title\">Connection established</h3>\n  <p>Geometry changes presentation, not meaning.</p>\n</article>"
+      "html": "<div class=\"syn-grid\">\n<article class=\"syn-panel syn-frame syn-frame--bracket\" aria-labelledby=\"catalog-frame-title\">\n  <h3 class=\"syn-heading\" id=\"catalog-frame-title\">Connection established</h3>\n  <p>Geometry changes presentation, not meaning.</p>\n</article>\n<article class=\"syn-panel syn-frame syn-frame--bevel\">\n  <h3 class=\"syn-heading\">Beveled surface</h3>\n  <p>Optional corner treatment.</p>\n</article>\n<article class=\"syn-panel syn-frame syn-frame--notch\">\n  <h3 class=\"syn-heading\">Notched surface</h3>\n  <p>Optional corner treatment.</p>\n</article>\n<article class=\"syn-panel syn-frame syn-frame--bracket syn-frame--accent\">\n  <h3 class=\"syn-heading\">Accent emphasis</h3>\n  <p>One shape with additive emphasis.</p>\n</article>\n</div>"
     },
     {
       "id": "catalog-viz-bars-title",
