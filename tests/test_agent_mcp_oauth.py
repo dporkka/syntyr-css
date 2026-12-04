@@ -38,7 +38,10 @@ class OAuthResourceTests(unittest.TestCase):
             r=c.post('/mcp',headers=headers,json={'jsonrpc':'2.0','id':1,'method':'tools/list'})
             self.assertEqual(r.status_code,200,r.text)
             names={t['name'] for t in r.json()['result']['tools']}
-            self.assertIn('search_registry',names)
+            self.assertEqual(names, {'search_assets', 'search_registry', 'resolve_registry', 'get_go_export', 'search_components', 'get_component', 'get_interaction_contracts', 'get_interaction_recipes', 'lookup_api', 'get_theme_tokens', 'validate_markup', 'browse_registry'})
+            manifest=c.post('/mcp', headers=headers, json={'jsonrpc':'2.0','id':2,'method':'tools/call','params':{'name':'get_go_export','arguments':{'target':'templ','release':'0.3.0-alpha.5'}}})
+            self.assertEqual(manifest.status_code,200,manifest.text)
+            self.assertFalse(manifest.json()['result'].get('isError',False),manifest.text)
             self.assertNotIn('get_premium_component',names)
             self.assertGreaterEqual(c.post('/mcp',headers={**headers,'Origin':'https://evil.example'},json={}).status_code,400)
 

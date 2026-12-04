@@ -76,7 +76,7 @@ def create_resource_app(issuer, resource, introspect):
     server = MCPServer('Syntyr public catalog', token_verifier=IntrospectionVerifier(issuer, resource, introspect),
         auth=AuthSettings(issuer_url=AnyHttpUrl(issuer), resource_server_url=AnyHttpUrl(resource),
                           required_scopes=[SCOPE], validate_token_resource=True))
-    for fn in (public.search_assets, public.search_registry, public.resolve_registry, public.search_components,
+    for fn in (public.search_assets, public.search_registry, public.resolve_registry, public.get_go_export, public.search_components,
                public.get_component, public.get_interaction_contracts, public.get_interaction_recipes,
                public.lookup_api, public.get_theme_tokens, public.validate_markup):
         server.add_tool(fn, annotations=public.READ_ONLY, structured_output=True)

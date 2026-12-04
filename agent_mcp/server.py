@@ -34,7 +34,7 @@ server = MCPServer("Syntyr CSS", instructions=(
 
 @server.tool(annotations=READ_ONLY, structured_output=True)
 def search_assets(kind: str, query: str = "", release: str = PUBLISHED, offset: int = 0) -> dict[str, Any]:
-    """Discover public source-candidate animations, icons and block templates."""
+    """Discover public source-candidate component examples, animations, icons and block templates."""
     return checked(catalog.search_assets, kind, query, release, offset)
 
 
@@ -64,7 +64,7 @@ def search_components(query: str = "", release: str = PUBLISHED) -> dict[str, An
 
 @server.tool(annotations=READ_ONLY, structured_output=True)
 def get_component(name: str, release: str = PUBLISHED) -> dict[str, Any]:
-    """Retrieve a verified component's classes and native HTML guidance."""
+    """Retrieve a verified component or explicit candidate catalog ID; native HTML remains host-owned."""
     return checked(catalog.get_component, name, release)
 
 
