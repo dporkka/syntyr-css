@@ -232,6 +232,55 @@ async function run(engine, name, url) {
       assert.equal(slot, "block", "description wraps onto its own line");
     } finally { await overlays.close(); }
 
+    const collision = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
+    try {
+      await collision.goto(url + "/examples/dropdowns.html");
+      await collision.evaluate(() => {
+        const host = document.createElement("section");
+        host.innerHTML = '<button type="button" id="collision-trigger" popovertarget="collision-panel" style="position:fixed;z-index:2">Open test</button>' +
+          '<div id="collision-panel" popover class="syn-popover syn-popover--anchored syn-dropdown syn-dropdown--wide syn-dropdown--align-start" aria-label="Collision test">' +
+          Array.from({length: 14}, (_, i) => '<button class="syn-dropdown__item" type="button">Action ' + (i+1) + '</button>').join("") + '</div>';
+        document.querySelector("main").append(host);
+      });
+      const supported = await collision.evaluate(() => CSS.supports("position-area", "block-end"));
+      const trigger = collision.locator("#collision-trigger");
+      const panel = collision.locator("#collision-panel");
+      for (const [width,height] of [[1280,800],[640,600],[320,360]]) {
+        await collision.setViewportSize({width,height});
+        for (const dir of ["ltr","rtl"]) {
+          await collision.locator("html").evaluate((el,d)=>el.dir=d,dir);
+          for (const align of ["start","end"]) {
+            for (const corner of ["top-left","bottom-right","top-right","bottom-left"]) {
+              await trigger.evaluate((el,corner)=>{
+                el.style.top=corner.startsWith("top")?"8px":"auto";
+                el.style.bottom=corner.startsWith("bottom")?"8px":"auto";
+                el.style.left=corner.endsWith("left")?"8px":"auto";
+                el.style.right=corner.endsWith("right")?"8px":"auto";
+              },corner);
+              await panel.evaluate((el,align)=>{
+                el.classList.toggle("syn-dropdown--align-start",align==="start");
+                el.classList.toggle("syn-dropdown--align-end",align==="end");
+              },align);
+              await trigger.click();
+              assert.equal(await panel.evaluate(el=>el.matches(":popover-open")),true);
+              const box=await panel.boundingBox();
+              const label=name+" "+width+"x"+height+" "+dir+" "+align+" "+corner+" "+JSON.stringify(box);
+              assert.ok(box.x>=-1 && box.y>=-1 && box.x+box.width<=width+1 && box.y+box.height<=height+1, label);
+              if (width===1280 && supported) assert.ok(box.width>=400,label+" preserves wide size");
+              await panel.locator("button").last().scrollIntoViewIfNeeded();
+              assert.ok(await panel.locator("button").last().evaluate(el=>{
+                const a=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();
+                return a.bottom<=Math.min(p.bottom,innerHeight)+1 && a.top>=Math.max(p.top,0)-1;
+              }),label+" last action reachable");
+              await collision.keyboard.press("Escape");
+              assert.equal(await panel.evaluate(el=>el.matches(":popover-open")),false);
+            }
+          }
+        }
+      }
+      console.log(name+": 48 anchored collision states, anchor support="+supported);
+    } finally { await collision.close(); }
+
     assert.deepEqual(errors, []);
     await page.close();
     console.log(name + ": optional menu adapter passed");
