@@ -8,6 +8,11 @@ The **published immutable release** is v0.3.0-alpha.4 (Grid, Noir, Studio). The 
 
 For browser readers, use the [human-readable HTML documentation directory](https://syntyr-css.pages.dev/docs/reference.html) and [practical HTML guides](https://syntyr-css.pages.dev/docs/guides.html). The directory includes optional local title, description and heading search, labeled with the current source version; all guides remain browsable without JavaScript. For retrieval by coding agents, most technical-guide links below point to public Markdown sources with the same guide content. The design resources directory is a standalone HTML page. All are served directly without user-agent spoofing or a JavaScript requirement.
 
+## Multilingual discovery
+
+- [English quickstart](https://syntyr-css.pages.dev/start/), [Português (Brasil)](https://syntyr-css.pages.dev/pt-br/start/), [Español](https://syntyr-css.pages.dev/es/start/), [简体中文](https://syntyr-css.pages.dev/zh-cn/start/), [日本語](https://syntyr-css.pages.dev/ja/start/), [Deutsch](https://syntyr-css.pages.dev/de/start/), [Français](https://syntyr-css.pages.dev/fr/start/), [العربية](https://syntyr-css.pages.dev/ar/start/): localized source-site quickstarts with version-aware installation. These are source-candidate pages, not evidence of publication.
+- [Public search directory](https://syntyr-css.pages.dev/search/): public component, block, class, token and animation discovery, with localized search interfaces and English source fallbacks. Native CSS identifiers and example IDs are not translated. Catalog controls are partially translated; canonical English technical guides and manifests remain the authority.
+
 ## Start here
 
 - [Canonical DESIGN.md contract](https://syntyr-css.pages.dev/DESIGN.md): Agent-readable design rationale and Studio token snapshot generated from source CSS; other themes remain in CSS.
