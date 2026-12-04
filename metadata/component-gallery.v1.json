@@ -2532,10 +2532,10 @@
         "ul"
       ],
       "classes": [
-        "syn-inline"
+        "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<section aria-labelledby=\"catalog-footer-example-title\">\n  <h3 id=\"catalog-footer-example-title\">Documentation</h3>\n  <footer>\n    <nav aria-label=\"Footer resources\">\n      <ul class=\"syn-inline\">\n        <li><a href=\"guides.html\">Guides</a></li>\n        <li><a href=\"faq.html\">FAQ</a></li>\n        <li><a href=\"distribution.html\">Installation</a></li>\n      </ul>\n    </nav>\n    <small>Example footer — update links for your own site.</small>\n  </footer>\n</section>"
+      "html": "<section aria-labelledby=\"catalog-footer-example-title\">\n  <h3 id=\"catalog-footer-example-title\">Documentation</h3>\n  <footer>\n    <nav aria-label=\"Footer resources\">\n      <ul class=\"syn-stack\">\n        <li><a href=\"guides.html\">Guides</a></li>\n        <li><a href=\"faq.html\">FAQ</a></li>\n        <li><a href=\"distribution.html\">Installation</a></li>\n      </ul>\n    </nav>\n    <small>Example footer — update links for your own site.</small>\n  </footer>\n</section>"
     },
     {
       "id": "catalog-pagination-title",

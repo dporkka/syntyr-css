@@ -17,6 +17,7 @@ steps:
       - python3 tests/interaction_recipe_browser.py --browsers chromium firefox webkit
       - python3 tests/progressive_reliability_browser.py --browsers chromium firefox webkit
       - python3 tests/accessibility_regression_browser.py --browsers chromium firefox webkit
+      - python3 tests/catalog_footer_browser.py --browsers chromium firefox webkit
       - python3 tests/blocks_browser.py --browsers chromium firefox webkit
       - python3 tests/reflow_test.py --browsers chromium firefox webkit
       - python3 tests/published_reflow_browser.py --browsers chromium firefox webkit
