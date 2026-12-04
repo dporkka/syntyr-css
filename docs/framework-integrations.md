@@ -80,7 +80,7 @@ tarballs in clean consumer apps before upgrading evidence claims.
 
 ## Copy a catalog example into your stack
 
-The [49-example component catalog](catalog.html) has a **Copy HTML** action for
+The [61-example component catalog](catalog.html) has a **Copy HTML** action for
 snippets and an optional **Copy full page** action that includes the
 **actual required stylesheets**, the document shell and `.syn-root` theme
 scope. Copying uses docs-only JavaScript; view the ordinary HTML source
@@ -367,6 +367,34 @@ none adds a JavaScript controller, hydration requirement, new `syn-*` class,
 CSS module or runtime to Syntyr's core. Each server must still handle its own
 user permissions, CSRF defenses for mutations, status codes, and navigation.
 
+### Downloadable Go source bundles (candidate)
+
+From a checkout of the unreleased alpha.5 source, export the existing five
+components and the exact core CSS as a self-contained, copy-owned Go project:
+
+```sh
+python3 scripts/export_go.py stdlib --release 0.3.0-alpha.5 --output syntyr-stdlib.zip
+python3 scripts/export_go.py templ --release 0.3.0-alpha.5 --output syntyr-templ.zip
+python3 scripts/export_go.py templ --release 0.3.0-alpha.5 --describe
+```
+
+Each deterministic ZIP retains the MIT license, exact source and CSS hashes,
+and an asset shim using Go embed. Unpack, use patched Go 1.26.11 or later,
+run the included tests, and build the binary; the templ project also requires
+its pinned compiler (run its included README commands). The standard-library
+project has no third-party module dependency. The executable can serve the
+embedded stylesheet without a working-directory dependency. The CLI will not
+replace an existing file. MCP exposes read-only manifest discovery via
+get_go_export with an explicit candidate release.
+
+These bundles cover the native GET-only component fixtures, not arbitrary
+playground-to-Go translation, private kits, or a published Go module.
+The templ bundle also includes the optional Go Datastar Core example; the
+verified, pinned runtime must be supplied separately with the datastar-runtime
+flag. HTMX and Datastar remain opt-in; follow the fragment and authorization
+guidance below rather than treating the exported demo as an authenticated
+reactive application.
+
 ### HTMX and Datastar fragments built from the same components
 
 The [Node.js HTML fragment demo](https://github.com/dporkka/syntyr-css/tree/main/examples/server-components-node/fragments)
@@ -422,12 +450,14 @@ The bridge is **presentation-only**. It styles the cursor on Syntyr buttons
 during `data-loading`, `.htmx-request`, `.up-active`,
 `.phx-click-loading`, `.phx-submit-loading`, `.phx-change-loading`, or
 `[data-syn-state="loading"]`. It also supports `turbo-frame[busy]` and
-request classes on enclosing HTMX, Unpoly and LiveView forms.
+request classes on enclosing HTMX, Unpoly and LiveView forms, and
+`form[aria-busy="true"]` for Turbo sibling-frame submissions.
 Datastar can explicitly bind `data-syn-state` to its own request-indicator
 signal; Syntyr does not inspect or create Datastar signals. It never manages
 `aria-busy`, disabled state, network requests, focus, announcements,
-morphing, DOM lifecycle, or retries. Native disabled buttons retain
-their disabled cursor; visual feedback does not block double submissions.
+morphing, DOM lifecycle, or retries. Ordinary disabled controls retain their disabled cursor. Explicitly busy submit
+buttons retain a progress cursor even while disabled; the host still owns the
+disabled state and duplicate-submission prevention.
 
 Keep `.syn-root` and `data-syn-theme` on a stable ancestor **outside**
 the element that Turbo/HTMX replaces or that LiveView/Livewire morphs.
@@ -435,6 +465,126 @@ Prefer stable, unique input and form IDs. A server-rendered validation
 message must use an associated `aria-describedby` and `aria-invalid`
 on the input. Do not use `phx-update="ignore"` or `wire:ignore` just to
 make styling survive framework patches.
+
+For the same project-search interface rendered in all three backends,
+see the [Go vs Rails vs Laravel comparison](backend-integration-comparison.md).
+
+## Go, Ruby/Rails, and PHP/Laravel: copyable application recipes
+
+The same CSS works without a component runtime or build tool. Copy
+`dist/syntyr.core.css` from the checked-out revision to your application's
+`public/css/syntyr.core.css`; load it once and render HTML under `.syn-root`.
+
+- **Go:** [Runnable Go stdlib search](https://github.com/dporkka/syntyr-css/blob/main/examples/go-stdlib-projects/README.md)
+  with an accessible table and Go runtime tests, plus [Go templ GET search](https://github.com/dporkka/syntyr-css/blob/main/examples/server-rendered/search.templ).
+  Go `html/template` can emit the same `syn-*` classes; no Syntyr Go module
+  is needed.
+- **Ruby on Rails:** [Rails ERB + optional Hotwire/Turbo recipe](https://github.com/dporkka/syntyr-css/blob/main/examples/rails-hotwire/README.md)
+  (`examples/rails-hotwire/README.md`). Copy a controller, ERB view, and a
+  single GET route into your existing Rails app. Search works without Turbo;
+  when present, Turbo replaces only the results frame.
+- **PHP / Laravel:** [Plain Blade recipe](https://github.com/dporkka/syntyr-css/blob/main/examples/laravel-blade/README.md)
+  (`examples/laravel-blade/README.md`). Copy a GET route and an escaped
+  Blade view; no Tailwind, Vite, Livewire, or extra PHP package is required.
+  Livewire users can instead start from the component example below.
+
+These are **zero-JavaScript Syntyr integrations**, not replacements for
+application frameworks. Search routes are non-mutating demonstration data,
+not production data access or authorization. Keep your app's normal CSRF and
+validation on mutations. The checked-in Syntyr alpha.5 code is not the
+published alpha.4 release; vendor a CSS file from one pinned revision.
+
+## Native SSR registry source recipes (unreleased alpha.5)
+
+Select a native source recipe in the [component catalog](catalog.html#catalog-ssr-title),
+or plan a local copy with the existing registry CLI. These are **MIT, copy-owned
+source candidates**, not arbitrary HTML-to-template conversions or framework
+packages. The public registry and MCP discovery expose the same framework,
+template format, lifecycle and source qualification metadata.
+
+| Registry item | Explicit host | Integration |
+| --- | --- | --- |
+| `livewire-form` | `livewire` | Blade form, button and field; host Livewire actions |
+| `liveview-form` | `liveview` | HEEx form and function components; host LiveView events |
+| `laravel-blade-search` | `blade` | Blade project-search route and anonymous components |
+| `rails-hotwire-search` | `hotwire` | ERB view, controller, button partial; optional Turbo |
+| `go-templ-search` | `templ` | Escaped native campaign-search template |
+| `go-html-template-components` | `go-html-template` | Field, notice, button, table and pagination partials |
+| `django-search` | `django` | GET-only project search, view and reusable button |
+
+For example, from this checkout:
+
+```sh
+python3 scripts/registry_install.py livewire-form --host livewire --project /path/to/your/app
+```
+
+The default is a dry run. Add `--apply` only after reviewing the plan. The
+installer copies into the inert `syntyr/server/<host>/` holding directory,
+not directly into routes, autoloaded components or application templates. It
+checks canonical source, digests, version, explicit host, and safe destinations.
+The CSS dependencies are copied under `syntyr/css/`. Review the MIT license
+and integrate into your app manually.
+
+- **Blade / Livewire:** copy the anonymous button and field components to the
+  host's component directory. Supply stable unique IDs, escaped values and
+  server validation messages. Only developer-authored Livewire binding attributes
+  belong in component calls; never construct event expressions from untrusted text.
+  The host supplies the form's `name` property and `save()` action.
+- **LiveView:** copy and import the `Syntyr.ServerComponents` module in the
+  existing Phoenix host. The host owns `validate` and `save` events and
+  provides values and errors; keep the theme root stable through patches.
+- **Rails:** integrate the controller, GET route and ERB partial in the host.
+  The optional Turbo client is host-owned.
+- **Django:** place the templates in the host's `templates/syntyr/` directory,
+  include the example URL patterns once, and serve matching CSS through Django's
+  staticfiles. The example only reads synthetic data. No production authentication
+  or write endpoint is supplied.
+- **Go:** use the native template recipes, or the separate deterministic full
+  Go source bundles described in this guide.
+
+MCP `search_registry(query, release, offset)` and
+`resolve_registry(name, release, host)` require explicit source candidate
+`0.3.0-alpha.5`. The resolver rejects a native recipe when the host does not
+match. No host installation or runtime execution occurs through MCP.
+
+The optional [Laravel / Livewire native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/laravel)
+stages these exact canonical Blade sources and matching CSS into a disposable
+host. Local qualification with PHP 8.5.12, Laravel 13.45.0 and Livewire 4.4.11
+covers four native tests (16 assertions), tokenless HTTP update rejection
+(419), and actual Chromium and Firefox invalid/valid submissions and escaped
+status rendering. The fixture has its own Composer lock and adds no core
+runtime. This is version-specific evidence, not independent review or a full
+production or accessibility certification.
+
+The optional [Django native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/django)
+uses pinned Django 5.2.20 and exact canonical templates and CSS. Five native
+tests verify filtered rendering, escaped hostile input, bounded queries,
+disabled controls and GET-only/CSRF boundaries. Actual Chromium and Firefox
+browser checks verify no-JavaScript search, reset, escaped input, table
+and status semantics, and successful CSS loading. This is focused,
+version-specific evidence, not independent or full accessibility review.
+
+The optional [Phoenix / LiveView native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/phoenix)
+uses Elixir 1.19.7, OTP 28, Phoenix 1.8.17 and LiveView 1.2.15. Three native
+ExUnit tests and actual Chromium, Firefox and WebKit browser checks exercise
+the canonical HEEx template and field, real connected LiveView validation
+and submission, escaped status and accessible errors, plus tokenless HTTP
+POST rejection (403) on a synthetic route. Hex audit reported no retired
+or advisory packages in its locked inventory. The local browser and
+runtime are optional and host-owned.
+
+The optional [Rails / Hotwire native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/rails)
+uses Ruby 3.4.13, Rails 8.1.4.1 and turbo-rails 2.0.23 (Turbo 8.0.23).
+Five native tests (23 assertions) exercise the canonical ERB search and
+button, escaping, bounded parameters, GET-only routing and tokenless CSRF
+rejection. Chromium, Firefox and WebKit verify actual Turbo frame requests
+and keyboard focus retention, as well as native navigation without JavaScript.
+The host owns Turbo, and the fixture adds no Syntyr core runtime. Its locked
+public gems are included in the optional dependency advisory inventory.
+Static source and registry tests, simulated CSS states, and native framework
+tests are distinct evidence. Run actual host-specific compilation, rendering,
+hostile-input, lifecycle, authorization, CSRF and accessibility tests before
+production use.
 
 ## Phoenix LiveView (HEEx)
 
@@ -505,10 +655,10 @@ and [examples/hypertext_server.py](https://github.com/dporkka/syntyr-css/blob/ma
 
 The server must return a matching `<turbo-frame id="campaign-results">`
 element. Turbo toggles `turbo-frame[busy]` while it fetches a replacement. The
-optional CSS bridge styles enabled Syntyr buttons **inside** a busy frame;
-for a button outside that frame, bind an application-owned
-`data-syn-state="loading"` rather than expecting CSS to infer cross-frame
-request ownership.
+optional CSS bridge styles enabled Syntyr buttons **inside** a busy frame.
+Turbo's submitting form can have `aria-busy="true"`, which also styles its
+submit button when the target frame is a sibling. Other unrelated controls
+require an explicit application-owned loading state.
 For the runnable example, start `python3 examples/hypertext_server.py` and
 open `http://127.0.0.1:8767/examples/turbo.html`. The server distinguishes
 `Turbo-Frame: customer-results` from native navigation, returns a matching
@@ -573,7 +723,11 @@ survival, and no-JavaScript form fallback in Chromium and Firefox
 (and in WebKit only on a compatible Playwright container). The demo servers
 also have request/response tests. Simulated browser checks confirm that
 Livewire 4's `data-loading` and LiveView's `phx-*loading` cursor selectors
-are scoped to Syntyr and do not override native disabled controls.
+are scoped to Syntyr. Busy submit buttons may show progress while disabled;
+this does not enable them. Run the dedicated CSS/focus regression with
+`python3 tests/server_framework_browser.py --browsers chromium,firefox,webkit`.
+These simulated checks do not substitute for actual framework lifecycle tests.
+The Rails and Laravel recipes also ship native test files for a host app; these have not been requalified here.
 This is **not** a claim that Phoenix,
 Laravel, Rails, or Go application runtime tests have run. Add framework-owned
 end-to-end tests when adopting templates.
@@ -671,6 +825,41 @@ and adopt Datastar's documented nonce-based **CSP** mode when forbidding
 `unsafe-eval`. Syntyr requires neither `unsafe-eval` nor a nonce.
 Neither framework owns the other's initialization lifecycle.
 
+### Export from the component playground
+
+Open the [component playground](playground.html), select an example and choose
+**Datastar Core v1.0.5** as the export format. Copy the configured fragment or
+download a complete HTML document. The same canonical markup, CSS module
+selection, theme and token overrides are used for both formats. HTML remains
+the default; the adapter adds a local script reference, not automatic behavior
+conversion. The isolated preview never executes Datastar or submitted forms.
+
+For a runnable export, place the required Syntyr CSS and the MIT Core bundle
+beside the downloaded document. Obtain the pinned
+[Datastar v1.0.5 release](https://github.com/starfederation/datastar/releases/tag/v1.0.5),
+verify its provenance and retain its license notice. Save its Core bundle as
+`datastar-v1.0.5.js`. Serve the directory over HTTP (for example
+`python3 -m http.server --bind 127.0.0.1 8080`) rather than opening a file URL.
+No Datastar runtime is redistributed by Syntyr.
+
+In the component catalog, the full-page export format selector uses the same pinned runtime adapter and preserves the selected CSS release. Raw snippet copy remains unchanged.
+
+Choose the **Datastar local customer filter** example for a labeled native
+search input with a local-only signal and fixed expressions. Without scripts
+all records remain visible. When embedding repeated filters, give each a
+distinct lowercase instance identifier to namespace its signal and input ID.
+Additional recipes include a native disclosure with optional state feedback, a preference checkbox and a radio-group dashboard view selector. All use fixed expressions and distinct local signal names. Native controls remain operable without the runtime; both dashboard views are readable without JavaScript. The radio group is not an ARIA tab widget. Do not assemble expressions from user input. The examples have no network
+requests; the separate SSE search example above demonstrates a real backend.
+
+For server requests, allowlist expected public signals and bound their sizes;
+never trust signal state as authorization. Use read-only GET for retrieval and
+CSRF-protected non-GET requests for mutations, enforce session and resource
+authorization server-side, and keep tokens and secrets out of signals.
+Use bounded SSE connections, cancel work on disconnect, and escape HTML
+before serialization. Keep the theme root and focused input outside the
+patch target. Review runtime CSP requirements before deployment; the
+playground does not relax its preview CSP.
+
 ## Unpoly
 
 [Runnable Unpoly 3.15.0 demo](https://github.com/dporkka/syntyr-css/blob/main/examples/unpoly.html)
@@ -720,6 +909,28 @@ reason to suppress keyboard interaction or hide results. Syntyr does not
 include Unpoly or override its default CSS.
 
 ## React / Next.js
+
+### Copy-owned TSX source (experimental)
+
+[Download primitives.tsx](../packages/react/src/index.tsx) and retain the
+[MIT license](../LICENSE), or install the same source plus its CSS and
+license into an existing React TypeScript project using the optional registry:
+
+```sh
+npx shadcn@latest add https://syntyr-css.pages.dev/registry/r/react-primitives.json
+```
+
+This source-candidate registry item is available after deployment of the
+corresponding site build. It contains SyntyrRoot, Button, Card, Badge, Input,
+Select and Textarea. The registry copies source to
+`syntyr/react/primitives.tsx` and CSS to `syntyr/css/syntyr.core.css`.
+Import the CSS once at the application's root; import the components from the
+copied TSX file. An existing React 18.3 or 19 project with TypeScript is
+required. No Syntyr React package installation or client directive is required
+for these presentational components. The universal local Python installer
+intentionally rejects React items; use the source download or the shadcn CLI.
+The core HTML/CSS workflow is unchanged.
+
 
 ```jsx
 import "./syntyr.core.css";

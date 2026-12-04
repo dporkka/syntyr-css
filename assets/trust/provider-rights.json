@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "scope": "resource metadata only; no artwork or redistribution grant",
+  "resources": [
+    {
+      "id": "visa",
+      "name": "Visa",
+      "source": "https://merchantsignage.visa.com/brandguidelines",
+      "condition": "Use official Visa artwork and follow the merchant brand guidelines; represent only actual acceptance.",
+      "reviewed_on": "2026-12-04",
+      "guidance_source": "https://merchantsignage.visa.com/brandguidelines",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "mastercard",
+      "name": "Mastercard",
+      "source": "https://www.mastercard.com/brandcenter/us/en/download-artwork.html",
+      "condition": "Use Mastercard-provided artwork for brands actually accepted; comply with merchant acceptance and display rules.",
+      "reviewed_on": "2026-12-04",
+      "guidance_source": "https://www.mastercard.com/brandcenter/us/en/faq.html",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe: official Powered by Stripe badge and brand assets",
+      "source": "https://stripe.com/newsroom/information",
+      "condition": "Use official Powered by Stripe artwork subject to Stripe's Marks Usage Agreement.",
+      "reviewed_on": "2026-12-04",
+      "guidance_source": "https://stripe.com/newsroom/information",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "apple-pay",
+      "name": "Apple Pay",
+      "source": "https://developer.apple.com/apple-pay/marketing/",
+      "condition": "Use the Apple Pay mark only in connection with Apple Pay payment options.",
+      "reviewed_on": "2026-12-04",
+      "guidance_source": "https://developer.apple.com/apple-pay/marketing/",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "google-pay",
+      "name": "Google Pay",
+      "source": "https://developers.google.com/pay/api/web/guides/brand-guidelines",
+      "condition": "Use approved acceptance marks; payment buttons must invoke the Google Pay API.",
+      "reviewed_on": "2026-12-04",
+      "guidance_source": "https://developers.google.com/pay/api/web/guides/brand-guidelines",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "stripe-card-marks",
+      "name": "Stripe: accepted card marks and provider links",
+      "source": "https://support.stripe.com/questions/where-to-find-logos-for-accepted-credit-card-types",
+      "condition": "Stripe links to card-mark resources; check each network’s applicable terms independently.",
+      "reviewed_on": "2026-12-04",
+      "guidance_source": "https://support.stripe.com/questions/where-to-find-logos-for-accepted-credit-card-types",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal: merchant checkout and button guidance",
+      "source": "https://developer.paypal.com/payment-links-buttons/customize/",
+      "condition": "Use the official PayPal checkout/button builder and applicable terms; customization guidance is not an artwork redistribution grant.",
+      "reviewed_on": "2026-12-04",
+      "guidance_source": "https://developer.paypal.com/payment-links-buttons/customize/",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "amex",
+      "name": "American Express: merchant signage",
+      "source": "https://www.americanexpress.com/en-us/business/merchant/supplies/",
+      "condition": "Obtain digital signage through the official merchant supplies catalog; confirm eligibility and usage terms.",
+      "reviewed_on": "2026-12-04",
+      "guidance_source": "https://www.americanexpress.com/en-us/business/merchant/supplies/products/digitalsigns/",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "discover",
+      "name": "Discover: digital acceptance marks",
+      "source": "https://www.discoverglobalnetwork.com/resources/businesses/signage/",
+      "condition": "Obtain digital checkout acceptance marks from Discover’s official signage resource; represent actual acceptance.",
+      "reviewed_on": "2026-12-04",
+      "guidance_source": "https://www.discoverglobalnetwork.com/resources/businesses/signage/",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "app-store",
+      "name": "App Store: official badges and usage agreement",
+      "source": "https://developer.apple.com/app-store/marketing/guidelines/",
+      "condition": "Promote actual App Store availability; observe the marketing agreement.",
+      "reviewed_on": "2026-12-04",
+      "guidance_source": "https://developer.apple.com/app-store/marketing/guidelines/",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "google-play",
+      "name": "Google Play: official badge builder",
+      "source": "https://google.play/business/brand-and-marketing/",
+      "condition": "Use the official Google Play badge builder to promote actual app availability; Google trademarks are not open-source assets.",
+      "reviewed_on": "2026-12-04",
+      "guidance_source": "https://developer.android.com/distribute/marketing-tools/brand-guidelines",
+      "license": "provider-specific terms",
+      "delivery": "official-source-only",
+      "redistribution_verified": false
+    },
+    {
+      "id": "pci-ssc",
+      "name": "PCI SSC: official seal policy",
+      "source": "https://www.pcisecuritystandards.org/faqs/1325/",
+      "condition": "PCI SSC does not issue a generic PCI DSS compliant merchant seal, mark or logo; consult FAQ 1325 instead.",
+      "reviewed_on": "2026-12-04",
+      "guidance_source": "https://www.pcisecuritystandards.org/faqs/1325/",
+      "license": "provider-specific terms",
+      "delivery": "guidance-only",
+      "redistribution_verified": false
+    }
+  ]
+}

@@ -26,7 +26,7 @@ Use this guide when creating an application **with** Syntyr. To modify Syntyr it
 | Version | Status | Themes | Notes |
 | --- | --- | --- | --- |
 | `0.3.0-alpha.4` | Published immutable release | `grid`, `noir`, `studio` | Safe to pin for examples below |
-| `0.3.0-alpha.5` | Unreleased source candidate | Seven themes including `industrial`, `terminal`, `corporate`, `minimal` | Do not cite as a downloadable tagged release |
+| `0.3.0-alpha.5` | Unreleased source candidate | Fifteen themes including `industrial`, `terminal`, `corporate`, `minimal`, `paper`, `graphite`, `sage` | Do not cite as a downloadable tagged release |
 
 For a production application, copy a tagged CSS release to your own origin and pin its version. The CDN URL below is suitable for an initial prototype:
 
@@ -349,8 +349,8 @@ python3 scripts/design_conformance.py --format json
 python3 -m unittest discover -s tests -p 'test_design_conformance.py'
 ```
 
-It evaluates **12 defined semantic foreground/background roles across seven
-built-in palettes (84 pair checks)** and fails closed for missing or
+It evaluates **12 defined semantic foreground/background roles across fifteen
+built-in palettes (180 pair checks)** and fails closed for missing or
 nonliteral colors. Roles are explicit so design changes cannot silently skip a
 required pairing. This checks static source colors, including the primary
 button foreground, link/accent, statuses, visible focus/accent against surfaces,
@@ -2115,6 +2115,34 @@ Refer to [framework integrations](framework-integrations.md) and the
 [progressive enhancement guide (online)](https://syntyr-css.pages.dev/docs/progressive-enhancement.md) for host behavior
 and fallbacks.
 
+## Common application controls
+
+The candidate [native elements reference](https://syntyr-css.pages.dev/examples/native-elements.html#common-controls-title) includes script-free switch, radio segment, single-field OTP, password, quantity, date range, time, datalist and multiselect markup. Load core and the optional native-recipes stylesheet. A switch uses a real checkbox and label; unchecked values are omitted by native form submission. A segmented choice uses a named radio group; toggled action buttons instead use host-managed aria-pressed and the existing view switcher.
+
+Use a single text OTP field to support paste, leading zeros and browser autofill. Never submit secrets via GET. The host must verify codes, authenticate requests and validate numerical bounds and date ordering. Native datalist suggestions are not a complete searchable combobox; use the existing React Aria reference where strict selection and keyboard navigation are needed. Native multiple select is not a removable tag input. For persistent help use descriptions or disclosures. Existing headless toast styling requires host-owned announcements and dismissal; never imply a static toast proves a successful operation.
+
+### Native HTML coverage audit (candidate)
+
+Reference: [HTML elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements) and [input types](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input).
+
+| Category | Elements and disposition |
+| --- | --- |
+| Document and metadata | html, head, body, title, base, link, meta, style: browser/author owned |
+| Sectioning and landmarks | address, article, aside, footer, header, h1–h6, hgroup, main, nav, section, search: semantic layout, native landmarks |
+| Text content | blockquote, dd, div, dl, dt, figcaption, figure, hr, li, menu, ol, p, pre, ul: native or semantic styling |
+| Inline semantics | a, abbr, b, bdi, bdo, br, cite, code, data, dfn, em, i, kbd, mark, q, rp, rt, ruby, s, samp, small, span, strong, sub, sup, time, u, var, wbr: preserve native semantics; specialized multilingual reflow remains to be qualified |
+| Media | audio, img, picture, source, track, video: native media, responsive presentation; captions and art direction host-owned |
+| Embedded content | embed, iframe, object, canvas, map, area: host owns source, accessibility, dimensions and sandbox; no simulated renderer |
+| Editing | del, ins: native revisions; contenteditable requires a host editor contract |
+| Tables | caption, col, colgroup, table, tbody, td, tfoot, th, thead, tr: native table contract |
+| Forms | button, datalist, fieldset, form, input, label, legend, meter, optgroup, option, output, progress, select, textarea: native controls; server validates |
+| Interaction | details, dialog, summary: browser-managed state with documented fallbacks; popover and inert are attributes, not elements |
+| Script and components | script, noscript, slot, template: author-owned; no CSS widget behavior |
+| Emerging and legacy | selectedcontent and other experimental elements: progressive enhancement only; obsolete elements excluded from new recipes |
+| Foreign content | svg, math: separate namespaces; no blanket styling promise |
+
+Input-type disposition: text, search, tel, url, email, password, number, date, datetime-local, month, week, time, color, range, file, checkbox, radio, button, submit, reset use native controls. Hidden is not visual; image requires meaningful alternative text and remains browser-native. Unknown types fall back to text. Browser-native rendering is not proof of cross-engine accessibility or support for every picker.
+
 ---
 
 ## Source: docs/semantic-components.md
@@ -3301,7 +3329,7 @@ reviewed consistently before `1.0.0`. It is not a new compatibility guarantee.
 | `syntyr.media.css`: `syn-media-rail--controls`, `syn-media-rail--markers`, `data-syn-scroll-label` | Experimental alpha.5 progressive carousel affordances; require CSS Overflow 5 and anchor positioning | Evaluate cross-browser parity and marker accessibility before v1 |
 | `syntyr.recipes.css`, `syntyr.geometry.css` | Experimental, opt-in | Evaluate for individual stabilization |
 | `syntyr.effects.css`, `syntyr.utilities.css` | Experimental, opt-in | Evaluate for individual stabilization |
-| `syntyr.motion.css` `data-syn-animate` presets, `--syn-animation-*` speed/loop/rotation controls and optional `syntyr.animate.mjs` loops | Experimental alpha.5 opt-in; not published in alpha.4 | Evaluate naming, reduced-motion behavior and semantic exits before stabilization |
+| `syntyr.motion.css` `data-syn-animate` presets, `--syn-animation-*` speed/loop/rotation controls and optional `syntyr.animate.mjs` loops | Experimental alpha.5 opt-in; not published in alpha.4 | Evaluate naming, reduced-motion behavior and semantic exits before stabilization; SVG stroke/electron/grid presets and native wrapper triggers remain experimental |
 | `syn-logo-marquee`, `syn-logo-marquee__row`, group/track selectors and `--syn-logo-*` tokens | Experimental alpha.5 CSS-only logo strip, not in published alpha.4 | Verify seamless looping, responsive sizing, and reduced-motion fallback before stabilization |
 | `syntyr.css`, `syntyr.all.css` | Public convenience bundles | Maintain documented contents/meaning at v1 |
 | `terminal/palettes.json` | Optional example/palette asset | Separate compatibility decision from CSS |
@@ -3334,7 +3362,7 @@ as a permanent compatibility commitment by default.
 | `.syn-button`, `.syn-input`, `.syn-select`, `.syn-textarea`, `.syn-table`, `.syn-table-wrap` | Common native controls and readable tabular content | Advanced widget behavior, grid interaction and framework states |
 | `.syn-heading`, `.syn-muted`, `.syn-badge` | Small portable typographic affordances | Theme-specific graphic treatments and decorative variants |
 | `--syn-bg`, `--syn-surface`, `--syn-text`, `--syn-muted`, `--syn-accent`, `--syn-on-accent`, `--syn-frame` | Minimal semantic palette roles; values may change for contrast fixes | Internal derived shades and theme-specific effect tokens |
-| `--syn-font`, `--syn-radius`, `--syn-space-1` through `--syn-space-4` | Basic typography, shape and spacing customization | Experimental component-local layout overrides |
+| `--syn-font`, `--syn-radius`, `--syn-space-1`, `--syn-space-2`, `--syn-space-3`, `--syn-space-4` | Basic typography, shape and spacing customization | Experimental component-local layout overrides |
 | `data-syn-theme`, native HTML and semantic ARIA states | Token-based theme boundaries and state presentation | Freezing every named palette, intensity and density profile |
 
 The list is deliberately small and **not exhaustive**. Additional existing
@@ -3345,6 +3373,27 @@ two independent, non-showcase consumer contexts, has documented composition and
 extension behavior, passes browser/accessibility review, and has no necessary
 framework-specific coupling. Consider opt-in `.syn-semantic` independently
 once the accessibility and scope review is complete.
+
+### Machine-checked proposal
+
+The maintainer regression suite checks the proposed minimum surface against
+the current generated CSS contract. A reviewed fixture at
+`tests/fixtures/proposed-v1-contract.json` records only the core stylesheet
+entrypoint, the shortlisted selectors and token names provided by core, and
+the presence of the theme attribute (not a frozen set of theme names).
+The tests verify that the fixture agrees with this table and that the
+generated inventory still exports the proposal. Run from the source checkout:
+
+```sh
+python3 -m unittest discover -s tests -p test_api_stability_documentation.py -v
+```
+
+A failure requires explicit review of a proposed change, not automatic
+restoration of an experimental API. The fixture is a minimum-surface
+proposal, not a published release snapshot or a v1 certification. The
+existing full contract diff remains useful for migration analysis; its
+report alone cannot establish visual, behavioral, or accessibility
+compatibility. Browser and consumer adoption evidence remain separate gates.
 
 Versioned release assets and pre-v1 compatibility rules remain unchanged.
 Removal of unnecessary experimental aliases is possible **before** the v1
@@ -3569,7 +3618,7 @@ tarballs in clean consumer apps before upgrading evidence claims.
 
 ## Copy a catalog example into your stack
 
-The [49-example component catalog](catalog.html) has a **Copy HTML** action for
+The [61-example component catalog](catalog.html) has a **Copy HTML** action for
 snippets and an optional **Copy full page** action that includes the
 **actual required stylesheets**, the document shell and `.syn-root` theme
 scope. Copying uses docs-only JavaScript; view the ordinary HTML source
@@ -3856,6 +3905,34 @@ none adds a JavaScript controller, hydration requirement, new `syn-*` class,
 CSS module or runtime to Syntyr's core. Each server must still handle its own
 user permissions, CSRF defenses for mutations, status codes, and navigation.
 
+### Downloadable Go source bundles (candidate)
+
+From a checkout of the unreleased alpha.5 source, export the existing five
+components and the exact core CSS as a self-contained, copy-owned Go project:
+
+```sh
+python3 scripts/export_go.py stdlib --release 0.3.0-alpha.5 --output syntyr-stdlib.zip
+python3 scripts/export_go.py templ --release 0.3.0-alpha.5 --output syntyr-templ.zip
+python3 scripts/export_go.py templ --release 0.3.0-alpha.5 --describe
+```
+
+Each deterministic ZIP retains the MIT license, exact source and CSS hashes,
+and an asset shim using Go embed. Unpack, use patched Go 1.26.11 or later,
+run the included tests, and build the binary; the templ project also requires
+its pinned compiler (run its included README commands). The standard-library
+project has no third-party module dependency. The executable can serve the
+embedded stylesheet without a working-directory dependency. The CLI will not
+replace an existing file. MCP exposes read-only manifest discovery via
+get_go_export with an explicit candidate release.
+
+These bundles cover the native GET-only component fixtures, not arbitrary
+playground-to-Go translation, private kits, or a published Go module.
+The templ bundle also includes the optional Go Datastar Core example; the
+verified, pinned runtime must be supplied separately with the datastar-runtime
+flag. HTMX and Datastar remain opt-in; follow the fragment and authorization
+guidance below rather than treating the exported demo as an authenticated
+reactive application.
+
 ### HTMX and Datastar fragments built from the same components
 
 The [Node.js HTML fragment demo](https://github.com/dporkka/syntyr-css/tree/main/examples/server-components-node/fragments)
@@ -3911,12 +3988,14 @@ The bridge is **presentation-only**. It styles the cursor on Syntyr buttons
 during `data-loading`, `.htmx-request`, `.up-active`,
 `.phx-click-loading`, `.phx-submit-loading`, `.phx-change-loading`, or
 `[data-syn-state="loading"]`. It also supports `turbo-frame[busy]` and
-request classes on enclosing HTMX, Unpoly and LiveView forms.
+request classes on enclosing HTMX, Unpoly and LiveView forms, and
+`form[aria-busy="true"]` for Turbo sibling-frame submissions.
 Datastar can explicitly bind `data-syn-state` to its own request-indicator
 signal; Syntyr does not inspect or create Datastar signals. It never manages
 `aria-busy`, disabled state, network requests, focus, announcements,
-morphing, DOM lifecycle, or retries. Native disabled buttons retain
-their disabled cursor; visual feedback does not block double submissions.
+morphing, DOM lifecycle, or retries. Ordinary disabled controls retain their disabled cursor. Explicitly busy submit
+buttons retain a progress cursor even while disabled; the host still owns the
+disabled state and duplicate-submission prevention.
 
 Keep `.syn-root` and `data-syn-theme` on a stable ancestor **outside**
 the element that Turbo/HTMX replaces or that LiveView/Livewire morphs.
@@ -3924,6 +4003,126 @@ Prefer stable, unique input and form IDs. A server-rendered validation
 message must use an associated `aria-describedby` and `aria-invalid`
 on the input. Do not use `phx-update="ignore"` or `wire:ignore` just to
 make styling survive framework patches.
+
+For the same project-search interface rendered in all three backends,
+see the [Go vs Rails vs Laravel comparison](backend-integration-comparison.md).
+
+## Go, Ruby/Rails, and PHP/Laravel: copyable application recipes
+
+The same CSS works without a component runtime or build tool. Copy
+`dist/syntyr.core.css` from the checked-out revision to your application's
+`public/css/syntyr.core.css`; load it once and render HTML under `.syn-root`.
+
+- **Go:** [Runnable Go stdlib search](https://github.com/dporkka/syntyr-css/blob/main/examples/go-stdlib-projects/README.md)
+  with an accessible table and Go runtime tests, plus [Go templ GET search](https://github.com/dporkka/syntyr-css/blob/main/examples/server-rendered/search.templ).
+  Go `html/template` can emit the same `syn-*` classes; no Syntyr Go module
+  is needed.
+- **Ruby on Rails:** [Rails ERB + optional Hotwire/Turbo recipe](https://github.com/dporkka/syntyr-css/blob/main/examples/rails-hotwire/README.md)
+  (`examples/rails-hotwire/README.md`). Copy a controller, ERB view, and a
+  single GET route into your existing Rails app. Search works without Turbo;
+  when present, Turbo replaces only the results frame.
+- **PHP / Laravel:** [Plain Blade recipe](https://github.com/dporkka/syntyr-css/blob/main/examples/laravel-blade/README.md)
+  (`examples/laravel-blade/README.md`). Copy a GET route and an escaped
+  Blade view; no Tailwind, Vite, Livewire, or extra PHP package is required.
+  Livewire users can instead start from the component example below.
+
+These are **zero-JavaScript Syntyr integrations**, not replacements for
+application frameworks. Search routes are non-mutating demonstration data,
+not production data access or authorization. Keep your app's normal CSRF and
+validation on mutations. The checked-in Syntyr alpha.5 code is not the
+published alpha.4 release; vendor a CSS file from one pinned revision.
+
+## Native SSR registry source recipes (unreleased alpha.5)
+
+Select a native source recipe in the [component catalog](catalog.html#catalog-ssr-title),
+or plan a local copy with the existing registry CLI. These are **MIT, copy-owned
+source candidates**, not arbitrary HTML-to-template conversions or framework
+packages. The public registry and MCP discovery expose the same framework,
+template format, lifecycle and source qualification metadata.
+
+| Registry item | Explicit host | Integration |
+| --- | --- | --- |
+| `livewire-form` | `livewire` | Blade form, button and field; host Livewire actions |
+| `liveview-form` | `liveview` | HEEx form and function components; host LiveView events |
+| `laravel-blade-search` | `blade` | Blade project-search route and anonymous components |
+| `rails-hotwire-search` | `hotwire` | ERB view, controller, button partial; optional Turbo |
+| `go-templ-search` | `templ` | Escaped native campaign-search template |
+| `go-html-template-components` | `go-html-template` | Field, notice, button, table and pagination partials |
+| `django-search` | `django` | GET-only project search, view and reusable button |
+
+For example, from this checkout:
+
+```sh
+python3 scripts/registry_install.py livewire-form --host livewire --project /path/to/your/app
+```
+
+The default is a dry run. Add `--apply` only after reviewing the plan. The
+installer copies into the inert `syntyr/server/<host>/` holding directory,
+not directly into routes, autoloaded components or application templates. It
+checks canonical source, digests, version, explicit host, and safe destinations.
+The CSS dependencies are copied under `syntyr/css/`. Review the MIT license
+and integrate into your app manually.
+
+- **Blade / Livewire:** copy the anonymous button and field components to the
+  host's component directory. Supply stable unique IDs, escaped values and
+  server validation messages. Only developer-authored Livewire binding attributes
+  belong in component calls; never construct event expressions from untrusted text.
+  The host supplies the form's `name` property and `save()` action.
+- **LiveView:** copy and import the `Syntyr.ServerComponents` module in the
+  existing Phoenix host. The host owns `validate` and `save` events and
+  provides values and errors; keep the theme root stable through patches.
+- **Rails:** integrate the controller, GET route and ERB partial in the host.
+  The optional Turbo client is host-owned.
+- **Django:** place the templates in the host's `templates/syntyr/` directory,
+  include the example URL patterns once, and serve matching CSS through Django's
+  staticfiles. The example only reads synthetic data. No production authentication
+  or write endpoint is supplied.
+- **Go:** use the native template recipes, or the separate deterministic full
+  Go source bundles described in this guide.
+
+MCP `search_registry(query, release, offset)` and
+`resolve_registry(name, release, host)` require explicit source candidate
+`0.3.0-alpha.5`. The resolver rejects a native recipe when the host does not
+match. No host installation or runtime execution occurs through MCP.
+
+The optional [Laravel / Livewire native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/laravel)
+stages these exact canonical Blade sources and matching CSS into a disposable
+host. Local qualification with PHP 8.5.12, Laravel 13.45.0 and Livewire 4.4.11
+covers four native tests (16 assertions), tokenless HTTP update rejection
+(419), and actual Chromium and Firefox invalid/valid submissions and escaped
+status rendering. The fixture has its own Composer lock and adds no core
+runtime. This is version-specific evidence, not independent review or a full
+production or accessibility certification.
+
+The optional [Django native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/django)
+uses pinned Django 5.2.20 and exact canonical templates and CSS. Five native
+tests verify filtered rendering, escaped hostile input, bounded queries,
+disabled controls and GET-only/CSRF boundaries. Actual Chromium and Firefox
+browser checks verify no-JavaScript search, reset, escaped input, table
+and status semantics, and successful CSS loading. This is focused,
+version-specific evidence, not independent or full accessibility review.
+
+The optional [Phoenix / LiveView native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/phoenix)
+uses Elixir 1.19.7, OTP 28, Phoenix 1.8.17 and LiveView 1.2.15. Three native
+ExUnit tests and actual Chromium, Firefox and WebKit browser checks exercise
+the canonical HEEx template and field, real connected LiveView validation
+and submission, escaped status and accessible errors, plus tokenless HTTP
+POST rejection (403) on a synthetic route. Hex audit reported no retired
+or advisory packages in its locked inventory. The local browser and
+runtime are optional and host-owned.
+
+The optional [Rails / Hotwire native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/rails)
+uses Ruby 3.4.13, Rails 8.1.4.1 and turbo-rails 2.0.23 (Turbo 8.0.23).
+Five native tests (23 assertions) exercise the canonical ERB search and
+button, escaping, bounded parameters, GET-only routing and tokenless CSRF
+rejection. Chromium, Firefox and WebKit verify actual Turbo frame requests
+and keyboard focus retention, as well as native navigation without JavaScript.
+The host owns Turbo, and the fixture adds no Syntyr core runtime. Its locked
+public gems are included in the optional dependency advisory inventory.
+Static source and registry tests, simulated CSS states, and native framework
+tests are distinct evidence. Run actual host-specific compilation, rendering,
+hostile-input, lifecycle, authorization, CSRF and accessibility tests before
+production use.
 
 ## Phoenix LiveView (HEEx)
 
@@ -3994,10 +4193,10 @@ and [examples/hypertext_server.py](https://github.com/dporkka/syntyr-css/blob/ma
 
 The server must return a matching `<turbo-frame id="campaign-results">`
 element. Turbo toggles `turbo-frame[busy]` while it fetches a replacement. The
-optional CSS bridge styles enabled Syntyr buttons **inside** a busy frame;
-for a button outside that frame, bind an application-owned
-`data-syn-state="loading"` rather than expecting CSS to infer cross-frame
-request ownership.
+optional CSS bridge styles enabled Syntyr buttons **inside** a busy frame.
+Turbo's submitting form can have `aria-busy="true"`, which also styles its
+submit button when the target frame is a sibling. Other unrelated controls
+require an explicit application-owned loading state.
 For the runnable example, start `python3 examples/hypertext_server.py` and
 open `http://127.0.0.1:8767/examples/turbo.html`. The server distinguishes
 `Turbo-Frame: customer-results` from native navigation, returns a matching
@@ -4062,7 +4261,11 @@ survival, and no-JavaScript form fallback in Chromium and Firefox
 (and in WebKit only on a compatible Playwright container). The demo servers
 also have request/response tests. Simulated browser checks confirm that
 Livewire 4's `data-loading` and LiveView's `phx-*loading` cursor selectors
-are scoped to Syntyr and do not override native disabled controls.
+are scoped to Syntyr. Busy submit buttons may show progress while disabled;
+this does not enable them. Run the dedicated CSS/focus regression with
+`python3 tests/server_framework_browser.py --browsers chromium,firefox,webkit`.
+These simulated checks do not substitute for actual framework lifecycle tests.
+The Rails and Laravel recipes also ship native test files for a host app; these have not been requalified here.
 This is **not** a claim that Phoenix,
 Laravel, Rails, or Go application runtime tests have run. Add framework-owned
 end-to-end tests when adopting templates.
@@ -4160,6 +4363,41 @@ and adopt Datastar's documented nonce-based **CSP** mode when forbidding
 `unsafe-eval`. Syntyr requires neither `unsafe-eval` nor a nonce.
 Neither framework owns the other's initialization lifecycle.
 
+### Export from the component playground
+
+Open the [component playground](playground.html), select an example and choose
+**Datastar Core v1.0.5** as the export format. Copy the configured fragment or
+download a complete HTML document. The same canonical markup, CSS module
+selection, theme and token overrides are used for both formats. HTML remains
+the default; the adapter adds a local script reference, not automatic behavior
+conversion. The isolated preview never executes Datastar or submitted forms.
+
+For a runnable export, place the required Syntyr CSS and the MIT Core bundle
+beside the downloaded document. Obtain the pinned
+[Datastar v1.0.5 release](https://github.com/starfederation/datastar/releases/tag/v1.0.5),
+verify its provenance and retain its license notice. Save its Core bundle as
+`datastar-v1.0.5.js`. Serve the directory over HTTP (for example
+`python3 -m http.server --bind 127.0.0.1 8080`) rather than opening a file URL.
+No Datastar runtime is redistributed by Syntyr.
+
+In the component catalog, the full-page export format selector uses the same pinned runtime adapter and preserves the selected CSS release. Raw snippet copy remains unchanged.
+
+Choose the **Datastar local customer filter** example for a labeled native
+search input with a local-only signal and fixed expressions. Without scripts
+all records remain visible. When embedding repeated filters, give each a
+distinct lowercase instance identifier to namespace its signal and input ID.
+Additional recipes include a native disclosure with optional state feedback, a preference checkbox and a radio-group dashboard view selector. All use fixed expressions and distinct local signal names. Native controls remain operable without the runtime; both dashboard views are readable without JavaScript. The radio group is not an ARIA tab widget. Do not assemble expressions from user input. The examples have no network
+requests; the separate SSE search example above demonstrates a real backend.
+
+For server requests, allowlist expected public signals and bound their sizes;
+never trust signal state as authorization. Use read-only GET for retrieval and
+CSRF-protected non-GET requests for mutations, enforce session and resource
+authorization server-side, and keep tokens and secrets out of signals.
+Use bounded SSE connections, cancel work on disconnect, and escape HTML
+before serialization. Keep the theme root and focused input outside the
+patch target. Review runtime CSP requirements before deployment; the
+playground does not relax its preview CSP.
+
 ## Unpoly
 
 [Runnable Unpoly 3.15.0 demo](https://github.com/dporkka/syntyr-css/blob/main/examples/unpoly.html)
@@ -4209,6 +4447,28 @@ reason to suppress keyboard interaction or hide results. Syntyr does not
 include Unpoly or override its default CSS.
 
 ## React / Next.js
+
+### Copy-owned TSX source (experimental)
+
+[Download primitives.tsx](../packages/react/src/index.tsx) and retain the
+[MIT license](../LICENSE), or install the same source plus its CSS and
+license into an existing React TypeScript project using the optional registry:
+
+```sh
+npx shadcn@latest add https://syntyr-css.pages.dev/registry/r/react-primitives.json
+```
+
+This source-candidate registry item is available after deployment of the
+corresponding site build. It contains SyntyrRoot, Button, Card, Badge, Input,
+Select and Textarea. The registry copies source to
+`syntyr/react/primitives.tsx` and CSS to `syntyr/css/syntyr.core.css`.
+Import the CSS once at the application's root; import the components from the
+copied TSX file. An existing React 18.3 or 19 project with TypeScript is
+required. No Syntyr React package installation or client directive is required
+for these presentational components. The universal local Python installer
+intentionally rejects React items; use the source download or the shadcn CLI.
+The core HTML/CSS workflow is unchanged.
+
 
 ```jsx
 import "./syntyr.core.css";
@@ -4522,7 +4782,7 @@ python3 -m unittest discover -s tests -p test_mobile_adapters.py -v
 
 The generated files are:
 
-- `metadata/mobile/syntyr.tokens.json`: all seven named Syntyr palettes,
+- `metadata/mobile/syntyr.tokens.json`: all fifteen named Syntyr palettes,
   with 13 literal SRGB color roles each, per-palette `radius`/`cut`,
   shared spacing `1–5`, font sizes `xs/sm/base`, and control height.
 - `integrations/react-native/tokens.ts`: the **same values** as a standalone
@@ -4868,6 +5128,9 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 | [React Aria searchable combobox](#react-aria-searchable-combobox) | Need filtered selection, keyboard option navigation and accessible active focus. | React Aria ComboBox; host owns async fetching and persistence | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [React Aria sortable inventory grid](#react-aria-sortable-inventory-grid) | Need real keyboard grid interactions and client-side sortable columns. | React Aria Table for focus and ARIA; application sorts data | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [Radix noncritical notification](#radix-noncritical-notification) | Show transient noncritical feedback with a tested dismissal lifecycle. | Radix Toast; host owns notification semantics and timing | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
+| [Native application controls](#native-application-controls) | Settings, code entry, multiple selection and scheduling without scripted widgets. | Browser owns native input state; host owns persistence, validation and verification. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py) |
+| [Optional local application controllers](#optional-local-application-controllers) | Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags. | Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs) |
+| [Optional native command navigation](#optional-native-command-navigation) | Filter a fixed navigation list in a modal dialog. | Browser owns native dialog and links; copy-owned script handles search and keyboard focus. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/command_launcher_browser.cjs) |
 
 ## Integration contracts
 
@@ -4950,6 +5213,36 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 - **Keyboard:** Focus, dismiss and nonblocking access provided by the toast primitive.
 - **Fallback:** Keep critical or irreversible messages inline or in a real dialog; do not auto-dismiss them.
 - **Regression source:** [examples/headless-react/tests/interactions.spec.ts](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts).
+
+
+### Native application controls
+
+- **Type:** native — **behavior:** Browser owns native input state; host owns persistence, validation and verification..
+- **Source:** [examples/native-elements.html](../examples/native-elements.html); [guide](native-patterns.md).
+- **CSS:** `dist/syntyr.core.css + dist/syntyr.semantic.css + dist/syntyr.native-recipes.css`.
+- **Keyboard:** Native Tab, Space, radio arrow navigation, typing and selection..
+- **Fallback:** Use plain labeled inputs, radio groups and select elements.
+- **Regression source:** [tests/interaction_recipe_browser.py](https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py).
+
+
+### Optional local application controllers
+
+- **Type:** optional — **behavior:** Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence..
+- **Source:** [examples/application-controls.html](../examples/application-controls.html); [guide](headless-interactions.md).
+- **CSS:** `dist/syntyr.core.css + integrations/headless/interactions.css`.
+- **Keyboard:** Combobox arrows, Enter and Escape; tabs arrows, Home and End; native buttons and inputs..
+- **Fallback:** Native select and multiple select, visible content and descriptions, masked password and number input.
+- **Regression source:** [tests/application_controls_browser.cjs](https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs).
+
+
+### Optional native command navigation
+
+- **Type:** optional — **behavior:** Browser owns native dialog and links; copy-owned script handles search and keyboard focus..
+- **Source:** [examples/command-launcher.html](../examples/command-launcher.html); [guide](headless-interactions.md).
+- **CSS:** `dist/syntyr.core.css + dist/syntyr.recipes.css`.
+- **Keyboard:** Tab, arrows, Home, End, native Enter activation and Escape dismissal..
+- **Fallback:** Visible ordinary destination links.
+- **Regression source:** [tests/command_launcher_browser.cjs](https://github.com/dporkka/syntyr-css/blob/main/tests/command_launcher_browser.cjs).
 
 ## Run the regressions
 
@@ -5083,7 +5376,13 @@ When using a bundler instead, import from the package subpath
 URL by the CSS framework. The adapter rejects popover="manual" because
 manual popovers do not natively dismiss on Escape.
 
-The adapter sets and restores the trigger's `aria-haspopup`, `aria-controls`, and `aria-expanded` attributes. It enables `role="menu"`, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. Checkboxes, radio groups, nested submenus and searchable comboboxes are **not** provided; don't use their ARIA roles without implementing and testing their full behavior.
+The adapter sets and restores the trigger's `aria-haspopup`, `aria-controls`, and `aria-expanded` attributes. It enables `role="menu"`, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. While mounted, the adapter observes added and removed marked items and restores their previous attributes when they leave the menu. Repeated initialization returns the same disposer; dispose once when the host unmounts the menu, then initialize any replacement menu explicitly. Checkboxes, radio groups, nested submenus and searchable comboboxes are **not** provided; don't use their ARIA roles without implementing and testing their full behavior.
+
+## Size, content and mobile overlay recipes (unreleased alpha.5)
+
+Use `syn-dropdown--compact` for short action labels, `syn-dropdown--wide` for richer workspace or account navigation, and `syn-dropdown--comfortable` for taller targets. Use `syn-dropdown--align-start` or `syn-dropdown--align-end` for logical corner placement and corresponding native anchor alignment where supported; short anchored panels retain the centered fallback. They preserve ordinary native Tab navigation. Inside an item, compose `syn-dropdown__icon`, `syn-dropdown__content`, `syn-dropdown__description` and `syn-dropdown__indicator`; keep text labels visible and mark purely decorative icons with `aria-hidden="true"`.
+
+Load core and the optional `syntyr.native-recipes.css` for `<dialog class="syn-dialog syn-drawer">` (inline-end drawer) or `<dialog class="syn-dialog syn-bottom-sheet">` (bottom sheet). These are layout recipes, not a new modal controller. Use a named native dialog with a visible close action in a `<form method="dialog">`. Native `commandfor` / `command="show-modal"` can open the dialog where supported; always offer a working ordinary link or disclosure fallback. The host can alternatively use the native showModal API. Modal focus containment and Escape remain browser-owned. Safe-area padding and scrolling bound the panel. The layouts target horizontal writing modes; test RTL, short viewports and zoom. Do not use a drawer to replace the only access to essential navigation.
 
 ## QA checklist
 
@@ -5305,7 +5604,7 @@ high-contrast/forced-colors, and relevant screen readers in the target app.
 live data, and server-side form handling are intentionally application
 responsibilities; optional advanced widgets are outside the CSS core.
 
-## Seven theme palettes (unreleased alpha.5 candidate)
+## Fifteen theme palettes (unreleased alpha.5 candidate)
 
 The published alpha.4 tag offers Grid, Noir and Studio. This candidate adds Industrial, Terminal, Corporate and Minimal. Use the same HTML and change only the theme attribute:
 
@@ -5316,6 +5615,14 @@ The published alpha.4 tag offers Grid, Noir and Studio. This candidate adds Indu
 - `data-syn-theme="terminal"`
 - `data-syn-theme="corporate"`
 - `data-syn-theme="minimal"`
+- `data-syn-theme="paper"` — warm editorial neutrals, understated controls.
+- `data-syn-theme="graphite"` — neutral dark surfaces and restrained cool accents.
+- `data-syn-theme="sage"` — soft green-gray surfaces and accessible forest accents.
+- `data-syn-theme="carbon"` — cool charcoal with blue accents.
+- `data-syn-theme="midnight"` — deep navy.
+- `data-syn-theme="dim"` — soft elevated charcoal.
+- `data-syn-theme="obsidian"` — near-black surfaces.
+- `data-syn-theme="amethyst"` — muted violet surfaces.
 
 To use finite opt-in layout utilities, load `syntyr.utilities.css` after `syntyr.core.css` (or use the all bundle). Utilities include `.syn-u-flex`, `.syn-u-grid`, `.syn-u-between`, spacing helpers and a visually hidden helper. No compiler or runtime JavaScript is required.
 
@@ -5335,6 +5642,8 @@ palette. No preference is stored or read by Syntyr.
 </body>
 ```
 
+For neutral system dark mode, opt in explicitly on the same auto-themed root or nested region with `data-syn-auto-dark="neutral"`. Light preference remains Studio; dark preference uses Graphite colors. Existing auto remains Studio/Grid, and explicit themes ignore the option. Geometry stays stable across preferences.
+
 Explicit palettes are unchanged. For sensitive applications, test nested
 themes, native form controls, and contrast in both OS preference modes.
 ## Typography, density, and quiet surfaces
@@ -5343,7 +5652,7 @@ Control and navigation text uses `--syn-font-ui`. Display headings use
 `--syn-font-display`, while code and CLI regions retain `--syn-mono`.
 Grid and Terminal choose monospace UI explicitly; Studio is the implicit default; light themes and Noir use
 system sans-serif controls. Replace the font variables if a product has its
-own typeface, without introducing required external fonts.
+own typeface, without introducing required external fonts. For a proportional UI in Grid or Terminal, opt in with `data-syn-typography="application"` on the theme root or a descendant. Display and technical code fonts remain unchanged. An explicit nested theme establishes its own font defaults; apply the profile there if desired.
 
 The `--syn-surface-recessed`, `--syn-surface-raised`, and
 `--syn-border-subtle` tokens derive from the active theme palette and
@@ -5368,7 +5677,7 @@ Both use local fonts and static CSS without runtime dependencies.
 
 ## Semantic roles, states, and content rhythm
 
-Use `.syn-display` (also available as `.syn-title`), `.syn-section-heading` for section titles, `.syn-heading` for card headings,
+Use `.syn-display` (also available as `.syn-title`) for marketing display text, `.syn-page-title` for application page titles, `.syn-section-heading` for section titles, and `.syn-card-heading` for compact application cards. The existing `.syn-heading` retains its original sizing. Override `--syn-type-page-title` and `--syn-type-card-heading` for the new roles. Other roles include
 `.syn-body`, `.syn-text-support`, and the opt-in `.syn-prose` content
 container. Typography roles inherit theme fonts and allow applications to
 override type scale without rewriting individual component selectors.
@@ -5465,7 +5774,7 @@ manual keyboard, zoom, forced-colors and assistive-technology testing.
 
 ## Experimental opt-in OKLCH mixing
 
-Syntyr's seven palette primitives and text/foreground contrast pairs remain
+Syntyr's fifteen palette primitives and text/foreground contrast pairs remain
 unchanged. To compare perceptual color mixing on an individual theme region,
 opt in to `data-syn-color-space="oklch"`:
 
@@ -5486,6 +5795,54 @@ recompute their own tokens; add the opt-in attribute to each theme scope
 you intentionally want to compare. Do not generalize this experiment to text
 colors or primary buttons without a contrast audit, and check the resulting
 hover backgrounds against text across all palettes and browser engines.
+
+## Opt-in typography profiles (source candidate)
+
+Use [Typography Studio](typography-studio.html) to select 24 local-font pairings, ten coordinated text surfaces, seven fluid scales and 45 heading/subheading treatments. Existing theme defaults remain unchanged. Named fonts are suggestions only: install or self-host separately under their own licenses. No font binaries or network fetches are supplied. Text palettes pair their semantic role colors with their own background; verify custom card backgrounds independently. Use the existing heading classes with the additive `syn-type-heading` role and selected modifier. The CSS-authoritative inventory is generated by `python3 scripts/typography_registry.py`.
+
+The optional rendered regression runner is `node tests/typography_studio_browser.cjs chromium` (or `firefox`, `webkit`) with a compatible development-only Playwright installation. It validates every profile, export behavior and nested scope without fetching fonts.
+
+## Inspect token dependencies and component variants (source candidate)
+
+From the source checkout, use the dependency-free Python inspection tool:
+
+```sh
+python3 scripts/inspect_design.py token -- --syn-focus-ring
+python3 scripts/inspect_design.py variants
+```
+
+The token report lists declarations and references by source file, direct
+dependencies, reverse token references, and transitively reachable tokens.
+It scans the public build inputs, ignoring CSS comments and quoted strings.
+Edges combine all theme scopes, conditional rules and fallback branches:
+they describe possible static relationships, not the cascade or computed
+values for any element. A reference without a declaration can represent an
+optional host override. The report is not a CSS parser, cycle validator or
+accessibility audit.
+
+The variant report derives its families from the curated component manifest
+and links each documented modifier to canonical gallery example IDs where
+the base and modifier actually occur on the same HTML element. An empty
+example list means no matching curated example was found, not that the
+modifier is unsupported. This is not a Cartesian combination matrix or
+proof of all valid states. See the [catalog](catalog.html) and
+[playground](playground.html) for rendering and accessibility guidance.
+
+Both commands are read-only, emit JSON, and report the unreleased source
+candidate version. No application runtime dependencies or CSS are added.
+
+The Typography Studio supports filtering font profiles, side-by-side comparison, and HTML, CSS, TSX, JSON preset and DTCG exports. DTCG snapshots preserve fluid expressions as explicitly namespaced extensions; fixed rem values are not converted to pixels. The source-generated Figma handoff in `metadata/figma/syntyr-typography.v1.json` provides suggested role sizes at a 16px root, font families, weights and line-height ratios; it is not a claim that live Figma styles or fonts are installed. The specimen includes Latin, Portuguese, Greek, Arabic and Simplified Chinese; actual glyph support depends on the installed face and fallbacks.
+
+### Optional self-hosted WOFF2 packs
+
+The source checkout includes an offline, checksum-pinned pack builder for Inter and Manrope 5.2.8 (upstream Fontsource variable packages, SIL OFL 1.1). Acquire the exact tarball from its official npm registry URL, then run:
+
+```sh
+python3 scripts/build_typography_font_pack.py inter inter-5.2.8.tgz inter-fonts.zip --glyph-report
+python3 scripts/build_typography_font_pack.py manrope manrope-5.2.8.tgz manrope-fonts.zip --glyph-report
+```
+
+The optional glyph report uses installed Fontconfig to inspect real upright WOFF2 cmap coverage of named language specimens. It is not a shaping or whole-language guarantee. Copy the unpacked stylesheet, relative `files/` directory and original OFL license together to a local host. Load the stylesheet explicitly; the core never requests fonts. Inter also includes the original optional weight-italic CSS. Do not rename or alter the font files. The `modern-minimal` and `modern-product` profiles recognize the bundled upstream variable family names. Arabic and Chinese require a separate, appropriately licensed fallback face. No fonts are automatically bundled into core or published by Syntyr.
 
 ---
 
@@ -5843,6 +6200,31 @@ Keep meaningful text visible outside decorative art. Avoid focusable children in
 
 For new designs, compose existing `syn-ascii`, geometric frames, theme tokens and semantic HTML before adding a modifier. This module adds only treatments not supplied by the existing alignment and panel utilities. Procedural animation, real text scrambling and media conversion are deferred to optional tooling.
 
+## Lightweight glyph sequences
+
+The [glyph gallery](../examples/ascii.html#glyph-animations) includes 18 Braille, 18 ASCII and 18 Unicode sequences (open a preview to play or close and reopen to replay): orbits, sweeps, waves, density and terminal activity. The reusable primitive displays literal DOM frames with a single stepped CSS transform. It introduces no runtime, external fonts, images, or pseudo-element text.
+
+```html
+<span class="syn-glyph-cycle" aria-hidden="true" tabindex="-1" data-syn-glyph-frames="4">
+  <span class="syn-glyph-cycle__strip">
+    <span class="syn-glyph-cycle__frame">|</span>
+    <span class="syn-glyph-cycle__frame">/</span>
+    <span class="syn-glyph-cycle__frame">-</span>
+    <span class="syn-glyph-cycle__frame">&#92;</span>
+  </span>
+</span>
+```
+
+Supply exactly four or eight frames, each with the same number of rows (1–4) and at most 12 printable characters per row, with a visible first frame. Multiline frames use literal line breaks; set `--syn-glyph-rows` to the common row count. Set `data-syn-glyph-frames` to the matching count; unsupported counts do not animate. The optional `--syn-glyph-duration` token is clamped to 2–5 seconds (four frames) or 4–5 seconds (eight frames). The animation changes at most twice per second, runs once and returns to the first frame. The first frame is also the static fallback for reduced motion, increased contrast, forced colors and print. Use plain ASCII when glyph coverage is uncertain; Braille patterns are visual decoration, not Braille-language content.
+
+Use only with `aria-hidden="true"` on the entire noninteractive glyph strip. Actual loading state, status text, progress and completion must be supplied by the application separately. Do not replay automatically, flash high-contrast colors, or use these sequences as the only status indicator. The optional ASCII bundle contains all styles; core remains unchanged.
+
+The [glyph animation editor](../examples/animation-editor.html#glyph-editor) searches all 54 presets by family, edits literal single-line or multiline frame text and duration, inspects individual frames, and exports standalone HTML/CSS, Syntyr markup, JSX or versioned composition JSON. Twelve status recipes pair a decorative glyph with real, visible status text; the application owns when to announce, update or remove the status. The editor requires JavaScript but exports do not. The CSS export is the existing optional ASCII stylesheet; no new consumer module is required.
+
+### Procedural glyph fields
+
+The editor generates waves, ripples, scanners, network traces, equalizers and starfields in Braille, ASCII or Unicode. Choose 4–12 columns, 2–4 rows, four or eight frames and a 32-bit integer seed. Braille generation samples an actual 2×4 dot lattice per cell. Separate multiline frames with a blank line in the editor; one-line presets remain compatible. Generated frames are decorative illustrations, not measured signals. All patterns export literal text, and no generator ships in consumer CSS.
+
 ## Optional build-time ASCII CLI
 
 From a checkout of this source candidate, with Node.js 22 or later, run the dependency-free CLI. It reuses the playground's deterministic renderer and export logic. It is a source-checkout tool, not part of the published npm CSS package or browser runtime.
@@ -6032,6 +6414,56 @@ build and performance tests and measure real browser behavior.
 
 Try the [seven-theme static Viz gallery](../examples/viz.html).
 
+## Optional chart and Mermaid adapter (unreleased)
+
+For applications that want a renderer rather than CSS hooks alone, the
+candidate adds the separately imported `@syntyr/css/charts` ESM module.
+It does not change core or Viz CSS and has no mandatory dependencies.
+
+```js
+import { renderChart, diagramExamples, renderMermaid } from '@syntyr/css/charts';
+
+const svg = renderChart({
+  type: 'bar',
+  title: 'Monthly revenue',
+  data: [{ label: 'Jan', value: 12 }, { label: 'Feb', value: 30 }]
+});
+// Server-render into a themed figure, or save as an SVG file.
+```
+
+Supported numeric charts: vertical and horizontal bars, line, area,
+scatter (optional numeric x coordinates for every point), and donut.
+The bounded input is 1–100 points; values must be finite numbers, and
+donuts require nonnegative values with a positive total. The SVG contains
+a title and complete textual data description. For dense charts, provide
+a visible table or legend with full labels. The renderer has no tooltip,
+zoom, or multi-series interaction; use an optional application engine
+such as ECharts for those needs.
+
+Mermaid is installed and pinned by the consuming application, not Syntyr.
+Supply an isolated Mermaid engine instance and six-digit hexadecimal colors
+resolved from your Syntyr theme. The adapter serializes calls to that
+instance, disables click bindings, rejects source configuration blocks, and
+returns SVG without mounting it.
+
+```js
+import mermaid from 'mermaid';
+const svg = await renderMermaid(mermaid, 'release-plan', diagramExamples.gantt,
+  { surface: '#ffffff', text: '#171717', accent: '#3261b8', border: '#767676' });
+```
+
+Ten examples are included: flowchart, sequence, state, class, ER, Gantt,
+journey, mindmap, pie and timeline. This API is for trusted, application-owned
+diagram source only. Strict Mermaid configuration is not a complete security
+boundary for arbitrary untrusted input. Do not inject returned SVG from
+untrusted source into the parent document. An untrusted editor needs an
+isolated origin, restrictive CSP, resource limits and audited sanitization.
+Use the same adapter exclusively for the supplied Mermaid instance; other
+direct calls can change its global configuration.
+
+The adapter is opt-in and is not part of the currently published immutable
+alpha.4 release.
+
 ---
 
 ## Source: docs/geo.md
@@ -6132,7 +6564,7 @@ MapLibre and Leaflet already offer their own zoom, scale and attribution control
 
 ## Theming and accessibility
 
-All seven Syntyr palettes resolve the nested tokens `--syn-geo-land`, `--syn-geo-water`, `--syn-geo-road`, `--syn-geo-parcel`, `--syn-geo-point`, `--syn-geo-route` and `--syn-geo-zone`, as well as `--syn-geo-floating`. These are UI/documentation defaults, **not** standardized GIS symbology, hazard categories or validated cartographic color scales. In a real map, assign purpose-specific and contrast-checked symbology to rendered geospatial layers.
+All fifteen Syntyr palettes resolve the nested tokens `--syn-geo-land`, `--syn-geo-water`, `--syn-geo-road`, `--syn-geo-parcel`, `--syn-geo-point`, `--syn-geo-route` and `--syn-geo-zone`, as well as `--syn-geo-floating`. These are UI/documentation defaults, **not** standardized GIS symbology, hazard categories or validated cartographic color scales. In a real map, assign purpose-specific and contrast-checked symbology to rendered geospatial layers.
 
 For screen reader access, keep the meaningful asset list, labels, live states and a real HTML table or equivalent structured alternative **outside** the map canvas. Give every interactive marker an accessible name, make popup actions usable via keyboard, show an explicit focus ring, and announce state changes where appropriate. SVG diagrams used only as illustration may be `aria-hidden="true"` when the same information exists in text. Do not rely on hue alone for status or selection.
 
@@ -7014,6 +7446,25 @@ selectors are scoped, those classes would otherwise silently render without
 Syntyr styles. Plain HTML fragments are exempt because the embedding app may
 supply the root; dynamic ancestor classes and inert `<template>` contents are
 also exempt because their rendered scope is unknown.
+
+Opt in to design-system consistency checks in the same validator:
+
+```sh
+python3 scripts/syntyr_check.py --design --semantic --format json index.html
+```
+
+The source candidate checks same-element base classes for curated modifiers
+and rejects combinations of the explicitly checked mutually exclusive frame
+shapes (bevel, notch, bracket, facet and step). Additive accent emphasis and
+button size modifiers remain valid. These checks are opt-in, skip dynamic
+class attributes, and report source locations without rewriting HTML. They
+are not a complete CSS compatibility or accessibility checker.
+
+The documentation playground also offers an opt-in comparison of real
+320, 390, 768, 1024, 1440 and 1920 px sandboxed iframes using the same HTML,
+theme and token settings. The overflow report measures horizontal document
+overflow when each frame loads; nested overflow, interactions, keyboard
+navigation and accessibility still need separate application tests.
 
 With `--semantic`, a second standard-library pass checks literal HTML for
 duplicate static IDs, missing form labels (including an unnamed `input
