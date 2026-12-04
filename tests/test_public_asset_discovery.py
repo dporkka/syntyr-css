@@ -48,3 +48,30 @@ class PublicAssetDiscovery(unittest.TestCase):
         self.assertIn('Build expressive interfaces.', home)
         self.assertIn('Explore the library', home)
         self.assertIn('Download published alpha.4 CSS', home)
+
+    def test_consistent_detail_views_keep_preview_and_export_boundaries(self):
+        registry = json.loads(self.site['metadata/public-asset-index.v1.json'])
+        assets = [r for r in registry['entries'] if r['kind'] in {'component', 'block', 'motion', 'trust'}]
+        self.assertEqual(len(assets), len({r['detail_href'] for r in assets}))
+        for row in assets:
+            page = self.site[row['detail_href'].lstrip('/') + 'index.html'].decode()
+            self.assertIn('data-public-asset-detail', page)
+            if row['kind'] == 'motion':
+                self.assertIn('content="noindex,follow"', page)
+                self.assertNotIn('rel="canonical"', page)
+            else:
+                self.assertIn('rel="canonical"', page)
+            self.assertIn('View original preview and source', page)
+            self.assertIn('data-public-library-nav', page)
+            self.assertNotIn('Buy now', page)
+        trust = self.site['library/trust/trust-credit-card/index.html'].decode()
+        self.assertIn('/assets/trust/credit-card-badge.svg', trust)
+        self.assertIn('Only where credit cards are accepted.', trust)
+        component = self.site['library/component/catalog-buttons-title/index.html'].decode()
+        self.assertIn('Published CSS coverage only', component)
+        self.assertIn('alpha.4/syntyr.core.css', component)
+        self.assertIn('&lt;button', component)
+        source_preview = next(r for r in assets if r['kind']=='block')
+        page = self.site[source_preview['detail_href'].lstrip('/')+'index.html'].decode()
+        self.assertIn('Unreleased source preview', page)
+        self.assertNotIn('Download published alpha.4 CSS', page)

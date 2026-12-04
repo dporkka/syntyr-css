@@ -99,6 +99,7 @@ def add_public_library_navigation(files):
     from html import escape
     paths = ("index.html", "docs/index.html", "docs/catalog.html", "docs/blocks.html",
              "docs/trust-assets.html", "examples/animation-gallery.html")
+    paths = (*paths, *(p for p in sorted(files) if p.startswith("library/") and p.endswith("/index.html")))
     for path in paths:
         html = files[path].decode()
         links = []
@@ -133,7 +134,7 @@ def add_seo_metadata(files: dict[str, bytes], site_url: str = SITE_URL, *, porta
                 lambda match: match.group().replace(SITE_URL, site_url),
                 html, flags=re.IGNORECASE | re.DOTALL,
             )
-        if name in NOINDEX_HTML:
+        if name in NOINDEX_HTML or name.startswith("library/motion/"):
             if not ROBOTS_META.search(html):
                 html = html.replace("</head>", '  <meta name="robots" content="noindex,follow">\n</head>', 1)
             # Excluded pages should not claim canonical index URLs.
@@ -557,7 +558,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     add_seo_metadata(files, site_url, portable=not include_cloudflare_headers)
     indexable = sorted(
         site_url + canonical_path(name, portable=not include_cloudflare_headers)
-        for name in files if name.endswith(".html") and name not in NOINDEX_HTML
+        for name in files if name.endswith(".html") and name not in NOINDEX_HTML and not name.startswith("library/motion/")
     )
     files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

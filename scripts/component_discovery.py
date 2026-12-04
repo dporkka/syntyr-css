@@ -3,6 +3,7 @@ import json
 from html import escape
 from html.parser import HTMLParser
 import re
+from pathlib import PurePosixPath
 if __package__:
     from . import locale_expansion as expansion
     from .localized_site import LOCALES
@@ -110,6 +111,60 @@ def asset_records(files, api):
 INDEX_PATH = "metadata/public-asset-index.v1.json"
 
 
+def detail_path(kind, href):
+    path, sep, fragment = href.partition("#")
+    if kind not in {"component", "block", "motion", "trust"} or not sep:
+        return None
+    key = fragment
+    if kind == "motion" and not key.startswith("loading-"):
+        key = PurePosixPath(path).stem + "-" + key
+    if not re.fullmatch(r"[a-z0-9-]+", key):
+        raise ValueError("Invalid public detail identifier: " + key)
+    return "/library/" + kind + "/" + key + "/"
+
+
+def add_asset_details(files, entries):
+    gallery = {r["id"]: r for r in json.loads(files["metadata/component-gallery.v1.json"])["examples"]}
+    blocks = {"block-title-" + r["id"]: r for r in json.loads(files["metadata/section-composer.v1.json"])["sections"]}
+    trust = {"trust-" + r["id"]: r for r in json.loads(files["assets/trust/manifest.json"])["assets"]}
+    for row in entries:
+        kind, href = row["kind"], row["href"]
+        detail = detail_path(kind, href)
+        if detail is None:
+            continue
+        path = detail.lstrip("/") + "index.html"
+        if path in files:
+            raise ValueError("Duplicate public detail path: " + path)
+        key = href.partition("#")[2]
+        name = escape(row["title"])
+        desc = escape(row["description"] or ("Explore " + row["title"] + " in the Syntyr public library."))
+        source = escape(href, quote=True)
+        status = row["availability"]
+        body = []
+        if status == "standalone-mit-svg":
+            item = trust[key]
+            badge = escape("/assets/trust/" + item["badge"], quote=True)
+            icon = escape("/assets/trust/" + item["icon"], quote=True)
+            body.append(f'<p>Original MIT SVG template. Use only where the stated condition is true; not a certification or provider mark.</p><img src="{badge}" alt="{name}" width="264" height="48"><p><a href="{badge}" download>Download badge SVG</a> · <a href="{icon}" download>Download icon SVG</a></p>')
+        else:
+            if status == "published-css-coverage-only":
+                body.append('<p>Published CSS coverage only — not a behavioral or visual certification. The example itself comes from the source candidate.</p>')
+                if gallery[key]["required_stylesheets"] == ["syntyr.core.css"]:
+                    body.append('<p><a href="/v/0.3.0-alpha.4/syntyr.core.css" download>Download published alpha.4 CSS</a></p>')
+            else:
+                body.append('<p>Unreleased source preview — use the matching candidate styles only. Do not mix with published alpha.4.</p>')
+            if kind in {"component", "block"}:
+                item = gallery[key] if kind == "component" else blocks[key]
+                body.append('<h2>HTML source</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>' + escape(item["html"]) + '</code></pre>')
+            body.append('<p><a href="/docs/distribution.html">Installation and release compatibility guide</a></p>')
+        body.append(f'<p><a class="syn-button syn-button--primary" href="{source}">View original preview and source</a></p>')
+        body.append('<p><a href="/LICENSE">MIT license</a> · <a href="/search/">Back to search</a></p>')
+        # Heading-only references are useful for navigation, not independent SEO landing pages.
+        robots = '<meta name="robots" content="noindex,follow">' if kind == "motion" else ""
+        files[path] = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{name} | Syntyr public library</title><meta name="description" content="{desc}">{robots}<link rel="stylesheet" href="/dist/syntyr.core.css"></head><body class="syn-root syn-page" data-syn-theme="studio"><main class="syn-shell syn-stack" data-public-asset-detail><h1>{name}</h1><p>{desc}</p>{"".join(body)}</main></body></html>').encode("utf-8")
+        row["detail_href"] = detail
+
+
 def publish_asset_index(files, api):
     matrix = json.loads(files["metadata/catalog-release-compatibility.v1.json"])
     coverage = {r["id"]: r["published_css_covered"] for r in matrix["examples"]}
@@ -127,6 +182,7 @@ def publish_asset_index(files, api):
             availability = "published-css-coverage-only"
         entries.append(dict(kind=kind, href=href, title=title, description=description,
                             keywords=keywords, availability=availability))
+    add_asset_details(files, entries)
     files[INDEX_PATH] = (json.dumps(dict(schema_version=1, published_release=matrix["published_release"],
         source_candidate=matrix["source_candidate"], entries=entries), ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     return entries
@@ -144,9 +200,11 @@ def search_sections(files, api, language, entries=None):
             kind, href, name, desc, keywords = (item[k] for k in ("kind", "href", "title", "description", "keywords"))
             if kind not in kinds:
                 continue
+            detail = item.get("detail_href")
+            detail_link = f' <a href="{escape(detail, quote=True)}" lang="en">Asset details</a>' if detail else ""
             rows.append(f'<li data-search-entry data-search-kind="{kind}" data-keywords="{escape(keywords, quote=True)}">'
                         f'<a href="{escape(href, quote=True)}" lang="en" hreflang="en">{escape(name)}</a>'
-                        f'<p lang="en">{escape(desc)}</p></li>')
+                        f'<p lang="en">{escape(desc)}{detail_link}</p></li>')
         out.append(f'<section data-search-section><h2>{escape(title)}</h2><ul>{"".join(rows)}</ul></section>')
     return "".join(out)
 
