@@ -147,7 +147,20 @@
     .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 2rem 3rem; border-block-start: 1px solid var(--syn-border-subtle); }
     .site-footer nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
     .site-footer a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--syn-muted); font-size: var(--syn-type-sm); }
-    @media (max-width: 70rem) { .site-nav { display: none; } .site-mobile-menu { display: block; } }
+    @media (max-width: 70rem) {
+      .site-header { flex-wrap: wrap; }
+      .site-nav { display: none; }
+      .site-mobile-menu { display: block; min-inline-size: 0; }
+      .site-mobile-menu[open] { flex: 0 0 100%; }
+      .site-mobile-menu > summary { inline-size: fit-content; margin-inline-start: auto; }
+      .site-mobile-menu > nav {
+        position: static; box-sizing: border-box; min-inline-size: 0; inline-size: 100%;
+        margin-block-start: .45rem; max-height: 70vh;
+        max-height: min(70dvh, calc(100dvh - 2rem - env(safe-area-inset-bottom, 0px)));
+        overflow-y: auto; overscroll-behavior: contain; overflow-wrap: anywhere;
+        padding-block-end: max(.55rem, env(safe-area-inset-bottom, 0px));
+      }
+    }
     @media (max-width: 45rem) {
       .site-nav { display: none; }
       .site-mobile-menu { display: block; }

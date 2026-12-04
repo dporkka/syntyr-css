@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr supplies styling; native HTML owns ordinary behavior. Use the native primitive that matches the task rather than treating every popup as a menu.">
-  <meta name="syntyr-source-sha256" content="53dd0e0f7e1bcadc2cc569470aee01c25105758066c0368833e2a036cbdf2a85">
+  <meta name="syntyr-source-sha256" content="86bd0d8afd512cb54263fdbe932b1062c4c7c95c74f9ee1df6d323d0c5f98fb6">
   <meta name="theme-color" content="#f5f7fb">
   <title>Dropdowns and selects — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/dropdowns">
@@ -127,7 +127,7 @@ When using a bundler instead, import from the package subpath
 @syntyr/css/menu.mjs. Neither path is automatically installed as a public
 URL by the CSS framework. The adapter rejects popover=&quot;manual&quot; because
 manual popovers do not natively dismiss on Escape.</p>
-<p>The adapter sets and restores the trigger's <code>aria-haspopup</code>, <code>aria-controls</code>, and <code>aria-expanded</code> attributes. It enables <code>role=&quot;menu&quot;</code>, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. Checkboxes, radio groups, nested submenus and searchable comboboxes are <strong>not</strong> provided; don't use their ARIA roles without implementing and testing their full behavior.</p>
+<p>The adapter sets and restores the trigger's <code>aria-haspopup</code>, <code>aria-controls</code>, and <code>aria-expanded</code> attributes. It enables <code>role=&quot;menu&quot;</code>, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. While mounted, the adapter observes added and removed marked items and restores their previous attributes when they leave the menu. Repeated initialization returns the same disposer; dispose once when the host unmounts the menu, then initialize any replacement menu explicitly. Checkboxes, radio groups, nested submenus and searchable comboboxes are <strong>not</strong> provided; don't use their ARIA roles without implementing and testing their full behavior.</p>
 <h2 id="qa-checklist">QA checklist</h2>
 <p>Test at 320px and 400% zoom, with long translated labels, RTL direction, touch, keyboard-only Tab / Shift+Tab / Escape, and screen reader announcements (NVDA/Firefox, VoiceOver/Safari, or Orca/Firefox). Check selected/disabled items, forced colors, reduced motion, multiple simultaneous menus, and near-viewport-edge anchor placement. Automated assertions are necessary but not a substitute for manual screen reader review.</p>
         </article>
