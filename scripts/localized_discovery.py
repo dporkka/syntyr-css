@@ -68,7 +68,7 @@ def path_href(path):
 def nav(language, section):
     copy = TEXT[language]
     links = " · ".join(
-        f'<a href="/{prefix}{section}/" lang="{code}" hreflang="{code}"'
+        f'<a href="/{prefix}{section}/" lang="{code}" hreflang="{code}" data-site-language="{code}"'
         + (' aria-current="page"' if code == language else "") + f'>{escape(label)}</a>'
         for code, (prefix, label) in LOCALES.items()
     )
@@ -167,7 +167,7 @@ def add_discovery(files, site_url, noindex, api, revisions):
                 '<ul id="site-search-list">' + "".join(rows) + '</ul>' + search_sections(files, api, language, asset_index)
                 + f'<p><a href="/{INDEX_PATH}" lang="en">Public asset index (JSON)</a></p>')
         files[prefix + "search/index.html"] = page(language, "search", copy["search"], copy["note"], body,
-                                                    '<script src="/assets/localized-search.js" defer></script>').encode()
+                                                    '<script src="/assets/localized-search.js" defer></script>\n<script src="/assets/search-shortcut.js" defer></script>').encode()
 
     add_shortcuts(files)
     add_catalog_locale(files)

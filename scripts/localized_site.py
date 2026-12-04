@@ -53,7 +53,7 @@ RESOURCES = (
 
 def language_nav(language: str, prefix: str, label: str) -> str:
     links = " · ".join(
-        f'<a href="{prefix}{path or "./"}" hreflang="{code}" lang="{code}"'
+        f'<a href="{prefix}{path or "./"}" hreflang="{code}" lang="{code}" data-site-language="{code}"'
         + (' aria-current="page"' if code == language else "")
         + f'>{escape(name)}</a>'
         for code, (path, name) in LOCALES.items()

@@ -7,9 +7,11 @@ from pathlib import PurePosixPath
 if __package__:
     from . import locale_expansion as expansion
     from .localized_site import LOCALES
+    from .catalog_locale_report import load_packs, source_items, coverage
 else:
     import locale_expansion as expansion
     from localized_site import LOCALES
+    from catalog_locale_report import load_packs, source_items, coverage
 
 LABELS = {
     "en": ("Components and blocks", "CSS classes", "Design tokens", "Animation and SVG", "Search Syntyr"),
@@ -231,10 +233,21 @@ def add_shortcuts(files):
         files[path] = html.replace("</head>", '<script src="/assets/search-shortcut.js" defer></script>\n</head>', 1).replace("</main>", link + "\n</main>", 1).encode()
 
 def add_catalog_locale(files):
+    packs = load_packs()
+    if set(packs) != set(LOCALES) - {"en"}:
+        raise ValueError("Catalog locale coverage mismatch")
+    coverage(packs, source_items())
+    # External JS only, data serialized rather than evaluated; no private input.
+    script_path = "assets/catalog-locale.js"
+    marker = "/* BUILD_CATALOG_LOCALES */ {}"
+    template = files[script_path].decode()
+    if template.count(marker) != 1:
+        raise ValueError("Missing catalog locale template marker")
+    files[script_path] = template.replace(marker, json.dumps(packs, ensure_ascii=False)).encode()
+    options = "".join(f'<option value="{code}" lang="{code}">{escape(name)}</option>'
+                      for code, (_, name) in LOCALES.items())
     selector = ('<p id="catalog-language-control" hidden><label for="catalog-language">Catalog language / Idioma</label> '
-                '<select id="catalog-language" class="syn-input"><option value="en">English</option>'
-                '<option value="pt-BR" lang="pt-BR">Português (Brasil)</option>'
-                '<option value="es" lang="es">Español</option></select></p>'
+                '<select id="catalog-language" class="syn-input">' + options + '</select></p>'
                 '<p id="catalog-language-note" class="syn-caption" hidden>Optional partial catalog translation.</p>')
     for path, marker, script in (("docs/catalog.html", '<div id="catalog-controls"', '<script defer src="catalog.js">'),
                                  ("docs/blocks.html", '<div class="blocks-controls"', '<script src="blocks.js" defer>')):
