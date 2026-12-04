@@ -309,7 +309,7 @@ PUBLIC_DOCS = (
     "media-entertainment.md",
     "accessibility.md", "accessibility-alpha5-review.md", "api-stability.md", "cloudflare-hosting.md", "nulang-cloud-hosting.md",
     "release-freeze.md", "launch-status.md", "component-authoring.md", "components.md", "data-tables.md", "data-grid.md",
-    "console-kit.html", "component-recipes.md", "email-components.md", "design-research-linear-resend.md", "design-reference-matrix.md", "premium-compositions.md", "visual-composition.md",
+    "console-kit.html", "component-recipes.md", "email-components.md", "chat-components.md", "design-research-linear-resend.md", "design-reference-matrix.md", "premium-compositions.md", "visual-composition.md",
     "console-kit.html", "component-recipes.md", "design-research-linear-resend.md", "premium-compositions.md", "visual-composition.md",
     "faq.md", "compare.md", "compare-tailwind.md", "compare-bootstrap.md", "compare-shadcn.md",
     "compare-daisyui.md", "compare-pico.md", "compare-native-css.md",
@@ -317,7 +317,7 @@ PUBLIC_DOCS = (
     "blocks.html", "blocks.css", "blocks.js", "blocks-assets.css", "blocks-guide.md", "headless-interactions.md", "framework-integrations.md", "htmx-components.md", "htmx-playground.html", "mobile-frameworks.md",
     "geometry-terminal.md", "native-browser-apis.md", "interaction-recipes.md", "dropdowns.md", "radix-integration.md", "visual-intensity.md", "performance-and-polish.md",
     "performance-validation.md", "progressive-enhancement.md", "progressive-loading.md", "live-performance-audit.md",
-    "index.html", "design-resources.html", "animation.md", "clipboard.md", "lit-integration.md", "playground.html", "playground.css", "playground.js", "playground-catalog.js", "playground-snippet.js", "playground-editor.js", "playground-editor.licenses.txt", "page-builder-guide.md", "page-builder.html",  "page-builder.css", "page-builder.js", "page-builder-model.mjs", "site-builder-model.mjs", "page-builder-zip.mjs", "page-builder-starters.mjs", "page-builder-site-kits.mjs", "page-builder-section-picker.mjs",
+    "index.html", "design-resources.html", "trust-assets.html", "trust-assets.css", "trust-assets.js", "trust-asset-model.mjs", "trust-asset-editor.mjs", "trust-collections.mjs", "trust-collection-editor.mjs", "animation.md", "clipboard.md", "lit-integration.md", "playground.html", "playground.css", "playground.js", "playground-catalog.js", "playground-snippet.js", "playground-editor.js", "playground-editor.licenses.txt", "page-builder-guide.md", "page-builder.html",  "page-builder.css", "page-builder.js", "page-builder-model.mjs", "site-builder-model.mjs", "page-builder-zip.mjs", "page-builder-starters.mjs", "page-builder-site-kits.mjs", "page-builder-section-picker.mjs",
     "form-builder.html", "form-builder.css", "form-builder.js", "form-builder-model.mjs",
     "editor-integration.md", "recipes.md", "saas-cli-business.md", "products.html", "pro.html", "studio.html", "integration-services.html",
     "cms-integration.md", "site-generator-decision.md", "static-site-generators.md", "site-builders.md", "tailwind-research.md", "tailwind-alternative.html",
@@ -355,6 +355,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         ROOT / "assets/syntyr-mark.svg",
         ROOT / "assets/localized-search.js",
         ROOT / "assets/search-shortcut.js",
+        ROOT / "assets/catalog-locale.js",
         ROOT / "assets/og-syntyr.png",
         ROOT / "assets/readme/operations-console.png",
         ROOT / "assets/readme/flagship-studio.png",
@@ -405,7 +406,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
 
     public_examples = (
         "business.html", "form-state-contracts.html",
-        "media-entertainment.html", "email.html", "common-ui.html", "platform-embed.html", "console.html", "form-composition.html", "geometry-terminal.html", "intensity-geometry.html", "landing.html", "semantic-starter.html",
+        "media-entertainment.html", "email.html", "chat.html", "common-ui.html", "platform-embed.html", "console.html", "form-composition.html", "geometry-terminal.html", "intensity-geometry.html", "landing.html", "semantic-starter.html",
         "minimalist-patterns.html", "design-states.html", "native-elements.html", "semantic-compositions.html", "native-interactions.html", "native-recipes.html", "resource-outline.html", "query-review.html", "command-launcher.html", "command-launcher.mjs", "native-choice-filter-list.html", "composition-adoption.html", "native-apis.html", "dropdowns.html", "performance-first.html",
         "operations-console.css", "operations-console.html", "pricing.html", "workflow-steps.html", "settings-billing.html", "settings-billing.css",
         "app-screens.css", "app-onboarding.html", "app-team.html", "app-notifications.html",
@@ -416,7 +417,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         "saas-admin-starter/customers.html", "saas-admin-starter/billing.html",
         "saas-admin-starter/styles.css", "saas-admin-starter/README.md", "enterprise-compositions.html", "permission-matrix.html", "permission-matrix.css", "crm.html", "resource-workspace.html", "native-workflows.html", "file-lifecycle.html", "resizable-workspace.html", "operation-revisions.html", "saas-workflows.css", "workflow-operations.html", "workflow-operations.css", "premium-compositions.html",
         "terminal.html", "themes.html", "vertigo-admin.html", "vertigo-resource-workflow.html", "vertigo-resource-workflow.css", "symbols.html", "ascii.html", "ascii-heroes.html",
-        "viz.html", "geo.html", "data-grid.html", "animation.html", "copy.html",
+        "viz.html", "geo.html", "data-grid.html", "animation.html", "animation-gallery.html", "animation-gallery.css", "animation-gallery.mjs", "animation-timeline.html", "animation-timeline.css", "animation-timeline.mjs", "animation-editor.html", "animation-editor.css", "animation-editor.mjs", "animation-editor-model.mjs", "copy.html",
         "design-benchmarks/marketing.html", "design-benchmarks/crm.html",
         "design-benchmarks/documentation.html", "design-benchmarks/benchmark.css",
         "site-starters/saas-marketing/index.html", "site-starters/saas-marketing/pricing/index.html",
@@ -442,6 +443,15 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     # Self-hosted, exact-version HTMX; docs-only, excluded from npm and core bundles.
     paths.extend(ROOT / "docs/vendor" / name for name in
                  ("htmx-2.0.11.min.js", "htmx-LICENSE.txt"))
+    if __package__:
+        from .build_trust_assets import outputs as trust_outputs
+    else:
+        from build_trust_assets import outputs as trust_outputs
+    for name, content in trust_outputs().items():
+        if (ROOT / name).read_text(encoding="utf-8") != content:
+            raise ValueError("Stale trust asset: " + name)
+        if name.startswith("assets/trust/"):
+            paths.append(ROOT / name)
     paths.extend(ROOT / "docs" / name for name in PUBLIC_DOCS)
     paths.extend(ROOT / "docs" / (name.removesuffix(".md") + ".html")
                  for name in PUBLIC_DOCS if name.endswith(".md"))

@@ -5,8 +5,10 @@ from html.parser import HTMLParser
 import re
 if __package__:
     from . import locale_expansion as expansion
+    from .localized_site import LOCALES
 else:
     import locale_expansion as expansion
+    from localized_site import LOCALES
 
 LABELS = {
     "en": ("Components and blocks", "CSS classes", "Design tokens", "Animation and SVG", "Search Syntyr"),
@@ -97,9 +99,38 @@ def search_sections(files, api, language):
         out.append(f'<section data-search-section><h2>{escape(title)}</h2><ul>{"".join(rows)}</ul></section>')
     return "".join(out)
 
+def shortcut_pages(files):
+    # Public guide counterparts and localized entry points, not arbitrary demos.
+    guides = {name.removesuffix(".md") + ".html" for name in files
+              if name.startswith("docs/") and name.endswith(".md")}
+    # Keep explicitly script-free SEO comparison landing pages unchanged.
+    guides = {name for name in guides if name != "docs/faq.html"
+              and not name.startswith("docs/compare")}
+    return (guides | {"index.html", "docs/index.html", "docs/reference.html",
+                      "docs/catalog.html", "docs/blocks.html"} |
+            {prefix + section + "index.html" for prefix, _ in LOCALES.values()
+             for section in ("", "start/")}) & files.keys()
+
 def add_shortcuts(files):
-    # Explicit documentation pages only: avoid stealing shortcuts inside demos/editors.
-    for path in ("index.html", "docs/index.html", "docs/reference.html", "docs/catalog.html", "docs/blocks.html"):
+    for path in sorted(shortcut_pages(files)):
         html = files[path].decode()
-        link = '<p><a href="/search/#site-search-input" data-global-search aria-keyshortcuts="Control+k Meta+k">Search Syntyr</a></p>'
+        language = next((code for code, (prefix, _) in LOCALES.items()
+                         if prefix and path.startswith(prefix)), "en")
+        prefix = LOCALES[language][0]
+        link = (f'<p><a href="/{prefix}search/#site-search-input" data-global-search '
+                f'aria-keyshortcuts="Control+k Meta+k">{escape(LABELS[language][4])}</a></p>')
         files[path] = html.replace("</head>", '<script src="/assets/search-shortcut.js" defer></script>\n</head>', 1).replace("</main>", link + "\n</main>", 1).encode()
+
+def add_catalog_locale(files):
+    selector = ('<p id="catalog-language-control" hidden><label for="catalog-language">Catalog language / Idioma</label> '
+                '<select id="catalog-language" class="syn-input"><option value="en">English</option>'
+                '<option value="pt-BR" lang="pt-BR">Português (Brasil)</option>'
+                '<option value="es" lang="es">Español</option></select></p>'
+                '<p id="catalog-language-note" class="syn-caption" hidden>Optional partial catalog translation.</p>')
+    for path, marker, script in (("docs/catalog.html", '<div id="catalog-controls"', '<script defer src="catalog.js">'),
+                                 ("docs/blocks.html", '<div class="blocks-controls"', '<script src="blocks.js" defer>')):
+        html = files[path].decode()
+        if marker not in html or script not in html:
+            raise ValueError(f"Missing catalog localization mount: {path}")
+        html = html.replace(marker, selector + marker, 1).replace(script, '<script src="/assets/catalog-locale.js" defer></script>\n' + script, 1)
+        files[path] = html.encode()

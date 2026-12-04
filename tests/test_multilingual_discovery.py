@@ -31,7 +31,7 @@ class MultilingualDiscovery(unittest.TestCase):
             page = self.files[path].decode()
             self.assertIn('href="../docs/catalog.html" hreflang="en" lang="en"', page)
             self.assertIn('href="../tools/" hreflang="en" lang="en"', page)
-            self.assertNotIn("<script src=", page)
+            self.assertNotIn("<script src=", page.replace('<script src="/assets/search-shortcut.js" defer></script>', ""))
 
     def test_alternates_use_configured_portable_origin(self):
         files = source_files("https://example.test", include_cloudflare_headers=False)

@@ -5,12 +5,12 @@ if __package__:
     from .localized_site import LOCALES, COPY
     from . import locale_expansion as expansion
     from .locale_integrity import validate
-    from .component_discovery import search_sections, add_shortcuts, LABELS
+    from .component_discovery import search_sections, add_shortcuts, add_catalog_locale, LABELS
 else:
     from localized_site import LOCALES, COPY
     import locale_expansion as expansion
     from locale_integrity import validate
-    from component_discovery import search_sections, add_shortcuts, LABELS
+    from component_discovery import search_sections, add_shortcuts, add_catalog_locale, LABELS
 
 # Localize human-facing terms, never the stable CSS class names.
 TEXT = {
@@ -50,6 +50,9 @@ ALIASES = {
     "docs/distribution.html": ("install download css", "instalação baixar css", "instalación descargar css"),
     "docs/data-grid.html": ("data grid table dashboard", "tabela dados painel", "tabla datos panel"),
     "docs/compare.html": ("css framework alternative comparison", "framework css alternativa comparação", "framework css alternativa comparación"),
+    "docs/trust-assets.html": ("trust badges SVG icons", "selos confiança ícones SVG", "sellos confianza iconos SVG"),
+    "examples/animation-gallery.html": ("animation gallery fade slide", "galeria animação transição", "galería animación transición"),
+    "examples/animation-timeline.html": ("animation timeline circuit", "linha do tempo animação circuito", "línea de tiempo animación circuito"),
     "tools/index.html": ("free tools calculators", "ferramentas gratuitas calculadoras", "herramientas gratuitas calculadoras"),
 }
 
@@ -165,3 +168,4 @@ def add_discovery(files, site_url, noindex, api, revisions):
                                                     '<script src="/assets/localized-search.js" defer></script>').encode()
 
     add_shortcuts(files)
+    add_catalog_locale(files)

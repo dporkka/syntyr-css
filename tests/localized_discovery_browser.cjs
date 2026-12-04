@@ -50,6 +50,20 @@ const server = http.createServer((req, res) => {
     await page.waitForURL("**/search/#site-search-input");
     await page.waitForFunction(()=>document.activeElement.id==="site-search-input");
     assert.deepEqual(errors,[]);
+    await page.goto(base+"/docs/catalog.html?lang=pt-BR");
+    assert.equal(await page.locator('label[for="catalog-search"]').textContent(),"Encontrar componente");
+    assert.equal(await page.locator("#catalog-buttons-title").textContent(),"Botões");
+    await page.goto(base+"/docs/blocks.html");
+    assert.equal(await page.locator("#catalog-language").inputValue(),"pt-BR");
+    assert.equal(await page.locator('label[for="blocks-search"]').textContent(),"Buscar blocos");
+    await page.locator("#catalog-language").selectOption("es");
+    await page.waitForURL("**/docs/blocks.html?lang=es");
+    assert.equal(await page.locator("#block-title-hero-product").textContent(),"Portada de lanzamiento de producto");
+    await page.goto(base+"/ar/start/");
+    await page.keyboard.press("Control+k");
+    await page.waitForURL("**/ar/search/#site-search-input");
+    await page.waitForFunction(()=>document.activeElement.id==="site-search-input");
+    assert.deepEqual(errors,[]);
     await context.close();
     const staticContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:800}});
     const staticPage=await staticContext.newPage();
@@ -57,6 +71,6 @@ const server = http.createServer((req, res) => {
     assert.equal(await staticPage.locator("#site-search-controls").isVisible(),false);
     assert.ok(await staticPage.locator('[data-search-kind="component"]:visible').count()>40);
     await staticContext.close();
-    console.log("PASS: 21 localized mobile routes; component/token/Arabic search; Ctrl+K focus; no-JS Arabic directory; no page errors");
+    console.log("PASS: 21 localized mobile routes; component/token/Arabic search; Ctrl+K focus; no-JS Arabic directory; actual catalogs and persisted language; no page errors");
   } finally { if(browser) await browser.close(); server.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});
