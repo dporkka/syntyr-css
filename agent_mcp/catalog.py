@@ -69,6 +69,7 @@ class SyntyrCatalog:
         if (self.root / "VERSION").read_text().strip() != CANDIDATE:
             raise RuntimeError("Syntyr candidate metadata differs from source VERSION")
         self._cache = {}
+        self._contract_cache = {}
 
     def _release(self, release: str):
         if release not in RELEASES:
@@ -107,16 +108,23 @@ class SyntyrCatalog:
             raise RuntimeError(f"Missing checked-in core stylesheet for {release}")
         classes = set().union(*(v["classes"] for v in found.values()))
         tokens = set().union(*(v["tokens"] for v in found.values()))
-        info = {"files": found, "classes": classes, "tokens": tokens}
+        # Preserve PREFER ordering for recommendations and lexical order for
+        # diagnostics. Build once per immutable release snapshot.
+        providers = {"classes": {}, "tokens": {}}
+        for file in PREFER:
+            if file in found:
+                for kind, index in providers.items():
+                    for name in found[file][kind]:
+                        index.setdefault(name, []).append(file)
+        info = {"files": found, "classes": classes, "tokens": tokens,
+                "providers": providers}
         self._cache[release] = info
         return info
 
     def _stylesheet(self, name: str, kind: str, release: str):
-        for file in PREFER:
-            info = self._catalog(release)["files"].get(file)
-            if info and name in info["classes" if kind == "class" else "tokens"]:
-                return file
-        return None
+        providers = self._catalog(release)["providers"]["classes" if kind == "class" else "tokens"]
+        matches = providers.get(name)
+        return matches[0] if matches else None
 
     def generate_glyph(self, release: str, format: str = "json", family: str = "braille",
                        pattern: str = "wave", columns: int = 8, rows: int = 3,
@@ -334,21 +342,31 @@ class SyntyrCatalog:
         available in the published immutable alpha.4 release.
         """
         info = self._catalog(release)
+        # Candidate metadata can be regenerated in development. Invalidate on
+        # replacement or modification instead of serving an obsolete contract.
+        source = self.root / "metadata/syntyr-contract.json"
+        signature = None
+        if release != PUBLISHED:
+            stat = source.stat()
+            signature = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+        cached = self._contract_cache.get(release)
+        if cached is not None and cached[0] == signature:
+            return cached[1]
         classes = [
-            {"name": name, "stylesheets": sorted(
-                file for file, data in info["files"].items() if name in data["classes"]
-            )}
+            {"name": name, "stylesheets": sorted(info["providers"]["classes"][name])}
             for name in sorted(info["classes"])
         ]
         if release == PUBLISHED:
             attributes = {"data-syn-theme": ["grid", "noir", "studio"]}
         else:
-            source_contract = json.loads((self.root / "metadata/syntyr-contract.json").read_text())
+            source_contract = json.loads(source.read_text())
             if source_contract.get("source_version") != release:
                 raise RuntimeError("Candidate validator metadata version differs from installed CSS")
             attributes = source_contract["attributes"]
-        return {"classes": classes, "attributes": attributes,
-                "stylesheets": sorted(info["files"])}
+        contract = {"classes": classes, "attributes": attributes,
+                    "stylesheets": sorted(info["files"])}
+        self._contract_cache[release] = (signature, contract)
+        return contract
 
     def validate_markup(self, html: str, release: str = PUBLISHED,
                         stylesheets: list[str] | None = None):

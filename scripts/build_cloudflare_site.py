@@ -308,6 +308,7 @@ def immutable_site_css(files: dict[str, bytes]) -> None:
     Other source links, external URLs, JS, and Markdown examples are unchanged.
     """
     derived: dict[str, bytes] = {}
+    destinations: dict[str, str] = {}
     for filename, payload in tuple(files.items()):
         if not filename.endswith(".html"):
             continue
@@ -327,14 +328,17 @@ def immutable_site_css(files: dict[str, bytes]) -> None:
                 else parsed.path.lstrip("/"))
             if path not in files or not path.endswith(".css"):
                 return tag
-            css = files[path]
-            if re.search(rb"@import\b|url\s*\(", css, re.IGNORECASE):
-                raise ValueError(f"Cannot relocate CSS with imports/relative URLs: {path}")
-            dest = f"_assets/css/{hashlib.sha256(css).hexdigest()}.css"
-            existing = derived.get(dest)
-            if existing is not None and existing != css:
-                raise ValueError(f"Hash collision: {dest}")
-            derived[dest] = css
+            dest = destinations.get(path)
+            if dest is None:
+                css = files[path]
+                if re.search(rb"@import\b|url\s*\(", css, re.IGNORECASE):
+                    raise ValueError(f"Cannot relocate CSS with imports/relative URLs: {path}")
+                dest = f"_assets/css/{hashlib.sha256(css).hexdigest()}.css"
+                existing = derived.get(dest)
+                if existing is not None and existing != css:
+                    raise ValueError(f"Hash collision: {dest}")
+                derived[dest] = css
+                destinations[path] = dest
             return tag[:href.start(2)] + "/" + dest + tag[href.end(2):]
 
         html = payload.decode("utf-8")
