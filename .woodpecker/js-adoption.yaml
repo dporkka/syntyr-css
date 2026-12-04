@@ -31,6 +31,7 @@ steps:
             - tests/test_node_react_next_adoption.py
             - examples/animation-editor*
             - examples/animation-gallery*
+            - examples/animation-timeline*
             - tests/animation-editor.test.mjs
             - tests/animate.test.mjs
             - tests/viz-charts.test.mjs

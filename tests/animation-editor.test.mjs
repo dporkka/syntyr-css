@@ -326,3 +326,43 @@ test('gallery uses the canonical preset catalog and produces a validated editor 
   assert.equal(editorPreset('?preset=%3Cscript%3E'),null);
   assert.equal(editorPreset('?preset=fade-in&preset=fade-out'),null);
 });
+
+test('multiple explicit network sources synchronize branches without inferring crossings', async()=>{
+  const {networkTiming,pathTimings,layouts}=await import('../examples/animation-editor-model.mjs');
+  const path='M 0 20 L 30 20\nM 0 80 L 30 80\nM 30 20 L 60 20\nM 30 80 L 60 80';
+  assert.deepEqual(networkTiming(path,1000,50,'1,2').map(t=>t.delay),[50,50,350,350]);
+  const settings=normalize({preset:'electron-flow',path,propagation:'network',networkSources:'1, 2',duration:1000,delay:50});
+  assert.equal(settings.networkSources,'1,2');
+  assert.deepEqual(pathTimings(settings).map(t=>t.delay),[50,50,350,350]);
+  assert.throws(()=>networkTiming(path,1000,0,'1,1'),/source/i);
+  assert.throws(()=>networkTiming(path,1000,0,'1,5'),/source/i);
+  assert.throws(()=>networkTiming(path,1000,0,'1;2'),/source/i);
+  assert.equal(networkTiming(layouts['network-fanout'],1000,0).length,5);
+});
+
+test('custom easing is canonicalized and rejects unbounded or injected CSS',async()=>{
+  const {normalizeEasing}=await import('../examples/animation-editor-model.mjs');
+  assert.equal(normalizeEasing('cubic-bezier( .2, -0.5, .8, 1.3 )'),'cubic-bezier(0.2, -0.5, 0.8, 1.3)');
+  assert.equal(normalize({easing:'cubic-bezier(.2, -.5, .8, 1.3)'}).easing,'cubic-bezier(0.2, -0.5, 0.8, 1.3)');
+  for(const value of ['cubic-bezier(-.1,0,.5,1)','cubic-bezier(0,9,1,1)','linear; color:red','cubic-bezier(0,0,1,NaN)']) assert.throws(()=>normalizeEasing(value),/easing/i);
+});
+
+test('timeline composes bounded non-overlapping steps, stagger and standalone static-safe export',async()=>{
+  const {normalizeTimeline,buildTimelineExport,timelineRecipe,saveTimeline,loadTimeline}=await import('../examples/animation-editor-model.mjs');
+  const input={targets:3,steps:[{preset:'fade-in-up',target:1,count:3,start:0,duration:300,stagger:80,easing:'ease-out'},{preset:'fade-out-up',target:1,count:3,start:800,duration:200,stagger:80,easing:'ease-in'}]};
+  const result=normalizeTimeline(input);
+  assert.equal(result.duration,1160);
+  assert.deepEqual(result.tracks[1].map(s=>s.start),[80,880]);
+  assert.deepEqual(loadTimeline(saveTimeline(input)),result);
+  assert.throws(()=>normalizeTimeline({...input,steps:[input.steps[0],{...input.steps[1],start:200}]}),/overlap/i);
+  assert.throws(()=>normalizeTimeline({targets:1,steps:[{preset:'electron-flow',target:1,start:0,duration:300}]}),/preset/i);
+  assert.throws(()=>normalizeTimeline({targets:2,steps:[{preset:'fade-in',target:2,count:2,start:0,duration:300}]}),/target/i);
+  const frames=id=>'@keyframes syn-animate-'+id+' { from {opacity:0;} to {opacity:1;} }';
+  const out=buildTimelineExport(input,frames);
+  assert.match(out.css,/prefers-reduced-motion: no-preference/);
+  assert.match(out.css,/80ms/);assert.match(out.css,/880ms/);
+  assert.equal((out.html.match(/data-syn-timeline-target=/g)||[]).length,3);
+  assert.doesNotMatch(out.embed,/<script|<link/);
+  assert.ok(normalizeTimeline(timelineRecipe('staggered-cards')).duration>0);
+  assert.ok(normalizeTimeline(timelineRecipe('enter-hold-exit')).duration>0);
+});

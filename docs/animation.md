@@ -894,3 +894,39 @@ renderers, return a promise that resolves only after the DOM commit.
 Keep navigation, focus management and announcements in the application.
 This helper does not enable cross-document navigation transitions or change
 global CSS.
+
+## Animation sequences and synchronized circuit sources
+
+The [timeline editor](../examples/animation-timeline.html) composes the
+existing CSS motion presets across one to eight targets, with explicit start
+times, durations, easing and optional stagger. Start with the staggered cards,
+enter/hold/exit or page sections recipe. Preview and scrub the first cycle,
+export standalone HTML/CSS or JSX, or save a versioned composition JSON.
+Up to 16 steps and 30 seconds are supported; overlapping steps on a single
+target are rejected rather than silently overriding animation properties.
+Every target remains visible when CSS animation is unavailable or reduced
+motion is enabled. Exit effects release properties when finished; removing
+content and managing focus remain the application's responsibility.
+
+The single-animation editor supports a custom cubic-bezier curve with a
+visual graph and four bounded control-point inputs. It validates X coordinates
+within 0–1 and Y coordinates within -2–2. Exported timing is native CSS.
+
+Connected network propagation supports one or more explicit source paths.
+Select the connected fan-out, connected tree or dual-source network layout,
+then specify comma-separated 1-based source path numbers (for example 1,2).
+The existing directed endpoint graph computes earliest arrivals at a common
+junction and preserves equal signal speed per SVG distance. Only explicit
+shared endpoints connect; crossings and curved paths are not inferred.
+Networks remain one-shot, linear and bounded, with static tracks under
+reduced motion.
+
+### Framework adoption
+
+In React, put the data-syn-animate attribute on the rendered element and
+include the motion stylesheet; for same-document updates, call transitionPage
+with an update callback that resolves after the DOM commit. For HTMX and
+Datastar, include motion attributes in swapped server-rendered fragments;
+for Alpine, apply the attributes to the element rendered by the existing
+state transition. Use application-owned removal/focus logic for exits.
+No framework adapter is required for the CSS-only presets.

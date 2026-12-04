@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="24ec098aab875a2b8b8c4b0aacc98be1153c666efaa868d516a800ddb71c6edf">
+  <meta name="syntyr-source-sha256" content="4525321f05356e14f75456c4e72aa61e8127b930eb74a31b4742d023312a10b2">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -1018,6 +1018,36 @@ renderers, return a promise that resolves only after the DOM commit.
 Keep navigation, focus management and announcements in the application.
 This helper does not enable cross-document navigation transitions or change
 global CSS.</p>
+<h2 id="animation-sequences-and-synchronized-circuit-sources">Animation sequences and synchronized circuit sources</h2>
+<p>The <a href="../examples/animation-timeline.html">timeline editor</a> composes the
+existing CSS motion presets across one to eight targets, with explicit start
+times, durations, easing and optional stagger. Start with the staggered cards,
+enter/hold/exit or page sections recipe. Preview and scrub the first cycle,
+export standalone HTML/CSS or JSX, or save a versioned composition JSON.
+Up to 16 steps and 30 seconds are supported; overlapping steps on a single
+target are rejected rather than silently overriding animation properties.
+Every target remains visible when CSS animation is unavailable or reduced
+motion is enabled. Exit effects release properties when finished; removing
+content and managing focus remain the application's responsibility.</p>
+<p>The single-animation editor supports a custom cubic-bezier curve with a
+visual graph and four bounded control-point inputs. It validates X coordinates
+within 0–1 and Y coordinates within -2–2. Exported timing is native CSS.</p>
+<p>Connected network propagation supports one or more explicit source paths.
+Select the connected fan-out, connected tree or dual-source network layout,
+then specify comma-separated 1-based source path numbers (for example 1,2).
+The existing directed endpoint graph computes earliest arrivals at a common
+junction and preserves equal signal speed per SVG distance. Only explicit
+shared endpoints connect; crossings and curved paths are not inferred.
+Networks remain one-shot, linear and bounded, with static tracks under
+reduced motion.</p>
+<h3 id="framework-adoption">Framework adoption</h3>
+<p>In React, put the data-syn-animate attribute on the rendered element and
+include the motion stylesheet; for same-document updates, call transitionPage
+with an update callback that resolves after the DOM commit. For HTMX and
+Datastar, include motion attributes in swapped server-rendered fragments;
+for Alpine, apply the attributes to the element rendered by the existing
+state transition. Use application-owned removal/focus logic for exits.
+No framework adapter is required for the CSS-only presets.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -1050,6 +1080,8 @@ global CSS.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#directional-fades-page-motion-and-scroll-affordances">Directional fades, page motion and scroll affordances</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#visual-gallery-and-directional-overflow-shadows">Visual gallery and directional overflow shadows</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#native-same-document-view-transitions">Native same-document view transitions</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#animation-sequences-and-synchronized-circuit-sources">Animation sequences and synchronized circuit sources</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#framework-adoption">Framework adoption</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -1083,6 +1115,8 @@ global CSS.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#directional-fades-page-motion-and-scroll-affordances">Directional fades, page motion and scroll affordances</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#visual-gallery-and-directional-overflow-shadows">Visual gallery and directional overflow shadows</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#native-same-document-view-transitions">Native same-document view transitions</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#animation-sequences-and-synchronized-circuit-sources">Animation sequences and synchronized circuit sources</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#framework-adoption">Framework adoption</a>
             </nav>
           </details>
         </aside>

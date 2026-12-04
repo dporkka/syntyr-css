@@ -43,12 +43,14 @@ class AnimationDistribution(unittest.TestCase):
         from scripts.package_release import FILES
         from scripts.build_cloudflare_site import source_files
         files = source_files()
-        for suffix in ('html', 'css', 'mjs'):
-            name = 'examples/animation-gallery.' + suffix
-            self.assertIn(name, FILES)
-            self.assertIn(name, files)
+        for tool in ('animation-gallery', 'animation-timeline'):
+            for suffix in ('html', 'css', 'mjs'):
+                name = 'examples/' + tool + '.' + suffix
+                self.assertIn(name, FILES)
+                self.assertIn(name, files)
         for path in ('examples/animation.html', 'examples/animation-editor.html', 'docs/animation.md'):
             self.assertIn('animation-gallery.html', (ROOT / path).read_text())
+            self.assertIn('animation-timeline.html', (ROOT / path).read_text())
 
     def test_build_check_detects_outdated_js_artifact(self):
         proc = subprocess.run([sys.executable, 'scripts/build.py', '--check'],
