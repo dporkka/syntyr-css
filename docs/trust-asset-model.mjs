@@ -37,6 +37,6 @@ export function rasterSize(w,h,scale) {
 }
 export function renderTrustBar(ids,theme='light') {
  palette(theme);
- if(!Array.isArray(ids)||ids.length>24||new Set(ids).size!==ids.length||ids.some(id=>!byId.has(id))) throw Error('Invalid trust bar assets');
+ if(!Array.isArray(ids)||ids.length>byId.size||new Set(ids).size!==ids.length||ids.some(id=>!byId.has(id))) throw Error('Invalid trust bar assets');
  return '<div role="group" aria-label="Payment and service information" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+ids.map(id=>'<img src="/assets/trust/'+id+'-badge'+(theme==='light'?'':'-'+theme)+'.svg" width="264" height="48" alt="'+esc(byId.get(id).label)+'" style="max-width:100%;height:auto">').join('')+'</div>';
 }

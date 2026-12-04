@@ -9,7 +9,7 @@ import (
 )
 
 func TestDatastarOptionalNativeAndPatch(t *testing.T) {
-	h, err := newDatastarHandler("../../dist", nil)
+	h, err := newDatastarHandler(defaultDistDir(), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -60,7 +60,7 @@ func TestDatastarOptionalNativeAndPatch(t *testing.T) {
 	if post.Code != 405 {
 		t.Fatal("mutation allowed")
 	}
-	if _, err := newDatastarHandler("../../dist", []byte("not a verified runtime")); err == nil {
+	if _, err := newDatastarHandler(defaultDistDir(), []byte("not a verified runtime")); err == nil {
 		t.Fatal("unverified runtime accepted")
 	}
 }

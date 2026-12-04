@@ -13,6 +13,10 @@ complete accessible component library, or a pixel-perfect mirror of CSS.
   per collection (**154 variables**). Code syntax maps to `var(--syn-*)`.
   The 91 palette colors were checked against the source candidate, including
   opacity and CSS syntax; all existing color variable identities were preserved.
+- Three independent density collections (compact/comfortable/spacious) contain
+  47 additional literal typography/spacing/control values and dimension aliases
+  (16/15/16), all read back from the editable kit. Total: **201 variables**.
+  Control heights are 36/44/52px with a 16px root assumption.
 - Existing four Studio components: primary and outline button, panel, and
   success status, plus their original review.
 - New **Syntyr / Button Variants v1** component set: Style=Primary/Outline
@@ -49,8 +53,9 @@ reflow, responsive rules and hover states **must be verified in a browser**.
 Component instances are visual examples only; they are not interactive UI.
 
 Live inspection confirmed the palette values, variable IDs and repaired
-input instance. Remaining typography and density foundations and component
-bindings require targeted verification.
+input instance. Literal typography and density foundations are present; fluid typography,
+component bindings and the eight newer source palettes require further
+verification.
 
 ## Source-derived design handoff (code-side)
 
@@ -84,13 +89,13 @@ separate evidence.
 ## Remaining designer release gates
 
 1. Preserve the repaired invalid input width and qualify accurate focus-visible rings.
-2. Add full spacing/typography roles and component-level semantic token aliases.
+2. Qualify fluid typography, newer palettes and component-level semantic bindings.
 3. Validate color and layout against browser screenshots at all seven themes,
    both default and high contrast / disabled states.
 4. Add form label/error/description relationships, responsive tables and
    navigation variants; audit accessibility semantics during handoff.
 5. Review editability, variant properties and component descriptions; only then
-   consider Figma library/community publication or Code Connect.
+   consider Figma library/community publication or Code Connect upload.
 
 Source of truth: `src/tokens.css`, `src/components/buttons.css`,
 `src/components/forms.css`, `src/components/data.css`, and
@@ -143,3 +148,5 @@ automatic CSS patcher. Structural drift may include equivalent representations
 (e.g. px versus rem or omitted optional color fields). No CSS or input file is
 modified; review changes manually and run browser accessibility checks before
 adopting them.
+
+Local development tooling and Code Connect candidates: see [Figma integration guide](../integrations/figma/README.md).

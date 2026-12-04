@@ -367,6 +367,34 @@ none adds a JavaScript controller, hydration requirement, new `syn-*` class,
 CSS module or runtime to Syntyr's core. Each server must still handle its own
 user permissions, CSRF defenses for mutations, status codes, and navigation.
 
+### Downloadable Go source bundles (candidate)
+
+From a checkout of the unreleased alpha.5 source, export the existing five
+components and the exact core CSS as a self-contained, copy-owned Go project:
+
+```sh
+python3 scripts/export_go.py stdlib --release 0.3.0-alpha.5 --output syntyr-stdlib.zip
+python3 scripts/export_go.py templ --release 0.3.0-alpha.5 --output syntyr-templ.zip
+python3 scripts/export_go.py templ --release 0.3.0-alpha.5 --describe
+```
+
+Each deterministic ZIP retains the MIT license, exact source and CSS hashes,
+and an asset shim using Go embed. Unpack, use patched Go 1.26.11 or later,
+run the included tests, and build the binary; the templ project also requires
+its pinned compiler (run its included README commands). The standard-library
+project has no third-party module dependency. The executable can serve the
+embedded stylesheet without a working-directory dependency. The CLI will not
+replace an existing file. MCP exposes read-only manifest discovery via
+get_go_export with an explicit candidate release.
+
+These bundles cover the native GET-only component fixtures, not arbitrary
+playground-to-Go translation, private kits, or a published Go module.
+The templ bundle also includes the optional Go Datastar Core example; the
+verified, pinned runtime must be supplied separately with the datastar-runtime
+flag. HTMX and Datastar remain opt-in; follow the fragment and authorization
+guidance below rather than treating the exported demo as an authenticated
+reactive application.
+
 ### HTMX and Datastar fragments built from the same components
 
 The [Node.js HTML fragment demo](https://github.com/dporkka/syntyr-css/tree/main/examples/server-components-node/fragments)

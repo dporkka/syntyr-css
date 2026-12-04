@@ -51,6 +51,12 @@ def resolve_registry(name: str, release: str = PUBLISHED, host: str = "html") ->
 
 
 @server.tool(annotations=READ_ONLY, structured_output=True)
+def get_go_export(target: str, release: str = PUBLISHED) -> dict[str, Any]:
+    """Inspect a public source-candidate Go export manifest (stdlib or templ)."""
+    return checked(catalog.get_go_export, target, release)
+
+
+@server.tool(annotations=READ_ONLY, structured_output=True)
 def search_components(query: str = "", release: str = PUBLISHED) -> dict[str, Any]:
     """Search curated, verified Syntyr components and required CSS files."""
     return checked(catalog.search_components, query, release)
@@ -91,6 +97,10 @@ def validate_markup(html: str, release: str = PUBLISHED,
                     stylesheets: list[str] | None = None) -> dict[str, Any]:
     """Validate literal markup; return pinned-release diagnostics and repair hints, not WCAG."""
     return checked(catalog.validate_markup, html, release, stylesheets)
+
+
+from .widget import register_widget
+register_widget(server, search_registry, READ_ONLY)
 
 
 if __name__ == "__main__":
