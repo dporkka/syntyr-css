@@ -27,6 +27,39 @@ const server=http.createServer((req,res)=>{
       const page=await context.newPage();
       const errors=[]; page.on('pageerror',e=>errors.push(e.message));
       await page.goto(fixture);
+      // IME composition and ancestor disabled state must invalidate pending queries.
+      await page.evaluate(async()=>{
+        const {enhanceCombobox}=await import('/integrations/headless/controls.mjs');
+        const form=document.createElement('form');form.id='ime-fixture';
+        form.innerHTML='<fieldset><legend>Remote</legend><label for="ime-select">IME city</label><select id="ime-select" name="city" required><option value="">Choose</option><option value="rome">Rome</option></select></fieldset>';
+        document.querySelector('main').append(form);
+        window.imeCalls=[];
+        window.imeController=enhanceCombobox(form.querySelector('select'),{debounceMs:0,search:(query,{signal})=>new Promise(resolve=>window.imeCalls.push({query,signal,resolve}))});
+      });
+      const ime=page.getByRole('combobox',{name:'IME city'});
+      await ime.fill('old');
+      await page.waitForFunction(()=>window.imeCalls.length===1);
+      await ime.dispatchEvent('compositionstart');
+      assert.ok(await page.evaluate(()=>window.imeCalls[0].signal.aborted));
+      await ime.evaluate(el=>{el.value='東';el.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));});
+      await page.evaluate(()=>window.imeCalls[0].resolve([{value:'old',label:'Old'}]));
+      assert.equal(await page.getByRole('option',{name:'Old',exact:true}).count(),0);
+      assert.equal(await page.evaluate(()=>window.imeCalls.length),1);
+      await ime.evaluate(el=>{el.value='東京';el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'東京'}));el.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertCompositionText'}));});
+      await page.waitForFunction(()=>window.imeCalls.length===2);
+      await page.evaluate(()=>document.querySelector('#ime-fixture fieldset').disabled=true);
+      await page.waitForFunction(()=>window.imeCalls[1].signal.aborted,{},{timeout:1500});
+      assert.equal(await ime.getAttribute('aria-busy'),null);
+      assert.ok(await ime.isDisabled());
+      await page.evaluate(()=>window.imeCalls[1].resolve([{value:'tokyo',label:'Tokyo'}]));
+      assert.equal(await page.getByRole('option',{name:'Tokyo',exact:true}).count(),0);
+      await page.evaluate(()=>document.querySelector('#ime-fixture fieldset').disabled=false);
+      await ime.fill('rome');await page.waitForFunction(()=>window.imeCalls.length===3);
+      await page.evaluate(()=>window.imeController.destroy());
+      assert.ok(await page.evaluate(()=>window.imeCalls[2].signal.aborted));
+      await page.evaluate(()=>window.imeCalls[2].resolve([{value:'rome',label:'Rome'}]));
+      assert.ok(await page.locator('#ime-select').isVisible());
+      await page.evaluate(()=>document.querySelector('#ime-fixture').remove());
       // Native file queue, inline edits and bulk selection preserve form ownership.
       await page.evaluate(async()=>{
         const {enhanceFileQueue,enhanceInlineEdit,enhanceBulkSelection}=await import('/integrations/headless/controls.mjs');
