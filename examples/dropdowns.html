@@ -88,6 +88,38 @@
             <nav aria-label="Fallback navigation" class="syn-stack"><a href="#actions">Actions</a><a href="#selection">Selection and filters</a></nav>
           </details>
         </section>
+        <section class="syn-panel" aria-labelledby="nested-heading">
+          <h2 class="syn-heading" id="nested-heading">Nested workspace and account navigation</h2>
+          <p>Native links and popover invokers; no application settings are changed by this example.</p>
+          <button type="button" class="syn-button" id="nested-trigger" popovertarget="nested-parent">Workspace actions</button>
+          <div id="nested-parent" popover data-syn-menu aria-label="Workspace actions" class="syn-popover syn-dropdown syn-dropdown--wide">
+            <button type="button" class="syn-dropdown__item" id="nested-open" data-syn-menu-item popovertarget="nested-child">Manage workspace</button>
+            <div id="nested-child" popover data-syn-menu aria-label="Manage workspace" class="syn-popover syn-dropdown syn-popover--anchored syn-dropdown--align-end">
+              <a class="syn-dropdown__item" id="nested-settings" data-syn-menu-item href="#selection">Settings</a>
+              <a class="syn-dropdown__item" id="nested-members" data-syn-menu-item href="#workspace-heading">Members example</a>
+            </div>
+            <a class="syn-dropdown__item" id="nested-other" data-syn-menu-item href="#details-heading">Help</a>
+          </div>
+          <details class="syn-details" id="nested-fallback">
+            <summary>Workspace and account links</summary>
+            <nav class="syn-stack" aria-label="Workspace and account fallback">
+              <a href="#selection">Settings</a>
+              <a href="#workspace-heading">Members example</a>
+              <a href="#details-heading">Help</a>
+            </nav>
+          </details>
+          <form class="syn-form" method="get" action="dropdowns.html">
+            <fieldset class="syn-fieldset">
+              <legend>Example workspace filter</legend>
+              <label class="syn-check"><input type="checkbox" name="availability" value="available"> Available</label>
+              <label class="syn-label" for="workspace-scope">Scope</label>
+              <select class="syn-select" id="workspace-scope" name="scope">
+                <option value="all">All workspaces</option><option value="current">Current workspace</option>
+              </select>
+              <button class="syn-button" type="submit">Apply example filters</button>
+            </fieldset>
+          </form>
+        </section>
         <section class="syn-panel" aria-labelledby="details-heading">
           <h2 class="syn-heading" id="details-heading">Disclosure, not menu</h2>
           <details class="syn-details">
