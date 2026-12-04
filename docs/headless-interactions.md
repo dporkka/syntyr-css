@@ -140,3 +140,33 @@ Syntyr's CSS contract tests are **not** accessibility certification.
 See [Radix state adapter](radix-integration.md),
 [framework integrations](framework-integrations.md) and
 [native browser API guidance](native-browser-apis.md).
+
+## Optional local application controllers
+
+The unreleased candidate also provides a dependency-free, opt-in DOM module
+`integrations/headless/controls.mjs` (npm subpath `@syntyr/css/controls.mjs`).
+Importing it does not attach listeners, alter markup or load JavaScript from CSS.
+Mount each controller explicitly on a Syntyr-scoped element; retain the returned
+object and call `destroy()` before removing or replacing its root. Call
+`refresh()` on selection controllers after host-driven property updates.
+
+See the [local application controls example](https://syntyr-css.pages.dev/examples/application-controls.html).
+Load core and headless CSS. The original select remains the submitted state:
+the single-select adapter supports labeled, enabled, non-required, fixed
+choices; required selects, asynchronous search, strict remote validation and
+virtualized lists should use the native control or a dedicated host integration.
+The multiple-select adapter adds a filter and add/remove buttons while keeping
+the native multiple select visible and focusable. Arbitrary new tag values
+are not created by this module. The host must validate submitted IDs.
+
+`enhanceTabs(root)` enhances same-page links and labeled panels; without it all
+panels remain visible. `enhanceTooltip(trigger, description)` requires adjacent,
+noninteractive descriptive text and an existing aria-describedby relationship.
+`enhancePassword(input)` and `enhanceNumber(input)` use native fields, never
+store passwords and do not implement application validation.
+`createToastRegion(root).notify(message, {tone, duration})` accepts text only;
+notifications are persistent by default, errors never expire, and optional
+durations below five seconds are treated as persistent. Focus, pointer hover and
+document visibility suspend timing. Critical messages must also remain in
+application content. The new stack is in-flow by default to avoid covering
+controls; no release-wide accessibility certification is implied.

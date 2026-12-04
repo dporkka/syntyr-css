@@ -5122,6 +5122,7 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 | [React Aria sortable inventory grid](#react-aria-sortable-inventory-grid) | Need real keyboard grid interactions and client-side sortable columns. | React Aria Table for focus and ARIA; application sorts data | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [Radix noncritical notification](#radix-noncritical-notification) | Show transient noncritical feedback with a tested dismissal lifecycle. | Radix Toast; host owns notification semantics and timing | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [Native application controls](#native-application-controls) | Settings, code entry, multiple selection and scheduling without scripted widgets. | Browser owns native input state; host owns persistence, validation and verification. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py) |
+| [Optional local application controllers](#optional-local-application-controllers) | Enhance fixed single selection, native multiple selection, tabs, descriptions and local feedback. | Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs) |
 
 ## Integration contracts
 
@@ -5214,6 +5215,16 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 - **Keyboard:** Native Tab, Space, radio arrow navigation, typing and selection..
 - **Fallback:** Use plain labeled inputs, radio groups and select elements.
 - **Regression source:** [tests/interaction_recipe_browser.py](https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py).
+
+
+### Optional local application controllers
+
+- **Type:** optional — **behavior:** Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence..
+- **Source:** [examples/application-controls.html](../examples/application-controls.html); [guide](headless-interactions.md).
+- **CSS:** `dist/syntyr.core.css + integrations/headless/interactions.css`.
+- **Keyboard:** Combobox arrows, Enter and Escape; tabs arrows, Home and End; native buttons and inputs..
+- **Fallback:** Native select and multiple select, visible content and descriptions, masked password and number input.
+- **Regression source:** [tests/application_controls_browser.cjs](https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs).
 
 ## Run the regressions
 
@@ -5348,6 +5359,12 @@ URL by the CSS framework. The adapter rejects popover="manual" because
 manual popovers do not natively dismiss on Escape.
 
 The adapter sets and restores the trigger's `aria-haspopup`, `aria-controls`, and `aria-expanded` attributes. It enables `role="menu"`, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. While mounted, the adapter observes added and removed marked items and restores their previous attributes when they leave the menu. Repeated initialization returns the same disposer; dispose once when the host unmounts the menu, then initialize any replacement menu explicitly. Checkboxes, radio groups, nested submenus and searchable comboboxes are **not** provided; don't use their ARIA roles without implementing and testing their full behavior.
+
+## Size, content and mobile overlay recipes (unreleased alpha.5)
+
+Use `syn-dropdown--compact` for short action labels, `syn-dropdown--wide` for richer workspace or account navigation, and `syn-dropdown--comfortable` for taller targets. Use `syn-dropdown--align-start` or `syn-dropdown--align-end` for logical corner placement and corresponding native anchor alignment where supported; short anchored panels retain the centered fallback. They preserve ordinary native Tab navigation. Inside an item, compose `syn-dropdown__icon`, `syn-dropdown__content`, `syn-dropdown__description` and `syn-dropdown__indicator`; keep text labels visible and mark purely decorative icons with `aria-hidden="true"`.
+
+Load core and the optional `syntyr.native-recipes.css` for `<dialog class="syn-dialog syn-drawer">` (inline-end drawer) or `<dialog class="syn-dialog syn-bottom-sheet">` (bottom sheet). These are layout recipes, not a new modal controller. Use a named native dialog with a visible close action in a `<form method="dialog">`. Native `commandfor` / `command="show-modal"` can open the dialog where supported; always offer a working ordinary link or disclosure fallback. The host can alternatively use the native showModal API. Modal focus containment and Escape remain browser-owned. Safe-area padding and scrolling bound the panel. The layouts target horizontal writing modes; test RTL, short viewports and zoom. Do not use a drawer to replace the only access to essential navigation.
 
 ## QA checklist
 
@@ -6180,11 +6197,15 @@ The [glyph gallery](../examples/ascii.html#glyph-animations) includes 18 Braille
 </span>
 ```
 
-Supply exactly four or eight short, single-line frames, with a visible first frame. Set `data-syn-glyph-frames` to the matching count; unsupported counts do not animate. The optional `--syn-glyph-duration` token is clamped to 2–5 seconds (four frames) or 4–5 seconds (eight frames). The animation changes at most twice per second, runs once and returns to the first frame. The first frame is also the static fallback for reduced motion, increased contrast, forced colors and print. Use plain ASCII when glyph coverage is uncertain; Braille patterns are visual decoration, not Braille-language content.
+Supply exactly four or eight frames, each with the same number of rows (1–4) and at most 12 printable characters per row, with a visible first frame. Multiline frames use literal line breaks; set `--syn-glyph-rows` to the common row count. Set `data-syn-glyph-frames` to the matching count; unsupported counts do not animate. The optional `--syn-glyph-duration` token is clamped to 2–5 seconds (four frames) or 4–5 seconds (eight frames). The animation changes at most twice per second, runs once and returns to the first frame. The first frame is also the static fallback for reduced motion, increased contrast, forced colors and print. Use plain ASCII when glyph coverage is uncertain; Braille patterns are visual decoration, not Braille-language content.
 
 Use only with `aria-hidden="true"` on the entire noninteractive glyph strip. Actual loading state, status text, progress and completion must be supplied by the application separately. Do not replay automatically, flash high-contrast colors, or use these sequences as the only status indicator. The optional ASCII bundle contains all styles; core remains unchanged.
 
-The [glyph animation editor](../examples/animation-editor.html#glyph-editor) searches all 54 presets by family, edits literal frame text and duration, inspects individual frames, and exports standalone HTML/CSS, Syntyr markup, JSX or versioned composition JSON. Twelve status recipes pair a decorative glyph with real, visible status text; the application owns when to announce, update or remove the status. The editor requires JavaScript but exports do not. The CSS export is the existing optional ASCII stylesheet; no new consumer module is required.
+The [glyph animation editor](../examples/animation-editor.html#glyph-editor) searches all 54 presets by family, edits literal single-line or multiline frame text and duration, inspects individual frames, and exports standalone HTML/CSS, Syntyr markup, JSX or versioned composition JSON. Twelve status recipes pair a decorative glyph with real, visible status text; the application owns when to announce, update or remove the status. The editor requires JavaScript but exports do not. The CSS export is the existing optional ASCII stylesheet; no new consumer module is required.
+
+### Procedural glyph fields
+
+The editor generates waves, ripples, scanners, network traces, equalizers and starfields in Braille, ASCII or Unicode. Choose 4–12 columns, 2–4 rows, four or eight frames and a 32-bit integer seed. Braille generation samples an actual 2×4 dot lattice per cell. Separate multiline frames with a blank line in the editor; one-line presets remain compatible. Generated frames are decorative illustrations, not measured signals. All patterns export literal text, and no generator ships in consumer CSS.
 
 ## Optional build-time ASCII CLI
 

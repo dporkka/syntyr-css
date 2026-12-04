@@ -29,6 +29,7 @@ def expected_files(root: Path) -> dict[str, Path]:
         "integrations/tailwind/syntyr.theme.css",
         "integrations/shadcn/syntyr.tokens.css",
         "integrations/headless/interactions.css",
+        "integrations/headless/controls.mjs",
         "integrations/htmx/syntyr.htmx.css",
         "integrations/dropdown/menu.mjs",
         "integrations/viz/charts.mjs",

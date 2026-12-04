@@ -398,6 +398,15 @@
       "classes": [
         "syn-popover",
         "syn-dropdown",
+        "syn-dropdown--compact",
+        "syn-dropdown--wide",
+        "syn-dropdown--comfortable",
+        "syn-dropdown--align-start",
+        "syn-dropdown--align-end",
+        "syn-dropdown__icon",
+        "syn-dropdown__content",
+        "syn-dropdown__description",
+        "syn-dropdown__indicator",
         "syn-dropdown__item",
         "syn-dropdown__group-label",
         "syn-dropdown__separator",
@@ -405,6 +414,21 @@
         "syn-select--enhanced"
       ],
       "notes": "Scriptless action panels use Tab/Escape. Optional @syntyr/css/menu.mjs adds ARIA menu keyboard behavior only when explicitly initialized; see docs/dropdowns.md."
+    },
+    {
+      "name": "Native navigation drawer and bottom sheet",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "dialog",
+        "form",
+        "button",
+        "nav"
+      ],
+      "classes": [
+        "syn-drawer",
+        "syn-bottom-sheet"
+      ],
+      "notes": "Compose with core syn-dialog. Native show-modal command support varies; provide a normal navigation disclosure or link as fallback. Host owns opening and application state. Unreleased alpha.5."
     },
     {
       "name": "Scrollable card rail",
@@ -2373,6 +2397,61 @@
         "popover"
       ],
       "html": "<button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-help-popover\">More information</button>\n<div id=\"catalog-help-popover\" popover class=\"syn-popover\">\n  <p>Browser-native popover; no JavaScript component required.</p>\n  <button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-help-popover\" popovertargetaction=\"hide\">Close</button>\n</div>"
+    },
+    {
+      "id": "catalog-dropdown-variants-title",
+      "title": "Native dropdown variants",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "Compact and wide action panels with logical alignment and comfortable targets.",
+      "keywords": [
+        "dropdown",
+        "workspace",
+        "account",
+        "compact",
+        "wide",
+        "comfortable",
+        "logical",
+        "alignment",
+        "rtl",
+        "native"
+      ],
+      "category": "interactive",
+      "use_cases": [
+        "navigation",
+        "saas-dashboard"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-dropdown-variants-title",
+      "playground_url": "docs/playground.html#component=catalog-dropdown-variants-title",
+      "elements": [
+        "a",
+        "button",
+        "div",
+        "p",
+        "span"
+      ],
+      "classes": [
+        "syn-button",
+        "syn-dropdown",
+        "syn-dropdown--align-end",
+        "syn-dropdown--align-start",
+        "syn-dropdown--comfortable",
+        "syn-dropdown--compact",
+        "syn-dropdown--wide",
+        "syn-dropdown__content",
+        "syn-dropdown__description",
+        "syn-dropdown__group-label",
+        "syn-dropdown__icon",
+        "syn-dropdown__item",
+        "syn-popover",
+        "syn-stack"
+      ],
+      "native_feature_requirements": [
+        "popover"
+      ],
+      "html": "<div class=\"syn-stack\">\n  <button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-workspace-menu\">Workspace</button>\n  <div id=\"catalog-workspace-menu\" popover class=\"syn-popover syn-dropdown syn-dropdown--wide syn-dropdown--comfortable syn-dropdown--align-start\">\n    <p class=\"syn-dropdown__group-label\">Workspace</p>\n    <a class=\"syn-dropdown__item\" href=\"../examples/dropdowns.html\">\n      <span class=\"syn-dropdown__icon\" aria-hidden=\"true\">W</span>\n      <span class=\"syn-dropdown__content\">Browse workspace example<span class=\"syn-dropdown__description\">Native links and actions</span></span>\n    </a>\n    <button type=\"button\" class=\"syn-dropdown__item\" popovertarget=\"catalog-workspace-menu\" popovertargetaction=\"hide\">Close</button>\n  </div>\n  <button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-compact-menu\">Account actions</button>\n  <div id=\"catalog-compact-menu\" popover class=\"syn-popover syn-dropdown syn-dropdown--compact syn-dropdown--align-end\">\n    <a class=\"syn-dropdown__item\" href=\"../examples/dropdowns.html\">Account example</a>\n    <button type=\"button\" class=\"syn-dropdown__item\" popovertarget=\"catalog-compact-menu\" popovertargetaction=\"hide\">Close</button>\n  </div>\n  <a href=\"../examples/dropdowns.html\">Native navigation example and fallback</a>\n</div>"
     },
     {
       "id": "catalog-input-group-title",

@@ -1,0 +1,11 @@
+import {enhanceCombobox,enhanceMultiselect,enhanceTabs,enhanceTooltip,enhancePassword,enhanceNumber,createToastRegion} from '../integrations/headless/controls.mjs';
+const get=id=>document.getElementById(id);
+enhanceCombobox(get('city'));
+enhanceMultiselect(get('categories'));
+enhanceTabs(get('demo-tabs'));
+enhanceTooltip(get('help-group').querySelector('button'),get('format-help'));
+enhancePassword(get('password'));
+enhanceNumber(get('quantity'));
+const region=createToastRegion(get('notifications'));
+get('notify').hidden=false;
+get('notify').addEventListener('click',()=>region.notify('Example notification'));

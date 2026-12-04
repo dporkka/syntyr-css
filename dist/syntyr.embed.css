@@ -1270,6 +1270,30 @@
       border-color: var(--syn-border-floating);
       background: var(--syn-surface-floating);
     }
+    &.syn-popover.syn-dropdown.syn-dropdown--compact {
+      min-inline-size: min(10rem, calc(100vw - 2rem));
+      max-inline-size: min(12rem, calc(100vw - 2rem));
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--wide {
+      inline-size: min(30rem, calc(100vw - 2rem));
+      max-inline-size: min(30rem, calc(100vw - 2rem));
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--align-start {
+      inset-inline-start: 1rem;
+      inset-inline-end: auto;
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--align-end {
+      inset-inline-start: auto;
+      inset-inline-end: 1rem;
+    }
+    &.syn-dropdown--comfortable .syn-dropdown__item { min-block-size: 3.25rem; }
+    &.syn-dropdown__icon, &.syn-dropdown__indicator { flex: none; }
+    &.syn-dropdown__content { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+    &.syn-dropdown__description {
+      display: block;
+      color: var(--syn-text-subtle);
+      font: 450 var(--syn-type-xs)/1.4 var(--syn-font-ui);
+    }
     &.syn-dropdown__item {
       display: flex;
       align-items: center;
@@ -1357,6 +1381,14 @@
         margin: .5rem 0;
         /* Base overlay max-width/max-height already bound physical axes. */
       }
+      &.syn-popover.syn-dropdown.syn-popover--anchored.syn-dropdown--align-start {
+        inset: auto;
+        position-area: block-end span-inline-end;
+      }
+      &.syn-popover.syn-dropdown.syn-popover--anchored.syn-dropdown--align-end {
+        inset: auto;
+        position-area: block-end span-inline-start;
+      }
       /* Preserve the compact dropdown width even with logical anchor placement. */
       &.syn-popover.syn-dropdown.syn-popover--anchored {
         max-inline-size: min(22rem, calc(100vw - 2rem));
@@ -1366,7 +1398,8 @@
        the trigger may have room for a menu. Center the scrollable native
        popover instead of clipping its bottom actions outside the viewport. */
     @media (max-height: 30rem) {
-      &.syn-popover.syn-dropdown.syn-popover--anchored {
+      &.syn-popover.syn-dropdown.syn-popover--anchored,
+      &.syn-popover.syn-dropdown.syn-popover--anchored:is(.syn-dropdown--align-start, .syn-dropdown--align-end) {
         position-area: none;
         position-try-fallbacks: none;
         inset: .5rem;

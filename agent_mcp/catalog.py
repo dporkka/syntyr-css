@@ -218,6 +218,8 @@ class SyntyrCatalog:
             "react-aria-combobox": [("combobox", "implementation")],
             "react-aria-sortable-grid": [("sortable-table", "implementation")],
             "radix-toast": [("toast", "implementation")],
+            "optional-application-controls": [(name, "alternative") for name in
+                ("combobox", "multiselect", "toast", "tabs", "tooltip", "password-visibility", "numeric-stepper")],
             "common-native-controls": [(name, "implementation") for name in
                 ("switch", "segmented-control", "one-time-code", "date-range", "multiselect")],
         }

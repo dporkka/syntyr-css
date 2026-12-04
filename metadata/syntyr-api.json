@@ -197,6 +197,11 @@
       "description": "Body presentation in the components/typography.css module; use semantic HTML and consult its component example."
     },
     {
+      "name": "syn-bottom-sheet",
+      "module": "native-recipes.css",
+      "description": "Optional bottom-aligned native dialog recipe with viewport-bounded scrolling; host owns opening."
+    },
+    {
       "name": "syn-breadcrumbs",
       "module": "components/patterns.css",
       "description": "Breadcrumb navigation styling; use a real navigation list."
@@ -637,14 +642,64 @@
       "description": "Divider label presentation in the components/patterns.css module; use semantic HTML and consult its component example."
     },
     {
+      "name": "syn-drawer",
+      "module": "native-recipes.css",
+      "description": "Optional edge-aligned native dialog recipe with viewport-bounded scrolling; host owns opening."
+    },
+    {
       "name": "syn-dropdown",
       "module": "components/overlays.css",
       "description": "Dropdown presentation in the components/overlays.css module; use semantic HTML and consult its component example."
     },
     {
+      "name": "syn-dropdown--align-end",
+      "module": "components/overlays.css",
+      "description": "Logical inline-end corner or anchor alignment; supports RTL and native fallback."
+    },
+    {
+      "name": "syn-dropdown--align-start",
+      "module": "components/overlays.css",
+      "description": "Logical inline-start corner or anchor alignment; supports RTL and native fallback."
+    },
+    {
+      "name": "syn-dropdown--comfortable",
+      "module": "components/overlays.css",
+      "description": "Taller action panel items without changing their native semantics."
+    },
+    {
+      "name": "syn-dropdown--compact",
+      "module": "components/overlays.css",
+      "description": "Narrow native action panel variant with the same touch-target height."
+    },
+    {
+      "name": "syn-dropdown--wide",
+      "module": "components/overlays.css",
+      "description": "Wide native action panel variant bounded by viewport size."
+    },
+    {
+      "name": "syn-dropdown__content",
+      "module": "components/overlays.css",
+      "description": "Flexible wrapping text slot for a dropdown label and description."
+    },
+    {
+      "name": "syn-dropdown__description",
+      "module": "components/overlays.css",
+      "description": "Secondary description text on its own line in a dropdown item."
+    },
+    {
       "name": "syn-dropdown__group-label",
       "module": "components/overlays.css",
       "description": "Group label part of the dropdown component; see components/overlays.css for markup."
+    },
+    {
+      "name": "syn-dropdown__icon",
+      "module": "components/overlays.css",
+      "description": "Non-shrinking leading icon slot; decorative icons should be hidden from assistive technology."
+    },
+    {
+      "name": "syn-dropdown__indicator",
+      "module": "components/overlays.css",
+      "description": "Non-shrinking trailing indicator slot; host owns any selected state."
     },
     {
       "name": "syn-dropdown__item",

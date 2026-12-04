@@ -1070,4 +1070,4 @@ that all snippets should be inserted in a single live region.
 
 ### Glyph animation editor
 
-The [glyph editor](../examples/animation-editor.html#glyph-editor) uses the optional ASCII module for 54 literal-frame Braille, ASCII and Unicode presets, custom four- or eight-frame sequences, timeline inspection and HTML/CSS/JSX/JSON export. See [ASCII effects](ascii-effects.md) for accessibility and duration constraints.
+The [glyph editor](../examples/animation-editor.html#glyph-editor) uses the optional ASCII module for 54 literal-frame Braille, ASCII and Unicode presets, custom four- or eight-frame sequences, multiline frames, six deterministic procedural field generators, timeline inspection and HTML/CSS/JSX/JSON export. See [ASCII effects](ascii-effects.md) for accessibility and duration constraints.
