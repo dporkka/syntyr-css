@@ -216,7 +216,7 @@
       "id": "optional-application-controls",
       "title": "Optional local application controllers",
       "kind": "optional",
-      "use_when": "Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags.",
+      "use_when": "Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags. Static tree selection. Calendar, ordered ranges and radio ratings.",
       "behavior_owner": "Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence.",
       "source": "examples/application-controls.html",
       "docs": "docs/headless-interactions.md",
@@ -231,17 +231,23 @@
         "id=\"password\"",
         "id=\"quantity\"",
         "id=\"format-help\"",
-        "id=\"project-tags\""
+        "id=\"project-tags\"",
+        "id=\"resource-tree\"",
+        "id=\"sample-calendar\"",
+        "id=\"budget-range\"",
+        "id=\"review-rating\""
       ],
       "test_file": "tests/application_controls_browser.cjs",
       "test_markers": [
         "PASS",
         "no-JS fallback",
         "Required native select: accessible name, description, invalid focus, and real form serialization.",
-        "Free-form tags preserve the native named text control"
+        "Free-form tags preserve the native named text control",
+        "Native list fallback becomes an explicit single-selection tree.",
+        "Calendar and dual range preserve named native form values."
       ],
       "keyboard": "Combobox arrows, Enter and Escape; tabs arrows, Home and End; native buttons and inputs.",
-      "fallback": "Native select and multiple select, visible content and descriptions, masked password and number input."
+      "fallback": "Native select and multiple select, visible content and descriptions, masked password and number input. Native date, sliders and radio choices."
     },
     {
       "id": "optional-command-launcher",
@@ -267,6 +273,30 @@
       ],
       "keyboard": "Tab, arrows, Home, End, native Enter activation and Escape dismissal.",
       "fallback": "Visible ordinary destination links."
+    },
+    {
+      "id": "optional-resizable-workspace",
+      "title": "Optional resizable workspace",
+      "kind": "optional",
+      "use_when": "Resize two visible workspace panes with keyboard or pointer.",
+      "behavior_owner": "Explicit optional controller; host owns layout preferences.",
+      "source": "examples/resizable-workspace.html",
+      "docs": "docs/headless-interactions.md",
+      "css": [
+        "dist/syntyr.core.css",
+        "dist/syntyr.recipes.css"
+      ],
+      "source_markers": [
+        "data-syn-resizable",
+        "aria-valuenow=\"35\""
+      ],
+      "test_file": "tests/resizable_workspace_browser.js",
+      "test_markers": [
+        "stationary LTR pointerdown",
+        "forced-colors"
+      ],
+      "keyboard": "Arrows, Shift+arrows, Home and End.",
+      "fallback": "Visible panes and hidden separator."
     }
   ]
 }

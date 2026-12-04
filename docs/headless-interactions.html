@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr is a CSS presentation layer with no runtime JavaScript . Interactive menu and combobox ARIA patterns require keyboard, focus, filtering and…">
-  <meta name="syntyr-source-sha256" content="cb162f8d38300fbc7ce121ef2142a904f9466dc87d30f02ed1188d7511ab5556">
+  <meta name="syntyr-source-sha256" content="8c6fc9db1329424328d5c24d8fed15249c662b3530bb63eb2c8aab584478aec8">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional accessible menus, comboboxes, data grids and notifications — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/headless-interactions">
@@ -240,6 +240,41 @@ arrows, Home and End move among visible links; Enter activates a focused
 link, Escape closes and returns focus. Tab remains available. Filtering is
 local text matching only; the example does not authorize or execute
 application mutations.</p>
+<h3 id="optional-tree-selection-and-reusable-workspaces">Optional tree selection and reusable workspaces</h3>
+<p><code>enhanceTreeview(root)</code> mounts a single-selection tree on a labeled static
+nested list. Each list item must contain a plain text span and optionally
+one nested list. Load headless CSS and use <code>syn-treeview</code> on the root. Arrow
+keys navigate visible items and expand/collapse branches; Home, End and
+typeahead move focus. Enter/Space select; clicking a branch also toggles it.
+Listen for the bubbling <code>syntyr:tree-select</code> event (detail.item is the label
+element) to implement application behavior. Destroy restores plain list
+semantics and visible nested content. The separate native resource outline
+remains preferable for ordinary navigation. No dynamic tree mutation, lazy
+loading, multi-selection or application persistence is implemented.</p>
+<p><code>enhanceCommandPalette(dialog,{trigger,shortcut:false})</code> explicitly mounts
+the existing native dialog/link pattern; opt into the document-level shortcut
+only for one palette. <code>enhanceResizableWorkspace(workspace)</code> mounts the
+existing keyboard/pointer separator pattern with bounded numeric values.
+Both are exported from <code>@syntyr/css/controls.mjs</code> and expose idempotent
+destroy(). Load recipes CSS for the workspace and command palette.
+The demos call these same controllers; importing the module is inert.</p>
+<h3 id="calendar-ordered-range-and-rating">Calendar, ordered range and rating</h3>
+<p><code>enhanceCalendar(input)</code> adds a local month browser to a labeled named date
+input. Native min/max/step constraints determine available days. The date
+input remains visible, owns validity and is the only submitted date value.
+Month navigation and date buttons use native keyboard activation; no custom
+ARIA grid, locale-specific week-start selection, or booking logic is included.
+The grid uses Sunday as its first column and ISO date labels.</p>
+<p><code>enhanceDualRange(fieldset)</code> enhances two named labeled native sliders
+with identical bounds and steps. The changed endpoint is clamped at the
+other endpoint rather than crossing it. Two values are submitted, with
+a live numeric summary. The no-script fallback exposes both sliders;
+the server must enforce ordering and bounds for every submission.</p>
+<p><code>enhanceRating(fieldset)</code> uses labeled native radio choices numbered from
+one, with one shared field name and a live numeric summary. Native radio
+keyboard behavior, required validation, and form submission are preserved.
+All three controllers support reset, refresh after host value changes, and
+destroy without deleting the native controls. The host owns persistence.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -250,6 +285,8 @@ application mutations.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#toast-boundaries-and-accessibility">Toast boundaries and accessibility</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-local-application-controllers">Optional local application controllers</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#free-form-tags-and-command-navigation">Free-form tags and command navigation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-tree-selection-and-reusable-workspaces">Optional tree selection and reusable workspaces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#calendar-ordered-range-and-rating">Calendar, ordered range and rating</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -261,6 +298,8 @@ application mutations.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#toast-boundaries-and-accessibility">Toast boundaries and accessibility</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-local-application-controllers">Optional local application controllers</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#free-form-tags-and-command-navigation">Free-form tags and command navigation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-tree-selection-and-reusable-workspaces">Optional tree selection and reusable workspaces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#calendar-ordered-range-and-rating">Calendar, ordered range and rating</a>
             </nav>
           </details>
         </aside>

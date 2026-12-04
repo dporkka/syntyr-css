@@ -209,3 +209,45 @@ arrows, Home and End move among visible links; Enter activates a focused
 link, Escape closes and returns focus. Tab remains available. Filtering is
 local text matching only; the example does not authorize or execute
 application mutations.
+
+### Optional tree selection and reusable workspaces
+
+`enhanceTreeview(root)` mounts a single-selection tree on a labeled static
+nested list. Each list item must contain a plain text span and optionally
+one nested list. Load headless CSS and use `syn-treeview` on the root. Arrow
+keys navigate visible items and expand/collapse branches; Home, End and
+typeahead move focus. Enter/Space select; clicking a branch also toggles it.
+Listen for the bubbling `syntyr:tree-select` event (detail.item is the label
+element) to implement application behavior. Destroy restores plain list
+semantics and visible nested content. The separate native resource outline
+remains preferable for ordinary navigation. No dynamic tree mutation, lazy
+loading, multi-selection or application persistence is implemented.
+
+`enhanceCommandPalette(dialog,{trigger,shortcut:false})` explicitly mounts
+the existing native dialog/link pattern; opt into the document-level shortcut
+only for one palette. `enhanceResizableWorkspace(workspace)` mounts the
+existing keyboard/pointer separator pattern with bounded numeric values.
+Both are exported from `@syntyr/css/controls.mjs` and expose idempotent
+destroy(). Load recipes CSS for the workspace and command palette.
+The demos call these same controllers; importing the module is inert.
+
+### Calendar, ordered range and rating
+
+`enhanceCalendar(input)` adds a local month browser to a labeled named date
+input. Native min/max/step constraints determine available days. The date
+input remains visible, owns validity and is the only submitted date value.
+Month navigation and date buttons use native keyboard activation; no custom
+ARIA grid, locale-specific week-start selection, or booking logic is included.
+The grid uses Sunday as its first column and ISO date labels.
+
+`enhanceDualRange(fieldset)` enhances two named labeled native sliders
+with identical bounds and steps. The changed endpoint is clamped at the
+other endpoint rather than crossing it. Two values are submitted, with
+a live numeric summary. The no-script fallback exposes both sliders;
+the server must enforce ordering and bounds for every submission.
+
+`enhanceRating(fieldset)` uses labeled native radio choices numbered from
+one, with one shared field name and a live numeric summary. Native radio
+keyboard behavior, required validation, and form submission are preserved.
+All three controllers support reset, refresh after host value changes, and
+destroy without deleting the native controls. The host owns persistence.

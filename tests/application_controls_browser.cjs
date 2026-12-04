@@ -27,6 +27,94 @@ const server=http.createServer((req,res)=>{
       const page=await context.newPage();
       const errors=[]; page.on('pageerror',e=>errors.push(e.message));
       await page.goto(fixture);
+      // Calendar and dual range preserve named native form values.
+      await page.evaluate(async()=>{
+        const {enhanceCalendar,enhanceDualRange,enhanceRating}=await import('/integrations/headless/controls.mjs');
+        const form=document.createElement('form');form.id='advanced-fixture';
+        form.innerHTML='<label for="sample-date">Date</label><input id="sample-date" type="date" name="date" min="2026-02-03" max="2026-03-10" value="2026-02-04"><fieldset id="sample-range"><legend>Budget</legend><label>Minimum<input type="range" name="low" min="0" max="100" step="5" value="20"></label><label>Maximum<input type="range" name="high" min="0" max="100" step="5" value="80"></label></fieldset><fieldset id="sample-rating"><legend>Rating</legend><label><input type="radio" name="rating" value="1" required>1</label><label><input type="radio" name="rating" value="2" required checked>2</label><label><input type="radio" name="rating" value="3" required>3</label></fieldset><button type="reset">Reset advanced</button>';
+        document.querySelector('main').append(form);
+        window.advanced=[enhanceCalendar(form.querySelector('input[type=date]')),enhanceDualRange(form.querySelector('#sample-range')),enhanceRating(form.querySelector('#sample-rating'))];
+      });
+      const advanced=page.locator('#advanced-fixture');
+      const day=advanced.getByRole('button',{name:'2026-02-05',exact:true});
+      assert.ok(await advanced.getByRole('button',{name:'2026-02-01',exact:true}).isDisabled());
+      await day.click();assert.equal(await advanced.locator('input[type=date]').inputValue(),'2026-02-05');
+      await advanced.getByRole('button',{name:'Next month',exact:true}).click();
+      assert.ok(await advanced.getByRole('button',{name:'2026-03-11',exact:true}).isDisabled());
+      await advanced.getByRole('button',{name:'2026-03-10',exact:true}).click();
+      const min=advanced.getByRole('slider',{name:'Minimum'}),max=advanced.getByRole('slider',{name:'Maximum'});
+      await min.focus();await min.press('End');assert.equal(await min.inputValue(),'80');assert.equal(await max.inputValue(),'80');
+      await max.press('Home');assert.equal(await max.inputValue(),'80');
+      await advanced.getByRole('radio',{name:'3',exact:true}).check();
+      assert.deepEqual(await advanced.evaluate(el=>[...new FormData(el)]),[['date','2026-03-10'],['low','80'],['high','80'],['rating','3']]);
+      assert.equal(await advanced.locator('#sample-rating output').textContent(),'3 / 3');
+      await advanced.getByRole('button',{name:'Reset advanced'}).click();
+      await page.waitForFunction(()=>document.querySelector('#sample-rating output').textContent==='2 / 3');
+      assert.deepEqual(await advanced.evaluate(el=>[...new FormData(el)]),[['date','2026-02-04'],['low','20'],['high','80'],['rating','2']]);
+      await page.evaluate(()=>window.advanced.forEach(x=>x.destroy()));
+      assert.equal(await advanced.locator('output').count(),0);
+      assert.equal(await advanced.getByRole('button',{name:'Next month',exact:true}).count(),0);
+      await page.evaluate(()=>document.querySelector('#advanced-fixture').remove());
+      // Reusable controllers must mount explicitly and restore their original DOM on destroy.
+      await page.evaluate(async()=>{
+        const {enhanceCommandPalette,enhanceResizableWorkspace}=await import('/integrations/headless/controls.mjs');
+        const host=document.createElement('section');host.id='lifecycle-fixture';
+        host.innerHTML='<button type="button" data-command-open hidden>Open test palette</button><dialog data-command-dialog aria-label="Test palette"><input data-command-query aria-label="Query"><p data-command-status></p><ul><li><a data-command-item href="#test-dest">Destination</a></li></ul><p data-command-empty hidden>No matches</p><button type="button" data-command-close>Close</button></dialog><section data-syn-resizable><div class="syn-resizable-workspace__panes"><div id="leading-pane">Leading</div><div class="syn-resizable-workspace__separator" hidden tabindex="-1" role="separator" aria-label="Resize" aria-controls="leading-pane" aria-valuemin="20" aria-valuemax="70" aria-valuenow="35"></div><div>Trailing</div></div></section>';
+        document.querySelector('main').append(host);
+        const dialog=host.querySelector('dialog'),trigger=host.querySelector('[data-command-open]'),workspace=host.querySelector('[data-syn-resizable]');
+        window.paletteLifecycle=enhanceCommandPalette(dialog,{trigger});
+        window.resizeLifecycle=enhanceResizableWorkspace(workspace);
+        if(enhanceCommandPalette(dialog,{trigger})!==window.paletteLifecycle||enhanceResizableWorkspace(workspace)!==window.resizeLifecycle)throw Error('mount not idempotent');
+      });
+      await page.getByRole('button',{name:'Open test palette'}).click();
+      assert.ok(await page.getByRole('dialog',{name:'Test palette'}).isVisible());
+      await page.evaluate(()=>window.paletteLifecycle.destroy());
+      assert.equal(await page.locator('#lifecycle-fixture dialog').evaluate(el=>el.open),false);
+      assert.ok(await page.locator('#lifecycle-fixture [data-command-open]').evaluate(el=>el.hidden));
+      const grip=page.locator('#lifecycle-fixture [role=separator]');
+      await grip.focus();await grip.press('End');assert.equal(await grip.getAttribute('aria-valuenow'),'70');
+      await page.evaluate(()=>window.resizeLifecycle.destroy());
+      assert.equal(await grip.getAttribute('aria-valuenow'),'35');
+      assert.equal(await grip.getAttribute('tabindex'),'-1');
+      assert.ok(await grip.evaluate(el=>el.hidden));
+      await page.evaluate(()=>document.querySelector('#lifecycle-fixture').remove());
+      // Native list fallback becomes an explicit single-selection tree.
+      await page.evaluate(async()=>{
+        const {enhanceTreeview}=await import('/integrations/headless/controls.mjs');
+        const root=document.createElement('ul');root.id='tree-fixture';root.className='syn-treeview';root.setAttribute('aria-label','Resource selection');
+        root.innerHTML='<li><span>North</span><ul><li><span>Billboards</span></li><li><span>Campaigns</span></li></ul></li><li><span>South</span><ul><li><span>Inventory</span></li></ul></li>';
+        document.querySelector('main').append(root);
+        window.treeEvents=[];root.addEventListener('syntyr:tree-select',e=>window.treeEvents.push(e.detail.item.textContent.trim()));
+        window.treeController=enhanceTreeview(root);
+      });
+      const tree=page.getByRole('tree',{name:'Resource selection'});
+      const north=tree.getByRole('treeitem',{name:'North',exact:true});
+      const billboards=tree.getByRole('treeitem',{name:'Billboards',exact:true});
+      const campaigns=tree.getByRole('treeitem',{name:'Campaigns',exact:true});
+      const south=tree.getByRole('treeitem',{name:'South',exact:true});
+      await north.focus();
+      assert.equal(await north.getAttribute('aria-expanded'),'false');
+      await north.press('ArrowRight');assert.equal(await north.getAttribute('aria-expanded'),'true');
+      await north.press('ArrowRight');assert.ok(await billboards.evaluate(el=>el===document.activeElement));
+      await billboards.press('ArrowDown');assert.ok(await campaigns.evaluate(el=>el===document.activeElement));
+      await campaigns.press('Space');assert.equal(await campaigns.getAttribute('aria-selected'),'true');
+      assert.deepEqual(await page.evaluate(()=>window.treeEvents),['Campaigns']);
+      await campaigns.press('ArrowLeft');assert.ok(await north.evaluate(el=>el===document.activeElement));
+      await north.press('ArrowLeft');assert.equal(await north.getAttribute('aria-expanded'),'false');
+      await north.press('End');assert.ok(await south.evaluate(el=>el===document.activeElement));
+      await south.press('Enter');assert.equal(await south.getAttribute('aria-selected'),'true');
+      assert.equal(await tree.locator('[aria-selected=true]').count(),1);
+      await south.press('Home');assert.ok(await north.evaluate(el=>el===document.activeElement));
+      await north.press('s');assert.ok(await south.evaluate(el=>el===document.activeElement));
+      await south.click();assert.equal(await south.getAttribute('aria-expanded'),'true');
+      await tree.getByRole('treeitem',{name:'Inventory',exact:true}).click();
+      assert.equal(await tree.getByRole('treeitem',{name:'Inventory',exact:true}).getAttribute('aria-selected'),'true');
+      if(process.env.SYNTYR_AXE_JS){await page.addScriptTag({path:process.env.SYNTYR_AXE_JS});const audit=await page.evaluate(async()=>axe.run('#tree-fixture',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));assert.equal(audit.violations.length,0,JSON.stringify(audit.violations));console.log('TREE AXE',name,JSON.stringify({violations:audit.violations.length,incomplete:audit.incomplete.map(v=>v.id)}));}
+      await page.evaluate(()=>window.treeController.destroy());
+      assert.equal(await page.locator('#tree-fixture').getAttribute('role'),null);
+      assert.equal(await page.locator('#tree-fixture [hidden]').count(),0);
+      assert.equal(await page.locator('#tree-fixture [tabindex]').count(),0);
+      await page.evaluate(()=>document.querySelector('#tree-fixture').remove());
       // Host-supplied async options: abort, stale-response rejection, validation and fallback.
       await page.evaluate(async()=>{
         const {enhanceCombobox}=await import('/integrations/headless/controls.mjs');
@@ -208,6 +296,9 @@ const server=http.createServer((req,res)=>{
       await page.clock.runFor(6000);
       assert.ok(await timed.isVisible());
       await page.getByRole('button',{name:'Notify'}).focus();
+      // Isolate focus-pause behavior from pointer hover after scrolling.
+      await page.mouse.move(0,0);
+      assert.equal(await timed.evaluate(el=>el.closest('.syn-toast').matches(':hover')),false);
       await page.clock.runFor(5001);
       assert.equal(await timed.count(),0);
       const errorToast=page.getByRole('button',{name:'Dismiss Persistent error'});
@@ -243,6 +334,13 @@ const server=http.createServer((req,res)=>{
       assert.ok(await fallback.locator('#categories').isVisible());
       assert.equal(await fallback.locator('#project-tags').inputValue(),'design, review');
       assert.equal(await fallback.locator('#project-tags').getAttribute('name'),'tags');
+      assert.equal(await fallback.locator('#sample-calendar').inputValue(),'2026-12-04');
+      assert.equal(await fallback.locator('#budget-low').inputValue(),'20');
+      assert.equal(await fallback.locator('#budget-high').inputValue(),'80');
+      assert.equal(await fallback.locator('#review-rating input:checked').inputValue(),'3');
+      assert.equal(await fallback.locator('.syn-calendar').count(),0);
+      assert.equal(await fallback.locator('#resource-tree').getAttribute('role'),null);
+      assert.ok(await fallback.getByText('Digital screens',{exact:true}).isVisible());
       assert.ok(await fallback.locator('#overview-panel').isVisible());
       assert.ok(await fallback.locator('#details-panel').isVisible());
       assert.equal(await fallback.locator('#password').getAttribute('type'),'password');

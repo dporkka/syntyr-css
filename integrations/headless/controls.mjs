@@ -354,3 +354,353 @@ export function enhanceTagInput(input,{maxTags=20,maxTagLength=80}={}) {
     render();return {refresh:render};
   });
 }
+
+// Static, text-only nested list. Host owns persistence and application selection.
+export function enhanceTreeview(root) {
+  if(!root?.matches('ul[aria-label],ul[aria-labelledby]')||!fieldName(root))
+    throw new TypeError('Expected a labeled nested list');
+  const records=[];
+  function inspect(list,parent=null) {
+    const children=[...list.children];
+    if(!children.length||children.some(el=>!el.matches('li')||el.hidden))
+      throw new TypeError('Tree requires nonempty visible list items');
+    for(const item of children){
+      const parts=[...item.children],label=parts[0],group=parts[1];
+      if(!label?.matches('span')||!label.textContent.trim()||label.children.length||
+         parts.length>2||(group&&!group.matches('ul'))||
+         [...item.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))
+        throw new TypeError('Each item needs a plain span and optional nested list');
+      const record={item,label,group,parent,expanded:false};
+      records.push(record);
+      if(group)inspect(group,record);
+    }
+  }
+  inspect(root);
+  return controller(root,'tree',({document,on,remember})=>{
+    remember(root,'role');root.setAttribute('role','tree');
+    const byItem=new Map(records.map(r=>[r.item,r]));
+    for(const {item,label,group} of records){
+      for(const attr of ['role','tabindex','aria-labelledby','aria-expanded','aria-selected'])remember(item,attr);
+      remember(label,'id');label.id=uniqueId(document,'syn-tree-label');
+      item.setAttribute('role','treeitem');item.setAttribute('aria-labelledby',label.id);
+      item.setAttribute('aria-selected','false');item.tabIndex=-1;
+      if(group){
+        remember(group,'role');remember(group,'hidden');
+        group.setAttribute('role','group');group.hidden=true;item.setAttribute('aria-expanded','false');
+      }else item.removeAttribute('aria-expanded');
+    }
+    const visible=()=>records.filter(r=>{for(let p=r.parent;p;p=p.parent)if(!p.expanded)return false;return true;});
+    let active=records[0],selected=null;
+    function focus(r,move=true){if(!r)return;active.item.tabIndex=-1;active=r;r.item.tabIndex=0;if(move)r.item.focus();}
+    function expand(r,value){if(!r.group)return;r.expanded=value;r.group.hidden=!value;r.item.setAttribute('aria-expanded',String(value));if(!visible().includes(active))focus(r);}
+    function select(r){if(selected===r)return;if(selected)selected.item.setAttribute('aria-selected','false');selected=r;r.item.setAttribute('aria-selected','true');root.dispatchEvent(new document.defaultView.CustomEvent('syntyr:tree-select',{bubbles:true,detail:{item:r.label}}));}
+    focus(active,false);
+    on(root,'focusin',e=>{const r=byItem.get(e.target);if(r&&visible().includes(r))focus(r,false);});
+    on(root,'click',e=>{const r=byItem.get(e.target.closest('li'));if(!r||!visible().includes(r))return;focus(r);if(r.group)expand(r,!r.expanded);select(r);});
+    let search='',lastTime=0;
+    on(root,'keydown',e=>{
+      const r=byItem.get(e.target);if(!r||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+      const list=visible(),i=list.indexOf(r);let next;
+      switch(e.key){
+        case 'ArrowDown':next=list[i+1];break;
+        case 'ArrowUp':next=list[i-1];break;
+        case 'Home':next=list[0];break;
+        case 'End':next=list.at(-1);break;
+        case 'ArrowRight':if(r.group){if(!r.expanded)expand(r,true);else next=records.find(x=>x.parent===r);}break;
+        case 'ArrowLeft':if(r.expanded)expand(r,false);else next=r.parent;break;
+        case 'Enter':case ' ':select(r);break;
+        default:{
+          if(e.key.length!==1)return;
+          const now=Date.now();search=(now-lastTime>700?'':search)+e.key.toLocaleLowerCase();lastTime=now;
+          const ordered=[...list.slice(i+1),...list.slice(0,i+1)];
+          next=ordered.find(x=>x.label.textContent.trim().toLocaleLowerCase().startsWith(search));
+          if(!next&&search.length>1&&[...search].every(c=>c===search[0])){search=search[0];next=ordered.find(x=>x.label.textContent.trim().toLocaleLowerCase().startsWith(search));}
+        }
+      }
+      e.preventDefault();if(next)focus(next);
+    });
+    return {get selected(){return selected?.label||null;}};
+  });
+}
+
+const normalizedCommand = (value) => value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+
+/** All query words must occur in the destination's visible label or keywords. */
+export function matchCommand(labelAndKeywords, query) {
+  const haystack = normalizedCommand(labelAndKeywords);
+  return normalizedCommand(query).trim().split(/\s+/u).every((part) => haystack.includes(part));
+}
+
+export function enhanceCommandPalette(dialog,{trigger,shortcut=false}={}) {
+  const input = dialog?.querySelector("[data-command-query]");
+  const status = dialog?.querySelector("[data-command-status]");
+  const empty = dialog?.querySelector("[data-command-empty]");
+  const close = dialog?.querySelector("[data-command-close]");
+  const links = Array.from(dialog?.querySelectorAll("[data-command-item]") || []);
+
+  if(!dialog?.matches("dialog")||dialog.open||!fieldName(dialog)||!trigger?.matches("button")||trigger.type!=="button"||trigger.ownerDocument!==dialog.ownerDocument||!trigger.closest(".syn-root")||!input||!status||!empty||!close||!links.length||links.some(link=>!link.matches("a[href]")||!link.closest("li"))) {
+    // Repeated mount of an open controller is handled below.
+    const existing=states.get(dialog);if(existing?.key==="palette")return existing.api;
+    throw new TypeError("Expected a labeled closed dialog, trigger and local navigation links");
+  }
+  return controller(dialog,"palette",({document,on,remember,cleanups})=>{
+    remember(trigger,"hidden");remember(trigger,"class");remember(empty,"hidden");
+    for(const link of links)remember(link.closest("li"),"hidden");
+    const originalQuery=input.value,originalStatus=status.textContent;
+    cleanups.push(()=>{input.value=originalQuery;status.textContent=originalStatus;});
+    let previousFocus = null,dead=false;
+    cleanups.push(()=>{dead=true;if(dialog.open)dialog.close();if(previousFocus?.isConnected)previousFocus.focus();previousFocus=null;});
+
+    function updateResults() {
+      let count = 0;
+      for (const link of links) {
+        const item = link.closest("li");
+        const matching = matchCommand(
+          `${link.textContent} ${link.dataset.commandKeywords || ""}`, input.value,
+        );
+        if (item) item.hidden = !matching;
+        if (matching) count += 1;
+      }
+      empty.hidden = count !== 0;
+      status.textContent = `${count} ${count === 1 ? "destination" : "destinations"}`;
+    }
+
+    function openMenu() {
+      if (dead || dialog.open) return;
+      previousFocus = document.activeElement;
+      input.value = "";
+      updateResults();
+      dialog.showModal();
+      input.focus();
+    }
+
+    // Do not apply an author-level display rule until enhancement is ready.
+    // Otherwise .syn-button can override the user-agent [hidden] styling.
+    trigger.classList.add("syn-button", "syn-button--primary");
+    trigger.hidden = false;
+    on(trigger,"click", openMenu);
+    on(close,"click", () => dialog.close());
+    on(input,"input", updateResults);
+    // Some browsers consume Escape to clear type=search before canceling dialog.
+    on(input,"keydown", (event) => {
+      if (event.key === "Escape" && !event.isComposing) {
+        event.preventDefault();
+        event.stopPropagation();
+        dialog.close();
+      }
+    });
+    // Real links retain native activation and focus. No fake listbox roles.
+    on(dialog,"keydown", (event) => {
+      if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const visible = links.filter(link => !link.closest("li")?.hidden && !link.hidden);
+      const index = visible.indexOf(document.activeElement);
+      let next = null;
+      if (document.activeElement === input) {
+        if (event.key === "ArrowDown") next = visible[0];
+        if (event.key === "ArrowUp") next = visible.at(-1);
+      } else if (index >= 0) {
+        if (event.key === "ArrowDown") next = visible[index + 1] || input;
+        if (event.key === "ArrowUp") next = visible[index - 1] || input;
+        if (event.key === "Home") next = visible[0];
+        if (event.key === "End") next = visible.at(-1);
+      }
+      if (next) { event.preventDefault(); next.focus(); }
+    });
+    on(dialog,"close", () => {
+      if(dialog.open)return;
+      if (previousFocus?.isConnected && typeof previousFocus.focus === "function") {
+        previousFocus.focus();
+      }
+      previousFocus = null;
+    });
+    if(shortcut)on(document,"keydown", (event) => {
+      if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.shiftKey ||
+          !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;
+      event.preventDefault();
+      if (dialog.open) dialog.close();
+      else openMenu();
+    });
+    for (const link of links) on(link,"click", () => dialog.close());
+    return {open:openMenu,close:()=>{if(!dead&&dialog.open)dialog.close();}};
+  });
+}
+
+export function enhanceResizableWorkspace(workspace) {
+  const panes = workspace.querySelector(".syn-resizable-workspace__panes");
+  const separator = workspace.querySelector(".syn-resizable-workspace__separator");
+  if(!panes||!separator||separator.parentElement!==panes)throw new TypeError("Expected workspace panes and separator");
+  return controller(workspace,"resize",({document,on,remember,cleanups})=>{
+  const minimum = Number(separator.getAttribute("aria-valuemin"));
+  const maximum = Number(separator.getAttribute("aria-valuemax"));
+  let percentage = Number(separator.getAttribute("aria-valuenow"));
+  if(![minimum,maximum,percentage].every(Number.isFinite)||minimum<0||maximum>100||minimum>=maximum||percentage<minimum||percentage>maximum||["aria-valuemin","aria-valuemax","aria-valuenow"].some(a=>!separator.hasAttribute(a)))throw new TypeError("Invalid separator bounds");
+  remember(workspace,"data-syn-interactive");remember(panes,"style");
+  for(const attr of ["hidden","tabindex","aria-valuenow","aria-valuetext"])remember(separator,attr);
+  const getComputedStyle=el=>document.defaultView.getComputedStyle(el);
+  let pointer = null;
+  cleanups.push(()=>{if(pointer!==null&&separator.hasPointerCapture(pointer))separator.releasePointerCapture(pointer);pointer=null;});
+  let grabOffset = 0;
+
+  function update(value) {
+    if (!Number.isFinite(value)) return;
+    percentage = Math.min(maximum, Math.max(minimum, Math.round(value)));
+    panes.style.setProperty("--syn-workspace-leading", percentage + "%");
+    separator.setAttribute("aria-valuenow", String(percentage));
+    separator.setAttribute("aria-valuetext", percentage + " percent");
+  }
+  function fromPointer(clientX) {
+    const rect = panes.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const direction = getComputedStyle(panes).direction;
+    // The grab offset measures from the separator edge adjacent to the
+    // leading pane, so pressing its centre never moves the split.
+    const leadingPixels = direction === "rtl"
+      ? rect.right - clientX - grabOffset
+      : clientX - rect.left - grabOffset;
+    update(leadingPixels / rect.width * 100);
+  }
+
+  separator.hidden = false;
+  separator.tabIndex = 0;
+  workspace.setAttribute("data-syn-interactive", "");
+  update(percentage);
+
+  on(separator,"pointerdown", event => {
+    if (pointer !== null || event.button !== 0) return;
+    // Only moves resize the panel; a stationary pointerdown is a no-op.
+    const handle = separator.getBoundingClientRect();
+    const direction = getComputedStyle(panes).direction;
+    grabOffset = direction === "rtl"
+      ? handle.right - event.clientX
+      : event.clientX - handle.left;
+    pointer = event.pointerId;
+    separator.setPointerCapture(pointer);
+    event.preventDefault();
+  });
+  on(separator,"pointermove", event => {
+    if (pointer === event.pointerId) fromPointer(event.clientX);
+  });
+  function finish(event) {
+    if (pointer !== event.pointerId) return;
+    pointer = null;
+    if (separator.hasPointerCapture(event.pointerId)) {
+      separator.releasePointerCapture(event.pointerId);
+    }
+  }
+  on(separator,"pointerup", finish);
+  on(separator,"pointercancel", finish);
+  on(separator,"lostpointercapture", event => {
+    if (event.pointerId === pointer) pointer = null;
+  });
+
+  on(separator,"keydown", event => {
+    const direction = getComputedStyle(panes).direction;
+    const step = event.shiftKey ? 10 : 2;
+    let next;
+    if (event.key === "ArrowRight") next = percentage + (direction === "rtl" ? -step : step);
+    else if (event.key === "ArrowLeft") next = percentage + (direction === "rtl" ? step : -step);
+    else if (event.key === "Home") next = minimum;
+    else if (event.key === "End") next = maximum;
+    else return;
+    event.preventDefault();
+    update(next);
+  });
+  return {};
+  });
+}
+
+/* Native date input remains visible and owns submitted value and constraints. */
+export function enhanceCalendar(input) {
+  if(!input?.matches('input[type=date]')||!fieldName(input)||!input.name)
+    throw new TypeError('Expected a labeled named date input');
+  return controller(input,'calendar',({document,on,cleanups})=>{
+    const parse=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')&&Number.isFinite(Date.parse(value+'T00:00:00Z'))?new Date(value+'T00:00:00Z'):null;
+    const iso=date=>date.toISOString().slice(0,10);
+    const first=date=>{const copy=new Date(date);copy.setUTCDate(1);return copy;};
+    const shift=(date,amount)=>{const copy=first(date);copy.setUTCMonth(copy.getUTCMonth()+amount);return copy;};
+    const today=()=>{const now=new Date();return parse([String(now.getFullYear()).padStart(4,'0'),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-'));};
+    let month=first(parse(input.value)||parse(input.min)||today()),dead=false;
+    const panel=node(document,'section',{class:'syn-calendar','aria-label':fieldName(input)+' calendar'});
+    const bar=node(document,'div',{class:'syn-inline'});
+    const previous=button(document,'Previous month','Previous'),next=button(document,'Next month','Next');
+    const title=node(document,'p',{role:'status','aria-live':'polite'});
+    bar.append(previous,title,next);
+    const days=node(document,'div',{class:'syn-calendar-days',role:'group','aria-label':'Days of month'});
+    panel.append(bar,days);(input.closest('label')||input).after(panel);
+    cleanups.push(()=>{dead=true;panel.remove();});
+    const format=new Intl.DateTimeFormat(document.documentElement.lang||undefined,{month:'long',year:'numeric',timeZone:'UTC'});
+    function available(date){
+      const min=parse(input.min),max=parse(input.max),end=shift(date,1);
+      return date.getUTCFullYear()>=1&&date.getUTCFullYear()<=9999&&(!min||end>min)&&(!max||date<=max);
+    }
+    function render(focusValue=null){
+      if(dead)return;
+      const locked=input.matches(':disabled')||input.readOnly;
+      previous.disabled=locked||!available(shift(month,-1));
+      next.disabled=locked||!available(shift(month,1));
+      title.textContent=format.format(month);
+      days.replaceChildren();
+      const probe=input.cloneNode(false);probe.removeAttribute('id');probe.removeAttribute('name');
+      const end=shift(month,1);
+      for(let date=new Date(month);date<end;date.setUTCDate(date.getUTCDate()+1)){
+        const value=iso(date),day=button(document,value,String(date.getUTCDate()));
+        probe.value=value;day.disabled=locked||!probe.validity.valid;
+        day.setAttribute('aria-pressed',String(input.value===value));
+        day.dataset.date=value;
+        if(date.getUTCDate()===1)day.style.gridColumnStart=String(date.getUTCDay()+1);
+        days.append(day);
+      }
+      if(focusValue)days.querySelector('[data-date="'+focusValue+'"]')?.focus();
+    }
+    function sync(){const value=parse(input.value);if(value)month=first(value);render();}
+    on(previous,'click',()=>{if(!previous.disabled){month=shift(month,-1);render();}});
+    on(next,'click',()=>{if(!next.disabled){month=shift(month,1);render();}});
+    on(days,'click',e=>{const day=e.target.closest('button[data-date]');if(!day||day.disabled||input.matches(':disabled')||input.readOnly)return;input.value=day.dataset.date;emit(input);render(day.dataset.date);});
+    on(input,'change',sync);on(input,'input',sync);resetLater(input,on,sync);
+    const observer=new document.defaultView.MutationObserver(sync);
+    observer.observe(input,{attributes:true,attributeFilter:['min','max','step','disabled','readonly']});
+    for(let p=input.parentElement;p;p=p.parentElement)if(p.matches('fieldset'))observer.observe(p,{attributes:true,attributeFilter:['disabled']});
+    cleanups.push(()=>observer.disconnect());
+    render();return {refresh:sync};
+  });
+}
+
+/* Two native sliders, one ordered interval. No custom slider roles or hidden inputs. */
+export function enhanceDualRange(root) {
+  const inputs=[...root?.querySelectorAll('input[type=range]')||[]], [low,high]=inputs;
+  if(!root?.matches('fieldset')||inputs.length!==2||!low.name||!high.name||low.name===high.name||
+     !fieldName(low)||!fieldName(high)||low.form!==high.form||
+     ['min','max','step'].some(a=>low.getAttribute(a)!==high.getAttribute(a))||
+     low.valueAsNumber>high.valueAsNumber)
+    throw new TypeError('Expected two labeled ordered range inputs with identical bounds and steps');
+  return controller(root,'dual-range',({document,on,cleanups})=>{
+    const output=node(document,'output',{class:'syn-caption','aria-live':'polite'});
+    root.append(output);let dead=false;
+    cleanups.push(()=>{dead=true;output.remove();});
+    function render(changed=low){
+      if(dead)return;
+      if(low.valueAsNumber>high.valueAsNumber){
+        if(changed===high)high.value=low.value;else low.value=high.value;
+      }
+      output.textContent=low.value+' – '+high.value;
+    }
+    for(const el of inputs){on(el,'input',()=>render(el));on(el,'change',()=>render(el));}
+    resetLater(low,on,()=>render());render();return {refresh:()=>render()};
+  });
+}
+
+/* Native radio semantics, with a visible numeric selection summary. */
+export function enhanceRating(root) {
+  const radios=[...root?.querySelectorAll('input[type=radio]')||[]],first=radios[0];
+  if(!root?.matches('fieldset')||!root.querySelector('legend')?.textContent.trim()||!first?.name||
+     radios.some((r,i)=>r.name!==first.name||r.form!==first.form||r.value!==String(i+1)||!fieldName(r)))
+    throw new TypeError('Expected labeled radio ratings numbered from one');
+  return controller(root,'rating',({document,on,cleanups})=>{
+    const output=node(document,'output',{class:'syn-caption','aria-live':'polite'});
+    root.append(output);let dead=false;
+    cleanups.push(()=>{dead=true;output.remove();});
+    function render(){if(!dead)output.textContent=(radios.find(r=>r.checked)?.value||'Not rated')+' / '+radios.length;}
+    for(const radio of radios)on(radio,'change',render);
+    resetLater(first,on,render);render();return {refresh:render};
+  });
+}
