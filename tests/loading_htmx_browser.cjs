@@ -47,9 +47,9 @@ const server=http.createServer((req,res)=>{
     }
     await page.goto(base+'/examples/animation-gallery.html');
     await page.waitForFunction(()=>!document.querySelector('#loading-controls').hidden);
-    assert.equal(await page.$$eval('[data-loading-id]',nodes=>nodes.length),18);
+    assert.equal(await page.$$eval('[data-loading-id]',nodes=>nodes.length),23);
     await page.evaluate(()=>{const n=document.querySelector('#loading-kind');n.value='kit';n.dispatchEvent(new Event('change'));});
-    assert.equal(await page.$$eval('[data-loading-id]:not([hidden])',nodes=>nodes.length),4);
+    assert.equal(await page.$$eval('[data-loading-id]:not([hidden])',nodes=>nodes.length),7);
     await page.evaluate(()=>{const n=document.querySelector('#loading-search');n.value='search results';n.dispatchEvent(new Event('input'));});
     assert.equal(await page.$$eval('[data-loading-id]:not([hidden])',nodes=>nodes.length),1);
     await page.evaluate(()=>{const n=document.querySelector('#loading-kind');n.value='';n.dispatchEvent(new Event('change'));const s=document.querySelector('#loading-search');s.value='';s.dispatchEvent(new Event('input'));});

@@ -16,7 +16,7 @@ class LoadingCatalogContract(unittest.TestCase):
     def test_discoverable_indicators_and_layout_kits(self):
         parser = Cards()
         parser.feed((ROOT / "examples/animation-gallery.html").read_text())
-        self.assertEqual(parser.ids, set("ring dashed dots bars arc refresh ticks orbital dual-ring ripple hourglass progress shimmer pulse page dashboard table search-results".split()))
+        self.assertEqual(parser.ids, set("ring dashed dots bars arc refresh ticks orbital dual-ring ripple hourglass progress shimmer pulse page dashboard table search-results product crm map ai-thinking ai-streaming".split()))
     def test_extended_indicators_stay_optional(self):
         css = (ROOT / "dist/syntyr.motion.css").read_text()
         core = (ROOT / "dist/syntyr.core.css").read_text()
