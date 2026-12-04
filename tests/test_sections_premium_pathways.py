@@ -39,7 +39,7 @@ class ComponentAndPremiumPathTests(unittest.TestCase):
                 self.assertIn(f'class="catalog-index-link" href="#{heading_id}"', source)
                 self.assertIn(f'href="#{heading_id}-preview"', source)
                 self.assertIn(f'href="playground.html#component={heading_id}"', source)
-        self.assertIn("49 examples available.", source)
+        self.assertIn("59 examples available.", source)
 
     def test_six_additional_free_sections_are_source_owned(self):
         manifest = json.loads((ROOT / "blocks/manifest.json").read_text())["blocks"]
