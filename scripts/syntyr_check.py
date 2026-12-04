@@ -363,6 +363,7 @@ def main(argv=None) -> int:
                    help="Additionally check curated modifier base classes and known conflicting frame shapes.")
     p.add_argument("--stylesheets", action="append", default=None,
                    help="Known loaded Syntyr stylesheets, comma-separated; overrides HTML links.")
+    p.add_argument("--native-shadow", action="store_true", help="Compare with explicitly configured local native inspector; retain Python diagnostics.")
     p.add_argument("--contract", type=Path, default=CONTRACT)
     args = p.parse_args(argv)
     try:
@@ -380,6 +381,13 @@ def main(argv=None) -> int:
         for file in args.files:
             source = sys.stdin.read() if str(file) == "-" else file.read_text(encoding="utf-8")
             diagnostics = validate_html(source, contract, stylesheets=configured, semantic=args.semantic, design=args.design)
+            if args.native_shadow and configured is None:
+                import os
+                try:
+                    from scripts.native_validator_shadow import verify_native
+                except ModuleNotFoundError:
+                    from native_validator_shadow import verify_native
+                diagnostics = verify_native(source, contract, diagnostics, executable=os.environ.get("SYNTYR_HTML_INSPECTOR", ""), semantic=args.semantic, design=args.design)
             label = "<stdin>" if str(file) == "-" else str(file)
             results += [{"file": label, **diag} for diag in diagnostics]
     except (OSError, UnicodeError, ValueError, KeyError) as exc:

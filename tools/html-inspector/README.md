@@ -142,9 +142,9 @@ stylesheet and optional semantic validation.
 
 ### Experimental native literal validation
 
-The validator probe is developer-only and deliberately not wired to the shipped
-CLI or MCP transport. Python remains authoritative for all public diagnostics,
-especially semantic checks and ambiguous source syntax. The Python oracle
+The validator probe is developer-only. It is not wired to MCP transport.
+Python remains authoritative for all public diagnostics. Semantic checks now
+participate in the differential oracle; ambiguous source syntax can defer. The Python oracle
 generates the original 100 example documents and edge/design/semantic cases,
 and the Go differential test asserts exact diagnostic objects or specifically
 enumerated deferrals. From the repository root:
@@ -159,3 +159,16 @@ rm "$oracle"
 This is a diagnostic parity gate, not a throughput threshold. Performance
 measurement is opt-in and requires a separate explicit output path via
 SYNTYR_PROBE_SUPPORTED. No new CSS or browser runtime dependencies.
+
+
+To compare a local file without changing canonical diagnostics or exit status:
+
+```sh
+SYNTYR_HTML_INSPECTOR=/absolute/path/to/trusted/inspector \
+  python3 scripts/syntyr_check.py --native-shadow --semantic file.html
+```
+
+The explicit flag runs the local Go binary on a bounded JSON request and reports
+match, mismatch or deferral on stderr. Python always supplies the result.
+Explicit stylesheet overrides are not shadowed yet. No native server, remote
+tool exposure, automatic binary installation or network calls are added.
