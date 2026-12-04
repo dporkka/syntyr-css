@@ -1034,12 +1034,32 @@
           "description": "Dots appearance variant of the loader component; see motion.css for styles."
         },
         {
+          "name": "syn-loader--dual-ring",
+          "description": "Dual ring appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--hourglass",
+          "description": "Hourglass appearance variant of the loader component; see motion.css for styles."
+        },
+        {
           "name": "syn-loader--icon",
           "description": "Icon appearance variant of the loader component; see motion.css for styles."
         },
         {
+          "name": "syn-loader--orbital",
+          "description": "Orbital appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--progress",
+          "description": "Progress appearance variant of the loader component; see motion.css for styles."
+        },
+        {
           "name": "syn-loader--ring",
           "description": "Ring appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--ripple",
+          "description": "Ripple appearance variant of the loader component; see motion.css for styles."
         },
         {
           "name": "syn-logo",
