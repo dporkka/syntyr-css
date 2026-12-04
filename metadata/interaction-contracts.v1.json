@@ -330,7 +330,7 @@
       "accessibility": [
         "Native popover contains ordinary links or buttons with Tab navigation.",
         "ARIA menu roles require explicit menu keyboard and focus behavior.",
-        "The optional menu.mjs adapter supports explicitly mounted DOM-nested auto popovers with logical forward/backward keys and child Escape focus restoration; provide ordinary navigation fallback."
+        "The optional menu.mjs adapter supports explicitly mounted DOM-nested auto popovers with logical forward/backward keys and child Escape focus restoration and multiple native invokers with attribute restoration; provide ordinary navigation fallback."
       ],
       "fallback": "Keep essential actions accessible as ordinary links or forms.",
       "reference": "docs/dropdowns.md"
