@@ -38,3 +38,20 @@ production deployments or signed releases.
 The separate Woodpecker `native-ssr.yaml` workflow runs on an explicit manual
 event only, with pinned public runtime images. It is not a required PR gate
 and does not replace the separate three-engine browser acceptance.
+
+### Exact-source archive verification
+
+Choose the expected public Git commit independently of the archive and its
+receipt. With that commit available in the local public repository, run:
+
+```sh
+python3 scripts/ssr_starter_provenance.py django /tmp/django.zip --commit FULL_SHA
+```
+
+The verifier rebuilds the canonical archive from regular Git blobs at that
+exact commit and compares the complete bytes, including ZIP metadata and
+manifest, without extracting unknown content. It emits an unsigned receipt
+with framework, version, commit, tree, byte count and SHA256. This proves
+source correspondence, not release approval or signer identity; trust the
+source commit independently and use a separately authorized signature for
+a signed release.
