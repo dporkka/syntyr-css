@@ -125,6 +125,57 @@ async function run(engine, name, url) {
     await page.evaluate(() => window.__disposeMenu());
     assert.equal(await page.evaluate(() => window.__menu.getAttribute("role")), null);
 
+    const lifecycle = await page.evaluate(async () => {
+      const { enhanceMenu } = await import("/integrations/dropdown/menu.mjs");
+      const panel = document.createElement("div");
+      panel.setAttribute("popover", "auto");
+      panel.dataset.synMenu = "";
+      const initial = document.createElement("button");
+      initial.dataset.synMenuItem = "";
+      panel.append(initial);
+      document.body.append(panel);
+      const first = enhanceMenu(panel);
+      const second = enhanceMenu(panel);
+      const added = document.createElement("button");
+      added.dataset.synMenuItem = "";
+      added.setAttribute("tabindex", "2");
+      panel.append(added);
+      await new Promise(resolve => queueMicrotask(resolve));
+      const enhanced = added.getAttribute("role") === "menuitem" && added.tabIndex === -1;
+      initial.remove();
+      await new Promise(resolve => queueMicrotask(resolve));
+      const removedRestored = initial.getAttribute("role") === null && initial.getAttribute("tabindex") === null;
+      first();
+      second();
+      const disposed = panel.getAttribute("role") === null && added.getAttribute("role") === null && added.tabIndex === 2;
+      panel.remove();
+      return { enhanced, removedRestored, disposed };
+    });
+    assert.deepEqual(lifecycle, { enhanced: true, removedRestored: true, disposed: true },
+      "dynamic SSR items and repeat initialization must preserve original semantics");
+
+    const native = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 360 } });
+    try {
+      for (const route of ["/index.html", "/docs/index.html"]) {
+        await native.goto(url + route);
+        const disclosure = native.locator(".site-mobile-menu").first();
+        await disclosure.locator("summary").first().click();
+        const geometry = await disclosure.locator("nav").evaluate(nav => {
+          const rect = nav.getBoundingClientRect();
+          const parent = nav.closest("header").getBoundingClientRect();
+          return { inFlow: getComputedStyle(nav).position === "static",
+            fullWidth: rect.width >= parent.width - 2,
+            bounded: rect.height <= innerHeight,
+            scrollable: ["auto", "scroll"].includes(getComputedStyle(nav).overflowY),
+            horizontalFit: rect.left >= -1 && rect.right <= innerWidth + 1 };
+        });
+        assert.deepEqual(geometry, { inFlow: true, fullWidth: true, bounded: true,
+          scrollable: true, horizontalFit: true }, route + " native mobile navigation");
+        await disclosure.locator("nav a").last().scrollIntoViewIfNeeded();
+        assert.equal(await disclosure.locator("nav a").last().isVisible(), true);
+      }
+    } finally { await native.close(); }
+
     assert.deepEqual(errors, []);
     await page.close();
     console.log(name + ": optional menu adapter passed");

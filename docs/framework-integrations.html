@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Integrate Syntyr CSS with server-rendered HTML, HTMX, LiveView, Livewire, and frontend frameworks without requiring client-side JavaScript.">
-  <meta name="syntyr-source-sha256" content="5cb931bace8c808e0feb843765c73df0d404ce75ba5ed88350f61ca7390daa5e">
+  <meta name="syntyr-source-sha256" content="a1fcf62b892e0e1dd97500c75cec7e9a9ca6636da2379a941878a0938304cf89">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr CSS integration guide: server-rendered HTML and frontend stacks — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/framework-integrations">
@@ -177,7 +177,7 @@ cache entries). No framework build passed or failed in those attempts.
 Resolve toolchain and dependency availability, then test actual installed
 tarballs in clean consumer apps before upgrading evidence claims.</p>
 <h2 id="copy-a-catalog-example-into-your-stack">Copy a catalog example into your stack</h2>
-<p>The <a href="catalog.html">49-example component catalog</a> has a <strong>Copy HTML</strong> action for
+<p>The <a href="catalog.html">61-example component catalog</a> has a <strong>Copy HTML</strong> action for
 snippets and an optional <strong>Copy full page</strong> action that includes the
 <strong>actual required stylesheets</strong>, the document shell and <code>.syn-root</code> theme
 scope. Copying uses docs-only JavaScript; view the ordinary HTML source
@@ -412,6 +412,28 @@ runtime packages. They reuse <code>syntyr.core.css</code> and the same semantic 
 none adds a JavaScript controller, hydration requirement, new <code>syn-*</code> class,
 CSS module or runtime to Syntyr's core. Each server must still handle its own
 user permissions, CSRF defenses for mutations, status codes, and navigation.</p>
+<h3 id="downloadable-go-source-bundles-candidate">Downloadable Go source bundles (candidate)</h3>
+<p>From a checkout of the unreleased alpha.5 source, export the existing five
+components and the exact core CSS as a self-contained, copy-owned Go project:</p>
+<pre tabindex="0"><code class="language-sh">python3 scripts/export_go.py stdlib --release 0.3.0-alpha.5 --output syntyr-stdlib.zip
+python3 scripts/export_go.py templ --release 0.3.0-alpha.5 --output syntyr-templ.zip
+python3 scripts/export_go.py templ --release 0.3.0-alpha.5 --describe
+</code></pre>
+<p>Each deterministic ZIP retains the MIT license, exact source and CSS hashes,
+and an asset shim using Go embed. Unpack, use patched Go 1.26.11 or later,
+run the included tests, and build the binary; the templ project also requires
+its pinned compiler (run its included README commands). The standard-library
+project has no third-party module dependency. The executable can serve the
+embedded stylesheet without a working-directory dependency. The CLI will not
+replace an existing file. MCP exposes read-only manifest discovery via
+get_go_export with an explicit candidate release.</p>
+<p>These bundles cover the native GET-only component fixtures, not arbitrary
+playground-to-Go translation, private kits, or a published Go module.
+The templ bundle also includes the optional Go Datastar Core example; the
+verified, pinned runtime must be supplied separately with the datastar-runtime
+flag. HTMX and Datastar remain opt-in; follow the fragment and authorization
+guidance below rather than treating the exported demo as an authenticated
+reactive application.</p>
 <h3 id="htmx-and-datastar-fragments-built-from-the-same-components">HTMX and Datastar fragments built from the same components</h3>
 <p>The <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/server-components-node/fragments">Node.js HTML fragment demo</a>
 reuses the <strong>same copy-owned</strong> <code>field</code>, <code>notice</code>, <code>button</code>, <code>table</code> and
@@ -460,18 +482,133 @@ files or a pinned release until that version is actually published.</p>
 during <code>data-loading</code>, <code>.htmx-request</code>, <code>.up-active</code>,
 <code>.phx-click-loading</code>, <code>.phx-submit-loading</code>, <code>.phx-change-loading</code>, or
 <code>[data-syn-state=&quot;loading&quot;]</code>. It also supports <code>turbo-frame[busy]</code> and
-request classes on enclosing HTMX, Unpoly and LiveView forms.
+request classes on enclosing HTMX, Unpoly and LiveView forms, and
+<code>form[aria-busy=&quot;true&quot;]</code> for Turbo sibling-frame submissions.
 Datastar can explicitly bind <code>data-syn-state</code> to its own request-indicator
 signal; Syntyr does not inspect or create Datastar signals. It never manages
 <code>aria-busy</code>, disabled state, network requests, focus, announcements,
-morphing, DOM lifecycle, or retries. Native disabled buttons retain
-their disabled cursor; visual feedback does not block double submissions.</p>
+morphing, DOM lifecycle, or retries. Ordinary disabled controls retain their disabled cursor. Explicitly busy submit
+buttons retain a progress cursor even while disabled; the host still owns the
+disabled state and duplicate-submission prevention.</p>
 <p>Keep <code>.syn-root</code> and <code>data-syn-theme</code> on a stable ancestor <strong>outside</strong>
 the element that Turbo/HTMX replaces or that LiveView/Livewire morphs.
 Prefer stable, unique input and form IDs. A server-rendered validation
 message must use an associated <code>aria-describedby</code> and <code>aria-invalid</code>
 on the input. Do not use <code>phx-update=&quot;ignore&quot;</code> or <code>wire:ignore</code> just to
 make styling survive framework patches.</p>
+<p>For the same project-search interface rendered in all three backends,
+see the <a href="backend-integration-comparison.html">Go vs Rails vs Laravel comparison</a>.</p>
+<h2 id="go-rubyrails-and-phplaravel-copyable-application-recipes">Go, Ruby/Rails, and PHP/Laravel: copyable application recipes</h2>
+<p>The same CSS works without a component runtime or build tool. Copy
+<code>dist/syntyr.core.css</code> from the checked-out revision to your application's
+<code>public/css/syntyr.core.css</code>; load it once and render HTML under <code>.syn-root</code>.</p>
+<ul>
+<li><strong>Go:</strong> <a href="https://github.com/dporkka/syntyr-css/blob/main/examples/go-stdlib-projects/README.md">Runnable Go stdlib search</a>
+with an accessible table and Go runtime tests, plus <a href="https://github.com/dporkka/syntyr-css/blob/main/examples/server-rendered/search.templ">Go templ GET search</a>.
+Go <code>html/template</code> can emit the same <code>syn-*</code> classes; no Syntyr Go module
+is needed.</li>
+<li><strong>Ruby on Rails:</strong> <a href="https://github.com/dporkka/syntyr-css/blob/main/examples/rails-hotwire/README.md">Rails ERB + optional Hotwire/Turbo recipe</a>
+(<code>examples/rails-hotwire/README.md</code>). Copy a controller, ERB view, and a
+single GET route into your existing Rails app. Search works without Turbo;
+when present, Turbo replaces only the results frame.</li>
+<li><strong>PHP / Laravel:</strong> <a href="https://github.com/dporkka/syntyr-css/blob/main/examples/laravel-blade/README.md">Plain Blade recipe</a>
+(<code>examples/laravel-blade/README.md</code>). Copy a GET route and an escaped
+Blade view; no Tailwind, Vite, Livewire, or extra PHP package is required.
+Livewire users can instead start from the component example below.</li>
+</ul>
+<p>These are <strong>zero-JavaScript Syntyr integrations</strong>, not replacements for
+application frameworks. Search routes are non-mutating demonstration data,
+not production data access or authorization. Keep your app's normal CSRF and
+validation on mutations. The checked-in Syntyr alpha.5 code is not the
+published alpha.4 release; vendor a CSS file from one pinned revision.</p>
+<h2 id="native-ssr-registry-source-recipes-unreleased-alpha5">Native SSR registry source recipes (unreleased alpha.5)</h2>
+<p>Select a native source recipe in the <a href="catalog.html#catalog-ssr-title">component catalog</a>,
+or plan a local copy with the existing registry CLI. These are <strong>MIT, copy-owned
+source candidates</strong>, not arbitrary HTML-to-template conversions or framework
+packages. The public registry and MCP discovery expose the same framework,
+template format, lifecycle and source qualification metadata.</p>
+<table>
+<thead>
+<tr>
+<th>Registry item</th>
+<th>Explicit host</th>
+<th>Integration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>livewire-form</code></td>
+<td><code>livewire</code></td>
+<td>Blade form, button and field; host Livewire actions</td>
+</tr>
+<tr>
+<td><code>liveview-form</code></td>
+<td><code>liveview</code></td>
+<td>HEEx form and function components; host LiveView events</td>
+</tr>
+<tr>
+<td><code>laravel-blade-search</code></td>
+<td><code>blade</code></td>
+<td>Blade project-search route and anonymous components</td>
+</tr>
+<tr>
+<td><code>rails-hotwire-search</code></td>
+<td><code>hotwire</code></td>
+<td>ERB view, controller, button partial; optional Turbo</td>
+</tr>
+<tr>
+<td><code>go-templ-search</code></td>
+<td><code>templ</code></td>
+<td>Escaped native campaign-search template</td>
+</tr>
+<tr>
+<td><code>go-html-template-components</code></td>
+<td><code>go-html-template</code></td>
+<td>Field, notice, button, table and pagination partials</td>
+</tr>
+<tr>
+<td><code>django-search</code></td>
+<td><code>django</code></td>
+<td>GET-only project search, view and reusable button</td>
+</tr>
+</tbody>
+</table>
+<p>For example, from this checkout:</p>
+<pre tabindex="0"><code class="language-sh">python3 scripts/registry_install.py livewire-form --host livewire --project /path/to/your/app
+</code></pre>
+<p>The default is a dry run. Add <code>--apply</code> only after reviewing the plan. The
+installer copies into the inert <code>syntyr/server/&lt;host&gt;/</code> holding directory,
+not directly into routes, autoloaded components or application templates. It
+checks canonical source, digests, version, explicit host, and safe destinations.
+The CSS dependencies are copied under <code>syntyr/css/</code>. Review the MIT license
+and integrate into your app manually.</p>
+<ul>
+<li><strong>Blade / Livewire:</strong> copy the anonymous button and field components to the
+host's component directory. Supply stable unique IDs, escaped values and
+server validation messages. Only developer-authored Livewire binding attributes
+belong in component calls; never construct event expressions from untrusted text.
+The host supplies the form's <code>name</code> property and <code>save()</code> action.</li>
+<li><strong>LiveView:</strong> copy and import the <code>Syntyr.ServerComponents</code> module in the
+existing Phoenix host. The host owns <code>validate</code> and <code>save</code> events and
+provides values and errors; keep the theme root stable through patches.</li>
+<li><strong>Rails:</strong> integrate the controller, GET route and ERB partial in the host.
+The optional Turbo client is host-owned.</li>
+<li><strong>Django:</strong> place the templates in the host's <code>templates/syntyr/</code> directory,
+include the example URL patterns once, and serve matching CSS through Django's
+staticfiles. The example only reads synthetic data. No production authentication
+or write endpoint is supplied.</li>
+<li><strong>Go:</strong> use the native template recipes, or the separate deterministic full
+Go source bundles described in this guide.</li>
+</ul>
+<p>MCP <code>search_registry(query, release, offset)</code> and
+<code>resolve_registry(name, release, host)</code> require explicit source candidate
+<code>0.3.0-alpha.5</code>. The resolver rejects a native recipe when the host does not
+match. No host installation or runtime execution occurs through MCP.</p>
+<p>These new reusable native sources are <strong>not yet independently qualified in
+actual Laravel, Phoenix, Rails or Django runtimes</strong>. Static source and registry
+tests, simulated CSS states, and predecessor framework tests are distinct
+evidence. Run actual host-specific compilation, rendering, hostile-input,
+lifecycle, authorization, CSRF and accessibility tests before production use.</p>
 <h2 id="phoenix-liveview-heex">Phoenix LiveView (HEEx)</h2>
 <p><a href="https://github.com/dporkka/syntyr-css/blob/main/examples/server-rendered/liveview.heex">Copyable HEEx form</a>
 uses the normal <code>phx-change</code> and <code>phx-submit</code> handlers. Server assigns
@@ -527,10 +664,10 @@ and <a href="https://github.com/dporkka/syntyr-css/blob/main/examples/hypertext_
 </code></pre>
 <p>The server must return a matching <code>&lt;turbo-frame id=&quot;campaign-results&quot;&gt;</code>
 element. Turbo toggles <code>turbo-frame[busy]</code> while it fetches a replacement. The
-optional CSS bridge styles enabled Syntyr buttons <strong>inside</strong> a busy frame;
-for a button outside that frame, bind an application-owned
-<code>data-syn-state=&quot;loading&quot;</code> rather than expecting CSS to infer cross-frame
-request ownership.
+optional CSS bridge styles enabled Syntyr buttons <strong>inside</strong> a busy frame.
+Turbo's submitting form can have <code>aria-busy=&quot;true&quot;</code>, which also styles its
+submit button when the target frame is a sibling. Other unrelated controls
+require an explicit application-owned loading state.
 For the runnable example, start <code>python3 examples/hypertext_server.py</code> and
 open <code>http://127.0.0.1:8767/examples/turbo.html</code>. The server distinguishes
 <code>Turbo-Frame: customer-results</code> from native navigation, returns a matching
@@ -584,7 +721,11 @@ survival, and no-JavaScript form fallback in Chromium and Firefox
 (and in WebKit only on a compatible Playwright container). The demo servers
 also have request/response tests. Simulated browser checks confirm that
 Livewire 4's <code>data-loading</code> and LiveView's <code>phx-*loading</code> cursor selectors
-are scoped to Syntyr and do not override native disabled controls.
+are scoped to Syntyr. Busy submit buttons may show progress while disabled;
+this does not enable them. Run the dedicated CSS/focus regression with
+<code>python3 tests/server_framework_browser.py --browsers chromium,firefox,webkit</code>.
+These simulated checks do not substitute for actual framework lifecycle tests.
+The Rails and Laravel recipes also ship native test files for a host app; these have not been requalified here.
 This is <strong>not</strong> a claim that Phoenix,
 Laravel, Rails, or Go application runtime tests have run. Add framework-owned
 end-to-end tests when adopting templates.</p>
@@ -663,6 +804,35 @@ SSE morph target and return a stable ID for the target.</p>
 and adopt Datastar's documented nonce-based <strong>CSP</strong> mode when forbidding
 <code>unsafe-eval</code>. Syntyr requires neither <code>unsafe-eval</code> nor a nonce.
 Neither framework owns the other's initialization lifecycle.</p>
+<h3 id="export-from-the-component-playground">Export from the component playground</h3>
+<p>Open the <a href="playground.html">component playground</a>, select an example and choose
+<strong>Datastar Core v1.0.5</strong> as the export format. Copy the configured fragment or
+download a complete HTML document. The same canonical markup, CSS module
+selection, theme and token overrides are used for both formats. HTML remains
+the default; the adapter adds a local script reference, not automatic behavior
+conversion. The isolated preview never executes Datastar or submitted forms.</p>
+<p>For a runnable export, place the required Syntyr CSS and the MIT Core bundle
+beside the downloaded document. Obtain the pinned
+<a href="https://github.com/starfederation/datastar/releases/tag/v1.0.5">Datastar v1.0.5 release</a>,
+verify its provenance and retain its license notice. Save its Core bundle as
+<code>datastar-v1.0.5.js</code>. Serve the directory over HTTP (for example
+<code>python3 -m http.server --bind 127.0.0.1 8080</code>) rather than opening a file URL.
+No Datastar runtime is redistributed by Syntyr.</p>
+<p>In the component catalog, the full-page export format selector uses the same pinned runtime adapter and preserves the selected CSS release. Raw snippet copy remains unchanged.</p>
+<p>Choose the <strong>Datastar local customer filter</strong> example for a labeled native
+search input with a local-only signal and fixed expressions. Without scripts
+all records remain visible. When embedding repeated filters, give each a
+distinct lowercase instance identifier to namespace its signal and input ID.
+Additional recipes include a native disclosure with optional state feedback, a preference checkbox and a radio-group dashboard view selector. All use fixed expressions and distinct local signal names. Native controls remain operable without the runtime; both dashboard views are readable without JavaScript. The radio group is not an ARIA tab widget. Do not assemble expressions from user input. The examples have no network
+requests; the separate SSE search example above demonstrates a real backend.</p>
+<p>For server requests, allowlist expected public signals and bound their sizes;
+never trust signal state as authorization. Use read-only GET for retrieval and
+CSRF-protected non-GET requests for mutations, enforce session and resource
+authorization server-side, and keep tokens and secrets out of signals.
+Use bounded SSE connections, cancel work on disconnect, and escape HTML
+before serialization. Keep the theme root and focused input outside the
+patch target. Review runtime CSP requirements before deployment; the
+playground does not relax its preview CSP.</p>
 <h2 id="unpoly">Unpoly</h2>
 <p><a href="https://github.com/dporkka/syntyr-css/blob/main/examples/unpoly.html">Runnable Unpoly 3.15.0 demo</a>
 shares the <a href="https://github.com/dporkka/syntyr-css/blob/main/examples/hypertext_server.py">local HTTP server</a>
@@ -704,6 +874,22 @@ outside any fragment Unpoly replaces; do not interpret <code>.up-loading</code> 
 reason to suppress keyboard interaction or hide results. Syntyr does not
 include Unpoly or override its default CSS.</p>
 <h2 id="react-nextjs">React / Next.js</h2>
+<h3 id="copy-owned-tsx-source-experimental">Copy-owned TSX source (experimental)</h3>
+<p><a href="../packages/react/src/index.tsx">Download primitives.tsx</a> and retain the
+<a href="../LICENSE">MIT license</a>, or install the same source plus its CSS and
+license into an existing React TypeScript project using the optional registry:</p>
+<pre tabindex="0"><code class="language-sh">npx shadcn@latest add https://syntyr-css.pages.dev/registry/r/react-primitives.json
+</code></pre>
+<p>This source-candidate registry item is available after deployment of the
+corresponding site build. It contains SyntyrRoot, Button, Card, Badge, Input,
+Select and Textarea. The registry copies source to
+<code>syntyr/react/primitives.tsx</code> and CSS to <code>syntyr/css/syntyr.core.css</code>.
+Import the CSS once at the application's root; import the components from the
+copied TSX file. An existing React 18.3 or 19 project with TypeScript is
+required. No Syntyr React package installation or client directive is required
+for these presentational components. The universal local Python installer
+intentionally rejects React items; use the source download or the shadcn CLI.
+The core HTML/CSS workflow is unchanged.</p>
 <pre tabindex="0"><code class="language-jsx">import &quot;./syntyr.core.css&quot;;
 
 export function StatusCard({ status }) {
@@ -785,8 +971,11 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-4-migration-separate-from-syntyr">HTMX 4 migration (separate from Syntyr)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#composable-server-html-components-go-standard-library">Composable server HTML components (Go standard library)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#additional-copy-owned-server-component-adapters">Additional copy-owned server component adapters</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#downloadable-go-source-bundles-candidate">Downloadable Go source bundles (candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-and-datastar-fragments-built-from-the-same-components">HTMX and Datastar fragments built from the same components</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#server-driven-html-optional-request-state-bridge">Server-driven HTML: optional request-state bridge</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#go-rubyrails-and-phplaravel-copyable-application-recipes">Go, Ruby/Rails, and PHP/Laravel: copyable application recipes</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#native-ssr-registry-source-recipes-unreleased-alpha5">Native SSR registry source recipes (unreleased alpha.5)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#phoenix-liveview-heex">Phoenix LiveView (HEEx)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#laravel-livewire-blade">Laravel Livewire (Blade)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#rails-hotwire-turbo-frames">Rails Hotwire / Turbo Frames</a>
@@ -795,8 +984,10 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-2" href="#lit-web-components">Lit / Web Components</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#alpinejs">Alpine.js</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#datastar-signals-htmlsse-morphing">Datastar (signals + HTML/SSE morphing)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#export-from-the-component-playground">Export from the component playground</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#unpoly">Unpoly</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#react-nextjs">React / Next.js</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#copy-owned-tsx-source-experimental">Copy-owned TSX source (experimental)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#vue-nuxt-and-svelte-sveltekit">Vue / Nuxt and Svelte / SvelteKit</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#runnable-sveltekit-3-form-action-and-nested-layout-reference">Runnable SvelteKit 3 form-action and nested-layout reference</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#astro-hugo-zola-django-rails-gotempl-and-rust-templates">Astro, Hugo, Zola, Django, Rails, Go/templ and Rust templates</a>
@@ -818,8 +1009,11 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-4-migration-separate-from-syntyr">HTMX 4 migration (separate from Syntyr)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#composable-server-html-components-go-standard-library">Composable server HTML components (Go standard library)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#additional-copy-owned-server-component-adapters">Additional copy-owned server component adapters</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#downloadable-go-source-bundles-candidate">Downloadable Go source bundles (candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-and-datastar-fragments-built-from-the-same-components">HTMX and Datastar fragments built from the same components</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#server-driven-html-optional-request-state-bridge">Server-driven HTML: optional request-state bridge</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#go-rubyrails-and-phplaravel-copyable-application-recipes">Go, Ruby/Rails, and PHP/Laravel: copyable application recipes</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#native-ssr-registry-source-recipes-unreleased-alpha5">Native SSR registry source recipes (unreleased alpha.5)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#phoenix-liveview-heex">Phoenix LiveView (HEEx)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#laravel-livewire-blade">Laravel Livewire (Blade)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#rails-hotwire-turbo-frames">Rails Hotwire / Turbo Frames</a>
@@ -828,8 +1022,10 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-2" href="#lit-web-components">Lit / Web Components</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#alpinejs">Alpine.js</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#datastar-signals-htmlsse-morphing">Datastar (signals + HTML/SSE morphing)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#export-from-the-component-playground">Export from the component playground</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#unpoly">Unpoly</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#react-nextjs">React / Next.js</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#copy-owned-tsx-source-experimental">Copy-owned TSX source (experimental)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#vue-nuxt-and-svelte-sveltekit">Vue / Nuxt and Svelte / SvelteKit</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#runnable-sveltekit-3-form-action-and-nested-layout-reference">Runnable SvelteKit 3 form-action and nested-layout reference</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#astro-hugo-zola-django-rails-gotempl-and-rust-templates">Astro, Hugo, Zola, Django, Rails, Go/templ and Rust templates</a>

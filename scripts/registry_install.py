@@ -12,9 +12,9 @@ from pathlib import Path
 import re
 
 if __package__:
-    from .build_shadcn_registry import ROOT, OUTPUT, DEFAULT_REGISTRY_URL
+    from .build_shadcn_registry import ROOT, OUTPUT, DEFAULT_REGISTRY_URL, SSR_HOSTS, SSR_RECIPES, ssr_targets
 else:
-    from build_shadcn_registry import ROOT, OUTPUT, DEFAULT_REGISTRY_URL
+    from build_shadcn_registry import ROOT, OUTPUT, DEFAULT_REGISTRY_URL, SSR_HOSTS, SSR_RECIPES, ssr_targets
 
 
 class RegistryError(ValueError):
@@ -28,7 +28,8 @@ def _safe_destination(project: Path, target: str) -> Path:
     parts = Path(relative).parts
     if not parts or any(part in {".", ".."} for part in parts):
         raise RegistryError("Invalid registry target")
-    if not re.fullmatch(r"syntyr/(css|blocks)/[a-z0-9_.-]+|syntyr/assets/gallery-[a-z0-9-]+\.svg|syntyr/LICENSE", relative):
+    native = any(target in ssr_targets(name) for name in SSR_RECIPES)
+    if not native and not re.fullmatch(r"syntyr/(css|blocks)/[a-z0-9_.-]+|syntyr/assets/gallery-[a-z0-9-]+\.svg|syntyr/LICENSE", relative):
         raise RegistryError("Unknown registry destination: " + relative)
     if project.is_symlink():
         raise RegistryError("Project directory must not be a symlink")
@@ -45,10 +46,12 @@ def _safe_destination(project: Path, target: str) -> Path:
     return destination
 
 
-def plan_install(name: str, project: Path, registry_root: Path = OUTPUT) -> dict:
+def plan_install(name: str, project: Path, registry_root: Path = OUTPUT, *, host: str = "html") -> dict:
     """Resolve explicit CSS dependencies, validate hashes and preview all writes."""
     if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
         raise RegistryError("Invalid item name")
+    if host not in {"html", *SSR_HOSTS}:
+        raise RegistryError("Unsupported local registry host")
     project = Path(project).absolute()
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     registry_root = Path(registry_root)
@@ -72,6 +75,23 @@ def plan_install(name: str, project: Path, registry_root: Path = OUTPUT) -> dict
         meta = obj.get("meta", {})
         if meta.get("syntyrVersion") != version or meta.get("runtimeJavaScript") is not False:
             raise RegistryError("Incompatible item version or runtime")
+        native_recipe = SSR_RECIPES.get(item_name)
+        if native_recipe:
+            if host != native_recipe[0] or meta.get("framework") != native_recipe[0]:
+                raise RegistryError("Native recipe requires its explicit matching host")
+            _, fmt, lifecycle, bridge, _, _ = native_recipe
+            if (meta.get("source") != "MIT source candidate" or
+                    meta.get("qualification") != "source-recipe" or
+                    meta.get("templateFormat") != fmt or meta.get("lifecycle") != lifecycle or
+                    meta.get("requiresExistingHost") is not True):
+                raise RegistryError("Invalid native recipe metadata")
+            expected_deps = [DEFAULT_REGISTRY_URL + "/core.json"]
+            if bridge:
+                expected_deps.append(DEFAULT_REGISTRY_URL + "/server.json")
+            if obj.get("registryDependencies") != expected_deps:
+                raise RegistryError("Unexpected native recipe dependencies")
+        elif meta.get("requiresExistingHost"):
+            raise RegistryError("Unknown native recipe")
         if obj.get("dependencies") != []:
             raise RegistryError("Runtime dependencies are not supported")
         for dep in obj.get("registryDependencies", []):
@@ -92,8 +112,19 @@ def plan_install(name: str, project: Path, registry_root: Path = OUTPUT) -> dict
             if not isinstance(entry, dict) or entry.get("type") != "registry:file":
                 raise RegistryError("Unexpected file entry")
             target, content = entry.get("target"), entry.get("content")
+            if isinstance(target, str) and target.startswith("~/syntyr/server/"):
+                if not native_recipe or ssr_targets(item_name).get(target) != entry.get("path"):
+                    raise RegistryError("Unrecognized native recipe target")
+            elif native_recipe and target != "~/syntyr/LICENSE":
+                raise RegistryError("Unexpected native recipe destination")
             if not isinstance(content, str):
                 raise RegistryError("Missing file content")
+            if native_recipe:
+                source = ROOT / ("LICENSE" if target == "~/syntyr/LICENSE" else ssr_targets(item_name)[target])
+                if source.is_symlink() or not source.is_file() or not source.resolve().is_relative_to(ROOT):
+                    raise RegistryError("Unsafe canonical native source")
+                if content != source.read_text(encoding="utf-8"):
+                    raise RegistryError("Native recipe differs from the canonical checkout")
             dest = _safe_destination(project, target)
             relative = dest.relative_to(project).as_posix()
             expected_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
@@ -103,6 +134,10 @@ def plan_install(name: str, project: Path, registry_root: Path = OUTPUT) -> dict
             if old is not None and old != content:
                 raise RegistryError("Conflicting registry assets: " + relative)
             collected[relative] = content
+        if native_recipe:
+            expected = set(ssr_targets(item_name)) | {"~/syntyr/LICENSE"}
+            if {entry.get("target") for entry in files} != expected or len(files) != len(expected):
+                raise RegistryError("Missing or duplicate native recipe source")
         visiting.remove(item_name)
         visited.add(item_name)
 
@@ -160,10 +195,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Plan or explicitly install a local Syntyr registry item")
     parser.add_argument("item", help="Name from registry/registry.json")
     parser.add_argument("--project", type=Path, required=True)
+    parser.add_argument("--host", choices=sorted({"html", *SSR_HOSTS}), default="html",
+                        help="Explicit host for copy-owned server recipes")
     parser.add_argument("--apply", action="store_true", help="Opt in to creating missing assets; never overwrites")
     args = parser.parse_args()
     try:
-        plan = plan_install(args.item, args.project)
+        plan = plan_install(args.item, args.project, host=args.host)
         for entry in plan["files"]:
             print(f"{entry['status']:9} {entry['path']} ({entry['bytes']} bytes, sha256:{entry['sha256'][:12]})")
         print(f"Syntyr {plan['version']} / {len(plan['files'])} files")

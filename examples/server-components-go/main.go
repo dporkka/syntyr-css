@@ -10,8 +10,10 @@ import (
 	"log"
 	"net/http"
 	"net/url"
+	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 	"unicode/utf8"
 )
 
@@ -135,9 +137,35 @@ func makePage(query, rawPage string) (pageData, int) {
 	return data, status
 }
 
+// Populated only by the generated source export; repository examples use dist.
+var embeddedCoreCSS []byte
+
+func defaultDistDir() string {
+	if len(embeddedCoreCSS) > 0 {
+		return ""
+	}
+	return "../../dist"
+}
+
+func serveCoreCSS(w http.ResponseWriter, r *http.Request, distDir string) {
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.Header().Set("Content-Type", "text/css; charset=utf-8")
+	if distDir == "" && len(embeddedCoreCSS) > 0 {
+		http.ServeContent(w, r, "syntyr.core.css", time.Time{}, bytes.NewReader(embeddedCoreCSS))
+		return
+	}
+	if distDir == "" {
+		http.NotFound(w, r)
+		return
+	}
+	http.ServeFile(w, r, filepath.Join(distDir, "syntyr.core.css"))
+}
+
 func newHandler(distDir string) http.Handler {
 	mux := http.NewServeMux()
-	mux.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir(distDir))))
+	mux.HandleFunc("/assets/syntyr.core.css", func(w http.ResponseWriter, r *http.Request) {
+		serveCoreCSS(w, r, distDir)
+	})
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)
@@ -177,7 +205,7 @@ func newHandler(distDir string) http.Handler {
 
 func main() {
 	address := flag.String("addr", "127.0.0.1:8767", "development listen address")
-	dist := flag.String("dist", "../../dist", "path to built Syntyr CSS files")
+	dist := flag.String("dist", defaultDistDir(), "path to built Syntyr CSS files")
 	flag.Parse()
 	log.Printf("Syntyr server components at http://%s/", *address)
 	log.Fatal(http.ListenAndServe(*address, newHandler(*dist)))
