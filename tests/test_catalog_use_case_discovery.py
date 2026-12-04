@@ -14,7 +14,7 @@ class CatalogUseCaseDiscoveryTests(unittest.TestCase):
     def test_all_examples_have_bounded_curated_use_cases(self):
         page = (ROOT / "docs/catalog.html").read_text(encoding="utf-8")
         cards = list(OPEN_CARD.finditer(page))
-        self.assertEqual(len(cards), 54)
+        self.assertEqual(len(cards), 59)
         for match in cards:
             tags = re.search(r'data-catalog-use-cases="([^"]+)"', match.group("attrs"))
             self.assertIsNotNone(tags)
@@ -70,7 +70,7 @@ class CatalogUseCaseDiscoveryTests(unittest.TestCase):
         for suffix in ("recipes", "geometry", "viz", "semantic"):
             module = f"syntyr.{suffix}.css"
             self.assertTrue(any(module in item["required_stylesheets"] for item in examples))
-        self.assertEqual(sum(item["required_stylesheets"] == ["syntyr.core.css"] for item in examples), 49)
+        self.assertEqual(sum(item["required_stylesheets"] == ["syntyr.core.css"] for item in examples), 54)
 
     def test_gallery_filters_are_progressive_and_composable(self):
         page = (ROOT / "docs/catalog.html").read_text(encoding="utf-8")

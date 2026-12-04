@@ -54,7 +54,7 @@ class CatalogNativeFeatureIndexTests(unittest.TestCase):
         self.assertIn("details[name]", js)
         self.assertIn("card.hidden = !match", js)
         self.assertIn('id="catalog-controls" class="catalog-controls" hidden', html)
-        self.assertEqual(html.count('<article class="catalog-card syn-panel"'), 54)
+        self.assertEqual(html.count('<article class="catalog-card syn-panel"'), 59)
 
 
 if __name__ == "__main__":
