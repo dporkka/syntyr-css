@@ -1,4 +1,4 @@
-import {normalizeGlyph,searchGlyphPresets,buildGlyphExport,loadGlyphComposition} from './glyph-editor-model.mjs';
+import {normalizeGlyph,searchGlyphPresets,buildGlyphExport,loadGlyphComposition,parseGlyphFrames,formatGlyphFrames,generateGlyphFrames} from './glyph-editor-model.mjs';
 import {copyText} from '../dist/syntyr.copy.mjs';
 
 const $=id=>document.getElementById('glyph-'+id);
@@ -24,7 +24,7 @@ async function init(){
   function showOutput(){ $('code').value=output?.[$('format').value]??''; }
   function apply(){
     try{
-      const next=normalizeGlyph({frames:$('frames').value.split(/\r?\n/),duration:Number($('duration').value),mode:$('mode').value,label:$('label').value});
+      const next=normalizeGlyph({frames:parseGlyphFrames($('frames').value),duration:Number($('duration').value),mode:$('mode').value,label:$('label').value});
       output=buildGlyphExport(next,css); current=next;
       $('seek').max=String(current.frames.length);
       $('duration').min=String(current.frames.length*500);
@@ -36,7 +36,7 @@ async function init(){
     }
   }
   function fill(s){
-    $('frames').value=s.frames.join('\n');$('duration').value=String(s.duration);
+    $('frames').value=formatGlyphFrames(s.frames);$('duration').value=String(s.duration);
     $('mode').value=s.mode??'decorative';$('label').value=s.label||'Loading…';$('label').disabled=$('mode').value!=='status';apply();
   }
   function choose(){
@@ -55,6 +55,12 @@ async function init(){
   $('search').addEventListener('input',()=>populate());$('family').addEventListener('change',()=>populate());
   $('preset').addEventListener('change',choose);$('load-preset').addEventListener('click',choose);
   $('apply').addEventListener('click',apply);
+  $('generate').addEventListener('click',()=>{
+    try{
+      const frames=generateGlyphFrames({family:$('gen-family').value,pattern:$('gen-pattern').value,columns:Number($('gen-columns').value),rows:Number($('gen-rows').value),count:Number($('gen-count').value),seed:Number($('gen-seed').value)});
+      fill({frames,duration:frames.length===8?4000:2400,mode:$('mode').value,label:$('label').value});
+    }catch(error){status(error.message)}
+  });
   $('mode').addEventListener('change',()=>{$('label').disabled=$('mode').value!=='status';apply()});
   $('status-recipe').addEventListener('change',()=>{if($('status-recipe').value){$('mode').value='status';$('label').disabled=false;$('label').value=$('status-recipe').value;apply()}});
   $('format').addEventListener('change',showOutput);
