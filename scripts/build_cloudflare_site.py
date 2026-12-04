@@ -101,7 +101,11 @@ def add_public_library_navigation(files):
     from html import escape
     paths = ("index.html", "docs/index.html", "docs/catalog.html", "docs/blocks.html",
              "docs/trust-assets.html", "examples/animation-gallery.html")
-    paths = (*paths, *(p for p in sorted(files) if p.startswith("library/") and p.endswith("/index.html")))
+    # Public documentation, tools, articles and generated details; leave
+    # consumer templates, isolated examples and localized navigation intact.
+    paths = sorted(set(paths) | {p for p in files if p.endswith(".html")
+                    and p.startswith(("docs/", "tools/", "blog/", "library/"))
+                    and re.search(rb"<main\b", files[p], re.I)})
     for path in paths:
         html = files[path].decode()
         links = []

@@ -22,7 +22,8 @@
     "syntyr.embed.css",
     "syntyr.native-recipes.css",
     "syntyr.semantic-bundle.css",
-    "syntyr.server.css"
+    "syntyr.server.css",
+    "syntyr.chat.css"
   ]);
   const THEMES = new Set(["studio", "grid", "noir", "industrial", "terminal", "corporate", "minimal", "paper", "graphite", "sage", "carbon", "midnight", "dim", "obsidian", "amethyst", "auto"]);
 

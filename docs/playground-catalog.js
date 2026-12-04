@@ -287,7 +287,7 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "title": "Code and keyboard input",
     "module": "syntyr.core.css",
     "description": "Use code for tokens, pre for blocks, and kbd for user input.",
-    "html": "\u003csection aria-label=\"Code sample\">\n  \u003cp>Press \u003ckbd>Ctrl\u003c/kbd> + \u003ckbd>K\u003c/kbd> to search.\u003c/p>\n  \u003cpre>\u003ccode>&lt;button type=\"button\"&gt;Save&lt;/button&gt;\u003c/code>\u003c/pre>\n\u003c/section>",
+    "html": "\u003csection aria-label=\"Code sample\">\n  \u003cp>Press \u003ckbd>Ctrl\u003c/kbd> + \u003ckbd>K\u003c/kbd> to search.\u003c/p>\n  \u003cpre tabindex=\"0\">\u003ccode>&lt;button type=\"button\"&gt;Save&lt;/button&gt;\u003c/code>\u003c/pre>\n\u003c/section>",
     "keywords": "code pre kbd developer shortcut snippet monospace",
     "source_files": [],
     "guidance": "See the component API reference for compatible classes and CSS modules."

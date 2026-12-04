@@ -1570,7 +1570,7 @@
       ],
       "classes": [],
       "native_feature_requirements": [],
-      "html": "<section aria-label=\"Code sample\">\n  <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search.</p>\n  <pre><code>&lt;button type=\"button\"&gt;Save&lt;/button&gt;</code></pre>\n</section>"
+      "html": "<section aria-label=\"Code sample\">\n  <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search.</p>\n  <pre tabindex=\"0\"><code>&lt;button type=\"button\"&gt;Save&lt;/button&gt;</code></pre>\n</section>"
     },
     {
       "id": "catalog-ordered-and-unordered-lists-title",
