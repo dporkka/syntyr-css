@@ -1066,3 +1066,8 @@ symbols (IDs `syn-loading-arc`, `syn-loading-refresh` and
 decorative SVG; apply the existing `syn-loader syn-loader--icon` classes
 to animate it. Copying a batch does not start all animations or imply
 that all snippets should be inserted in a single live region.
+
+
+### Glyph animation editor
+
+The [glyph editor](../examples/animation-editor.html#glyph-editor) uses the optional ASCII module for 54 literal-frame Braille, ASCII and Unicode presets, custom four- or eight-frame sequences, timeline inspection and HTML/CSS/JSX/JSON export. See [ASCII effects](ascii-effects.md) for accessibility and duration constraints.
