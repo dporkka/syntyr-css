@@ -71,9 +71,9 @@ def search_components(query: str = "", release: str = PUBLISHED) -> dict[str, An
 
 
 @server.tool(annotations=READ_ONLY, structured_output=True)
-def get_component(name: str, release: str = PUBLISHED) -> dict[str, Any]:
-    """Retrieve a verified component or explicit candidate catalog ID; native HTML remains host-owned."""
-    return checked(catalog.get_component, name, release)
+def get_component(name: str, release: str = PUBLISHED, format: str = "html") -> dict[str, Any]:
+    """Retrieve native HTML or opt-in typed static React TSX for an exact public candidate catalog ID."""
+    return checked(catalog.get_component, name, release, format)
 
 
 @server.tool(annotations=READ_ONLY, structured_output=True)
