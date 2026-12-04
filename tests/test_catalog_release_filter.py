@@ -16,7 +16,7 @@ class PublishedReleaseCatalogTests(unittest.TestCase):
 
     def test_frozen_stylesheet_contract_is_source_of_truth(self):
         self.assertEqual(self.matrix["published_release"], "0.3.0-alpha.4")
-        self.assertEqual(len(self.matrix["examples"]), 49)
+        self.assertEqual(len(self.matrix["examples"]), 64)
         self.assertIn("selector coverage", self.matrix["method"].lower())
         self.assertTrue(verify_catalog_annotations(self.matrix))
         path = ROOT / "metadata/catalog-release-compatibility.v1.json"
@@ -40,7 +40,7 @@ class PublishedReleaseCatalogTests(unittest.TestCase):
         self.assertIn('value="source-alpha5"', self.catalog)
         self.assertIn('id="catalog-release-note"', self.catalog)
         self.assertIn('id="catalog-framework-stylesheet"', self.catalog)
-        self.assertEqual(self.catalog.count('data-catalog-alpha4="'), 49)
+        self.assertEqual(self.catalog.count('data-catalog-alpha4="'), 64)
         self.assertIn("published-alpha4", self.script)
         self.assertIn("site-releases/0.3.0-alpha.4/syntyr.all.css", self.script)
         self.assertIn("/v/0.3.0-alpha.4/syntyr.all.css", self.script)

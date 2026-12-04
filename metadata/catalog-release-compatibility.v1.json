@@ -5,6 +5,137 @@
   "method": "Conservative frozen alpha.4 stylesheet and CSS class-selector coverage; not visual or behavioral certification.",
   "examples": [
     {
+      "id": "catalog-switch-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [
+        "syntyr.native-recipes.css"
+      ],
+      "missing_classes": [
+        "syn-switch-control"
+      ]
+    },
+    {
+      "id": "catalog-otp-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [
+        "syntyr.native-recipes.css"
+      ],
+      "missing_classes": [
+        "syn-otp-input"
+      ]
+    },
+    {
+      "id": "catalog-date-range-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [
+        "syntyr.native-recipes.css"
+      ],
+      "missing_classes": [
+        "syn-date-range"
+      ]
+    },
+    {
+      "id": "catalog-button-motion-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [
+        "syntyr.motion.css"
+      ],
+      "missing_classes": [
+        "syn-button--arrow",
+        "syn-button--gradient-border",
+        "syn-button--ripple",
+        "syn-button--shimmer",
+        "syn-loader",
+        "syn-loader--ring"
+      ]
+    },
+    {
+      "id": "catalog-image-bento-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-bento-card--wide",
+        "syn-bento-grid"
+      ]
+    },
+    {
+      "id": "catalog-business-cards-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-avatar"
+      ]
+    },
+    {
+      "id": "catalog-segmented-controls-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-chip",
+        "syn-filter-choices"
+      ]
+    },
+    {
+      "id": "catalog-expandable-card-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-list"
+      ]
+    },
+    {
+      "id": "catalog-expressive-surfaces-title",
+      "published_css_covered": true,
+      "missing_stylesheets": [],
+      "missing_classes": []
+    },
+    {
+      "id": "catalog-editorial-cards-title",
+      "published_css_covered": true,
+      "missing_stylesheets": [],
+      "missing_classes": []
+    },
+    {
+      "id": "catalog-selectable-cards-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-choice-card"
+      ]
+    },
+    {
+      "id": "catalog-split-actions-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-button--icon",
+        "syn-button-group"
+      ]
+    },
+    {
+      "id": "catalog-button-styles-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-button--icon",
+        "syn-button-group"
+      ]
+    },
+    {
+      "id": "catalog-card-styles-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-panel--raised"
+      ]
+    },
+    {
+      "id": "catalog-application-cards-title",
+      "published_css_covered": true,
+      "missing_stylesheets": [],
+      "missing_classes": []
+    },
+    {
       "id": "catalog-buttons-title",
       "published_css_covered": true,
       "missing_stylesheets": [],
@@ -116,9 +247,13 @@
     },
     {
       "id": "catalog-ordered-and-unordered-lists-title",
-      "published_css_covered": true,
+      "published_css_covered": false,
       "missing_stylesheets": [],
-      "missing_classes": []
+      "missing_classes": [
+        "syn-list",
+        "syn-list--accent",
+        "syn-list--compact"
+      ]
     },
     {
       "id": "catalog-definition-list-title",
@@ -199,9 +334,11 @@
     },
     {
       "id": "catalog-geometry-frame-title",
-      "published_css_covered": true,
+      "published_css_covered": false,
       "missing_stylesheets": [],
-      "missing_classes": []
+      "missing_classes": [
+        "syn-frame--accent"
+      ]
     },
     {
       "id": "catalog-viz-bars-title",

@@ -1,6 +1,6 @@
 """Build an opt-in, dependency-free shadcn universal-item registry for MIT assets.
 
-Each item is copy-owned HTML or CSS with explicit targets. This generator does
+Items are copy-owned HTML/CSS or explicitly opt-in React source with explicit targets. This generator does
 not publish a registry, install packages, use npm, or modify consumer projects.
 """
 from __future__ import annotations
@@ -18,6 +18,7 @@ BASE = "https://ui.shadcn.com/schema/"
 DEFAULT_REGISTRY_URL = "https://syntyr-css.pages.dev/registry/r"
 CSS_MODULES = {
     "core": "syntyr.core.css",
+    "server": "syntyr.server.css",
     "recipes": "syntyr.recipes.css",
     "geometry": "syntyr.geometry.css",
     "symbols": "syntyr.symbols.css",
@@ -27,6 +28,57 @@ CSS_MODULES = {
     "effects": "syntyr.effects.css",
     "utilities": "syntyr.utilities.css",
 }
+
+# Explicit first-party, MIT, copy-owned source recipes. This is not an
+# executable renderer or a claim of framework-version qualification.
+# Targets are inert holding paths; the host integrates and configures them.
+SSR_RECIPES = {
+    "livewire-form": ("livewire", "blade", "host-managed", True,
+        "Laravel Livewire form and Blade primitives", [
+            ("examples/server-rendered/livewire.blade.php", "livewire.blade.php"),
+            ("examples/server-rendered/blade/button.blade.php", "button.blade.php"),
+            ("examples/server-rendered/blade/field.blade.php", "field.blade.php"),
+        ]),
+    "liveview-form": ("liveview", "heex", "host-managed", True,
+        "Phoenix LiveView form and HEEx primitives", [
+            ("examples/server-rendered/liveview.heex", "liveview.heex"),
+            ("examples/server-rendered/liveview_components.ex", "liveview_components.ex"),
+        ]),
+    "laravel-blade-search": ("blade", "blade", "native", False,
+        "Laravel Blade project search and primitives", [
+            ("examples/laravel-blade/resources/views/syntyr/projects.blade.php", "projects.blade.php"),
+            ("examples/laravel-blade/routes/syntyr-projects.php", "syntyr-projects.php"),
+            ("examples/server-rendered/blade/button.blade.php", "button.blade.php"),
+            ("examples/server-rendered/blade/field.blade.php", "field.blade.php"),
+        ]),
+    "rails-hotwire-search": ("hotwire", "erb", "progressive", True,
+        "Rails ERB and optional Turbo project search", [
+            ("examples/rails-hotwire/app/views/syntyr_projects/index.html.erb", "projects.html.erb"),
+            ("examples/rails-hotwire/app/controllers/syntyr_projects_controller.rb", "syntyr_projects_controller.rb"),
+            ("examples/server-rendered/rails/button.html.erb", "button.html.erb"),
+        ]),
+    "go-templ-search": ("templ", "templ", "native", False,
+        "Go templ campaign search", [
+            ("examples/server-rendered/search.templ", "search.templ"),
+        ]),
+    "go-html-template-components": ("go-html-template", "gohtml", "native", False,
+        "Go standard-library reusable HTML templates", [
+            ("examples/server-components-go/templates/components.html", "components.gohtml"),
+        ]),
+    "django-search": ("django", "django", "native", False,
+        "Django project search and reusable button template", [
+            ("examples/server-rendered/django/templates/projects.html", "projects.html"),
+            ("examples/server-rendered/django/templates/button.html", "button.html"),
+            ("examples/server-rendered/django/views.py", "views.py"),
+        ]),
+}
+SSR_HOSTS = frozenset(recipe[0] for recipe in SSR_RECIPES.values())
+
+
+def ssr_targets(name: str) -> dict[str, str]:
+    """Exact allowed copy destination -> source for a known native recipe."""
+    host, _, _, _, _, files = SSR_RECIPES[name]
+    return {f"~/syntyr/server/{host}/{filename}": source for source, filename in files}
 
 
 def serialize(document: dict) -> bytes:
@@ -85,7 +137,40 @@ def generate(registry_url: str = DEFAULT_REGISTRY_URL) -> dict[str, bytes]:
             "registryDependencies": [f"{registry_url}/{module}.json" for module in modules],
             "files": block_files,
         })
+    for name, (host, fmt, lifecycle, bridge, title, files) in SSR_RECIPES.items():
+        if name in seen:
+            raise ValueError("Reserved SSR registry item name: " + name)
+        seen.add(name)
+        items.append({
+            "name": name, "type": "registry:item", "title": title,
+            "description": (f"MIT {fmt} source recipe for an existing {host} host; "
+                            "host owns rendering, validation, security and lifecycle."),
+            "dependencies": [],
+            "registryDependencies": [f"{registry_url}/core.json"] +
+                                    ([f"{registry_url}/server.json"] if bridge else []),
+            "files": [{"path": source, "type": "registry:file", "target": target}
+                      for target, source in ssr_targets(name).items()],
+        })
+    if "react-primitives" in seen:
+        raise ValueError("Reserved React registry item name")
+    items.append({
+        "name": "react-primitives", "type": "registry:item",
+        "title": "Syntyr React primitives (TSX)",
+        "description": "MIT typed source for seven presentational primitives; requires an existing React app.",
+        "dependencies": [],
+        "registryDependencies": [f"{registry_url}/core.json"],
+        "files": [{"path": "packages/react/src/index.tsx", "type": "registry:file",
+                   "target": "~/syntyr/react/primitives.tsx"}],
+    })
     for item in items:
+        is_react = item["name"] == "react-primitives"
+        recipe = SSR_RECIPES.get(item["name"])
+        native_meta = {}
+        if recipe:
+            host, fmt, lifecycle, _, _, _ = recipe
+            native_meta = {"framework": host, "templateFormat": fmt,
+                           "lifecycle": lifecycle, "qualification": "source-recipe",
+                           "requiresExistingHost": True}
         # Copy-owned MIT files must retain the license notice when installed.
         item["files"].append({"path": "LICENSE", "type": "registry:file",
                               "target": "~/syntyr/LICENSE"})
@@ -100,10 +185,14 @@ def generate(registry_url: str = DEFAULT_REGISTRY_URL) -> dict[str, bytes]:
             **item,
             "files": files,
             "meta": {"syntyrVersion": version, "source": "MIT source candidate",
-                     "runtimeJavaScript": False,
+                     "runtimeJavaScript": is_react,
+                     **native_meta,
+                     **({"framework": "react", "requiresExistingReact": True} if is_react else {}),
                      "fileDigests": {f["target"]: hashlib.sha256(f["content"].encode("utf-8")).hexdigest() for f in files}},
             "docs": ("Experimental source-candidate asset. Review exact version, "
-                     "HTML routes, keyboard behavior and integration before production use."),
+                     "HTML routes, keyboard behavior and integration before production use."
+                     + (" Requires host React 18.3 or 19 and TypeScript; import the installed core stylesheet once." if is_react else "")
+                     + (" Native recipe: host integration and runtime qualification required." if recipe else "")),
         }
         payloads[f"r/{item['name']}.json"] = serialize(payload)
     index = {"$schema": BASE + "registry.json",

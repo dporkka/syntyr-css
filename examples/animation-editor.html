@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Customize native CSS and SVG stroke animations, preview playback, and copy dependency-free HTML and CSS embeds.">
+  <title>Syntyr — CSS and SVG animation editor</title>
+  <link rel="stylesheet" href="../dist/syntyr.core.css">
+  <link rel="stylesheet" id="motion-styles" href="../dist/syntyr.motion.css">
+  <link rel="stylesheet" href="../dist/syntyr.ascii.css">
+  <link rel="stylesheet" href="animation-editor.css">
+  <script type="module" src="animation-editor.mjs"></script>
+  <script type="module" src="glyph-editor.mjs"></script>
+</head>
+<body class="syn-root syn-page" data-syn-theme="studio">
+  <div class="syn-shell">
+    <header class="syn-header">
+      <a class="syn-logo" href="../index.html">SYNTYR</a>
+      <nav class="syn-nav" aria-label="Animation navigation">
+        <a href="animation.html">Animation examples</a>
+        <a href="animation-gallery.html">Animation gallery</a>
+        <a href="animation-timeline.html">Timeline editor</a>
+        <a href="#glyph-editor">Glyph editor</a>
+        <a href="../docs/animation.html">Animation guide</a>
+      </nav>
+    </header>
+    <main class="syn-stage syn-stack">
+      <div>
+        <p class="syn-eyebrow">DESIGN TOOLS / MOTION</p>
+        <h1 class="syn-title">Animation editor</h1>
+        <p class="syn-lede">Choose CSS, SVG stroke or electronic circuit effects, build custom keyframes, and copy a self-contained embed. No runtime JavaScript is required in the exported animation.</p>
+        <p class="syn-caption">Source candidate · reduced-motion safe · one-shot by default</p>
+      </div>
+      <noscript><p>JavaScript is needed only for this editor. <a href="animation.html">Browse the CSS animation examples instead.</a></p></noscript>
+      <div id="editor" hidden class="animation-workspace">
+        <form class="syn-panel syn-stack animation-controls" id="settings">
+          <h2 class="syn-heading">Animation settings</h2>
+          <label>Find animations<input id="preset-search" type="search" placeholder="Fade, page, PCB, scroll shadow…" aria-controls="preset-options"></label>
+          <p id="preset-results" class="syn-caption" role="status"></p>
+          <label>Preset<select id="preset-options" name="preset" class="syn-select"></select></label>
+          <div class="animation-fields">
+            <label>Duration (ms)<input name="duration" type="number" min="50" max="10000" step="50" value="800"></label>
+            <label>Delay (ms)<input name="delay" type="number" min="0" max="5000" step="50" value="0"></label>
+            <label>Easing<select name="easing"><option>ease-out</option><option>ease</option><option>ease-in</option><option>ease-in-out</option><option>linear</option><option value="cubic-bezier(.22, 1, .36, 1)">Syntyr ease-out</option></select></label>
+            <label>Direction<select name="direction"><option>normal</option><option>reverse</option><option>alternate</option><option>alternate-reverse</option></select></label>
+            <label>Trigger<select name="trigger"><option value="load">On load</option><option value="hover">Hover / keyboard focus</option><option value="click">Click / checkbox toggle</option><option value="scroll">Scroll-linked viewport entry</option></select></label>
+            <label>Repeat<select name="iterations"><option value="1">Once</option><option value="2">Twice</option><option value="3">3 times</option><option value="5">5 times</option><option value="infinite">Infinite</option></select></label>
+          </div>
+          <details id="custom-easing">
+            <summary>Custom easing curve</summary>
+            <div class="animation-fields">
+              <label>X1<input id="ease-x1" type="number" min="0" max="1" step=".01" value=".22"></label>
+              <label>Y1<input id="ease-y1" type="number" min="-2" max="2" step=".01" value="1"></label>
+              <label>X2<input id="ease-x2" type="number" min="0" max="1" step=".01" value=".36"></label>
+              <label>Y2<input id="ease-y2" type="number" min="-2" max="2" step=".01" value="1"></label>
+            </div>
+            <svg id="ease-graph" viewBox="-8 -8 116 116" width="180" height="180" role="img" aria-label="Easing curve preview">
+              <path d="M0 0 H100 V100 H0 Z M0 100 L100 0" fill="none" stroke="currentColor" opacity=".25"/>
+              <path id="ease-curve" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <button id="apply-easing" type="button" class="syn-button">Apply curve</button>
+            <p id="easing-status" role="status" class="syn-caption"></p>
+          </details>
+          <fieldset id="css-options" class="animation-fields">
+            <legend>CSS geometry (where applicable)</legend>
+            <label>Distance (px)<input name="distance" type="number" min="0" max="100" value="16"></label>
+            <label>Initial scale<input name="scale" type="number" min=".1" max="2" step=".05" value=".85"></label>
+            <label>Rotation (deg)<input name="rotation" type="number" min="-720" max="720" step="15" value="360"></label>
+          </fieldset>
+          <fieldset id="stroke-options" hidden class="animation-fields">
+            <legend>SVG stroke and circuit geometry</legend>
+            <label class="animation-wide">Trace layout<select id="layout"><option value="">Choose a layout…</option><option value="chip">Chip traces</option><option value="network-fanout">Connected fan-out</option><option value="network-tree">Connected tree</option><option value="network-dual-source">Dual-source network</option><option value="pcb">PCB routing</option><option value="ring-bus">Ring bus</option><option value="fanout">Signal fan-out</option><option value="serpentine">Serpentine routing</option><option value="bus">Parallel bus</option><option value="branch">Branching circuit</option><option value="mesh">Network mesh</option><option value="grid-square">Square grid</option><option value="grid-columns">Column grid</option><option value="grid-crosshatch">Crosshatch grid</option><option value="grid-asymmetric">Asymmetric grid</option><option value="grid-broken">Broken segments</option><option value="grid-offset">Offset junctions</option><option value="grid-maze">Maze traces</option><option value="grid-diagonal">Diagonal lattice</option><option value="grid-isometric">Isometric lattice</option><option value="grid-hex">Hexagonal network</option><option value="grid-dots">Dot matrix</option><option value="grid-voronoi">Voronoi cells</option><option value="grid-triangular">Triangular mesh</option><option value="grid-contour">Topographic contours</option><option value="grid-organic">Organic weave</option></select></label>
+            <button class="syn-button animation-wide" id="grid-style" type="button" hidden>Apply minimalist grid defaults</button>
+            <label>Stagger (ms)<input name="stagger" type="number" min="0" max="2000" step="25" value="0"></label>
+            <label>Presentation<select name="presentation"><option value="inline">160px inline SVG</option><option value="responsive">Responsive SVG</option><option value="hero">Hero background</option><option value="card">Card background</option></select></label>
+            <label>Background color<input name="backgroundColor" type="color" value="#f8fafc"></label>
+            <label>Background mask<select name="mask"><option value="none">None</option><option value="edge-fade">Edge fade</option><option value="clear-center">Clear center</option><option value="fade-left">Fade left</option><option value="fade-right">Fade right</option><option value="fade-top">Fade top</option><option value="fade-bottom">Fade bottom</option></select></label>
+            <label>Mask strength<input name="maskStrength" type="number" min="0" max="100" value="60"></label>
+            <label>Propagation<select name="propagation"><option value="stagger">Staggered</option><option value="network">Connected network</option></select></label>
+            <label class="animation-wide">Network source path numbers<input name="networkSources" value="1" maxlength="64" placeholder="1,2"></label>
+            <p class="syn-caption animation-wide">Network mode: forward-flow preset, on-load, directed polylines sharing explicit endpoints. Duration is milliseconds per 100 SVG units. Enter comma-separated 1-based path numbers to start multiple signals simultaneously.</p>
+            <div class="animation-wide animation-fields" id="network-generator">
+              <label>Tree depth<select id="network-depth"><option value="1">1 level</option><option value="2" selected>2 levels</option><option value="3">3 levels</option></select></label>
+              <label>Network seed<input id="network-seed" type="number" min="0" max="2147483647" value="1"></label>
+              <button type="button" id="generate-network" class="syn-button animation-wide">Generate connected tree</button>
+              <p id="network-status" role="status" class="syn-caption animation-wide"></p>
+            </div>
+            <label>Track opacity<input name="trackOpacity" type="number" min="0" max="1" step=".05" value="1"></label>
+            <label>Track color<input name="trackColor" type="color" value="#64748b"></label>
+            <label class="animation-wide">SVG viewBox<input name="viewBox" value="0 0 100 100"></label>
+            <label>Stroke color<input name="color" type="color" value="#2563eb"></label>
+            <label>Stroke width<input name="strokeWidth" type="number" min=".5" max="20" step=".5" value="4"></label>
+            <label class="animation-wide">SVG path data (one path per line)<textarea name="path" rows="5" maxlength="16000" spellcheck="false">M 12 50 L 38 76 L 88 24</textarea></label>
+            <label class="animation-wide">Import SVG path geometry<input type="file" id="svg-import" accept=".svg,image/svg+xml"></label>
+            <p class="syn-caption animation-wide">Up to 16 paths; import plain paths and groups without transforms or active markup. Colors are set here; imported styling is discarded.</p>
+            <details class="animation-wide" id="visual-path-editor">
+              <summary>Visual polyline editor</summary>
+              <p class="syn-caption">Load simple absolute M/L/H/V paths, or start a new drawing. Select or drag a node; click empty space to append points. Use coordinate controls for keyboard editing. Curved paths remain unchanged unless you explicitly replace them.</p>
+              <div class="syn-cluster">
+                <button id="load-polylines" type="button" class="syn-button">Load current paths</button>
+                <button id="new-polyline" type="button" class="syn-button">New path</button>
+                <button id="clear-polylines" type="button" class="syn-button">Clear drawing</button>
+              </div>
+              <svg id="path-canvas" viewBox="0 0 100 100" role="img" aria-label="Editable trace drawing"></svg>
+              <div class="animation-fields">
+                <label>Path<select id="draw-path"></select></label>
+                <label>Node<select id="draw-node"></select></label>
+                <label>Node X<input id="draw-x" type="number" min="0" max="100" value="0"></label>
+                <label>Node Y<input id="draw-y" type="number" min="0" max="100" value="0"></label>
+              </div>
+              <div class="syn-cluster">
+                <button id="add-node" type="button" class="syn-button">Add node at coordinates</button>
+                <button id="move-node" type="button" class="syn-button">Move node</button>
+                <button id="delete-node" type="button" class="syn-button">Remove node</button>
+                <button id="apply-polylines" type="button" class="syn-button">Apply drawing</button>
+              </div>
+              <p id="drawing-status" class="syn-caption" role="status"></p>
+            </details>
+            <p id="import-status" class="syn-caption animation-wide" role="status"></p>
+            <fieldset id="grid-generator" class="animation-wide animation-fields" hidden>
+              <legend>Generate a grid</legend>
+              <label>Pattern<select id="grid-pattern"><option value="irregular">Irregular segments</option><option value="staggered">Staggered turns</option><option value="orthogonal">Orthogonal</option><option value="diagonal">Diagonal</option><option value="voronoi">Voronoi</option><option value="triangular">Triangular</option><option value="contour">Contours</option><option value="organic">Organic curves</option></select></label>
+              <label>Lines per axis<input id="grid-density" type="number" min="2" max="8" value="5"></label>
+              <label>Seed<input id="grid-seed" type="number" min="0" max="4294967295" value="1"></label>
+              <label>Edge spacing<input id="grid-spacing" type="number" min="4" max="24" value="8"></label>
+              <button id="generate-grid" type="button" class="syn-button animation-wide">Generate paths</button>
+              <label>Packet length (0.01–0.25)<input name="packetLength" type="number" min=".01" max=".25" step=".01" placeholder="Preset default"></label>
+              <label>Packets per path<input name="packetCount" type="number" min="1" max="4" value="1"></label>
+              <label>Signal opacity<input name="signalOpacity" type="number" min="0" max="1" step=".05" placeholder="Preset default"></label>
+              <p class="syn-caption animation-wide">Same seed and settings produce the same paths. Use duration to change propagation speed.</p>
+              <p id="generator-status" class="syn-caption animation-wide" role="status"></p>
+            </fieldset>
+          </fieldset>
+          <fieldset id="keyframe-options" hidden class="syn-stack">
+            <legend>Custom keyframes</legend>
+            <p class="syn-caption">Set 0% and 100% endpoints and intermediate offsets. Frames are sorted by offset when exported.</p>
+            <div id="keyframes" class="syn-stack"></div>
+            <button type="button" id="add-frame" class="syn-button">Add keyframe</button>
+          </fieldset>
+        </form>
+        <div class="syn-stack animation-output">
+          <section class="syn-panel syn-stack">
+            <h2 class="syn-heading">Live preview</h2>
+            <div id="preview" class="animation-preview" role="group" aria-label="Animation preview"></div>
+            <div class="syn-cluster">
+              <button id="replay" type="button" class="syn-button syn-button--primary">Replay</button>
+              <button id="pause" type="button" class="syn-button">Pause / resume</button>
+            </div>
+            <label>First-cycle timeline <input id="seek" type="range" min="0" max="100" value="0"></label>
+            <p id="preview-status" role="status" class="syn-caption">Adjust a setting to replay.</p>
+          </section>
+          <section class="syn-panel syn-stack">
+            <h2 class="syn-heading">Copy and embed</h2>
+            <label>Export format<select id="format">
+              <option value="embed">Standalone HTML + CSS</option>
+              <option value="html">HTML only</option>
+              <option value="css">CSS only</option>
+              <option value="svg">Standalone animated SVG</option>
+              <option value="react">React JSX</option><option value="composition">Saved composition (JSON)</option>
+              <option value="syntyr">Syntyr markup (motion.css required)</option>
+            </select></label>
+            <p class="syn-caption" id="export-help">Paste the whole snippet into an HTML embed. For strict CSP, copy HTML and CSS separately into your own stylesheet.</p>
+            <label>Generated code<textarea id="code" rows="10" readonly spellcheck="false"></textarea></label>
+            <div class="syn-cluster"><button id="copy" type="button" class="syn-button syn-button--primary">Copy code</button><button id="select" type="button" class="syn-button">Select code</button></div>
+            <p id="copy-status" role="status" class="syn-caption"></p>
+            <details>
+              <summary>Restore saved composition</summary>
+              <label>Paste composition JSON<textarea id="restore-json" rows="5" maxlength="65536" spellcheck="false"></textarea></label>
+              <button id="restore-composition" type="button" class="syn-button">Restore composition</button>
+              <p id="restore-status" role="status" class="syn-caption"></p>
+            </details>
+          </section>
+          <section class="syn-panel syn-stack">
+            <h2 class="syn-heading">Layered background</h2>
+            <p class="syn-caption">Capture up to four on-load SVG animations from the current editor, each with its own timing, color and geometry.</p>
+            <button id="add-layer" type="button" class="syn-button">Add current trace as layer</button>
+            <label>Layered background color<input id="layer-background" type="color" value="#f8fafc"></label>
+            <label>Animated path budget<input id="layer-budget" type="number" min="1" max="64" value="64"></label>
+            <label>Layer mask<select id="layer-mask"><option value="none">None</option><option value="edge-fade">Edge fade</option><option value="clear-center">Clear center</option><option value="fade-left">Fade left</option><option value="fade-right">Fade right</option><option value="fade-top">Fade top</option><option value="fade-bottom">Fade bottom</option></select></label>
+            <label>Mask strength<input id="layer-mask-strength" type="number" min="0" max="100" value="60"></label>
+            <label>Composition gallery<select id="gallery-recipe"><option value="">Choose a recipe</option></select></label>
+            <p id="gallery-description" class="syn-caption"></p>
+            <button id="load-gallery" type="button" class="syn-button">Load gallery composition</button>
+            <ol id="layers" class="syn-stack"></ol>
+            <div id="layer-preview" class="animation-preview" role="group" aria-label="Layered background preview"></div>
+            <label><input id="suspend-offscreen" type="checkbox" checked> Suspend offscreen editor previews</label>
+            <button id="replay-layers" type="button" class="syn-button">Replay layers</button>
+            <button id="pause-layers" type="button" class="syn-button">Pause / resume layers</button>
+            <label>Layer export<select id="layer-format"><option value="embed">Standalone HTML + CSS</option><option value="html">HTML</option><option value="css">CSS</option><option value="react">React JSX</option><option value="composition">Layer composition JSON</option></select></label>
+            <label>Layered code<textarea id="layer-code" readonly rows="5" spellcheck="false"></textarea></label>
+            <button id="copy-layers" type="button" class="syn-button">Copy layered code</button>
+            <details>
+              <summary>Restore layered composition</summary>
+              <label>Paste layer JSON<textarea id="restore-layers-json" rows="5" maxlength="262144" spellcheck="false"></textarea></label>
+              <button id="restore-layers" type="button" class="syn-button">Restore layers</button>
+            </details>
+            <p id="layer-status" role="status" class="syn-caption"></p>
+          </section>
+        </div>
+      </div>
+      <p id="editor-error" role="status"></p>
+      <section class="syn-panel syn-stack" id="glyph-editor" aria-labelledby="glyph-editor-title">
+        <h2 class="syn-heading" id="glyph-editor-title">Glyph animation editor</h2>
+        <p>Choose or edit literal Braille, ASCII and Unicode frames. Export the existing CSS-only glyph primitive, or add a separate real status label for an application loading state.</p>
+        <p><a href="ascii.html#glyph-animations">Browse the script-free glyph gallery</a></p>
+        <div id="glyph-controls" hidden class="syn-stack">
+          <div class="animation-fields">
+            <label>Find glyphs<input id="glyph-search" type="search" placeholder="Orbit, wave, packet…" aria-controls="glyph-preset"></label>
+            <label>Family<select id="glyph-family"><option value="all">All families</option><option value="braille">Braille</option><option value="ascii">ASCII</option><option value="unicode">Unicode</option></select></label>
+            <label class="animation-wide">Preset<select id="glyph-preset"></select></label>
+            <button type="button" class="syn-button animation-wide" id="glyph-load-preset">Load selected preset</button>
+            <label class="animation-wide">Frames (four or eight, one per line)<textarea id="glyph-frames" rows="8" maxlength="160" spellcheck="false"></textarea></label>
+            <label>Duration (ms)<input id="glyph-duration" type="number" min="2000" max="5000" step="100" value="2400"></label>
+            <label>Mode<select id="glyph-mode"><option value="decorative">Decorative</option><option value="status">Loading status</option></select></label>
+            <label class="animation-wide">Status label<input id="glyph-label" maxlength="120" value="Loading…" disabled></label>
+            <label class="animation-wide">Status recipe<select id="glyph-status-recipe"><option value="">Choose a status example</option><option>Loading results…</option><option>Searching…</option><option>Saving changes…</option><option>Uploading files…</option><option>Downloading…</option><option>Synchronizing…</option><option>Connecting…</option><option>Processing request…</option><option>Preparing report…</option><option>Building project…</option><option>Generating response…</option><option>Refreshing data…</option></select></label>
+          </div>
+          <button type="button" class="syn-button" id="glyph-apply">Apply frames</button>
+          <div class="animation-preview" id="glyph-preview" role="group" aria-label="Glyph animation preview"></div>
+          <div class="syn-cluster"><button type="button" class="syn-button" id="glyph-replay">Replay</button><button type="button" class="syn-button" id="glyph-pause">Pause / resume</button></div>
+          <label>Inspect frame<input id="glyph-seek" type="range" min="1" max="4" value="1"></label>
+          <p>Selected frame: <code id="glyph-inspect" aria-hidden="true"></code></p>
+          <label>Export format<select id="glyph-format"><option value="embed">Standalone HTML + CSS</option><option value="html">HTML (ASCII module required)</option><option value="css">CSS module</option><option value="react">React JSX (ASCII module required)</option><option value="composition">Composition JSON</option></select></label>
+          <label>Generated glyph code<textarea id="glyph-code" rows="8" readonly spellcheck="false"></textarea></label>
+          <button type="button" class="syn-button" id="glyph-copy">Copy glyph code</button>
+          <details><summary>Restore glyph composition</summary><label>Composition JSON<textarea id="glyph-restore-json" maxlength="4096" rows="5" spellcheck="false"></textarea></label><button type="button" class="syn-button" id="glyph-restore">Restore</button></details>
+        </div>
+        <p id="glyph-status" role="status" class="syn-caption">The interactive editor requires JavaScript; the exported animation does not.</p>
+      </section>
+
+
+    </main>
+  </div>
+</body>
+</html>

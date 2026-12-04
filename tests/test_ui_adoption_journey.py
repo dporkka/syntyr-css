@@ -59,8 +59,17 @@ class AdoptionJourneyTests(unittest.TestCase):
             with self.subTest(page=page):
                 nav = Navigation()
                 nav.feed((ROOT / page).read_text(encoding="utf-8"))
-                self.assertEqual(tuple(label for label, _ in nav.primary[:6]), PRIMARY_LABELS)
-                self.assertEqual(tuple(label for label, _ in nav.mobile[:6]), PRIMARY_LABELS)
+                if page == "index.html":
+                    # Homepage uses categorized native disclosures; preserve all six
+                    # adoption destinations and equal desktop/mobile route inventories.
+                    for links in (nav.primary, nav.mobile):
+                        labels = [label for label, _ in links]
+                        for label in PRIMARY_LABELS:
+                            self.assertEqual(labels.count(label), 1)
+                    self.assertEqual(set(nav.primary), set(nav.mobile))
+                else:
+                    self.assertEqual(tuple(label for label, _ in nav.primary[:6]), PRIMARY_LABELS)
+                    self.assertEqual(tuple(label for label, _ in nav.mobile[:6]), PRIMARY_LABELS)
                 for _, href in nav.primary:
                     self.assertTrue(href and not href.startswith("javascript:"))
 
@@ -84,7 +93,7 @@ class AdoptionJourneyTests(unittest.TestCase):
         catalog = (ROOT / "docs/catalog.html").read_text(encoding="utf-8")
         self.assertIn('id="catalog-release-scope"', catalog)
         self.assertIn('href="index.html#install"', catalog)
-        self.assertEqual(catalog.count('class="catalog-release-label"'), 49)
+        self.assertEqual(catalog.count('class="catalog-release-label"'), 64)
         self.assertIn("Unreleased alpha.5", catalog)
 
     def test_blocks_gallery_and_generator_share_unreleased_label(self):
