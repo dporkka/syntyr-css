@@ -84,7 +84,12 @@ func nativeDiscovery(command, release, name string) (map[string]any, error) {
 			if err != nil {
 				return nil, err
 			}
-			raw = index.Manuals[fold.query(name)]
+			key := fold.query(name)
+			// Canonical catalog IDs require the raw, exact catalog- prefix.
+			// Casefold and strip apply only to curated component names.
+			if !strings.HasPrefix(key, "catalog-") {
+				raw = index.Manuals[key]
+			}
 		}
 	case "show", "deps":
 		raw = index.Examples[name]
