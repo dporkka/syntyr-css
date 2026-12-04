@@ -27,6 +27,34 @@ const server=http.createServer((req,res)=>{
       const page=await context.newPage();
       const errors=[]; page.on('pageerror',e=>errors.push(e.message));
       await page.goto(fixture);
+      // Calendar and dual range preserve named native form values.
+      await page.evaluate(async()=>{
+        const {enhanceCalendar,enhanceDualRange,enhanceRating}=await import('/integrations/headless/controls.mjs');
+        const form=document.createElement('form');form.id='advanced-fixture';
+        form.innerHTML='<label for="sample-date">Date</label><input id="sample-date" type="date" name="date" min="2026-02-03" max="2026-03-10" value="2026-02-04"><fieldset id="sample-range"><legend>Budget</legend><label>Minimum<input type="range" name="low" min="0" max="100" step="5" value="20"></label><label>Maximum<input type="range" name="high" min="0" max="100" step="5" value="80"></label></fieldset><fieldset id="sample-rating"><legend>Rating</legend><label><input type="radio" name="rating" value="1" required>1</label><label><input type="radio" name="rating" value="2" required checked>2</label><label><input type="radio" name="rating" value="3" required>3</label></fieldset><button type="reset">Reset advanced</button>';
+        document.querySelector('main').append(form);
+        window.advanced=[enhanceCalendar(form.querySelector('input[type=date]')),enhanceDualRange(form.querySelector('#sample-range')),enhanceRating(form.querySelector('#sample-rating'))];
+      });
+      const advanced=page.locator('#advanced-fixture');
+      const day=advanced.getByRole('button',{name:'2026-02-05',exact:true});
+      assert.ok(await advanced.getByRole('button',{name:'2026-02-01',exact:true}).isDisabled());
+      await day.click();assert.equal(await advanced.locator('input[type=date]').inputValue(),'2026-02-05');
+      await advanced.getByRole('button',{name:'Next month',exact:true}).click();
+      assert.ok(await advanced.getByRole('button',{name:'2026-03-11',exact:true}).isDisabled());
+      await advanced.getByRole('button',{name:'2026-03-10',exact:true}).click();
+      const min=advanced.getByRole('slider',{name:'Minimum'}),max=advanced.getByRole('slider',{name:'Maximum'});
+      await min.focus();await min.press('End');assert.equal(await min.inputValue(),'80');assert.equal(await max.inputValue(),'80');
+      await max.press('Home');assert.equal(await max.inputValue(),'80');
+      await advanced.getByRole('radio',{name:'3',exact:true}).check();
+      assert.deepEqual(await advanced.evaluate(el=>[...new FormData(el)]),[['date','2026-03-10'],['low','80'],['high','80'],['rating','3']]);
+      assert.equal(await advanced.locator('#sample-rating output').textContent(),'3 / 3');
+      await advanced.getByRole('button',{name:'Reset advanced'}).click();
+      await page.waitForFunction(()=>document.querySelector('#sample-rating output').textContent==='2 / 3');
+      assert.deepEqual(await advanced.evaluate(el=>[...new FormData(el)]),[['date','2026-02-04'],['low','20'],['high','80'],['rating','2']]);
+      await page.evaluate(()=>window.advanced.forEach(x=>x.destroy()));
+      assert.equal(await advanced.locator('output').count(),0);
+      assert.equal(await advanced.getByRole('button',{name:'Next month',exact:true}).count(),0);
+      await page.evaluate(()=>document.querySelector('#advanced-fixture').remove());
       // Reusable controllers must mount explicitly and restore their original DOM on destroy.
       await page.evaluate(async()=>{
         const {enhanceCommandPalette,enhanceResizableWorkspace}=await import('/integrations/headless/controls.mjs');
@@ -87,6 +115,68 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('#tree-fixture [hidden]').count(),0);
       assert.equal(await page.locator('#tree-fixture [tabindex]').count(),0);
       await page.evaluate(()=>document.querySelector('#tree-fixture').remove());
+      // Host-supplied async options: abort, stale-response rejection, validation and fallback.
+      await page.evaluate(async()=>{
+        const {enhanceCombobox}=await import('/integrations/headless/controls.mjs');
+        const form=document.createElement('form');form.id='async-form';
+        form.innerHTML='<label for="async-choice">Remote city</label><select id="async-choice" name="city" required><option value="">Choose</option><option value="rome">Rome</option></select><button type="submit">Save remote</button><button type="reset">Reset remote</button>';
+        document.querySelector('main').append(form);
+        form.addEventListener('submit',e=>{e.preventDefault();form.dataset.submitted=JSON.stringify([...new FormData(form)]);});
+        window.searchCalls=[];
+        window.asyncChoice=enhanceCombobox(form.querySelector('select'),{search:(query,{signal})=>new Promise((resolve,reject)=>window.searchCalls.push({query,signal,resolve,reject})),minChars:1,debounceMs:0});
+      });
+      const remote=page.getByRole('combobox',{name:'Remote city'});
+      await remote.fill('a');
+      await page.waitForFunction(()=>window.searchCalls.length===1,{},{timeout:1500});
+      await remote.fill('ab');
+      await page.waitForFunction(()=>window.searchCalls.length===2);
+      assert.ok(await page.evaluate(()=>window.searchCalls[0].signal.aborted));
+      await page.evaluate(()=>window.searchCalls[1].resolve([{value:'ab',label:'Abu Dhabi'}]));
+      await page.getByRole('option',{name:'Abu Dhabi'}).waitFor();
+      await page.evaluate(()=>window.searchCalls[0].resolve([{value:'old',label:'Old result'}]));
+      assert.equal(await page.getByRole('option',{name:'Old result'}).count(),0);
+      await remote.press('ArrowDown');await remote.press('Enter');
+      assert.equal(await page.locator('#async-choice').inputValue(),'ab');
+      await page.getByRole('button',{name:'Save remote'}).click();
+      assert.equal(await page.locator('#async-form').getAttribute('data-submitted'),'[["city","ab"]]');
+      await page.evaluate(()=>delete document.querySelector('#async-form').dataset.submitted);
+      await remote.fill('missing');
+      await page.waitForFunction(()=>window.searchCalls.length===3);
+      await page.getByRole('button',{name:'Save remote'}).click();
+      assert.equal(await page.locator('#async-form').getAttribute('data-submitted'),null);
+      await remote.press('Escape');
+      assert.ok(await page.evaluate(()=>window.searchCalls[2].signal.aborted));
+      assert.equal(await remote.inputValue(),'Abu Dhabi');
+      await remote.fill('bad');
+      await page.waitForFunction(()=>window.searchCalls.length===4);
+      await page.evaluate(()=>window.searchCalls[3].reject(new Error('sensitive transport detail')));
+      await page.getByText('Search unavailable. Try again.',{exact:true}).waitFor();
+      assert.equal(await page.getByText('sensitive transport detail').count(),0);
+      await remote.fill('duplicate');
+      await page.waitForFunction(()=>window.searchCalls.length===5);
+      await page.evaluate(()=>window.searchCalls[4].resolve([{value:'dup',label:'One'},{value:'dup',label:'Two'}]));
+      await page.getByText('Search unavailable. Try again.',{exact:true}).waitFor();
+      await remote.fill('reset');
+      await page.waitForFunction(()=>window.searchCalls.length===6);
+      await page.getByRole('button',{name:'Reset remote'}).click();
+      await page.waitForFunction(()=>document.querySelector('#async-form input[role=combobox]').value==='Choose');
+      assert.ok(await page.evaluate(()=>window.searchCalls[5].signal.aborted));
+      assert.equal(await page.locator('#async-choice option[value=ab]').count(),0);
+      await page.evaluate(()=>window.searchCalls[5].resolve([{value:'reset',label:'Stale reset'}]));
+      assert.equal(await page.getByRole('option',{name:'Stale reset'}).count(),0);
+      await remote.fill('ab');
+      await page.waitForFunction(()=>window.searchCalls.length===7);
+      await page.evaluate(()=>window.searchCalls[6].resolve([{value:'ab',label:'Abu Dhabi'}]));
+      await page.getByRole('option',{name:'Abu Dhabi'}).waitFor();
+      await remote.press('ArrowDown');await remote.press('Enter');
+      await remote.fill('late');
+      await page.waitForFunction(()=>window.searchCalls.length===8);
+      await page.evaluate(()=>window.asyncChoice.destroy());
+      await page.evaluate(()=>window.searchCalls[7].resolve([{value:'late',label:'Late result'}]));
+      assert.ok(await page.locator('#async-choice').isVisible());
+      assert.equal(await page.locator('#async-choice').inputValue(),'ab');
+      assert.ok(await page.evaluate(()=>window.searchCalls[7].signal.aborted));
+      await page.evaluate(()=>document.querySelector('#async-form').remove());
       // Free-form tags preserve the native named text control and block duplicates.
       await page.evaluate(async()=>{
         const {enhanceTagInput}=await import('/integrations/headless/controls.mjs');
@@ -191,6 +281,33 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('.syn-toast').count(),2);
       await page.getByRole('button',{name:'Dismiss Example notification'}).first().click();
       assert.equal(await page.locator('.syn-toast').count(),1);
+      await page.clock.install();
+      await page.evaluate(async()=>{
+        const {createToastRegion}=await import('/integrations/headless/controls.mjs');
+        const group=document.createElement('div');group.id='timing-toasts';
+        document.querySelector('main').append(group);
+        document.querySelector('#notify').focus();
+        window.timingRegion=createToastRegion(group);
+        window.timingRegion.notify('Timed',{duration:5000});
+        window.timingRegion.notify('Persistent error',{tone:'error',duration:5000});
+      });
+      const timed=page.getByRole('button',{name:'Dismiss Timed'});
+      await timed.focus();
+      await page.clock.runFor(6000);
+      assert.ok(await timed.isVisible());
+      await page.getByRole('button',{name:'Notify'}).focus();
+      // Isolate focus-pause behavior from pointer hover after scrolling.
+      await page.mouse.move(0,0);
+      assert.equal(await timed.evaluate(el=>el.closest('.syn-toast').matches(':hover')),false);
+      await page.clock.runFor(5001);
+      assert.equal(await timed.count(),0);
+      const errorToast=page.getByRole('button',{name:'Dismiss Persistent error'});
+      assert.ok(await errorToast.isVisible());
+      await errorToast.focus();await errorToast.press('Enter');
+      assert.ok(await page.getByRole('button',{name:'Notify'}).evaluate(el=>el===document.activeElement));
+      await page.evaluate(()=>{window.timingRegion.notify('Repeat');window.timingRegion.notify('Repeat');});
+      assert.equal(await page.locator('#timing-toasts [role=status]').textContent(),'Repeat (4)');
+      await page.evaluate(()=>{window.timingRegion.destroy();document.querySelector('#timing-toasts').remove();});
       await page.getByRole('button',{name:'Reset'}).click();
       await page.waitForFunction(()=>document.querySelector('input[role=combobox]').value==='London');
       await page.evaluate(async()=>{
@@ -217,13 +334,18 @@ const server=http.createServer((req,res)=>{
       assert.ok(await fallback.locator('#categories').isVisible());
       assert.equal(await fallback.locator('#project-tags').inputValue(),'design, review');
       assert.equal(await fallback.locator('#project-tags').getAttribute('name'),'tags');
+      assert.equal(await fallback.locator('#sample-calendar').inputValue(),'2026-12-04');
+      assert.equal(await fallback.locator('#budget-low').inputValue(),'20');
+      assert.equal(await fallback.locator('#budget-high').inputValue(),'80');
+      assert.equal(await fallback.locator('#review-rating input:checked').inputValue(),'3');
+      assert.equal(await fallback.locator('.syn-calendar').count(),0);
       assert.equal(await fallback.locator('#resource-tree').getAttribute('role'),null);
       assert.ok(await fallback.getByText('Digital screens',{exact:true}).isVisible());
       assert.ok(await fallback.locator('#overview-panel').isVisible());
       assert.ok(await fallback.locator('#details-panel').isVisible());
       assert.equal(await fallback.locator('#password').getAttribute('type'),'password');
       await native.close();
-      console.log('PASS',name,'selection, tags, tabs, RTL, tooltip, password, number, toast, no-JS fallback');
+      console.log('PASS',name,'async abort/race/error, required selection, free tags, tabs, RTL, tooltip, password, number, toast clock/focus, no-JS fallback');
     }finally{await browser.close();}
   }
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

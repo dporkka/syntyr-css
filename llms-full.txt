@@ -4111,7 +4111,14 @@ POST rejection (403) on a synthetic route. Hex audit reported no retired
 or advisory packages in its locked inventory. The local browser and
 runtime are optional and host-owned.
 
-Rails native runtime qualification remains outstanding.
+The optional [Rails / Hotwire native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/rails)
+uses Ruby 3.4.13, Rails 8.1.4.1 and turbo-rails 2.0.23 (Turbo 8.0.23).
+Five native tests (23 assertions) exercise the canonical ERB search and
+button, escaping, bounded parameters, GET-only routing and tokenless CSRF
+rejection. Chromium, Firefox and WebKit verify actual Turbo frame requests
+and keyboard focus retention, as well as native navigation without JavaScript.
+The host owns Turbo, and the fixture adds no Syntyr core runtime. Its locked
+public gems are included in the optional dependency advisory inventory.
 Static source and registry tests, simulated CSS states, and native framework
 tests are distinct evidence. Run actual host-specific compilation, rendering,
 hostile-input, lifecycle, authorization, CSRF and accessibility tests before
@@ -5122,7 +5129,7 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 | [React Aria sortable inventory grid](#react-aria-sortable-inventory-grid) | Need real keyboard grid interactions and client-side sortable columns. | React Aria Table for focus and ARIA; application sorts data | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [Radix noncritical notification](#radix-noncritical-notification) | Show transient noncritical feedback with a tested dismissal lifecycle. | Radix Toast; host owns notification semantics and timing | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [Native application controls](#native-application-controls) | Settings, code entry, multiple selection and scheduling without scripted widgets. | Browser owns native input state; host owns persistence, validation and verification. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py) |
-| [Optional local application controllers](#optional-local-application-controllers) | Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags. Static tree selection. | Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs) |
+| [Optional local application controllers](#optional-local-application-controllers) | Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags. Static tree selection. Calendar, ordered ranges and radio ratings. | Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs) |
 | [Optional native command navigation](#optional-native-command-navigation) | Filter a fixed navigation list in a modal dialog. | Browser owns native dialog and links; copy-owned script handles search and keyboard focus. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/command_launcher_browser.cjs) |
 | [Optional resizable workspace](#optional-resizable-workspace) | Resize two visible workspace panes with keyboard or pointer. | Explicit optional controller; host owns layout preferences. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/resizable_workspace_browser.js) |
 
@@ -5225,7 +5232,7 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 - **Source:** [examples/application-controls.html](../examples/application-controls.html); [guide](headless-interactions.md).
 - **CSS:** `dist/syntyr.core.css + integrations/headless/interactions.css`.
 - **Keyboard:** Combobox arrows, Enter and Escape; tabs arrows, Home and End; native buttons and inputs..
-- **Fallback:** Native select and multiple select, visible content and descriptions, masked password and number input.
+- **Fallback:** Native select and multiple select, visible content and descriptions, masked password and number input. Native date, sliders and radio choices.
 - **Regression source:** [tests/application_controls_browser.cjs](https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs).
 
 
@@ -5380,7 +5387,33 @@ When using a bundler instead, import from the package subpath
 URL by the CSS framework. The adapter rejects popover="manual" because
 manual popovers do not natively dismiss on Escape.
 
-The adapter sets and restores the trigger's `aria-haspopup`, `aria-controls`, and `aria-expanded` attributes. It enables `role="menu"`, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. While mounted, the adapter observes added and removed marked items and restores their previous attributes when they leave the menu. Repeated initialization returns the same disposer; dispose once when the host unmounts the menu, then initialize any replacement menu explicitly. Checkboxes, radio groups, nested submenus and searchable comboboxes are **not** provided; don't use their ARIA roles without implementing and testing their full behavior.
+The adapter sets and restores the trigger's `aria-haspopup`, `aria-controls`, and `aria-expanded` attributes. It enables `role="menu"`, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. While mounted, the adapter observes added and removed marked items and restores their previous attributes when they leave the menu. Repeated initialization returns the same disposer; dispose once when the host unmounts the menu, then initialize any replacement menu explicitly. Checkbox and radio menuitems and searchable combobox behavior are not provided by this adapter; use native form controls or the separate opt-in application control recipes.
+
+### Nested submenus (unreleased alpha.5)
+
+For a nested menu, place a named auto popover inside its parent menu and give its ordinary button invoker both `data-syn-menu-item` and `popovertarget`. Mount each menu explicitly using `enhanceMenu`; dispose children before their parent. The nested adapter handles logical forward/backward arrows (reversed for RTL), independent child arrow navigation, Escape to return to the parent invoker, and leaf action dismissal of the mounted hierarchy. Native pointer and keyboard button activation still work. Do not use manual popovers or unrelated external targets as submenus. Each submenu needs a unique ID and an accessible name; mount a single invoker per menu. Avoid deep or hover-only menus. A separate ordinary disclosure or navigation link remains available without popover support or enhancement. The [scriptless example](https://syntyr-css.pages.dev/examples/dropdowns.html) includes nested workspace actions and a native GET filter form. Host authorization, routing, and real account or workspace switching remain application-owned.
+
+```html
+<button type="button" popovertarget="workspace-menu">Workspace actions</button>
+<div id="workspace-menu" popover data-syn-menu role="group" aria-label="Workspace actions" class="syn-popover syn-dropdown">
+  <button type="button" data-syn-menu-item popovertarget="manage-menu" class="syn-dropdown__item">Manage</button>
+  <div id="manage-menu" popover data-syn-menu role="group" aria-label="Manage workspace" class="syn-popover syn-dropdown syn-popover--anchored">
+    <a href="/settings" data-syn-menu-item class="syn-dropdown__item">Settings</a>
+  </div>
+  <a href="/help" data-syn-menu-item class="syn-dropdown__item">Help</a>
+</div>
+<details><summary>Workspace links</summary><a href="/settings">Settings</a> <a href="/help">Help</a></details>
+```
+
+```js
+const disposeParent = enhanceMenu(document.getElementById('workspace-menu'));
+const disposeChild = enhanceMenu(document.getElementById('manage-menu'));
+// On unmount:
+disposeChild();
+disposeParent();
+```
+
+Browser keyboard and pointer tests are not a screen reader certification.
 
 ## Size, content and mobile overlay recipes (unreleased alpha.5)
 

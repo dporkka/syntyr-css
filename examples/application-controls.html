@@ -21,6 +21,10 @@
 <input id="password" class="syn-input" type="password" autocomplete="current-password" name="password">
 <label class="syn-label" for="quantity">Quantity</label>
 <input id="quantity" class="syn-input" type="number" name="quantity" min="1" max="2" step="1" value="1">
+<label class="syn-label" for="sample-calendar">Appointment date</label>
+<input class="syn-input" id="sample-calendar" name="appointment" type="date" value="2026-12-04">
+<fieldset id="budget-range"><legend>Budget range</legend><label for="budget-low">Minimum budget</label><input class="syn-input" id="budget-low" name="budget_low" type="range" min="0" max="100" step="5" value="20"><label for="budget-high">Maximum budget</label><input class="syn-input" id="budget-high" name="budget_high" type="range" min="0" max="100" step="5" value="80"></fieldset>
+<fieldset id="review-rating"><legend>Experience rating</legend><div class="syn-inline"><label><input class="syn-input" type="radio" name="rating" value="1"> 1</label><label><input class="syn-input" type="radio" name="rating" value="2"> 2</label><label><input class="syn-input" type="radio" name="rating" value="3" checked> 3</label><label><input class="syn-input" type="radio" name="rating" value="4"> 4</label><label><input class="syn-input" type="radio" name="rating" value="5"> 5</label></div></fieldset>
 <button type="reset" class="syn-button">Reset</button><button type="submit" class="syn-button">Submit example</button>
 </form>
 <div id="demo-tabs">

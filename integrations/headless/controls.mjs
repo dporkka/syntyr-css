@@ -37,7 +37,10 @@ function fieldName(select) {
 function resetLater(el,on,fn) {if(el.form) on(el.form,'reset',()=>el.ownerDocument.defaultView.setTimeout(fn,0));}
 function uniqueId(document,base) {let id=base,n=0;while(document.getElementById(id))id=base+'-'+(++n);return id;}
 
-export function enhanceCombobox(select) {
+export function enhanceCombobox(select,{search=null,minChars=1,debounceMs=150}={}) {
+  if((search!==null&&typeof search!=='function')||!Number.isSafeInteger(minChars)||minChars<0||
+     !Number.isSafeInteger(debounceMs)||debounceMs<0||debounceMs>10000)
+    throw new TypeError('Expected a search callback and valid search options');
   if (!select?.matches('select:not([multiple])') || select.size>1 || !fieldName(select) || select.matches(':disabled'))
     throw new TypeError('Expected an enabled labeled single select');
   return controller(select,'combo',({document,on,remember,insert,cleanups})=>{
@@ -46,14 +49,24 @@ export function enhanceCombobox(select) {
     const input=node(document,'input',{class:'syn-input',type:'text',role:'combobox','aria-label':name,'aria-autocomplete':'list','aria-expanded':'false',autocomplete:'off'});
     const popup=node(document,'ul',{class:'syn-combobox-popover syn-combobox-listbox',role:'listbox','aria-label':name,id:uniqueId(document,'syn-options'),hidden:''});
     input.setAttribute('aria-controls',popup.id);
+    const status=search?node(document,'p',{role:'status',class:'syn-caption'}):null;
     container.append(input,popup);
+    if(status)container.append(status);
     if(select.hasAttribute('form'))input.setAttribute('form',select.getAttribute('form'));
     remember(select,'hidden');select.hidden=true;
     // Preserve real label activation when it targeted the native select.
     for(const label of select.labels || []) on(label,'click',event=>{if(!container.contains(event.target)){event.preventDefault();input.focus();}});
     let matches=[],active=-1,composing=false,dead=false;
-    cleanups.push(()=>{dead=true;});
-    function close(){popup.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;}
+    const win=document.defaultView;
+    let request=null,timer=0,generation=0;
+    const ownedOptions=new Set();
+    function prune(){for(const option of ownedOptions){if(!option.selected||!select.contains(option)){ownedOptions.delete(option);if(select.contains(option))option.remove();}}}
+    function cancel(){
+      generation++;win.clearTimeout(timer);request?.abort();request=null;
+      input.removeAttribute('aria-busy');
+    }
+    cleanups.push(()=>{dead=true;cancel();});
+    function close(){cancel();if(status)status.textContent='';popup.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;}
     const committed=()=>select.selectedOptions[0]?.textContent.trim() || '';
     const dirty=()=>input.value!==committed();
     function validate(){
@@ -67,30 +80,74 @@ export function enhanceCombobox(select) {
       if(invalid)input.setAttribute('aria-invalid','true');
       input.setCustomValidity(dirty()?'Choose an option from the list.':select.validationMessage);
     }
-    function sync(){if(dead)return;close();input.value=committed();validate();}
+    function sync(){if(dead)return;close();prune();input.value=committed();validate();}
+    function showOptions(options){
+      matches=options;popup.replaceChildren();active=-1;input.removeAttribute('aria-activedescendant');
+      matches.forEach((o,i)=>popup.append(node(document,'li',{id:popup.id+'-'+i,role:'option',class:'syn-combobox-option','aria-selected':String(o.option?.selected||false),'data-index':String(i)},o.label)));
+      popup.hidden=!matches.length;input.setAttribute('aria-expanded',String(matches.length>0));
+    }
     function render(query){
       if(select.matches(':disabled')){sync();return;}
       validate();
-      matches=[...select.options].filter(o=>enabledOption(o)&&o.textContent.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
-      popup.replaceChildren();active=-1;input.removeAttribute('aria-activedescendant');
-      matches.forEach((o,i)=>popup.append(node(document,'li',{id:popup.id+'-'+i,role:'option',class:'syn-combobox-option','aria-selected':String(o.selected),'data-index':String(i)},o.textContent.trim())));
-      popup.hidden=!matches.length;input.setAttribute('aria-expanded',String(matches.length>0));
+      if(!search){
+        showOptions([...select.options].filter(o=>enabledOption(o)&&o.textContent.toLocaleLowerCase().includes(query.toLocaleLowerCase())).map(option=>({option,label:option.textContent.trim()})));
+        return;
+      }
+      cancel();showOptions([]);
+      if([...query.trim()].length<minChars){status.textContent='Enter more characters to search.';return;}
+      const version=generation;
+      input.setAttribute('aria-busy','true');status.textContent='Searching…';
+      timer=win.setTimeout(async()=>{
+        if(dead||version!==generation)return;
+        const abort=new win.AbortController();request=abort;
+        try{
+          const rows=await search(query,{signal:abort.signal});
+          if(dead||version!==generation||abort.signal.aborted)return;
+          if(!Array.isArray(rows)||rows.length>100)throw new TypeError('Invalid search results');
+          const seen=new Set(), options=[];
+          for(const row of rows){
+            if(!row||typeof row.value!=='string'||!row.value.trim()||row.value.length>512||
+               typeof row.label!=='string'||!row.label.trim()||row.label.length>512||seen.has(row.value))
+              throw new TypeError('Invalid search option');
+            seen.add(row.value);
+            const existing=[...select.options].find(o=>o.value===row.value);
+            if(existing&&!enabledOption(existing))continue;
+            options.push({option:existing,value:row.value,label:existing?existing.textContent.trim():row.label.trim()});
+          }
+          showOptions(options);
+          status.textContent=options.length?options.length+' results.':'No results.';
+        }catch{
+          if(!dead&&version===generation&&!abort.signal.aborted){
+            showOptions([]);status.textContent='Search unavailable. Try again.';
+          }
+        }finally{
+          if(!dead&&version===generation){request=null;input.removeAttribute('aria-busy');}
+        }
+      },debounceMs);
     }
     function activate(i){
       if(!matches.length)return;active=(i+matches.length)%matches.length;
       [...popup.children].forEach((el,j)=>el.toggleAttribute('data-focused',j===active));
       const el=popup.children[active];input.setAttribute('aria-activedescendant',el.id);el.scrollIntoView({block:'nearest'});
     }
-    function choose(i){const option=matches[i];if(!option||!select.contains(option)||!enabledOption(option)||select.matches(':disabled'))return sync();
-      select.selectedIndex=option.index;emit(select);sync();input.focus();}
-    on(input,'compositionstart',()=>{composing=true;});
+    function choose(i){
+      const item=matches[i];if(!item||select.matches(':disabled'))return sync();
+      let option=item.option;
+      if(!option&&search){
+        option=[...select.options].find(o=>o.value===item.value);
+        if(!option){option=node(document,'option',{value:item.value},item.label);ownedOptions.add(option);select.append(option);}
+      }
+      if(!option||!select.contains(option)||!enabledOption(option))return sync();
+      select.selectedIndex=option.index;emit(select);sync();input.focus();
+    }
+    on(input,'compositionstart',()=>{composing=true;close();});
     on(input,'compositionend',()=>{composing=false;render(input.value);});
     on(input,'input',()=>{if(!composing)render(input.value);});
     on(input,'keydown',e=>{
       if(e.isComposing||composing||e.altKey||e.ctrlKey||e.metaKey)return;
       if(e.key==='Escape'){if(!popup.hidden||input.value!==select.selectedOptions[0]?.textContent.trim()){e.preventDefault();e.stopPropagation();sync();}return;}
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-        e.preventDefault();if(popup.hidden)render('');activate(active<0?(e.key==='ArrowDown'?0:matches.length-1):active+(e.key==='ArrowDown'?1:-1));
+        e.preventDefault();if(popup.hidden&&(!search||input.getAttribute('aria-busy')!=='true'))render(search?input.value:'');activate(active<0?(e.key==='ArrowDown'?0:matches.length-1):active+(e.key==='ArrowDown'?1:-1));
       } else if(e.key==='Enter'&&(!popup.hidden||dirty())){e.preventDefault();if(!popup.hidden&&active>=0)choose(active);else {close();validate();}}
     });
     on(popup,'pointerdown',e=>{if(e.target.closest('[role=option]'))e.preventDefault();});
@@ -549,5 +606,101 @@ export function enhanceResizableWorkspace(workspace) {
     update(next);
   });
   return {};
+  });
+}
+
+/* Native date input remains visible and owns submitted value and constraints. */
+export function enhanceCalendar(input) {
+  if(!input?.matches('input[type=date]')||!fieldName(input)||!input.name)
+    throw new TypeError('Expected a labeled named date input');
+  return controller(input,'calendar',({document,on,cleanups})=>{
+    const parse=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')&&Number.isFinite(Date.parse(value+'T00:00:00Z'))?new Date(value+'T00:00:00Z'):null;
+    const iso=date=>date.toISOString().slice(0,10);
+    const first=date=>{const copy=new Date(date);copy.setUTCDate(1);return copy;};
+    const shift=(date,amount)=>{const copy=first(date);copy.setUTCMonth(copy.getUTCMonth()+amount);return copy;};
+    const today=()=>{const now=new Date();return parse([String(now.getFullYear()).padStart(4,'0'),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-'));};
+    let month=first(parse(input.value)||parse(input.min)||today()),dead=false;
+    const panel=node(document,'section',{class:'syn-calendar','aria-label':fieldName(input)+' calendar'});
+    const bar=node(document,'div',{class:'syn-inline'});
+    const previous=button(document,'Previous month','Previous'),next=button(document,'Next month','Next');
+    const title=node(document,'p',{role:'status','aria-live':'polite'});
+    bar.append(previous,title,next);
+    const days=node(document,'div',{class:'syn-calendar-days',role:'group','aria-label':'Days of month'});
+    panel.append(bar,days);(input.closest('label')||input).after(panel);
+    cleanups.push(()=>{dead=true;panel.remove();});
+    const format=new Intl.DateTimeFormat(document.documentElement.lang||undefined,{month:'long',year:'numeric',timeZone:'UTC'});
+    function available(date){
+      const min=parse(input.min),max=parse(input.max),end=shift(date,1);
+      return date.getUTCFullYear()>=1&&date.getUTCFullYear()<=9999&&(!min||end>min)&&(!max||date<=max);
+    }
+    function render(focusValue=null){
+      if(dead)return;
+      const locked=input.matches(':disabled')||input.readOnly;
+      previous.disabled=locked||!available(shift(month,-1));
+      next.disabled=locked||!available(shift(month,1));
+      title.textContent=format.format(month);
+      days.replaceChildren();
+      const probe=input.cloneNode(false);probe.removeAttribute('id');probe.removeAttribute('name');
+      const end=shift(month,1);
+      for(let date=new Date(month);date<end;date.setUTCDate(date.getUTCDate()+1)){
+        const value=iso(date),day=button(document,value,String(date.getUTCDate()));
+        probe.value=value;day.disabled=locked||!probe.validity.valid;
+        day.setAttribute('aria-pressed',String(input.value===value));
+        day.dataset.date=value;
+        if(date.getUTCDate()===1)day.style.gridColumnStart=String(date.getUTCDay()+1);
+        days.append(day);
+      }
+      if(focusValue)days.querySelector('[data-date="'+focusValue+'"]')?.focus();
+    }
+    function sync(){const value=parse(input.value);if(value)month=first(value);render();}
+    on(previous,'click',()=>{if(!previous.disabled){month=shift(month,-1);render();}});
+    on(next,'click',()=>{if(!next.disabled){month=shift(month,1);render();}});
+    on(days,'click',e=>{const day=e.target.closest('button[data-date]');if(!day||day.disabled||input.matches(':disabled')||input.readOnly)return;input.value=day.dataset.date;emit(input);render(day.dataset.date);});
+    on(input,'change',sync);on(input,'input',sync);resetLater(input,on,sync);
+    const observer=new document.defaultView.MutationObserver(sync);
+    observer.observe(input,{attributes:true,attributeFilter:['min','max','step','disabled','readonly']});
+    for(let p=input.parentElement;p;p=p.parentElement)if(p.matches('fieldset'))observer.observe(p,{attributes:true,attributeFilter:['disabled']});
+    cleanups.push(()=>observer.disconnect());
+    render();return {refresh:sync};
+  });
+}
+
+/* Two native sliders, one ordered interval. No custom slider roles or hidden inputs. */
+export function enhanceDualRange(root) {
+  const inputs=[...root?.querySelectorAll('input[type=range]')||[]], [low,high]=inputs;
+  if(!root?.matches('fieldset')||inputs.length!==2||!low.name||!high.name||low.name===high.name||
+     !fieldName(low)||!fieldName(high)||low.form!==high.form||
+     ['min','max','step'].some(a=>low.getAttribute(a)!==high.getAttribute(a))||
+     low.valueAsNumber>high.valueAsNumber)
+    throw new TypeError('Expected two labeled ordered range inputs with identical bounds and steps');
+  return controller(root,'dual-range',({document,on,cleanups})=>{
+    const output=node(document,'output',{class:'syn-caption','aria-live':'polite'});
+    root.append(output);let dead=false;
+    cleanups.push(()=>{dead=true;output.remove();});
+    function render(changed=low){
+      if(dead)return;
+      if(low.valueAsNumber>high.valueAsNumber){
+        if(changed===high)high.value=low.value;else low.value=high.value;
+      }
+      output.textContent=low.value+' – '+high.value;
+    }
+    for(const el of inputs){on(el,'input',()=>render(el));on(el,'change',()=>render(el));}
+    resetLater(low,on,()=>render());render();return {refresh:()=>render()};
+  });
+}
+
+/* Native radio semantics, with a visible numeric selection summary. */
+export function enhanceRating(root) {
+  const radios=[...root?.querySelectorAll('input[type=radio]')||[]],first=radios[0];
+  if(!root?.matches('fieldset')||!root.querySelector('legend')?.textContent.trim()||!first?.name||
+     radios.some((r,i)=>r.name!==first.name||r.form!==first.form||r.value!==String(i+1)||!fieldName(r)))
+    throw new TypeError('Expected labeled radio ratings numbered from one');
+  return controller(root,'rating',({document,on,cleanups})=>{
+    const output=node(document,'output',{class:'syn-caption','aria-live':'polite'});
+    root.append(output);let dead=false;
+    cleanups.push(()=>{dead=true;output.remove();});
+    function render(){if(!dead)output.textContent=(radios.find(r=>r.checked)?.value||'Not rated')+' / '+radios.length;}
+    for(const radio of radios)on(radio,'change',render);
+    resetLater(first,on,render);render();return {refresh:render};
   });
 }

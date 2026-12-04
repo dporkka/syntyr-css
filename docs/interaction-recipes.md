@@ -26,7 +26,7 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 | [React Aria sortable inventory grid](#react-aria-sortable-inventory-grid) | Need real keyboard grid interactions and client-side sortable columns. | React Aria Table for focus and ARIA; application sorts data | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [Radix noncritical notification](#radix-noncritical-notification) | Show transient noncritical feedback with a tested dismissal lifecycle. | Radix Toast; host owns notification semantics and timing | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [Native application controls](#native-application-controls) | Settings, code entry, multiple selection and scheduling without scripted widgets. | Browser owns native input state; host owns persistence, validation and verification. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py) |
-| [Optional local application controllers](#optional-local-application-controllers) | Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags. Static tree selection. | Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs) |
+| [Optional local application controllers](#optional-local-application-controllers) | Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags. Static tree selection. Calendar, ordered ranges and radio ratings. | Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs) |
 | [Optional native command navigation](#optional-native-command-navigation) | Filter a fixed navigation list in a modal dialog. | Browser owns native dialog and links; copy-owned script handles search and keyboard focus. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/command_launcher_browser.cjs) |
 | [Optional resizable workspace](#optional-resizable-workspace) | Resize two visible workspace panes with keyboard or pointer. | Explicit optional controller; host owns layout preferences. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/resizable_workspace_browser.js) |
 
@@ -129,7 +129,7 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 - **Source:** [examples/application-controls.html](../examples/application-controls.html); [guide](headless-interactions.md).
 - **CSS:** `dist/syntyr.core.css + integrations/headless/interactions.css`.
 - **Keyboard:** Combobox arrows, Enter and Escape; tabs arrows, Home and End; native buttons and inputs..
-- **Fallback:** Native select and multiple select, visible content and descriptions, masked password and number input.
+- **Fallback:** Native select and multiple select, visible content and descriptions, masked password and number input. Native date, sliders and radio choices.
 - **Regression source:** [tests/application_controls_browser.cjs](https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs).
 
 

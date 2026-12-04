@@ -159,11 +159,21 @@ FormData. An unmatched query remains invalid until a choice is committed or
 Escape restores the previous choice. Blur closes suggestions without committing
 or silently discarding the query. Required invalid controls focus the proxy;
 native reset and destroy restore the original form semantics. Call refresh()
-after programmatic value or custom validity changes. Asynchronous search,
-remote validation and virtualized lists remain host responsibilities.
+after programmatic value or custom validity changes. Optional asynchronous search is provided by the same controller:
+`enhanceCombobox(select, {search, minChars: 1, debounceMs: 150})`.
+The host callback receives `(query, {signal})` and returns a promise of
+at most 100 unique nonempty string `{value, label}` pairs. The controller
+debounces queries, aborts superseded requests, rejects late responses even
+when the provider ignores cancellation, and announces loading, result count
+and generic errors. Only an explicit selection creates a native option;
+the selected option remains available after disposal; superseded controller-created options are removed. Existing disabled
+options cannot be selected remotely. Native reset restores the initial
+selection. The host must authorize requests, validate IDs at submission,
+handle privacy and network policy, and provide a useful server-rendered
+native select when JavaScript is disabled. No transport is built in.
+Virtualized lists remain a host responsibility.
 The multiple-select adapter adds a filter and add/remove buttons while keeping
-the native multiple select visible and focusable. Arbitrary new tag values
-are not created by this module. The host must validate submitted IDs.
+the native multiple select visible and focusable. Free-form values use the separate native tag field described below. The host must validate submitted IDs.
 
 `enhanceTabs(root)` enhances same-page links and labeled panels; without it all
 panels remain visible. `enhanceTooltip(trigger, description)` requires adjacent,
@@ -220,3 +230,24 @@ existing keyboard/pointer separator pattern with bounded numeric values.
 Both are exported from `@syntyr/css/controls.mjs` and expose idempotent
 destroy(). Load recipes CSS for the workspace and command palette.
 The demos call these same controllers; importing the module is inert.
+
+### Calendar, ordered range and rating
+
+`enhanceCalendar(input)` adds a local month browser to a labeled named date
+input. Native min/max/step constraints determine available days. The date
+input remains visible, owns validity and is the only submitted date value.
+Month navigation and date buttons use native keyboard activation; no custom
+ARIA grid, locale-specific week-start selection, or booking logic is included.
+The grid uses Sunday as its first column and ISO date labels.
+
+`enhanceDualRange(fieldset)` enhances two named labeled native sliders
+with identical bounds and steps. The changed endpoint is clamped at the
+other endpoint rather than crossing it. Two values are submitted, with
+a live numeric summary. The no-script fallback exposes both sliders;
+the server must enforce ordering and bounds for every submission.
+
+`enhanceRating(fieldset)` uses labeled native radio choices numbered from
+one, with one shared field name and a live numeric summary. Native radio
+keyboard behavior, required validation, and form submission are preserved.
+All three controllers support reset, refresh after host value changes, and
+destroy without deleting the native controls. The host owns persistence.
