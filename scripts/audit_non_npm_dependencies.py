@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OSV_ENDPOINT = "https://api.osv.dev/v1/querybatch"
 # Public, optional dependency inputs; no user-controlled paths or private packages.
 INVENTORIES = {
+    "tools/html-inspector/go.sum": "Go",
     "examples/rust-axum/Cargo.lock": "crates.io",
     "examples/server-components-templ/go.sum": "Go",
     "requirements-docs.txt": "PyPI",
