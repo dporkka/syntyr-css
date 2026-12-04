@@ -71,6 +71,16 @@ const server = http.createServer((req, res) => {
       if(ext==='svg') assert.match(bytes.toString(),/syn-trust-free-trial/);
       if(ext==='json') assert.equal(JSON.parse(bytes).locale,'pt-BR');
     }
+    // The order in a portable collection is part of its serialized state.
+    const reversed = JSON.parse(files.json);
+    reversed.ids.reverse();
+    await page.locator('#collection-import').setInputFiles({name:'reordered.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(reversed))});
+    await page.waitForFunction(()=>document.querySelector('#collection-status').textContent==='Collection restored.');
+    const actualOrder = await page.locator('#collection-html').inputValue();
+    assert.deepEqual([...actualOrder.matchAll(/src="assets\/([^"]+)\.svg"/g)].map(m=>m[1]),reversed.ids);
+    const restoredDownload=page.waitForEvent('download');
+    await page.locator('#collection-json').click();
+    assert.deepEqual(JSON.parse(fs.readFileSync(await (await restoredDownload).path())).ids,reversed.ids);
     await page.locator('#edit-locale').selectOption('de');
     await page.locator('#collection-import').setInputFiles({name:'collection.json',mimeType:'application/json',buffer:files.json});
     await page.waitForFunction(()=>document.querySelector('#collection-status').textContent==='Collection restored.');
