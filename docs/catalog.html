@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore 61 free HTML and CSS component patterns for SaaS dashboards and websites. Preview accessible native elements and copy framework-neutral markup.">
+  <meta name="description" content="Explore 64 free HTML and CSS component patterns for SaaS dashboards and websites. Preview accessible native elements and copy framework-neutral markup.">
   <title>Free HTML &amp; CSS Components for SaaS — Syntyr CSS</title>
   <link id="catalog-framework-stylesheet" rel="stylesheet" href="../dist/syntyr.all.css">
   <link rel="stylesheet" href="docs.css">
@@ -38,7 +38,7 @@
   </header>
   <main class="syn-shell catalog-layout">
     <aside class="catalog-sidebar" aria-labelledby="catalog-index-heading">
-      <p class="syn-heading catalog-index-heading" id="catalog-index-heading">Components <span class="syn-badge">61</span></p>
+      <p class="syn-heading catalog-index-heading" id="catalog-index-heading">Components <span class="syn-badge">64</span></p>
       <nav id="catalog-index" aria-label="Component anchor navigation">
         <ol class="catalog-index-list">
           <li><a class="catalog-index-link" href="#catalog-viz-bars-title">Accessible data bars</a></li>
@@ -76,10 +76,13 @@
           <li><a class="catalog-index-link" href="#catalog-forms-title">Labeled fields</a></li>
           <li><a class="catalog-index-link" href="#catalog-link-card-title">Linked resource card</a></li>
           <li><a class="catalog-index-link" href="#catalog-interaction-card-4">Meter and output</a></li>
+          <li><a class="catalog-index-link" href="#catalog-date-range-title">Native date range</a></li>
           <li><a class="catalog-index-link" href="#catalog-disclosures-title">Native disclosure</a></li>
           <li><a class="catalog-index-link" href="#catalog-native-popover-title">Native popover</a></li>
           <li><a class="catalog-index-link" href="#catalog-native-controls-title">Native range, file and color</a></li>
+          <li><a class="catalog-index-link" href="#catalog-switch-title">Native switch</a></li>
           <li><a class="catalog-index-link" href="#catalog-table-of-contents-title">On-page table of contents</a></li>
+          <li><a class="catalog-index-link" href="#catalog-otp-title">One-time code</a></li>
           <li><a class="catalog-index-link" href="#catalog-button-motion-title">Optional button motion</a></li>
           <li><a class="catalog-index-link" href="#catalog-ordered-and-unordered-lists-title">Ordered and unordered lists</a></li>
           <li><a class="catalog-index-link" href="#catalog-pagination-title">Pagination navigation</a></li>
@@ -105,7 +108,7 @@
         </ol>
       </nav>
       <details class="catalog-mobile-index">
-        <summary>Browse 61 components <span>Jump to component</span></summary>
+        <summary>Browse 64 components <span>Jump to component</span></summary>
         <nav aria-label="Mobile component navigation">
         <ol class="catalog-mobile-index-list">
           <li><a class="catalog-mobile-index-link" href="#catalog-viz-bars-title">Accessible data bars</a></li>
@@ -143,10 +146,13 @@
           <li><a class="catalog-mobile-index-link" href="#catalog-forms-title">Labeled fields</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-link-card-title">Linked resource card</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-interaction-card-4">Meter and output</a></li>
+          <li><a class="catalog-mobile-index-link" href="#catalog-date-range-title">Native date range</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-disclosures-title">Native disclosure</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-native-popover-title">Native popover</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-native-controls-title">Native range, file and color</a></li>
+          <li><a class="catalog-mobile-index-link" href="#catalog-switch-title">Native switch</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-table-of-contents-title">On-page table of contents</a></li>
+          <li><a class="catalog-mobile-index-link" href="#catalog-otp-title">One-time code</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-button-motion-title">Optional button motion</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-ordered-and-unordered-lists-title">Ordered and unordered lists</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-pagination-title">Pagination navigation</a></li>
@@ -299,6 +305,7 @@
               <option value="syntyr.geometry.css">Requires Geometry CSS</option>
               <option value="syntyr.viz.css">Requires Visualization CSS</option>
               <option value="syntyr.motion.css">Requires Motion CSS</option>
+              <option value="syntyr.native-recipes.css">Requires Native Recipes CSS</option>
             </select>
           </div>
           <div>
@@ -354,10 +361,94 @@
         </div>
       </div>
       <p class="syn-caption">For editors and page builders, use the <a href="../metadata/component-gallery.v1.json">generated component and example JSON</a>. It includes curated use cases, required CSS modules and per-example native feature requirements with documented fallbacks, supporting static editors and AI-assisted component discovery. It describes an unreleased source candidate, not a browser-support certification.</p>
-      <p id="catalog-results" class="syn-caption" role="status" aria-live="polite">61 examples available.</p>
+      <p id="catalog-results" class="syn-caption" role="status" aria-live="polite">64 examples available.</p>
       <p id="catalog-feedback" class="syn-caption" role="status" aria-live="polite" aria-atomic="true"></p>
       <p id="catalog-empty" class="syn-alert" hidden>No components match your search. Try a different term.</p>
       <div id="catalog-items" class="catalog-grid">
+        <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="forms" data-catalog-keywords="switch checkbox toggle preferences settings" aria-labelledby="catalog-switch-title" data-catalog-use-cases="forms-workflow saas-dashboard">
+          <div class="catalog-card-top">
+            <h2 class="syn-heading" id="catalog-switch-title">Native switch</h2>
+            <span class="syn-badge">syntyr.core.css + syntyr.native-recipes.css</span>
+            <span class="catalog-release-label" title="Unreleased alpha.5 source preview">alpha.5 preview</span>
+          </div>
+          <p class="syn-muted">A real checkbox controls state and can be submitted by a host form.</p>
+          <span class="catalog-preview-anchor" id="catalog-switch-title-preview" aria-hidden="true"></span>
+          <div class="catalog-preview">
+<div class="syn-switch-control">
+  <input id="catalog-notifications-switch" type="checkbox" role="switch" name="notifications" value="on" checked>
+  <label for="catalog-notifications-switch">Email notifications</label>
+</div>
+          </div>
+          <details class="catalog-code-details">
+            <summary>View HTML source and copy a full page</summary>
+            <pre class="catalog-source"><code>&lt;div class=&quot;syn-switch-control&quot;&gt;
+  &lt;input id=&quot;catalog-notifications-switch&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; name=&quot;notifications&quot; value=&quot;on&quot; checked&gt;
+  &lt;label for=&quot;catalog-notifications-switch&quot;&gt;Email notifications&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+            <button type="button" class="syn-button catalog-copy-page" hidden data-catalog-copy-page>Copy full page</button>
+          </details>
+          <div class="catalog-actions">
+            <a class="syn-button catalog-live" href="#catalog-switch-title-preview">Live View</a>
+            <button type="button" class="syn-button catalog-copy" hidden data-catalog-copy>Copy HTML</button>
+            <a class="syn-button catalog-edit" href="playground.html#component=catalog-switch-title">Edit in playground</a>
+          </div>
+        </article>
+        <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="forms" data-catalog-keywords="otp one time code verification input authentication" aria-labelledby="catalog-otp-title" data-catalog-use-cases="forms-workflow saas-dashboard">
+          <div class="catalog-card-top">
+            <h2 class="syn-heading" id="catalog-otp-title">One-time code</h2>
+            <span class="syn-badge">syntyr.core.css + syntyr.native-recipes.css</span>
+            <span class="catalog-release-label" title="Unreleased alpha.5 source preview">alpha.5 preview</span>
+          </div>
+          <p class="syn-muted">One native text field supports paste and leading zeros. Verification belongs to the host.</p>
+          <span class="catalog-preview-anchor" id="catalog-otp-title-preview" aria-hidden="true"></span>
+          <div class="catalog-preview">
+<label class="syn-label" for="catalog-code-field">Example six-digit code</label>
+<input class="syn-input syn-otp-input" id="catalog-code-field" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" dir="ltr">
+          </div>
+          <details class="catalog-code-details">
+            <summary>View HTML source and copy a full page</summary>
+            <pre class="catalog-source"><code>&lt;label class=&quot;syn-label&quot; for=&quot;catalog-code-field&quot;&gt;Example six-digit code&lt;/label&gt;
+&lt;input class=&quot;syn-input syn-otp-input&quot; id=&quot;catalog-code-field&quot; type=&quot;text&quot; name=&quot;code&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;one-time-code&quot; maxlength=&quot;6&quot; pattern=&quot;[0-9]{6}&quot; dir=&quot;ltr&quot;&gt;</code></pre>
+            <button type="button" class="syn-button catalog-copy-page" hidden data-catalog-copy-page>Copy full page</button>
+          </details>
+          <div class="catalog-actions">
+            <a class="syn-button catalog-live" href="#catalog-otp-title-preview">Live View</a>
+            <button type="button" class="syn-button catalog-copy" hidden data-catalog-copy>Copy HTML</button>
+            <a class="syn-button catalog-edit" href="playground.html#component=catalog-otp-title">Edit in playground</a>
+          </div>
+        </article>
+        <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="forms" data-catalog-keywords="date range scheduling calendar input time" aria-labelledby="catalog-date-range-title" data-catalog-use-cases="forms-workflow saas-dashboard">
+          <div class="catalog-card-top">
+            <h2 class="syn-heading" id="catalog-date-range-title">Native date range</h2>
+            <span class="syn-badge">syntyr.core.css + syntyr.native-recipes.css</span>
+            <span class="catalog-release-label" title="Unreleased alpha.5 source preview">alpha.5 preview</span>
+          </div>
+          <p class="syn-muted">Two native date fields; chronological order is validated by the host.</p>
+          <span class="catalog-preview-anchor" id="catalog-date-range-title-preview" aria-hidden="true"></span>
+          <div class="catalog-preview">
+<fieldset class="syn-fieldset"><legend>Schedule</legend>
+  <div class="syn-date-range">
+    <label class="syn-label">Start date<input class="syn-input" type="date" name="start"></label>
+    <label class="syn-label">End date<input class="syn-input" type="date" name="end"></label>
+  </div>
+</fieldset>
+          </div>
+          <details class="catalog-code-details">
+            <summary>View HTML source and copy a full page</summary>
+            <pre class="catalog-source"><code>&lt;fieldset class=&quot;syn-fieldset&quot;&gt;&lt;legend&gt;Schedule&lt;/legend&gt;
+  &lt;div class=&quot;syn-date-range&quot;&gt;
+    &lt;label class=&quot;syn-label&quot;&gt;Start date&lt;input class=&quot;syn-input&quot; type=&quot;date&quot; name=&quot;start&quot;&gt;&lt;/label&gt;
+    &lt;label class=&quot;syn-label&quot;&gt;End date&lt;input class=&quot;syn-input&quot; type=&quot;date&quot; name=&quot;end&quot;&gt;&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+            <button type="button" class="syn-button catalog-copy-page" hidden data-catalog-copy-page>Copy full page</button>
+          </details>
+          <div class="catalog-actions">
+            <a class="syn-button catalog-live" href="#catalog-date-range-title-preview">Live View</a>
+            <button type="button" class="syn-button catalog-copy" hidden data-catalog-copy>Copy HTML</button>
+            <a class="syn-button catalog-edit" href="playground.html#component=catalog-date-range-title">Edit in playground</a>
+          </div>
+        </article>
         <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="interactive" data-catalog-keywords="shimmer ripple gradient border sliding arrow busy spinner loading button" aria-labelledby="catalog-button-motion-title" data-catalog-use-cases="forms-workflow saas-dashboard marketing-site">
           <div class="catalog-card-top">
             <h2 class="syn-heading" id="catalog-button-motion-title">Optional button motion</h2>
