@@ -33,6 +33,18 @@ server = MCPServer("Syntyr CSS", instructions=(
 
 
 @server.tool(annotations=READ_ONLY, structured_output=True)
+def search_registry(query: str = "", release: str = PUBLISHED, offset: int = 0) -> dict[str, Any]:
+    """Discover public candidate registry items, formats and explicit dependencies."""
+    return checked(catalog.search_registry, query, release, offset)
+
+
+@server.tool(annotations=READ_ONLY, structured_output=True)
+def resolve_registry(name: str, release: str = PUBLISHED, host: str = "html") -> dict[str, Any]:
+    """Plan a public registry dependency closure without installing files."""
+    return checked(catalog.resolve_registry, name, release, host)
+
+
+@server.tool(annotations=READ_ONLY, structured_output=True)
 def search_components(query: str = "", release: str = PUBLISHED) -> dict[str, Any]:
     """Search curated, verified Syntyr components and required CSS files."""
     return checked(catalog.search_components, query, release)

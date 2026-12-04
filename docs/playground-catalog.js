@@ -1,5 +1,50 @@
 window.SYNTYR_PLAYGROUND_CATALOG = [
   {
+    "id": "catalog-selectable-cards-title",
+    "title": "Selectable cards",
+    "module": "syntyr.core.css",
+    "description": "Native choice cards support exclusive and multiple selection. Disabled options are not interactive.",
+    "html": "\u003cform class=\"syn-stack\">\n  \u003cfieldset class=\"syn-fieldset\">\n    \u003clegend>Choose a plan\u003c/legend>\n    \u003cdiv class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n      \u003clabel class=\"syn-choice-card\">\u003cinput class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"starter\" checked>\u003cspan>\u003cstrong>Starter\u003c/strong>\u003csmall>For small teams\u003c/small>\u003c/span>\u003c/label>\n      \u003clabel class=\"syn-choice-card\">\u003cinput class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"growth\">\u003cspan>\u003cstrong>Growth\u003c/strong>\u003csmall>For larger teams\u003c/small>\u003c/span>\u003c/label>\n      \u003clabel class=\"syn-choice-card\">\u003cinput class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"enterprise\" disabled>\u003cspan>\u003cstrong>Enterprise\u003c/strong>\u003csmall>Not available\u003c/small>\u003c/span>\u003c/label>\n    \u003c/div>\n  \u003c/fieldset>\n  \u003cfieldset class=\"syn-fieldset\">\n    \u003clegend>Optional features\u003c/legend>\n    \u003cdiv class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n      \u003clabel class=\"syn-choice-card\">\u003cinput class=\"syn-input\" type=\"checkbox\" name=\"catalog-features\" value=\"reports\">\u003cspan>\u003cstrong>Reports\u003c/strong>\u003csmall>Weekly summaries\u003c/small>\u003c/span>\u003c/label>\n      \u003clabel class=\"syn-choice-card\">\u003cinput class=\"syn-input\" type=\"checkbox\" name=\"catalog-features\" value=\"alerts\">\u003cspan>\u003cstrong>Alerts\u003c/strong>\u003csmall>Activity updates\u003c/small>\u003c/span>\u003c/label>\n    \u003c/div>\n  \u003c/fieldset>\n\u003c/form>",
+    "keywords": "card radio checkbox selectable plan settings choices",
+    "guidance": "Real handlers and field validation belong to the application."
+  },
+  {
+    "id": "catalog-split-actions-title",
+    "title": "Split actions",
+    "module": "syntyr.core.css",
+    "description": "A primary action and separate native popover trigger. The browser owns disclosure; application code owns the export actions.",
+    "html": "\u003cdiv class=\"syn-button-group\" role=\"group\" aria-label=\"Export actions\">\n  \u003cbutton class=\"syn-button syn-button--primary\" type=\"button\">Export CSV\u003c/button>\n  \u003cbutton class=\"syn-button syn-button--icon\" type=\"button\" popovertarget=\"catalog-split-options\" aria-label=\"More export options\">\u003cspan aria-hidden=\"true\">\u25be\u003c/span>\u003c/button>\n  \u003cdiv id=\"catalog-split-options\" popover class=\"syn-popover\">\n    \u003cdiv class=\"syn-stack\">\n      \u003cbutton class=\"syn-button\" type=\"button\">Export JSON\u003c/button>\n      \u003cbutton class=\"syn-button\" type=\"button\">Export PDF\u003c/button>\n      \u003cbutton class=\"syn-button syn-button--ghost\" type=\"button\" popovertarget=\"catalog-split-options\" popovertargetaction=\"hide\">Close options\u003c/button>\n    \u003c/div>\n  \u003c/div>\n\u003c/div>",
+    "keywords": "button split actions popover dropdown export disclosure",
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+  },
+  {
+    "id": "catalog-button-styles-title",
+    "title": "Button styles",
+    "module": "syntyr.core.css",
+    "description": "Theme-aware button styles composed from existing variants and local tokens. Native disabled and icon-only controls retain their semantics.",
+    "html": "\u003cdiv class=\"syn-stack\">\n  \u003cdiv class=\"syn-inline\">\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--primary\" style=\"--syn-button-radius:999px\">Pill\u003c/button>\n    \u003cbutton type=\"button\" class=\"syn-button\" style=\"--syn-button-radius:.75rem; --syn-button-border-width:2px\">Bold border\u003c/button>\n    \u003cbutton type=\"button\" class=\"syn-button\" style=\"--syn-button-bg:var(--syn-accent-soft); --syn-button-hover-bg:var(--syn-surface-hover)\">Soft tint\u003c/button>\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--ghost\">Ghost\u003c/button>\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--danger\">Remove\u003c/button>\n  \u003c/div>\n  \u003cdiv class=\"syn-inline\">\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--small\">Compact\u003c/button>\n    \u003cbutton type=\"button\" class=\"syn-button\" style=\"--syn-button-padding-inline:1.75rem; min-block-size:3.25rem\">Large\u003c/button>\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--icon\" aria-label=\"Add item\">\u003cspan aria-hidden=\"true\">+\u003c/span>\u003c/button>\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--primary\" disabled>Unavailable\u003c/button>\n  \u003c/div>\n  \u003cdiv class=\"syn-button-group\" role=\"group\" aria-label=\"Example actions\">\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--primary\">Save\u003c/button>\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--outline\">Preview\u003c/button>\n  \u003c/div>\n\u003c/div>",
+    "keywords": "pill rounded soft ghost outline danger compact icon button group actions",
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+  },
+  {
+    "id": "catalog-card-styles-title",
+    "title": "Card styles",
+    "module": "syntyr.core.css",
+    "description": "Six surface treatments use existing panel tokens; no new card class or optional stylesheet is required.",
+    "html": "\u003cdiv class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n  \u003carticle class=\"syn-panel syn-stack\">\u003ch3>Flat\u003c/h3>\u003cp>Neutral content surface.\u003c/p>\u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem\">\u003ch3>Rounded\u003c/h3>\u003cp>Soft editorial surface.\u003c/p>\u003c/article>\n  \u003carticle class=\"syn-panel syn-panel--raised syn-stack\" style=\"--syn-panel-radius:.75rem\">\u003ch3>Elevated\u003c/h3>\u003cp>Emphasized content.\u003c/p>\u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-border-width:2px; --syn-panel-border-color:var(--syn-accent)\">\u003ch3>Outlined\u003c/h3>\u003cp>Strong visual boundary.\u003c/p>\u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:var(--syn-surface-recessed)\">\u003ch3>Recessed\u003c/h3>\u003cp>Secondary information.\u003c/p>\u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:var(--syn-surface-hi); --syn-panel-radius:.5rem\">\u003ch3>Tinted\u003c/h3>\u003cp>Theme-relative color.\u003c/p>\u003c/article>\n\u003c/div>",
+    "keywords": "card panel flat rounded elevated raised outlined tinted recessed cut surface",
+    "guidance": "Choose native headings and accessible labels."
+  },
+  {
+    "id": "catalog-application-cards-title",
+    "title": "Application cards",
+    "module": "syntyr.core.css",
+    "description": "Reusable metric, product, and task cards with real headings, readable status text, and native actions. Example data is illustrative.",
+    "html": "\u003cdiv class=\"syn-grid\" style=\"--syn-grid-min:14rem\">\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:.75rem\">\n    \u003ch3 class=\"syn-stat-label\">Active projects\u003c/h3>\n    \u003cp class=\"syn-stat-value\">24\u003c/p>\n    \u003cp class=\"syn-status syn-status--success\">4 more this month\u003c/p>\n  \u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:.75rem\">\n    \u003ch3>Team workspace\u003c/h3>\n    \u003cp class=\"syn-muted\">Organize projects and collaborate.\u003c/p>\n    \u003cp class=\"syn-stat-value\">$19\u003c/p>\n    \u003cp class=\"syn-caption\">Per month, example plan\u003c/p>\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--primary\">Choose plan\u003c/button>\n  \u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:.75rem\">\n    \u003cp class=\"syn-status syn-status--warning\">Needs review\u003c/p>\n    \u003ch3>Quarterly report\u003c/h3>\n    \u003cp class=\"syn-muted\">Review the draft before sharing.\u003c/p>\n    \u003cdiv class=\"syn-inline\">\n      \u003cbutton type=\"button\" class=\"syn-button syn-button--outline\">Review\u003c/button>\n      \u003cbutton type=\"button\" class=\"syn-button syn-button--ghost\">Defer\u003c/button>\n    \u003c/div>\n  \u003c/article>\n\u003c/div>",
+    "keywords": "dashboard metric KPI status product feature task action pricing card grid",
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+  },
+  {
     "id": "catalog-buttons-title",
     "title": "Buttons",
     "module": "syntyr.core.css",
@@ -129,7 +174,7 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "id": "catalog-progress-title",
     "title": "Progress indicator",
     "module": "syntyr.core.css",
-    "description": "Native progress exposes a meaningful value to assistive technology.",
+    "description": "Native progress exposes a meaningful value to assistive technology. For indeterminate loading, browse loading icons and animated skeletons.",
     "html": "\u003clabel class=\"syn-label\" for=\"catalog-progress\">Uploading files\u003c/label>\n\u003cprogress id=\"catalog-progress\" class=\"syn-meter\" value=\"65\" max=\"100\">65%\u003c/progress>",
     "keywords": "meter native progress loading",
     "guidance": "Real handlers and field validation belong to the application."
@@ -157,7 +202,7 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "title": "Code and keyboard input",
     "module": "syntyr.core.css",
     "description": "Use code for tokens, pre for blocks, and kbd for user input.",
-    "html": "\u003csection aria-label=\"Code sample\">\n  \u003cp>Press \u003ckbd>Ctrl\u003c/kbd> + \u003ckbd>K\u003c/kbd> to search.\u003c/p>\n  \u003cpre>\u003ccode>&lt;button type=\"button\"&gt;Save&lt;/button&gt;\u003c/code>\u003c/pre>\n\u003c/section>",
+    "html": "\u003csection aria-label=\"Code sample\">\n  \u003cp>Press \u003ckbd>Ctrl\u003c/kbd> + \u003ckbd>K\u003c/kbd> to search.\u003c/p>\n  \u003cpre tabindex=\"0\">\u003ccode>&lt;button type=\"button\"&gt;Save&lt;/button&gt;\u003c/code>\u003c/pre>\n\u003c/section>",
     "keywords": "code pre kbd developer shortcut snippet monospace",
     "guidance": "See the component API reference for compatible classes and CSS modules."
   },

@@ -21,8 +21,22 @@ class AgentMcpSdkTests(unittest.TestCase):
                 self.assertGreaterEqual(names, {
                     "search_components", "get_component", "lookup_api",
                     "get_theme_tokens", "validate_markup", "get_interaction_contracts",
-                    "get_interaction_recipes",
+                    "get_interaction_recipes", "search_registry", "resolve_registry",
                 })
+                registry = await client.call_tool("search_registry", {
+                    "query": "activity", "release": "0.3.0-alpha.5",
+                })
+                self.assertFalse(registry.is_error)
+                self.assertEqual(registry.structured_content["license"], "MIT")
+                resolved = await client.call_tool("resolve_registry", {
+                    "name": "react-primitives", "release": "0.3.0-alpha.5", "host": "react",
+                })
+                self.assertFalse(resolved.is_error)
+                self.assertEqual(resolved.structured_content["order"], ["core", "react-primitives"])
+                denied = await client.call_tool("resolve_registry", {
+                    "name": "react-primitives", "release": "0.3.0-alpha.5",
+                })
+                self.assertTrue(denied.is_error)
                 contracts = await client.call_tool("get_interaction_contracts", {
                     "name": "dialog", "release": "0.3.0-alpha.5",
                 })
