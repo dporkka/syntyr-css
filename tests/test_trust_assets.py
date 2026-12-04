@@ -33,6 +33,21 @@ class TrustAssetsTests(unittest.TestCase):
                 self.assertIn('../assets/trust/' + asset[key], page)
         self.assertIn('No official certification', page)
         self.assertIn('PCI', page)
+    def test_all_variants_are_downloadable_and_preserve_originals(self):
+        manifest = json.loads((ROOT / 'assets/trust/manifest.json').read_text())
+        page = (ROOT / 'docs/trust-assets.html').read_text()
+        count = 0
+        for a in manifest['assets']:
+            expected = {'icon-dark', 'icon-mono', 'badge-dark', 'badge-mono'}
+            if a['category'] == 'Refunds and guarantees':
+                expected |= {'circle', 'shield', 'ribbon'}
+            self.assertEqual(set(a['variants']), expected)
+            for name in a['variants'].values():
+                count += 1
+                self.assertIn('../assets/trust/' + name, page)
+                self.assertTrue((ROOT / 'assets/trust' / name).exists())
+        self.assertEqual(count, 117)
+        self.assertEqual(len(list((ROOT / 'assets/trust').glob('*.svg'))), 165)
     def test_discovery_and_distribution(self):
         from scripts.build_cloudflare_site import source_files
         from scripts.package_release import FILES
