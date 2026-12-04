@@ -18,6 +18,12 @@ const TRUST_FILES = /^(?:index\.html|sprite\.svg|collection\.json|README\.txt|LI
 export function createTrustZip(entries) {
   return storedZip(entries, {maxBytes: 2 * 1024 * 1024, maxEntries: 64}, TRUST_FILES);
 }
+// Raster archives are a distinct bounded export; the static-site and SVG ZIP
+// path allowlists remain unchanged.
+const TRUST_RASTER_FILES = /^(?:collection\.json|README\.txt|LICENSE|assets\/[a-z0-9-]{1,48}\.(?:png|webp))$/;
+export function createTrustRasterZip(entries) {
+  return storedZip(entries, {maxBytes: 16 * 1024 * 1024, maxEntries: 64}, TRUST_RASTER_FILES);
+}
 function storedZip(entries, {maxBytes = LIMIT, maxEntries = 128} = {}, permitted) {
   if (!Number.isInteger(maxEntries) || maxEntries < 1 || maxEntries > SITE_ZIP_MAX_ENTRIES ||
       !Array.isArray(entries) || !entries.length || entries.length > maxEntries)

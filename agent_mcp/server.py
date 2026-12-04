@@ -99,5 +99,9 @@ def validate_markup(html: str, release: str = PUBLISHED,
     return checked(catalog.validate_markup, html, release, stylesheets)
 
 
+from .widget import register_widget
+register_widget(server, search_registry, READ_ONLY)
+
+
 if __name__ == "__main__":
     server.run()

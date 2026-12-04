@@ -23,8 +23,8 @@ const server = http.createServer((req, res) => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(origin + '/docs/trust-assets.html');
-    assert.equal(await page.locator('.asset-card:visible').count(), 24);
-    assert.equal(await page.locator('.asset-card img').evaluateAll(imgs => imgs.filter(i => i.complete && i.naturalWidth > 0).length), 48);
+    assert.equal(await page.locator('.asset-card:visible').count(), 36);
+    assert.equal(await page.locator('.asset-card img').evaluateAll(imgs => imgs.filter(i => i.complete && i.naturalWidth > 0).length), 72);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.locator('#asset-search').fill('30-day');
     assert.equal(await page.locator('.asset-card:visible').count(), 1);
@@ -39,7 +39,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#asset-search').fill('no match 123');
     assert.equal(await page.locator('.asset-card:visible').count(), 0);
     await page.locator('#asset-search').fill('');
-    assert.equal(await page.locator('.asset-card:visible').count(), 24);
+    assert.equal(await page.locator('.asset-card:visible').count(), 36);
     await page.locator('#asset-editor').waitFor({state:'visible'});
     await page.locator('#edit-shape').selectOption('shield');
     await page.locator('#edit-theme').selectOption('dark');
@@ -81,6 +81,32 @@ const server = http.createServer((req, res) => {
     const restoredDownload=page.waitForEvent('download');
     await page.locator('#collection-json').click();
     assert.deepEqual(JSON.parse(fs.readFileSync(await (await restoredDownload).path())).ids,reversed.ids);
+    for(const [format,button] of [['png','collection-png'],['webp','collection-webp']]){
+      const event=page.waitForEvent('download');await page.locator('#'+button).click();
+      const download=await event;const bytes=fs.readFileSync(await download.path());
+      const entries=new Map();
+      for(let offset=0;bytes.readUInt32LE(offset)===0x04034b50;){
+        const size=bytes.readUInt32LE(offset+18),nameLength=bytes.readUInt16LE(offset+26),extra=bytes.readUInt16LE(offset+28);
+        const start=offset+30+nameLength+extra;
+        entries.set(bytes.toString('utf8',offset+30,offset+30+nameLength),bytes.subarray(start,start+size));offset=start+size;
+      }
+      assert.deepEqual([...entries.keys()].filter(x=>x.startsWith('assets/')),reversed.ids.map(id=>'assets/'+id+'.'+format));
+      assert.ok(entries.has('LICENSE'));assert.ok(entries.has('README.txt'));
+      assert.deepEqual(JSON.parse(entries.get('collection.json')).ids,reversed.ids);
+      for(const id of reversed.ids){
+        const data=entries.get('assets/'+id+'.'+format);
+        if(format==='png'){assert.equal(data.readUInt32BE(16),400);assert.equal(data.readUInt32BE(20),400);}
+        else {assert.equal(data.toString('ascii',0,4),'RIFF');assert.equal(data.toString('ascii',8,12),'WEBP');}
+      }
+    }
+    for(const ext of ['jsx','tsx']){
+      const event=page.waitForEvent('download');await page.locator('#collection-'+ext).click();
+      const d=await event;assert.equal(d.suggestedFilename(),'TrustCollection.'+ext);
+      const source=fs.readFileSync(await d.path(),'utf8');
+      assert.match(source,/MIT License/);assert.match(source,/Copyright/);
+      assert.match(source,/export default function TrustCollection/);assert.match(source,/data:image\/svg\+xml/);
+      assert.doesNotMatch(source,/dangerouslySetInnerHTML/);
+    }
     await page.locator('#edit-locale').selectOption('de');
     await page.locator('#collection-import').setInputFiles({name:'collection.json',mimeType:'application/json',buffer:files.json});
     await page.waitForFunction(()=>document.querySelector('#collection-status').textContent==='Collection restored.');
@@ -94,7 +120,7 @@ const server = http.createServer((req, res) => {
     const noJS = await browser.newContext({javaScriptEnabled:false});
     const plain = await noJS.newPage();
     await plain.goto(origin + '/docs/trust-assets.html');
-    assert.equal(await plain.locator('.asset-card:visible').count(), 24);
+    assert.equal(await plain.locator('.asset-card:visible').count(), 36);
     await plain.locator('summary').first().click();
     assert.match(await plain.locator('textarea:visible').first().inputValue(), /<img/);
     console.log('PASS: baseline gallery, mobile, CSP-safe editor, localized text, dark shield, responsive trust bar, SVG/PNG/WebP downloads, localized collection ZIP/sprite/JSON and guarded restoration');
