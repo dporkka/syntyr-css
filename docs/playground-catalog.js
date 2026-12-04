@@ -9,7 +9,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/native-recipes.css"
     ],
-    "guidance": "Real checkbox with role switch; browser owns checked state and form submission."
+    "guidance": "Real checkbox with role switch; browser owns checked state and form submission.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-switch-title\n// Load local stylesheets in order: syntyr.core.css, syntyr.native-recipes.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-switch-control\"}>{\"\\n  \"}\u003cinput id={\"catalog-notifications-switch\"} type={\"checkbox\"} role={\"switch\"} name={\"notifications\"} defaultValue={\"on\"} defaultChecked={true} />{\"\\n  \"}\u003clabel htmlFor={\"catalog-notifications-switch\"}>{\"Email notifications\"}\u003c/label>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-otp-title",
@@ -22,7 +23,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/forms.css",
       "src/native-recipes.css"
     ],
-    "guidance": "Real handlers and field validation belong to the application."
+    "guidance": "Real handlers and field validation belong to the application.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-otp-title\n// Load local stylesheets in order: syntyr.core.css, syntyr.native-recipes.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003clabel className={\"syn-label\"} htmlFor={\"catalog-code-field\"}>{\"Example six-digit code\"}\u003c/label>{\"\\n\"}\u003cinput className={\"syn-input syn-otp-input\"} id={\"catalog-code-field\"} type={\"text\"} name={\"code\"} inputMode={\"numeric\"} autoComplete={\"one-time-code\"} maxLength={6} pattern={\"[0-9]{6}\"} dir={\"ltr\"} />\u003c/>;\n}\n"
   },
   {
     "id": "catalog-date-range-title",
@@ -35,7 +37,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/forms.css",
       "src/native-recipes.css"
     ],
-    "guidance": "Real handlers and field validation belong to the application."
+    "guidance": "Real handlers and field validation belong to the application.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-date-range-title\n// Load local stylesheets in order: syntyr.core.css, syntyr.native-recipes.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cfieldset className={\"syn-fieldset\"}>\u003clegend>{\"Schedule\"}\u003c/legend>{\"\\n  \"}\u003cdiv className={\"syn-date-range\"}>{\"\\n    \"}\u003clabel className={\"syn-label\"}>{\"Start date\"}\u003cinput className={\"syn-input\"} type={\"date\"} name={\"start\"} />\u003c/label>{\"\\n    \"}\u003clabel className={\"syn-label\"}>{\"End date\"}\u003cinput className={\"syn-input\"} type={\"date\"} name={\"end\"} />\u003c/label>{\"\\n  \"}\u003c/div>{\"\\n\"}\u003c/fieldset>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-button-motion-title",
@@ -49,7 +52,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/motion.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-button-motion-title\n// Load local stylesheets in order: syntyr.core.css, syntyr.motion.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nimport type { CSSProperties } from 'react';\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-stack\"}>{\"\\n  \"}\u003cdiv className={\"syn-inline\"}>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--primary syn-button--shimmer\"}>{\"Shimmer\"}\u003c/button>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--ripple\"}>{\"Press effect\"}\u003c/button>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--gradient-border\"}>{\"Gradient border\"}\u003c/button>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--arrow\"}>{\"Continue \"}\u003cspan aria-hidden={\"true\"}>{\"\\u2192\"}\u003c/span>\u003c/button>{\"\\n  \"}\u003c/div>{\"\\n  \"}\u003cdiv className={\"syn-inline\"}>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--primary\"} aria-busy={\"true\"} disabled={true}>\u003cspan className={\"syn-loader syn-loader--ring\"} style={{\"--syn-loader-size\": \"1em\"} as CSSProperties} aria-hidden={\"true\"}>\u003c/span>{\"Saving\\u2026\"}\u003c/button>{\"\\n    \"}\u003cspan role={\"status\"}>{\"Request pending (example)\"}\u003c/span>{\"\\n  \"}\u003c/div>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-image-bento-title",
@@ -63,7 +67,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/recipes.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-image-bento-title\n// Load local stylesheets in order: syntyr.core.css, syntyr.recipes.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nimport type { CSSProperties } from 'react';\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-bento-grid\"}>{\"\\n  \"}\u003carticle className={\"syn-panel syn-bento-card--wide\"} style={{\"display\": \"grid\", \"gridTemplateColumns\": \"minmax(0,1fr)\", \"--syn-panel-padding\": \"0\", \"overflow\": \"hidden\"} as CSSProperties}>{\"\\n    \"}\u003cimg src={\"../assets/gallery-architecture.svg\"} alt={\"\"} width={\"480\"} height={\"270\"} style={{\"gridArea\": \"1/1\", \"width\": \"100%\", \"height\": \"100%\", \"minHeight\": \"12rem\", \"objectFit\": \"cover\"} as CSSProperties} />{\"\\n    \"}\u003cdiv className={\"syn-stack\"} style={{\"gridArea\": \"1/1\", \"alignSelf\": \"end\", \"zIndex\": \"1\", \"padding\": \"1rem\", \"background\": \"var(--syn-surface)\", \"color\": \"var(--syn-text)\"} as CSSProperties}>{\"\\n      \"}\u003ch3>{\"Featured workspace\"}\u003c/h3>\u003cp>{\"Explore the layout and design.\"}\u003c/p>{\"\\n      \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--outline\"}>{\"View project\"}\u003c/button>{\"\\n    \"}\u003c/div>{\"\\n  \"}\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"}>\u003ch3>{\"Built for teams\"}\u003c/h3>\u003cp>{\"Flexible composition across different screen widths.\"}\u003c/p>\u003c/article>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-business-cards-title",
@@ -79,7 +84,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/patterns.css",
       "src/components/typography.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-business-cards-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nimport type { CSSProperties } from 'react';\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-grid\"} style={{\"--syn-grid-min\": \"14rem\"} as CSSProperties}>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"}>\u003ch3>{\"Calendar integration\"}\u003c/h3>\u003cp className={\"syn-status syn-status--success\"}>{\"Connected\"}\u003c/p>\u003cp className={\"syn-muted\"}>{\"Last synced 5 minutes ago.\"}\u003c/p>\u003cbutton type={\"button\"} className={\"syn-button syn-button--outline\"}>{\"Manage connection\"}\u003c/button>\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"}>\u003ch3>{\"New notification\"}\u003c/h3>\u003cp className={\"syn-status syn-status--warning\"}>{\"Unread\"}\u003c/p>\u003cp>{\"Review the latest account activity.\"}\u003c/p>\u003cbutton type={\"button\"} className={\"syn-button syn-button--ghost\"}>{\"Mark as read\"}\u003c/button>\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"}>\u003cdiv className={\"syn-inline\"}>\u003cspan className={\"syn-avatar\"} aria-hidden={\"true\"}>{\"AM\"}\u003c/span>\u003ch3>{\"Alex Morgan\"}\u003c/h3>\u003c/div>\u003cp className={\"syn-muted\"}>{\"Account administrator\"}\u003c/p>\u003cbutton type={\"button\"} className={\"syn-button\"}>{\"View profile\"}\u003c/button>\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"}>\u003ch3>{\"Inventory item\"}\u003c/h3>\u003cp className={\"syn-stat-value\"}>{\"24\"}\u003c/p>\u003cp className={\"syn-status syn-status--success\"}>{\"In stock\"}\u003c/p>\u003cbutton type={\"button\"} className={\"syn-button syn-button--outline\"}>{\"View details\"}\u003c/button>\u003c/article>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-segmented-controls-title",
@@ -94,7 +100,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/components/patterns.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-segmented-controls-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-stack\"}>{\"\\n  \"}\u003cform className={\"syn-stack\"}>{\"\\n    \"}\u003cfieldset className={\"syn-fieldset\"}>\u003clegend>{\"Display density\"}\u003c/legend>\u003cdiv className={\"syn-filter-choices\"}>{\"\\n      \"}\u003clabel className={\"syn-chip\"}>\u003cinput type={\"radio\"} name={\"density\"} defaultValue={\"comfortable\"} defaultChecked={true} />{\"Comfortable\"}\u003c/label>{\"\\n      \"}\u003clabel className={\"syn-chip\"}>\u003cinput type={\"radio\"} name={\"density\"} defaultValue={\"compact\"} />{\"Compact\"}\u003c/label>{\"\\n    \"}\u003c/div>\u003c/fieldset>{\"\\n    \"}\u003cfieldset className={\"syn-fieldset\"}>\u003clegend>{\"Preferences\"}\u003c/legend>\u003cdiv className={\"syn-filter-choices\"}>\u003clabel className={\"syn-chip\"}>\u003cinput type={\"checkbox\"} name={\"include-archived\"} />{\"Include archived\"}\u003c/label>\u003c/div>\u003c/fieldset>{\"\\n  \"}\u003c/form>{\"\\n  \"}\u003cdiv className={\"syn-inline\"}>\u003cbutton type={\"button\"} className={\"syn-button syn-button--primary\"} aria-busy={\"true\"} disabled={true}>{\"Saving\\u2026\"}\u003c/button>\u003cspan role={\"status\"}>{\"Request pending (example)\"}\u003c/span>\u003c/div>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-expandable-card-title",
@@ -107,7 +114,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/components/typography.css"
     ],
-    "guidance": "Choose native headings and accessible labels."
+    "guidance": "Choose native headings and accessible labels.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-expandable-card-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003carticle className={\"syn-panel syn-stack\"}>{\"\\n  \"}\u003ch3>{\"Account activity\"}\u003c/h3>{\"\\n  \"}\u003cp>{\"Recent changes are ready to review.\"}\u003c/p>{\"\\n  \"}\u003cdetails>\u003csummary>{\"View activity details\"}\u003c/summary>\u003cul className={\"syn-list\"}>\u003cli>{\"Account preferences updated\"}\u003c/li>\u003cli>{\"Weekly report generated\"}\u003c/li>\u003c/ul>\u003c/details>{\"\\n\"}\u003c/article>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-expressive-surfaces-title",
@@ -119,7 +127,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/layout.css"
     ],
-    "guidance": "Choose native headings and accessible labels."
+    "guidance": "Choose native headings and accessible labels.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-expressive-surfaces-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nimport type { CSSProperties } from 'react';\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-grid\"} style={{\"--syn-grid-min\": \"12rem\"} as CSSProperties}>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-bg\": \"color-mix(in srgb,var(--syn-surface) 92%,transparent)\", \"--syn-panel-radius\": \"1rem\", \"backdropFilter\": \"blur(8px)\"} as CSSProperties}>\u003ch3>{\"Frosted\"}\u003c/h3>\u003cp>{\"Subtle translucent surface.\"}\u003c/p>\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-border-width\": \"3px\", \"--syn-panel-border-color\": \"var(--syn-text)\", \"boxShadow\": \"4px 4px 0 var(--syn-text)\"} as CSSProperties}>\u003ch3>{\"Brutalist\"}\u003c/h3>\u003cp>{\"Strong graphic outline.\"}\u003c/p>\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-bg\": \"radial-gradient(circle at top left,var(--syn-accent-soft),transparent 75%) var(--syn-surface)\", \"--syn-panel-radius\": \".75rem\"} as CSSProperties}>\u003ch3>{\"Spotlight\"}\u003c/h3>\u003cp>{\"Soft thematic emphasis.\"}\u003c/p>\u003c/article>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-editorial-cards-title",
@@ -133,7 +142,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/components/typography.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-editorial-cards-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nimport type { CSSProperties } from 'react';\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-grid\"} style={{\"--syn-grid-min\": \"14rem\"} as CSSProperties}>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-radius\": \"1rem\", \"--syn-panel-bg\": \"var(--syn-surface-hi)\"} as CSSProperties}>\u003ch3>{\"Featured project\"}\u003c/h3>\u003cp>{\"Explore the design system behind a new workspace.\"}\u003c/p>\u003cbutton type={\"button\"} className={\"syn-button syn-button--outline\"}>{\"View project\"}\u003c/button>\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-radius\": \"1rem\"} as CSSProperties}>\u003ch3>{\"Example testimonial\"}\u003c/h3>\u003cblockquote>{\"\\u201cThe consistent interface made onboarding simpler.\\u201d\"}\u003c/blockquote>\u003cp className={\"syn-caption\"}>{\"Illustrative quote, not customer evidence.\"}\u003c/p>\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-radius\": \"1rem\"} as CSSProperties}>\u003ch3>{\"Built for teams\"}\u003c/h3>\u003cp>{\"Reusable layouts and straightforward theme controls.\"}\u003c/p>\u003c/article>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-selectable-cards-title",
@@ -147,7 +157,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/components/patterns.css"
     ],
-    "guidance": "Real handlers and field validation belong to the application."
+    "guidance": "Real handlers and field validation belong to the application.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-selectable-cards-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nimport type { CSSProperties } from 'react';\nexport default function CatalogExample() {\n  return \u003c>\u003cform className={\"syn-stack\"}>{\"\\n  \"}\u003cfieldset className={\"syn-fieldset\"}>{\"\\n    \"}\u003clegend>{\"Choose a plan\"}\u003c/legend>{\"\\n    \"}\u003cdiv className={\"syn-grid\"} style={{\"--syn-grid-min\": \"12rem\"} as CSSProperties}>{\"\\n      \"}\u003clabel className={\"syn-choice-card\"}>\u003cinput className={\"syn-input\"} type={\"radio\"} name={\"catalog-plan\"} defaultValue={\"starter\"} defaultChecked={true} />\u003cspan>\u003cstrong>{\"Starter\"}\u003c/strong>\u003csmall>{\"For small teams\"}\u003c/small>\u003c/span>\u003c/label>{\"\\n      \"}\u003clabel className={\"syn-choice-card\"}>\u003cinput className={\"syn-input\"} type={\"radio\"} name={\"catalog-plan\"} defaultValue={\"growth\"} />\u003cspan>\u003cstrong>{\"Growth\"}\u003c/strong>\u003csmall>{\"For larger teams\"}\u003c/small>\u003c/span>\u003c/label>{\"\\n      \"}\u003clabel className={\"syn-choice-card\"}>\u003cinput className={\"syn-input\"} type={\"radio\"} name={\"catalog-plan\"} defaultValue={\"enterprise\"} disabled={true} />\u003cspan>\u003cstrong>{\"Enterprise\"}\u003c/strong>\u003csmall>{\"Not available\"}\u003c/small>\u003c/span>\u003c/label>{\"\\n    \"}\u003c/div>{\"\\n  \"}\u003c/fieldset>{\"\\n  \"}\u003cfieldset className={\"syn-fieldset\"}>{\"\\n    \"}\u003clegend>{\"Optional features\"}\u003c/legend>{\"\\n    \"}\u003cdiv className={\"syn-grid\"} style={{\"--syn-grid-min\": \"12rem\"} as CSSProperties}>{\"\\n      \"}\u003clabel className={\"syn-choice-card\"}>\u003cinput className={\"syn-input\"} type={\"checkbox\"} name={\"catalog-features\"} defaultValue={\"reports\"} />\u003cspan>\u003cstrong>{\"Reports\"}\u003c/strong>\u003csmall>{\"Weekly summaries\"}\u003c/small>\u003c/span>\u003c/label>{\"\\n      \"}\u003clabel className={\"syn-choice-card\"}>\u003cinput className={\"syn-input\"} type={\"checkbox\"} name={\"catalog-features\"} defaultValue={\"alerts\"} />\u003cspan>\u003cstrong>{\"Alerts\"}\u003c/strong>\u003csmall>{\"Activity updates\"}\u003c/small>\u003c/span>\u003c/label>{\"\\n    \"}\u003c/div>{\"\\n  \"}\u003c/fieldset>{\"\\n\"}\u003c/form>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-split-actions-title",
@@ -162,7 +173,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/overlays.css",
       "src/components/patterns.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-split-actions-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-button-group\"} role={\"group\"} aria-label={\"Export actions\"}>{\"\\n  \"}\u003cbutton className={\"syn-button syn-button--primary\"} type={\"button\"}>{\"Export CSV\"}\u003c/button>{\"\\n  \"}\u003cbutton className={\"syn-button syn-button--icon\"} type={\"button\"} popoverTarget={\"catalog-split-options\"} aria-label={\"More export options\"}>\u003cspan aria-hidden={\"true\"}>{\"\\u25be\"}\u003c/span>\u003c/button>{\"\\n  \"}\u003cdiv id={\"catalog-split-options\"} popover={\"\"} className={\"syn-popover\"}>{\"\\n    \"}\u003cdiv className={\"syn-stack\"}>{\"\\n      \"}\u003cbutton className={\"syn-button\"} type={\"button\"}>{\"Export JSON\"}\u003c/button>{\"\\n      \"}\u003cbutton className={\"syn-button\"} type={\"button\"}>{\"Export PDF\"}\u003c/button>{\"\\n      \"}\u003cbutton className={\"syn-button syn-button--ghost\"} type={\"button\"} popoverTarget={\"catalog-split-options\"} popoverTargetAction={\"hide\"}>{\"Close options\"}\u003c/button>{\"\\n    \"}\u003c/div>{\"\\n  \"}\u003c/div>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-button-styles-title",
@@ -176,7 +188,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/components/patterns.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-button-styles-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nimport type { CSSProperties } from 'react';\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-stack\"}>{\"\\n  \"}\u003cdiv className={\"syn-inline\"}>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--primary\"} style={{\"--syn-button-radius\": \"999px\"} as CSSProperties}>{\"Pill\"}\u003c/button>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button\"} style={{\"--syn-button-radius\": \".75rem\", \"--syn-button-border-width\": \"2px\"} as CSSProperties}>{\"Bold border\"}\u003c/button>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button\"} style={{\"--syn-button-bg\": \"var(--syn-accent-soft)\", \"--syn-button-hover-bg\": \"var(--syn-surface-hover)\"} as CSSProperties}>{\"Soft tint\"}\u003c/button>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--ghost\"}>{\"Ghost\"}\u003c/button>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--danger\"}>{\"Remove\"}\u003c/button>{\"\\n  \"}\u003c/div>{\"\\n  \"}\u003cdiv className={\"syn-inline\"}>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--small\"}>{\"Compact\"}\u003c/button>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button\"} style={{\"--syn-button-padding-inline\": \"1.75rem\", \"minBlockSize\": \"3.25rem\"} as CSSProperties}>{\"Large\"}\u003c/button>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--icon\"} aria-label={\"Add item\"}>\u003cspan aria-hidden={\"true\"}>{\"+\"}\u003c/span>\u003c/button>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--primary\"} disabled={true}>{\"Unavailable\"}\u003c/button>{\"\\n  \"}\u003c/div>{\"\\n  \"}\u003cdiv className={\"syn-button-group\"} role={\"group\"} aria-label={\"Example actions\"}>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--primary\"}>{\"Save\"}\u003c/button>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--outline\"}>{\"Preview\"}\u003c/button>{\"\\n  \"}\u003c/div>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-card-styles-title",
@@ -188,7 +201,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/layout.css"
     ],
-    "guidance": "Choose native headings and accessible labels."
+    "guidance": "Choose native headings and accessible labels.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-card-styles-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nimport type { CSSProperties } from 'react';\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-grid\"} style={{\"--syn-grid-min\": \"12rem\"} as CSSProperties}>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"}>\u003ch3>{\"Flat\"}\u003c/h3>\u003cp>{\"Neutral content surface.\"}\u003c/p>\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-radius\": \"1rem\"} as CSSProperties}>\u003ch3>{\"Rounded\"}\u003c/h3>\u003cp>{\"Soft editorial surface.\"}\u003c/p>\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-panel--raised syn-stack\"} style={{\"--syn-panel-radius\": \".75rem\"} as CSSProperties}>\u003ch3>{\"Elevated\"}\u003c/h3>\u003cp>{\"Emphasized content.\"}\u003c/p>\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-border-width\": \"2px\", \"--syn-panel-border-color\": \"var(--syn-accent)\"} as CSSProperties}>\u003ch3>{\"Outlined\"}\u003c/h3>\u003cp>{\"Strong visual boundary.\"}\u003c/p>\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-bg\": \"var(--syn-surface-recessed)\"} as CSSProperties}>\u003ch3>{\"Recessed\"}\u003c/h3>\u003cp>{\"Secondary information.\"}\u003c/p>\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-bg\": \"var(--syn-surface-hi)\", \"--syn-panel-radius\": \".5rem\"} as CSSProperties}>\u003ch3>{\"Tinted\"}\u003c/h3>\u003cp>{\"Theme-relative color.\"}\u003c/p>\u003c/article>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-application-cards-title",
@@ -204,7 +218,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/patterns.css",
       "src/components/typography.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-application-cards-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nimport type { CSSProperties } from 'react';\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-grid\"} style={{\"--syn-grid-min\": \"14rem\"} as CSSProperties}>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-radius\": \".75rem\"} as CSSProperties}>{\"\\n    \"}\u003ch3 className={\"syn-stat-label\"}>{\"Active projects\"}\u003c/h3>{\"\\n    \"}\u003cp className={\"syn-stat-value\"}>{\"24\"}\u003c/p>{\"\\n    \"}\u003cp className={\"syn-status syn-status--success\"}>{\"4 more this month\"}\u003c/p>{\"\\n  \"}\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-radius\": \".75rem\"} as CSSProperties}>{\"\\n    \"}\u003ch3>{\"Team workspace\"}\u003c/h3>{\"\\n    \"}\u003cp className={\"syn-muted\"}>{\"Organize projects and collaborate.\"}\u003c/p>{\"\\n    \"}\u003cp className={\"syn-stat-value\"}>{\"$19\"}\u003c/p>{\"\\n    \"}\u003cp className={\"syn-caption\"}>{\"Per month, example plan\"}\u003c/p>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--primary\"}>{\"Choose plan\"}\u003c/button>{\"\\n  \"}\u003c/article>{\"\\n  \"}\u003carticle className={\"syn-panel syn-stack\"} style={{\"--syn-panel-radius\": \".75rem\"} as CSSProperties}>{\"\\n    \"}\u003cp className={\"syn-status syn-status--warning\"}>{\"Needs review\"}\u003c/p>{\"\\n    \"}\u003ch3>{\"Quarterly report\"}\u003c/h3>{\"\\n    \"}\u003cp className={\"syn-muted\"}>{\"Review the draft before sharing.\"}\u003c/p>{\"\\n    \"}\u003cdiv className={\"syn-inline\"}>{\"\\n      \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--outline\"}>{\"Review\"}\u003c/button>{\"\\n      \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--ghost\"}>{\"Defer\"}\u003c/button>{\"\\n    \"}\u003c/div>{\"\\n  \"}\u003c/article>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-buttons-title",
@@ -217,7 +232,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/buttons.css",
       "src/components/layout.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-buttons-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-inline\"}>{\"\\n  \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--primary\"}>{\"Save changes\"}\u003c/button>{\"\\n  \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--outline\"}>{\"Preview\"}\u003c/button>{\"\\n  \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--danger\"}>{\"Remove draft\"}\u003c/button>{\"\\n  \"}\u003cbutton type={\"button\"} className={\"syn-button syn-button--ghost\"}>{\"Cancel\"}\u003c/button>{\"\\n  \"}\u003cbutton type={\"button\"} className={\"syn-button\"} disabled={true}>{\"Disabled\"}\u003c/button>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-forms-title",
@@ -229,7 +245,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/forms.css"
     ],
-    "guidance": "Real handlers and field validation belong to the application."
+    "guidance": "Real handlers and field validation belong to the application.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-forms-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-form\"}>{\"\\n  \"}\u003clabel className={\"syn-label\"} htmlFor={\"catalog-email\"}>{\"Email address\"}\u003c/label>{\"\\n  \"}\u003cinput className={\"syn-input\"} id={\"catalog-email\"} type={\"email\"} placeholder={\"you@example.com\"} required={true} />{\"\\n  \"}\u003cp className={\"syn-help\"}>{\"Use your work email.\"}\u003c/p>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-native-controls-title",
@@ -241,7 +258,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/forms.css"
     ],
-    "guidance": "Real handlers and field validation belong to the application."
+    "guidance": "Real handlers and field validation belong to the application.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-native-controls-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-form\"} id={\"catalog-native-controls\"}>{\"\\n  \"}\u003clabel className={\"syn-label\"} htmlFor={\"catalog-range\"}>{\"Threshold\"}\u003c/label>{\"\\n  \"}\u003cinput id={\"catalog-range\"} type={\"range\"} className={\"syn-input\"} min={\"0\"} max={\"100\"} defaultValue={\"60\"} />{\"\\n  \"}\u003clabel className={\"syn-label\"} htmlFor={\"catalog-file\"}>{\"Attach artwork\"}\u003c/label>{\"\\n  \"}\u003cinput id={\"catalog-file\"} type={\"file\"} className={\"syn-input\"} />{\"\\n  \"}\u003clabel className={\"syn-label\"} htmlFor={\"catalog-color\"}>{\"Accent color\"}\u003c/label>{\"\\n  \"}\u003cinput id={\"catalog-color\"} type={\"color\"} className={\"syn-input\"} defaultValue={\"#3355aa\"} />{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-interaction-card-0",
@@ -253,7 +271,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/overlays.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-interaction-card-0\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection aria-labelledby={\"catalog-faq-heading\"}>{\"\\n  \"}\u003ch3 id={\"catalog-faq-heading\"}>{\"Common questions\"}\u003c/h3>{\"\\n  \"}\u003cdetails className={\"syn-details\"} name={\"catalog-interaction-faq\"} open={true}>{\"\\n    \"}\u003csummary>{\"Can I use standard HTML?\"}\u003c/summary>{\"\\n    \"}\u003cp>{\"Yes, Syntyr styles browser-native elements.\"}\u003c/p>{\"\\n  \"}\u003c/details>{\"\\n  \"}\u003cdetails className={\"syn-details\"} name={\"catalog-interaction-faq\"}>{\"\\n    \"}\u003csummary>{\"Do I need a JavaScript runtime?\"}\u003c/summary>{\"\\n    \"}\u003cp>{\"No. Native disclosures handle their own open state.\"}\u003c/p>{\"\\n  \"}\u003c/details>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-interaction-card-1",
@@ -266,7 +285,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/buttons.css",
       "src/components/forms.css"
     ],
-    "guidance": "Real handlers and field validation belong to the application."
+    "guidance": "Real handlers and field validation belong to the application.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-interaction-card-1\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csearch aria-label={\"Search example inventory\"}>{\"\\n  \"}\u003cform className={\"syn-form\"} action={\"../examples/native-interactions.html\"} method={\"get\"}>{\"\\n    \"}\u003clabel className={\"syn-label\"} htmlFor={\"catalog-inventory-query\"}>{\"Inventory search\"}\u003c/label>{\"\\n    \"}\u003cinput className={\"syn-input\"} id={\"catalog-inventory-query\"} type={\"search\"} name={\"q\"} required={true} placeholder={\"Enter a keyword\"} />{\"\\n    \"}\u003cbutton className={\"syn-button syn-button--primary\"} type={\"submit\"}>{\"Search\"}\u003c/button>{\"\\n  \"}\u003c/form>{\"\\n\"}\u003c/search>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-interaction-card-2",
@@ -280,7 +300,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/components/overlays.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-interaction-card-2\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-inline\"}>{\"\\n  \"}\u003cbutton type={\"button\"} className={\"syn-button\"} {...{commandFor:\"catalog-interaction-dialog\"}} {...{command:\"show-modal\"}}>{\"Open confirmation\"}\u003c/button>{\"\\n  \"}\u003cdialog className={\"syn-dialog\"} id={\"catalog-interaction-dialog\"} aria-labelledby={\"catalog-interaction-dialog-title\"}>{\"\\n    \"}\u003ch3 id={\"catalog-interaction-dialog-title\"}>{\"Confirm preview?\"}\u003c/h3>{\"\\n    \"}\u003cp>{\"This static example changes no data.\"}\u003c/p>{\"\\n    \"}\u003cform method={\"dialog\"} className={\"syn-inline\"}>{\"\\n      \"}\u003cbutton className={\"syn-button syn-button--outline\"} type={\"submit\"} value={\"cancel\"} autoFocus={true}>{\"Cancel\"}\u003c/button>{\"\\n      \"}\u003cbutton className={\"syn-button syn-button--primary\"} type={\"submit\"} value={\"confirm\"}>{\"Confirm preview\"}\u003c/button>{\"\\n    \"}\u003c/form>{\"\\n  \"}\u003c/dialog>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-interaction-card-3",
@@ -292,7 +313,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/forms.css"
     ],
-    "guidance": "Real handlers and field validation belong to the application."
+    "guidance": "Real handlers and field validation belong to the application.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-interaction-card-3\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-form\"}>{\"\\n  \"}\u003clabel className={\"syn-label\"} htmlFor={\"catalog-suggested-city\"}>{\"City\"}\u003c/label>{\"\\n  \"}\u003cinput className={\"syn-input\"} id={\"catalog-suggested-city\"} name={\"city\"} list={\"catalog-city-options\"} placeholder={\"Start typing a city\"} />{\"\\n  \"}\u003cdatalist id={\"catalog-city-options\"}>{\"\\n    \"}\u003coption value={\"Bras\\u00edlia\"}>\u003c/option>{\"\\n    \"}\u003coption value={\"Chicago\"}>\u003c/option>{\"\\n    \"}\u003coption value={\"New York\"}>\u003c/option>{\"\\n  \"}\u003c/datalist>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-interaction-card-4",
@@ -305,7 +327,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/semantic.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-interaction-card-4\n// Load local stylesheets in order: syntyr.core.css, syntyr.semantic.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-semantic syn-stack\"}>{\"\\n  \"}\u003clabel htmlFor={\"catalog-capacity-meter\"}>{\"Utilization\"}\u003c/label>{\"\\n  \"}\u003cmeter id={\"catalog-capacity-meter\"} min={\"0\"} max={\"100\"} low={20} high={85} optimum={40} value={\"68\"}>{\"68%\"}\u003c/meter>{\"\\n  \"}\u003clabel htmlFor={\"catalog-inventory-output\"}>{\"Matching inventory\"}\u003c/label>{\"\\n  \"}\u003coutput id={\"catalog-inventory-output\"} name={\"results\"}>{\"42 available locations\"}\u003c/output>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-panels-title",
@@ -318,7 +341,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/components/typography.css"
     ],
-    "guidance": "Choose native headings and accessible labels."
+    "guidance": "Choose native headings and accessible labels.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-panels-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nimport type { CSSProperties } from 'react';\nexport default function CatalogExample() {\n  return \u003c>\u003carticle className={\"syn-panel syn-panel--cut\"} style={{\"--syn-surface\": \"var(--syn-surface-hi)\"} as CSSProperties}>{\"\\n  \"}\u003ch3 className={\"syn-heading\"}>{\"Workspace settings\"}\u003c/h3>{\"\\n  \"}\u003cp>{\"Use scoped CSS properties to customize an individual panel.\"}\u003c/p>{\"\\n\"}\u003c/article>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-metrics-title",
@@ -330,7 +354,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/patterns.css"
     ],
-    "guidance": "Named container must be an ancestor of responsive children."
+    "guidance": "Named container must be an ancestor of responsive children.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-metrics-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection className={\"syn-region\"} aria-label={\"Service metrics\"}>{\"\\n  \"}\u003cdiv className={\"syn-stats\"}>{\"\\n    \"}\u003carticle className={\"syn-stat\"}>\u003cspan className={\"syn-stat-label\"}>{\"UPTIME\"}\u003c/span>\u003cstrong className={\"syn-stat-value\"}>{\"99.9%\"}\u003c/strong>\u003c/article>{\"\\n    \"}\u003carticle className={\"syn-stat\"}>\u003cspan className={\"syn-stat-label\"}>{\"USERS\"}\u003c/span>\u003cstrong className={\"syn-stat-value\"}>{\"2,840\"}\u003c/strong>\u003c/article>{\"\\n  \"}\u003c/div>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-tables-title",
@@ -342,7 +367,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/data.css"
     ],
-    "guidance": "Use proper headers, captions and scroll containers."
+    "guidance": "Use proper headers, captions and scroll containers.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-tables-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-table-wrap\"}>{\"\\n  \"}\u003ctable className={\"syn-table\"}>{\"\\n    \"}\u003ccaption>{\"Recent deployments\"}\u003c/caption>{\"\\n    \"}\u003cthead>\u003ctr>\u003cth scope={\"col\"}>{\"Build\"}\u003c/th>\u003cth scope={\"col\"}>{\"Status\"}\u003c/th>\u003c/tr>\u003c/thead>{\"\\n    \"}\u003ctbody>\u003ctr>\u003ctd>{\"v1.2\"}\u003c/td>\u003ctd>{\"Passed\"}\u003c/td>\u003c/tr>\u003ctr>\u003ctd>{\"v1.1\"}\u003c/td>\u003ctd>{\"Passed\"}\u003c/td>\u003c/tr>\u003c/tbody>{\"\\n  \"}\u003c/table>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-alerts-title",
@@ -354,7 +380,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/typography.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-alerts-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-alert\"}>{\"Your changes have been saved.\"}\u003c/div>{\"\\n\"}\u003cdiv className={\"syn-alert syn-alert--danger\"}>{\"Could not connect. Try again.\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-disclosures-title",
@@ -366,7 +393,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/overlays.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-disclosures-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdetails className={\"syn-details\"}>{\"\\n  \"}\u003csummary>{\"What does Syntyr require?\"}\u003c/summary>{\"\\n  \"}\u003cp>{\"Just CSS and semantic HTML. JavaScript is optional.\"}\u003c/p>{\"\\n\"}\u003c/details>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-breadcrumbs-title",
@@ -378,7 +406,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/patterns.css"
     ],
-    "guidance": "Real links and aria-current only for the actual current page."
+    "guidance": "Real links and aria-current only for the actual current page.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-breadcrumbs-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cnav className={\"syn-breadcrumbs\"} aria-label={\"Breadcrumb\"}>{\"\\n  \"}\u003col>{\"\\n    \"}\u003cli>\u003ca href={\"/\"}>{\"Home\"}\u003c/a>\u003c/li>{\"\\n    \"}\u003cli>\u003cspan aria-current={\"page\"}>{\"Settings\"}\u003c/span>\u003c/li>{\"\\n  \"}\u003c/ol>{\"\\n\"}\u003c/nav>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-progress-title",
@@ -391,7 +420,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/data.css",
       "src/components/forms.css"
     ],
-    "guidance": "Real handlers and field validation belong to the application."
+    "guidance": "Real handlers and field validation belong to the application.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-progress-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003clabel className={\"syn-label\"} htmlFor={\"catalog-progress\"}>{\"Uploading files\"}\u003c/label>{\"\\n\"}\u003cprogress id={\"catalog-progress\"} className={\"syn-meter\"} value={\"65\"} max={\"100\"}>{\"65%\"}\u003c/progress>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-pricing-title",
@@ -404,7 +434,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/buttons.css",
       "src/components/patterns.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-pricing-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection className={\"syn-region\"} aria-label={\"Example plans\"}>{\"\\n  \"}\u003cdiv className={\"syn-pricing\"}>{\"\\n    \"}\u003carticle className={\"syn-price-card\"}>\u003ch3>{\"Starter\"}\u003c/h3>\u003cp className={\"syn-price-value\"}>{\"$19\"}\u003c/p>\u003ca href={\"#catalog-top\"} className={\"syn-button\"}>{\"Explore\"}\u003c/a>\u003c/article>{\"\\n    \"}\u003carticle className={\"syn-price-card\"} data-syn-featured={\"\"}>\u003ch3>{\"Pro\"}\u003c/h3>\u003cp className={\"syn-price-value\"}>{\"$49\"}\u003c/p>\u003ca href={\"#catalog-top\"} className={\"syn-button syn-button--primary\"}>{\"Explore\"}\u003c/a>\u003c/article>{\"\\n  \"}\u003c/div>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-typography-and-inline-text-title",
@@ -416,7 +447,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/typography.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-typography-and-inline-text-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection aria-label={\"Typography sample\"}>{\"\\n  \"}\u003ch2 className={\"syn-heading\"}>{\"Design with native text\"}\u003c/h2>{\"\\n  \"}\u003cp>{\"Combine \"}\u003cstrong>{\"importance\"}\u003c/strong>{\", \"}\u003cem>{\"emphasis\"}\u003c/em>{\", and \"}\u003cmark>{\"relevance\"}\u003c/mark>{\".\"}\u003c/p>{\"\\n  \"}\u003cp>\u003csmall>{\"Small print belongs in meaningful supporting text.\"}\u003c/small>\u003c/p>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-code-and-keyboard-input-title",
@@ -426,7 +458,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "html": "\u003csection aria-label=\"Code sample\">\n  \u003cp>Press \u003ckbd>Ctrl\u003c/kbd> + \u003ckbd>K\u003c/kbd> to search.\u003c/p>\n  \u003cpre tabindex=\"0\">\u003ccode>&lt;button type=\"button\"&gt;Save&lt;/button&gt;\u003c/code>\u003c/pre>\n\u003c/section>",
     "keywords": "code pre kbd developer shortcut snippet monospace",
     "source_files": [],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-code-and-keyboard-input-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection aria-label={\"Code sample\"}>{\"\\n  \"}\u003cp>{\"Press \"}\u003ckbd>{\"Ctrl\"}\u003c/kbd>{\" + \"}\u003ckbd>{\"K\"}\u003c/kbd>{\" to search.\"}\u003c/p>{\"\\n  \"}\u003cpre tabIndex={0}>\u003ccode>{\"\u003cbutton type=\\\"button\\\">Save\u003c/button>\"}\u003c/code>\u003c/pre>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-ordered-and-unordered-lists-title",
@@ -439,7 +472,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/components/typography.css"
     ],
-    "guidance": "Native list markers and order preserved. Use in core-only scopes; semantic mode handles unclassed lists."
+    "guidance": "Native list markers and order preserved. Use in core-only scopes; semantic mode handles unclassed lists.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-ordered-and-unordered-lists-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-grid\"}>{\"\\n  \"}\u003cul className={\"syn-list syn-list--accent\"}>\u003cli>{\"Accessible markup\"}\u003c/li>\u003cli>{\"Scoped styling\"}\u003c/li>\u003c/ul>{\"\\n  \"}\u003col className={\"syn-list syn-list--compact\"}>\u003cli>{\"Add the stylesheet\"}\u003c/li>\u003cli>{\"Choose a theme\"}\u003c/li>\u003c/ol>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-definition-list-title",
@@ -449,7 +483,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "html": "\u003cdl>\n  \u003cdt>Deployment\u003c/dt>\u003cdd>Production\u003c/dd>\n  \u003cdt>Region\u003c/dt>\u003cdd>Americas\u003c/dd>\n\u003c/dl>",
     "keywords": "description terms dl dt dd metadata key value",
     "source_files": [],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-definition-list-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdl>{\"\\n  \"}\u003cdt>{\"Deployment\"}\u003c/dt>\u003cdd>{\"Production\"}\u003c/dd>{\"\\n  \"}\u003cdt>{\"Region\"}\u003c/dt>\u003cdd>{\"Americas\"}\u003c/dd>{\"\\n\"}\u003c/dl>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-article-with-header-and-footer-title",
@@ -461,7 +496,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/layout.css"
     ],
-    "guidance": "Choose native headings and accessible labels."
+    "guidance": "Choose native headings and accessible labels.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-article-with-header-and-footer-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003carticle className={\"syn-panel\"}>{\"\\n  \"}\u003cheader>\u003ch3>{\"Release notes\"}\u003c/h3>\u003c/header>{\"\\n  \"}\u003cp>{\"Native-first components reduce upkeep.\"}\u003c/p>{\"\\n  \"}\u003cfooter>\u003csmall>{\"Updated November 2026\"}\u003c/small>\u003c/footer>{\"\\n\"}\u003c/article>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-fieldset-and-choice-inputs-title",
@@ -473,7 +509,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/buttons.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-fieldset-and-choice-inputs-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cform action={\"#catalog-top\"} method={\"get\"}>{\"\\n  \"}\u003cfieldset>{\"\\n    \"}\u003clegend>{\"Notification frequency\"}\u003c/legend>{\"\\n    \"}\u003clabel>\u003cinput type={\"radio\"} name={\"catalog-frequency\"} defaultValue={\"daily\"} defaultChecked={true} />{\" Daily\"}\u003c/label>{\"\\n    \"}\u003clabel>\u003cinput type={\"radio\"} name={\"catalog-frequency\"} defaultValue={\"weekly\"} />{\" Weekly\"}\u003c/label>{\"\\n  \"}\u003c/fieldset>{\"\\n  \"}\u003clabel>\u003cinput type={\"checkbox\"} name={\"catalog-updates\"} defaultChecked={true} />{\" Product updates\"}\u003c/label>{\"\\n  \"}\u003cbutton type={\"submit\"} className={\"syn-button\"}>{\"Apply\"}\u003c/button>{\"\\n\"}\u003c/form>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-select-and-textarea-title",
@@ -485,7 +522,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/forms.css"
     ],
-    "guidance": "Real handlers and field validation belong to the application."
+    "guidance": "Real handlers and field validation belong to the application.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-select-and-textarea-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-form\"}>{\"\\n  \"}\u003clabel className={\"syn-label\"} htmlFor={\"catalog-role\"}>{\"Role\"}\u003c/label>{\"\\n  \"}\u003cselect className={\"syn-input\"} id={\"catalog-role\"}>{\"\\n    \"}\u003coption>{\"Designer\"}\u003c/option>\u003coption>{\"Developer\"}\u003c/option>{\"\\n  \"}\u003c/select>{\"\\n  \"}\u003clabel className={\"syn-label\"} htmlFor={\"catalog-note\"}>{\"Notes\"}\u003c/label>{\"\\n  \"}\u003ctextarea className={\"syn-input\"} id={\"catalog-note\"} rows={2} placeholder={\"Optional details\"} defaultValue={\"\"} />{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-dates-and-structured-values-title",
@@ -495,7 +533,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "html": "\u003cdl>\n  \u003cdt>Launch\u003c/dt>\u003cdd>\u003ctime datetime=\"2026-11-16\">November 16, 2026\u003c/time>\u003c/dd>\n  \u003cdt>Seats\u003c/dt>\u003cdd>\u003cdata value=\"12\">12 active seats\u003c/data>\u003c/dd>\n\u003c/dl>",
     "keywords": "time datetime data value machine readable metadata",
     "source_files": [],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-dates-and-structured-values-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdl>{\"\\n  \"}\u003cdt>{\"Launch\"}\u003c/dt>\u003cdd>\u003ctime dateTime={\"2026-11-16\"}>{\"November 16, 2026\"}\u003c/time>\u003c/dd>{\"\\n  \"}\u003cdt>{\"Seats\"}\u003c/dt>\u003cdd>\u003cdata value={\"12\"}>{\"12 active seats\"}\u003c/data>\u003c/dd>{\"\\n\"}\u003c/dl>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-responsive-image-with-caption-title",
@@ -505,7 +544,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "html": "\u003cfigure>\n  \u003cpicture>\n    \u003csource media=\"(min-width: 50rem)\" srcset=\"../assets/og-syntyr.png\">\n    \u003cimg src=\"../assets/syntyr-mark.svg\" alt=\"Syntyr design system mark\" width=\"240\" height=\"120\" loading=\"lazy\">\n  \u003c/picture>\n  \u003cfigcaption>Replace these local demo assets with your own images.\u003c/figcaption>\n\u003c/figure>",
     "keywords": "figure figcaption img picture source responsive image art direction",
     "source_files": [],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-responsive-image-with-caption-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cfigure>{\"\\n  \"}\u003cpicture>{\"\\n    \"}\u003csource media={\"(min-width: 50rem)\"} srcSet={\"../assets/og-syntyr.png\"} />{\"\\n    \"}\u003cimg src={\"../assets/syntyr-mark.svg\"} alt={\"Syntyr design system mark\"} width={\"240\"} height={\"120\"} loading={\"lazy\"} />{\"\\n  \"}\u003c/picture>{\"\\n  \"}\u003cfigcaption>{\"Replace these local demo assets with your own images.\"}\u003c/figcaption>{\"\\n\"}\u003c/figure>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-quotation-and-source-title",
@@ -515,7 +555,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "html": "\u003cfigure>\n  \u003cblockquote>\u003cp>Prefer the native browser platform.\u003c/p>\u003c/blockquote>\n  \u003cfigcaption>From \u003ccite>Interface Design Notes\u003c/cite>\u003c/figcaption>\n\u003c/figure>",
     "keywords": "blockquote cite q quote citation figure attribution",
     "source_files": [],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-quotation-and-source-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cfigure>{\"\\n  \"}\u003cblockquote>\u003cp>{\"Prefer the native browser platform.\"}\u003c/p>\u003c/blockquote>{\"\\n  \"}\u003cfigcaption>{\"From \"}\u003ccite>{\"Interface Design Notes\"}\u003c/cite>\u003c/figcaption>{\"\\n\"}\u003c/figure>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-native-popover-title",
@@ -528,7 +569,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/buttons.css",
       "src/components/overlays.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-native-popover-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cbutton type={\"button\"} className={\"syn-button\"} popoverTarget={\"catalog-help-popover\"}>{\"More information\"}\u003c/button>{\"\\n\"}\u003cdiv id={\"catalog-help-popover\"} popover={\"\"} className={\"syn-popover\"}>{\"\\n  \"}\u003cp>{\"Browser-native popover; no JavaScript component required.\"}\u003c/p>{\"\\n  \"}\u003cbutton type={\"button\"} className={\"syn-button\"} popoverTarget={\"catalog-help-popover\"} popoverTargetAction={\"hide\"}>{\"Close\"}\u003c/button>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-dropdown-variants-title",
@@ -542,7 +584,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/components/overlays.css"
     ],
-    "guidance": "Scriptless action panels use Tab/Escape. Optional @syntyr/css/menu.mjs adds ARIA menu keyboard behavior only when explicitly initialized; see docs/dropdowns.md."
+    "guidance": "Scriptless action panels use Tab/Escape. Optional @syntyr/css/menu.mjs adds ARIA menu keyboard behavior only when explicitly initialized; see docs/dropdowns.md.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-dropdown-variants-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-stack\"}>{\"\\n  \"}\u003cbutton type={\"button\"} className={\"syn-button\"} popoverTarget={\"catalog-workspace-menu\"}>{\"Workspace\"}\u003c/button>{\"\\n  \"}\u003cdiv id={\"catalog-workspace-menu\"} popover={\"\"} className={\"syn-popover syn-dropdown syn-dropdown--wide syn-dropdown--comfortable syn-dropdown--align-start\"}>{\"\\n    \"}\u003cp className={\"syn-dropdown__group-label\"}>{\"Workspace\"}\u003c/p>{\"\\n    \"}\u003ca className={\"syn-dropdown__item\"} href={\"../examples/dropdowns.html\"}>{\"\\n      \"}\u003cspan className={\"syn-dropdown__icon\"} aria-hidden={\"true\"}>{\"W\"}\u003c/span>{\"\\n      \"}\u003cspan className={\"syn-dropdown__content\"}>{\"Browse workspace example\"}\u003cspan className={\"syn-dropdown__description\"}>{\"Native links and actions\"}\u003c/span>\u003c/span>{\"\\n    \"}\u003c/a>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-dropdown__item\"} popoverTarget={\"catalog-workspace-menu\"} popoverTargetAction={\"hide\"}>{\"Close\"}\u003c/button>{\"\\n  \"}\u003c/div>{\"\\n  \"}\u003cbutton type={\"button\"} className={\"syn-button\"} popoverTarget={\"catalog-compact-menu\"}>{\"Account actions\"}\u003c/button>{\"\\n  \"}\u003cdiv id={\"catalog-compact-menu\"} popover={\"\"} className={\"syn-popover syn-dropdown syn-dropdown--compact syn-dropdown--align-end\"}>{\"\\n    \"}\u003ca className={\"syn-dropdown__item\"} href={\"../examples/dropdowns.html\"}>{\"Account example\"}\u003c/a>{\"\\n    \"}\u003cbutton type={\"button\"} className={\"syn-dropdown__item\"} popoverTarget={\"catalog-compact-menu\"} popoverTargetAction={\"hide\"}>{\"Close\"}\u003c/button>{\"\\n  \"}\u003c/div>{\"\\n  \"}\u003ca href={\"../examples/dropdowns.html\"}>{\"Native navigation example and fallback\"}\u003c/a>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-input-group-title",
@@ -555,7 +598,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/form-composition.css",
       "src/components/forms.css"
     ],
-    "guidance": "Unreleased alpha.5 candidate only. Native form behavior, associated labels, server validation; use syn-region for container-responsive rows. The Radix adapter is separately optional."
+    "guidance": "Unreleased alpha.5 candidate only. Native form behavior, associated labels, server validation; use syn-region for container-responsive rows. The Radix adapter is separately optional.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-input-group-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-field\"}>{\"\\n  \"}\u003clabel className={\"syn-label\"} htmlFor={\"catalog-website\"}>{\"Website URL\"}\u003c/label>{\"\\n  \"}\u003cdiv className={\"syn-input-group\"}>{\"\\n    \"}\u003cspan className={\"syn-input-addon\"} aria-hidden={\"true\"}>{\"https://\"}\u003c/span>{\"\\n    \"}\u003cinput className={\"syn-input\"} id={\"catalog-website\"} name={\"website\"} type={\"text\"} inputMode={\"url\"} placeholder={\"example.com\"} />{\"\\n  \"}\u003c/div>{\"\\n  \"}\u003cp className={\"syn-help\"}>{\"Enter the host name; validate the full URL in your app.\"}\u003c/p>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-crm-filters-title",
@@ -569,7 +613,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/forms.css",
       "src/recipes.css"
     ],
-    "guidance": "Unreleased alpha.5, CSS-only optional layouts. Use a GET form, labelled stages, focusable board overflow and definition-list details; application implements filtering and pipeline state."
+    "guidance": "Unreleased alpha.5, CSS-only optional layouts. Use a GET form, labelled stages, focusable board overflow and definition-list details; application implements filtering and pipeline state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-crm-filters-title\n// Load local stylesheets in order: syntyr.core.css, syntyr.recipes.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cform className={\"syn-filter-bar\"} action={\"../examples/crm.html#pipeline\"} method={\"get\"}>{\"\\n  \"}\u003clabel className={\"syn-label syn-filter-field syn-filter-field--query\"} htmlFor={\"catalog-account-query\"}>{\"Account\\n    \"}\u003cinput className={\"syn-input\"} id={\"catalog-account-query\"} name={\"query\"} type={\"search\"} placeholder={\"Search accounts\"} />{\"\\n  \"}\u003c/label>{\"\\n  \"}\u003clabel className={\"syn-label syn-filter-field\"} htmlFor={\"catalog-stage\"}>{\"Stage\\n    \"}\u003cselect className={\"syn-select\"} id={\"catalog-stage\"} name={\"status\"}>{\"\\n      \"}\u003coption value={\"\"}>{\"All stages\"}\u003c/option>{\"\\n      \"}\u003coption value={\"qualified\"}>{\"Qualified\"}\u003c/option>{\"\\n    \"}\u003c/select>{\"\\n  \"}\u003c/label>{\"\\n  \"}\u003cdiv className={\"syn-filter-actions\"}>\u003cbutton className={\"syn-button syn-button--primary\"} type={\"submit\"}>{\"Apply\"}\u003c/button>\u003c/div>{\"\\n\"}\u003c/form>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-recovery-state-title",
@@ -582,7 +627,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/buttons.css",
       "src/recipes.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-recovery-state-title\n// Load local stylesheets in order: syntyr.core.css, syntyr.recipes.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection className={\"syn-result-state\"} aria-labelledby={\"catalog-recovery-title\"}>{\"\\n  \"}\u003ch3 id={\"catalog-recovery-title\"}>{\"No matching records\"}\u003c/h3>{\"\\n  \"}\u003cp>{\"Try a broader search or review the documentation.\"}\u003c/p>{\"\\n  \"}\u003ca className={\"syn-button syn-button--outline\"} href={\"https://syntyr-css.pages.dev/docs/guides.html\"}>{\"Browse guides\"}\u003c/a>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-geometry-frame-title",
@@ -596,7 +642,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/typography.css",
       "src/geometry.css"
     ],
-    "guidance": "Load optional geometry CSS. One shape per frame; accent emphasis is additive. Refer to visual-intensity.md for pseudo-element ownership and backgrounds."
+    "guidance": "Load optional geometry CSS. One shape per frame; accent emphasis is additive. Refer to visual-intensity.md for pseudo-element ownership and backgrounds.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-geometry-frame-title\n// Load local stylesheets in order: syntyr.core.css, syntyr.geometry.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-grid\"}>{\"\\n\"}\u003carticle className={\"syn-panel syn-frame syn-frame--bracket\"} aria-labelledby={\"catalog-frame-title\"}>{\"\\n  \"}\u003ch3 className={\"syn-heading\"} id={\"catalog-frame-title\"}>{\"Connection established\"}\u003c/h3>{\"\\n  \"}\u003cp>{\"Geometry changes presentation, not meaning.\"}\u003c/p>{\"\\n\"}\u003c/article>{\"\\n\"}\u003carticle className={\"syn-panel syn-frame syn-frame--bevel\"}>{\"\\n  \"}\u003ch3 className={\"syn-heading\"}>{\"Beveled surface\"}\u003c/h3>{\"\\n  \"}\u003cp>{\"Optional corner treatment.\"}\u003c/p>{\"\\n\"}\u003c/article>{\"\\n\"}\u003carticle className={\"syn-panel syn-frame syn-frame--notch\"}>{\"\\n  \"}\u003ch3 className={\"syn-heading\"}>{\"Notched surface\"}\u003c/h3>{\"\\n  \"}\u003cp>{\"Optional corner treatment.\"}\u003c/p>{\"\\n\"}\u003c/article>{\"\\n\"}\u003carticle className={\"syn-panel syn-frame syn-frame--bracket syn-frame--accent\"}>{\"\\n  \"}\u003ch3 className={\"syn-heading\"}>{\"Accent emphasis\"}\u003c/h3>{\"\\n  \"}\u003cp>{\"One shape with additive emphasis.\"}\u003c/p>{\"\\n\"}\u003c/article>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-viz-bars-title",
@@ -608,7 +655,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/viz.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-viz-bars-title\n// Load local stylesheets in order: syntyr.core.css, syntyr.viz.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nimport type { CSSProperties } from 'react';\nexport default function CatalogExample() {\n  return \u003c>\u003col className={\"syn-viz-bars\"} aria-label={\"Illustrative channel share\"}>{\"\\n  \"}\u003cli className={\"syn-viz-bar\"}>{\"\\n    \"}\u003cdiv className={\"syn-viz-bar-label\"}>\u003cspan>{\"Direct\"}\u003c/span>\u003cdata value={\"54\"}>{\"54%\"}\u003c/data>\u003c/div>{\"\\n    \"}\u003cdiv className={\"syn-viz-bar-track\"} aria-hidden={\"true\"}>\u003cspan className={\"syn-viz-bar-fill\"} style={{\"--syn-viz-value\": \"54\"} as CSSProperties}>\u003c/span>\u003c/div>{\"\\n  \"}\u003c/li>{\"\\n  \"}\u003cli className={\"syn-viz-bar\"}>{\"\\n    \"}\u003cdiv className={\"syn-viz-bar-label\"}>\u003cspan>{\"Agency\"}\u003c/span>\u003cdata value={\"31\"}>{\"31%\"}\u003c/data>\u003c/div>{\"\\n    \"}\u003cdiv className={\"syn-viz-bar-track\"} aria-hidden={\"true\"}>\u003cspan className={\"syn-viz-bar-fill\"} style={{\"--syn-viz-value\": \"31\"} as CSSProperties}>\u003c/span>\u003c/div>{\"\\n  \"}\u003c/li>{\"\\n\"}\u003c/ol>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-primary-nav-title",
@@ -620,7 +668,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/layout.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-primary-nav-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cnav aria-label={\"Primary navigation\"}>{\"\\n  \"}\u003cul className={\"syn-inline\"}>{\"\\n    \"}\u003cli>\u003ca href={\"index.html\"}>{\"Overview\"}\u003c/a>\u003c/li>{\"\\n    \"}\u003cli>\u003ca href={\"catalog.html\"} aria-current={\"page\"}>{\"Components\"}\u003c/a>\u003c/li>{\"\\n    \"}\u003cli>\u003ca href={\"guides.html\"}>{\"Guides\"}\u003c/a>\u003c/li>{\"\\n  \"}\u003c/ul>{\"\\n\"}\u003c/nav>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-table-of-contents-title",
@@ -630,7 +679,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "html": "\u003cnav aria-label=\"In-page example sections\">\n  \u003cul>\n    \u003cli>\u003ca href=\"#catalog-toc-overview\">Overview\u003c/a>\u003c/li>\n    \u003cli>\u003ca href=\"#catalog-toc-notes\">Notes\u003c/a>\u003c/li>\n  \u003c/ul>\n\u003c/nav>\n\u003csection aria-labelledby=\"catalog-toc-overview\">\n  \u003ch3 id=\"catalog-toc-overview\">Overview\u003c/h3>\n  \u003cp>Each section has an addressable heading.\u003c/p>\n\u003c/section>\n\u003csection aria-labelledby=\"catalog-toc-notes\">\n  \u003ch3 id=\"catalog-toc-notes\">Notes\u003c/h3>\n  \u003cp>Native anchors work without JavaScript.\u003c/p>\n\u003c/section>",
     "keywords": "table of contents jump links anchor section navigation same page",
     "source_files": [],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-table-of-contents-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cnav aria-label={\"In-page example sections\"}>{\"\\n  \"}\u003cul>{\"\\n    \"}\u003cli>\u003ca href={\"#catalog-toc-overview\"}>{\"Overview\"}\u003c/a>\u003c/li>{\"\\n    \"}\u003cli>\u003ca href={\"#catalog-toc-notes\"}>{\"Notes\"}\u003c/a>\u003c/li>{\"\\n  \"}\u003c/ul>{\"\\n\"}\u003c/nav>{\"\\n\"}\u003csection aria-labelledby={\"catalog-toc-overview\"}>{\"\\n  \"}\u003ch3 id={\"catalog-toc-overview\"}>{\"Overview\"}\u003c/h3>{\"\\n  \"}\u003cp>{\"Each section has an addressable heading.\"}\u003c/p>{\"\\n\"}\u003c/section>{\"\\n\"}\u003csection aria-labelledby={\"catalog-toc-notes\"}>{\"\\n  \"}\u003ch3 id={\"catalog-toc-notes\"}>{\"Notes\"}\u003c/h3>{\"\\n  \"}\u003cp>{\"Native anchors work without JavaScript.\"}\u003c/p>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-footer-nav-title",
@@ -642,7 +692,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/layout.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-footer-nav-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection aria-labelledby={\"catalog-footer-example-title\"}>{\"\\n  \"}\u003ch3 id={\"catalog-footer-example-title\"}>{\"Documentation\"}\u003c/h3>{\"\\n  \"}\u003cfooter>{\"\\n    \"}\u003cnav aria-label={\"Footer resources\"}>{\"\\n      \"}\u003cul className={\"syn-stack\"}>{\"\\n        \"}\u003cli>\u003ca href={\"guides.html\"}>{\"Guides\"}\u003c/a>\u003c/li>{\"\\n        \"}\u003cli>\u003ca href={\"faq.html\"}>{\"FAQ\"}\u003c/a>\u003c/li>{\"\\n        \"}\u003cli>\u003ca href={\"distribution.html\"}>{\"Installation\"}\u003c/a>\u003c/li>{\"\\n      \"}\u003c/ul>{\"\\n    \"}\u003c/nav>{\"\\n    \"}\u003csmall>{\"Example footer \\u2014 update links for your own site.\"}\u003c/small>{\"\\n  \"}\u003c/footer>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-pagination-title",
@@ -654,7 +705,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/patterns.css"
     ],
-    "guidance": "Real links and aria-current only for the actual current page."
+    "guidance": "Real links and aria-current only for the actual current page.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-pagination-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cnav className={\"syn-pagination\"} aria-label={\"Example result pages\"}>{\"\\n  \"}\u003ca className={\"syn-page-link\"} href={\"catalog.html?page=1\"} rel={\"prev\"}>{\"Previous\"}\u003c/a>{\"\\n  \"}\u003ca className={\"syn-page-link\"} href={\"catalog.html?page=1\"}>{\"1\"}\u003c/a>{\"\\n  \"}\u003cspan className={\"syn-page-link\"} aria-current={\"page\"}>{\"2\"}\u003c/span>{\"\\n  \"}\u003ca className={\"syn-page-link\"} href={\"catalog.html?page=3\"}>{\"3\"}\u003c/a>{\"\\n  \"}\u003ca className={\"syn-page-link\"} href={\"catalog.html?page=3\"} rel={\"next\"}>{\"Next\"}\u003c/a>{\"\\n\"}\u003c/nav>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-contact-title",
@@ -664,7 +716,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "html": "\u003csection aria-labelledby=\"catalog-contact-heading\">\n  \u003ch3 id=\"catalog-contact-heading\">Customer support\u003c/h3>\n  \u003caddress>\n    \u003ca href=\"mailto:support@example.com\">support@example.com\u003c/a>\n    \u003cspan aria-hidden=\"true\"> \u00b7 \u003c/span>\n    \u003ca href=\"tel:+12025550123\">+1 (202) 555-0123\u003c/a>\n  \u003c/address>\n  \u003cp>\u003csmall>Replace example.com and the example telephone number.\u003c/small>\u003c/p>\n\u003c/section>",
     "keywords": "contact address email phone support organization details",
     "source_files": [],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-contact-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection aria-labelledby={\"catalog-contact-heading\"}>{\"\\n  \"}\u003ch3 id={\"catalog-contact-heading\"}>{\"Customer support\"}\u003c/h3>{\"\\n  \"}\u003caddress>{\"\\n    \"}\u003ca href={\"mailto:support@example.com\"}>{\"support@example.com\"}\u003c/a>{\"\\n    \"}\u003cspan aria-hidden={\"true\"}>{\" \\u00b7 \"}\u003c/span>{\"\\n    \"}\u003ca href={\"tel:+12025550123\"}>{\"+1 (202) 555-0123\"}\u003c/a>{\"\\n  \"}\u003c/address>{\"\\n  \"}\u003cp>\u003csmall>{\"Replace example.com and the example telephone number.\"}\u003c/small>\u003c/p>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-aside-title",
@@ -676,7 +729,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/layout.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-aside-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-sidecar\"}>{\"\\n  \"}\u003csection aria-labelledby={\"catalog-aside-main-heading\"}>{\"\\n    \"}\u003ch3 id={\"catalog-aside-main-heading\"}>{\"Project overview\"}\u003c/h3>{\"\\n    \"}\u003cp>{\"Core project content belongs in a named section.\"}\u003c/p>{\"\\n  \"}\u003c/section>{\"\\n  \"}\u003caside aria-labelledby={\"catalog-aside-related-heading\"}>{\"\\n    \"}\u003ch3 id={\"catalog-aside-related-heading\"}>{\"Related resources\"}\u003c/h3>{\"\\n    \"}\u003cul>\u003cli>\u003ca href={\"guides.html\"}>{\"Read the guides\"}\u003c/a>\u003c/li>\u003c/ul>{\"\\n  \"}\u003c/aside>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-heading-group-title",
@@ -688,7 +742,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/typography.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-heading-group-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection aria-labelledby={\"catalog-hgroup-heading\"}>{\"\\n  \"}\u003chgroup>{\"\\n    \"}\u003ch3 id={\"catalog-hgroup-heading\"}>{\"Product updates\"}\u003c/h3>{\"\\n    \"}\u003cp className={\"syn-lede\"}>{\"New releases, written for people.\"}\u003c/p>{\"\\n  \"}\u003c/hgroup>{\"\\n  \"}\u003cp>{\"Follow the updates that matter to your team.\"}\u003c/p>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-event-agenda-title",
@@ -700,7 +755,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/layout.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-event-agenda-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection aria-labelledby={\"catalog-agenda-heading\"}>{\"\\n  \"}\u003ch3 id={\"catalog-agenda-heading\"}>{\"Workshop schedule\"}\u003c/h3>{\"\\n  \"}\u003col className={\"syn-stack\"}>{\"\\n    \"}\u003cli>\u003ctime dateTime={\"2026-12-03T09:00:00-03:00\"}>{\"09:00 BRT\"}\u003c/time>{\" \\u2014 Welcome\"}\u003c/li>{\"\\n    \"}\u003cli>\u003ctime dateTime={\"2026-12-03T10:30:00-03:00\"}>{\"10:30 BRT\"}\u003c/time>{\" \\u2014 Hands-on session\"}\u003c/li>{\"\\n    \"}\u003cli>\u003ctime dateTime={\"2026-12-03T12:00:00-03:00\"}>{\"12:00 BRT\"}\u003c/time>{\" \\u2014 Questions\"}\u003c/li>{\"\\n  \"}\u003c/ol>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-table-totals-title",
@@ -712,7 +768,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/data.css"
     ],
-    "guidance": "Use proper headers, captions and scroll containers."
+    "guidance": "Use proper headers, captions and scroll containers.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-table-totals-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv className={\"syn-table-wrap\"}>{\"\\n  \"}\u003ctable className={\"syn-table\"}>{\"\\n    \"}\u003ccaption>{\"Illustrative monthly orders\"}\u003c/caption>{\"\\n    \"}\u003cthead>\u003ctr>\u003cth scope={\"col\"}>{\"Month\"}\u003c/th>\u003cth scope={\"col\"}>{\"Orders\"}\u003c/th>\u003c/tr>\u003c/thead>{\"\\n    \"}\u003ctbody>{\"\\n      \"}\u003ctr>\u003cth scope={\"row\"}>{\"January\"}\u003c/th>\u003ctd>{\"12\"}\u003c/td>\u003c/tr>{\"\\n      \"}\u003ctr>\u003cth scope={\"row\"}>{\"February\"}\u003c/th>\u003ctd>{\"18\"}\u003c/td>\u003c/tr>{\"\\n    \"}\u003c/tbody>{\"\\n    \"}\u003ctfoot>\u003ctr>\u003cth scope={\"row\"}>{\"Total\"}\u003c/th>\u003ctd>{\"30\"}\u003c/td>\u003c/tr>\u003c/tfoot>{\"\\n  \"}\u003c/table>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-revisions-title",
@@ -722,7 +779,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "html": "\u003csection aria-labelledby=\"catalog-revisions-heading\">\n  \u003ch3 id=\"catalog-revisions-heading\">Release terminology\u003c/h3>\n  \u003cp>\u003cabbr title=\"Application programming interface\">API\u003c/abbr> is the public contract.\u003c/p>\n  \u003cp>\u003cdfn>Progressive enhancement\u003c/dfn> keeps core content usable without scripts.\u003c/p>\n  \u003cp>Plan: \u003cdel datetime=\"2026-11-20\">Ship a prototype\u003c/del>\n     \u003cins datetime=\"2026-11-22\">Ship a tested component\u003c/ins>.\u003c/p>\n\u003c/section>",
     "keywords": "abbreviation definition edit insert delete ins del dfn datetime revisions",
     "source_files": [],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-revisions-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection aria-labelledby={\"catalog-revisions-heading\"}>{\"\\n  \"}\u003ch3 id={\"catalog-revisions-heading\"}>{\"Release terminology\"}\u003c/h3>{\"\\n  \"}\u003cp>\u003cabbr title={\"Application programming interface\"}>{\"API\"}\u003c/abbr>{\" is the public contract.\"}\u003c/p>{\"\\n  \"}\u003cp>\u003cdfn>{\"Progressive enhancement\"}\u003c/dfn>{\" keeps core content usable without scripts.\"}\u003c/p>{\"\\n  \"}\u003cp>{\"Plan: \"}\u003cdel dateTime={\"2026-11-20\"}>{\"Ship a prototype\"}\u003c/del>{\"\\n     \"}\u003cins dateTime={\"2026-11-22\"}>{\"Ship a tested component\"}\u003c/ins>{\".\"}\u003c/p>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-form-help-title",
@@ -735,7 +793,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/buttons.css",
       "src/components/forms.css"
     ],
-    "guidance": "Real handlers and field validation belong to the application."
+    "guidance": "Real handlers and field validation belong to the application.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-form-help-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cform className={\"syn-form\"} action={\"catalog.html\"} method={\"get\"}>{\"\\n  \"}\u003clabel className={\"syn-label\"} htmlFor={\"catalog-results-limit\"}>{\"Maximum results\"}\u003c/label>{\"\\n  \"}\u003cinput className={\"syn-input\"} id={\"catalog-results-limit\"} name={\"limit\"} type={\"number\"} min={\"1\"} max={\"50\"} defaultValue={\"10\"} required={true} aria-describedby={\"catalog-validation-help\"} />{\"\\n  \"}\u003cp className={\"syn-help\"} id={\"catalog-validation-help\"}>{\"Choose a number from 1 to 50.\"}\u003c/p>{\"\\n  \"}\u003cbutton className={\"syn-button syn-button--primary\"} type={\"submit\"}>{\"Apply limit\"}\u003c/button>{\"\\n\"}\u003c/form>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-skip-link-title",
@@ -747,7 +806,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/buttons.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-skip-link-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003cdiv>{\"\\n  \"}\u003ca className={\"syn-button\"} href={\"#catalog-skip-destination\"}>{\"Skip to example content\"}\u003c/a>{\"\\n  \"}\u003cnav aria-label={\"Example introductory links\"}>\u003ca href={\"guides.html\"}>{\"Browse guides\"}\u003c/a>\u003c/nav>{\"\\n  \"}\u003csection id={\"catalog-skip-destination\"} tabIndex={-1} aria-labelledby={\"catalog-skip-heading\"}>{\"\\n    \"}\u003ch3 id={\"catalog-skip-heading\"}>{\"Example main content\"}\u003c/h3>{\"\\n    \"}\u003cp>{\"Use a matching target ID in your application.\"}\u003c/p>{\"\\n  \"}\u003c/section>{\"\\n\"}\u003c/div>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-status-list-title",
@@ -760,7 +820,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/components/typography.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-status-list-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection aria-labelledby={\"catalog-status-heading\"}>{\"\\n  \"}\u003ch3 id={\"catalog-status-heading\"}>{\"Workflow status\"}\u003c/h3>{\"\\n  \"}\u003cul className={\"syn-stack\"}>{\"\\n    \"}\u003cli>\u003cspan className={\"syn-badge\"}>{\"Ready\"}\u003c/span>{\" \\u00b7 Draft reviewed\"}\u003c/li>{\"\\n    \"}\u003cli>\u003cspan className={\"syn-badge\"}>{\"Pending\"}\u003c/span>{\" \\u00b7 Awaiting approval\"}\u003c/li>{\"\\n    \"}\u003cli>\u003cspan className={\"syn-badge\"}>{\"Needs attention\"}\u003c/span>{\" \\u00b7 Missing document\"}\u003c/li>{\"\\n  \"}\u003c/ul>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-activity-entry-title",
@@ -772,7 +833,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "source_files": [
       "src/components/layout.css"
     ],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-activity-entry-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection aria-labelledby={\"catalog-activity-heading\"}>{\"\\n  \"}\u003ch3 id={\"catalog-activity-heading\"}>{\"Recent activity\"}\u003c/h3>{\"\\n  \"}\u003col className={\"syn-stack\"}>{\"\\n    \"}\u003cli>\u003ctime dateTime={\"2026-11-22T10:00:00Z\"}>{\"Nov 22, 10:00 UTC\"}\u003c/time>{\" \\u2014 Draft updated\"}\u003c/li>{\"\\n    \"}\u003cli>\u003ctime dateTime={\"2026-11-21T15:30:00Z\"}>{\"Nov 21, 15:30 UTC\"}\u003c/time>{\" \\u2014 Review requested\"}\u003c/li>{\"\\n  \"}\u003c/ol>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-property-list-title",
@@ -782,7 +844,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "html": "\u003csection aria-labelledby=\"catalog-property-heading\">\n  \u003ch3 id=\"catalog-property-heading\">Record details\u003c/h3>\n  \u003cdl>\n    \u003cdt>Status\u003c/dt>\u003cdd>Active\u003c/dd>\n    \u003cdt>Plan\u003c/dt>\u003cdd>Starter\u003c/dd>\n    \u003cdt>Updated\u003c/dt>\u003cdd>\u003ctime datetime=\"2026-11-22\">November 22, 2026\u003c/time>\u003c/dd>\n  \u003c/dl>\n\u003c/section>",
     "keywords": "property key value details description list metadata",
     "source_files": [],
-    "guidance": "See the component API reference for compatible classes and CSS modules."
+    "guidance": "See the component API reference for compatible classes and CSS modules.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-property-list-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection aria-labelledby={\"catalog-property-heading\"}>{\"\\n  \"}\u003ch3 id={\"catalog-property-heading\"}>{\"Record details\"}\u003c/h3>{\"\\n  \"}\u003cdl>{\"\\n    \"}\u003cdt>{\"Status\"}\u003c/dt>\u003cdd>{\"Active\"}\u003c/dd>{\"\\n    \"}\u003cdt>{\"Plan\"}\u003c/dt>\u003cdd>{\"Starter\"}\u003c/dd>{\"\\n    \"}\u003cdt>{\"Updated\"}\u003c/dt>\u003cdd>\u003ctime dateTime={\"2026-11-22\"}>{\"November 22, 2026\"}\u003c/time>\u003c/dd>{\"\\n  \"}\u003c/dl>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-link-card-title",
@@ -795,7 +858,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/layout.css",
       "src/components/typography.css"
     ],
-    "guidance": "Choose native headings and accessible labels."
+    "guidance": "Choose native headings and accessible labels.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-link-card-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003carticle className={\"syn-panel\"}>{\"\\n  \"}\u003cp className={\"syn-eyebrow\"}>{\"DOCUMENTATION\"}\u003c/p>{\"\\n  \"}\u003ch3 className={\"syn-heading\"}>\u003ca href={\"guides.html\"}>{\"Getting started guides\"}\u003c/a>\u003c/h3>{\"\\n  \"}\u003cp>{\"Find practical examples for integrating native HTML and Syntyr CSS.\"}\u003c/p>{\"\\n\"}\u003c/article>\u003c/>;\n}\n"
   },
   {
     "id": "catalog-section-actions-title",
@@ -808,7 +872,8 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
       "src/components/buttons.css",
       "src/components/layout.css"
     ],
-    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state.",
+    "tsx": "// MIT public source candidate 0.3.0-alpha.5: catalog-section-actions-title\n// Load local stylesheets in order: syntyr.core.css\n// Host owns assets, destinations, IDs, native form actions and optional behavior.\nexport default function CatalogExample() {\n  return \u003c>\u003csection aria-labelledby={\"catalog-action-section-heading\"}>{\"\\n  \"}\u003cheader className={\"syn-inline\"}>{\"\\n    \"}\u003ch3 id={\"catalog-action-section-heading\"}>{\"Workspace overview\"}\u003c/h3>{\"\\n    \"}\u003ca className={\"syn-button syn-button--outline\"} href={\"guides.html\"}>{\"View guides\"}\u003c/a>{\"\\n  \"}\u003c/header>{\"\\n  \"}\u003cp>{\"Place supporting content after the section heading.\"}\u003c/p>{\"\\n\"}\u003c/section>\u003c/>;\n}\n"
   },
   {
     "id": "block-hero-product",

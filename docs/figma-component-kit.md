@@ -169,3 +169,16 @@ Local development tooling and Code Connect candidates: see [Figma integration gu
 The editable pilot now includes [motion treatment variants](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=14-29), an [image card](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=14-41) and a [review frame](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=14-55). Five static button treatments use existing Studio color and radius variables; the featured card uses the original MIT gallery architecture artwork, an opaque caption and an existing outline button instance. Existing components and input instance 5:45 remain intact.
 
 These are editable source-candidate references, not a Figma library publication or a prototype of actual CSS animations. Gradient border is represented by an outline; browser motion, native busy state and responsive bento spanning are qualified in code. The optional motion and recipes stylesheets remain separate from core CSS.
+
+
+### Native overlay and advanced control theme specimens
+
+The [editable fifteen-theme review](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=31-1853)
+uses the existing compact/wide dropdown, drawer and bottom-sheet masters, plus
+new static calendar, dual range and radio rating masters. 105 instances were
+checked for 5,610 theme-specific aliases and 780 unchanged shared foundation
+bindings. The Studio and Noir specimens were visually inspected; the calendar
+uses Friday, December 4, 2026, and the range/rating preserve the native demo
+values (20–80 and 3 of 5). Existing masters, palettes and review frames are
+unchanged. These editable design specimens are not browser interaction,
+screen-reader conformance or publication claims.

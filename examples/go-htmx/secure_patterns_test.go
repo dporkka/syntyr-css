@@ -89,6 +89,10 @@ func TestSecurePatternFixture(t *testing.T) {
 	if strings.Contains(frag, "<!doctype") || !strings.Contains(frag, "Updated") {
 		t.Fatal(frag)
 	}
+	events := read(req("GET", "/secure/events", "", false, true, nil), 200)
+	if !strings.Contains(events, `sse-close="complete"`) || !strings.Contains(events, `hx-target="this" hx-swap="innerHTML"`) {
+		t.Fatal("stream lifecycle markup", events)
+	}
 	a := req("GET", "/secure/stream", "", false, true, nil)
 	defer a.Body.Close()
 	b := req("GET", "/secure/stream", "", false, true, nil)
@@ -103,4 +107,15 @@ func TestSecurePatternFixture(t *testing.T) {
 			t.Fatal(body)
 		}
 	}
+	late := read(req("GET", "/secure/stream", "", false, true, nil), 200)
+	if !strings.Contains(late, "event: snapshot") || !strings.Contains(late, "Unavailable") || !strings.Contains(late, "event: complete") || strings.Contains(late, "Updated") {
+		t.Fatal(late)
+	}
+	refresh := read(req("GET", "/secure/events", "", true, true, nil), 200)
+	if !strings.Contains(refresh, `id="event-panel"`) || !strings.Contains(refresh, "Unavailable") || strings.Contains(refresh, "Updated") {
+		t.Fatal(refresh)
+	}
+	read(req("GET", "/secure/events", "", false, true, nil), 403)
+	read(req("GET", "/secure/stream", "https://foreign.invalid", false, true, nil), 403)
+
 }
