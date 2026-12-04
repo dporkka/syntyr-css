@@ -19,6 +19,9 @@ func run(args []string, stdout, stderr io.Writer) error {
 }
 
 func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) error {
+	if len(args) > 0 && args[0] == "--catalog-query" {
+		return runCatalogQuery(args[1:], stdin, stdout)
+	}
 	if len(args) == 1 && args[0] == "--validate-worker" {
 		return runValidatorWorker(stdin, stdout)
 	}

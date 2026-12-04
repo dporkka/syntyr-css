@@ -182,3 +182,33 @@ SHA-256 and sequence on every reply, caps request and response frames at
 unsupported HTML, missing binary, explicit stylesheet overrides and exhausted
 sessions retain canonical Python behavior. No persistent daemon or MCP endpoint
 is created; Python remains authoritative even for an exact match.
+
+### Experimental public catalog snapshots
+
+Export from the canonical public source checkout, pin its bytes, and run the
+read-only native lookup or registry dependency resolver:
+
+```sh
+python3 benchmarks/native/catalog_snapshot.py 0.3.0-alpha.5 > /tmp/syntyr-catalog.json
+digest=$(sha256sum /tmp/syntyr-catalog.json | cut -d' ' -f1)
+./syntyr-html-inspect --catalog-query 0.3.0-alpha.5 "$digest" lookup syn-button < /tmp/syntyr-catalog.json
+./syntyr-html-inspect --catalog-query 0.3.0-alpha.5 "$digest" resolve livewire-form livewire < /tmp/syntyr-catalog.json
+```
+
+This is not a standalone distribution or native installer. The snapshot comes
+from the canonical Python public catalog, never the commercial repositories.
+The caller-pinned digest establishes snapshot identity, not publisher
+authenticity. Only the explicit source candidate supports registry discovery.
+No network, filesystem acquisition, writes, arbitrary paths or MCP exposure.
+
+### Offline registry installer
+
+The Python unified CLI now exposes `list`, dry-run `add`, explicit `add --apply`
+and `verify`. Native server recipes require `--host`. Existing consumer files
+are never intentionally overwritten. A schema-1 lock records local installed
+file digests; it is not a signature or an authorization token. A cooperating
+installer guard serializes writes and exception recovery removes only owned
+unchanged newly created files. A crash can leave a guard and/or copied files;
+inspect and reconcile manually before removing a stale guard. This does not
+claim power-loss atomicity or protection against a hostile process concurrently
+replacing project directories. The original CSS archive is unaffected.
