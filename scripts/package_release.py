@@ -59,6 +59,8 @@ FILES = (
     "examples/animation-editor-model.mjs",
     "examples/glyph-editor.mjs",
     "examples/glyph-editor-model.mjs",
+    "examples/glyph-visual-model.mjs",
+    "scripts/glyph.mjs",
     "examples/glyph-presets.json",
     "examples/ascii.html",
     "docs/ascii-effects.md",
