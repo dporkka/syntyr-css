@@ -1,6 +1,6 @@
 # HTMX components and server-rendered UI patterns
 
-Use Syntyr's existing CSS components with **HTMX as an optional enhancement** for server-rendered HTML. These are **12 copy-owned recipes**, not a JavaScript widget runtime or prebuilt backend. Each code sample assumes an application endpoint that returns complete documents on ordinary requests and an appropriate fragment on HTMX requests.
+Use Syntyr's existing CSS components with **HTMX as an optional enhancement** for server-rendered HTML. These are **15 copy-owned recipes**, not a JavaScript widget runtime or prebuilt backend. Each code sample assumes an application endpoint that returns complete documents on ordinary requests and an appropriate fragment on HTMX requests.
 
 **Try the [live HTMX playground](htmx-playground.html):** it uses a read-only Cloudflare Pages Function for real search, sorting and pagination, with working native GET fallback. The example is specific to the website; no application backend ships with the CSS library.
 
@@ -277,6 +277,67 @@ Loading feedback is not an optimistic mutation. HTMX marks the configured indica
 ```
 
 In HTMX 2, consider `hx-disabled-elt="find button[type='submit']"` for duplicate-submit prevention; in HTMX 4 use the newer `hx-disable` semantics. Indicator visibility and loading cursors do not block duplicate actions. Avoid moving focus without user intent; test focus and keyboard navigation after fragment replacement.
+
+## Private settings and current snapshots
+
+These three HTMX 2 recipes use host-owned authorization. They are not a production authentication or session-management implementation. Self-host a reviewed pinned HTMX runtime and, only for streaming, the compatible official SSE extension; attach the integrity metadata matching the exact bytes. For private responses, use `Cache-Control: no-store`, a strict CSP, and a stable root with `hx-history="false"`. Configure HTMX 2 with `allowEval: false`, `allowScriptTags: false`, `historyCacheSize: 0`, `historyRestoreAsHxRequest: false`, `selfRequestsOnly: true`, and `includeIndicatorStyles: false`. HTMX 4 has a separate compatibility contract; do not assume the extension or these options carry over.
+
+### 13. Private settings form
+
+Use the same server-owned CSRF token, authorization and form validation for native and enhanced POST requests. On success, issue **303 See Other** to the authorized GET page. The enhanced request follows the redirect and replaces only the settings region; native navigation receives the complete page.
+
+```html
+<main class="syn-root" hx-history="false">
+  <section id="settings" class="syn-panel">
+    <h2>Display preferences</h2>
+    <form action="/secure/settings" method="post"
+          hx-post="/secure/settings" hx-target="#settings"
+          hx-select="#settings" hx-swap="outerHTML" hx-push-url="false">
+      <input type="hidden" name="csrf" value="SERVER_ISSUED_TOKEN">
+      <label for="display-label">Display label</label>
+      <input id="display-label" class="syn-input" name="label" maxlength="80" required>
+      <button type="submit" class="syn-button">Save preferences</button>
+    </form>
+  </section>
+</main>
+```
+
+The server must validate the actual session, exact origin and resource rights on every request. Reject duplicate or ambiguous security headers, tokenless mutations and unexpected form fields before persistence. HX headers change representation only; they grant no permissions. The host must atomically revalidate the grant and CSRF token with any write.
+
+### 14. Current snapshot stream
+
+Native GET remains the refresh fallback. The optional official HTMX SSE extension can deliver full current snapshots into a stable region. For a finite stream, send a terminal `complete` event and renew the outer region at a bounded cadence.
+
+```html
+<main class="syn-root" hx-history="false">
+  <a href="/secure/events" class="syn-button">Refresh status</a>
+  <section id="event-panel" class="syn-panel"
+           hx-get="/secure/events" hx-trigger="every 15s"
+           hx-select="#event-panel" hx-swap="outerHTML" hx-target="this">
+    <div hx-ext="sse" sse-connect="/secure/stream"
+         sse-swap="snapshot" sse-close="complete" role="status">
+      <p>Current status is available through native refresh.</p>
+    </div>
+  </section>
+</main>
+```
+
+For an explicitly bounded persistent stream, omit the polling attributes and `sse-close="complete"` if automatic reconnect is desired. The host must bound connection admission, per-session limits, lifetime, socket writes and total work; cancel on disconnect and recheck current authorization before every disclosure. Unchanged views can send heartbeat comments instead of repeated announcements. A reconnect must reconstruct the currently authorized view. If the host uses `Last-Event-ID`, make it an opaque integrity-protected cursor bound to the current rights epoch, not a raw private resource ID; never use a cursor to authorize historical disclosure. A full current snapshot can instead ignore bounded cursors entirely. Escape HTML and remove CR/LF from each SSE data line before framing it.
+
+### 15. Unavailable state
+
+Return a redacted representation when an authenticated viewer loses the right to a resource. A successful enhanced replacement may be necessary with HTMX 2, which normally does not swap error responses; the ordinary navigation can still report 403 or 503. Use the same target region and never include the previously visible content.
+
+```html
+<section id="event-panel" class="syn-panel">
+  <p role="status">Unavailable. Refresh after checking your access.</p>
+  <a href="/secure/events" class="syn-button">Refresh status</a>
+</section>
+```
+
+On streaming withdrawal, send a redacted snapshot, reset any event cursor and terminate the stream. This cannot retract data already received or guarantee that a disconnected browser clears its DOM. Do not use SSE delivery as an authorization, mutation or acknowledgment mechanism.
+
+The [optional standard-library Go fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/go-htmx) exercises these host-owned contracts with synthetic session callbacks in tests. It is not mounted by default, does not ship credentials or production authorization, and adds no Syntyr runtime dependency.
 
 ## Runnable server examples and recipes
 
