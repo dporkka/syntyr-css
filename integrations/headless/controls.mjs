@@ -37,7 +37,10 @@ function fieldName(select) {
 function resetLater(el,on,fn) {if(el.form) on(el.form,'reset',()=>el.ownerDocument.defaultView.setTimeout(fn,0));}
 function uniqueId(document,base) {let id=base,n=0;while(document.getElementById(id))id=base+'-'+(++n);return id;}
 
-export function enhanceCombobox(select) {
+export function enhanceCombobox(select,{search=null,minChars=1,debounceMs=150}={}) {
+  if((search!==null&&typeof search!=='function')||!Number.isSafeInteger(minChars)||minChars<0||
+     !Number.isSafeInteger(debounceMs)||debounceMs<0||debounceMs>10000)
+    throw new TypeError('Expected a search callback and valid search options');
   if (!select?.matches('select:not([multiple])') || select.size>1 || !fieldName(select) || select.matches(':disabled'))
     throw new TypeError('Expected an enabled labeled single select');
   return controller(select,'combo',({document,on,remember,insert,cleanups})=>{
@@ -46,14 +49,24 @@ export function enhanceCombobox(select) {
     const input=node(document,'input',{class:'syn-input',type:'text',role:'combobox','aria-label':name,'aria-autocomplete':'list','aria-expanded':'false',autocomplete:'off'});
     const popup=node(document,'ul',{class:'syn-combobox-popover syn-combobox-listbox',role:'listbox','aria-label':name,id:uniqueId(document,'syn-options'),hidden:''});
     input.setAttribute('aria-controls',popup.id);
+    const status=search?node(document,'p',{role:'status',class:'syn-caption'}):null;
     container.append(input,popup);
+    if(status)container.append(status);
     if(select.hasAttribute('form'))input.setAttribute('form',select.getAttribute('form'));
     remember(select,'hidden');select.hidden=true;
     // Preserve real label activation when it targeted the native select.
     for(const label of select.labels || []) on(label,'click',event=>{if(!container.contains(event.target)){event.preventDefault();input.focus();}});
     let matches=[],active=-1,composing=false,dead=false;
-    cleanups.push(()=>{dead=true;});
-    function close(){popup.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;}
+    const win=document.defaultView;
+    let request=null,timer=0,generation=0;
+    const ownedOptions=new Set();
+    function prune(){for(const option of ownedOptions){if(!option.selected||!select.contains(option)){ownedOptions.delete(option);if(select.contains(option))option.remove();}}}
+    function cancel(){
+      generation++;win.clearTimeout(timer);request?.abort();request=null;
+      input.removeAttribute('aria-busy');
+    }
+    cleanups.push(()=>{dead=true;cancel();});
+    function close(){cancel();if(status)status.textContent='';popup.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;}
     const committed=()=>select.selectedOptions[0]?.textContent.trim() || '';
     const dirty=()=>input.value!==committed();
     function validate(){
@@ -67,30 +80,74 @@ export function enhanceCombobox(select) {
       if(invalid)input.setAttribute('aria-invalid','true');
       input.setCustomValidity(dirty()?'Choose an option from the list.':select.validationMessage);
     }
-    function sync(){if(dead)return;close();input.value=committed();validate();}
+    function sync(){if(dead)return;close();prune();input.value=committed();validate();}
+    function showOptions(options){
+      matches=options;popup.replaceChildren();active=-1;input.removeAttribute('aria-activedescendant');
+      matches.forEach((o,i)=>popup.append(node(document,'li',{id:popup.id+'-'+i,role:'option',class:'syn-combobox-option','aria-selected':String(o.option?.selected||false),'data-index':String(i)},o.label)));
+      popup.hidden=!matches.length;input.setAttribute('aria-expanded',String(matches.length>0));
+    }
     function render(query){
       if(select.matches(':disabled')){sync();return;}
       validate();
-      matches=[...select.options].filter(o=>enabledOption(o)&&o.textContent.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
-      popup.replaceChildren();active=-1;input.removeAttribute('aria-activedescendant');
-      matches.forEach((o,i)=>popup.append(node(document,'li',{id:popup.id+'-'+i,role:'option',class:'syn-combobox-option','aria-selected':String(o.selected),'data-index':String(i)},o.textContent.trim())));
-      popup.hidden=!matches.length;input.setAttribute('aria-expanded',String(matches.length>0));
+      if(!search){
+        showOptions([...select.options].filter(o=>enabledOption(o)&&o.textContent.toLocaleLowerCase().includes(query.toLocaleLowerCase())).map(option=>({option,label:option.textContent.trim()})));
+        return;
+      }
+      cancel();showOptions([]);
+      if([...query.trim()].length<minChars){status.textContent='Enter more characters to search.';return;}
+      const version=generation;
+      input.setAttribute('aria-busy','true');status.textContent='Searching…';
+      timer=win.setTimeout(async()=>{
+        if(dead||version!==generation)return;
+        const abort=new win.AbortController();request=abort;
+        try{
+          const rows=await search(query,{signal:abort.signal});
+          if(dead||version!==generation||abort.signal.aborted)return;
+          if(!Array.isArray(rows)||rows.length>100)throw new TypeError('Invalid search results');
+          const seen=new Set(), options=[];
+          for(const row of rows){
+            if(!row||typeof row.value!=='string'||!row.value.trim()||row.value.length>512||
+               typeof row.label!=='string'||!row.label.trim()||row.label.length>512||seen.has(row.value))
+              throw new TypeError('Invalid search option');
+            seen.add(row.value);
+            const existing=[...select.options].find(o=>o.value===row.value);
+            if(existing&&!enabledOption(existing))continue;
+            options.push({option:existing,value:row.value,label:existing?existing.textContent.trim():row.label.trim()});
+          }
+          showOptions(options);
+          status.textContent=options.length?options.length+' results.':'No results.';
+        }catch{
+          if(!dead&&version===generation&&!abort.signal.aborted){
+            showOptions([]);status.textContent='Search unavailable. Try again.';
+          }
+        }finally{
+          if(!dead&&version===generation){request=null;input.removeAttribute('aria-busy');}
+        }
+      },debounceMs);
     }
     function activate(i){
       if(!matches.length)return;active=(i+matches.length)%matches.length;
       [...popup.children].forEach((el,j)=>el.toggleAttribute('data-focused',j===active));
       const el=popup.children[active];input.setAttribute('aria-activedescendant',el.id);el.scrollIntoView({block:'nearest'});
     }
-    function choose(i){const option=matches[i];if(!option||!select.contains(option)||!enabledOption(option)||select.matches(':disabled'))return sync();
-      select.selectedIndex=option.index;emit(select);sync();input.focus();}
-    on(input,'compositionstart',()=>{composing=true;});
+    function choose(i){
+      const item=matches[i];if(!item||select.matches(':disabled'))return sync();
+      let option=item.option;
+      if(!option&&search){
+        option=[...select.options].find(o=>o.value===item.value);
+        if(!option){option=node(document,'option',{value:item.value},item.label);ownedOptions.add(option);select.append(option);}
+      }
+      if(!option||!select.contains(option)||!enabledOption(option))return sync();
+      select.selectedIndex=option.index;emit(select);sync();input.focus();
+    }
+    on(input,'compositionstart',()=>{composing=true;close();});
     on(input,'compositionend',()=>{composing=false;render(input.value);});
     on(input,'input',()=>{if(!composing)render(input.value);});
     on(input,'keydown',e=>{
       if(e.isComposing||composing||e.altKey||e.ctrlKey||e.metaKey)return;
       if(e.key==='Escape'){if(!popup.hidden||input.value!==select.selectedOptions[0]?.textContent.trim()){e.preventDefault();e.stopPropagation();sync();}return;}
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-        e.preventDefault();if(popup.hidden)render('');activate(active<0?(e.key==='ArrowDown'?0:matches.length-1):active+(e.key==='ArrowDown'?1:-1));
+        e.preventDefault();if(popup.hidden&&(!search||input.getAttribute('aria-busy')!=='true'))render(search?input.value:'');activate(active<0?(e.key==='ArrowDown'?0:matches.length-1):active+(e.key==='ArrowDown'?1:-1));
       } else if(e.key==='Enter'&&(!popup.hidden||dirty())){e.preventDefault();if(!popup.hidden&&active>=0)choose(active);else {close();validate();}}
     });
     on(popup,'pointerdown',e=>{if(e.target.closest('[role=option]'))e.preventDefault();});
