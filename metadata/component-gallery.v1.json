@@ -1187,7 +1187,7 @@
       "required_stylesheets": [
         "syntyr.core.css"
       ],
-      "description": "Native progress exposes a meaningful value to assistive technology.",
+      "description": "Native progress exposes a meaningful value to assistive technology. For indeterminate loading, browse loading icons and animated skeletons.",
       "keywords": [
         "meter",
         "native",
