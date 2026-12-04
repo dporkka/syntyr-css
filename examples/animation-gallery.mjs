@@ -77,3 +77,65 @@ $('gallery').hidden=false;filter();
 const rail=$('edge-rail');
 const cue=observeScrollCue($('edge-wrapper'),rail,{axis:'horizontal',edges:true});
 addEventListener('pageshow',()=>cue.refresh());
+
+// The static loading catalog is the canonical inventory; enhancement never
+// treats search text as markup. All examples remain copyable without JS.
+const loadingCards = [...document.querySelectorAll('[data-loading-id]')];
+const loadingControl = id => document.getElementById(id);
+const allowedSizes = new Set(['','1em','2em']);
+const allowedSpeeds = new Set(['','.8s','2.5s']);
+function filterLoading() {
+  const terms = loadingControl('loading-search').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const kind = loadingControl('loading-kind').value;
+  let count = 0;
+  for (const card of loadingCards) {
+    const haystack = (card.dataset.loadingId.replaceAll('-',' ')+' '+card.dataset.loadingKeywords+' '+card.querySelector('h3').textContent).toLowerCase();
+    card.hidden = !((!kind || card.dataset.loadingKind===kind) && terms.every(term=>haystack.includes(term)));
+    if (card.hidden) card.querySelector('.loading-preview').open=false;
+    else count++;
+  }
+  loadingControl('loading-count').textContent=count+' loading examples';
+}
+function configureLoading() {
+  const size = loadingControl('loading-size').value;
+  const speed = loadingControl('loading-speed').value;
+  if (!allowedSizes.has(size) || !allowedSpeeds.has(speed)) return;
+  for (const card of loadingCards) {
+    const markup=card.querySelector('.loading-markup');
+    for (const target of markup.querySelectorAll('.syn-loader,.syn-skeleton')) {
+      if (target.classList.contains('syn-loader') && !target.classList.contains('syn-loader--progress')) {
+        if (size) target.style.setProperty('--syn-loader-size',size);
+        else target.style.removeProperty('--syn-loader-size');
+      }
+      const duration=target.classList.contains('syn-loader')?'--syn-loader-duration':'--syn-skeleton-duration';
+      if (speed) target.style.setProperty(duration,speed);
+      else target.style.removeProperty(duration);
+      if (!target.style.cssText) target.removeAttribute('style');
+    }
+    card.querySelector('.loading-source code').textContent=markup.innerHTML;
+  }
+}
+for (const card of loadingCards) {
+  const copy=card.querySelector('.loading-copy');
+  copy.hidden=false;
+  copy.addEventListener('click',async()=>{
+    const source=card.querySelector('.loading-source');
+    const status=card.querySelector('.loading-copy-status');
+    copy.disabled=true;
+    try { await copyText(source.querySelector('code').textContent);status.textContent='Copied HTML. Use Syntyr core and motion CSS.'; }
+    catch { source.open=true;status.textContent='Select and copy the HTML source manually.'; }
+    finally { copy.disabled=false; }
+  });
+  card.querySelector('.loading-preview').addEventListener('toggle',event=>{
+    if (event.currentTarget.open) for(const other of loadingCards)
+      if(other!==card) other.querySelector('.loading-preview').open=false;
+  });
+}
+if (loadingCards.length) {
+  loadingControl('loading-controls').hidden=false;
+  loadingControl('loading-search').addEventListener('input',filterLoading);
+  loadingControl('loading-kind').addEventListener('change',filterLoading);
+  loadingControl('loading-size').addEventListener('change',configureLoading);
+  loadingControl('loading-speed').addEventListener('change',configureLoading);
+  filterLoading();
+}

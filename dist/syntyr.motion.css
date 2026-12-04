@@ -885,3 +885,103 @@
     }
   }
 }
+
+/* Extended loading shapes share the existing opt-in loader token contract. */
+@layer syn.effects {
+  @keyframes syn-loader-ripple {
+    from { transform: scale(.45); opacity: 1; }
+    to { transform: scale(1); opacity: .15; }
+  }
+  @keyframes syn-loader-travel {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+  }
+  :where(.syn-root, .syn-root *) {
+    &.syn-loader--orbital, &.syn-loader--dual-ring, &.syn-loader--ripple {
+      position: relative;
+      border: .12em solid currentColor;
+      border-radius: 50%;
+    }
+    &.syn-loader--orbital::before {
+      content: "";
+      position: absolute;
+      inset-block-start: -.15em;
+      inset-inline-start: calc(50% - .2em);
+      inline-size: .4em;
+      block-size: .4em;
+      background: currentColor;
+      border-radius: 50%;
+    }
+    &.syn-loader--dual-ring { border-inline-end-color: transparent; }
+    &.syn-loader--dual-ring::before {
+      content: "";
+      position: absolute;
+      inset: .18em;
+      border: .12em solid currentColor;
+      border-inline-start-color: transparent;
+      border-radius: 50%;
+    }
+    &.syn-loader--ripple::before {
+      content: "";
+      position: absolute;
+      inset: .08em;
+      border: .12em solid currentColor;
+      border-radius: 50%;
+    }
+    &.syn-loader--hourglass {
+      border-block: .12em solid currentColor;
+      inline-size: calc(var(--syn-loader-size, 1.5em) * .8);
+    }
+    &.syn-loader--hourglass::before {
+      content: "";
+      inline-size: 100%;
+      block-size: 100%;
+      background: currentColor;
+      clip-path: polygon(0 0,100% 0,56% 50%,100% 100%,0 100%,44% 50%);
+    }
+    &.syn-loader--progress {
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      inline-size: var(--syn-loader-size, 100%);
+      max-inline-size: 100%;
+      block-size: .3em;
+      border: 1px solid currentColor;
+      border-radius: 1em;
+      justify-content: flex-start;
+    }
+    &.syn-loader--progress::before {
+      content: "";
+      inline-size: 33%;
+      block-size: 100%;
+      background: currentColor;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      &.syn-loader--orbital, &.syn-loader--dual-ring {
+        animation: syn-loader-spin var(--syn-loader-duration, 1s) linear infinite;
+      }
+      &.syn-loader--dual-ring::before {
+        animation: syn-loader-spin calc(var(--syn-loader-duration, 1s) * .6) linear infinite reverse;
+      }
+      &.syn-loader--ripple::before {
+        animation: syn-loader-ripple var(--syn-loader-duration, 1.2s) ease-out infinite;
+      }
+      &.syn-loader--hourglass {
+        animation: syn-loader-spin var(--syn-loader-duration, 1.8s) steps(2, end) infinite;
+      }
+      &.syn-loader--progress::before {
+        animation: syn-loader-travel var(--syn-loader-duration, 1.5s) ease-in-out infinite;
+      }
+    }
+    @media (forced-colors: active) {
+      &.syn-loader--orbital::before, &.syn-loader--hourglass::before, &.syn-loader--progress::before {
+        forced-color-adjust: none;
+        background: CanvasText;
+      }
+      &.syn-loader--dual-ring, &.syn-loader--dual-ring::before {
+        border-color: CanvasText;
+        border-inline-end-color: transparent;
+      }
+    }
+  }
+}
