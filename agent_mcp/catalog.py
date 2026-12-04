@@ -118,6 +118,14 @@ class SyntyrCatalog:
                 return file
         return None
 
+    def search_registry(self, query: str = "", release: str = PUBLISHED, offset: int = 0):
+        from .registry import search
+        return search(self.root, query, release, offset)
+
+    def resolve_registry(self, name: str, release: str = PUBLISHED, host: str = "html"):
+        from .registry import resolve
+        return resolve(self.root, name, release, host)
+
     def search_components(self, query: str = "", release: str = PUBLISHED):
         info = self._catalog(release)
         base = self._release(release)

@@ -142,3 +142,22 @@ Recipe `stylesheets` identifiers are accepted by `validate_markup`. The
 original `css` paths remain source references. Discovery never runs the tests,
 executes interactions, or certifies accessibility. The published alpha.4 release
 does not expose candidate recipes.
+
+### Discover copy-owned public registry items
+
+Use `search_registry(query, release, offset)` with explicit candidate
+`0.3.0-alpha.5`. Results expose schema version 1, MIT license, item IDs,
+formats, host requirements, dependency IDs, repository-relative registry paths
+and file digests. Follow `next_offset` until null; the result is metadata,
+not a remote download or evidence of publication.
+
+Use `resolve_registry(name, release, host)` to retrieve a dependency-first
+closure. The default host is HTML; explicitly select `react` for TSX, and
+install compatible React and TypeScript in the host yourself. No files are
+written. Use the existing registry generator and shadcn consumer workflow
+for actual source files. Candidate registry items are not available through
+the immutable alpha.4 contract. Pro and Studio repositories, paid
+entitlements, third-party brands and untrusted URLs are outside this adapter.
+
+The canonical shadcn generator remains the only registry inventory; this
+projection does not duplicate component sources.
