@@ -3576,7 +3576,7 @@
     pointer-events: none;
     opacity: 0;
   }
-  :where(.syn-root[data-syn-scroll-cue="more"], .syn-root [data-syn-scroll-cue="more"])::after {
+  :where(.syn-root[data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]), .syn-root [data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]))::after {
     opacity: 1;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -3585,7 +3585,83 @@
     }
   }
   @media (forced-colors: active) {
-    :where(.syn-root[data-syn-scroll-cue="more"], .syn-root [data-syn-scroll-cue="more"])::after {
+    :where(.syn-root[data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]), .syn-root [data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]))::after {
+      border-block-end: 1px solid CanvasText;
+    }
+  }
+
+  /* Optional start/end affordances, independent of the legacy bottom cue.
+     Use a non-scrolling wrapper; preserve pointer and keyboard interaction. */
+  :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges]) {
+    position: relative;
+  }
+  :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::before,
+  :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    border: 0;
+    z-index: 1;
+  }
+  :where(.syn-root[data-syn-scroll-edges~="start"], .syn-root [data-syn-scroll-edges~="start"])::before,
+  :where(.syn-root[data-syn-scroll-edges~="end"], .syn-root [data-syn-scroll-edges~="end"])::after {
+    opacity: 1;
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::before,
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::after {
+    inset: auto;
+    inset-block: 0;
+    inline-size: .75rem;
+    block-size: auto;
+    box-shadow: none;
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::before {
+    inset-inline-start: 0;
+    background: linear-gradient(to right, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::after {
+    inset-inline-end: 0;
+    background: linear-gradient(to left, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"]:dir(rtl), .syn-root [data-syn-scroll-axis="horizontal"]:dir(rtl))::before {
+    background: linear-gradient(to left, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"]:dir(rtl), .syn-root [data-syn-scroll-axis="horizontal"]:dir(rtl))::after {
+    background: linear-gradient(to right, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::before,
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::after {
+    inset-inline: 0;
+    block-size: .75rem;
+    box-shadow: none;
+  }
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::before {
+    inset-block-start: 0;
+    background: linear-gradient(to bottom, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::after {
+    inset-block-end: 0;
+    background: linear-gradient(to top, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::before,
+    :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::after {
+      transition: opacity 180ms ease-out;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.syn-root[data-syn-scroll-axis="horizontal"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="horizontal"][data-syn-scroll-edges])::before {
+      border-inline-start: 1px solid CanvasText;
+    }
+    :where(.syn-root[data-syn-scroll-axis="horizontal"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="horizontal"][data-syn-scroll-edges])::after {
+      border-inline-end: 1px solid CanvasText;
+      border-block-end: 0;
+    }
+    :where(.syn-root[data-syn-scroll-axis="vertical"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="vertical"][data-syn-scroll-edges])::before {
+      border-block-start: 1px solid CanvasText;
+    }
+    :where(.syn-root[data-syn-scroll-axis="vertical"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="vertical"][data-syn-scroll-edges])::after {
       border-block-end: 1px solid CanvasText;
     }
   }

@@ -1,4 +1,4 @@
-import { presets, searchPresets, normalize, buildExport, layouts, defaultFrames, defaultPath, importSVG, generateGrid, saveComposition, loadComposition, buildLayerStack, loadLayerStack, gallery, getGalleryComposition, parsePolylinePaths, serializePolylinePaths, pathTimings } from './animation-editor-model.mjs';
+import { presets, searchPresets, editorPreset, normalize, buildExport, layouts, defaultFrames, defaultPath, importSVG, generateGrid, saveComposition, loadComposition, buildLayerStack, loadLayerStack, gallery, getGalleryComposition, parsePolylinePaths, serializePolylinePaths, pathTimings } from './animation-editor-model.mjs';
 import { copyText } from '../dist/syntyr.copy.mjs';
 
 const $ = id => document.getElementById(id);
@@ -430,5 +430,7 @@ for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.add
 paintDrawing();
 paintFrames();
 $('editor').hidden = false;
-render();
+const initialPreset = editorPreset(location.search);
+if (initialPreset) restoreSettings(normalize({preset:initialPreset}));
+else render();
 renderLayers();

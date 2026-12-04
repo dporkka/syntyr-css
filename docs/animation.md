@@ -843,3 +843,54 @@ electron-burst, electron-dual, electron-dotted and electron-comet,
 with PCB routing, ring bus, fan-out and serpentine layouts. Export standalone
 HTML/CSS, SVG (for trace presets), JSX, or Syntyr markup. The static circuit
 track remains visible with reduced motion and the signal is opt-in.
+
+## Visual gallery and directional overflow shadows
+
+Browse the [animation gallery](../examples/animation-gallery.html) to find
+every canonical named preset, play an isolated one-shot preview, copy its
+standalone HTML/CSS embed, or open the editor with that preset selected.
+The gallery and editor share the same preset inventory. No animation
+autoplays across the gallery; reduced motion keeps previews static.
+
+For card carousels, compose the existing syn-scroll-rail recipe from the
+optional recipes stylesheet with directional scroll cues from the motion
+stylesheet. Keep the wrapper separate from the scrolling element:
+
+    <div class="syn-root" id="edges">
+      <div class="syn-scroll-rail" id="cards" role="region"
+           aria-label="Product highlights" tabindex="0">
+        <article class="syn-panel">First card</article>
+        <article class="syn-panel">Second card</article>
+        <article class="syn-panel">Third card</article>
+      </div>
+    </div>
+
+    const cue = observeScrollCue(document.querySelector('#edges'),
+      document.querySelector('#cards'), {axis: 'horizontal', edges: true});
+    // On unmount: cue.disconnect();
+
+With edges enabled, the wrapper receives data-syn-scroll-axis and
+data-syn-scroll-edges. Start and end shadows independently reflect actual
+remaining overflow, including RTL horizontal scrolling. The existing bottom
+cue remains the default when edges is omitted. Use axis: 'vertical' for
+top and bottom shadows. Native scroll snapping, keyboard scrolling and
+ordinary links work without JavaScript; only the affordance is enhanced.
+
+## Native same-document view transitions
+
+The optional transitionPage helper uses the browser View Transition API when
+available and reduced motion is not requested. It otherwise invokes the
+application's update directly, once. No routing framework is required.
+
+    import { transitionPage } from '@syntyr/css/animate';
+    await transitionPage(() => {
+      // Commit the new page content here using your application's renderer.
+    });
+
+The promise resolves after the host's update callback completes, not after
+the animation finishes. Host update errors are propagated. A skipped native
+animation does not prevent a successful update. For asynchronous framework
+renderers, return a promise that resolves only after the DOM commit.
+Keep navigation, focus management and announcements in the application.
+This helper does not enable cross-document navigation transitions or change
+global CSS.

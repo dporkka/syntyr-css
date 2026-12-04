@@ -248,7 +248,7 @@ export function observeReveals(root = globalThis.document) {
  * Pass content for resize tracking, or refresh after application-driven updates.
  * Current browsers report negative scrollLeft for RTL; the magnitude is travel.
  */
-export function observeScrollCue(wrapper, scroller, {axis='vertical',content} = {}) {
+export function observeScrollCue(wrapper, scroller, {axis='vertical',content,edges=false} = {}) {
   if (!['horizontal','vertical'].includes(axis)) throw new TypeError('Invalid scroll cue axis');
   if (!wrapper?.dataset || !scroller?.addEventListener) throw new TypeError('Expected wrapper and scroller');
   let active = true;
@@ -258,6 +258,12 @@ export function observeScrollCue(wrapper, scroller, {axis='vertical',content} = 
     const extent = horizontal ? scroller.scrollWidth-scroller.clientWidth : scroller.scrollHeight-scroller.clientHeight;
     const offset = horizontal ? Math.abs(scroller.scrollLeft) : Math.max(0,scroller.scrollTop);
     wrapper.dataset.synScrollCue = extent-offset > 1 ? 'more' : 'end';
+    if (edges) {
+      wrapper.dataset.synScrollAxis = axis;
+      const start = extent > 1 && offset > 1;
+      const end = extent-offset > 1;
+      wrapper.dataset.synScrollEdges = start ? (end ? 'start end' : 'start') : (end ? 'end' : 'none');
+    }
   };
   scroller.addEventListener('scroll',refresh,{passive:true});
   const observer = typeof globalThis.ResizeObserver === 'function' ? new globalThis.ResizeObserver(refresh) : null;
@@ -270,5 +276,32 @@ export function observeScrollCue(wrapper, scroller, {axis='vertical',content} = 
     observer?.disconnect();
     scroller.removeEventListener('scroll',refresh);
     delete wrapper.dataset.synScrollCue;
+    if (edges) {
+      delete wrapper.dataset.synScrollAxis;
+      delete wrapper.dataset.synScrollEdges;
+    }
   }};
+}
+
+/**
+ * Progressively enhance an application-owned same-document page update.
+ * Resolves after the update callback, not the visual transition. Never
+ * intercepts links or navigation; failures from the host update propagate.
+ */
+export async function transitionPage(update, doc=globalThis.document) {
+  if (typeof update !== 'function') throw new TypeError('Expected page update callback');
+  let pending;
+  const runOnce = () => pending ??= Promise.resolve().then(update);
+  if (reducedMotion() || typeof doc?.startViewTransition !== 'function') {
+    await runOnce();
+    return;
+  }
+  let transition;
+  try { transition = doc.startViewTransition(runOnce); }
+  catch { await runOnce();return; }
+  // The browser may skip the animation (e.g. a hidden document). That
+  // must not turn a successful update into an unhandled rejection.
+  transition.ready?.catch(()=>{});
+  transition.finished?.catch(()=>{});
+  await transition.updateCallbackDone;
 }

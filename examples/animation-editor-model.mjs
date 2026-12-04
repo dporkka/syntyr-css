@@ -17,6 +17,13 @@ export function searchPresets(query = '') {
     return terms.every(term=>haystack.includes(term));
   });
 }
+export function galleryEntries(query = '') {
+  return searchPresets(query).map(({id,kind}) => ({id,kind,editor:'animation-editor.html?preset='+encodeURIComponent(id)}));
+}
+export function editorPreset(search) {
+  const values = new URLSearchParams(search).getAll('preset');
+  return values.length === 1 && presets.some(p=>p.id===values[0]) ? values[0] : null;
+}
 export const defaultPath = 'M 12 50 L 38 76 L 88 24';
 export const layouts = Object.freeze({
   'grid-square': 'M 10 10 H 90\nM 10 30 H 90\nM 10 50 H 90\nM 10 70 H 90\nM 10 90 H 90\nM 10 10 V 90\nM 30 10 V 90\nM 50 10 V 90\nM 70 10 V 90\nM 90 10 V 90',

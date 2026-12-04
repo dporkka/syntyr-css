@@ -312,3 +312,17 @@ test('directional motion, page fades, shadow and circuit presets are discoverabl
   assert.ok(searchPresets('scroll shadow').some(p=>p.id==='shadow-bottom-pulse'));
   for(const name of ['pcb','ring-bus','fanout','serpentine']) assert.ok(normalize({preset:'electron-comet',layout:name}).paths.length>1);
 });
+
+test('gallery uses the canonical preset catalog and produces a validated editor link for each preview', async () => {
+  const {galleryEntries,editorPreset}=await import('../examples/animation-editor-model.mjs');
+  const entries=galleryEntries();
+  assert.equal(entries.length,presets.length);
+  assert.equal(new Set(entries.map(e=>e.id)).size,presets.length);
+  for (const entry of entries) {
+    assert.equal(editorPreset(new URL(entry.editor,'https://example.test').search),entry.id);
+    assert.equal(normalize({preset:entry.id}).iterations,1);
+  }
+  assert.ok(galleryEntries('pcb').every(e=>e.kind==='circuit'));
+  assert.equal(editorPreset('?preset=%3Cscript%3E'),null);
+  assert.equal(editorPreset('?preset=fade-in&preset=fade-out'),null);
+});

@@ -53,5 +53,8 @@ export declare function observeReveals(root?: Document | Element | null): () => 
 export declare function observeScrollCue(
   wrapper: HTMLElement,
   scroller: HTMLElement,
-  options?: {axis?: 'horizontal' | 'vertical'; content?: Element},
+  options?: {axis?: 'horizontal' | 'vertical'; content?: Element; edges?: boolean},
 ): {refresh(): void; disconnect(): void};
+
+/** Enhance a same-document update; resolves once the host update is complete. */
+export declare function transitionPage(update: () => void | Promise<void>, doc?: Document): Promise<void>;

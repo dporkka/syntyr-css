@@ -134,7 +134,7 @@ test('observer fallback avoids hiding content when JS features or motion are una
 
 test('package subpath exposes only the optional native animation module', async () => {
   const api = await import('@syntyr/css/animate');
-  assert.deepEqual(Object.keys(api).sort(), ['animate', 'observeReveals', 'observeScrollCue', 'stagger']);
+  assert.deepEqual(Object.keys(api).sort(), ['animate', 'observeReveals', 'observeScrollCue', 'stagger', 'transitionPage']);
 });
 
 
@@ -334,4 +334,44 @@ test('scroll cue reports actual remaining overflow and cleans up its listener', 
   cue.disconnect();
   assert.equal(listener,null);
   assert.equal(wrapper.dataset.synScrollCue,undefined);
+});
+
+test('opt-in directional scroll edges independently track start and end in RTL and vertical rails', async () => {
+  const {observeScrollCue}=await import('../src/animate.mjs');
+  const wrapper={dataset:{}};
+  const scroller={scrollWidth:400,clientWidth:200,scrollLeft:0,scrollHeight:300,clientHeight:100,scrollTop:0,addEventListener(){},removeEventListener(){}};
+  const horizontal=observeScrollCue(wrapper,scroller,{axis:'horizontal',edges:true});
+  assert.equal(wrapper.dataset.synScrollAxis,'horizontal');
+  assert.equal(wrapper.dataset.synScrollEdges,'end');
+  scroller.scrollLeft=-100;horizontal.refresh();
+  assert.equal(wrapper.dataset.synScrollEdges,'start end');
+  scroller.scrollLeft=-200;horizontal.refresh();
+  assert.equal(wrapper.dataset.synScrollEdges,'start');
+  horizontal.disconnect();
+  assert.equal(wrapper.dataset.synScrollEdges,undefined);
+  assert.equal(wrapper.dataset.synScrollAxis,undefined);
+  const vertical=observeScrollCue(wrapper,scroller,{edges:true});
+  assert.equal(wrapper.dataset.synScrollAxis,'vertical');
+  scroller.scrollTop=100;vertical.refresh();
+  assert.equal(wrapper.dataset.synScrollEdges,'start end');
+  scroller.scrollHeight=100;scroller.scrollTop=0;vertical.refresh();
+  assert.equal(wrapper.dataset.synScrollEdges,'none');
+  vertical.disconnect();
+});
+
+test('page transition enhancement runs the host update once and falls back under reduced motion', async () => {
+  const {transitionPage}=await import('../src/animate.mjs');
+  let updates=0,native=0;
+  const doc={startViewTransition(update){native++;const done=Promise.resolve().then(update);return {updateCallbackDone:done,ready:done.then(()=>{}),finished:done.then(()=>{})};}};
+  globalThis.matchMedia=()=>({matches:false});
+  await transitionPage(()=>{updates++;},doc);
+  assert.equal(updates,1);assert.equal(native,1);
+  await transitionPage(()=>{updates++;},{});
+  globalThis.matchMedia=()=>({matches:true});
+  await transitionPage(()=>{updates++;},doc);
+  assert.equal(updates,3);assert.equal(native,1);
+  globalThis.matchMedia=()=>({matches:false});
+  await transitionPage(()=>{updates++;},{startViewTransition(){throw Error('unsupported');}});
+  assert.equal(updates,4);
+  await assert.rejects(transitionPage(()=>{throw Error('update failure');},doc),/update failure/);
 });
