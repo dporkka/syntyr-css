@@ -18,6 +18,7 @@ import tempfile
 
 if __package__:
     from .localized_site import add_localized_landings
+    from .localized_discovery import add_discovery, SEARCH_PATHS
     from .build import all_distributions, javascript_distributions
     from .build_shadcn_registry import generate as universal_registry_files
     from .build_playground_catalog import generate as playground_catalog
@@ -27,6 +28,7 @@ if __package__:
     from .static_deploy import validate_site_url
 else:
     from localized_site import add_localized_landings
+    from localized_discovery import add_discovery, SEARCH_PATHS
     from build import all_distributions, javascript_distributions
     from build_shadcn_registry import generate as universal_registry_files
     from build_playground_catalog import generate as playground_catalog
@@ -67,6 +69,7 @@ NOINDEX_HTML = frozenset({
     "examples/industry-sites/saas-developer/docs.html",
     "docs/htmx-playground.html",  # Interactive app demo, not an SEO landing page.
 })
+NOINDEX_HTML = NOINDEX_HTML | SEARCH_PATHS
 CANONICAL_LINK = re.compile(r'<link\s+rel="canonical"[^>]*>', re.IGNORECASE)
 ROBOTS_META = re.compile(r'<meta\s+name="robots"[^>]*>', re.IGNORECASE)
 
@@ -350,6 +353,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     paths = [
         ROOT / "index.html",
         ROOT / "assets/syntyr-mark.svg",
+        ROOT / "assets/localized-search.js",
         ROOT / "assets/og-syntyr.png",
         ROOT / "assets/readme/operations-console.png",
         ROOT / "assets/readme/flagship-studio.png",
@@ -505,6 +509,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     # Cloudflare Pages redirects *.html -> clean paths, so only list final 200 URLs.
     from xml.sax.saxutils import escape as escape_xml
     add_localized_landings(files, site_url)
+    add_discovery(files, site_url, NOINDEX_HTML)
     add_seo_metadata(files, site_url, portable=not include_cloudflare_headers)
     indexable = sorted(
         site_url + canonical_path(name, portable=not include_cloudflare_headers)
