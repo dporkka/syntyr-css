@@ -27,6 +27,68 @@ const server=http.createServer((req,res)=>{
       const page=await context.newPage();
       const errors=[]; page.on('pageerror',e=>errors.push(e.message));
       await page.goto(fixture);
+      // Host-supplied async options: abort, stale-response rejection, validation and fallback.
+      await page.evaluate(async()=>{
+        const {enhanceCombobox}=await import('/integrations/headless/controls.mjs');
+        const form=document.createElement('form');form.id='async-form';
+        form.innerHTML='<label for="async-choice">Remote city</label><select id="async-choice" name="city" required><option value="">Choose</option><option value="rome">Rome</option></select><button type="submit">Save remote</button><button type="reset">Reset remote</button>';
+        document.querySelector('main').append(form);
+        form.addEventListener('submit',e=>{e.preventDefault();form.dataset.submitted=JSON.stringify([...new FormData(form)]);});
+        window.searchCalls=[];
+        window.asyncChoice=enhanceCombobox(form.querySelector('select'),{search:(query,{signal})=>new Promise((resolve,reject)=>window.searchCalls.push({query,signal,resolve,reject})),minChars:1,debounceMs:0});
+      });
+      const remote=page.getByRole('combobox',{name:'Remote city'});
+      await remote.fill('a');
+      await page.waitForFunction(()=>window.searchCalls.length===1,{},{timeout:1500});
+      await remote.fill('ab');
+      await page.waitForFunction(()=>window.searchCalls.length===2);
+      assert.ok(await page.evaluate(()=>window.searchCalls[0].signal.aborted));
+      await page.evaluate(()=>window.searchCalls[1].resolve([{value:'ab',label:'Abu Dhabi'}]));
+      await page.getByRole('option',{name:'Abu Dhabi'}).waitFor();
+      await page.evaluate(()=>window.searchCalls[0].resolve([{value:'old',label:'Old result'}]));
+      assert.equal(await page.getByRole('option',{name:'Old result'}).count(),0);
+      await remote.press('ArrowDown');await remote.press('Enter');
+      assert.equal(await page.locator('#async-choice').inputValue(),'ab');
+      await page.getByRole('button',{name:'Save remote'}).click();
+      assert.equal(await page.locator('#async-form').getAttribute('data-submitted'),'[["city","ab"]]');
+      await page.evaluate(()=>delete document.querySelector('#async-form').dataset.submitted);
+      await remote.fill('missing');
+      await page.waitForFunction(()=>window.searchCalls.length===3);
+      await page.getByRole('button',{name:'Save remote'}).click();
+      assert.equal(await page.locator('#async-form').getAttribute('data-submitted'),null);
+      await remote.press('Escape');
+      assert.ok(await page.evaluate(()=>window.searchCalls[2].signal.aborted));
+      assert.equal(await remote.inputValue(),'Abu Dhabi');
+      await remote.fill('bad');
+      await page.waitForFunction(()=>window.searchCalls.length===4);
+      await page.evaluate(()=>window.searchCalls[3].reject(new Error('sensitive transport detail')));
+      await page.getByText('Search unavailable. Try again.',{exact:true}).waitFor();
+      assert.equal(await page.getByText('sensitive transport detail').count(),0);
+      await remote.fill('duplicate');
+      await page.waitForFunction(()=>window.searchCalls.length===5);
+      await page.evaluate(()=>window.searchCalls[4].resolve([{value:'dup',label:'One'},{value:'dup',label:'Two'}]));
+      await page.getByText('Search unavailable. Try again.',{exact:true}).waitFor();
+      await remote.fill('reset');
+      await page.waitForFunction(()=>window.searchCalls.length===6);
+      await page.getByRole('button',{name:'Reset remote'}).click();
+      await page.waitForFunction(()=>document.querySelector('#async-form input[role=combobox]').value==='Choose');
+      assert.ok(await page.evaluate(()=>window.searchCalls[5].signal.aborted));
+      assert.equal(await page.locator('#async-choice option[value=ab]').count(),0);
+      await page.evaluate(()=>window.searchCalls[5].resolve([{value:'reset',label:'Stale reset'}]));
+      assert.equal(await page.getByRole('option',{name:'Stale reset'}).count(),0);
+      await remote.fill('ab');
+      await page.waitForFunction(()=>window.searchCalls.length===7);
+      await page.evaluate(()=>window.searchCalls[6].resolve([{value:'ab',label:'Abu Dhabi'}]));
+      await page.getByRole('option',{name:'Abu Dhabi'}).waitFor();
+      await remote.press('ArrowDown');await remote.press('Enter');
+      await remote.fill('late');
+      await page.waitForFunction(()=>window.searchCalls.length===8);
+      await page.evaluate(()=>window.asyncChoice.destroy());
+      await page.evaluate(()=>window.searchCalls[7].resolve([{value:'late',label:'Late result'}]));
+      assert.ok(await page.locator('#async-choice').isVisible());
+      assert.equal(await page.locator('#async-choice').inputValue(),'ab');
+      assert.ok(await page.evaluate(()=>window.searchCalls[7].signal.aborted));
+      await page.evaluate(()=>document.querySelector('#async-form').remove());
       // Free-form tags preserve the native named text control and block duplicates.
       await page.evaluate(async()=>{
         const {enhanceTagInput}=await import('/integrations/headless/controls.mjs');
@@ -131,6 +193,30 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('.syn-toast').count(),2);
       await page.getByRole('button',{name:'Dismiss Example notification'}).first().click();
       assert.equal(await page.locator('.syn-toast').count(),1);
+      await page.clock.install();
+      await page.evaluate(async()=>{
+        const {createToastRegion}=await import('/integrations/headless/controls.mjs');
+        const group=document.createElement('div');group.id='timing-toasts';
+        document.querySelector('main').append(group);
+        document.querySelector('#notify').focus();
+        window.timingRegion=createToastRegion(group);
+        window.timingRegion.notify('Timed',{duration:5000});
+        window.timingRegion.notify('Persistent error',{tone:'error',duration:5000});
+      });
+      const timed=page.getByRole('button',{name:'Dismiss Timed'});
+      await timed.focus();
+      await page.clock.runFor(6000);
+      assert.ok(await timed.isVisible());
+      await page.getByRole('button',{name:'Notify'}).focus();
+      await page.clock.runFor(5001);
+      assert.equal(await timed.count(),0);
+      const errorToast=page.getByRole('button',{name:'Dismiss Persistent error'});
+      assert.ok(await errorToast.isVisible());
+      await errorToast.focus();await errorToast.press('Enter');
+      assert.ok(await page.getByRole('button',{name:'Notify'}).evaluate(el=>el===document.activeElement));
+      await page.evaluate(()=>{window.timingRegion.notify('Repeat');window.timingRegion.notify('Repeat');});
+      assert.equal(await page.locator('#timing-toasts [role=status]').textContent(),'Repeat (4)');
+      await page.evaluate(()=>{window.timingRegion.destroy();document.querySelector('#timing-toasts').remove();});
       await page.getByRole('button',{name:'Reset'}).click();
       await page.waitForFunction(()=>document.querySelector('input[role=combobox]').value==='London');
       await page.evaluate(async()=>{
@@ -161,7 +247,7 @@ const server=http.createServer((req,res)=>{
       assert.ok(await fallback.locator('#details-panel').isVisible());
       assert.equal(await fallback.locator('#password').getAttribute('type'),'password');
       await native.close();
-      console.log('PASS',name,'selection, tags, tabs, RTL, tooltip, password, number, toast, no-JS fallback');
+      console.log('PASS',name,'async abort/race/error, required selection, free tags, tabs, RTL, tooltip, password, number, toast clock/focus, no-JS fallback');
     }finally{await browser.close();}
   }
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());
