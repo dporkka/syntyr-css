@@ -47,9 +47,38 @@
       display: inline-block;
       animation: syn-ascii-loader min(var(--syn-ascii-duration, 2s), 5s) steps(8, end) both;
     }
+    /* Literal glyph frame strips; width is reserved by the widest frame.
+       Decorative opt-in only, four or eight frames, at most two changes/sec.
+       With no animation (including after completion), the first frame remains. */
+    &.syn-glyph-cycle:where([aria-hidden="true"]) {
+      display: inline-block;
+      block-size: 1.4em;
+      max-inline-size: 100%;
+      overflow: hidden;
+      vertical-align: middle;
+      font-family: var(--syn-mono, ui-monospace, monospace);
+      font-variant-ligatures: none;
+      font-kerning: none;
+      line-height: 1.4;
+      white-space: pre;
+      writing-mode: horizontal-tb;
+      direction: ltr;
+      & > .syn-glyph-cycle__strip { display: block; }
+      & > .syn-glyph-cycle__strip > .syn-glyph-cycle__frame {
+        display: block;
+        block-size: 1.4em;
+      }
+      &[data-syn-glyph-frames="4"] > .syn-glyph-cycle__strip {
+        animation: syn-glyph-frames clamp(2s, var(--syn-glyph-duration, 2.4s), 5s) steps(4, end);
+      }
+      &[data-syn-glyph-frames="8"] > .syn-glyph-cycle__strip {
+        animation: syn-glyph-frames clamp(4s, var(--syn-glyph-duration, 4s), 5s) steps(8, end);
+      }
+    }
     @media (prefers-reduced-motion: reduce), (forced-colors: active), (prefers-contrast: more), print {
       &.syn-ascii--typewriter, &.syn-ascii--wave, &.syn-ascii--rain,
       &.syn-ascii--decode, &.syn-ascii--loader { animation: none; }
+      &.syn-glyph-cycle:where([aria-hidden="true"])[data-syn-glyph-frames] > .syn-glyph-cycle__strip { animation: none; }
       &.syn-ascii--gradient, &.syn-ascii--scan { mask-image: none; }
       &.syn-ascii--dither { opacity: 1; }
       &.syn-ascii--phosphor { text-shadow: none; }
@@ -75,4 +104,5 @@
     to { letter-spacing: var(--syn-ascii-spacing, 0); }
   }
   @keyframes syn-ascii-loader { to { transform: rotate(360deg); } }
+  @keyframes syn-glyph-frames { to { transform: translateY(-100%); } }
 }

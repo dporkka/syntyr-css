@@ -2485,6 +2485,33 @@
       ]
     },
     {
+      "name": "syn-glyph-cycle",
+      "module": "ascii.css",
+      "description": "Glyph cycle presentation in the ascii.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.ascii.css"
+      ]
+    },
+    {
+      "name": "syn-glyph-cycle__frame",
+      "module": "ascii.css",
+      "description": "Frame part of the glyph cycle component; see ascii.css for markup.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.ascii.css"
+      ]
+    },
+    {
+      "name": "syn-glyph-cycle__strip",
+      "module": "ascii.css",
+      "description": "Strip part of the glyph cycle component; see ascii.css for markup.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.ascii.css"
+      ]
+    },
+    {
       "name": "syn-gradient-wash",
       "module": "effects.css",
       "description": "Gradient wash presentation in the effects.css module; use semantic HTML and consult its component example.",
