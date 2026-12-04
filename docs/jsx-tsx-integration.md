@@ -156,3 +156,12 @@ against React 19.2 type definitions; native Invoker Commands use a narrowly
 validated JSX spread because those attributes are not yet declared there.
 No runtime dependency or arbitrary HTML input is introduced. This is not a
 universal HTML converter, React state generator or production SSR service.
+
+
+In the existing [playground](playground.html), select a component catalog
+example and use **Download canonical TSX**. This intentionally exports the
+reviewed original, not user-edited markup, selected theme or token overrides.
+Free-block and starter examples do not enable this action. MCP clients can
+call `get_component(name, release="0.3.0-alpha.5", format="tsx")` using the
+same exact catalog ID; the default format remains HTML, and the candidate-only
+TSX response contains the source plus required stylesheet metadata.

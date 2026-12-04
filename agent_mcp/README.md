@@ -272,3 +272,9 @@ without UI. The widget uses the MCP Apps message bridge, filters the returned
 bounded page locally and inserts metadata as text only, without external
 resources or network requests. Hosted ChatGPT connection, UI review and
 marketplace submission are separate gates.
+
+
+For exact public source-candidate catalog IDs, `get_component(name, release,
+format="tsx")` returns the same reviewed static React TSX as the source CLI
+and playground download. The default remains HTML. TSX does not accept free
+markup, published-release requests, premium IDs or arbitrary paths.
