@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Copy 15 HTMX component patterns for search, tables, forms, dialogs, infinite scroll and server-rendered SaaS interfaces with optional Syntyr CSS.">
-  <meta name="syntyr-source-sha256" content="b54a2a287c6a542d2e6a2a1e4bf08ce5cdb2d0d42b437b679ad8373b31b7568c">
+  <meta name="syntyr-source-sha256" content="5e471e32a08f9bcb68556b88cb00093de5a64bfbea85f3d9826848d3685cbbd0">
   <meta name="theme-color" content="#f5f7fb">
   <title>HTMX Components &amp; Patterns | Syntyr CSS</title>
   <meta property="og:type" content="article">
@@ -269,7 +269,7 @@
   &lt;/section&gt;
 &lt;/main&gt;
 </code></pre>
-<p>The server must validate the actual session, exact origin and resource rights on every request. Reject duplicate or ambiguous security headers, tokenless mutations and unexpected form fields before persistence. HX headers change representation only; they grant no permissions. The host must atomically revalidate the grant and CSRF token with any write.</p>
+<p>The server must validate the actual session, exact origin and resource rights on every request. Reject duplicate or ambiguous security headers, tokenless mutations and unexpected form fields before persistence. HX headers change representation only; they grant no permissions. The host must atomically revalidate the grant and CSRF token with any write. For query-free native settings forms, use a same-origin referrer policy: a no-referrer policy can turn a legitimate browser navigation POST Origin into null. Reject null and foreign origins; never relax the origin check to compensate.</p>
 <h3 id="14-current-snapshot-stream">14. Current snapshot stream</h3>
 <p>Native GET remains the refresh fallback. The optional official HTMX SSE extension can deliver full current snapshots into a stable region. For a finite stream, send a terminal <code>complete</code> event and renew the outer region at a bounded cadence.</p>
 <pre tabindex="0"><code class="language-html">&lt;main class=&quot;syn-root&quot; hx-history=&quot;false&quot;&gt;

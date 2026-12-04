@@ -302,7 +302,7 @@ Use the same server-owned CSRF token, authorization and form validation for nati
 </main>
 ```
 
-The server must validate the actual session, exact origin and resource rights on every request. Reject duplicate or ambiguous security headers, tokenless mutations and unexpected form fields before persistence. HX headers change representation only; they grant no permissions. The host must atomically revalidate the grant and CSRF token with any write.
+The server must validate the actual session, exact origin and resource rights on every request. Reject duplicate or ambiguous security headers, tokenless mutations and unexpected form fields before persistence. HX headers change representation only; they grant no permissions. The host must atomically revalidate the grant and CSRF token with any write. For query-free native settings forms, use a same-origin referrer policy: a no-referrer policy can turn a legitimate browser navigation POST Origin into null. Reject null and foreign origins; never relax the origin check to compensate.
 
 ### 14. Current snapshot stream
 
