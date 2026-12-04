@@ -1,0 +1,65 @@
+# Explicit manual native fixture qualification; no new required PR gate.
+# Each isolated step uses a pinned public runtime and synthetic source only.
+when:
+  - event: manual
+
+steps:
+  - name: django-native-ssr
+    image: python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
+    commands:
+      - |
+        set -eu
+        root="$(pwd -P)"
+        work="$(mktemp -d)"
+        trap 'rm -rf "$work"' EXIT
+        cp -R examples/ssr-fixtures/django/. "$work/"
+        sh "$work/prepare.sh" "$root"
+        cd "$work"
+        python3 -m venv .venv
+        .venv/bin/python -m pip install --disable-pip-version-check -r requirements.txt
+        .venv/bin/python -m django test test_native --settings=settings --verbosity=2
+  - name: laravel-native-ssr
+    image: composer:2@sha256:c4a7ecd02a3469b6ff2b73930d3911831c5095ae760c3d15065df22cdf40e7f0
+    commands:
+      - |
+        set -eu
+        root="$(pwd -P)"
+        work="$(mktemp -d)"
+        trap 'rm -rf "$work"' EXIT
+        cp -R examples/ssr-fixtures/laravel/. "$work/"
+        cd "$work"
+        export COMPOSER_HOME="$work/.composer"
+        composer install --no-interaction --no-scripts --no-plugins --prefer-dist
+        composer audit --locked
+        sh prepare.sh "$root"
+        sh qualify.sh
+  - name: phoenix-native-ssr
+    image: elixir:1.19-alpine@sha256:4418ddb6618a40f2793ced2fa1892eeebaa75607bac989b8183b99a0e62bc563
+    commands:
+      - |
+        set -eu
+        root="$(pwd -P)"
+        work="$(mktemp -d)"
+        trap 'rm -rf "$work"' EXIT
+        cp -R examples/ssr-fixtures/phoenix/. "$work/"
+        cd "$work"
+        export MIX_HOME="$work/.mix" HEX_HOME="$work/.hex" ERL_FLAGS="+S 2:2"
+        mix local.hex --force
+        MIX_ENV=test mix deps.get
+        mix hex.audit
+        sh prepare.sh "$root"
+        MIX_ENV=test mix test
+  - name: rails-native-ssr
+    image: ruby:3.4-bookworm@sha256:59b253029ffae77f2cae152682cdce55c973d6013c5ad2e90d0db0f19c48b933
+    commands:
+      - |
+        set -eu
+        root="$(pwd -P)"
+        work="$(mktemp -d)"
+        trap 'rm -rf "$work"' EXIT
+        cp -R examples/ssr-fixtures/rails/. "$work/"
+        cd "$work"
+        export BUNDLE_PATH="$work/vendor/bundle" BUNDLE_FROZEN=true RAILS_ENV=test
+        bundle install --jobs 2 --retry 1
+        sh prepare.sh "$root"
+        bundle exec ruby test/native_test.rb

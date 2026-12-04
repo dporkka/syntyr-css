@@ -22,3 +22,19 @@ certified passes. The probe is not a full WCAG audit, does not substitute
 for screen-reader, keyboard-only, zoom and forced-colors manual testing,
 and does not replace each fixture's multi-engine and no-JS acceptance.
 Axe and Playwright are developer-only test dependencies.
+
+## Deterministic starter archives
+
+From the source checkout, run
+`python3 scripts/export_ssr_starter.py django --output /tmp/django.zip`
+(or select `laravel`, `phoenix`, or `rails`). The output must not exist.
+Each ZIP contains a reviewed fixture directory, canonical source and CSS,
+MIT license, and a SHA256 file manifest. Extract it into a new directory,
+install the fixture's locked dependencies, then run its prepare script with
+the absolute path to the sibling source directory. No package dependencies
+or credentials are bundled. The archives are source candidates, not
+production deployments or signed releases.
+
+The separate Woodpecker `native-ssr.yaml` workflow runs on an explicit manual
+event only, with pinned public runtime images. It is not a required PR gate
+and does not replace the separate three-engine browser acceptance.
