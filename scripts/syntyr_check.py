@@ -338,7 +338,7 @@ def validate_html(html: str, contract: dict, *, stylesheets: set[str] | None = N
         for line, col, name in parser.used_classes:
             expected = set(parser.classes[name]["stylesheets"])
             if not expected.intersection(loaded):
-                hint = ", ".join(sorted(expected, key=lambda n: (n.count("/"), len(n)))[:3])
+                hint = ", ".join(sorted(expected, key=lambda n: (n.count("/"), len(n), n))[:3])
                 parser._error("missing-stylesheet",
                               f"'{name}' is not in the loaded Syntyr CSS; add {hint}.",
                               line, col, required_stylesheets=sorted(expected),
