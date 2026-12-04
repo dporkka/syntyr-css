@@ -547,11 +547,20 @@ MCP `search_registry(query, release, offset)` and
 `0.3.0-alpha.5`. The resolver rejects a native recipe when the host does not
 match. No host installation or runtime execution occurs through MCP.
 
-These new reusable native sources are **not yet independently qualified in
-actual Laravel, Phoenix, Rails or Django runtimes**. Static source and registry
-tests, simulated CSS states, and predecessor framework tests are distinct
-evidence. Run actual host-specific compilation, rendering, hostile-input,
-lifecycle, authorization, CSRF and accessibility tests before production use.
+The optional [Laravel / Livewire native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/laravel)
+stages these exact canonical Blade sources and matching CSS into a disposable
+host. Local qualification with PHP 8.5.12, Laravel 13.45.0 and Livewire 4.4.11
+covers four native tests (16 assertions), tokenless HTTP update rejection
+(419), and actual Chromium and Firefox invalid/valid submissions and escaped
+status rendering. The fixture has its own Composer lock and adds no core
+runtime. This is version-specific evidence, not independent review or a full
+production or accessibility certification.
+
+Phoenix, Rails and Django native runtime qualification remains outstanding.
+Static source and registry tests, simulated CSS states, and native framework
+tests are distinct evidence. Run actual host-specific compilation, rendering,
+hostile-input, lifecycle, authorization, CSRF and accessibility tests before
+production use.
 
 ## Phoenix LiveView (HEEx)
 
