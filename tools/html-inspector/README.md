@@ -235,3 +235,40 @@ The native preview is read-only and intended for a stable project directory;
 it is not authorization for later writes or a hostile-filesystem sandbox.
 Use the Python installer for explicit apply and lockfile verification.
 No native-first HTML validation or MCP transport is enabled.
+
+### Installer recovery and filesystem requirements
+
+Use an existing, trusted project directory. All missing installation destinations
+must share the project staging filesystem and support hard links. Separate
+mounts, including bind mounts that reject cross-mount links, are unsupported.
+Known cross-device parents are rejected before publishing; an unexpected EXDEV
+during publication stops safely and may leave earlier complete assets.
+Move to a supported layout before retrying; do not repeatedly retry an EXDEV.
+
+If an install fails, inspect the original item with the Python planner. Existing
+identical files are adopted on retry, conflicts require manual resolution, and
+the prior lockfile tracks only the previously committed installation.
+After an interrupted process, confirm that the installer has exited and no
+other writer is active before removing its stale .syntyr-installing guard.
+Inspect orphan .syntyr-stage-* directories separately; never delete published
+consumer files as recovery. Use the same item and host for the retry.
+This is per-file atomic publication, not a multi-file transaction.
+
+### Additional native discovery and contract comparison
+
+The native CLI emits JSON for these operations:
+
+```sh
+syntyr-native --native-cli search 0.3.0-alpha.4 button
+syntyr-native --native-cli man 0.3.0-alpha.5 Button
+syntyr-native --native-cli show 0.3.0-alpha.4 catalog-buttons-title
+syntyr-native --native-cli deps 0.3.0-alpha.4 catalog-buttons-title
+syntyr-native --native-cli diff before.json after.json --fail-on-breaking
+```
+
+Search and component-name queries are bounded ASCII queries; use Python for
+Unicode casefold queries. Show/deps only expose canonical examples qualified for
+the requested CSS release. Diff compares explicit schema-1 JSON contracts
+(up to 4 MiB each, at most one stdin input), rejects duplicate object keys,
+and exits 1 on breaking changes only when requested. It does not prove visual
+or behavioral compatibility. The CSS public API and runtime are unchanged.

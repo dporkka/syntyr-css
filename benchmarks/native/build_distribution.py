@@ -1,5 +1,8 @@
 """Generate deterministic public metadata for the standalone read-only native CLI."""
 import argparse
+from contextlib import redirect_stdout, redirect_stderr
+from io import StringIO
+from types import SimpleNamespace
 import json
 from pathlib import Path
 import sys
@@ -8,7 +11,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from benchmarks.native.catalog_snapshot import snapshot
-from agent_mcp.catalog import RELEASES, CANDIDATE
+from agent_mcp.catalog import RELEASES, CANDIDATE, SyntyrCatalog, CatalogError, MAX_RESULTS
+from scripts.syntyr_cli import _example_command
 from scripts.registry_install import plan_install
 from scripts.build_shadcn_registry import SSR_HOSTS
 
@@ -17,11 +21,40 @@ DEST = ROOT / "tools/html-inspector/snapshots"
 def encode(data):
     return (json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)+"\n").encode()
 
+def command_snapshot(release):
+    catalog = SyntyrCatalog()
+    search = catalog.search_components("", release)
+    if len(search["components"]) >= MAX_RESULTS:
+        raise ValueError("Search snapshot must preserve all curated components")
+    manuals = {}
+    for component in search["components"]:
+        name = component["name"]
+        manuals[name.casefold()] = catalog.get_component(name, release)
+    gallery = json.loads((ROOT / "metadata/component-gallery.v1.json").read_text())
+    examples = {}
+    for example in gallery["examples"]:
+        name = example["id"]
+        out, err = StringIO(), StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            status = _example_command(SimpleNamespace(name=name, release=release, command="show", format="json"))
+        if status == 0:
+            examples[name] = json.loads(out.getvalue())
+        elif "is unavailable for" not in err.getvalue():
+            raise ValueError(err.getvalue())
+        try:
+            manuals[name] = catalog.get_component(name, release)
+        except CatalogError:
+            if release == CANDIDATE:
+                raise
+    return {"search": search, "manuals": manuals, "examples": examples}
+
+
 def generate():
     outputs = {}
     for release in RELEASES:
         data = snapshot(release)
         outputs[release+".json"] = encode(data)
+        outputs["commands-"+release+".json"] = encode(command_snapshot(release))
         if release == CANDIDATE:
             plans = {}
             with tempfile.TemporaryDirectory() as tmp:

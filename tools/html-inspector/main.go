@@ -19,6 +19,9 @@ func run(args []string, stdout, stderr io.Writer) error {
 }
 
 func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) error {
+	if len(args) > 1 && args[0] == "--native-cli" && args[1] == "diff" {
+		return nativeContractDiff(args[2:], stdin, stdout)
+	}
 	if len(args) > 0 && args[0] == "--native-cli" {
 		return runNativeCLI(args[1:], stdout)
 	}
@@ -149,7 +152,7 @@ func main() {
 			return
 		}
 		fmt.Fprintln(os.Stderr, err)
-		if errors.Is(err, errRecipeViolations) {
+		if errors.Is(err, errRecipeViolations) || errors.Is(err, errBreakingContract) {
 			os.Exit(1)
 		}
 		os.Exit(2)
