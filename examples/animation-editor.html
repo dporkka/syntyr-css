@@ -17,6 +17,7 @@
       <nav class="syn-nav" aria-label="Animation navigation">
         <a href="animation.html">Animation examples</a>
         <a href="animation-gallery.html">Animation gallery</a>
+        <a href="animation-timeline.html">Timeline editor</a>
         <a href="../docs/animation.html">Animation guide</a>
       </nav>
     </header>
@@ -42,6 +43,21 @@
             <label>Trigger<select name="trigger"><option value="load">On load</option><option value="hover">Hover / keyboard focus</option><option value="click">Click / checkbox toggle</option><option value="scroll">Scroll-linked viewport entry</option></select></label>
             <label>Repeat<select name="iterations"><option value="1">Once</option><option value="2">Twice</option><option value="3">3 times</option><option value="5">5 times</option><option value="infinite">Infinite</option></select></label>
           </div>
+          <details id="custom-easing">
+            <summary>Custom easing curve</summary>
+            <div class="animation-fields">
+              <label>X1<input id="ease-x1" type="number" min="0" max="1" step=".01" value=".22"></label>
+              <label>Y1<input id="ease-y1" type="number" min="-2" max="2" step=".01" value="1"></label>
+              <label>X2<input id="ease-x2" type="number" min="0" max="1" step=".01" value=".36"></label>
+              <label>Y2<input id="ease-y2" type="number" min="-2" max="2" step=".01" value="1"></label>
+            </div>
+            <svg id="ease-graph" viewBox="-8 -8 116 116" width="180" height="180" role="img" aria-label="Easing curve preview">
+              <path d="M0 0 H100 V100 H0 Z M0 100 L100 0" fill="none" stroke="currentColor" opacity=".25"/>
+              <path id="ease-curve" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <button id="apply-easing" type="button" class="syn-button">Apply curve</button>
+            <p id="easing-status" role="status" class="syn-caption"></p>
+          </details>
           <fieldset id="css-options" class="animation-fields">
             <legend>CSS geometry (where applicable)</legend>
             <label>Distance (px)<input name="distance" type="number" min="0" max="100" value="16"></label>
@@ -50,7 +66,7 @@
           </fieldset>
           <fieldset id="stroke-options" hidden class="animation-fields">
             <legend>SVG stroke and circuit geometry</legend>
-            <label class="animation-wide">Trace layout<select id="layout"><option value="">Choose a layout…</option><option value="chip">Chip traces</option><option value="pcb">PCB routing</option><option value="ring-bus">Ring bus</option><option value="fanout">Signal fan-out</option><option value="serpentine">Serpentine routing</option><option value="bus">Parallel bus</option><option value="branch">Branching circuit</option><option value="mesh">Network mesh</option><option value="grid-square">Square grid</option><option value="grid-columns">Column grid</option><option value="grid-crosshatch">Crosshatch grid</option><option value="grid-asymmetric">Asymmetric grid</option><option value="grid-broken">Broken segments</option><option value="grid-offset">Offset junctions</option><option value="grid-maze">Maze traces</option><option value="grid-diagonal">Diagonal lattice</option><option value="grid-isometric">Isometric lattice</option><option value="grid-hex">Hexagonal network</option><option value="grid-dots">Dot matrix</option><option value="grid-voronoi">Voronoi cells</option><option value="grid-triangular">Triangular mesh</option><option value="grid-contour">Topographic contours</option><option value="grid-organic">Organic weave</option></select></label>
+            <label class="animation-wide">Trace layout<select id="layout"><option value="">Choose a layout…</option><option value="chip">Chip traces</option><option value="network-fanout">Connected fan-out</option><option value="network-tree">Connected tree</option><option value="network-dual-source">Dual-source network</option><option value="pcb">PCB routing</option><option value="ring-bus">Ring bus</option><option value="fanout">Signal fan-out</option><option value="serpentine">Serpentine routing</option><option value="bus">Parallel bus</option><option value="branch">Branching circuit</option><option value="mesh">Network mesh</option><option value="grid-square">Square grid</option><option value="grid-columns">Column grid</option><option value="grid-crosshatch">Crosshatch grid</option><option value="grid-asymmetric">Asymmetric grid</option><option value="grid-broken">Broken segments</option><option value="grid-offset">Offset junctions</option><option value="grid-maze">Maze traces</option><option value="grid-diagonal">Diagonal lattice</option><option value="grid-isometric">Isometric lattice</option><option value="grid-hex">Hexagonal network</option><option value="grid-dots">Dot matrix</option><option value="grid-voronoi">Voronoi cells</option><option value="grid-triangular">Triangular mesh</option><option value="grid-contour">Topographic contours</option><option value="grid-organic">Organic weave</option></select></label>
             <button class="syn-button animation-wide" id="grid-style" type="button" hidden>Apply minimalist grid defaults</button>
             <label>Stagger (ms)<input name="stagger" type="number" min="0" max="2000" step="25" value="0"></label>
             <label>Presentation<select name="presentation"><option value="inline">160px inline SVG</option><option value="responsive">Responsive SVG</option><option value="hero">Hero background</option><option value="card">Card background</option></select></label>
@@ -58,7 +74,8 @@
             <label>Background mask<select name="mask"><option value="none">None</option><option value="edge-fade">Edge fade</option><option value="clear-center">Clear center</option><option value="fade-left">Fade left</option><option value="fade-right">Fade right</option><option value="fade-top">Fade top</option><option value="fade-bottom">Fade bottom</option></select></label>
             <label>Mask strength<input name="maskStrength" type="number" min="0" max="100" value="60"></label>
             <label>Propagation<select name="propagation"><option value="stagger">Staggered</option><option value="network">Connected network</option></select></label>
-            <p class="syn-caption animation-wide">Network mode: forward-flow preset, on-load, directed polylines sharing explicit endpoints. Duration is milliseconds per 100 SVG units.</p>
+            <label class="animation-wide">Network source path numbers<input name="networkSources" value="1" maxlength="64" placeholder="1,2"></label>
+            <p class="syn-caption animation-wide">Network mode: forward-flow preset, on-load, directed polylines sharing explicit endpoints. Duration is milliseconds per 100 SVG units. Enter comma-separated 1-based path numbers to start multiple signals simultaneously.</p>
             <label>Track opacity<input name="trackOpacity" type="number" min="0" max="1" step=".05" value="1"></label>
             <label>Track color<input name="trackColor" type="color" value="#64748b"></label>
             <label class="animation-wide">SVG viewBox<input name="viewBox" value="0 0 100 100"></label>

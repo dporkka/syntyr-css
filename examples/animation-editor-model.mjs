@@ -41,6 +41,9 @@ export const layouts = Object.freeze({
   'grid-triangular': generateGrid({pattern:'triangular',density:6,seed:17}),
   'grid-contour': generateGrid({pattern:'contour',density:6,seed:17}),
   'grid-organic': generateGrid({pattern:'organic',density:6,seed:17}),
+  'network-fanout': 'M 5 50 L 35 50\nM 35 50 L 65 15 L 95 15\nM 35 50 L 65 38 L 95 38\nM 35 50 L 65 62 L 95 62\nM 35 50 L 65 85 L 95 85',
+  'network-tree': 'M 5 50 L 30 50\nM 30 50 L 55 25\nM 30 50 L 55 75\nM 55 25 L 95 10\nM 55 25 L 95 40\nM 55 75 L 95 60\nM 55 75 L 95 90',
+  'network-dual-source': 'M 5 20 L 35 20\nM 5 80 L 35 80\nM 35 20 L 65 50\nM 35 80 L 65 50\nM 65 50 L 95 50',
   pcb: 'M 5 15 H 30 L 45 30 H 72 V 50 H 95\nM 5 50 H 24 V 70 H 55 L 70 85 H 95\nM 5 85 H 20 L 35 70\nM 55 5 V 30\nM 72 50 V 70 H 95',
   'ring-bus': 'M 15 15 H 85 V 85 H 15 Z\nM 30 30 H 70 V 70 H 30 Z\nM 5 50 H 30\nM 70 50 H 95',
   fanout: 'M 5 50 H 30 L 60 15 H 95\nM 30 50 L 60 35 H 95\nM 30 50 L 60 65 H 95\nM 30 50 L 60 85 H 95',
@@ -55,6 +58,15 @@ export const defaultFrames = Object.freeze([
   Object.freeze({offset:100,opacity:1,x:0,y:0,scale:1,rotation:0}),
 ]);
 const easings = ['ease', 'ease-in', 'ease-out', 'ease-in-out', 'linear', 'cubic-bezier(.22, 1, .36, 1)'];
+export function normalizeEasing(value) {
+  if (easings.includes(value)) return value;
+  if (typeof value !== 'string' || value.length > 96) throw new TypeError('Invalid easing');
+  const match = /^cubic-bezier\(\s*(-?(?:\d+\.?\d*|\.\d+))\s*,\s*(-?(?:\d+\.?\d*|\.\d+))\s*,\s*(-?(?:\d+\.?\d*|\.\d+))\s*,\s*(-?(?:\d+\.?\d*|\.\d+))\s*\)$/.exec(value);
+  if (!match) throw new TypeError('Invalid easing');
+  const [x1,y1,x2,y2] = match.slice(1).map(Number);
+  if (![x1,y1,x2,y2].every(Number.isFinite)||x1<0||x1>1||x2<0||x2>1||Math.abs(y1)>2||Math.abs(y2)>2) throw new TypeError('Invalid easing control points');
+  return 'cubic-bezier('+[x1,y1,x2,y2].join(', ')+')';
+}
 const directions = ['normal','reverse','alternate','alternate-reverse'];
 function bounded(value, fallback, min, max, label) {
   const n = value === undefined ? fallback : typeof value === 'string' && value.trim() === '' ? NaN : Number(value);
@@ -181,10 +193,9 @@ export function normalize(input = {}) {
   const entry = preset === 'custom' ? {kind:'custom'} : presets.find(p => p.id === preset);
   if (!entry) throw new TypeError('Invalid preset');
   const grid = entry.kind === 'grid';
-  const easing = input.easing ?? (grid ? 'linear' : 'ease-out');
+  const easing = normalizeEasing(input.easing ?? (grid ? 'linear' : 'ease-out'));
   const direction = input.direction ?? 'normal';
   const trigger = input.trigger ?? 'load';
-  if (!easings.includes(easing)) throw new TypeError('Invalid easing');
   if (!directions.includes(direction)) throw new TypeError('Invalid direction');
   if (!['load','hover','click','scroll'].includes(trigger)) throw new TypeError('Invalid trigger');
   const iterations = input.iterations === 'infinite' ? 'infinite' : bounded(input.iterations, 1, 1, 20, 'iterations');
@@ -202,13 +213,14 @@ export function normalize(input = {}) {
   const propagation = input.propagation ?? 'stagger';
   if(!['stagger','network'].includes(propagation)) throw new TypeError('Invalid propagation');
   if(propagation==='network' && (!['grid-trace-flow','electron-flow'].includes(preset)||trigger!=='load'||normalizeViewBox(input.viewBox)!=='0 0 100 100')) throw new TypeError('Network propagation requires forward-flow, on-load, 0 0 100 100 geometry');
-  if(propagation==='network') networkTiming(paths.join('\n'),input.duration,input.delay);
+  const networkSources = propagation==='network' ? sourceIndices(input.networkSources ?? '1',paths.length).map(i=>i+1).join(',') : '1';
+  if(propagation==='network') networkTiming(paths.join('\n'),input.duration,input.delay,networkSources);
   const packetDefault = preset === 'grid-trace-pulse' ? .04 : preset === 'grid-trace-scan' ? .12 : .06;
 
   if (![color,trackColor,backgroundColor].every(c => typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c))) throw new TypeError('Invalid color');
   return {
     preset, kind:entry.kind, duration:bounded(input.duration, 800, 50, 10000, 'duration'),
-    delay:trigger === 'scroll' ? 0 : bounded(input.delay, 0, 0, 5000, 'delay'), easing:propagation==='network'?'linear':easing, direction:propagation==='network'?'normal':direction, iterations:trigger === 'scroll'||propagation==='network' ? 1 : iterations, trigger, propagation,
+    delay:trigger === 'scroll' ? 0 : bounded(input.delay, 0, 0, 5000, 'delay'), easing:propagation==='network'?'linear':easing, direction:propagation==='network'?'normal':direction, iterations:trigger === 'scroll'||propagation==='network' ? 1 : iterations, trigger, propagation, networkSources,
     distance:bounded(input.distance, 16, 0, 100, 'distance'),
     scale:bounded(input.scale, .85, .1, 2, 'scale'),
     rotation:bounded(input.rotation, 360, -720, 720, 'rotation'),
@@ -405,12 +417,18 @@ export function parsePolylinePaths(data) {
 
 // Directed endpoint graph: earliest-arrival propagation, with equal speed in viewBox units.
 // Only explicit shared endpoints connect; crossings and curved paths are not inferred.
-export function networkTiming(data,duration=1000,delay=0) {
+function sourceIndices(value,count) {
+  if(typeof value!=='string'||value.length>64||!/^\s*\d{1,2}(?:\s*,\s*\d{1,2})*\s*$/.test(value)) throw new TypeError('Invalid network source indices');
+  const indices=value.split(',').map(v=>Number(v)-1);
+  if(indices.length>16||new Set(indices).size!==indices.length||indices.some(i=>i<0||i>=count)) throw new TypeError('Invalid network source indices');
+  return indices;
+}
+export function networkTiming(data,duration=1000,delay=0,sources='1') {
   duration=bounded(duration,1000,50,10000,'network speed');
   delay=bounded(delay,0,0,5000,'network delay');
   const paths=parsePolylinePaths(data);
   const edges=paths.map(points=>({from:points[0].join(','),to:points.at(-1).join(','),length:points.slice(1).reduce((sum,p,i)=>sum+Math.hypot(p[0]-points[i][0],p[1]-points[i][1]),0)}));
-  const distance=new Map([[edges[0].from,0]]);
+  const distance=new Map(sourceIndices(sources,edges.length).map(i=>[edges[i].from,0]));
   for(let i=0;i<edges.length;i++) {
     for(const e of edges) {
       if(!distance.has(e.from)) continue;
@@ -419,7 +437,7 @@ export function networkTiming(data,duration=1000,delay=0) {
     }
   }
   return edges.map(e=>{
-    if(!distance.has(e.from)) throw new TypeError('Disconnected network: orient every trace from the first source');
+    if(!distance.has(e.from)) throw new TypeError('Disconnected network: orient every trace from a selected source');
     const start=Math.round(distance.get(e.from)*duration/100)+delay;
     const span=Math.max(1,Math.round(e.length*duration/100));
     if(start+span>120000) throw new TypeError('Network duration exceeds 120 seconds');
@@ -427,7 +445,75 @@ export function networkTiming(data,duration=1000,delay=0) {
   });
 }
 export function pathTimings(s) {
-  if(s.propagation==='network') return networkTiming(s.path,s.duration,s.delay);
+  if(s.propagation==='network') return networkTiming(s.path,s.duration,s.delay,s.networkSources);
   const count=['grid','stroke','circuit'].includes(s.kind)?s.paths.length:1;
   return Array.from({length:count},(_,i)=>({delay:s.delay+i*s.stagger,duration:s.duration}));
+}
+
+// Finite, deterministic per-target timelines. Repeated target intervals cannot
+// overlap, so CSS animation lists never compete for the same properties.
+export function normalizeTimeline(input) {
+  if (!input || !Array.isArray(input.steps) || input.steps.length<1 || input.steps.length>16) throw new TypeError('Invalid timeline step count (1–16)');
+  const integer=(v,f,min,max,label)=>{
+    const n=bounded(v,f,min,max,label);
+    if(!Number.isInteger(n)) throw new TypeError('Invalid '+label);
+    return n;
+  };
+  const targets=integer(input.targets,3,1,8,'target count');
+  const tracks=Array.from({length:targets},()=>[]);
+  const steps=input.steps.map(step=>{
+    if(!step || !presets.some(p=>p.id===step.preset&&p.kind==='css')) throw new TypeError('Invalid timeline preset');
+    const target=integer(step.target,1,1,targets,'target');
+    const count=integer(step.count,1,1,targets-target+1,'target count');
+    const start=integer(step.start,0,0,30000,'start');
+    const duration=integer(step.duration,400,50,10000,'duration');
+    const stagger=integer(step.stagger,0,0,2000,'stagger');
+    const easing=normalizeEasing(step.easing??'ease-out');
+    for(let i=0;i<count;i++){
+      const offset=start+i*stagger;
+      if(offset+duration>30000) throw new TypeError('Timeline duration exceeds 30 seconds');
+      tracks[target+i-1].push({preset:step.preset,start:offset,duration,easing});
+    }
+    return {preset:step.preset,target,count,start,duration,stagger,easing};
+  });
+  let duration=0;
+  for(const track of tracks){
+    track.sort((a,b)=>a.start-b.start);
+    for(let i=0;i<track.length;i++){
+      const step=track[i],end=step.start+step.duration;
+      if(i&&track[i-1].start+track[i-1].duration>step.start) throw new TypeError('Overlapping timeline steps for the same target');
+      duration=Math.max(duration,end);
+    }
+  }
+  return {targets,steps,tracks,duration};
+}
+export function saveTimeline(input) {
+  const {targets,steps}=normalizeTimeline(input);
+  return JSON.stringify({version:1,timeline:{targets,steps}},null,2);
+}
+export function loadTimeline(source) {
+  if(typeof source!=='string'||source.length>32768) throw new TypeError('Invalid timeline size');
+  let data;try{data=JSON.parse(source)}catch{throw new TypeError('Invalid timeline JSON')}
+  if(data?.version!==1) throw new TypeError('Invalid timeline version');
+  return normalizeTimeline(data.timeline);
+}
+export function timelineRecipe(name) {
+  if(name==='staggered-cards') return {targets:4,steps:[{preset:'fade-in-up',target:1,count:4,start:0,duration:400,stagger:90}]};
+  if(name==='enter-hold-exit') return {targets:3,steps:[{preset:'fade-in-up',target:1,count:3,start:0,duration:350,stagger:90},{preset:'fade-out-up',target:1,count:3,start:1100,duration:250,stagger:90}]};
+  if(name==='page-sections') return {targets:3,steps:[{preset:'page-fade-in',target:1,start:0,duration:300},{preset:'slide-right',target:2,start:300,duration:350},{preset:'fade-in-up',target:3,start:450,duration:400}]};
+  throw new TypeError('Unknown timeline recipe');
+}
+export function buildTimelineExport(input,getFrames) {
+  const t=normalizeTimeline(input),scope=identity(t);
+  const names=[...new Set(t.steps.map(s=>s.preset))];
+  const definitions=names.map((id,i)=>{
+    const source=getFrames(id),name='syn-animate-'+id;
+    if(typeof source!=='string'||!source.startsWith('@keyframes '+name+' ')||/[<>]/.test(source)) throw new TypeError('Invalid timeline keyframes');
+    return source.replace('@keyframes '+name,'@keyframes '+scope+'-'+i);
+  });
+  const rules=t.tracks.map((track,i)=>track.length?
+    '.'+scope+' > [data-syn-timeline-target="'+(i+1)+'"] { animation: '+track.map(step=>scope+'-'+names.indexOf(step.preset)+' '+step.duration+'ms '+step.easing+' '+step.start+'ms 1 normal none').join(', ')+'; }':'').filter(Boolean);
+  const html='<div class="'+scope+'">\n'+t.tracks.map((_,i)=>'  <div data-syn-timeline-target="'+(i+1)+'">Content '+(i+1)+'</div>').join('\n')+'\n</div>';
+  const css='@media (prefers-reduced-motion: no-preference) {\n'+definitions.concat(rules).join('\n')+'\n}';
+  return {html,css,embed:'<style>\n'+css+'\n</style>\n'+html,react:'<>\n  <style>{'+JSON.stringify(css)+'}</style>\n  '+jsx(html)+'\n</>',composition:saveTimeline(t)};
 }

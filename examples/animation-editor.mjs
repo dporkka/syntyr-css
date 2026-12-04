@@ -1,4 +1,4 @@
-import { presets, searchPresets, editorPreset, normalize, buildExport, layouts, defaultFrames, defaultPath, importSVG, generateGrid, saveComposition, loadComposition, buildLayerStack, loadLayerStack, gallery, getGalleryComposition, parsePolylinePaths, serializePolylinePaths, pathTimings } from './animation-editor-model.mjs';
+import { presets, searchPresets, editorPreset, normalizeEasing, normalize, buildExport, layouts, defaultFrames, defaultPath, importSVG, generateGrid, saveComposition, loadComposition, buildLayerStack, loadLayerStack, gallery, getGalleryComposition, parsePolylinePaths, serializePolylinePaths, pathTimings } from './animation-editor-model.mjs';
 import { copyText } from '../dist/syntyr.copy.mjs';
 
 const $ = id => document.getElementById(id);
@@ -80,6 +80,8 @@ function render() {
   const network = stroke && form.elements.propagation.value==='network';
   for(const name of ['easing','direction','iterations']) form.elements[name].disabled=network || (name==='iterations'&&scroll);
   form.elements.propagation.disabled=!stroke;
+  form.elements.networkSources.disabled=!network;
+  $('apply-easing').disabled=network;
   for (const name of ['duration','delay','iterations','stagger']) form.elements[name].disabled = scroll || (network && ['iterations','stagger'].includes(name));
   const custom = select.value === 'custom';
   if (circuit && !lastPreset.startsWith('electron-') && form.elements.path.value.trim() === defaultPath) {
@@ -210,7 +212,7 @@ function restoreSettings(restored) {
   for (const [name,value] of Object.entries(restored)) {
     const field = form.elements.namedItem(name);
     if (!field || value === null) continue;
-    if (name === 'iterations' && !Array.from(field.options).some(o=>o.value===String(value))) field.append(new Option(value+' times',String(value)));
+    if (['iterations','easing'].includes(name) && !Array.from(field.options).some(o=>o.value===String(value))) field.append(new Option(name==='iterations'?value+' times':String(value),String(value)));
     field.value = String(value);
   }
   customFrames = (restored.frames ?? defaultFrames).map(f=>({...f}));
@@ -229,6 +231,11 @@ $('layout').addEventListener('change',()=>{
   if (Object.hasOwn(layouts,$('layout').value)) {
     importGeneration++;
     form.elements.path.value = layouts[$('layout').value];
+    if ($('layout').value.startsWith('network-') && ['electron-flow','grid-trace-flow'].includes(select.value)) {
+      form.elements.propagation.value='network';
+      form.elements.trigger.value='load';
+      form.elements.networkSources.value=$('layout').value==='network-dual-source'?'1,2':'1';
+    }
     form.elements.viewBox.value = '0 0 100 100';
     $('import-status').textContent = '';
     render();
@@ -253,9 +260,27 @@ $('svg-import').addEventListener('change',async()=>{
     if (id === importGeneration) $('svg-import').value = '';
   }
 });
+const curveFields=['ease-x1','ease-y1','ease-x2','ease-y2'];
+function renderCurve() {
+  try {
+    const value=normalizeEasing('cubic-bezier('+curveFields.map(id=>$(id).value).join(',')+')');
+    const [x1,y1,x2,y2]=curveFields.map(id=>Number($(id).value));
+    $('ease-curve').setAttribute('d','M0 100 C'+(x1*100)+' '+(100-y1*100)+' '+(x2*100)+' '+(100-y2*100)+' 100 0');
+    $('easing-status').textContent=value;
+    return value;
+  } catch(error) { $('easing-status').textContent=error.message;return null; }
+}
+for(const id of curveFields) $(id).addEventListener('input',renderCurve);
+$('apply-easing').addEventListener('click',()=>{
+  const value=renderCurve();if(!value)return;
+  const field=form.elements.easing;
+  if(!Array.from(field.options).some(o=>o.value===value)) field.append(new Option(value,value));
+  field.value=value;render();
+});
+renderCurve();
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('input', event => {
-  if (['preset-search','svg-import','layout','grid-pattern','grid-density','grid-seed','grid-spacing'].includes(event.target.id)) return;
+  if (event.target.id.startsWith('ease-') || ['preset-search','svg-import','layout','grid-pattern','grid-density','grid-seed','grid-spacing'].includes(event.target.id)) return;
   if ([form.elements.path,form.elements.viewBox,select].includes(event.target)) importGeneration++;
   render();
 });
