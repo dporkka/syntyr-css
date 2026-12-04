@@ -35,6 +35,9 @@ complete accessible component library, or a pixel-perfect mirror of CSS.
   theme choices successfully. All 377 original variables and existing
   component identities were preserved. This is a specimen family, not
   an application-wide variable mode or a replacement component library.
+- Additive **Theme-bound Button** set [`25:664`](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=25-664): fifteen themes × two styles × three states (90 variants), with editable Label.
+- Additive **Theme-bound Input** set [`25:981`](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=25-981): fifteen themes × four states (60 variants), with editable Placeholder.
+  Both have 44px comfortable-density geometry, bound font-size and palette radius roles. All 150 variant switches and text overrides passed; 1,305 component bindings verified, zero discrepancies. Preview sheets `25:665` and `25:982` have 150 linked instances and palette-bound row backgrounds. Original 377 variables, 18 collections, prior specimen and original component identities remain intact. These are visual states, not runtime accessibility or responsive-type parity.
 
 Both new review frames were inspected visually. The invalid input preview instance `5:45` was repaired and rechecked at
 280 × 44 px, with original component `5:17` preserved. The primary focus
