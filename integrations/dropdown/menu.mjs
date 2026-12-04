@@ -1,6 +1,7 @@
 /* Optional, dependency-free ARIA menu behavior. Importing is inert.
  * Ordinary Syntyr action panels use Tab navigation and need no script. */
 const ITEM = '[data-syn-menu-item]';
+const mounted = new WeakMap();
 
 export function enhanceMenu(menu) {
   if (!menu || !menu.matches?.('[popover][data-syn-menu]')) {
@@ -12,6 +13,8 @@ export function enhanceMenu(menu) {
     throw new TypeError('enhanceMenu requires an auto popover');
   }
   if (typeof menu.showPopover !== 'function') return () => {};
+
+  if (mounted.has(menu)) return mounted.get(menu);
 
   const document = menu.ownerDocument;
   const root = menu.getRootNode();
@@ -29,18 +32,54 @@ export function enhanceMenu(menu) {
     trigger.setAttribute('aria-controls', menu.id);
     trigger.setAttribute('aria-expanded', String(menu.matches(':popover-open')));
   }
-  const enabled = () => [...menu.querySelectorAll(ITEM)].filter((el) =>
+  const ownedItems = () => [...menu.querySelectorAll(ITEM)].filter(el =>
+    el.closest('[popover][data-syn-menu]') === menu);
+  const enabled = () => ownedItems().filter((el) =>
     !el.matches(':disabled, [aria-disabled="true"], [hidden]') &&
     !el.closest('[hidden], [inert]') && el.getClientRects().length > 0);
+  // Only explicitly mounted, DOM-nested auto popovers are submenus.
+  // A popovertarget pointing to an unrelated overlay remains an ordinary action.
+  const parentMenu = panel => panel.parentElement?.closest('[popover][data-syn-menu]');
+  function submenu(item) {
+    const id = item?.getAttribute('popovertarget');
+    if (!id || item.getAttribute('popovertargetaction') === 'hide') return null;
+    const child = root.getElementById(id);
+    return child && mounted.has(child) && parentMenu(child) === menu ? child : null;
+  }
+  function closeHierarchy() {
+    for (let panel = menu; panel && mounted.has(panel); panel = parentMenu(panel)) {
+      if (panel.matches(':popover-open')) panel.hidePopover();
+    }
+  }
   let typed = '';
   let lastTyped = 0;
 
-  for (const item of menu.querySelectorAll(ITEM)) {
-    oldItems.set(item, [item.getAttribute('role'), item.getAttribute('tabindex')]);
-    item.setAttribute('role', 'menuitem');
-    item.setAttribute('tabindex', '-1');
+  function restoreItem(item, [role, tabindex]) {
+    if (role === null) item.removeAttribute('role');
+    else item.setAttribute('role', role);
+    if (tabindex === null) item.removeAttribute('tabindex');
+    else item.setAttribute('tabindex', tabindex);
   }
+  function syncItems() {
+    const current = new Set(ownedItems());
+    for (const [item, attributes] of oldItems) {
+      if (!current.has(item)) {
+        restoreItem(item, attributes);
+        oldItems.delete(item);
+      }
+    }
+    for (const item of current) {
+      if (oldItems.has(item)) continue;
+      oldItems.set(item, [item.getAttribute('role'), item.getAttribute('tabindex')]);
+      item.setAttribute('role', 'menuitem');
+      item.setAttribute('tabindex', '-1');
+    }
+  }
+  syncItems();
   menu.setAttribute('role', 'menu');
+  const observer = new document.defaultView.MutationObserver(syncItems);
+  observer.observe(menu, { childList: true, subtree: true, attributes: true,
+    attributeFilter: ['data-syn-menu-item'] });
 
   function onToggle(event) {
     trigger?.setAttribute('aria-expanded', String(event.newState === 'open'));
@@ -52,11 +91,30 @@ export function enhanceMenu(menu) {
     }
   }
   function onKeyDown(event) {
+    if (event.target.closest?.('[popover][data-syn-menu]') !== menu) return;
     if (event.altKey || event.ctrlKey || event.metaKey ||
         event.target.matches('input, textarea, select, [contenteditable="true"]')) return;
     const items = enabled();
     if (!items.length) return;
     const index = items.indexOf(active());
+    const rtl = document.defaultView.getComputedStyle(menu).direction === 'rtl';
+    const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const backward = rtl ? 'ArrowRight' : 'ArrowLeft';
+    if (event.key === forward) {
+      const item = items[index];
+      const child = submenu(item);
+      if (child) {
+        event.preventDefault();
+        if (!child.matches(':popover-open')) child.showPopover({source: item});
+      }
+      return;
+    }
+    if ((event.key === backward || event.key === 'Escape') && mounted.has(parentMenu(menu))) {
+      event.preventDefault();
+      menu.hidePopover();
+      trigger?.focus();
+      return;
+    }
     let next;
     switch (event.key) {
       case 'ArrowDown': next = (index + 1) % items.length; break;
@@ -64,7 +122,7 @@ export function enhanceMenu(menu) {
       case 'Home': next = 0; break;
       case 'End': next = items.length - 1; break;
       case 'Tab':
-        menu.hidePopover();
+        closeHierarchy();
         return; // Preserve native sequential focus navigation.
       default:
         if (event.key.length !== 1 || !/\S/u.test(event.key)) return;
@@ -86,7 +144,7 @@ export function enhanceMenu(menu) {
   }
   function onCaptureClick(event) {
     const item = event.target.closest?.(ITEM);
-    if (!item || !menu.contains(item)) return;
+    if (!item || item.closest('[popover][data-syn-menu]') !== menu) return;
     // Capture runs before a disabled link's own click listeners. A bubbling
     // handler would run too late to prevent application-side mutations.
     if (item.matches(':disabled, [aria-disabled="true"]')) {
@@ -96,10 +154,11 @@ export function enhanceMenu(menu) {
   }
   function onClick(event) {
     const item = event.target.closest?.(ITEM);
-    if (!item || !menu.contains(item)) return;
-    // Application handlers may run before this bubbling listener; ordinary
-    // enabled actions are application-owned, then the menu is dismissed.
-    menu.hidePopover();
+    if (!item || item.closest('[popover][data-syn-menu]') !== menu) return;
+    // The native invoker opens a mounted child after the click event. Do
+    // not dismiss its parent. Ordinary leaf actions close the whole chain.
+    if (submenu(item)) return;
+    closeHierarchy();
   }
 
   menu.addEventListener('toggle', onToggle);
@@ -112,7 +171,12 @@ export function enhanceMenu(menu) {
     typed = '';
     enabled()[0]?.focus();
   }
-  return () => {
+  let disposed = false;
+  const dispose = () => {
+    if (disposed) return;
+    disposed = true;
+    observer.disconnect();
+    mounted.delete(menu);
     menu.removeEventListener('toggle', onToggle);
     menu.removeEventListener('keydown', onKeyDown);
     menu.removeEventListener('click', onCaptureClick, true);
@@ -125,11 +189,9 @@ export function enhanceMenu(menu) {
     }
     if (oldRole === null) menu.removeAttribute('role');
     else menu.setAttribute('role', oldRole);
-    for (const [item, [role, tabindex]] of oldItems) {
-      if (role === null) item.removeAttribute('role');
-      else item.setAttribute('role', role);
-      if (tabindex === null) item.removeAttribute('tabindex');
-      else item.setAttribute('tabindex', tabindex);
-    }
+    for (const [item, attributes] of oldItems) restoreItem(item, attributes);
+    oldItems.clear();
   };
+  mounted.set(menu, dispose);
+  return dispose;
 }

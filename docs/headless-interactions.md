@@ -140,3 +140,93 @@ Syntyr's CSS contract tests are **not** accessibility certification.
 See [Radix state adapter](radix-integration.md),
 [framework integrations](framework-integrations.md) and
 [native browser API guidance](native-browser-apis.md).
+
+## Optional local application controllers
+
+The unreleased candidate also provides a dependency-free, opt-in DOM module
+`integrations/headless/controls.mjs` (npm subpath `@syntyr/css/controls.mjs`).
+Importing it does not attach listeners, alter markup or load JavaScript from CSS.
+Mount each controller explicitly on a Syntyr-scoped element; retain the returned
+object and call `destroy()` before removing or replacing its root. Call
+`refresh()` on selection controllers after host-driven property updates.
+
+See the [local application controls example](https://syntyr-css.pages.dev/examples/application-controls.html).
+Load core and headless CSS. The original select remains the submitted state:
+the single-select adapter supports labeled, enabled, fixed choices, including
+required selects. The proxy retains the native accessible name, descriptions,
+and validation state; only the original select contributes its named value to
+FormData. An unmatched query remains invalid until a choice is committed or
+Escape restores the previous choice. Blur closes suggestions without committing
+or silently discarding the query. Required invalid controls focus the proxy;
+native reset and destroy restore the original form semantics. Call refresh()
+after programmatic value or custom validity changes. Optional asynchronous search is provided by the same controller:
+`enhanceCombobox(select, {search, minChars: 1, debounceMs: 150})`.
+The host callback receives `(query, {signal})` and returns a promise of
+at most 100 unique nonempty string `{value, label}` pairs. The controller
+debounces queries, aborts superseded requests, rejects late responses even
+when the provider ignores cancellation, and announces loading, result count
+and generic errors. Only an explicit selection creates a native option;
+the selected option remains available after disposal; superseded controller-created options are removed. Existing disabled
+options cannot be selected remotely. Native reset restores the initial
+selection. The host must authorize requests, validate IDs at submission,
+handle privacy and network policy, and provide a useful server-rendered
+native select when JavaScript is disabled. No transport is built in.
+Virtualized lists remain a host responsibility.
+The multiple-select adapter adds a filter and add/remove buttons while keeping
+the native multiple select visible and focusable. Free-form values use the separate native tag field described below. The host must validate submitted IDs.
+
+`enhanceTabs(root)` enhances same-page links and labeled panels; without it all
+panels remain visible. `enhanceTooltip(trigger, description)` requires adjacent,
+noninteractive descriptive text and an existing aria-describedby relationship.
+`enhancePassword(input)` and `enhanceNumber(input)` use native fields, never
+store passwords and do not implement application validation.
+`createToastRegion(root).notify(message, {tone, duration})` accepts text only;
+notifications are persistent by default, errors never expire, and optional
+durations below five seconds are treated as persistent. Focus, pointer hover and
+document visibility suspend timing. Critical messages must also remain in
+application content. The new stack is in-flow by default to avoid covering
+controls; no release-wide accessibility certification is implied.
+
+
+### Free-form tags and command navigation
+
+`enhanceTagInput(input, {maxTags, maxTagLength})` enhances a labeled named
+native text field. Enter comma-separated tags; the visible text field remains
+the sole submitted control. The adapter renders removable buttons, rejects
+empty interior tokens, duplicates (case-sensitive after trimming), and excess
+count or length, and supports native reset and explicit destroy. It does not
+normalize the submitted value, invent tag IDs, accept literal commas in tags,
+or validate against server data. The host must parse and validate the same
+comma-separated format, including when scripts are disabled. Call refresh()
+after host property changes. Use ordinary labels and describe the separator
+and limits in visible help. The adapter owns its custom validity error only;
+mount on a field without an existing custom error.
+
+The [copy-owned command launcher](../examples/command-launcher.html) uses
+native modal dialog, real anchors, search status and a separate no-script
+navigation list. Arrow Down or Up from the search field focuses a result;
+arrows, Home and End move among visible links; Enter activates a focused
+link, Escape closes and returns focus. Tab remains available. Filtering is
+local text matching only; the example does not authorize or execute
+application mutations.
+
+### Optional tree selection and reusable workspaces
+
+`enhanceTreeview(root)` mounts a single-selection tree on a labeled static
+nested list. Each list item must contain a plain text span and optionally
+one nested list. Load headless CSS and use `syn-treeview` on the root. Arrow
+keys navigate visible items and expand/collapse branches; Home, End and
+typeahead move focus. Enter/Space select; clicking a branch also toggles it.
+Listen for the bubbling `syntyr:tree-select` event (detail.item is the label
+element) to implement application behavior. Destroy restores plain list
+semantics and visible nested content. The separate native resource outline
+remains preferable for ordinary navigation. No dynamic tree mutation, lazy
+loading, multi-selection or application persistence is implemented.
+
+`enhanceCommandPalette(dialog,{trigger,shortcut:false})` explicitly mounts
+the existing native dialog/link pattern; opt into the document-level shortcut
+only for one palette. `enhanceResizableWorkspace(workspace)` mounts the
+existing keyboard/pointer separator pattern with bounded numeric values.
+Both are exported from `@syntyr/css/controls.mjs` and expose idempotent
+destroy(). Load recipes CSS for the workspace and command palette.
+The demos call these same controllers; importing the module is inert.

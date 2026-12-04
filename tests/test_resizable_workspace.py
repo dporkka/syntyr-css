@@ -34,7 +34,7 @@ class ResizableWorkspaceContract(unittest.TestCase):
         )
 
     def test_active_pointer_is_not_replaced_by_second_touch(self):
-        js = read("examples/resizable-workspace.mjs")
+        js = read("integrations/headless/controls.mjs").split("export function enhanceResizableWorkspace")[1]
         self.assertIn("if (pointer !== null || event.button !== 0) return;", js)
 
     def test_accessible_separator_and_fallback(self):
@@ -48,7 +48,7 @@ class ResizableWorkspaceContract(unittest.TestCase):
         self.assertNotIn("role=\"tree\"", html)
 
     def test_optional_logic_supports_pointer_keyboard_and_rtl(self):
-        js = read("examples/resizable-workspace.mjs")
+        js = read("integrations/headless/controls.mjs").split("export function enhanceResizableWorkspace")[1]
         for token in ("pointerdown", "pointermove", "pointerup", "pointercancel",
                       "setPointerCapture", "ArrowLeft", "ArrowRight",
                       "Home", "End", "aria-valuenow", "direction"):
