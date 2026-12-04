@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore 52 free HTML and CSS component patterns for SaaS dashboards and websites. Preview accessible native elements and copy framework-neutral markup.">
+  <meta name="description" content="Explore 54 free HTML and CSS component patterns for SaaS dashboards and websites. Preview accessible native elements and copy framework-neutral markup.">
   <title>Free HTML &amp; CSS Components for SaaS — Syntyr CSS</title>
   <link id="catalog-framework-stylesheet" rel="stylesheet" href="../dist/syntyr.all.css">
   <link rel="stylesheet" href="docs.css">
@@ -37,7 +37,7 @@
   </header>
   <main class="syn-shell catalog-layout">
     <aside class="catalog-sidebar" aria-labelledby="catalog-index-heading">
-      <p class="syn-heading catalog-index-heading" id="catalog-index-heading">Components <span class="syn-badge">52</span></p>
+      <p class="syn-heading catalog-index-heading" id="catalog-index-heading">Components <span class="syn-badge">54</span></p>
       <nav id="catalog-index" aria-label="Component anchor navigation">
         <ol class="catalog-index-list">
           <li><a class="catalog-index-link" href="#catalog-viz-bars-title">Accessible data bars</a></li>
@@ -88,14 +88,16 @@
           <li><a class="catalog-index-link" href="#catalog-aside-title">Section and complementary aside</a></li>
           <li><a class="catalog-index-link" href="#catalog-section-actions-title">Section header with actions</a></li>
           <li><a class="catalog-index-link" href="#catalog-select-and-textarea-title">Select and textarea</a></li>
+          <li><a class="catalog-index-link" href="#catalog-selectable-cards-title">Selectable cards</a></li>
           <li><a class="catalog-index-link" href="#catalog-skip-link-title">Skip navigation link</a></li>
+          <li><a class="catalog-index-link" href="#catalog-split-actions-title">Split actions</a></li>
           <li><a class="catalog-index-link" href="#catalog-status-list-title">Status indicator list</a></li>
           <li><a class="catalog-index-link" href="#catalog-table-totals-title">Table with totals</a></li>
           <li><a class="catalog-index-link" href="#catalog-typography-and-inline-text-title">Typography and inline text</a></li>
         </ol>
       </nav>
       <details class="catalog-mobile-index">
-        <summary>Browse 52 components <span>Jump to component</span></summary>
+        <summary>Browse 54 components <span>Jump to component</span></summary>
         <nav aria-label="Mobile component navigation">
         <ol class="catalog-mobile-index-list">
           <li><a class="catalog-mobile-index-link" href="#catalog-viz-bars-title">Accessible data bars</a></li>
@@ -146,7 +148,9 @@
           <li><a class="catalog-mobile-index-link" href="#catalog-aside-title">Section and complementary aside</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-section-actions-title">Section header with actions</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-select-and-textarea-title">Select and textarea</a></li>
+          <li><a class="catalog-mobile-index-link" href="#catalog-selectable-cards-title">Selectable cards</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-skip-link-title">Skip navigation link</a></li>
+          <li><a class="catalog-mobile-index-link" href="#catalog-split-actions-title">Split actions</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-status-list-title">Status indicator list</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-table-totals-title">Table with totals</a></li>
           <li><a class="catalog-mobile-index-link" href="#catalog-typography-and-inline-text-title">Typography and inline text</a></li>
@@ -302,10 +306,106 @@
         </div>
       </div>
       <p class="syn-caption">For editors and page builders, use the <a href="../metadata/component-gallery.v1.json">generated component and example JSON</a>. It includes curated use cases, required CSS modules and per-example native feature requirements with documented fallbacks, supporting static editors and AI-assisted component discovery. It describes an unreleased source candidate, not a browser-support certification.</p>
-      <p id="catalog-results" class="syn-caption" role="status" aria-live="polite">52 examples available.</p>
+      <p id="catalog-results" class="syn-caption" role="status" aria-live="polite">54 examples available.</p>
       <p id="catalog-feedback" class="syn-caption" role="status" aria-live="polite" aria-atomic="true"></p>
       <p id="catalog-empty" class="syn-alert" hidden>No components match your search. Try a different term.</p>
       <div id="catalog-items" class="catalog-grid">
+        <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="forms" data-catalog-keywords="card radio checkbox selectable plan settings choices" aria-labelledby="catalog-selectable-cards-title" data-catalog-use-cases="forms-workflow saas-dashboard">
+          <div class="catalog-card-top">
+            <h2 class="syn-heading" id="catalog-selectable-cards-title">Selectable cards</h2>
+            <span class="syn-badge">syntyr.core.css</span>
+            <span class="catalog-release-label" title="Unreleased alpha.5 source preview">alpha.5 preview</span>
+          </div>
+          <p class="syn-muted">Native choice cards support exclusive and multiple selection. Disabled options are not interactive.</p>
+          <span class="catalog-preview-anchor" id="catalog-selectable-cards-title-preview" aria-hidden="true"></span>
+          <div class="catalog-preview">
+<form class="syn-stack">
+  <fieldset class="syn-fieldset">
+    <legend>Choose a plan</legend>
+    <div class="syn-grid" style="--syn-grid-min:12rem">
+      <label class="syn-choice-card"><input class="syn-input" type="radio" name="catalog-plan" value="starter" checked><span><strong>Starter</strong><small>For small teams</small></span></label>
+      <label class="syn-choice-card"><input class="syn-input" type="radio" name="catalog-plan" value="growth"><span><strong>Growth</strong><small>For larger teams</small></span></label>
+      <label class="syn-choice-card"><input class="syn-input" type="radio" name="catalog-plan" value="enterprise" disabled><span><strong>Enterprise</strong><small>Not available</small></span></label>
+    </div>
+  </fieldset>
+  <fieldset class="syn-fieldset">
+    <legend>Optional features</legend>
+    <div class="syn-grid" style="--syn-grid-min:12rem">
+      <label class="syn-choice-card"><input class="syn-input" type="checkbox" name="catalog-features" value="reports"><span><strong>Reports</strong><small>Weekly summaries</small></span></label>
+      <label class="syn-choice-card"><input class="syn-input" type="checkbox" name="catalog-features" value="alerts"><span><strong>Alerts</strong><small>Activity updates</small></span></label>
+    </div>
+  </fieldset>
+</form>
+          </div>
+          <details class="catalog-code-details">
+            <summary>View HTML source and copy a full page</summary>
+            <pre class="catalog-source"><code>&lt;form class=&quot;syn-stack&quot;&gt;
+  &lt;fieldset class=&quot;syn-fieldset&quot;&gt;
+    &lt;legend&gt;Choose a plan&lt;/legend&gt;
+    &lt;div class=&quot;syn-grid&quot; style=&quot;--syn-grid-min:12rem&quot;&gt;
+      &lt;label class=&quot;syn-choice-card&quot;&gt;&lt;input class=&quot;syn-input&quot; type=&quot;radio&quot; name=&quot;catalog-plan&quot; value=&quot;starter&quot; checked&gt;&lt;span&gt;&lt;strong&gt;Starter&lt;/strong&gt;&lt;small&gt;For small teams&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;syn-choice-card&quot;&gt;&lt;input class=&quot;syn-input&quot; type=&quot;radio&quot; name=&quot;catalog-plan&quot; value=&quot;growth&quot;&gt;&lt;span&gt;&lt;strong&gt;Growth&lt;/strong&gt;&lt;small&gt;For larger teams&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;syn-choice-card&quot;&gt;&lt;input class=&quot;syn-input&quot; type=&quot;radio&quot; name=&quot;catalog-plan&quot; value=&quot;enterprise&quot; disabled&gt;&lt;span&gt;&lt;strong&gt;Enterprise&lt;/strong&gt;&lt;small&gt;Not available&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+  &lt;fieldset class=&quot;syn-fieldset&quot;&gt;
+    &lt;legend&gt;Optional features&lt;/legend&gt;
+    &lt;div class=&quot;syn-grid&quot; style=&quot;--syn-grid-min:12rem&quot;&gt;
+      &lt;label class=&quot;syn-choice-card&quot;&gt;&lt;input class=&quot;syn-input&quot; type=&quot;checkbox&quot; name=&quot;catalog-features&quot; value=&quot;reports&quot;&gt;&lt;span&gt;&lt;strong&gt;Reports&lt;/strong&gt;&lt;small&gt;Weekly summaries&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;syn-choice-card&quot;&gt;&lt;input class=&quot;syn-input&quot; type=&quot;checkbox&quot; name=&quot;catalog-features&quot; value=&quot;alerts&quot;&gt;&lt;span&gt;&lt;strong&gt;Alerts&lt;/strong&gt;&lt;small&gt;Activity updates&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+            <button type="button" class="syn-button catalog-copy-page" hidden data-catalog-copy-page>Copy full page</button>
+          </details>
+          <div class="catalog-actions">
+            <a class="syn-button catalog-live" href="#catalog-selectable-cards-title-preview">Live View</a>
+            <button type="button" class="syn-button catalog-copy" hidden data-catalog-copy>Copy HTML</button>
+            <a class="syn-button catalog-edit" href="playground.html#component=catalog-selectable-cards-title">Edit in playground</a>
+          </div>
+        </article>
+        <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="interactive" data-catalog-keywords="button split actions popover dropdown export disclosure" aria-labelledby="catalog-split-actions-title" data-catalog-use-cases="forms-workflow saas-dashboard">
+          <div class="catalog-card-top">
+            <h2 class="syn-heading" id="catalog-split-actions-title">Split actions</h2>
+            <span class="syn-badge">syntyr.core.css</span>
+            <span class="catalog-release-label" title="Unreleased alpha.5 source preview">alpha.5 preview</span>
+          </div>
+          <p class="syn-muted">A primary action and separate native popover trigger. The browser owns disclosure; application code owns the export actions.</p>
+          <span class="catalog-preview-anchor" id="catalog-split-actions-title-preview" aria-hidden="true"></span>
+          <div class="catalog-preview">
+<div class="syn-button-group" role="group" aria-label="Export actions">
+  <button class="syn-button syn-button--primary" type="button">Export CSV</button>
+  <button class="syn-button syn-button--icon" type="button" popovertarget="catalog-split-options" aria-label="More export options"><span aria-hidden="true">▾</span></button>
+  <div id="catalog-split-options" popover class="syn-popover">
+    <div class="syn-stack">
+      <button class="syn-button" type="button">Export JSON</button>
+      <button class="syn-button" type="button">Export PDF</button>
+      <button class="syn-button syn-button--ghost" type="button" popovertarget="catalog-split-options" popovertargetaction="hide">Close options</button>
+    </div>
+  </div>
+</div>
+          </div>
+          <details class="catalog-code-details">
+            <summary>View HTML source and copy a full page</summary>
+            <pre class="catalog-source"><code>&lt;div class=&quot;syn-button-group&quot; role=&quot;group&quot; aria-label=&quot;Export actions&quot;&gt;
+  &lt;button class=&quot;syn-button syn-button--primary&quot; type=&quot;button&quot;&gt;Export CSV&lt;/button&gt;
+  &lt;button class=&quot;syn-button syn-button--icon&quot; type=&quot;button&quot; popovertarget=&quot;catalog-split-options&quot; aria-label=&quot;More export options&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;▾&lt;/span&gt;&lt;/button&gt;
+  &lt;div id=&quot;catalog-split-options&quot; popover class=&quot;syn-popover&quot;&gt;
+    &lt;div class=&quot;syn-stack&quot;&gt;
+      &lt;button class=&quot;syn-button&quot; type=&quot;button&quot;&gt;Export JSON&lt;/button&gt;
+      &lt;button class=&quot;syn-button&quot; type=&quot;button&quot;&gt;Export PDF&lt;/button&gt;
+      &lt;button class=&quot;syn-button syn-button--ghost&quot; type=&quot;button&quot; popovertarget=&quot;catalog-split-options&quot; popovertargetaction=&quot;hide&quot;&gt;Close options&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <button type="button" class="syn-button catalog-copy-page" hidden data-catalog-copy-page>Copy full page</button>
+          </details>
+          <div class="catalog-actions">
+            <a class="syn-button catalog-live" href="#catalog-split-actions-title-preview">Live View</a>
+            <button type="button" class="syn-button catalog-copy" hidden data-catalog-copy>Copy HTML</button>
+            <a class="syn-button catalog-edit" href="playground.html#component=catalog-split-actions-title">Edit in playground</a>
+          </div>
+        </article>
         <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="interactive" data-catalog-keywords="pill rounded soft ghost outline danger compact icon button group actions" aria-labelledby="catalog-button-styles-title" data-catalog-use-cases="forms-workflow saas-dashboard marketing-site">
           <div class="catalog-card-top">
             <h2 class="syn-heading" id="catalog-button-styles-title">Button styles</h2>

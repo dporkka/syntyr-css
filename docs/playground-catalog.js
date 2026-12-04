@@ -1,5 +1,23 @@
 window.SYNTYR_PLAYGROUND_CATALOG = [
   {
+    "id": "catalog-selectable-cards-title",
+    "title": "Selectable cards",
+    "module": "syntyr.core.css",
+    "description": "Native choice cards support exclusive and multiple selection. Disabled options are not interactive.",
+    "html": "\u003cform class=\"syn-stack\">\n  \u003cfieldset class=\"syn-fieldset\">\n    \u003clegend>Choose a plan\u003c/legend>\n    \u003cdiv class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n      \u003clabel class=\"syn-choice-card\">\u003cinput class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"starter\" checked>\u003cspan>\u003cstrong>Starter\u003c/strong>\u003csmall>For small teams\u003c/small>\u003c/span>\u003c/label>\n      \u003clabel class=\"syn-choice-card\">\u003cinput class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"growth\">\u003cspan>\u003cstrong>Growth\u003c/strong>\u003csmall>For larger teams\u003c/small>\u003c/span>\u003c/label>\n      \u003clabel class=\"syn-choice-card\">\u003cinput class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"enterprise\" disabled>\u003cspan>\u003cstrong>Enterprise\u003c/strong>\u003csmall>Not available\u003c/small>\u003c/span>\u003c/label>\n    \u003c/div>\n  \u003c/fieldset>\n  \u003cfieldset class=\"syn-fieldset\">\n    \u003clegend>Optional features\u003c/legend>\n    \u003cdiv class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n      \u003clabel class=\"syn-choice-card\">\u003cinput class=\"syn-input\" type=\"checkbox\" name=\"catalog-features\" value=\"reports\">\u003cspan>\u003cstrong>Reports\u003c/strong>\u003csmall>Weekly summaries\u003c/small>\u003c/span>\u003c/label>\n      \u003clabel class=\"syn-choice-card\">\u003cinput class=\"syn-input\" type=\"checkbox\" name=\"catalog-features\" value=\"alerts\">\u003cspan>\u003cstrong>Alerts\u003c/strong>\u003csmall>Activity updates\u003c/small>\u003c/span>\u003c/label>\n    \u003c/div>\n  \u003c/fieldset>\n\u003c/form>",
+    "keywords": "card radio checkbox selectable plan settings choices",
+    "guidance": "Real handlers and field validation belong to the application."
+  },
+  {
+    "id": "catalog-split-actions-title",
+    "title": "Split actions",
+    "module": "syntyr.core.css",
+    "description": "A primary action and separate native popover trigger. The browser owns disclosure; application code owns the export actions.",
+    "html": "\u003cdiv class=\"syn-button-group\" role=\"group\" aria-label=\"Export actions\">\n  \u003cbutton class=\"syn-button syn-button--primary\" type=\"button\">Export CSV\u003c/button>\n  \u003cbutton class=\"syn-button syn-button--icon\" type=\"button\" popovertarget=\"catalog-split-options\" aria-label=\"More export options\">\u003cspan aria-hidden=\"true\">\u25be\u003c/span>\u003c/button>\n  \u003cdiv id=\"catalog-split-options\" popover class=\"syn-popover\">\n    \u003cdiv class=\"syn-stack\">\n      \u003cbutton class=\"syn-button\" type=\"button\">Export JSON\u003c/button>\n      \u003cbutton class=\"syn-button\" type=\"button\">Export PDF\u003c/button>\n      \u003cbutton class=\"syn-button syn-button--ghost\" type=\"button\" popovertarget=\"catalog-split-options\" popovertargetaction=\"hide\">Close options\u003c/button>\n    \u003c/div>\n  \u003c/div>\n\u003c/div>",
+    "keywords": "button split actions popover dropdown export disclosure",
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+  },
+  {
     "id": "catalog-button-styles-title",
     "title": "Button styles",
     "module": "syntyr.core.css",
