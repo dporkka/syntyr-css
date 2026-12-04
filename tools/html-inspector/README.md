@@ -212,3 +212,26 @@ are never removed by failure recovery; retry the same item to complete it. A cra
 inspect and reconcile manually before removing a stale guard. This does not
 claim power-loss atomicity or protection against a hostile process concurrently
 replacing project directories. The original CSS archive is unaffected.
+
+### Embedded read-only native CLI
+
+Build the existing Go tool with its checked-in public release snapshots:
+
+```sh
+python3 -B benchmarks/native/build_distribution.py --check
+(cd tools/html-inspector && CGO_ENABLED=0 go build -trimpath -buildvcs=false -o /tmp/syntyr-native .)
+/tmp/syntyr-native --native-cli version
+/tmp/syntyr-native --native-cli lookup 0.3.0-alpha.4 syn-root
+/tmp/syntyr-native --native-cli resolve 0.3.0-alpha.5 livewire-form livewire
+/tmp/syntyr-native --native-cli plan livewire-form livewire ./my-app
+```
+
+The four commands run without Python, source checkout, network access or
+runtime catalog generation. The plan contains ordered public paths, byte
+counts, SHA-256 digests and create/identical/conflict status, never source
+content. Plans are generated from the canonical Python installer for all
+supported local hosts and verified against regenerated metadata in CI.
+The native preview is read-only and intended for a stable project directory;
+it is not authorization for later writes or a hostile-filesystem sandbox.
+Use the Python installer for explicit apply and lockfile verification.
+No native-first HTML validation or MCP transport is enabled.
