@@ -800,3 +800,88 @@
   }
 
 }
+
+/* Loading indicators: opt-in, decorative primitives. Host owns request status. */
+@layer syn.effects {
+  @keyframes syn-loader-spin { to { transform: rotate(1turn); } }
+  @keyframes syn-loader-dot {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-.3em); }
+  }
+  @keyframes syn-loader-bar {
+    0%, 60%, 100% { transform: scaleY(.5); }
+    30% { transform: scaleY(1); }
+  }
+  @keyframes syn-skeleton-pulse { 50% { opacity: .55; } }
+  @keyframes syn-skeleton-shimmer { to { transform: translateX(200%); } }
+  :where(.syn-root, .syn-root *) {
+    &.syn-loader {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .2em;
+      flex: none;
+      vertical-align: middle;
+      inline-size: var(--syn-loader-size, 1.5em);
+      block-size: var(--syn-loader-size, 1.5em);
+      color: var(--syn-loader-color, currentColor);
+      box-sizing: border-box;
+    }
+    &.syn-loader--ring, &.syn-loader--dashed {
+      border: .16em solid currentColor;
+      border-inline-end-color: transparent;
+      border-radius: 50%;
+    }
+    &.syn-loader--dashed { border-style: dashed; }
+    &.syn-loader--dots > span {
+      inline-size: .25em;
+      block-size: .25em;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    &.syn-loader--bars > span {
+      inline-size: .19em;
+      block-size: .9em;
+      border-radius: .1em;
+      background: currentColor;
+    }
+    &.syn-loader--icon { fill: none; stroke: currentColor; }
+    &.syn-skeleton.syn-skeleton--avatar {
+      inline-size: var(--syn-skeleton-size, 3rem);
+      block-size: var(--syn-skeleton-size, 3rem);
+      border-radius: 50%;
+      flex: none;
+    }
+    &.syn-skeleton.syn-skeleton--media { aspect-ratio: var(--syn-skeleton-ratio, 16 / 9); }
+    &.syn-skeleton.syn-skeleton--shimmer { position: relative; overflow: hidden; }
+    @media (prefers-reduced-motion: no-preference) {
+      &.syn-loader--ring, &.syn-loader--dashed, &.syn-loader--icon {
+        animation: syn-loader-spin var(--syn-loader-duration, 1s) linear infinite;
+      }
+      &.syn-loader--dots > span {
+        animation: syn-loader-dot var(--syn-loader-duration, 1.2s) ease-in-out infinite;
+      }
+      &.syn-loader--bars > span {
+        animation: syn-loader-bar var(--syn-loader-duration, 1.2s) ease-in-out infinite;
+      }
+      &.syn-loader--dots > span:nth-child(2), &.syn-loader--bars > span:nth-child(2) { animation-delay: .12s; }
+      &.syn-loader--dots > span:nth-child(3), &.syn-loader--bars > span:nth-child(3) { animation-delay: .24s; }
+      &.syn-skeleton.syn-skeleton--pulse { animation: syn-skeleton-pulse var(--syn-skeleton-duration, 1.8s) ease-in-out infinite; }
+      &.syn-skeleton.syn-skeleton--shimmer::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, var(--syn-skeleton-highlight, var(--syn-frame-strong)), transparent);
+        opacity: .4;
+        transform: translateX(-100%);
+        pointer-events: none;
+        animation: syn-skeleton-shimmer var(--syn-skeleton-duration, 1.8s) ease-in-out infinite;
+      }
+    }
+    @media (forced-colors: active) {
+      &.syn-loader--ring, &.syn-loader--dashed { border-color: CanvasText; border-inline-end-color: transparent; }
+      &.syn-loader--dots > span, &.syn-loader--bars > span { forced-color-adjust: none; background: CanvasText; }
+      &.syn-skeleton.syn-skeleton--shimmer::after { display: none; }
+    }
+  }
+}
