@@ -43,6 +43,7 @@
                 <option value="actions">Action toolbar</option>
                 <option value="form">Accessible form</option>
                 <option value="cards">Marketing cards</option>
+                <option value="datastar-filter">Datastar local customer filter</option>
               </select>
             </label>
             <label class="syn-label" for="playground-theme">PREVIEW THEME
@@ -83,9 +84,14 @@
             </label>
           </div>
           <p class="syn-muted" id="playground-help">Edit HTML with CodeMirror 6 syntax highlighting, indentation and undo; a native textarea remains available if the editor cannot load. The preview blocks scripts and form submission. Copy configured HTML includes the selected theme, panel tokens and self-hosted stylesheet links for the selected example. Added classes from other modules need their own links.</p>
+          <label class="syn-label" for="playground-format">EXPORT FORMAT
+            <select class="syn-select" id="playground-format" aria-describedby="playground-format-help"></select>
+          </label>
+          <p class="syn-caption" id="playground-format-help">HTML is the default. Datastar Core exports include a pinned self-hosted script reference; they do not convert arbitrary HTML into reactive code. Review edited markup before running it. The preview stays script-free.</p>
           <div class="syn-inline">
             <button class="syn-button syn-button--primary" id="playground-render" type="button">RENDER PREVIEW</button>
             <button class="syn-button" id="playground-copy" type="button">COPY CONFIGURED HTML</button>
+            <button class="syn-button" id="playground-download" type="button">DOWNLOAD HTML</button>
           </div>
           <p id="playground-status" role="status" aria-live="polite" class="syn-caption">Ready to preview.</p>
           <textarea id="playground-copy-fallback" class="syn-textarea" aria-label="Configured HTML for manual copying" readonly rows="9" spellcheck="false" hidden></textarea>

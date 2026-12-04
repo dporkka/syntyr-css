@@ -55,6 +55,8 @@
   const renderButton = byId("playground-render");
   const copyButton = byId("playground-copy");
   const copyFallback = byId("playground-copy-fallback");
+  const format = byId("playground-format");
+  const downloadButton = byId("playground-download");
   const catalog = Array.isArray(window.SYNTYR_PLAYGROUND_CATALOG)
     ? window.SYNTYR_PLAYGROUND_CATALOG : [];
   const catalogMap = new Map(catalog.map(item => [item.id, item]));
@@ -64,6 +66,7 @@
     actions: "syntyr.core.css + syntyr.utilities.css",
     form: "syntyr.core.css + syntyr.utilities.css",
     cards: "syntyr.core.css",
+    "datastar-filter": "syntyr.core.css",
     "starter-custom": "syntyr.core.css"
   };
   function selectedModule() {
@@ -74,11 +77,19 @@
     metrics: "Responsive statistics using a named container and semantic values.",
     actions: "A native button toolbar; connect actions in your application.",
     form: "Native labeled fields; validation and submission belong to your application.",
-    cards: "Semantic marketing cards using a responsive CSS grid."
+    cards: "Semantic marketing cards using a responsive CSS grid.",
+    "datastar-filter": "Opt-in Datastar local filtering; all customers remain visible without JavaScript."
   };
   let importedStarter = null;
     let framePending = false;
   if (!example || !theme || !markup || !preview || !viewport || !radius || !padding || !snippet) return;
+
+  for (const entry of snippet.formats) {
+    const option = document.createElement("option");
+    option.value = entry.id;
+    option.textContent = entry.label;
+    format.append(option);
+  }
 
   function numericValue(control, minimum, maximum) {
     return Math.min(maximum, Math.max(minimum, Number(control.value) || minimum));
@@ -106,13 +117,18 @@
     });
   }
 
-  function configuredHTML() {
-    return snippet.configuredSnippet({
+  function exportConfig() {
+    return {
       theme: theme.value,
       tokens: tokens(),
       module: selectedModule(),
-      markup: themedMarkup()
-    });
+      markup: themedMarkup(),
+      format: format.value
+    };
+  }
+
+  function configuredHTML() {
+    return snippet.configuredSnippet(exportConfig());
   }
 
   function updateViewport() {
@@ -184,7 +200,8 @@ ${snippet.previewStylesheets(selectedModule())}
 
   function loadExample() {
     const item = catalogMap.get(example.value);
-    markup.value = item ? item.html : (
+    if (example.value === "datastar-filter") format.value = "datastar";
+    markup.value = example.value === "datastar-filter" ? snippet.datastarFilter("demo") : item ? item.html : (
       example.value === "starter-custom" && importedStarter
         ? importedStarter.fragment : (examples[example.value] || examples.metrics));
     markup.dispatchEvent(new Event("syntyr:load-example"));
@@ -213,6 +230,18 @@ ${snippet.previewStylesheets(selectedModule())}
   viewport.addEventListener("change", updateViewport);
   search.addEventListener("input", populateCatalog);
   renderButton.addEventListener("click", render);
+  format.addEventListener("change", () => { copyFallback.hidden = true; });
+  downloadButton.addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([snippet.configuredDocument(exportConfig())], {type: "text/html"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "syntyr-" + format.value + ".html";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = "HTML download requested.";
+  });
   copyButton.addEventListener("click", async () => {
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
