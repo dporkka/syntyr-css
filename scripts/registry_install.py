@@ -264,7 +264,12 @@ def _write_lock(project: Path, content: bytes, previous: bytes | None) -> None:
             candidate = None
     finally:
         if candidate is not None:
-            candidate.unlink(missing_ok=True)
+            # Publication via link/replace is the commit point. Failure to
+            # remove a staging name must not unwind the committed assets.
+            try:
+                candidate.unlink(missing_ok=True)
+            except OSError:
+                pass  # a leftover staging name requires manual cleanup
 
 
 def _apply_install(plan: dict, project: Path) -> None:
