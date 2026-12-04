@@ -80,7 +80,7 @@ tarballs in clean consumer apps before upgrading evidence claims.
 
 ## Copy a catalog example into your stack
 
-The [49-example component catalog](catalog.html) has a **Copy HTML** action for
+The [59-example component catalog](catalog.html) has a **Copy HTML** action for
 snippets and an optional **Copy full page** action that includes the
 **actual required stylesheets**, the document shell and `.syn-root` theme
 scope. Copying uses docs-only JavaScript; view the ordinary HTML source
@@ -671,6 +671,41 @@ and adopt Datastar's documented nonce-based **CSP** mode when forbidding
 `unsafe-eval`. Syntyr requires neither `unsafe-eval` nor a nonce.
 Neither framework owns the other's initialization lifecycle.
 
+### Export from the component playground
+
+Open the [component playground](playground.html), select an example and choose
+**Datastar Core v1.0.5** as the export format. Copy the configured fragment or
+download a complete HTML document. The same canonical markup, CSS module
+selection, theme and token overrides are used for both formats. HTML remains
+the default; the adapter adds a local script reference, not automatic behavior
+conversion. The isolated preview never executes Datastar or submitted forms.
+
+For a runnable export, place the required Syntyr CSS and the MIT Core bundle
+beside the downloaded document. Obtain the pinned
+[Datastar v1.0.5 release](https://github.com/starfederation/datastar/releases/tag/v1.0.5),
+verify its provenance and retain its license notice. Save its Core bundle as
+`datastar-v1.0.5.js`. Serve the directory over HTTP (for example
+`python3 -m http.server --bind 127.0.0.1 8080`) rather than opening a file URL.
+No Datastar runtime is redistributed by Syntyr.
+
+In the component catalog, the full-page export format selector uses the same pinned runtime adapter and preserves the selected CSS release. Raw snippet copy remains unchanged.
+
+Choose the **Datastar local customer filter** example for a labeled native
+search input with a local-only signal and fixed expressions. Without scripts
+all records remain visible. When embedding repeated filters, give each a
+distinct lowercase instance identifier to namespace its signal and input ID.
+Additional recipes include a native disclosure with optional state feedback, a preference checkbox and a radio-group dashboard view selector. All use fixed expressions and distinct local signal names. Native controls remain operable without the runtime; both dashboard views are readable without JavaScript. The radio group is not an ARIA tab widget. Do not assemble expressions from user input. The examples have no network
+requests; the separate SSE search example above demonstrates a real backend.
+
+For server requests, allowlist expected public signals and bound their sizes;
+never trust signal state as authorization. Use read-only GET for retrieval and
+CSRF-protected non-GET requests for mutations, enforce session and resource
+authorization server-side, and keep tokens and secrets out of signals.
+Use bounded SSE connections, cancel work on disconnect, and escape HTML
+before serialization. Keep the theme root and focused input outside the
+patch target. Review runtime CSP requirements before deployment; the
+playground does not relax its preview CSP.
+
 ## Unpoly
 
 [Runnable Unpoly 3.15.0 demo](https://github.com/dporkka/syntyr-css/blob/main/examples/unpoly.html)
@@ -720,6 +755,28 @@ reason to suppress keyboard interaction or hide results. Syntyr does not
 include Unpoly or override its default CSS.
 
 ## React / Next.js
+
+### Copy-owned TSX source (experimental)
+
+[Download primitives.tsx](../packages/react/src/index.tsx) and retain the
+[MIT license](../LICENSE), or install the same source plus its CSS and
+license into an existing React TypeScript project using the optional registry:
+
+```sh
+npx shadcn@latest add https://syntyr-css.pages.dev/registry/r/react-primitives.json
+```
+
+This source-candidate registry item is available after deployment of the
+corresponding site build. It contains SyntyrRoot, Button, Card, Badge, Input,
+Select and Textarea. The registry copies source to
+`syntyr/react/primitives.tsx` and CSS to `syntyr/css/syntyr.core.css`.
+Import the CSS once at the application's root; import the components from the
+copied TSX file. An existing React 18.3 or 19 project with TypeScript is
+required. No Syntyr React package installation or client directive is required
+for these presentational components. The universal local Python installer
+intentionally rejects React items; use the source download or the shadcn CLI.
+The core HTML/CSS workflow is unchanged.
+
 
 ```jsx
 import "./syntyr.core.css";
