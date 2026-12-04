@@ -25,7 +25,7 @@ class UniversalRegistryTests(unittest.TestCase):
         index = json.loads((REGISTRY / "registry.json").read_text(encoding="utf-8"))
         names = {item["name"] for item in index["items"]}
         block_ids = {item["id"] for item in MANIFEST["blocks"]}
-        self.assertEqual(names, block_ids | set(MODULES))
+        self.assertEqual(names, block_ids | set(MODULES) | {"react-primitives"})
         self.assertEqual(index["$schema"], "https://ui.shadcn.com/schema/registry.json")
         self.assertEqual(index["name"], "syntyr")
         self.assertEqual(index["homepage"], "https://github.com/dporkka/syntyr-css")

@@ -21,8 +21,40 @@ class AgentMcpSdkTests(unittest.TestCase):
                 self.assertGreaterEqual(names, {
                     "search_components", "get_component", "lookup_api",
                     "get_theme_tokens", "validate_markup", "get_interaction_contracts",
-                    "get_interaction_recipes",
+                    "get_interaction_recipes", "search_registry", "resolve_registry", "search_assets",
                 })
+                assets = await client.call_tool("search_assets", {
+                    "kind": "icon", "query": "search", "release": "0.3.0-alpha.5",
+                })
+                self.assertFalse(assets.is_error)
+                self.assertIn("search", [i["id"] for i in assets.structured_content["items"]])
+                components = await client.call_tool("search_assets", {
+                    "kind": "component", "query": "shimmer", "release": "0.3.0-alpha.5",
+                })
+                self.assertFalse(components.is_error)
+                self.assertIn("catalog-button-motion-title", [i["id"] for i in components.structured_content["items"]])
+                for ident, module in (("catalog-button-motion-title", "syntyr.motion.css"),
+                                      ("catalog-image-bento-title", "syntyr.recipes.css")):
+                    example = await client.call_tool("get_component", {"name": ident, "release": "0.3.0-alpha.5"})
+                    self.assertFalse(example.is_error)
+                    self.assertIn(module, example.structured_content["component"]["stylesheets"])
+                    self.assertTrue(example.structured_content["component"]["html"])
+                    denied = await client.call_tool("get_component", {"name": ident})
+                    self.assertTrue(denied.is_error)
+                registry = await client.call_tool("search_registry", {
+                    "query": "activity", "release": "0.3.0-alpha.5",
+                })
+                self.assertFalse(registry.is_error)
+                self.assertEqual(registry.structured_content["license"], "MIT")
+                resolved = await client.call_tool("resolve_registry", {
+                    "name": "react-primitives", "release": "0.3.0-alpha.5", "host": "react",
+                })
+                self.assertFalse(resolved.is_error)
+                self.assertEqual(resolved.structured_content["order"], ["core", "react-primitives"])
+                denied = await client.call_tool("resolve_registry", {
+                    "name": "react-primitives", "release": "0.3.0-alpha.5",
+                })
+                self.assertTrue(denied.is_error)
                 contracts = await client.call_tool("get_interaction_contracts", {
                     "name": "dialog", "release": "0.3.0-alpha.5",
                 })

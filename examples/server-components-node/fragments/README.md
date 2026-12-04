@@ -111,3 +111,45 @@ checks actual HTMX fragment/history and validation recovery, checks Datastar
 SSE DOM morphing, and checks native GET fallback with JavaScript disabled.
 The optional browser tooling is **not** part of the Python standard-library
 or CSS build requirements. Test only against your pinned browser/tool versions.
+
+## Protected read-only Datastar reference (optional)
+
+Use the same native form, table, pagination, validation and finite SSE patch
+with an application-owned identity and resource authorization boundary:
+
+```js
+import { readFileSync } from 'node:fs';
+import { createAuthenticatedFragmentServer } from './server.mjs';
+
+// Resolve and authorize the current principal using your application's
+// existing verified session authority, before any private data is fetched.
+// This callback is synchronous and must return the boolean true to admit.
+const server = createAuthenticatedFragmentServer({
+  authorize: request => hostAuthority.canReadResources(request) === true,
+  runtime: readFileSync('/path/to/verified/datastar-v1.0.5.js'),
+});
+server.listen(8770, '127.0.0.1');
+```
+
+The snippet intentionally leaves `hostAuthority` application-owned; it is not
+a login/session implementation. The fixture dataset is synthetic and shared,
+not tenant-isolated. Real resource queries must additionally be constrained
+by the authorized tenant and principal, not by client signals. A trusted
+session cookie or middleware-established principal is appropriate for browser
+requests; do not embed authorization credentials into Datastar signals or URL
+parameters. Use TLS, a secure session lifecycle, resource-specific
+authorization, rate limits and a tested deployment CSP in the actual host.
+
+Protected mode requires an authority callback, denies by default, rejects
+non-boolean and asynchronous results, and never exposes the unauthenticated
+HTMX data route. It permits only the local native GET page, CSS, and optional
+self-hosted Core asset. The runtime is copied and checked against the exact
+v1.0.5 SHA-256
+`7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd`;
+without it, the native GET fallback still works and no external script is
+loaded. The runtime remains a host-supplied MIT asset, not redistributed here.
+Requests and rendered output are bounded (16 KiB URL, 64 KiB body, 32
+connections, bounded header/request/socket timeouts), authorization failures
+return 403 without private markup, and authorized SSE requests return a
+single escaped patch and close. This is not a continuous dashboard stream
+or a production authentication implementation.

@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, CSSProperties } from "react";
 
 // Server-safe, presentational JSX: no hooks, globals or CSS side-effect imports.
 // The consuming application imports @syntyr/css/core.css once in its root.
@@ -68,5 +68,50 @@ export type TextareaProps = ComponentPropsWithoutRef<"textarea">;
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   function Textarea({ className, ...props }, ref) {
     return <textarea {...props} ref={ref} className={classes("syn-textarea", className)} />;
+  },
+);
+
+// Optional wrappers. Import syntyr.motion.css for MotionButton and
+// syntyr.recipes.css for BentoGrid/ImageBentoCard when using them.
+export type MotionButtonProps = ButtonProps & {
+  motion?: "shimmer" | "ripple" | "gradient-border" | "arrow";
+  busy?: boolean;
+};
+export const MotionButton = forwardRef<HTMLButtonElement, MotionButtonProps>(
+  function MotionButton({ motion, busy = false, children, disabled, className, ...props }, ref) {
+    return <Button {...props} ref={ref} disabled={busy || disabled}
+      aria-busy={busy ? true : props["aria-busy"]}
+      className={classes(motion && "syn-button--" + motion, className)}>
+      {busy && <span className="syn-loader syn-loader--ring" aria-hidden="true"
+        style={{"--syn-loader-size": "1em"} as CSSProperties} />}
+      {children}
+      {motion === "arrow" && <span aria-hidden="true">→</span>}
+    </Button>;
+  },
+);
+
+export const BentoGrid = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+  function BentoGrid({ className, ...props }, ref) {
+    return <div {...props} ref={ref} className={classes("syn-bento-grid", className)} />;
+  },
+);
+
+export type ImageBentoCardProps = CardProps & {
+  wide?: boolean;
+  image: { src: string; alt: string; width: number; height: number };
+};
+export const ImageBentoCard = forwardRef<HTMLElement, ImageBentoCardProps>(
+  function ImageBentoCard({ wide, image, children, style, className, ...props }, ref) {
+    return <Card {...props} ref={ref}
+      className={classes(wide && "syn-bento-card--wide", className)}
+      style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)",
+        "--syn-panel-padding": 0, overflow: "hidden", ...style } as CSSProperties}>
+      <img src={image.src} alt={image.alt} width={image.width} height={image.height}
+        style={{gridArea:"1/1",width:"100%",height:"100%",minHeight:"12rem",objectFit:"cover"}} />
+      <div className="syn-stack" style={{gridArea:"1/1",alignSelf:"end",zIndex:1,
+        padding:"1rem",background:"var(--syn-surface)",color:"var(--syn-text)"}}>
+        {children}
+      </div>
+    </Card>;
   },
 );

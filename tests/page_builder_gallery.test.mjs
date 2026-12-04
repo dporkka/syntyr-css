@@ -88,16 +88,33 @@ test("rejects untrusted or incompatible manifest markup before registration", ()
 
 test("every curated gallery example survives import and renders without inline scripts", () => {
   registerGalleryManifest(manifest);
-  const page = createDefaultDocument();
-  page.blocks = manifest.examples.map((example, index) =>
+  // Catalog growth must not weaken the independent 50-block document budget.
+  const blocks = manifest.examples.map((example, index) =>
     createBlock("gallery:" + example.id, "catalog-" + (index + 1)));
-  const restored = parseDocument(JSON.stringify(page));
-  assert.equal(restored.blocks.length, manifest.examples.length);
-  const html = exportHtml(restored);
-  assert.ok(html.includes('href="syntyr.all.css"'));
-  assert.doesNotMatch(html, /<script|<iframe| onload=| onerror=/);
-  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(ids.length, new Set(ids).size);
+  const tested = [];
+  for (let offset = 0; offset < blocks.length; offset += 50) {
+    const page = createDefaultDocument();
+    page.blocks = blocks.slice(offset, offset + 50);
+    const restored = parseDocument(JSON.stringify(page));
+    assert.deepEqual(restored.blocks, page.blocks);
+    const html = exportHtml(restored);
+    assert.ok(html.includes('href="syntyr.all.css"'));
+    assert.doesNotMatch(html, /<script|<iframe| onload=| onerror=/);
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(ids.length, new Set(ids).size);
+    tested.push(...restored.blocks.map(block => block.type));
+  }
+  assert.deepEqual(tested, manifest.examples.map(example => "gallery:" + example.id));
+});
+
+test("gallery projects retain the 50-block document limit", () => {
+  registerGalleryManifest(manifest);
+  const page = createDefaultDocument();
+  page.blocks = Array.from({ length: 50 }, (_, index) =>
+    createBlock("gallery:catalog-buttons-title", "button-" + (index + 1)));
+  assert.equal(parseDocument(JSON.stringify(page)).blocks.length, 50);
+  page.blocks.push(createBlock("gallery:catalog-buttons-title", "button-51"));
+  assert.throws(() => parseDocument(JSON.stringify(page)), /at most 50 blocks/);
 });
 
 test("an edited gallery HTTPS link is allowed but unsupported schemes are neutralized", () => {

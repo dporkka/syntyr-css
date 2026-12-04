@@ -118,6 +118,18 @@ class SyntyrCatalog:
                 return file
         return None
 
+    def search_assets(self, kind: str, query: str = "", release: str = PUBLISHED, offset: int = 0):
+        from .assets import search
+        return search(self.root, kind, query, release, offset)
+
+    def search_registry(self, query: str = "", release: str = PUBLISHED, offset: int = 0):
+        from .registry import search
+        return search(self.root, query, release, offset)
+
+    def resolve_registry(self, name: str, release: str = PUBLISHED, host: str = "html"):
+        from .registry import resolve
+        return resolve(self.root, name, release, host)
+
     def search_components(self, query: str = "", release: str = PUBLISHED):
         info = self._catalog(release)
         base = self._release(release)
@@ -143,6 +155,11 @@ class SyntyrCatalog:
 
     def get_component(self, name: str, release: str = PUBLISHED):
         base = self._release(release)
+        if name.startswith("catalog-"):
+            from .assets import get_gallery_example
+            component = get_gallery_example(self.root, name, release)
+            return {**base, "component": component,
+                    "note": "Public source candidate snippet; application behavior remains host-owned."}
         component = next((entry for entry in self.component_data["components"]
                           if entry["name"].casefold() == name.strip().casefold()), None)
         if component is None:
