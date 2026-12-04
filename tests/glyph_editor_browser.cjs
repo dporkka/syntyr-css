@@ -1,4 +1,4 @@
-const {chromium,firefox}=require('playwright');
+const {chromium,firefox,webkit}=require('playwright');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const server=http.createServer((req,res)=>{
@@ -10,7 +10,7 @@ const server=http.createServer((req,res)=>{
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  try{
-  for(const [name,engine] of Object.entries({chromium,firefox})){
+  for(const [name,engine] of Object.entries(process.env.WEBKIT_EXECUTABLE?{chromium,firefox,webkit}:{chromium,firefox})){
    const executablePath=process.env[name.toUpperCase()+'_EXECUTABLE'];
    const browser=await engine.launch({headless:true,...(executablePath?{executablePath}:{})});
    try{
@@ -108,6 +108,12 @@ const server=http.createServer((req,res)=>{
      const file=await download;
      assert.equal(file.suggestedFilename(),'syntyr-glyph.gif');
      assert.equal(fs.readFileSync(await file.path()).subarray(0,6).toString(),'GIF89a');
+     for(const text of ['|\n/\n-\n+','◆\n◇\n●\n○']){
+       await page.locator('#glyph-frames').fill(text);await page.locator('#glyph-apply').click();
+       const download=page.waitForEvent('download');await page.locator('#glyph-gif-download').click();
+       const f=await download;assert.equal(fs.readFileSync(await f.path()).subarray(0,6).toString(),'GIF89a');
+     }
+
      await page.locator('#glyph-format').selectOption('sheet');
      assert.match(await page.locator('#glyph-code').inputValue(),/^<svg /);
      await page.locator('#glyph-format').selectOption('tsx');
@@ -118,9 +124,41 @@ const server=http.createServer((req,res)=>{
      await page.locator('#glyph-union').click();
      assert.equal(await page.locator('#glyph-edit-frame option').count(),8);
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'visual editor reflow');
+     await page.locator('#glyph-field summary').click();
+     await page.locator('#glyph-frames').fill('⠀⠀\n⠀⠀\n⠀⠀\n⠀⠀');
+     await page.locator('#glyph-apply').click();
+     const start=page.locator('#glyph-field-grid button[data-x="0"][data-y="0"]');
+     const end=page.locator('#glyph-field-grid button[data-x="3"][data-y="3"]');
+     await start.scrollIntoViewIfNeeded();
+     const p1=await start.boundingBox(),p2=await end.boundingBox();
+     await page.mouse.move(p1.x+p1.width/2,p1.y+p1.height/2);await page.mouse.down();
+     await page.mouse.move(p2.x+p2.width/2,p2.y+p2.height/2,{steps:8});await page.mouse.up();
+     const painted=await page.locator('#glyph-frames').inputValue();assert.notEqual(painted,'⠀⠀\n⠀⠀\n⠀⠀\n⠀⠀');
+     await page.locator('#glyph-field-undo').click();assert.equal(await page.locator('#glyph-frames').inputValue(),'⠀⠀\n⠀⠀\n⠀⠀\n⠀⠀');
+     await page.locator('#glyph-field-redo').click();assert.equal(await page.locator('#glyph-frames').inputValue(),painted);
+     await page.locator('#glyph-field-grid button').first().focus();await page.keyboard.press('ArrowRight');await page.keyboard.press('Space');
+     assert.equal(await page.locator('#glyph-field-grid button[data-x="1"][data-y="0"]').getAttribute('aria-pressed'),'true');
+     await page.locator('#glyph-layers summary').click();
+     await page.locator('#glyph-layer-add').click();
+     await page.locator('#glyph-layer-add').click();
+     await page.locator('#glyph-layer-x').fill('2');await page.locator('#glyph-layer-y').fill('1');await page.locator('#glyph-layer-duration').fill('3200');
+     await page.locator('#glyph-layer-update').click();
+     const layerJSON=await page.locator('#glyph-layer-export').inputValue();
+     const layers=JSON.parse(layerJSON).layers;assert.equal(layers.length,2);assert.equal(layers[1].duration,3200);assert.equal(layers[1].x,2);
+     assert.equal(await page.locator('#glyph-layer-preview .syn-glyph-cycle').count(),2);
+     await page.locator('#glyph-layer-html').click();assert.match(await page.locator('#glyph-layer-export').inputValue(),/^<style>/);
+     await page.locator('#glyph-layer-remove').click();assert.equal(await page.locator('#glyph-layer-preview .syn-glyph-cycle').count(),1);
+     await page.locator('#glyph-layer-import').fill(layerJSON);await page.locator('#glyph-layer-restore').click();assert.equal(await page.locator('#glyph-layer-preview .syn-glyph-cycle').count(),2);
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'layer editor reflow');
+     if(process.env.AXE_PATH){
+       await page.addScriptTag({path:process.env.AXE_PATH});
+       const audit=await page.evaluate(async()=>{const r=await axe.run(document.querySelector('#glyph-editor'));return {violations:r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),incomplete:r.incomplete.map(v=>v.id)}});
+       assert.deepEqual(audit.violations,[],JSON.stringify(audit));
+       console.log('AXE',name,width,JSON.stringify(audit));
+     }
      assert.deepEqual(errors,[]);
      await page.close();
-     console.log('PASS',name,width,'catalog filter, custom frames, status recipe, timeline, invalidation, JSON roundtrip, reduced motion, reflow, keyboard dot editing, draft operations, transformations, SVG animation/TSX/GIF download, layer union');
+     console.log('PASS',name,width,'catalog filter, custom frames, status recipe, timeline, invalidation, JSON roundtrip, reduced motion, reflow, keyboard dot editing, draft operations, transformations, SVG animation/TSX/GIF download, layer union, full-field stroke/history, independent layers');
     }
    }finally{await browser.close()}
   }

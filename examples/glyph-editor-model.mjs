@@ -43,7 +43,7 @@ export function formatGlyphFrames(frames){
 }
 // Deterministic bounded procedural authoring; consumers receive literal frames only.
 export function generateGlyphFrames({family='braille',pattern='wave',columns=8,rows=3,count=8,seed=1}={}){
-  if(!['braille','ascii','unicode'].includes(family)||!['wave','ripple','scan','network','equalizer','starfield','plasma','rain','particles','circuits','terrain','orbit'].includes(pattern))throw new TypeError('Invalid glyph generator family or pattern');
+  if(!['braille','ascii','unicode'].includes(family)||!['wave','ripple','scan','network','equalizer','starfield','plasma','rain','particles','circuits','terrain','orbit','gradient','noise','fractal'].includes(pattern))throw new TypeError('Invalid glyph generator family or pattern');
   if(!Number.isInteger(columns)||columns<4||columns>12||!Number.isInteger(rows)||rows<2||rows>4||![4,8].includes(count)||!Number.isInteger(seed)||seed<0||seed>4294967295)throw new TypeError('Invalid glyph generator dimensions, frame count or seed');
   const hash=(x,y)=>{let n=(Math.imul(x+17,374761393)+Math.imul(y+31,668265263)+seed)>>>0;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296;};
   const phase=hash(0,0)*Math.PI*2;
@@ -61,6 +61,9 @@ export function generateGlyphFrames({family='braille',pattern='wave',columns=8,r
       case 'particles': return hash((x+t)%w,(y+t)%h)>.84;
       case 'circuits': return (x%3===0||y%3===0)&&((x+y+t)%5)<2;
       case 'terrain': return v>.55+.22*Math.sin(u*9+a+phase)+.12*Math.cos(u*17-a);
+      case 'gradient': return (u+v+t/count+hash(1,1))%1>.5;
+      case 'noise': return hash(x+t,y+2*t)>.5;
+      case 'fractal': return ((Math.floor(u*16+t)&Math.floor(v*16+phase))%5)<2;
       case 'orbit': return Math.hypot(u-(.5+.32*Math.cos(a+phase)),v-(.5+.32*Math.sin(a+phase)))<.22;
     }
   };
