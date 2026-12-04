@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Status: experimental and unreleased. The MIT-licensed syntyr.geo.css module styles geospatial application chrome : map workspaces, filters, layers, marker…">
-  <meta name="syntyr-source-sha256" content="177ad701a63d07af30926190d57e8a8f234ed2509c25db6b7db3faca7ad9e0a7">
+  <meta name="syntyr-source-sha256" content="31a6d4f474df11eac378cb1d73e588a848ec61cbdbe17db5c85d84ddd582bf5d">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr Geo — renderer-neutral geospatial interface styles — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/geo">
@@ -48,7 +48,7 @@
 <p>Open <code>http://127.0.0.1:8765/</code>. It composes the existing <code>syntyr.core.css</code>, <code>syntyr.recipes.css</code> and <code>syntyr.geo.css</code> files into a responsive inventory search, accessible results/inspector, and fictional map schematic. Map coordinates are <strong>illustrative pixel percentages</strong>, not geographic coordinates. The Python file is a <strong>source-only reference</strong> and is not included in the distributable release ZIP. The server binds to localhost and contains fictional in-memory records; it has no credentials, accounts, tenant isolation, authorization, persistence or booking capability. Never expose this sample on a public interface as a production service.</p>
 <h3 id="district-drill-down-and-selection-interaction-contract">District drill-down and selection: interaction contract</h3>
 <p>The optional server example uses <strong>real, browser-native GET navigation</strong> for a small fictional district facet. The new <code>district</code> select and district links share search, status and format filters. District counts are computed after those other filters but before choosing a district, so the number on each link represents the results it would show. There is no JavaScript filtering or hidden application state.</p>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>User action</th>
@@ -127,7 +127,7 @@
 </ul>
 <p>MapLibre and Leaflet already offer their own zoom, scale and attribution controls. Prefer their functional native versions instead of overlaying duplicate, inert Syntyr controls. Avoid covering copyright or the map's navigation affordances.</p>
 <h2 id="theming-and-accessibility">Theming and accessibility</h2>
-<p>All seven Syntyr palettes resolve the nested tokens <code>--syn-geo-land</code>, <code>--syn-geo-water</code>, <code>--syn-geo-road</code>, <code>--syn-geo-parcel</code>, <code>--syn-geo-point</code>, <code>--syn-geo-route</code> and <code>--syn-geo-zone</code>, as well as <code>--syn-geo-floating</code>. These are UI/documentation defaults, <strong>not</strong> standardized GIS symbology, hazard categories or validated cartographic color scales. In a real map, assign purpose-specific and contrast-checked symbology to rendered geospatial layers.</p>
+<p>All fifteen Syntyr palettes resolve the nested tokens <code>--syn-geo-land</code>, <code>--syn-geo-water</code>, <code>--syn-geo-road</code>, <code>--syn-geo-parcel</code>, <code>--syn-geo-point</code>, <code>--syn-geo-route</code> and <code>--syn-geo-zone</code>, as well as <code>--syn-geo-floating</code>. These are UI/documentation defaults, <strong>not</strong> standardized GIS symbology, hazard categories or validated cartographic color scales. In a real map, assign purpose-specific and contrast-checked symbology to rendered geospatial layers.</p>
 <p>For screen reader access, keep the meaningful asset list, labels, live states and a real HTML table or equivalent structured alternative <strong>outside</strong> the map canvas. Give every interactive marker an accessible name, make popup actions usable via keyboard, show an explicit focus ring, and announce state changes where appropriate. SVG diagrams used only as illustration may be <code>aria-hidden=&quot;true&quot;</code> when the same information exists in text. Do not rely on hue alone for status or selection.</p>
 <p>Touch targets are at least 44 CSS pixels in the provided controls and markers. Reflow should be audited at 320px and 400% zoom; verify that map overlays do not obscure attribution or details. Forced-colors users get native system-color surfaces and selected-marker outlines. Reduced-motion settings should also be respected by the <strong>map renderer</strong>, including camera transitions and animated geospatial layers.</p>
 <h2 id="product-fit">Product fit</h2>

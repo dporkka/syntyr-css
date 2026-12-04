@@ -14,6 +14,18 @@
   .catalog-card[hidden], #catalog-empty[hidden], #catalog-controls[hidden], .catalog-copy[hidden], .catalog-copy-page[hidden] { display: none; }
   .catalog-card-top { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: .6rem; }
   .catalog-card-top h2 { margin: 0; }
+  /* Documentation metadata, not the component preview: opaque contrast
+     avoids depending on the card gradient or immutable release accent. */
+  .catalog-card-top > .syn-badge {
+    color: #17345e;
+    background: #edf4ff;
+    border-color: #a2b9d7;
+  }
+  @media (forced-colors: active) {
+    .catalog-card-top > .syn-badge {
+      color: CanvasText; background: Canvas; border-color: CanvasText;
+    }
+  }
   .catalog-release-scope { display: grid; gap: .7rem; margin-block: 1rem 1.5rem; border-inline-start: 3px solid var(--syn-accent); }
   .catalog-release-scope > :where(h2, p) { margin: 0; }
   .catalog-release-scope .syn-actions { flex-wrap: wrap; }

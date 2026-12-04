@@ -13,6 +13,8 @@
     --syn-type-heading: clamp(1.15rem, 2.4vw, 1.55rem);
     --syn-type-section: clamp(1.5rem, 1.25rem + 1.25vw, 2.125rem);
     --syn-type-display: clamp(2rem, 5.5vw, 4rem);
+    --syn-type-page-title: clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem);
+    --syn-type-card-heading: 1.125rem;
     --syn-leading-body: 1.55;
     --syn-tracking-display: -.045em;
     --syn-space-1: .375rem;
@@ -67,6 +69,12 @@
     --syn-border-subtle: color-mix(in srgb, var(--syn-frame) 60%, transparent);
     /* These aliases recompute in nested themed regions. */
     --syn-text-subtle: var(--syn-muted);
+    --syn-type-surface: var(--syn-bg);
+    --syn-text-heading: var(--syn-text);
+    --syn-text-subheading: var(--syn-muted);
+    --syn-text-body: var(--syn-text);
+    --syn-text-caption: var(--syn-text-subtle);
+    --syn-text-link: var(--syn-accent);
     --syn-border-default: var(--syn-frame);
     --syn-border-hover: var(--syn-frame-strong);
     --syn-border-focus: var(--syn-accent);
@@ -76,7 +84,6 @@
     --syn-surface-pressed: var(--syn-accent-soft);
     /* Keep hover contrast identical to the approved accent/foreground pair by default. */
     --syn-primary-hover-bg: var(--syn-accent);
-    --syn-font-ui: var(--syn-font);
     --syn-font-display: var(--syn-font);
   }
   /* Compact presentation is an opt-in layout control, never a font-size override. */
@@ -265,6 +272,160 @@
   }
 
 
+  :where(.syn-root[data-syn-theme="paper"], .syn-root [data-syn-theme="paper"]) {
+    color-scheme: light;
+    --syn-bg: #faf8f4;
+    --syn-surface: #ffffff;
+    --syn-surface-hi: #f0ede6;
+    --syn-text: #292722;
+    --syn-muted: #59564f;
+    --syn-accent: #3d3932;
+    --syn-accent-2: #68533c;
+    --syn-on-accent: #ffffff;
+    --syn-frame: #827c70;
+    --syn-frame-strong: #645f55;
+    --syn-danger: #a32b36;
+    --syn-success: #236044;
+    --syn-warning: #835015;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
+    --syn-radius: .25rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="graphite"], .syn-root [data-syn-theme="graphite"]) {
+    color-scheme: dark;
+    --syn-bg: #141516;
+    --syn-surface: #1c1e20;
+    --syn-surface-hi: #272a2d;
+    --syn-text: #f0f1f2;
+    --syn-muted: #b6bac0;
+    --syn-accent: #c7d0db;
+    --syn-accent-2: #9fb4cc;
+    --syn-on-accent: #181a1c;
+    --syn-frame: #6b7179;
+    --syn-frame-strong: #949ca5;
+    --syn-danger: #ffa9a9;
+    --syn-success: #9ce0b7;
+    --syn-warning: #f2cb86;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
+    --syn-radius: .5rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="sage"], .syn-root [data-syn-theme="sage"]) {
+    color-scheme: light;
+    --syn-bg: #f3f6f2;
+    --syn-surface: #ffffff;
+    --syn-surface-hi: #e7eee6;
+    --syn-text: #203129;
+    --syn-muted: #4c6153;
+    --syn-accent: #315e46;
+    --syn-accent-2: #526c60;
+    --syn-on-accent: #ffffff;
+    --syn-frame: #73877a;
+    --syn-frame-strong: #51695a;
+    --syn-danger: #a32d3b;
+    --syn-success: #22603c;
+    --syn-warning: #80510d;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
+    --syn-radius: .625rem;
+    --syn-cut: 0;
+  }
+
+  :where(.syn-root[data-syn-theme="carbon"], .syn-root [data-syn-theme="carbon"]) {
+    color-scheme: dark;
+    --syn-bg: #101216;
+    --syn-surface: #191D23;
+    --syn-surface-hi: #242A33;
+    --syn-text: #EEF2F7;
+    --syn-muted: #B6C0CE;
+    --syn-accent: #83B6FF;
+    --syn-accent-2: #9EDEC7;
+    --syn-on-accent: #101923;
+    --syn-frame: #606D7E;
+    --syn-frame-strong: #92A0B4;
+    --syn-danger: #FF9EA8;
+    --syn-success: #85E0B2;
+    --syn-warning: #FFD18D;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="midnight"], .syn-root [data-syn-theme="midnight"]) {
+    color-scheme: dark;
+    --syn-bg: #0A1020;
+    --syn-surface: #111B2D;
+    --syn-surface-hi: #1C2A42;
+    --syn-text: #E9F1FF;
+    --syn-muted: #B2C2DF;
+    --syn-accent: #89B4FF;
+    --syn-accent-2: #87DAD1;
+    --syn-on-accent: #08152C;
+    --syn-frame: #586D95;
+    --syn-frame-strong: #93A5C7;
+    --syn-danger: #FFACBA;
+    --syn-success: #8BE6C4;
+    --syn-warning: #FFD28B;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="dim"], .syn-root [data-syn-theme="dim"]) {
+    color-scheme: dark;
+    --syn-bg: #23252D;
+    --syn-surface: #2C303A;
+    --syn-surface-hi: #373C47;
+    --syn-text: #F1F2F5;
+    --syn-muted: #CED3DC;
+    --syn-accent: #B3A5FF;
+    --syn-accent-2: #94E3D2;
+    --syn-on-accent: #201F30;
+    --syn-frame: #728099;
+    --syn-frame-strong: #A2ADC0;
+    --syn-danger: #FFAFBA;
+    --syn-success: #91E0B8;
+    --syn-warning: #FFD28C;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="obsidian"], .syn-root [data-syn-theme="obsidian"]) {
+    color-scheme: dark;
+    --syn-bg: #000000;
+    --syn-surface: #0F1012;
+    --syn-surface-hi: #1B1C20;
+    --syn-text: #F2F4F7;
+    --syn-muted: #BBC3CE;
+    --syn-accent: #A1C9FF;
+    --syn-accent-2: #91E5D9;
+    --syn-on-accent: #031726;
+    --syn-frame: #606C7C;
+    --syn-frame-strong: #899AB0;
+    --syn-danger: #FFABAF;
+    --syn-success: #98E3C1;
+    --syn-warning: #FFD391;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="amethyst"], .syn-root [data-syn-theme="amethyst"]) {
+    color-scheme: dark;
+    --syn-bg: #171521;
+    --syn-surface: #211D2E;
+    --syn-surface-hi: #2E2940;
+    --syn-text: #F1EFFB;
+    --syn-muted: #CAC4DA;
+    --syn-accent: #C4A4FF;
+    --syn-accent-2: #89DBCF;
+    --syn-on-accent: #20112E;
+    --syn-frame: #675B84;
+    --syn-frame-strong: #A99BCD;
+    --syn-danger: #FFB2C2;
+    --syn-success: #98E8BD;
+    --syn-warning: #F7CD8C;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+
   /* Opt-in system palette: Studio in light mode, Grid in dark mode.
      Engines without light-dark() fall back to the neutral Studio palette. */
   @supports (color: light-dark(white, black)) {
@@ -287,6 +448,26 @@
       --syn-radius: .25rem;
       --syn-cut: .9rem;
     }
+    :where(.syn-root[data-syn-theme="auto"][data-syn-auto-dark="neutral"],
+           .syn-root [data-syn-theme="auto"][data-syn-auto-dark="neutral"]) {
+      color-scheme: light dark;
+      --syn-bg: light-dark(#f5f7fb, #141516);
+      --syn-surface: light-dark(#ffffff, #1c1e20);
+      --syn-surface-hi: light-dark(#eaf0f8, #272a2d);
+      --syn-text: light-dark(#15233a, #f0f1f2);
+      --syn-muted: light-dark(#4b5d76, #b6bac0);
+      --syn-accent: light-dark(#2458c6, #c7d0db);
+      --syn-accent-2: light-dark(#176b80, #9fb4cc);
+      --syn-on-accent: light-dark(#ffffff, #181a1c);
+      --syn-frame: light-dark(#b8c6d8, #6b7179);
+      --syn-frame-strong: light-dark(#6685b2, #949ca5);
+      --syn-danger: light-dark(#ad2637, #ffa9a9);
+      --syn-success: light-dark(#17694b, #9ce0b7);
+      --syn-warning: light-dark(#92500a, #f2cb86);
+      --syn-accent-soft: light-dark(color-mix(in srgb, var(--syn-accent) 9%, transparent), color-mix(in srgb, var(--syn-accent) 9%, transparent));
+      --syn-radius: .25rem;
+      --syn-cut: .9rem;
+    }
   }
   /* Experimental perceptual mixing: explicitly enable per root or themed region.
      The default sRGB role remains intact on unsupported engines and elsewhere.
@@ -302,8 +483,20 @@
   :where(.syn-root[data-syn-theme="grid"],
          .syn-root [data-syn-theme="grid"], .syn-root[data-syn-theme="terminal"],
          .syn-root [data-syn-theme="terminal"]) {
-    --syn-font-ui: var(--syn-mono);
     --syn-font-display: var(--syn-mono);
+  }
+
+  /* One canonical UI default, including explicit application-profile scopes. */
+  :where(.syn-root, .syn-root [data-syn-theme],
+         .syn-root[data-syn-typography="application"], .syn-root [data-syn-typography="application"],
+         .syn-root[data-syn-font], .syn-root [data-syn-font]) {
+    --syn-font-ui: var(--syn-font);
+  }
+  :where(.syn-root[data-syn-theme="grid"]:not([data-syn-typography="application"]):not([data-syn-font]),
+         .syn-root [data-syn-theme="grid"]:not([data-syn-typography="application"]):not([data-syn-font]),
+         .syn-root[data-syn-theme="terminal"]:not([data-syn-typography="application"]):not([data-syn-font]),
+         .syn-root [data-syn-theme="terminal"]:not([data-syn-typography="application"]):not([data-syn-font])) {
+    --syn-font-ui: var(--syn-mono);
   }
 
   /* Higher contrast preserves nested theme and intensity overrides.
@@ -321,6 +514,249 @@
       --syn-scanline-alpha: 0%;
     }
   }
+
+  /* Opt-in typography profiles; named fonts are local/host-provided, never downloaded. */
+  :where(.syn-root[data-syn-font="modern-minimal"], .syn-root [data-syn-font="modern-minimal"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Inter", "Inter Variable", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="precision"], .syn-root [data-syn-font="precision"]) {
+    --syn-font: "Geist", system-ui, sans-serif;
+    --syn-font-display: "Geist", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="modern-product"], .syn-root [data-syn-font="modern-product"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Manrope", "Manrope Variable", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="soft-modern"], .syn-root [data-syn-font="soft-modern"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="friendly-saas"], .syn-root [data-syn-font="friendly-saas"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Outfit", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="professional"], .syn-root [data-syn-font="professional"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="contemporary"], .syn-root [data-syn-font="contemporary"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="clean-enterprise"], .syn-root [data-syn-font="clean-enterprise"]) {
+    --syn-font: "Public Sans", system-ui, sans-serif;
+    --syn-font-display: "Public Sans", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="bold-modern"], .syn-root [data-syn-font="bold-modern"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Space Grotesk", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="creative-studio"], .syn-root [data-syn-font="creative-studio"]) {
+    --syn-font: "Manrope", "Manrope Variable", system-ui, sans-serif;
+    --syn-font-display: "Syne", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="architectural"], .syn-root [data-syn-font="architectural"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "Montserrat", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="geometric"], .syn-root [data-syn-font="geometric"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Sora", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="approachable"], .syn-root [data-syn-font="approachable"]) {
+    --syn-font: "Open Sans", system-ui, sans-serif;
+    --syn-font-display: "Poppins", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="product-launch"], .syn-root [data-syn-font="product-launch"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Inter Tight", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="editorial"], .syn-root [data-syn-font="editorial"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "Playfair Display", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="luxury-minimal"], .syn-root [data-syn-font="luxury-minimal"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Instrument Serif", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="refined"], .syn-root [data-syn-font="refined"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Cormorant Garamond", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="contemporary-serif"], .syn-root [data-syn-font="contemporary-serif"]) {
+    --syn-font: "Manrope", "Manrope Variable", system-ui, sans-serif;
+    --syn-font-display: "Fraunces", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="publishing"], .syn-root [data-syn-font="publishing"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Newsreader", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="academic"], .syn-root [data-syn-font="academic"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "Source Serif 4", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="professional-editorial"], .syn-root [data-syn-font="professional-editorial"]) {
+    --syn-font: "Lato", system-ui, sans-serif;
+    --syn-font-display: "Libre Baskerville", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="wellness"], .syn-root [data-syn-font="wellness"]) {
+    --syn-font: "Nunito Sans", system-ui, sans-serif;
+    --syn-font-display: "Lora", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="developer"], .syn-root [data-syn-font="developer"]) {
+    --syn-font: "Geist", system-ui, sans-serif;
+    --syn-font-display: "Geist", system-ui, sans-serif;
+    --syn-mono: "Geist Mono", ui-monospace, monospace;
+  }
+  :where(.syn-root[data-syn-font="engineering"], .syn-root [data-syn-font="engineering"]) {
+    --syn-font: "IBM Plex Sans", system-ui, sans-serif;
+    --syn-font-display: "IBM Plex Sans", system-ui, sans-serif;
+    --syn-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  :where(.syn-root[data-syn-text-palette="pure-minimal"], .syn-root [data-syn-text-palette="pure-minimal"]) {
+    --syn-type-surface: #FFFFFF;
+    --syn-text-heading: #000000;
+    --syn-text-subheading: #404040;
+    --syn-text-body: #404040;
+    --syn-text-caption: #595959;
+    --syn-text-link: #1D4ED8;
+  }
+  :where(.syn-root[data-syn-text-palette="soft-monochrome"], .syn-root [data-syn-text-palette="soft-monochrome"]) {
+    --syn-type-surface: #FAFAFA;
+    --syn-text-heading: #171717;
+    --syn-text-subheading: #525252;
+    --syn-text-body: #525252;
+    --syn-text-caption: #666666;
+    --syn-text-link: #404040;
+  }
+  :where(.syn-root[data-syn-text-palette="slate-professional"], .syn-root [data-syn-text-palette="slate-professional"]) {
+    --syn-type-surface: #FFFFFF;
+    --syn-text-heading: #0F172A;
+    --syn-text-subheading: #334155;
+    --syn-text-body: #475569;
+    --syn-text-caption: #586579;
+    --syn-text-link: #1D4ED8;
+  }
+  :where(.syn-root[data-syn-text-palette="warm-editorial"], .syn-root [data-syn-text-palette="warm-editorial"]) {
+    --syn-type-surface: #FAF8F4;
+    --syn-text-heading: #292524;
+    --syn-text-subheading: #57534E;
+    --syn-text-body: #57534E;
+    --syn-text-caption: #6B625B;
+    --syn-text-link: #92400E;
+  }
+  :where(.syn-root[data-syn-text-palette="corporate-navy"], .syn-root [data-syn-text-palette="corporate-navy"]) {
+    --syn-type-surface: #FFFFFF;
+    --syn-text-heading: #10213E;
+    --syn-text-subheading: #1E3A5F;
+    --syn-text-body: #475569;
+    --syn-text-caption: #586579;
+    --syn-text-link: #1D4ED8;
+  }
+  :where(.syn-root[data-syn-text-palette="natural-sage"], .syn-root [data-syn-text-palette="natural-sage"]) {
+    --syn-type-surface: #F7F9F5;
+    --syn-text-heading: #1A2E22;
+    --syn-text-subheading: #243D30;
+    --syn-text-body: #43594A;
+    --syn-text-caption: #526659;
+    --syn-text-link: #166534;
+  }
+  :where(.syn-root[data-syn-text-palette="graphite-dark"], .syn-root [data-syn-text-palette="graphite-dark"]) {
+    --syn-type-surface: #121212;
+    --syn-text-heading: #FAFAFA;
+    --syn-text-subheading: #E5E5E5;
+    --syn-text-body: #B3B3B3;
+    --syn-text-caption: #999999;
+    --syn-text-link: #93C5FD;
+  }
+  :where(.syn-root[data-syn-text-palette="midnight-blue"], .syn-root [data-syn-text-palette="midnight-blue"]) {
+    --syn-type-surface: #0B1120;
+    --syn-text-heading: #F8FAFC;
+    --syn-text-subheading: #E2E8F0;
+    --syn-text-body: #CBD5E1;
+    --syn-text-caption: #94A3B8;
+    --syn-text-link: #60A5FA;
+  }
+  :where(.syn-root[data-syn-text-palette="warm-dark"], .syn-root [data-syn-text-palette="warm-dark"]) {
+    --syn-type-surface: #1C1917;
+    --syn-text-heading: #FAFAF9;
+    --syn-text-subheading: #E7E5E4;
+    --syn-text-body: #D6D3D1;
+    --syn-text-caption: #A8A29E;
+    --syn-text-link: #FBBF24;
+  }
+  :where(.syn-root[data-syn-text-palette="oled-minimal"], .syn-root [data-syn-text-palette="oled-minimal"]) {
+    --syn-type-surface: #000000;
+    --syn-text-heading: #FFFFFF;
+    --syn-text-subheading: #E5E5E5;
+    --syn-text-body: #BDBDBD;
+    --syn-text-caption: #A3A3A3;
+    --syn-text-link: #FFFFFF;
+  }
+  :where(.syn-root[data-syn-type-scale="compact-dashboard"], .syn-root [data-syn-type-scale="compact-dashboard"]) {
+    --syn-type-display: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-section: clamp(1.0625rem, 0.9732rem + 0.4464vi, 1.375rem);
+    --syn-type-heading: clamp(1rem, 0.9643rem + 0.1786vi, 1.125rem);
+    --syn-type-body: 0.875rem;
+    --syn-type-page-title: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8750rem + 0.0000vi, 0.875rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="standard-application"], .syn-root [data-syn-type-scale="standard-application"]) {
+    --syn-type-display: clamp(1.5rem, 1.2857rem + 1.0714vi, 2.25rem);
+    --syn-type-section: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-heading: clamp(1.0625rem, 0.9732rem + 0.4464vi, 1.375rem);
+    --syn-type-body: 1rem;
+    --syn-type-page-title: clamp(1.5rem, 1.2857rem + 1.0714vi, 2.25rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8393rem + 0.1786vi, 1rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="marketing"], .syn-root [data-syn-type-scale="marketing"]) {
+    --syn-type-display: clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem);
+    --syn-type-section: clamp(1.875rem, 1.5536rem + 1.6071vi, 3rem);
+    --syn-type-heading: clamp(1.375rem, 1.1964rem + 0.8929vi, 2rem);
+    --syn-type-body: 1.125rem;
+    --syn-type-page-title: clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem);
+    --syn-type-card-heading: clamp(1rem, 0.8571rem + 0.7143vi, 1.5rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="editorial"], .syn-root [data-syn-type-scale="editorial"]) {
+    --syn-type-display: clamp(2.125rem, 1.7321rem + 1.9643vi, 3.5rem);
+    --syn-type-section: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-heading: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-body: 1.125rem;
+    --syn-type-page-title: clamp(2.125rem, 1.7321rem + 1.9643vi, 3.5rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.7500rem + 0.6250vi, 1.3125rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="expressive-display"], .syn-root [data-syn-type-scale="expressive-display"]) {
+    --syn-type-display: clamp(3.375rem, 2.6250rem + 3.7500vi, 6rem);
+    --syn-type-section: clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem);
+    --syn-type-heading: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-body: 1.125rem;
+    --syn-type-page-title: clamp(3.375rem, 2.6250rem + 3.7500vi, 6rem);
+    --syn-type-card-heading: clamp(1.1875rem, 0.9911rem + 0.9821vi, 1.875rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="documentation"], .syn-root [data-syn-type-scale="documentation"]) {
+    --syn-type-display: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-section: clamp(1.3125rem, 1.1518rem + 0.8036vi, 1.875rem);
+    --syn-type-heading: clamp(1.125rem, 1.0179rem + 0.5357vi, 1.5rem);
+    --syn-type-body: 1rem;
+    --syn-type-page-title: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8036rem + 0.3571vi, 1.125rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="reading-optimized"], .syn-root [data-syn-type-scale="reading-optimized"]) {
+    --syn-type-display: clamp(1.6875rem, 1.4196rem + 1.3393vi, 2.625rem);
+    --syn-type-section: clamp(1.375rem, 1.1964rem + 0.8929vi, 2rem);
+    --syn-type-heading: clamp(1.125rem, 1.0179rem + 0.5357vi, 1.5rem);
+    --syn-type-body: 1.25rem;
+    --syn-type-page-title: clamp(1.6875rem, 1.4196rem + 1.3393vi, 2.625rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8036rem + 0.3571vi, 1.125rem);
+    --syn-leading-body: 1.75;
+  }
 }
 @layer syn.base {
   :where(.syn-root), :where(.syn-root) *, :where(.syn-root) *::before, :where(.syn-root) *::after { box-sizing: border-box; }
@@ -337,6 +773,15 @@
     display: none !important;
   }
   .syn-root :where([data-syn-theme]) { color: var(--syn-text); background-color: var(--syn-bg); }
+  /* Apply the opt-in UI font to inherited text and native controls as well
+     as component roles. Nested explicit themes reset the inherited UI font. */
+  :where(.syn-root[data-syn-typography="application"],
+         .syn-root [data-syn-typography="application"],
+         .syn-root[data-syn-typography="application"] [data-syn-theme],
+         .syn-root [data-syn-typography="application"] [data-syn-theme]) {
+    font-family: var(--syn-font-ui);
+  }
+  .syn-root[data-syn-typography="application"] { font-family: var(--syn-font-ui); }
   .syn-root.syn-page { min-height: 100svh; }
   .syn-root :where(h1,h2,h3,h4,p) { margin-block-start: 0; }
   .syn-root :where(h1,h2,h3,h4) { line-height: 1.12; letter-spacing: -.025em; overflow-wrap: anywhere; }
@@ -436,8 +881,13 @@
     &.syn-logo { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; font: 700 .95rem/1 var(--syn-mono); letter-spacing: .22em; text-decoration: none; color: var(--syn-text); }
     &.syn-eyebrow { font: 700 var(--syn-type-xs)/1.4 var(--syn-font-ui); letter-spacing: .15em; text-transform: uppercase; color: var(--syn-accent); }
     &.syn-title, &.syn-display { font-family: var(--syn-font-display); font-size: var(--syn-type-display); line-height: 1.08; letter-spacing: var(--syn-tracking-display); margin-block: 1rem; max-width: var(--syn-display-measure, 14ch); text-wrap: balance; }
+    /* Guard long identifiers in constrained grids. */
+    &.syn-title, &.syn-display, &.syn-heading, &.syn-section-heading { min-inline-size: 0; overflow-wrap: anywhere; }
     &.syn-heading { font-family: var(--syn-font-display); font-size: var(--syn-type-heading); line-height: 1.2; margin-block: .5rem 1rem; }
     &.syn-section-heading { font: 650 var(--syn-type-section)/1.16 var(--syn-font-display); letter-spacing: -.03em; margin-block: .5rem 1rem; max-inline-size: var(--syn-section-heading-measure, 32ch); text-wrap: balance; }
+    /* Application roles are additive: existing display and heading classes retain their defaults. */
+    &.syn-page-title { font: 650 var(--syn-type-page-title)/1.2 var(--syn-font-ui); letter-spacing: -.025em; margin-block: 0 var(--syn-space-1); min-inline-size: 0; overflow-wrap: anywhere; }
+    &.syn-card-heading { font: 600 var(--syn-type-card-heading)/1.35 var(--syn-font-ui); margin-block: 0 var(--syn-space-1); min-inline-size: 0; overflow-wrap: anywhere; }
     &.syn-body { font: 400 var(--syn-type-body)/var(--syn-leading-body) var(--syn-font-ui); }
     &.syn-text-support { font: 400 var(--syn-type-sm)/1.5 var(--syn-font-ui); color: var(--syn-text-subtle); }
     /* Opt-in vertical rhythm; does not alter unwrapped host document styles. */
@@ -480,6 +930,61 @@
     &.syn-alert--warning { border-inline-start-color: var(--syn-warning); }
     &.syn-code { font: .85em/1.5 var(--syn-mono); overflow-wrap: anywhere; background: var(--syn-surface-hi); padding: .12em .35em; }
     @media (forced-colors: active) { &.syn-badge, &.syn-alert { border-color: CanvasText; } }
+
+    /* Opt-in role classes compose with the existing semantic heading classes. */
+    &.syn-type-heading { color: var(--syn-text-heading); min-inline-size: 0; overflow-wrap: anywhere; }
+    &.syn-type-subheading { color: var(--syn-text-subheading); font-family: var(--syn-font-ui); font-size: var(--syn-type-body); line-height: var(--syn-leading-body); max-inline-size: 65ch; overflow-wrap: anywhere; }
+    &.syn-type-body { color: var(--syn-text-body); font: 400 var(--syn-type-body)/var(--syn-leading-body) var(--syn-font-ui); overflow-wrap: anywhere; }
+    &.syn-type-caption { color: var(--syn-text-caption); font-size: var(--syn-type-xs); }
+    &.syn-type-link { color: var(--syn-text-link); text-decoration: underline; }
+    &.syn-type-heading--minimal-bold { font-weight: 700; letter-spacing: -.035em; }
+    &.syn-type-heading--balanced { text-wrap: balance; font-weight: 650; }
+    &.syn-type-heading--centered { text-align: center; margin-inline: auto; text-wrap: balance; }
+    &.syn-type-heading--enterprise { font-family: var(--syn-font-ui); font-weight: 650; letter-spacing: -.02em; }
+    &.syn-type-heading--technical { font-family: var(--syn-mono); letter-spacing: -.04em; }
+    &.syn-type-heading--accent { color: var(--syn-text-link); }
+    &.syn-type-heading--vertical-accent { border-inline-start: .2em solid currentColor; padding-inline-start: .45em; }
+    &.syn-type-heading--numbered { font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+    &.syn-type-heading--editorial-serif { font-family: Georgia, serif; font-weight: 500; line-height: 1.18; }
+    &.syn-type-heading--ultralight { font-weight: 300; letter-spacing: -.035em; }
+    &.syn-type-heading--heavy { font-weight: 900; letter-spacing: -.04em; }
+    &.syn-type-heading--condensed { font-family: 'Arial Narrow', 'Roboto Condensed', sans-serif; font-weight: 700; }
+    &.syn-type-heading--wide { letter-spacing: .065em; font-weight: 600; }
+    &.syn-type-heading--uppercase { text-transform: uppercase; letter-spacing: .06em; }
+    &.syn-type-heading--underline { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .07em; }
+    &.syn-type-heading--section-rule { border-block-end: 1px solid currentColor; padding-block-end: .45em; }
+    &.syn-type-heading--top-rule { border-block-start: 1px solid currentColor; padding-block-start: .45em; }
+    &.syn-type-heading--double-rule { border-block: 3px double currentColor; padding-block: .35em; }
+    &.syn-type-heading--compact { font-size: var(--syn-type-heading); line-height: 1.2; }
+    &.syn-type-heading--large-display { font-size: var(--syn-type-display); line-height: 1.06; }
+    &.syn-type-heading--italic { font-style: italic; font-weight: 500; }
+    &.syn-type-heading--small-caps { font-variant-caps: small-caps; letter-spacing: .04em; }
+    &.syn-type-heading--flush-end { text-align: end; }
+    &.syn-type-heading--monospace { font-family: var(--syn-mono); font-weight: 500; }
+    &.syn-type-heading--relaxed { line-height: 1.4; letter-spacing: 0; }
+    &.syn-type-heading--tight { line-height: 1.05; letter-spacing: -.055em; }
+    &.syn-type-heading--short-measure { max-inline-size: 14ch; text-wrap: balance; }
+    &.syn-type-heading--long-measure { max-inline-size: 34ch; text-wrap: pretty; }
+    &.syn-type-heading--accent-rule { border-block-end: .12em solid var(--syn-text-link); padding-block-end: .3em; }
+    &.syn-type-heading--quiet { font-weight: 500; letter-spacing: -.015em; }
+    &.syn-type-subheading--standard { font-weight: 400; }
+    &.syn-type-subheading--lead { font-size: calc(var(--syn-type-body) * 1.125); line-height: 1.55; }
+    &.syn-type-subheading--compact { font-size: var(--syn-type-sm); line-height: 1.4; }
+    &.syn-type-subheading--centered { text-align: center; margin-inline: auto; }
+    &.syn-type-subheading--eyebrow { font-size: var(--syn-type-xs); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+    &.syn-type-subheading--accent { color: var(--syn-text-link); }
+    &.syn-type-subheading--strong { font-weight: 650; }
+    &.syn-type-subheading--editorial { font-family: Georgia, serif; line-height: 1.7; }
+    &.syn-type-subheading--italic { font-style: italic; }
+    &.syn-type-subheading--technical { font-family: var(--syn-mono); }
+    &.syn-type-subheading--rule { border-block-start: 1px solid currentColor; padding-block-start: .6em; }
+    &.syn-type-subheading--vertical-accent { border-inline-start: 2px solid currentColor; padding-inline-start: .75em; }
+    &.syn-type-subheading--short-measure { max-inline-size: 40ch; text-wrap: balance; }
+    &.syn-type-subheading--long-measure { max-inline-size: 72ch; text-wrap: pretty; }
+    &.syn-type-subheading--spaced { letter-spacing: .04em; line-height: 1.75; }
+    &[data-syn-text-palette] { background-color: var(--syn-type-surface); color: var(--syn-text-body); }
+    &[data-syn-font] { font-family: var(--syn-font-ui); }
+    &[data-syn-type-scale] { font-size: var(--syn-type-body); line-height: var(--syn-leading-body); }
   }
 }
 @layer syn.components {
@@ -764,7 +1269,7 @@
         margin: .5rem 0 0;
         position-anchor: auto;
         position-area: bottom;
-        position-try-fallbacks: flip-block, flip-inline;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
       }
     }
     /* Compact, scriptless action-panel presentation. Links/buttons retain Tab behavior.
@@ -780,6 +1285,30 @@
       padding: .35rem;
       border-color: var(--syn-border-floating);
       background: var(--syn-surface-floating);
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--compact {
+      min-inline-size: min(10rem, calc(100vw - 2rem));
+      max-inline-size: min(12rem, calc(100vw - 2rem));
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--wide {
+      inline-size: min(30rem, calc(100vw - 2rem));
+      max-inline-size: min(30rem, calc(100vw - 2rem));
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--align-start {
+      inset-inline-start: 1rem;
+      inset-inline-end: auto;
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--align-end {
+      inset-inline-start: auto;
+      inset-inline-end: 1rem;
+    }
+    &.syn-dropdown--comfortable .syn-dropdown__item { min-block-size: 3.25rem; }
+    &.syn-dropdown__icon, &.syn-dropdown__indicator { flex: none; }
+    &.syn-dropdown__content { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+    &.syn-dropdown__description {
+      display: block;
+      color: var(--syn-text-subtle);
+      font: 450 var(--syn-type-xs)/1.4 var(--syn-font-ui);
     }
     &.syn-dropdown__item {
       display: flex;
@@ -863,21 +1392,28 @@
     @supports (position-area: block-end) {
       &.syn-popover.syn-popover--anchored {
         position-area: block-end span-inline-end;
-        position-try-fallbacks: flip-block, flip-inline;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
         inset: auto;
         margin: .5rem 0;
         /* Base overlay max-width/max-height already bound physical axes. */
       }
-      /* Preserve the compact dropdown width even with logical anchor placement. */
-      &.syn-popover.syn-dropdown.syn-popover--anchored {
-        max-inline-size: min(22rem, calc(100vw - 2rem));
+      &.syn-popover.syn-dropdown.syn-popover--anchored.syn-dropdown--align-start {
+        inset: auto;
+        position-area: block-end span-inline-end;
       }
+      &.syn-popover.syn-dropdown.syn-popover--anchored.syn-dropdown--align-end {
+        inset: auto;
+        position-area: block-end span-inline-start;
+      }
+      /* Keep the base or explicit width variant; anchor placement must not
+         override the compact/wide constraints. */
     }
     /* At browser zoom or in a short landscape viewport, neither side of
        the trigger may have room for a menu. Center the scrollable native
        popover instead of clipping its bottom actions outside the viewport. */
     @media (max-height: 30rem) {
-      &.syn-popover.syn-dropdown.syn-popover--anchored {
+      &.syn-popover.syn-dropdown.syn-popover--anchored,
+      &.syn-popover.syn-dropdown.syn-popover--anchored:is(.syn-dropdown--align-start, .syn-dropdown--align-end) {
         position-area: none;
         position-try-fallbacks: none;
         inset: .5rem;
@@ -2505,6 +3041,39 @@
 /* Optional native HTML recipes: no runtime JavaScript or global selectors.
    Load after Syntyr core or alongside selective component imports. */
 @layer syn.recipes {
+  /* Native modal layouts composed with syn-dialog; no opening runtime. */
+  :where(.syn-root.syn-drawer, .syn-root .syn-drawer):where(dialog.syn-dialog),
+  :where(.syn-root.syn-bottom-sheet, .syn-root .syn-bottom-sheet):where(dialog.syn-dialog) {
+    position: fixed;
+    box-sizing: border-box;
+    inset: auto;
+    margin: 0;
+    max-width: 100vw;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: max(1rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) max(1rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+    overflow-wrap: anywhere;
+  }
+  :where(.syn-root.syn-drawer, .syn-root .syn-drawer):where(dialog.syn-dialog) {
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: min(28rem, 100vw);
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  :where(.syn-root.syn-bottom-sheet, .syn-root .syn-bottom-sheet):where(dialog.syn-dialog) {
+    inset-inline: 0;
+    inset-block-end: 0;
+    margin-inline: auto;
+    width: min(36rem, 100vw);
+    max-height: 85vh;
+    max-height: 85dvh;
+    border-radius: var(--syn-radius) var(--syn-radius) 0 0;
+  }
+
   :where(.syn-root.syn-field--floating, .syn-root .syn-field--floating) {
     position: relative;
     display: grid;
@@ -2714,6 +3283,47 @@
     }
   }
 }
+
+/* Common native controls. Real input state is authoritative; no synthetic ARIA state. */
+@layer syn.recipes {
+  :where(.syn-root, .syn-root *) {
+    &.syn-switch-control {
+      display: flex; align-items: center; flex-wrap: wrap; gap: .75rem;
+      min-block-size: 2.75rem; min-inline-size: 0;
+    }
+    &.syn-switch-control > input[type="checkbox"][role="switch"] {
+      appearance: none; flex: none; inline-size: 2.75rem; block-size: 1.5rem;
+      margin: 0; border: 2px solid var(--syn-border-default);
+      border-radius: 999px; background: var(--syn-surface-recessed);
+      color: var(--syn-text); position: relative; cursor: pointer;
+    }
+    &.syn-switch-control > input[type="checkbox"][role="switch"]::before {
+      content: ""; position: absolute; inset-block-start: .125rem; inset-inline-start: .125rem;
+      inline-size: 1rem; block-size: 1rem; border-radius: 50%; background: currentColor;
+    }
+    &.syn-switch-control > input[type="checkbox"][role="switch"]:checked {
+      background: var(--syn-accent); color: var(--syn-on-accent); border-color: var(--syn-accent);
+    }
+    &.syn-switch-control > input[type="checkbox"][role="switch"]:checked::before {
+      inset-inline-start: auto; inset-inline-end: .125rem;
+    }
+    &.syn-switch-control > input:focus-visible { outline: 2px solid var(--syn-border-focus); outline-offset: 3px; }
+    &.syn-switch-control > input:disabled { opacity: .55; cursor: not-allowed; }
+    &.syn-switch-control > label { cursor: pointer; min-block-size: 2.75rem; display: flex; align-items: center; }
+    &.syn-otp-input { font-family: var(--syn-mono); font-variant-numeric: tabular-nums; letter-spacing: .12em; max-inline-size: 100%; }
+    &.syn-date-range {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+      gap: var(--syn-space-2); min-inline-size: 0;
+    }
+    &.syn-date-range > label, &.syn-date-range input { min-inline-size: 0; max-inline-size: 100%; }
+  }
+  @media (forced-colors: active) {
+    :where(.syn-root, .syn-root *) .syn-switch-control > input[type="checkbox"][role="switch"] {
+      appearance: auto; inline-size: 1.25rem; block-size: 1.25rem;
+    }
+    :where(.syn-root, .syn-root *) .syn-switch-control > input[type="checkbox"][role="switch"]::before { content: none; }
+  }
+}
 /* Optional server-driven HTML state bridge.
    The server framework still owns requests, DOM patching, disabled controls,
    accessibility announcements and validation. This file only changes a cursor.
@@ -2728,15 +3338,26 @@
       .phx-click-loading,        /* Phoenix LiveView */
       .phx-change-loading,
       .phx-submit-loading,
-      [data-syn-state="loading"] /* universal SSR state */
+      [data-syn-state="loading"], /* universal SSR state */
+      [aria-busy="true"]
     ):not(:disabled):not([aria-disabled="true"]) {
       cursor: progress;
     }
   }
 
+  /* Explicitly busy submit controls can be disabled by the host while in flight.
+     Preserve the disabled cursor on unrelated controls and never change behavior. */
+  :where(.syn-root, .syn-root *) {
+    &.syn-button[type="submit"]:is([data-loading], .htmx-request, .up-active,
+      .phx-click-loading, .phx-change-loading, .phx-submit-loading,
+      [data-syn-state="loading"], [aria-busy="true"]) {
+      cursor: progress;
+    }
+  }
+
   /* HTMX, Unpoly and LiveView often mark the enclosing form during submission. */
-  .syn-root :where(form.htmx-request, form.up-active, form.phx-submit-loading)
-    :where(.syn-button[type="submit"]:not(:disabled):not([aria-disabled="true"])) {
+  .syn-root :where(form.htmx-request, form.up-active, form.phx-submit-loading, form[aria-busy="true"])
+    .syn-button[type="submit"] {
     cursor: progress;
   }
 
@@ -2771,6 +3392,10 @@
   .syn-root :where(.syn-u-max-reading) { max-inline-size: var(--syn-reading-width, 68ch); }
   .syn-root :where(.syn-u-overflow-auto) { overflow: auto; }
   .syn-root :where(.syn-u-text-center) { text-align: center; }
+  /* Explicit native text layout tools; no measurement runtime. */
+  .syn-root :where(.syn-u-text-safe) { min-inline-size: 0; overflow-wrap: anywhere; }
+  .syn-root :where(.syn-u-text-balance) { text-wrap: balance; }
+  .syn-root :where(.syn-u-text-pretty) { text-wrap: pretty; }
   .syn-root :where(.syn-u-min-w-0) { min-width: 0; }
   .syn-root :where(.syn-u-wrap) { flex-wrap: wrap; }
   .syn-root :where(.syn-u-sr-only) {

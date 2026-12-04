@@ -1,0 +1,11 @@
+/_build/
+/deps/
+/.mix/
+/.hex/
+/.cache/
+/lib/server_components.ex
+/lib/templates/
+/priv/static/assets/phoenix.js
+/priv/static/assets/phoenix_live_view.js
+/priv/static/assets/syntyr.core.css
+/priv/static/assets/syntyr.server.css

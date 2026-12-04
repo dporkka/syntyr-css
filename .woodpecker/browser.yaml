@@ -15,14 +15,45 @@ steps:
       - python3 tests/synced_components_browser.py
       - python3 tests/browser_matrix.py --browsers chromium firefox webkit
       - python3 tests/interaction_recipe_browser.py --browsers chromium firefox webkit
+      - python3 tests/application_controls_browser.py
+      - python3 tests/command_launcher_browser.py
+      - python3 tests/resizable_workspace_browser.py
       - python3 tests/progressive_reliability_browser.py --browsers chromium firefox webkit
       - python3 tests/accessibility_regression_browser.py --browsers chromium firefox webkit
+      - python3 tests/catalog_footer_browser.py --browsers chromium firefox webkit
       - python3 tests/blocks_browser.py --browsers chromium firefox webkit
       - python3 tests/reflow_test.py --browsers chromium firefox webkit
       - python3 tests/published_reflow_browser.py --browsers chromium firefox webkit
+      - python3 tests/website_animation_browser.py
+      - python3 tests/animation_editor_browser.py
       - python3 tests/theme_editor_browser.py
       - python3 tests/playground_browser.py chromium
       - python3 tests/playground_browser.py firefox
       - python3 tests/playground_browser.py webkit
+      - python3 tests/catalog_tsx_download_browser.py
+      - python3 tests/application_typography_browser.py chromium
+      - python3 tests/application_typography_browser.py firefox
+      - python3 tests/application_typography_browser.py webkit
+      - python3 tests/typography_studio_browser.py chromium
+      - python3 tests/typography_studio_browser.py firefox
+      - python3 tests/typography_studio_browser.py webkit
       - python3 scripts/build_cloudflare_site.py
       - python3 tests/security_headers_browser.py --browsers chromium firefox webkit
+
+  - name: optional-framework-go-host-build
+    image: golang:1.27-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0
+    commands:
+      - sh tests/fixtures/host-lifecycle/build-go.sh .syntyr-host-fixture
+
+  - name: optional-framework-host-lifecycle
+    image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+    commands:
+      - npm ci --prefix examples/react-vite --ignore-scripts --no-audit --no-fund
+      - npm install --prefix /tmp/syntyr-host-browser --no-save --ignore-scripts --no-audit --no-fund playwright@1.65.1
+      - SYNTYR_GO_BINARY="$(pwd)/.syntyr-host-fixture" SYNTYR_PLAYWRIGHT_MODULE=/tmp/syntyr-host-browser/node_modules/playwright sh tests/fixtures/host-lifecycle/qualify.sh
+
+  - name: actual-chromium-tab-zoom
+    image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+    commands:
+      - npm install --prefix /tmp/syntyr-zoom-browser --no-save --ignore-scripts --no-audit --no-fund playwright@1.65.1
+      - SYNTYR_PLAYWRIGHT_MODULE=/tmp/syntyr-zoom-browser/node_modules/playwright node tests/actual_zoom_browser.cjs

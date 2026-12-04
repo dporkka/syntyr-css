@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Version: unreleased alpha.5 source candidate (0.3.0-alpha.5). The currently published immutable alpha.4 release does not contain every candidate adapter…">
-  <meta name="syntyr-source-sha256" content="9ca17ce0e21e55817301e121ec2d30f8178e4cf86b65b51cf2d2f7a2fc6928ed">
+  <meta name="syntyr-source-sha256" content="b1c06e86cdce1c0f775ac52c565ddfd67d8888b459b93b1e0d9eeeb4a5360e5f">
   <meta name="theme-color" content="#f5f7fb">
   <title>Interaction recipes: native first, headless when necessary — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/interaction-recipes">
@@ -46,7 +46,7 @@ the presence of regression tests does not certify accessibility, nor
 does it claim that every browser or assistive technology has been tested.
 The canonical data is <a href="../metadata/interaction-recipes.json">interaction-recipes.json</a>.</p>
 <h2 id="choose-the-lightest-behavior-owner">Choose the lightest behavior owner</h2>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Recipe</th>
@@ -103,6 +103,30 @@ The canonical data is <a href="../metadata/interaction-recipes.json">interaction
 <td>Show transient noncritical feedback with a tested dismissal lifecycle.</td>
 <td>Radix Toast; host owns notification semantics and timing</td>
 <td><a href="https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts">test source</a></td>
+</tr>
+<tr>
+<td><a href="#native-application-controls">Native application controls</a></td>
+<td>Settings, code entry, multiple selection and scheduling without scripted widgets.</td>
+<td>Browser owns native input state; host owns persistence, validation and verification.</td>
+<td><a href="https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py">test source</a></td>
+</tr>
+<tr>
+<td><a href="#optional-local-application-controllers">Optional local application controllers</a></td>
+<td>Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags. Static tree selection. Calendar, ordered ranges and radio ratings. Native file queues, local inline edits and mounted bulk selection.</td>
+<td>Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence.</td>
+<td><a href="https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs">test source</a></td>
+</tr>
+<tr>
+<td><a href="#optional-native-command-navigation">Optional native command navigation</a></td>
+<td>Filter a fixed navigation list in a modal dialog.</td>
+<td>Browser owns native dialog and links; copy-owned script handles search and keyboard focus.</td>
+<td><a href="https://github.com/dporkka/syntyr-css/blob/main/tests/command_launcher_browser.cjs">test source</a></td>
+</tr>
+<tr>
+<td><a href="#optional-resizable-workspace">Optional resizable workspace</a></td>
+<td>Resize two visible workspace panes with keyboard or pointer.</td>
+<td>Explicit optional controller; host owns layout preferences.</td>
+<td><a href="https://github.com/dporkka/syntyr-css/blob/main/tests/resizable_workspace_browser.js">test source</a></td>
 </tr>
 </tbody>
 </table>
@@ -179,6 +203,42 @@ The canonical data is <a href="../metadata/interaction-recipes.json">interaction
 <li><strong>Fallback:</strong> Keep critical or irreversible messages inline or in a real dialog; do not auto-dismiss them.</li>
 <li><strong>Regression source:</strong> <a href="https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts">examples/headless-react/tests/interactions.spec.ts</a>.</li>
 </ul>
+<h3 id="native-application-controls">Native application controls</h3>
+<ul>
+<li><strong>Type:</strong> native — <strong>behavior:</strong> Browser owns native input state; host owns persistence, validation and verification..</li>
+<li><strong>Source:</strong> <a href="../examples/native-elements.html">examples/native-elements.html</a>; <a href="native-patterns.html">guide</a>.</li>
+<li><strong>CSS:</strong> <code>dist/syntyr.core.css + dist/syntyr.semantic.css + dist/syntyr.native-recipes.css</code>.</li>
+<li><strong>Keyboard:</strong> Native Tab, Space, radio arrow navigation, typing and selection..</li>
+<li><strong>Fallback:</strong> Use plain labeled inputs, radio groups and select elements.</li>
+<li><strong>Regression source:</strong> <a href="https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py">tests/interaction_recipe_browser.py</a>.</li>
+</ul>
+<h3 id="optional-local-application-controllers">Optional local application controllers</h3>
+<ul>
+<li><strong>Type:</strong> optional — <strong>behavior:</strong> Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence..</li>
+<li><strong>Source:</strong> <a href="../examples/application-controls.html">examples/application-controls.html</a>; <a href="headless-interactions.html">guide</a>.</li>
+<li><strong>CSS:</strong> <code>dist/syntyr.core.css + integrations/headless/interactions.css</code>.</li>
+<li><strong>Keyboard:</strong> Combobox arrows, Enter and Escape; tabs arrows, Home and End; native buttons and inputs..</li>
+<li><strong>Fallback:</strong> Native select and multiple select, visible content and descriptions, masked password and number input. Native date, sliders and radio choices.</li>
+<li><strong>Regression source:</strong> <a href="https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs">tests/application_controls_browser.cjs</a>.</li>
+</ul>
+<h3 id="optional-native-command-navigation">Optional native command navigation</h3>
+<ul>
+<li><strong>Type:</strong> optional — <strong>behavior:</strong> Browser owns native dialog and links; copy-owned script handles search and keyboard focus..</li>
+<li><strong>Source:</strong> <a href="../examples/command-launcher.html">examples/command-launcher.html</a>; <a href="headless-interactions.html">guide</a>.</li>
+<li><strong>CSS:</strong> <code>dist/syntyr.core.css + dist/syntyr.recipes.css</code>.</li>
+<li><strong>Keyboard:</strong> Tab, arrows, Home, End, native Enter activation and Escape dismissal..</li>
+<li><strong>Fallback:</strong> Visible ordinary destination links.</li>
+<li><strong>Regression source:</strong> <a href="https://github.com/dporkka/syntyr-css/blob/main/tests/command_launcher_browser.cjs">tests/command_launcher_browser.cjs</a>.</li>
+</ul>
+<h3 id="optional-resizable-workspace">Optional resizable workspace</h3>
+<ul>
+<li><strong>Type:</strong> optional — <strong>behavior:</strong> Explicit optional controller; host owns layout preferences..</li>
+<li><strong>Source:</strong> <a href="../examples/resizable-workspace.html">examples/resizable-workspace.html</a>; <a href="headless-interactions.html">guide</a>.</li>
+<li><strong>CSS:</strong> <code>dist/syntyr.core.css + dist/syntyr.recipes.css</code>.</li>
+<li><strong>Keyboard:</strong> Arrows, Shift+arrows, Home and End..</li>
+<li><strong>Fallback:</strong> Visible panes and hidden separator.</li>
+<li><strong>Regression source:</strong> <a href="https://github.com/dporkka/syntyr-css/blob/main/tests/resizable_workspace_browser.js">tests/resizable_workspace_browser.js</a>.</li>
+</ul>
 <h2 id="run-the-regressions">Run the regressions</h2>
 <p>For browser-native recipes (<strong>No JavaScript</strong> in the page):</p>
 <pre tabindex="0"><code class="language-sh">python3 tests/interaction_recipe_browser.py --browsers chromium firefox
@@ -233,6 +293,10 @@ with your chosen browser versions. Automated results are not certification.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#react-aria-searchable-combobox">React Aria searchable combobox</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#react-aria-sortable-inventory-grid">React Aria sortable inventory grid</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#radix-noncritical-notification">Radix noncritical notification</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-application-controls">Native application controls</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-local-application-controllers">Optional local application controllers</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-native-command-navigation">Optional native command navigation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-resizable-workspace">Optional resizable workspace</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#run-the-regressions">Run the regressions</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#responsibilities-that-css-cannot-satisfy">Responsibilities that CSS cannot satisfy</a>
           </nav>
@@ -249,6 +313,10 @@ with your chosen browser versions. Automated results are not certification.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#react-aria-searchable-combobox">React Aria searchable combobox</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#react-aria-sortable-inventory-grid">React Aria sortable inventory grid</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#radix-noncritical-notification">Radix noncritical notification</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-application-controls">Native application controls</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-local-application-controllers">Optional local application controllers</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-native-command-navigation">Optional native command navigation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-resizable-workspace">Optional resizable workspace</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#run-the-regressions">Run the regressions</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#responsibilities-that-css-cannot-satisfy">Responsibilities that CSS cannot satisfy</a>
             </nav>
