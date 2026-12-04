@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="docs.css">
   <link rel="stylesheet" href="playground.css">
   <script src="playground-catalog.js" defer></script>
+  <script src="playground-design-inspection.js" defer></script>
   <script src="playground-snippet.js" defer></script>
   <script src="playground.js" defer></script>
   <script src="playground-editor.js" defer></script>
@@ -22,6 +23,7 @@
         <a href="index.html">GALLERY</a>
         <a href="theme-editor.html">THEME EDITOR</a>
         <a href="page-builder.html">PAGE BUILDER</a>
+        <a href="#typography-title">TYPE LAB</a>
         <a href="#geometry-title">GEOMETRY MIXER</a>
         <a href="editor-integration.md">EDITOR SETUP</a>
       </nav>
@@ -43,6 +45,7 @@
                 <option value="actions">Action toolbar</option>
                 <option value="form">Accessible form</option>
                 <option value="cards">Marketing cards</option>
+                <option value="datastar-filter">Datastar local customer filter</option>
               </select>
             </label>
             <label class="syn-label" for="playground-theme">PREVIEW THEME
@@ -54,6 +57,14 @@
                 <option value="terminal">Terminal</option>
                 <option value="corporate">Corporate</option>
                 <option value="minimal">Minimal</option>
+                <option value="paper">Paper</option>
+                <option value="graphite">Graphite</option>
+                <option value="sage">Sage</option>
+                <option value="carbon">Carbon</option>
+                <option value="midnight">Midnight</option>
+                <option value="dim">Dim</option>
+                <option value="obsidian">Obsidian</option>
+                <option value="amethyst">Amethyst</option>
                 <option value="auto">System preference</option>
               </select>
             </label>
@@ -71,6 +82,29 @@
               <p class="syn-caption"><a href="components.html">Component API</a> · <a href="component-recipes.html">HTML recipes</a> · <a id="playground-source-link" href="catalog.html">View original component</a> · <a href="blocks.html">Free UI blocks</a> · <a href="how-to.html">How-To guides</a></p>
             </aside>
           </div>
+          <details class="playground-reference" id="playground-inspector">
+            <summary class="syn-heading">Component inspector</summary>
+            <p class="syn-caption">Canonical example CSS source files (not a complete dependency graph):</p>
+            <p><code id="playground-inspector-sources">Choose a catalog example.</code></p>
+            <label class="syn-label" for="playground-inspector-target">Rendered element (first 200 Syntyr-class elements)</label>
+            <select class="syn-select" id="playground-inspector-target" disabled><option>No rendered elements</option></select>
+            <p class="syn-caption">Computed styles and resolved theme context for the selected element. This is not a list of all tokens it consumes or an accessibility audit.</p>
+            <pre class="playground-inspector-values" id="playground-inspector-values">Open the live preview to inspect.</pre>
+            <details class="playground-inspection-section">
+              <summary>Token dependencies</summary>
+              <label class="syn-label" for="playground-inspector-token">Source token</label>
+              <select class="syn-select" id="playground-inspector-token" disabled><option>Unavailable</option></select>
+              <p class="syn-caption">Possible static references across all scopes and fallbacks, not computed consumption.</p>
+              <pre class="playground-inspector-values" id="playground-inspector-dependencies">Choose a token.</pre>
+            </details>
+            <details class="playground-inspection-section">
+              <summary>Curated component variants</summary>
+              <label class="syn-label" for="playground-inspector-variant">Documented modifier</label>
+              <select class="syn-select" id="playground-inspector-variant" disabled><option>Unavailable</option></select>
+              <p class="syn-caption">Open an actual catalog example in a new tab without replacing your edits. This is not a combination editor.</p>
+              <div id="playground-inspector-variant-links"></div>
+            </details>
+          </details>
           <label class="syn-label" for="playground-markup" id="playground-markup-label">EDITABLE HTML</label>
           <textarea class="syn-textarea playground-code" id="playground-markup" spellcheck="false" rows="17" aria-describedby="playground-help"></textarea>
           <div id="playground-editor-mount" class="playground-codemirror" hidden></div>
@@ -82,11 +116,41 @@
               <input id="playground-panel-padding" class="syn-input" type="range" min="8" max="48" step="2" value="24">
             </label>
           </div>
-          <p class="syn-muted" id="playground-help">Edit HTML with CodeMirror 6 syntax highlighting, indentation and undo; a native textarea remains available if the editor cannot load. The preview blocks scripts and form submission. Copy configured HTML includes the selected theme, panel tokens and self-hosted stylesheet links for the selected example. Added classes from other modules need their own links.</p>
+          <details class="playground-reference" id="playground-button-card-studio">
+            <summary class="syn-heading">Button &amp; card studio</summary>
+            <p class="syn-caption">Tune reusable root-scoped geometry. Local component overrides take precedence. Disabled by default; no catalog markup is rewritten.</p>
+            <label class="syn-check"><input type="checkbox" id="studio-enable"> Apply button and card token overrides</label>
+            <fieldset class="syn-fieldset" id="studio-geometry" disabled>
+              <legend>Geometry</legend>
+              <div class="playground-token-controls">
+                <label class="syn-label" for="studio-button-radius">Button radius <output id="studio-button-radius-value" for="studio-button-radius">8px</output>
+                  <input id="studio-button-radius" class="syn-input" type="range" min="0" max="40" value="8">
+                </label>
+                <label class="syn-label" for="studio-button-padding">Button horizontal padding <output id="studio-button-padding-value" for="studio-button-padding">16px</output>
+                  <input id="studio-button-padding" class="syn-input" type="range" min="8" max="32" value="16">
+                </label>
+                <label class="syn-label" for="studio-button-border">Button border <output id="studio-button-border-value" for="studio-button-border">1px</output>
+                  <input id="studio-button-border" class="syn-input" type="range" min="1" max="4" value="1">
+                </label>
+                <label class="syn-label" for="studio-panel-border">Card border <output id="studio-panel-border-value" for="studio-panel-border">1px</output>
+                  <input id="studio-panel-border" class="syn-input" type="range" min="0" max="4" value="1">
+                </label>
+              </div>
+            </fieldset>
+            <p class="syn-caption">Preview and HTML/Datastar export use the same values. Choose a button or card example from the catalog selector above.</p>
+          </details>
+          <p class="syn-muted" id="playground-help">Edit HTML with CodeMirror 6 syntax highlighting, indentation and undo; a native textarea remains available if the editor cannot load. The preview blocks scripts and form submission. Copy configured HTML includes the selected theme, panel tokens, enabled button/card overrides and self-hosted stylesheet links for the selected example. Added classes from other modules need their own links.</p>
+          <label class="syn-label" for="playground-format">EXPORT FORMAT
+            <select class="syn-select" id="playground-format" aria-describedby="playground-format-help"></select>
+          </label>
+          <p class="syn-caption" id="playground-format-help">HTML is the default. Datastar Core exports include a pinned self-hosted script reference; they do not convert arbitrary HTML into reactive code. Review edited markup before running it. The preview stays script-free.</p>
           <div class="syn-inline">
             <button class="syn-button syn-button--primary" id="playground-render" type="button">RENDER PREVIEW</button>
             <button class="syn-button" id="playground-copy" type="button">COPY CONFIGURED HTML</button>
+            <button class="syn-button" id="playground-download" type="button">DOWNLOAD HTML</button>
+            <button class="syn-button" id="playground-download-tsx" type="button" aria-describedby="playground-tsx-help" disabled>Download canonical TSX</button>
           </div>
+          <p class="syn-caption" id="playground-tsx-help">Canonical TSX exports the original public source example, not edited markup, selected theme or token overrides. Available for component catalog examples only. Import the required stylesheets and adapt host-owned assets and actions.</p>
           <p id="playground-status" role="status" aria-live="polite" class="syn-caption">Ready to preview.</p>
           <textarea id="playground-copy-fallback" class="syn-textarea" aria-label="Configured HTML for manual copying" readonly rows="9" spellcheck="false" hidden></textarea>
         </section>
@@ -107,9 +171,47 @@
           <div class="playground-canvas">
             <iframe id="playground-preview" title="Sandboxed Syntyr component preview" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
           </div>
+          <label class="syn-check"><input type="checkbox" id="playground-compare"> Compare six viewport widths</label>
+          <div id="playground-comparison" hidden role="group" aria-label="Synchronized viewport previews"></div>
+          <p class="syn-caption">Comparison previews share the current HTML, theme and tokens. Scroll each preview horizontally if its viewport is wider than the available screen. Overflow observations are not accessibility certification.</p>
           <p class="syn-caption">Syntyr styling runs with ordinary CSS. Only documentation uses JavaScript for editing and previewing. <a href="playground-editor.licenses.txt">CodeMirror and dependency licenses</a>.</p>
         </section>
       </div>
+      <section class="syn-panel playground-typography" aria-labelledby="typography-title">
+        <span class="syn-eyebrow">NATIVE CSS / TEXT BEHAVIOR</span>
+        <h2 id="typography-title" class="syn-heading">Typography and wrapping lab</h2>
+        <p class="syn-muted">Explore actual browser line breaks, width and overflow across styles and themes. These are DOM measurements for this developer tool, not a runtime requirement for Syntyr CSS.</p>
+        <div class="type-lab-layout">
+          <div class="type-lab-controls">
+            <label class="syn-label" for="type-lab-text">PREVIEW TEXT</label>
+            <textarea id="type-lab-text" class="syn-textarea" rows="4" spellcheck="false">Reliable interfaces for multilingual teams — deployment ready / AVAILABILITY-2026-VERY-LONG-IDENTIFIER</textarea>
+            <label class="syn-label" for="type-lab-width">AVAILABLE WIDTH <output id="type-lab-width-value">320px</output>
+              <input id="type-lab-width" class="syn-input" type="range" min="160" max="640" step="8" value="320">
+            </label>
+            <label class="syn-label" for="type-lab-style">TEXT STYLE
+              <select id="type-lab-style" class="syn-select">
+                <option value="heading">Heading</option>
+                <option value="title">Display title</option>
+                <option value="body">Body text</option>
+              </select>
+            </label>
+            <label class="syn-label" for="type-lab-wrap">WRAPPING
+              <select id="type-lab-wrap" class="syn-select">
+                <option value="safe">Safe (anywhere)</option>
+                <option value="balance">Balanced heading</option>
+                <option value="pretty">Pretty paragraph</option>
+              </select>
+            </label>
+          </div>
+          <div class="type-lab-result">
+            <div class="type-lab-stage" id="type-lab-stage">
+              <div id="type-lab-preview" class="syn-heading syn-u-text-safe" dir="auto">Reliable interfaces for multilingual teams</div>
+            </div>
+            <p id="type-lab-report" role="status" aria-live="polite" class="syn-caption">Measuring browser text.</p>
+            <p class="syn-caption">Measurements reflect this browser, font fallback and available viewport width. The optional Pretext adapter is for predictive development checks; it is not bundled with the framework.</p>
+          </div>
+        </div>
+      </section>
       <section class="syn-panel playground-geometry" aria-labelledby="geometry-title">
         <span class="syn-eyebrow">OPTIONAL / ZERO APPLICATION JAVASCRIPT</span>
         <h2 id="geometry-title" class="syn-heading">Geometry mixer</h2>

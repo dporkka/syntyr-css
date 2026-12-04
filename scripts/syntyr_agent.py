@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from agent_mcp.catalog import PUBLISHED, RELEASES, SyntyrCatalog  # noqa: E402
+from agent_mcp.catalog import PUBLISHED, RELEASES, CatalogError, SyntyrCatalog  # noqa: E402
 from scripts.syntyr_check import validate_html  # noqa: E402
 
 DEFAULT_SHEETS = ('syntyr.core.css', 'syntyr.recipes.css')
@@ -262,12 +262,19 @@ def main(argv=None) -> int:
     inspect = sub.add_parser('info', help='Read-only project inventory for agents and developers')
     inspect.add_argument('--project', default='.')
     inspect.add_argument('--json', action='store_true')
+    interactions = sub.add_parser('interactions', help='Read-only version-pinned interaction contract and recipe discovery')
+    interactions.add_argument('--release', default=PUBLISHED, choices=RELEASES)
+    interactions.add_argument('--contract', default='')
+    interactions.add_argument('--json', action='store_true')
     args = parser.parse_args(argv)
     try:
         catalog = SyntyrCatalog()
         handlers = {'init': initialize, 'check': check, 'info': info}
-        code, payload = handlers[args.command](args, catalog)
-    except (ValueError, OSError, KeyError, json.JSONDecodeError) as exc:
+        if args.command == 'interactions':
+            code, payload = 0, catalog.get_interaction_recipes(args.contract, args.release)
+        else:
+            code, payload = handlers[args.command](args, catalog)
+    except (ValueError, OSError, KeyError, json.JSONDecodeError, CatalogError) as exc:
         code, payload = 1, {'error': str(exc)}
     if args.json:
         print(json.dumps(payload, indent=2, sort_keys=True))

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { createServer } = require('node:http');
 const { readFile } = require('node:fs/promises');
 const { resolve, sep, extname } = require('node:path');
-const { chromium, firefox } = require('playwright');
+const engines = require(process.env.SYNTYR_PLAYWRIGHT_MODULE || 'playwright');
 
 const ROOT = resolve(__dirname, '..');
 const server = createServer(async (req, res) => {
@@ -22,7 +22,7 @@ const server = createServer(async (req, res) => {
   await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
   const url = `http://127.0.0.1:${server.address().port}/examples/command-launcher.html`;
   try {
-    for (const engine of [chromium, firefox]) {
+    for (const engine of (process.env.SYNTYR_BROWSER ? [engines[process.env.SYNTYR_BROWSER]] : [engines.chromium, engines.firefox, engines.webkit])) {
       const executable = process.env[engine.name().toUpperCase() + "_EXECUTABLE"];
       const browser = await engine.launch({ headless: true, ...(executable ? { executablePath: executable } : {}) });
       try {
@@ -36,9 +36,19 @@ const server = createServer(async (req, res) => {
         await trigger.click();
         assert.equal(await page.locator('[data-command-dialog]').isVisible(), true);
         assert.equal(await page.locator('[data-command-query]').evaluate((el) => el === document.activeElement), true);
+        await page.keyboard.press('ArrowDown');
+        assert.ok(await page.locator('[data-command-item]').first().evaluate(el=>el===document.activeElement));
+        await page.keyboard.press('End');
+        assert.ok(await page.locator('[data-command-item]').last().evaluate(el=>el===document.activeElement));
+        await page.keyboard.press('Home');
+        await page.keyboard.press('ArrowUp');
+        assert.ok(await page.locator('[data-command-query]').evaluate(el=>el===document.activeElement));
         await page.locator('[data-command-query]').fill('NATIVE hTmL');
         assert.equal(await page.locator('[data-command-item]:visible').count(), 1);
         assert.match(await page.locator('[data-command-status]').textContent(), /1 destination/);
+        await page.keyboard.press('ArrowDown');
+        assert.ok(await page.locator('[data-command-item]:visible').evaluate(el=>el===document.activeElement));
+        await page.keyboard.press('ArrowUp');
         await page.locator('[data-command-query]').fill('not-a-destination');
         assert.equal(await page.locator('[data-command-empty]').isVisible(), true);
         await page.keyboard.press('Escape');

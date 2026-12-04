@@ -1,0 +1,3 @@
+<%# Copy into a host partial. All locals are application-owned; text is escaped. %>
+<button class="syn-button<%= primary ? ' syn-button--primary' : '' %>"
+        type="<%= submit ? 'submit' : 'button' %>"<% if disabled %> disabled<% end %>><%= h(label) %></button>
