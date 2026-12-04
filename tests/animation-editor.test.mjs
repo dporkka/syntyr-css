@@ -366,3 +366,41 @@ test('timeline composes bounded non-overlapping steps, stagger and standalone st
   assert.ok(normalizeTimeline(timelineRecipe('staggered-cards')).duration>0);
   assert.ok(normalizeTimeline(timelineRecipe('enter-hold-exit')).duration>0);
 });
+
+test('timeline clip moves snap as a group, preserve stagger and reject collisions atomically',async()=>{
+  const {moveTimelineClip,timelineClips,timelineRecipe}=await import('../examples/animation-editor-model.mjs');
+  const input=timelineRecipe('enter-hold-exit');
+  const clips=timelineClips(input);
+  assert.deepEqual(clips[1].map(c=>[c.stepIndex,c.start,c.offset]),[[0,90,90],[1,1190,90]]);
+  const moved=moveTimelineClip(input,0,127,50);
+  assert.equal(moved.steps[0].start,150);
+  assert.equal(moved.tracks[1][0].start,240);
+  assert.equal(input.steps[0].start,0);
+  assert.throws(()=>moveTimelineClip(input,0,1000,50),/overlap/i);
+  assert.throws(()=>moveTimelineClip(input,9,100,50),/clip/i);
+  assert.throws(()=>moveTimelineClip(input,0,100,0),/snap/i);
+});
+test('finite repeated sequence preserves group timing and exports every cycle',async()=>{
+  const {normalizeTimeline,saveTimeline,loadTimeline,buildTimelineExport,timelineRecipe}=await import('../examples/animation-editor-model.mjs');
+  const input={...timelineRecipe('staggered-cards'),repeat:3,gap:100};
+  const t=normalizeTimeline(input);
+  assert.equal(t.cycleDuration,670);assert.equal(t.duration,2210);
+  assert.deepEqual(t.tracks[0].map(s=>s.start),[0,770,1540]);
+  assert.deepEqual(loadTimeline(saveTimeline(input)),t);
+  const out=buildTimelineExport(input,id=>'@keyframes syn-animate-'+id+' {from {opacity:0} to {opacity:1}}');
+  assert.match(out.css,/1540ms/);
+  assert.throws(()=>normalizeTimeline({...input,repeat:9}),/repeat/i);
+  assert.throws(()=>normalizeTimeline({...input,gap:30000}),/gap/i);
+});
+test('generated connected circuit trees are deterministic, bounded and traversable',async()=>{
+  const {generateNetwork,networkTiming,parsePolylinePaths}=await import('../examples/animation-editor-model.mjs');
+  for(const depth of [1,2,3]){
+    const path=generateNetwork({depth,seed:17});
+    assert.equal(path,generateNetwork({depth,seed:17}));
+    assert.equal(parsePolylinePaths(path).length,2**(depth+1)-1);
+    assert.equal(networkTiming(path,1000,0).length,2**(depth+1)-1);
+  }
+  assert.notEqual(generateNetwork({depth:3,seed:17}),generateNetwork({depth:3,seed:18}));
+  assert.throws(()=>generateNetwork({depth:4,seed:17}),/depth/i);
+  assert.throws(()=>generateNetwork({depth:2,seed:'evil'}),/seed/i);
+});

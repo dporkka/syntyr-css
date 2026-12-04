@@ -1,4 +1,4 @@
-import { presets, searchPresets, editorPreset, normalizeEasing, normalize, buildExport, layouts, defaultFrames, defaultPath, importSVG, generateGrid, saveComposition, loadComposition, buildLayerStack, loadLayerStack, gallery, getGalleryComposition, parsePolylinePaths, serializePolylinePaths, pathTimings } from './animation-editor-model.mjs';
+import { presets, searchPresets, editorPreset, normalizeEasing, generateNetwork, normalize, buildExport, layouts, defaultFrames, defaultPath, importSVG, generateGrid, saveComposition, loadComposition, buildLayerStack, loadLayerStack, gallery, getGalleryComposition, parsePolylinePaths, serializePolylinePaths, pathTimings } from './animation-editor-model.mjs';
 import { copyText } from '../dist/syntyr.copy.mjs';
 
 const $ = id => document.getElementById(id);
@@ -81,6 +81,7 @@ function render() {
   for(const name of ['easing','direction','iterations']) form.elements[name].disabled=network || (name==='iterations'&&scroll);
   form.elements.propagation.disabled=!stroke;
   form.elements.networkSources.disabled=!network;
+  $('network-generator').hidden=!['electron-flow','grid-trace-flow'].includes(select.value);
   $('apply-easing').disabled=network;
   for (const name of ['duration','delay','iterations','stagger']) form.elements[name].disabled = scroll || (network && ['iterations','stagger'].includes(name));
   const custom = select.value === 'custom';
@@ -278,9 +279,19 @@ $('apply-easing').addEventListener('click',()=>{
   field.value=value;render();
 });
 renderCurve();
+$('generate-network').addEventListener('click',()=>{
+  try {
+    const path=generateNetwork({depth:$('network-depth').value,seed:$('network-seed').value});
+    importGeneration++;
+    form.elements.path.value=path;form.elements.viewBox.value='0 0 100 100';
+    form.elements.trigger.value='load';form.elements.propagation.value='network';form.elements.networkSources.value='1';
+    $('layout').value='';render();
+    $('network-status').textContent=path.split('\n').length+' connected traces generated.';
+  }catch(error){$('network-status').textContent=error.message;}
+});
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('input', event => {
-  if (event.target.id.startsWith('ease-') || ['preset-search','svg-import','layout','grid-pattern','grid-density','grid-seed','grid-spacing'].includes(event.target.id)) return;
+  if (event.target.id.startsWith('ease-') || ['network-depth','network-seed'].includes(event.target.id) || ['preset-search','svg-import','layout','grid-pattern','grid-density','grid-seed','grid-spacing'].includes(event.target.id)) return;
   if ([form.elements.path,form.elements.viewBox,select].includes(event.target)) importGeneration++;
   render();
 });

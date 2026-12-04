@@ -71,6 +71,26 @@ const server=http.createServer((req,res)=>{
  await page.locator('#load-recipe').click();
  assert.equal(await page.locator('#timeline-preview [data-syn-timeline-target]').count(),3);
  assert.match(await page.locator('#timeline-duration').textContent(),/1530 ms/);
+ const clip=page.locator('[data-clip-step="0"][data-clip-target="0"]');
+ await clip.focus();await clip.press('ArrowRight');
+ assert.match(await page.locator('#timeline-status').textContent(),/50 ms/);
+ assert.match(await page.locator('[data-clip-step="0"][data-clip-target="1"]').getAttribute('aria-label'),/140 ms/);
+ await page.locator('[data-clip-step="0"][data-clip-target="0"]').press('ArrowLeft');
+ assert.match(await page.locator('#timeline-status').textContent(),/0 ms/);
+ const bar=page.locator('[data-clip-step="0"][data-clip-target="0"]');
+ await bar.scrollIntoViewIfNeeded();
+ const bounds=await bar.boundingBox();
+ const trackBounds=await bar.locator('..').boundingBox();
+ await page.mouse.move(bounds.x+bounds.width/2,bounds.y+bounds.height/2);
+ await page.mouse.down();await page.mouse.move(bounds.x+bounds.width/2+trackBounds.width*.1,bounds.y+bounds.height/2,{steps:4});await page.mouse.up();
+ assert.match(await page.locator('#timeline-status').textContent(),/250 ms/);
+ await page.locator('#load-recipe').click();
+ await page.locator('#timeline-repeat').fill('2');
+ await page.locator('#timeline-gap').fill('100');
+ assert.match(await page.locator('#timeline-duration').textContent(),/3160 ms/);
+ assert.equal(await page.locator('.timeline-repeat-clip').count(),6);
+ await page.locator('#timeline-repeat').fill('1');
+ await page.locator('#timeline-gap').fill('0');
  await page.locator('#timeline-play').click();
  assert.equal(await page.locator('#timeline-preview').evaluate(n=>n.getAnimations({subtree:true}).length),6);
  await page.locator('#timeline-seek').evaluate(n=>{n.value=600;n.dispatchEvent(new Event('input'));});
@@ -103,6 +123,11 @@ const server=http.createServer((req,res)=>{
  assert.equal(await page.locator('[name=networkSources]').inputValue(),'1,2');
  const networkDelays=await page.locator('#preview [data-syn-animate]').evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationDelay));
  assert.equal(networkDelays.length,5);assert.equal(networkDelays[0],networkDelays[1]);assert.equal(networkDelays[2],networkDelays[3]);
+ await page.locator('#network-depth').selectOption('3');
+ await page.locator('#network-seed').fill('17');
+ await page.locator('#generate-network').click();
+ assert.match(await page.locator('#network-status').textContent(),/15 connected traces/);
+ assert.equal(await page.locator('#preview [data-syn-animate]').count(),15);
  await page.locator('#preset-options').selectOption('fade-in');
  await page.locator('#custom-easing summary').click();
  await page.locator('#ease-x1').fill('.2');await page.locator('#ease-y1').fill('-.5');
@@ -111,6 +136,6 @@ const server=http.createServer((req,res)=>{
  assert.equal(await page.locator('[name=easing]').inputValue(),'cubic-bezier(0.2, -0.5, 0.8, 1.3)');
  assert.match(await page.locator('#code').inputValue(),/cubic-bezier\(0.2, -0.5, 0.8, 1.3\)/);
  assert.deepEqual(errors,[]);
- console.log('Gallery '+expected+' presets; 320px reflow, filter, one-shot replay, clipboard, deep link, reduced motion, scroll-snap directional edges, native view transition, timeline, dual-source network and custom easing PASS');
+ console.log('Gallery '+expected+' presets; 320px reflow, filter, one-shot replay, clipboard, deep link, reduced motion, scroll-snap directional edges, native view transition, timeline, drag/keyboard snapping, repeat cycles, generated network, dual-source network and custom easing PASS');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});

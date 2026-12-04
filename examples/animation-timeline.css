@@ -5,3 +5,8 @@
 .timeline-track { display:grid;gap:.25rem;min-inline-size:0; }
 .timeline-track-bars { position:relative;min-block-size:1.2rem;background:var(--syn-surface,currentColor);border:1px solid var(--syn-border-default,currentColor);border-radius:.25rem; }
 .timeline-bar { position:absolute;block-size:100%;inset-block-start:0;border-radius:.2rem;background:var(--syn-accent,currentColor); }
+.timeline-track-bars { min-block-size:1.75rem; }
+button.timeline-bar { border:1px solid currentColor;padding:0;cursor:grab;touch-action:none; }
+button.timeline-bar:active { cursor:grabbing;z-index:2; }
+button.timeline-bar:focus-visible { outline:2px solid var(--syn-focus-ring,currentColor);outline-offset:2px;z-index:3; }
+.timeline-repeat-clip { opacity:.5;pointer-events:none; }

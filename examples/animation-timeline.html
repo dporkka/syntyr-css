@@ -28,18 +28,24 @@
       <div id="timeline-editor" class="animation-workspace" hidden>
         <section class="syn-panel syn-stack animation-controls" aria-labelledby="timeline-settings">
           <h2 class="syn-heading" id="timeline-settings">Sequence settings</h2>
-          <label>Recipe<select id="timeline-recipe"><option value="staggered-cards">Staggered cards</option><option value="enter-hold-exit">Enter, hold, exit</option><option value="page-sections">Page sections</option></select></label>
+          <label>Recipe<select id="timeline-recipe"><option value="staggered-cards">Staggered cards</option><option value="enter-hold-exit">Enter, hold, exit</option><option value="page-sections">Page sections</option><option value="notification-stack">Notification stack</option><option value="dashboard-reveal">Dashboard reveal</option><option value="attention-wave">Attention wave</option></select></label>
           <button type="button" id="load-recipe" class="syn-button">Load recipe</button>
           <label>Content targets<input id="target-count" type="number" min="1" max="8" step="1"></label>
+          <div class="animation-fields">
+            <label>Repeat cycles<input id="timeline-repeat" type="number" min="1" max="4" value="1"></label>
+            <label>Cycle gap (ms)<input id="timeline-gap" type="number" min="0" max="5000" value="0"></label>
+          </div>
           <div id="timeline-steps" class="syn-stack"></div>
           <button type="button" id="add-step" class="syn-button">Add step</button>
           <p id="timeline-error" role="status"></p>
         </section>
         <section class="syn-panel syn-stack animation-output" aria-labelledby="timeline-preview-title">
           <h2 class="syn-heading" id="timeline-preview-title">Preview and export</h2>
-          <div id="timeline-preview" class="timeline-preview" aria-label="Animation targets"></div>
+          <div id="timeline-preview" class="timeline-preview" role="group" aria-label="Animation targets"></div>
           <p id="timeline-duration" role="status"></p>
-          <div id="timeline-tracks" class="syn-stack" aria-label="Timeline tracks"></div>
+          <label>Clip snapping<select id="timeline-snap"><option value="25">25 ms</option><option value="50" selected>50 ms</option><option value="100">100 ms</option><option value="250">250 ms</option></select></label>
+          <p class="syn-caption">Drag a first-cycle clip, or focus it and use Left/Right arrows. Staggered members move together. Later cycles mirror the first.</p>
+          <div id="timeline-tracks" class="syn-stack" role="group" aria-label="Timeline tracks"></div>
           <div class="syn-cluster">
             <button type="button" id="timeline-play" class="syn-button syn-button--primary">Play sequence</button>
             <button type="button" id="timeline-pause" class="syn-button">Pause</button>

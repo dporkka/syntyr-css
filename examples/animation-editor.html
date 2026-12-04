@@ -76,6 +76,12 @@
             <label>Propagation<select name="propagation"><option value="stagger">Staggered</option><option value="network">Connected network</option></select></label>
             <label class="animation-wide">Network source path numbers<input name="networkSources" value="1" maxlength="64" placeholder="1,2"></label>
             <p class="syn-caption animation-wide">Network mode: forward-flow preset, on-load, directed polylines sharing explicit endpoints. Duration is milliseconds per 100 SVG units. Enter comma-separated 1-based path numbers to start multiple signals simultaneously.</p>
+            <div class="animation-wide animation-fields" id="network-generator">
+              <label>Tree depth<select id="network-depth"><option value="1">1 level</option><option value="2" selected>2 levels</option><option value="3">3 levels</option></select></label>
+              <label>Network seed<input id="network-seed" type="number" min="0" max="2147483647" value="1"></label>
+              <button type="button" id="generate-network" class="syn-button animation-wide">Generate connected tree</button>
+              <p id="network-status" role="status" class="syn-caption animation-wide"></p>
+            </div>
             <label>Track opacity<input name="trackOpacity" type="number" min="0" max="1" step=".05" value="1"></label>
             <label>Track color<input name="trackColor" type="color" value="#64748b"></label>
             <label class="animation-wide">SVG viewBox<input name="viewBox" value="0 0 100 100"></label>

@@ -930,3 +930,20 @@ Datastar, include motion attributes in swapped server-rendered fragments;
 for Alpine, apply the attributes to the element rendered by the existing
 state transition. Use application-owned removal/focus logic for exits.
 No framework adapter is required for the CSS-only presets.
+
+### Move, repeat and generate
+
+Drag a first-cycle clip horizontally or use its Left/Right arrow keys to
+move by the selected 25, 50, 100 or 250 ms snap interval. The entire
+staggered step moves together; collisions are rejected without modifying
+the sequence. Later cycles are derived, not independently editable.
+Repeat the complete sequence up to four times with an optional cycle gap.
+Exports expand finite cycles into ordinary CSS animation lists, so no
+script or timer is needed. The 30-second total duration and 256-animation
+budget protect previews from excessive concurrent work. Notification stack,
+dashboard reveal and attention wave recipes complement the original three.
+
+In the single-animation editor, choose electron-flow or grid-trace-flow and
+generate a directed connected tree from a seed and one to three branching
+levels. The generated trunk and branches share exact integer endpoints,
+use the existing network timing model, and remain editable as SVG paths.
