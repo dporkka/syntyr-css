@@ -54,3 +54,15 @@ class StarterExportTests(unittest.TestCase):
         for host, spec in HOSTS.items():
             tracked = subprocess.check_output(["git","ls-files",f"examples/ssr-fixtures/{host}"],cwd=ROOT,text=True).splitlines()
             self.assertEqual(set(spec["fixture"]), {str(Path(p).relative_to(f"examples/ssr-fixtures/{host}")) for p in tracked})
+
+    def test_opt_in_ci_is_manual_and_uses_pinned_runtime_images(self):
+        workflow = (ROOT/".woodpecker/native-ssr.yaml").read_text()
+        self.assertIn("  - event: manual", workflow)
+        self.assertNotIn("event: pull_request", workflow)
+        self.assertNotIn("event: push", workflow)
+        self.assertNotIn("secrets:", workflow)
+        self.assertNotIn("privileged:", workflow)
+        self.assertNotIn("|| true", workflow)
+        self.assertEqual(workflow.count("@sha256:"),4)
+        for command in ("django test test_native", "sh qualify.sh", "MIX_ENV=test mix test", "bundle exec ruby test/native_test.rb"):
+            self.assertIn(command,workflow)
