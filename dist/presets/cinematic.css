@@ -3852,3 +3852,47 @@
     }
   }
 }
+
+/* Optional decorative button treatments. Native activation, focus and labels
+   remain the responsibility of the existing button contract. */
+@layer syn.effects {
+  :where(.syn-root, .syn-root *) {
+    &.syn-button:is(.syn-button--shimmer, .syn-button--ripple) {
+      position: relative; isolation: isolate; overflow: clip;
+    }
+    &.syn-button--gradient-border {
+      border-image: linear-gradient(110deg, var(--syn-accent), var(--syn-accent-2)) 1;
+      border-radius: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      &.syn-button:is(.syn-button--shimmer, .syn-button--ripple)::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        opacity: 0;
+      }
+      &.syn-button--shimmer::after {
+        background: linear-gradient(110deg, transparent 25%, color-mix(in srgb, currentColor 14%, transparent) 50%, transparent 75%);
+        transform: translateX(-110%); transition: transform .45s ease, opacity .15s ease;
+      }
+      &.syn-button--shimmer:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)::after {
+        opacity: 1; transform: translateX(110%);
+      }
+      &.syn-button--ripple::after {
+        background: radial-gradient(circle, color-mix(in srgb, currentColor 18%, transparent), transparent 66%);
+        transform: scale(.25); transition: transform .3s ease, opacity .3s ease;
+      }
+      &.syn-button--ripple:not(:disabled):not([aria-disabled="true"]):active::after {
+        opacity: 1; transform: scale(2);
+      }
+      &.syn-button--arrow > [aria-hidden="true"] { transition: transform .18s ease; }
+      &.syn-button--arrow:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"] {
+        transform: translateX(.2rem);
+      }
+      &.syn-button--arrow:dir(rtl):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"] {
+        transform: translateX(-.2rem);
+      }
+    }
+    @media (forced-colors: active) {
+      &.syn-button--gradient-border { border-image: none; border-color: ButtonText; }
+    }
+  }
+}

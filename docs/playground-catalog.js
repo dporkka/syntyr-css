@@ -1,5 +1,33 @@
 window.SYNTYR_PLAYGROUND_CATALOG = [
   {
+    "id": "catalog-button-motion-title",
+    "title": "Optional button motion",
+    "module": "syntyr.core.css + syntyr.motion.css",
+    "description": "Opt-in motion styles preserve native button behavior. The busy example uses the existing ring loader; host code owns the request.",
+    "html": "\u003cdiv class=\"syn-stack\">\n  \u003cdiv class=\"syn-inline\">\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--primary syn-button--shimmer\">Shimmer\u003c/button>\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--ripple\">Press effect\u003c/button>\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--gradient-border\">Gradient border\u003c/button>\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--arrow\">Continue \u003cspan aria-hidden=\"true\">\u2192\u003c/span>\u003c/button>\n  \u003c/div>\n  \u003cdiv class=\"syn-inline\">\n    \u003cbutton type=\"button\" class=\"syn-button syn-button--primary\" aria-busy=\"true\" disabled>\u003cspan class=\"syn-loader syn-loader--ring\" style=\"--syn-loader-size:1em\" aria-hidden=\"true\">\u003c/span>Saving\u2026\u003c/button>\n    \u003cspan role=\"status\">Request pending (example)\u003c/span>\n  \u003c/div>\n\u003c/div>",
+    "keywords": "shimmer ripple gradient border sliding arrow busy spinner loading button",
+    "source_files": [
+      "src/components/buttons.css",
+      "src/components/layout.css",
+      "src/motion.css"
+    ],
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+  },
+  {
+    "id": "catalog-image-bento-title",
+    "title": "Responsive image bento cards",
+    "module": "syntyr.core.css + syntyr.recipes.css",
+    "description": "A wide image card uses an opaque caption surface for legible text. Replace the included MIT gallery image with your own media when exporting.",
+    "html": "\u003cdiv class=\"syn-bento-grid\">\n  \u003carticle class=\"syn-panel syn-bento-card--wide\" style=\"display:grid;grid-template-columns:minmax(0,1fr);--syn-panel-padding:0;overflow:hidden\">\n    \u003cimg src=\"../assets/gallery-architecture.svg\" alt=\"\" width=\"480\" height=\"270\" style=\"grid-area:1/1;width:100%;height:100%;min-height:12rem;object-fit:cover\">\n    \u003cdiv class=\"syn-stack\" style=\"grid-area:1/1;align-self:end;z-index:1;padding:1rem;background:var(--syn-surface);color:var(--syn-text)\">\n      \u003ch3>Featured workspace\u003c/h3>\u003cp>Explore the layout and design.\u003c/p>\n      \u003cbutton type=\"button\" class=\"syn-button syn-button--outline\">View project\u003c/button>\n    \u003c/div>\n  \u003c/article>\n  \u003carticle class=\"syn-panel syn-stack\">\u003ch3>Built for teams\u003c/h3>\u003cp>Flexible composition across different screen widths.\u003c/p>\u003c/article>\n\u003c/div>",
+    "keywords": "bento image overlay portfolio responsive card feature",
+    "source_files": [
+      "src/components/buttons.css",
+      "src/components/layout.css",
+      "src/recipes.css"
+    ],
+    "guidance": "Use button for actions and a for navigation. ARIA states describe real application state."
+  },
+  {
     "id": "catalog-business-cards-title",
     "title": "Business cards",
     "module": "syntyr.core.css",

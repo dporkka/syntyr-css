@@ -174,12 +174,20 @@
           "description": "Native button or link styling; use semantic HTML."
         },
         {
+          "name": "syn-button--arrow",
+          "description": "Arrow appearance variant of the button component; see motion.css for styles."
+        },
+        {
           "name": "syn-button--danger",
           "description": "Danger-emphasis variant for destructive actions; confirmation is host-owned."
         },
         {
           "name": "syn-button--ghost",
           "description": "Low-emphasis ghost button appearance for native buttons or links."
+        },
+        {
+          "name": "syn-button--gradient-border",
+          "description": "Gradient border appearance variant of the button component; see motion.css for styles."
         },
         {
           "name": "syn-button--icon",
@@ -192,6 +200,14 @@
         {
           "name": "syn-button--primary",
           "description": "Primary action appearance."
+        },
+        {
+          "name": "syn-button--ripple",
+          "description": "Ripple appearance variant of the button component; see motion.css for styles."
+        },
+        {
+          "name": "syn-button--shimmer",
+          "description": "Shimmer appearance variant of the button component; see motion.css for styles."
         },
         {
           "name": "syn-button--small",
