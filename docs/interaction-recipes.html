@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Version: unreleased alpha.5 source candidate (0.3.0-alpha.5). The currently published immutable alpha.4 release does not contain every candidate adapter…">
-  <meta name="syntyr-source-sha256" content="45d1031922c5a14b54e4c59f8c38368e0d62434f5848c46fd69a13ea9cd19515">
+  <meta name="syntyr-source-sha256" content="e250a02dd8dda5090ddf409e2a31510f1127110389a2550cb4ffe3b1276eaaee">
   <meta name="theme-color" content="#f5f7fb">
   <title>Interaction recipes: native first, headless when necessary — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/interaction-recipes">
@@ -110,6 +110,12 @@ The canonical data is <a href="../metadata/interaction-recipes.json">interaction
 <td>Browser owns native input state; host owns persistence, validation and verification.</td>
 <td><a href="https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py">test source</a></td>
 </tr>
+<tr>
+<td><a href="#optional-local-application-controllers">Optional local application controllers</a></td>
+<td>Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback.</td>
+<td>Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence.</td>
+<td><a href="https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs">test source</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="integration-contracts">Integration contracts</h2>
@@ -194,6 +200,15 @@ The canonical data is <a href="../metadata/interaction-recipes.json">interaction
 <li><strong>Fallback:</strong> Use plain labeled inputs, radio groups and select elements.</li>
 <li><strong>Regression source:</strong> <a href="https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py">tests/interaction_recipe_browser.py</a>.</li>
 </ul>
+<h3 id="optional-local-application-controllers">Optional local application controllers</h3>
+<ul>
+<li><strong>Type:</strong> optional — <strong>behavior:</strong> Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence..</li>
+<li><strong>Source:</strong> <a href="../examples/application-controls.html">examples/application-controls.html</a>; <a href="headless-interactions.html">guide</a>.</li>
+<li><strong>CSS:</strong> <code>dist/syntyr.core.css + integrations/headless/interactions.css</code>.</li>
+<li><strong>Keyboard:</strong> Combobox arrows, Enter and Escape; tabs arrows, Home and End; native buttons and inputs..</li>
+<li><strong>Fallback:</strong> Native select and multiple select, visible content and descriptions, masked password and number input.</li>
+<li><strong>Regression source:</strong> <a href="https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs">tests/application_controls_browser.cjs</a>.</li>
+</ul>
 <h2 id="run-the-regressions">Run the regressions</h2>
 <p>For browser-native recipes (<strong>No JavaScript</strong> in the page):</p>
 <pre tabindex="0"><code class="language-sh">python3 tests/interaction_recipe_browser.py --browsers chromium firefox
@@ -249,6 +264,7 @@ with your chosen browser versions. Automated results are not certification.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#react-aria-sortable-inventory-grid">React Aria sortable inventory grid</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#radix-noncritical-notification">Radix noncritical notification</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#native-application-controls">Native application controls</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-local-application-controllers">Optional local application controllers</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#run-the-regressions">Run the regressions</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#responsibilities-that-css-cannot-satisfy">Responsibilities that CSS cannot satisfy</a>
           </nav>
@@ -266,6 +282,7 @@ with your chosen browser versions. Automated results are not certification.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#react-aria-sortable-inventory-grid">React Aria sortable inventory grid</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#radix-noncritical-notification">Radix noncritical notification</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#native-application-controls">Native application controls</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#optional-local-application-controllers">Optional local application controllers</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#run-the-regressions">Run the regressions</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#responsibilities-that-css-cannot-satisfy">Responsibilities that CSS cannot satisfy</a>
             </nav>

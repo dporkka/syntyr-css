@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Explicit allowlist: neither the manifest nor user input can supply commands.
 GROUPS = (
+    ("optional-controls", ("tabs", "tooltip", "password-visibility", "numeric-stepper"), ".",
+     "tests/application_controls_browser.cjs", (sys.executable, "tests/application_controls_browser.py")),
     ("common-native", ("switch", "segmented-control", "one-time-code", "date-range", "multiselect"), ".",
      "tests/interaction_recipe_browser.py", (sys.executable, "tests/interaction_recipe_browser.py")),
     ("toast", ("toast",), "examples/headless-react", "examples/headless-react/tests/interactions.spec.ts",

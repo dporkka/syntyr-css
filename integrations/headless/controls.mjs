@@ -1,0 +1,248 @@
+/* MIT. Optional local DOM enhancements. Import is inert; the host explicitly mounts
+ * and disposes each controller. Native form controls are the submitted state. */
+const states = new WeakMap();
+function controller(root, key, install) {
+  if (!root?.ownerDocument || !root.closest('.syn-root')) throw new TypeError('Expected a Syntyr-scoped element');
+  const current = states.get(root);
+  if (current) { if (current.key === key) return current.api; throw new Error('Element already enhanced'); }
+  const document = root.ownerDocument;
+  const abort = new document.defaultView.AbortController();
+  const cleanups = [];
+  const on = (el, event, fn, options = {}) => el.addEventListener(event, fn, {...options,signal:abort.signal});
+  const remember = (el, attr) => {
+    const before = el.getAttribute(attr);
+    cleanups.push(()=>before===null ? el.removeAttribute(attr) : el.setAttribute(attr,before));
+  };
+  const insert = (el, before) => { before.before(el); cleanups.push(()=>el.remove()); return el; };
+  let disposed=false;
+  const restore = () => { if(disposed)return;disposed=true;abort.abort(); for(const fn of cleanups.reverse()) fn(); states.delete(root); };
+  try {
+    const api = install({document,on,remember,insert,cleanups}) || {};
+    api.destroy = restore; states.set(root,{key,api}); return api;
+  } catch(error) { restore(); throw error; }
+}
+function node(document,tag,attrs={},text='') {
+  const el=document.createElement(tag);
+  for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+  el.textContent=text; return el;
+}
+function button(document,label,text=label) {return node(document,'button',{type:'button',class:'syn-button','aria-label':label},text);}
+function emit(el) {const Event=el.ownerDocument.defaultView.Event; for(const type of ['input','change']) el.dispatchEvent(new Event(type,{bubbles:true}));}
+function enabledOption(option) { return !option.disabled && !option.hidden && !option.closest('optgroup[disabled],optgroup[hidden]'); }
+function fieldName(select) {
+  const refs=(select.getAttribute('aria-labelledby')||'').trim().split(/\s+/);
+  const referenced=refs.map(id=>select.ownerDocument.getElementById(id)?.textContent.trim()).filter(Boolean).join(' ');
+  return referenced || select.getAttribute('aria-label')?.trim() || [...select.labels || []].map(label=>label.textContent.trim()).filter(Boolean).join(' ');
+}
+function resetLater(el,on,fn) {if(el.form) on(el.form,'reset',()=>el.ownerDocument.defaultView.setTimeout(fn,0));}
+function uniqueId(document,base) {let id=base,n=0;while(document.getElementById(id))id=base+'-'+(++n);return id;}
+
+export function enhanceCombobox(select) {
+  if (!select?.matches('select:not([multiple])') || select.size>1 || !fieldName(select) || select.matches(':disabled'))
+    throw new TypeError('Expected an enabled labeled single select');
+  return controller(select,'combo',({document,on,remember,insert,cleanups})=>{
+    const name=fieldName(select);
+    const container=insert(node(document,'div',{class:'syn-combobox'}),select);
+    const input=node(document,'input',{class:'syn-input',type:'text',role:'combobox','aria-label':name,'aria-autocomplete':'list','aria-expanded':'false',autocomplete:'off'});
+    const popup=node(document,'ul',{class:'syn-combobox-popover syn-combobox-listbox',role:'listbox','aria-label':name,id:uniqueId(document,'syn-options'),hidden:''});
+    input.setAttribute('aria-controls',popup.id);
+    container.append(input,popup);
+    if(select.hasAttribute('form'))input.setAttribute('form',select.getAttribute('form'));
+    remember(select,'hidden');select.hidden=true;
+    // Preserve real label activation when it targeted the native select.
+    for(const label of select.labels || []) on(label,'click',event=>{if(!container.contains(event.target)){event.preventDefault();input.focus();}});
+    let matches=[],active=-1,composing=false,dead=false;
+    cleanups.push(()=>{dead=true;});
+    function close(){popup.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;}
+    const committed=()=>select.selectedOptions[0]?.textContent.trim() || '';
+    const dirty=()=>input.value!==committed();
+    function validate(){
+      input.disabled=select.matches(':disabled');
+      input.setAttribute('aria-label',fieldName(select)||name);
+      for(const attr of ['aria-labelledby','aria-describedby','aria-errormessage','aria-invalid']){
+        const value=select.getAttribute(attr);if(value===null)input.removeAttribute(attr);else input.setAttribute(attr,value);
+      }
+      input.setAttribute('aria-required',String(select.required));
+      const invalid=dirty()||!select.validity.valid;
+      if(invalid)input.setAttribute('aria-invalid','true');
+      input.setCustomValidity(dirty()?'Choose an option from the list.':select.validationMessage);
+    }
+    function sync(){if(dead)return;close();input.value=committed();validate();}
+    function render(query){
+      if(select.matches(':disabled')){sync();return;}
+      validate();
+      matches=[...select.options].filter(o=>enabledOption(o)&&o.textContent.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
+      popup.replaceChildren();active=-1;input.removeAttribute('aria-activedescendant');
+      matches.forEach((o,i)=>popup.append(node(document,'li',{id:popup.id+'-'+i,role:'option',class:'syn-combobox-option','aria-selected':String(o.selected),'data-index':String(i)},o.textContent.trim())));
+      popup.hidden=!matches.length;input.setAttribute('aria-expanded',String(matches.length>0));
+    }
+    function activate(i){
+      if(!matches.length)return;active=(i+matches.length)%matches.length;
+      [...popup.children].forEach((el,j)=>el.toggleAttribute('data-focused',j===active));
+      const el=popup.children[active];input.setAttribute('aria-activedescendant',el.id);el.scrollIntoView({block:'nearest'});
+    }
+    function choose(i){const option=matches[i];if(!option||!select.contains(option)||!enabledOption(option)||select.matches(':disabled'))return sync();
+      select.selectedIndex=option.index;emit(select);sync();input.focus();}
+    on(input,'compositionstart',()=>{composing=true;});
+    on(input,'compositionend',()=>{composing=false;render(input.value);});
+    on(input,'input',()=>{if(!composing)render(input.value);});
+    on(input,'keydown',e=>{
+      if(e.isComposing||composing||e.altKey||e.ctrlKey||e.metaKey)return;
+      if(e.key==='Escape'){if(!popup.hidden||input.value!==select.selectedOptions[0]?.textContent.trim()){e.preventDefault();e.stopPropagation();sync();}return;}
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        e.preventDefault();if(popup.hidden)render('');activate(active<0?(e.key==='ArrowDown'?0:matches.length-1):active+(e.key==='ArrowDown'?1:-1));
+      } else if(e.key==='Enter'&&(!popup.hidden||dirty())){e.preventDefault();if(!popup.hidden&&active>=0)choose(active);else {close();validate();}}
+    });
+    on(popup,'pointerdown',e=>{if(e.target.closest('[role=option]'))e.preventDefault();});
+    on(popup,'click',e=>{const item=e.target.closest('[data-index]');if(item&&popup.contains(item))choose(Number(item.dataset.index));});
+    on(input,'blur',()=>{close();validate();});
+    on(select,'invalid',e=>{e.preventDefault();validate();input.focus();});
+    on(select,'change',sync);resetLater(select,on,sync);
+    const observer=new document.defaultView.MutationObserver(sync);
+    observer.observe(select,{attributes:true,childList:true,subtree:true,characterData:true});cleanups.push(()=>observer.disconnect());
+    sync();return {refresh:sync};
+  });
+}
+
+export function enhanceMultiselect(select) {
+  if(!select?.matches('select[multiple]')||!fieldName(select)) throw new TypeError('Expected a labeled multiple select');
+  return controller(select,'multi',({document,on,insert,cleanups})=>{
+    // Keep the original select visible, focusable and responsible for validation.
+    const name=fieldName(select), panel=insert(node(document,'div',{class:'syn-stack'}),select);
+    const id=uniqueId(document,'syn-filter'),label=node(document,'label',{class:'syn-label',for:id},'Filter '+name.toLocaleLowerCase());
+    const search=node(document,'input',{class:'syn-input',id,type:'search'});
+    const results=node(document,'div',{class:'syn-inline',role:'group','aria-label':'Available choices'});
+    const tags=node(document,'div',{class:'syn-inline',role:'group','aria-label':'Selected choices'});
+    panel.append(label,search,results,tags);
+    let dead=false;cleanups.push(()=>{dead=true;});
+    function render(){
+      if(dead)return;
+      results.replaceChildren();tags.replaceChildren();
+      search.disabled=select.matches(':disabled');
+      [...select.options].forEach(o=>{
+        if(o.selected){
+          const b=button(document,'Remove '+o.textContent.trim(),o.textContent.trim()+' ×');
+          b.disabled=select.matches(':disabled')||!enabledOption(o);
+          b.addEventListener('click',()=>{if(!select.contains(o)||!enabledOption(o)||select.matches(':disabled'))return;o.selected=false;emit(select);search.focus();});tags.append(b);
+        }else if(enabledOption(o)&&o.textContent.toLocaleLowerCase().includes(search.value.toLocaleLowerCase())){
+          const b=button(document,'Add '+o.textContent.trim(),'+ '+o.textContent.trim());
+          b.disabled=select.matches(':disabled');
+          b.addEventListener('click',()=>{if(!select.contains(o)||!enabledOption(o)||select.matches(':disabled'))return;o.selected=true;emit(select);search.focus();});results.append(b);
+        }
+      });
+    }
+    on(search,'input',render);on(select,'change',render);resetLater(select,on,render);
+    const observer=new document.defaultView.MutationObserver(render);
+    observer.observe(select,{attributes:true,childList:true,subtree:true,characterData:true});cleanups.push(()=>observer.disconnect());
+    render();return{refresh:render};
+  });
+}
+
+export function enhanceTabs(root) {
+  const nav=root?.querySelector(':scope > nav'), list=nav?.querySelector(':scope > ul');
+  const tabs=[...list?.querySelectorAll(':scope > li > a[href^="#"]') || []];
+  const panels=tabs.map(a=>[...root.children].find(p=>p.id===a.getAttribute('href').slice(1)));
+  if(!tabs.length||panels.some(p=>!p)||new Set(panels).size!==tabs.length||tabs.some(a=>!a.id))throw new TypeError('Tabs need unique labeled local panels');
+  return controller(root,'tabs',({document,on,remember})=>{
+    remember(list,'role');remember(list,'aria-label');list.setAttribute('role','tablist');
+    list.setAttribute('aria-label',nav.getAttribute('aria-label')||'Sections');
+    tabs.forEach((a,i)=>{
+      for(const attr of ['role','aria-selected','aria-controls','tabindex'])remember(a,attr);
+      remember(a.parentElement,'role');a.parentElement.setAttribute('role','presentation');
+      a.setAttribute('role','tab');a.setAttribute('aria-controls',panels[i].id);
+      for(const attr of ['role','aria-labelledby','hidden','tabindex'])remember(panels[i],attr);
+      panels[i].setAttribute('role','tabpanel');panels[i].setAttribute('aria-labelledby',a.id);panels[i].tabIndex=0;
+    });
+    function select(i,focus=false){tabs.forEach((a,j)=>{a.setAttribute('aria-selected',String(i===j));a.tabIndex=i===j?0:-1;panels[j].hidden=i!==j;});if(focus)tabs[i].focus();}
+    tabs.forEach((a,i)=>{
+      on(a,'click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();select(i,true);});
+      on(a,'keydown',e=>{
+        const rtl=document.defaultView.getComputedStyle(list).direction==='rtl';let next;
+        if(e.key==='ArrowRight')next=i+(rtl?-1:1);
+        else if(e.key==='ArrowLeft')next=i+(rtl?1:-1);
+        else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;
+        else if(e.key===' '||e.key==='Enter')next=i;else return;
+        e.preventDefault();select((next+tabs.length)%tabs.length,true);
+      });
+    });select(Math.max(0,panels.findIndex(p=>'#'+p.id===document.defaultView.location.hash)));
+  });
+}
+
+export function enhanceTooltip(trigger,help) {
+  if(!trigger?.matches('button,a[href]')||!help?.id||help.parentElement!==trigger.parentElement||
+    !trigger.getAttribute('aria-describedby')?.split(/\s+/).includes(help.id)||help.querySelector('a,button,input,select,textarea,[tabindex]'))throw new TypeError('Tooltip needs adjacent noninteractive described help');
+  return controller(trigger,'tooltip',({document,on,remember})=>{
+    remember(help,'role');remember(help,'hidden');help.setAttribute('role','tooltip');help.hidden=true;
+    let dismissed=false,hover=false;
+    const show=()=>{if(!dismissed)help.hidden=false;};
+    const hide=()=>{help.hidden=true;};
+    const group=trigger.parentElement;
+    on(group,'pointerenter',e=>{if(e.pointerType!=='touch'){hover=true;dismissed=false;show();}});
+    on(group,'pointerleave',()=>{hover=false;if(document.activeElement!==trigger){hide();dismissed=false;}});
+    on(trigger,'focus',()=>{dismissed=false;show();});
+    on(trigger,'blur',()=>{if(!hover){hide();dismissed=false;}});
+    on(trigger,'click',()=>{dismissed=false;show();});
+    on(document,'keydown',e=>{if(e.key==='Escape'&&!help.hidden){hide();dismissed=true;}});
+    on(document,'pointerdown',e=>{if(!group.contains(e.target)){hide();dismissed=false;}});
+  });
+}
+
+export function enhancePassword(input) {
+  if(!input?.matches('input[type=password]'))throw new TypeError('Expected password input');
+  return controller(input,'password',({document,on,cleanups})=>{
+    const toggle=button(document,'Show password');input.after(toggle);let dead=false;cleanups.push(()=>{dead=true;toggle.remove();input.type='password';});
+    const set=visible=>{if(dead)return;input.type=visible?'text':'password';toggle.textContent=visible?'Hide password':'Show password';toggle.setAttribute('aria-label',toggle.textContent);toggle.disabled=input.matches(':disabled');};
+    on(toggle,'click',()=>{if(!input.matches(':disabled'))set(input.type==='password');});
+    resetLater(input,on,()=>set(false));set(false);
+    const observer=new document.defaultView.MutationObserver(()=>{toggle.disabled=input.matches(':disabled');if(toggle.disabled)set(false);});
+    observer.observe(input,{attributes:true,attributeFilter:['disabled']});cleanups.push(()=>observer.disconnect());
+  });
+}
+
+export function enhanceNumber(input) {
+  if(!input?.matches('input[type=number]')||input.step==='any')throw new TypeError('Expected a stepped number input');
+  return controller(input,'number',({document,on,cleanups})=>{
+    const group=node(document,'div',{class:'syn-inline'});
+    const minus=button(document,'Decrease quantity','−'),plus=button(document,'Increase quantity','+');group.append(minus,plus);
+    input.after(group);cleanups.push(()=>group.remove());
+    const sync=()=>{minus.disabled=plus.disabled=input.matches(':disabled')||input.readOnly||input.step==='any';};
+    for(const [b,method] of [[minus,'stepDown'],[plus,'stepUp']])on(b,'click',()=>{
+      if(input.matches(':disabled')||input.readOnly||input.step==='any')return;
+      const before=input.value;input[method]();if(before!==input.value)emit(input);sync();
+    });
+    const observer=new document.defaultView.MutationObserver(sync);observer.observe(input,{attributes:true,attributeFilter:['disabled','readonly','step']});cleanups.push(()=>observer.disconnect());sync();
+  });
+}
+
+export function createToastRegion(root) {
+  return controller(root,'toast',({document,on,cleanups})=>{
+    const region=node(document,'div',{class:'syn-toast-region','data-syn-toast-inline':''});
+    const status=node(document,'p',{role:'status',class:'syn-caption','aria-atomic':'true','data-syn-toast-announcer':''});
+    root.append(status,region);cleanups.push(()=>{status.remove();region.remove();});
+    const entries=new Set();let serial=0,dead=false;
+    const win=document.defaultView;
+    cleanups.push(()=>{dead=true;for(const entry of entries)win.clearTimeout(entry.timer);entries.clear();});
+    on(document,'visibilitychange',()=>{for(const entry of entries)entry.schedule();});
+    function notify(message,{tone='info',duration=0}={}){
+      if(dead)throw new Error('Toast region disposed');
+      if(typeof message!=='string'||!message.trim()||!['info','success','error'].includes(tone)||!Number.isFinite(duration)||duration<0)throw new TypeError('Invalid notification');
+      const item=node(document,'div',{class:'syn-toast','data-tone':tone});
+      const text=node(document,'p',{class:'syn-toast-description'},message);
+      const close=button(document,'Dismiss '+message,'Dismiss');
+      item.append(text,close);region.append(item);
+      status.textContent=message+' ('+(++serial)+')';
+      const entry={timer:0};entries.add(entry);const previous=document.activeElement;
+      let hover=false,focused=false;
+      function clear(){win.clearTimeout(entry.timer);}
+      function dismiss(){if(!entries.delete(entry))return;clear();const restore=item.contains(document.activeElement);item.remove();if(restore&&previous?.isConnected)previous.focus();}
+      function schedule(){clear();if(duration>=5000&&tone!=='error'&&!hover&&!focused&&!document.hidden&&entries.has(entry))entry.timer=win.setTimeout(dismiss,duration);}
+      close.addEventListener('click',dismiss);
+      item.addEventListener('pointerenter',()=>{hover=true;clear();});
+      item.addEventListener('pointerleave',()=>{hover=false;schedule();});
+      item.addEventListener('focusin',()=>{focused=true;clear();});
+      item.addEventListener('focusout',e=>{if(!item.contains(e.relatedTarget)){focused=false;schedule();}});
+      entry.schedule=schedule;schedule();return dismiss;
+    }
+    return{notify};
+  });
+}

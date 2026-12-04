@@ -20,7 +20,7 @@ FIELDS = {
     "source", "docs", "css", "source_markers", "test_file",
     "test_markers", "keyboard", "fallback",
 }
-KINDS = {"native", "headless"}
+KINDS = {"native", "headless", "optional"}
 EXAMPLE = "examples/headless-react/tests/interactions.spec.ts"
 NATIVE_TEST = "tests/interaction_recipe_browser.py"
 
@@ -80,9 +80,12 @@ def validate_catalog(catalog: dict) -> None:
         if kind == "native":
             if entry["test_file"] != NATIVE_TEST or source.suffix != ".html":
                 raise ValueError(f"{ident}: native recipe needs HTML + native browser regression")
+        elif kind == "optional":
+            if entry["test_file"] != "tests/application_controls_browser.cjs" or entry["source"] != "examples/application-controls.html":
+                raise ValueError(f"{ident}: optional recipe needs the allowlisted local DOM browser fixture")
         elif entry["test_file"] != EXAMPLE or source.suffix != ".tsx":
             raise ValueError(f"{ident}: headless recipe needs React source + real browser regression")
-        tests = _path(entry["test_file"], "tests/" if kind == "native" else "examples/")
+        tests = _path(entry["test_file"], "tests/" if kind in ("native", "optional") else "examples/")
         for path, markers in ((source, entry["source_markers"]), (tests, entry["test_markers"])):
             contents = path.read_text(encoding="utf-8")
             for marker in markers:

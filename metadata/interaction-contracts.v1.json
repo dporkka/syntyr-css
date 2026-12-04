@@ -58,7 +58,11 @@
         "aria-expanded",
         "aria-activedescendant",
         "aria-selected",
-        "aria-disabled"
+        "aria-disabled",
+        "aria-required",
+        "aria-invalid",
+        "aria-describedby",
+        "aria-labelledby"
       ],
       "intentions": [
         "filter",
@@ -67,7 +71,8 @@
       ],
       "accessibility": [
         "Provide a visible label and correct combobox/listbox relationships.",
-        "Host owns active option, keyboard navigation, IME and focus."
+        "Host owns active option, keyboard navigation, IME and focus.",
+        "For the optional fixed-select controller, preserve accessible naming, descriptions and required validation; uncommitted queries block normal form submission."
       ],
       "fallback": "Use a labeled native select for a short fixed list.",
       "reference": "docs/headless-interactions.md"
@@ -266,6 +271,43 @@
       "reference": "docs/native-patterns.md"
     },
     {
+      "id": "numeric-stepper",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "headless/interactions.css"
+      ],
+      "parts": [
+        {
+          "id": "input",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "button",
+          "element": "button",
+          "classes": [
+            "syn-button"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "disabled",
+        "readonly"
+      ],
+      "intentions": [
+        "increment",
+        "decrement"
+      ],
+      "accessibility": [
+        "Use native stepUp and stepDown; application validates bounds and values."
+      ],
+      "fallback": "Native number input.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
       "id": "one-time-code",
       "behavior_owner": "browser-and-host",
       "stylesheets": [
@@ -294,6 +336,42 @@
       ],
       "fallback": "Use a labeled text field; never convert codes to numbers.",
       "reference": "docs/native-patterns.md"
+    },
+    {
+      "id": "password-visibility",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "headless/interactions.css"
+      ],
+      "parts": [
+        {
+          "id": "input",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "toggle",
+          "element": "button",
+          "classes": [
+            "syn-button"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "disabled"
+      ],
+      "intentions": [
+        "reveal",
+        "mask"
+      ],
+      "accessibility": [
+        "Keep actual password field and restore masking on reset or disposal."
+      ],
+      "fallback": "Native password field.",
+      "reference": "docs/headless-interactions.md"
     },
     {
       "id": "segmented-control",
@@ -427,6 +505,45 @@
       "reference": "docs/native-patterns.md"
     },
     {
+      "id": "tabs",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "headless/interactions.css"
+      ],
+      "parts": [
+        {
+          "id": "navigation",
+          "element": "nav",
+          "classes": [
+            "syn-nav-tabs"
+          ]
+        },
+        {
+          "id": "tab",
+          "element": "a",
+          "classes": []
+        },
+        {
+          "id": "panel",
+          "element": "section",
+          "classes": []
+        }
+      ],
+      "state_hooks": [
+        "aria-selected",
+        "hidden"
+      ],
+      "intentions": [
+        "select"
+      ],
+      "accessibility": [
+        "Use labeled local panels and roving focus; arrows follow direction, Home and End select endpoints."
+      ],
+      "fallback": "Ordinary links to visible sections.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
       "id": "toast",
       "behavior_owner": "host",
       "stylesheets": [
@@ -468,6 +585,40 @@
       ],
       "fallback": "Use persistent inline alerts.",
       "reference": "docs/native-patterns.md"
+    },
+    {
+      "id": "tooltip",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "headless/interactions.css"
+      ],
+      "parts": [
+        {
+          "id": "trigger",
+          "element": "button",
+          "classes": [
+            "syn-button"
+          ]
+        },
+        {
+          "id": "description",
+          "element": "p",
+          "classes": []
+        }
+      ],
+      "state_hooks": [
+        "hidden"
+      ],
+      "intentions": [
+        "describe",
+        "dismiss"
+      ],
+      "accessibility": [
+        "Keep content noninteractive; associate description, support Escape and touch."
+      ],
+      "fallback": "Visible help text.",
+      "reference": "docs/headless-interactions.md"
     }
   ]
 }
