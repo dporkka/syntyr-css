@@ -42,6 +42,31 @@ Keep meaningful text visible outside decorative art. Avoid focusable children in
 
 For new designs, compose existing `syn-ascii`, geometric frames, theme tokens and semantic HTML before adding a modifier. This module adds only treatments not supplied by the existing alignment and panel utilities. Procedural animation, real text scrambling and media conversion are deferred to optional tooling.
 
+## Lightweight glyph sequences
+
+The [glyph gallery](../examples/ascii.html#glyph-animations) includes 18 Braille, 18 ASCII and 18 Unicode sequences (open a preview to play or close and reopen to replay): orbits, sweeps, waves, density and terminal activity. The reusable primitive displays literal DOM frames with a single stepped CSS transform. It introduces no runtime, external fonts, images, or pseudo-element text.
+
+```html
+<span class="syn-glyph-cycle" aria-hidden="true" tabindex="-1" data-syn-glyph-frames="4">
+  <span class="syn-glyph-cycle__strip">
+    <span class="syn-glyph-cycle__frame">|</span>
+    <span class="syn-glyph-cycle__frame">/</span>
+    <span class="syn-glyph-cycle__frame">-</span>
+    <span class="syn-glyph-cycle__frame">&#92;</span>
+  </span>
+</span>
+```
+
+Supply exactly four or eight frames, each with the same number of rows (1–4) and at most 12 printable characters per row, with a visible first frame. Multiline frames use literal line breaks; set `--syn-glyph-rows` to the common row count. Set `data-syn-glyph-frames` to the matching count; unsupported counts do not animate. The optional `--syn-glyph-duration` token is clamped to 2–5 seconds (four frames) or 4–5 seconds (eight frames). The animation changes at most twice per second, runs once and returns to the first frame. The first frame is also the static fallback for reduced motion, increased contrast, forced colors and print. Use plain ASCII when glyph coverage is uncertain; Braille patterns are visual decoration, not Braille-language content.
+
+Use only with `aria-hidden="true"` on the entire noninteractive glyph strip. Actual loading state, status text, progress and completion must be supplied by the application separately. Do not replay automatically, flash high-contrast colors, or use these sequences as the only status indicator. The optional ASCII bundle contains all styles; core remains unchanged.
+
+The [glyph animation editor](../examples/animation-editor.html#glyph-editor) searches all 54 presets by family, edits literal single-line or multiline frame text and duration, inspects individual frames, and exports standalone HTML/CSS, Syntyr markup, JSX or versioned composition JSON. Twelve status recipes pair a decorative glyph with real, visible status text; the application owns when to announce, update or remove the status. The editor requires JavaScript but exports do not. The CSS export is the existing optional ASCII stylesheet; no new consumer module is required.
+
+### Procedural glyph fields
+
+The editor generates waves, ripples, scanners, network traces, equalizers and starfields in Braille, ASCII or Unicode. Choose 4–12 columns, 2–4 rows, four or eight frames and a 32-bit integer seed. Braille generation samples an actual 2×4 dot lattice per cell. Separate multiline frames with a blank line in the editor; one-line presets remain compatible. Generated frames are decorative illustrations, not measured signals. All patterns export literal text, and no generator ships in consumer CSS.
+
 ## Optional build-time ASCII CLI
 
 From a checkout of this source candidate, with Node.js 22 or later, run the dependency-free CLI. It reuses the playground's deterministic renderer and export logic. It is a source-checkout tool, not part of the published npm CSS package or browser runtime.

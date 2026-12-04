@@ -1,0 +1,570 @@
+{
+  "schema_version": 1,
+  "status": "source-handoff-not-live-verified",
+  "root_font_px_assumption": 16,
+  "font_profiles": {
+    "modern-minimal": {
+      "heading": "Inter",
+      "body": "Inter",
+      "requires_font_installation": true
+    },
+    "precision": {
+      "heading": "Geist",
+      "body": "Geist",
+      "requires_font_installation": true
+    },
+    "modern-product": {
+      "heading": "Manrope",
+      "body": "Inter",
+      "requires_font_installation": true
+    },
+    "soft-modern": {
+      "heading": "Plus Jakarta Sans",
+      "body": "DM Sans",
+      "requires_font_installation": true
+    },
+    "friendly-saas": {
+      "heading": "Outfit",
+      "body": "DM Sans",
+      "requires_font_installation": true
+    },
+    "professional": {
+      "heading": "IBM Plex Sans",
+      "body": "Source Sans 3",
+      "requires_font_installation": true
+    },
+    "contemporary": {
+      "heading": "Bricolage Grotesque",
+      "body": "Inter",
+      "requires_font_installation": true
+    },
+    "clean-enterprise": {
+      "heading": "Public Sans",
+      "body": "Public Sans",
+      "requires_font_installation": true
+    },
+    "bold-modern": {
+      "heading": "Space Grotesk",
+      "body": "Inter",
+      "requires_font_installation": true
+    },
+    "creative-studio": {
+      "heading": "Syne",
+      "body": "Manrope",
+      "requires_font_installation": true
+    },
+    "architectural": {
+      "heading": "Montserrat",
+      "body": "Source Sans 3",
+      "requires_font_installation": true
+    },
+    "geometric": {
+      "heading": "Sora",
+      "body": "DM Sans",
+      "requires_font_installation": true
+    },
+    "approachable": {
+      "heading": "Poppins",
+      "body": "Open Sans",
+      "requires_font_installation": true
+    },
+    "product-launch": {
+      "heading": "Inter Tight",
+      "body": "Inter",
+      "requires_font_installation": true
+    },
+    "editorial": {
+      "heading": "Playfair Display",
+      "body": "Source Sans 3",
+      "requires_font_installation": true
+    },
+    "luxury-minimal": {
+      "heading": "Instrument Serif",
+      "body": "Inter",
+      "requires_font_installation": true
+    },
+    "refined": {
+      "heading": "Cormorant Garamond",
+      "body": "DM Sans",
+      "requires_font_installation": true
+    },
+    "contemporary-serif": {
+      "heading": "Fraunces",
+      "body": "Manrope",
+      "requires_font_installation": true
+    },
+    "publishing": {
+      "heading": "Newsreader",
+      "body": "Inter",
+      "requires_font_installation": true
+    },
+    "academic": {
+      "heading": "Source Serif 4",
+      "body": "Source Sans 3",
+      "requires_font_installation": true
+    },
+    "professional-editorial": {
+      "heading": "Libre Baskerville",
+      "body": "Lato",
+      "requires_font_installation": true
+    },
+    "wellness": {
+      "heading": "Lora",
+      "body": "Nunito Sans",
+      "requires_font_installation": true
+    },
+    "developer": {
+      "heading": "Geist",
+      "body": "Geist",
+      "requires_font_installation": true
+    },
+    "engineering": {
+      "heading": "IBM Plex Sans",
+      "body": "IBM Plex Sans",
+      "requires_font_installation": true
+    }
+  },
+  "scale_styles": {
+    "compact-dashboard": {
+      "Display": {
+        "font_role": "display",
+        "weight": 700,
+        "line_height_ratio": 1.08,
+        "css_size": "clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem)",
+        "desktop_px": 28.0,
+        "minimum_px": 20.0,
+        "requires_browser_validation": true
+      },
+      "Section": {
+        "font_role": "display",
+        "weight": 650,
+        "line_height_ratio": 1.16,
+        "css_size": "clamp(1.0625rem, 0.9732rem + 0.4464vi, 1.375rem)",
+        "desktop_px": 22.0,
+        "minimum_px": 17.0,
+        "requires_browser_validation": true
+      },
+      "Heading": {
+        "font_role": "display",
+        "weight": 600,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(1rem, 0.9643rem + 0.1786vi, 1.125rem)",
+        "desktop_px": 18.0,
+        "minimum_px": 16.0,
+        "requires_browser_validation": true
+      },
+      "Page title": {
+        "font_role": "body",
+        "weight": 650,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem)",
+        "desktop_px": 28.0,
+        "minimum_px": 20.0,
+        "requires_browser_validation": true
+      },
+      "Card heading": {
+        "font_role": "body",
+        "weight": 600,
+        "line_height_ratio": 1.35,
+        "css_size": "clamp(0.875rem, 0.8750rem + 0.0000vi, 0.875rem)",
+        "desktop_px": 14.0,
+        "minimum_px": 14.0,
+        "requires_browser_validation": true
+      },
+      "Body": {
+        "font_role": "body",
+        "weight": 400,
+        "line_height_ratio": 1.6,
+        "css_size": "0.875rem",
+        "desktop_px": 14.0,
+        "minimum_px": 14.0,
+        "requires_browser_validation": false
+      }
+    },
+    "standard-application": {
+      "Display": {
+        "font_role": "display",
+        "weight": 700,
+        "line_height_ratio": 1.08,
+        "css_size": "clamp(1.5rem, 1.2857rem + 1.0714vi, 2.25rem)",
+        "desktop_px": 36.0,
+        "minimum_px": 24.0,
+        "requires_browser_validation": true
+      },
+      "Section": {
+        "font_role": "display",
+        "weight": 650,
+        "line_height_ratio": 1.16,
+        "css_size": "clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem)",
+        "desktop_px": 28.0,
+        "minimum_px": 20.0,
+        "requires_browser_validation": true
+      },
+      "Heading": {
+        "font_role": "display",
+        "weight": 600,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(1.0625rem, 0.9732rem + 0.4464vi, 1.375rem)",
+        "desktop_px": 22.0,
+        "minimum_px": 17.0,
+        "requires_browser_validation": true
+      },
+      "Page title": {
+        "font_role": "body",
+        "weight": 650,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(1.5rem, 1.2857rem + 1.0714vi, 2.25rem)",
+        "desktop_px": 36.0,
+        "minimum_px": 24.0,
+        "requires_browser_validation": true
+      },
+      "Card heading": {
+        "font_role": "body",
+        "weight": 600,
+        "line_height_ratio": 1.35,
+        "css_size": "clamp(0.875rem, 0.8393rem + 0.1786vi, 1rem)",
+        "desktop_px": 16.0,
+        "minimum_px": 14.0,
+        "requires_browser_validation": true
+      },
+      "Body": {
+        "font_role": "body",
+        "weight": 400,
+        "line_height_ratio": 1.6,
+        "css_size": "1rem",
+        "desktop_px": 16.0,
+        "minimum_px": 16.0,
+        "requires_browser_validation": false
+      }
+    },
+    "marketing": {
+      "Display": {
+        "font_role": "display",
+        "weight": 700,
+        "line_height_ratio": 1.08,
+        "css_size": "clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem)",
+        "desktop_px": 64.0,
+        "minimum_px": 38.0,
+        "requires_browser_validation": true
+      },
+      "Section": {
+        "font_role": "display",
+        "weight": 650,
+        "line_height_ratio": 1.16,
+        "css_size": "clamp(1.875rem, 1.5536rem + 1.6071vi, 3rem)",
+        "desktop_px": 48.0,
+        "minimum_px": 30.0,
+        "requires_browser_validation": true
+      },
+      "Heading": {
+        "font_role": "display",
+        "weight": 600,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(1.375rem, 1.1964rem + 0.8929vi, 2rem)",
+        "desktop_px": 32.0,
+        "minimum_px": 22.0,
+        "requires_browser_validation": true
+      },
+      "Page title": {
+        "font_role": "body",
+        "weight": 650,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem)",
+        "desktop_px": 64.0,
+        "minimum_px": 38.0,
+        "requires_browser_validation": true
+      },
+      "Card heading": {
+        "font_role": "body",
+        "weight": 600,
+        "line_height_ratio": 1.35,
+        "css_size": "clamp(1rem, 0.8571rem + 0.7143vi, 1.5rem)",
+        "desktop_px": 24.0,
+        "minimum_px": 16.0,
+        "requires_browser_validation": true
+      },
+      "Body": {
+        "font_role": "body",
+        "weight": 400,
+        "line_height_ratio": 1.6,
+        "css_size": "1.125rem",
+        "desktop_px": 18.0,
+        "minimum_px": 18.0,
+        "requires_browser_validation": false
+      }
+    },
+    "editorial": {
+      "Display": {
+        "font_role": "display",
+        "weight": 700,
+        "line_height_ratio": 1.08,
+        "css_size": "clamp(2.125rem, 1.7321rem + 1.9643vi, 3.5rem)",
+        "desktop_px": 56.0,
+        "minimum_px": 34.0,
+        "requires_browser_validation": true
+      },
+      "Section": {
+        "font_role": "display",
+        "weight": 650,
+        "line_height_ratio": 1.16,
+        "css_size": "clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem)",
+        "desktop_px": 40.0,
+        "minimum_px": 26.0,
+        "requires_browser_validation": true
+      },
+      "Heading": {
+        "font_role": "display",
+        "weight": 600,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem)",
+        "desktop_px": 28.0,
+        "minimum_px": 20.0,
+        "requires_browser_validation": true
+      },
+      "Page title": {
+        "font_role": "body",
+        "weight": 650,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(2.125rem, 1.7321rem + 1.9643vi, 3.5rem)",
+        "desktop_px": 56.0,
+        "minimum_px": 34.0,
+        "requires_browser_validation": true
+      },
+      "Card heading": {
+        "font_role": "body",
+        "weight": 600,
+        "line_height_ratio": 1.35,
+        "css_size": "clamp(0.875rem, 0.7500rem + 0.6250vi, 1.3125rem)",
+        "desktop_px": 21.0,
+        "minimum_px": 14.0,
+        "requires_browser_validation": true
+      },
+      "Body": {
+        "font_role": "body",
+        "weight": 400,
+        "line_height_ratio": 1.6,
+        "css_size": "1.125rem",
+        "desktop_px": 18.0,
+        "minimum_px": 18.0,
+        "requires_browser_validation": false
+      }
+    },
+    "expressive-display": {
+      "Display": {
+        "font_role": "display",
+        "weight": 700,
+        "line_height_ratio": 1.08,
+        "css_size": "clamp(3.375rem, 2.6250rem + 3.7500vi, 6rem)",
+        "desktop_px": 96.0,
+        "minimum_px": 54.0,
+        "requires_browser_validation": true
+      },
+      "Section": {
+        "font_role": "display",
+        "weight": 650,
+        "line_height_ratio": 1.16,
+        "css_size": "clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem)",
+        "desktop_px": 64.0,
+        "minimum_px": 38.0,
+        "requires_browser_validation": true
+      },
+      "Heading": {
+        "font_role": "display",
+        "weight": 600,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem)",
+        "desktop_px": 40.0,
+        "minimum_px": 26.0,
+        "requires_browser_validation": true
+      },
+      "Page title": {
+        "font_role": "body",
+        "weight": 650,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(3.375rem, 2.6250rem + 3.7500vi, 6rem)",
+        "desktop_px": 96.0,
+        "minimum_px": 54.0,
+        "requires_browser_validation": true
+      },
+      "Card heading": {
+        "font_role": "body",
+        "weight": 600,
+        "line_height_ratio": 1.35,
+        "css_size": "clamp(1.1875rem, 0.9911rem + 0.9821vi, 1.875rem)",
+        "desktop_px": 30.0,
+        "minimum_px": 19.0,
+        "requires_browser_validation": true
+      },
+      "Body": {
+        "font_role": "body",
+        "weight": 400,
+        "line_height_ratio": 1.6,
+        "css_size": "1.125rem",
+        "desktop_px": 18.0,
+        "minimum_px": 18.0,
+        "requires_browser_validation": false
+      }
+    },
+    "documentation": {
+      "Display": {
+        "font_role": "display",
+        "weight": 700,
+        "line_height_ratio": 1.08,
+        "css_size": "clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem)",
+        "desktop_px": 40.0,
+        "minimum_px": 26.0,
+        "requires_browser_validation": true
+      },
+      "Section": {
+        "font_role": "display",
+        "weight": 650,
+        "line_height_ratio": 1.16,
+        "css_size": "clamp(1.3125rem, 1.1518rem + 0.8036vi, 1.875rem)",
+        "desktop_px": 30.0,
+        "minimum_px": 21.0,
+        "requires_browser_validation": true
+      },
+      "Heading": {
+        "font_role": "display",
+        "weight": 600,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(1.125rem, 1.0179rem + 0.5357vi, 1.5rem)",
+        "desktop_px": 24.0,
+        "minimum_px": 18.0,
+        "requires_browser_validation": true
+      },
+      "Page title": {
+        "font_role": "body",
+        "weight": 650,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem)",
+        "desktop_px": 40.0,
+        "minimum_px": 26.0,
+        "requires_browser_validation": true
+      },
+      "Card heading": {
+        "font_role": "body",
+        "weight": 600,
+        "line_height_ratio": 1.35,
+        "css_size": "clamp(0.875rem, 0.8036rem + 0.3571vi, 1.125rem)",
+        "desktop_px": 18.0,
+        "minimum_px": 14.0,
+        "requires_browser_validation": true
+      },
+      "Body": {
+        "font_role": "body",
+        "weight": 400,
+        "line_height_ratio": 1.6,
+        "css_size": "1rem",
+        "desktop_px": 16.0,
+        "minimum_px": 16.0,
+        "requires_browser_validation": false
+      }
+    },
+    "reading-optimized": {
+      "Display": {
+        "font_role": "display",
+        "weight": 700,
+        "line_height_ratio": 1.08,
+        "css_size": "clamp(1.6875rem, 1.4196rem + 1.3393vi, 2.625rem)",
+        "desktop_px": 42.0,
+        "minimum_px": 27.0,
+        "requires_browser_validation": true
+      },
+      "Section": {
+        "font_role": "display",
+        "weight": 650,
+        "line_height_ratio": 1.16,
+        "css_size": "clamp(1.375rem, 1.1964rem + 0.8929vi, 2rem)",
+        "desktop_px": 32.0,
+        "minimum_px": 22.0,
+        "requires_browser_validation": true
+      },
+      "Heading": {
+        "font_role": "display",
+        "weight": 600,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(1.125rem, 1.0179rem + 0.5357vi, 1.5rem)",
+        "desktop_px": 24.0,
+        "minimum_px": 18.0,
+        "requires_browser_validation": true
+      },
+      "Page title": {
+        "font_role": "body",
+        "weight": 650,
+        "line_height_ratio": 1.2,
+        "css_size": "clamp(1.6875rem, 1.4196rem + 1.3393vi, 2.625rem)",
+        "desktop_px": 42.0,
+        "minimum_px": 27.0,
+        "requires_browser_validation": true
+      },
+      "Card heading": {
+        "font_role": "body",
+        "weight": 600,
+        "line_height_ratio": 1.35,
+        "css_size": "clamp(0.875rem, 0.8036rem + 0.3571vi, 1.125rem)",
+        "desktop_px": 18.0,
+        "minimum_px": 14.0,
+        "requires_browser_validation": true
+      },
+      "Body": {
+        "font_role": "body",
+        "weight": 400,
+        "line_height_ratio": 1.75,
+        "css_size": "1.25rem",
+        "desktop_px": 20.0,
+        "minimum_px": 20.0,
+        "requires_browser_validation": false
+      }
+    }
+  },
+  "heading_treatments": {
+    "minimal-bold": "font-weight: 700; letter-spacing: -.035em;",
+    "balanced": "text-wrap: balance; font-weight: 650;",
+    "centered": "text-align: center; margin-inline: auto; text-wrap: balance;",
+    "enterprise": "font-family: var(--syn-font-ui); font-weight: 650; letter-spacing: -.02em;",
+    "technical": "font-family: var(--syn-mono); letter-spacing: -.04em;",
+    "accent": "color: var(--syn-text-link);",
+    "vertical-accent": "border-inline-start: .2em solid currentColor; padding-inline-start: .45em;",
+    "numbered": "font-variant-numeric: tabular-nums; letter-spacing: -.045em;",
+    "editorial-serif": "font-family: Georgia, serif; font-weight: 500; line-height: 1.18;",
+    "ultralight": "font-weight: 300; letter-spacing: -.035em;",
+    "heavy": "font-weight: 900; letter-spacing: -.04em;",
+    "condensed": "font-family: 'Arial Narrow', 'Roboto Condensed', sans-serif; font-weight: 700;",
+    "wide": "letter-spacing: .065em; font-weight: 600;",
+    "uppercase": "text-transform: uppercase; letter-spacing: .06em;",
+    "underline": "text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .07em;",
+    "section-rule": "border-block-end: 1px solid currentColor; padding-block-end: .45em;",
+    "top-rule": "border-block-start: 1px solid currentColor; padding-block-start: .45em;",
+    "double-rule": "border-block: 3px double currentColor; padding-block: .35em;",
+    "compact": "font-size: var(--syn-type-heading); line-height: 1.2;",
+    "large-display": "font-size: var(--syn-type-display); line-height: 1.06;",
+    "italic": "font-style: italic; font-weight: 500;",
+    "small-caps": "font-variant-caps: small-caps; letter-spacing: .04em;",
+    "flush-end": "text-align: end;",
+    "monospace": "font-family: var(--syn-mono); font-weight: 500;",
+    "relaxed": "line-height: 1.4; letter-spacing: 0;",
+    "tight": "line-height: 1.05; letter-spacing: -.055em;",
+    "short-measure": "max-inline-size: 14ch; text-wrap: balance;",
+    "long-measure": "max-inline-size: 34ch; text-wrap: pretty;",
+    "accent-rule": "border-block-end: .12em solid var(--syn-text-link); padding-block-end: .3em;",
+    "quiet": "font-weight: 500; letter-spacing: -.015em;"
+  },
+  "subheading_treatments": {
+    "standard": "font-weight: 400;",
+    "lead": "font-size: calc(var(--syn-type-body) * 1.125); line-height: 1.55;",
+    "compact": "font-size: var(--syn-type-sm); line-height: 1.4;",
+    "centered": "text-align: center; margin-inline: auto;",
+    "eyebrow": "font-size: var(--syn-type-xs); text-transform: uppercase; letter-spacing: .12em; font-weight: 700;",
+    "accent": "color: var(--syn-text-link);",
+    "strong": "font-weight: 650;",
+    "editorial": "font-family: Georgia, serif; line-height: 1.7;",
+    "italic": "font-style: italic;",
+    "technical": "font-family: var(--syn-mono);",
+    "rule": "border-block-start: 1px solid currentColor; padding-block-start: .6em;",
+    "vertical-accent": "border-inline-start: 2px solid currentColor; padding-inline-start: .75em;",
+    "short-measure": "max-inline-size: 40ch; text-wrap: balance;",
+    "long-measure": "max-inline-size: 72ch; text-wrap: pretty;",
+    "spaced": "letter-spacing: .04em; line-height: 1.75;"
+  }
+}

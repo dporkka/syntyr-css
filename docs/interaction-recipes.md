@@ -25,6 +25,7 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 | [React Aria searchable combobox](#react-aria-searchable-combobox) | Need filtered selection, keyboard option navigation and accessible active focus. | React Aria ComboBox; host owns async fetching and persistence | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [React Aria sortable inventory grid](#react-aria-sortable-inventory-grid) | Need real keyboard grid interactions and client-side sortable columns. | React Aria Table for focus and ARIA; application sorts data | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [Radix noncritical notification](#radix-noncritical-notification) | Show transient noncritical feedback with a tested dismissal lifecycle. | Radix Toast; host owns notification semantics and timing | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
+| [Native application controls](#native-application-controls) | Settings, code entry, multiple selection and scheduling without scripted widgets. | Browser owns native input state; host owns persistence, validation and verification. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py) |
 
 ## Integration contracts
 
@@ -107,6 +108,16 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 - **Keyboard:** Focus, dismiss and nonblocking access provided by the toast primitive.
 - **Fallback:** Keep critical or irreversible messages inline or in a real dialog; do not auto-dismiss them.
 - **Regression source:** [examples/headless-react/tests/interactions.spec.ts](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts).
+
+
+### Native application controls
+
+- **Type:** native — **behavior:** Browser owns native input state; host owns persistence, validation and verification..
+- **Source:** [examples/native-elements.html](../examples/native-elements.html); [guide](native-patterns.md).
+- **CSS:** `dist/syntyr.core.css + dist/syntyr.semantic.css + dist/syntyr.native-recipes.css`.
+- **Keyboard:** Native Tab, Space, radio arrow navigation, typing and selection..
+- **Fallback:** Use plain labeled inputs, radio groups and select elements.
+- **Regression source:** [tests/interaction_recipe_browser.py](https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py).
 
 ## Run the regressions
 
