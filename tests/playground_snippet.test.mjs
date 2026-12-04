@@ -148,3 +148,26 @@ test("reactive recipes preserve native controls and namespace every signal", () 
   assert.match(api.reactiveMarkup("views", "alpha"), /type="radio"/);
   assert.throws(() => api.reactiveMarkup("unregistered", "alpha"));
 });
+
+test("button/card studio emits only bounded numeric token overrides", () => {
+  const values = {buttonRadius: 18, buttonPadding: 24, buttonBorder: 3, panelBorder: 2};
+  assert.equal(api.buttonCardTokens(values), "--syn-button-radius: 18px; --syn-button-padding-inline: 24px; --syn-button-border-width: 3px; --syn-panel-border-width: 2px;");
+  assert.equal(api.buttonCardTokens({buttonRadius: 999, buttonPadding: -100, buttonBorder: 0, panelBorder: 999}), "--syn-button-radius: 40px; --syn-button-padding-inline: 8px; --syn-button-border-width: 1px; --syn-panel-border-width: 4px;");
+  for (const invalid of ["1; color:red", NaN, Infinity, null]) assert.throws(() => api.buttonCardTokens({...values, buttonRadius: invalid}));
+});
+
+test("motion and bento canonical examples export with exact modules and native markup", () => {
+  vm.runInNewContext(readFileSync(new URL("../docs/playground-catalog.js", import.meta.url), "utf8"), context);
+  for (const [id, module] of [["catalog-button-motion-title","syntyr.motion.css"],["catalog-image-bento-title","syntyr.recipes.css"]]) {
+    const entry = context.window.SYNTYR_PLAYGROUND_CATALOG.find(x => x.id === id);
+    assert.ok(entry);
+    const config = {theme:"studio",module:entry.module,markup:entry.html};
+    for (const format of ["html","datastar"]) {
+      const result = api.configuredDocument({...config,format});
+      assert.ok(result.includes(entry.html));
+      assert.ok(result.includes('href="./'+module+'"'));
+      assert.equal(result.includes('datastar-v1.0.5.js'),format==="datastar");
+      assert.doesNotMatch(result, /datastar-pro|https:\/\//);
+    }
+  }
+});

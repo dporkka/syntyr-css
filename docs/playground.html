@@ -116,7 +116,30 @@
               <input id="playground-panel-padding" class="syn-input" type="range" min="8" max="48" step="2" value="24">
             </label>
           </div>
-          <p class="syn-muted" id="playground-help">Edit HTML with CodeMirror 6 syntax highlighting, indentation and undo; a native textarea remains available if the editor cannot load. The preview blocks scripts and form submission. Copy configured HTML includes the selected theme, panel tokens and self-hosted stylesheet links for the selected example. Added classes from other modules need their own links.</p>
+          <details class="playground-reference" id="playground-button-card-studio">
+            <summary class="syn-heading">Button &amp; card studio</summary>
+            <p class="syn-caption">Tune reusable root-scoped geometry. Local component overrides take precedence. Disabled by default; no catalog markup is rewritten.</p>
+            <label class="syn-check"><input type="checkbox" id="studio-enable"> Apply button and card token overrides</label>
+            <fieldset class="syn-fieldset" id="studio-geometry" disabled>
+              <legend>Geometry</legend>
+              <div class="playground-token-controls">
+                <label class="syn-label" for="studio-button-radius">Button radius <output id="studio-button-radius-value" for="studio-button-radius">8px</output>
+                  <input id="studio-button-radius" class="syn-input" type="range" min="0" max="40" value="8">
+                </label>
+                <label class="syn-label" for="studio-button-padding">Button horizontal padding <output id="studio-button-padding-value" for="studio-button-padding">16px</output>
+                  <input id="studio-button-padding" class="syn-input" type="range" min="8" max="32" value="16">
+                </label>
+                <label class="syn-label" for="studio-button-border">Button border <output id="studio-button-border-value" for="studio-button-border">1px</output>
+                  <input id="studio-button-border" class="syn-input" type="range" min="1" max="4" value="1">
+                </label>
+                <label class="syn-label" for="studio-panel-border">Card border <output id="studio-panel-border-value" for="studio-panel-border">1px</output>
+                  <input id="studio-panel-border" class="syn-input" type="range" min="0" max="4" value="1">
+                </label>
+              </div>
+            </fieldset>
+            <p class="syn-caption">Preview and HTML/Datastar export use the same values. Choose a button or card example from the catalog selector above.</p>
+          </details>
+          <p class="syn-muted" id="playground-help">Edit HTML with CodeMirror 6 syntax highlighting, indentation and undo; a native textarea remains available if the editor cannot load. The preview blocks scripts and form submission. Copy configured HTML includes the selected theme, panel tokens, enabled button/card overrides and self-hosted stylesheet links for the selected example. Added classes from other modules need their own links.</p>
           <label class="syn-label" for="playground-format">EXPORT FORMAT
             <select class="syn-select" id="playground-format" aria-describedby="playground-format-help"></select>
           </label>

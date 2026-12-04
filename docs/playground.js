@@ -50,6 +50,14 @@
   const viewport = byId("playground-viewport");
   const radius = byId("playground-panel-radius");
   const padding = byId("playground-panel-padding");
+  const studioEnabled = byId("studio-enable");
+  const studioGeometry = byId("studio-geometry");
+  const studioControls = {
+    buttonRadius: byId("studio-button-radius"),
+    buttonPadding: byId("studio-button-padding"),
+    buttonBorder: byId("studio-button-border"),
+    panelBorder: byId("studio-panel-border")
+  };
   const search = byId("playground-search");
   const status = byId("playground-status");
   const renderButton = byId("playground-render");
@@ -221,7 +229,14 @@
     const inset = numericValue(padding, 8, 48);
     byId("playground-panel-radius-value").textContent = `${corner}px`;
     byId("playground-panel-padding-value").textContent = `${inset}px`;
-    return `--syn-panel-radius: ${corner}px; --syn-panel-padding: ${inset}px;`;
+    const base = `--syn-panel-radius: ${corner}px; --syn-panel-padding: ${inset}px;`;
+    if (!studioEnabled?.checked) return base;
+    const values = Object.fromEntries(Object.entries(studioControls).map(([key, control]) => {
+      const value = numericValue(control, Number(control.min), Number(control.max));
+      byId(control.id + "-value").textContent = value + "px";
+      return [key, value];
+    }));
+    return base + " " + snippet.buttonCardTokens(values);
   }
 
   function themedMarkup() {
@@ -399,6 +414,13 @@ ${snippet.previewStylesheets(selectedModule())}
   theme.addEventListener("change", scheduleRender);
   markup.addEventListener("input", scheduleRender);
   for (const control of [radius, padding]) control.addEventListener("input", scheduleRender);
+  if (studioEnabled && studioGeometry && Object.values(studioControls).every(Boolean)) {
+    studioEnabled.addEventListener("change", () => {
+      studioGeometry.disabled = !studioEnabled.checked;
+      scheduleRender();
+    });
+    for (const control of Object.values(studioControls)) control.addEventListener("input", scheduleRender);
+  }
   viewport.addEventListener("change", updateViewport);
   compare.addEventListener("change", render);
   search.addEventListener("input", populateCatalog);

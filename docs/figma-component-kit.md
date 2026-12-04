@@ -143,3 +143,9 @@ automatic CSS patcher. Structural drift may include equivalent representations
 (e.g. px versus rem or omitted optional color fields). No CSS or input file is
 modified; review changes manually and run browser accessibility checks before
 adopting them.
+
+### Optional motion and image-bento candidate review
+
+The editable pilot now includes [motion treatment variants](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=14-29), an [image card](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=14-41) and a [review frame](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=14-55). Five static button treatments use existing Studio color and radius variables; the featured card uses the original MIT gallery architecture artwork, an opaque caption and an existing outline button instance. Existing components and input instance 5:45 remain intact.
+
+These are editable source-candidate references, not a Figma library publication or a prototype of actual CSS animations. Gradient border is represented by an outline; browser motion, native busy state and responsive bento spanning are qualified in code. The optional motion and recipes stylesheets remain separate from core CSS.

@@ -164,11 +164,14 @@ projection does not duplicate component sources.
 
 ### Public asset discovery
 
-`search_assets(kind, query, release, offset)` accepts `animation`, `icon`, or
+`search_assets(kind, query, release, offset)` accepts `component`, `animation`, `icon`, or
 `template` (block templates, not arbitrary full sites). It projects the same
 public website catalog and first-party icon manifest. Explicitly select
 `0.3.0-alpha.5`; results are paginated source references, not raw SVG or paid
-assets. No third-party or premium source is searched.
+assets. No third-party or premium source is searched. For a component result,
+pass its exact `catalog-…` ID to `get_component(name, release)` with the
+explicit source candidate release. The response contains the canonical HTML,
+classes and required stylesheets (not an arbitrary path or executable action).
 
 ### Optional authenticated Streamable HTTP (private self-hosting pilot)
 
