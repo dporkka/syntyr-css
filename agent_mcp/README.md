@@ -142,3 +142,51 @@ Recipe `stylesheets` identifiers are accepted by `validate_markup`. The
 original `css` paths remain source references. Discovery never runs the tests,
 executes interactions, or certifies accessibility. The published alpha.4 release
 does not expose candidate recipes.
+
+### Discover copy-owned public registry items
+
+Use `search_registry(query, release, offset)` with explicit candidate
+`0.3.0-alpha.5`. Results expose schema version 1, MIT license, item IDs,
+formats, host requirements, dependency IDs, repository-relative registry paths
+and file digests. Follow `next_offset` until null; the result is metadata,
+not a remote download or evidence of publication.
+
+Use `resolve_registry(name, release, host)` to retrieve a dependency-first
+closure. The default host is HTML; explicitly select `react` for TSX, and
+install compatible React and TypeScript in the host yourself. No files are
+written. Use the existing registry generator and shadcn consumer workflow
+for actual source files. Candidate registry items are not available through
+the immutable alpha.4 contract. Pro and Studio repositories, paid
+entitlements, third-party brands and untrusted URLs are outside this adapter.
+
+The canonical shadcn generator remains the only registry inventory; this
+projection does not duplicate component sources.
+
+### Public asset discovery
+
+`search_assets(kind, query, release, offset)` accepts `animation`, `icon`, or
+`template` (block templates, not arbitrary full sites). It projects the same
+public website catalog and first-party icon manifest. Explicitly select
+`0.3.0-alpha.5`; results are paginated source references, not raw SVG or paid
+assets. No third-party or premium source is searched.
+
+### Optional authenticated Streamable HTTP (private self-hosting pilot)
+
+Use the same read-only tools over the official SDK Streamable HTTP transport.
+Set `SYNTYR_MCP_HTTP_TOKEN` in your environment from a trusted local secret
+manager (at least 32 random bytes, base64url without padding). Do not put a
+credential into the repository, a command-line argument, or a shared client
+configuration. Start from the checkout:
+
+```sh
+uv run --no-project --with 'mcp>=2,<3' python -m agent_mcp.http --port 8765
+```
+
+Connect to `http://127.0.0.1:8765/mcp` with an Authorization Bearer header.
+The listener is IPv4 loopback-only, stateless, limited to 64 KiB request bodies
+and 16 concurrent connections, rejects unexpected Host and Origin headers,
+and does not trust forwarded headers. An authorized encrypted tunnel may
+provide remote access to the same loopback authority; do not expose this
+pilot directly to the internet. This shared-secret gate is not per-customer
+OAuth, license entitlement verification, or an approved ChatGPT remote app.
+No external endpoint is provisioned. Stdio remains the default.
