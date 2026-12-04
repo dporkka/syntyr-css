@@ -222,6 +222,10 @@
           "description": "Secondary caption text for supporting context."
         },
         {
+          "name": "syn-card-heading",
+          "description": "Compact application card heading independent of marketing display typography."
+        },
+        {
           "name": "syn-cell--nowrap",
           "description": "Nowrap appearance variant of the cell component; see components/data.css for styles."
         },
@@ -1254,6 +1258,10 @@
           "description": "Page link presentation in the components/patterns.css module; use semantic HTML and consult its component example."
         },
         {
+          "name": "syn-page-title",
+          "description": "Application page title with responsive UI typography; use a semantic heading."
+        },
+        {
           "name": "syn-pagination",
           "description": "Pagination link and control presentation; host performs page changes."
         },
@@ -1694,6 +1702,206 @@
           "description": "Aligned row of controls and actions; keyboard interactions are host-owned."
         },
         {
+          "name": "syn-type-body",
+          "description": "Type body presentation in the components/typography.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-type-caption",
+          "description": "Type caption presentation in the components/typography.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-type-heading",
+          "description": "Type heading presentation in the components/typography.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-type-heading--accent",
+          "description": "Accent appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--accent-rule",
+          "description": "Accent rule appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--balanced",
+          "description": "Balanced appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--centered",
+          "description": "Centered appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--compact",
+          "description": "Compact appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--condensed",
+          "description": "Condensed appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--double-rule",
+          "description": "Double rule appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--editorial-serif",
+          "description": "Editorial serif appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--enterprise",
+          "description": "Enterprise appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--flush-end",
+          "description": "Flush end appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--heavy",
+          "description": "Heavy appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--italic",
+          "description": "Italic appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--large-display",
+          "description": "Large display appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--long-measure",
+          "description": "Long measure appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--minimal-bold",
+          "description": "Minimal bold appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--monospace",
+          "description": "Monospace appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--numbered",
+          "description": "Numbered appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--quiet",
+          "description": "Quiet appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--relaxed",
+          "description": "Relaxed appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--section-rule",
+          "description": "Section rule appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--short-measure",
+          "description": "Short measure appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--small-caps",
+          "description": "Small caps appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--technical",
+          "description": "Technical appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--tight",
+          "description": "Tight appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--top-rule",
+          "description": "Top rule appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--ultralight",
+          "description": "Ultralight appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--underline",
+          "description": "Underline appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--uppercase",
+          "description": "Uppercase appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--vertical-accent",
+          "description": "Vertical accent appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-heading--wide",
+          "description": "Wide appearance variant of the type heading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-link",
+          "description": "Type link presentation in the components/typography.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-type-subheading",
+          "description": "Type subheading presentation in the components/typography.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-type-subheading--accent",
+          "description": "Accent appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--centered",
+          "description": "Centered appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--compact",
+          "description": "Compact appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--editorial",
+          "description": "Editorial appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--eyebrow",
+          "description": "Eyebrow appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--italic",
+          "description": "Italic appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--lead",
+          "description": "Lead appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--long-measure",
+          "description": "Long measure appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--rule",
+          "description": "Rule appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--short-measure",
+          "description": "Short measure appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--spaced",
+          "description": "Spaced appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--standard",
+          "description": "Standard appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--strong",
+          "description": "Strong appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--technical",
+          "description": "Technical appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
+          "name": "syn-type-subheading--vertical-accent",
+          "description": "Vertical accent appearance variant of the type subheading component; see components/typography.css for styles."
+        },
+        {
           "name": "syn-u-between",
           "description": "Optional between utility; load utilities.css when used."
         },
@@ -1770,8 +1978,20 @@
           "description": "Optional stack utility; load utilities.css when used."
         },
         {
+          "name": "syn-u-text-balance",
+          "description": "Native balanced heading wraps when supported."
+        },
+        {
           "name": "syn-u-text-center",
           "description": "Optional text center utility; load utilities.css when used."
+        },
+        {
+          "name": "syn-u-text-pretty",
+          "description": "Native improved paragraph wrapping when supported."
+        },
+        {
+          "name": "syn-u-text-safe",
+          "description": "Prevent unbroken text from overflowing narrow containers."
         },
         {
           "name": "syn-u-w-full",
@@ -1848,10 +2068,22 @@
       "description": "Syntyr theme selector (on syn-root or a nested region).",
       "values": [
         {
+          "name": "amethyst"
+        },
+        {
           "name": "auto"
         },
         {
+          "name": "carbon"
+        },
+        {
           "name": "corporate"
+        },
+        {
+          "name": "dim"
+        },
+        {
+          "name": "graphite"
         },
         {
           "name": "grid"
@@ -1860,10 +2092,22 @@
           "name": "industrial"
         },
         {
+          "name": "midnight"
+        },
+        {
           "name": "minimal"
         },
         {
           "name": "noir"
+        },
+        {
+          "name": "obsidian"
+        },
+        {
+          "name": "paper"
+        },
+        {
+          "name": "sage"
         },
         {
           "name": "studio"
@@ -1889,6 +2133,15 @@
       ]
     },
     {
+      "name": "data-syn-typography",
+      "description": "Optional proportional application UI typography; preserves display and code fonts.",
+      "values": [
+        {
+          "name": "application"
+        }
+      ]
+    },
+    {
       "name": "data-syn-density",
       "description": "Opt-in presentation density.",
       "values": [
@@ -1900,6 +2153,15 @@
         },
         {
           "name": "spacious"
+        }
+      ]
+    },
+    {
+      "name": "data-syn-auto-dark",
+      "description": "Opt-in neutral dark system palette on an auto-themed root or region.",
+      "values": [
+        {
+          "name": "neutral"
         }
       ]
     },
