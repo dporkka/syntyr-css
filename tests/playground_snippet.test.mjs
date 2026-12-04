@@ -95,3 +95,56 @@ test("accepts every nonaggregate shipped Syntyr stylesheet", () => {
   assert.throws(() => api.requiredStylesheets("syntyr.all.css"));
   assert.throws(() => api.requiredStylesheets("syntyr.css"));
 });
+
+test("format registry preserves native HTML by default and opts into self-hosted Datastar Core", () => {
+  const config = {theme: "studio", module: "syntyr.core.css", markup: "<p>Hello</p>"};
+  assert.deepEqual(Array.from(api.formats, x => x.id), ["html", "datastar"]);
+  assert.doesNotMatch(api.configuredSnippet(config), /<script/);
+  const exported = api.configuredSnippet({...config, format: "datastar"});
+  assert.match(exported, /src="\.\/datastar-v1\.0\.5\.js"/);
+  assert.match(exported, /<p>Hello<\/p>/);
+  assert.doesNotMatch(exported, /https:\/\/|datastar-pro/);
+  assert.throws(() => api.configuredSnippet({...config, format: "unknown"}));
+});
+
+test("download produces a complete HTML document with dependencies in head", () => {
+  const doc = api.configuredDocument({theme: "studio", module: "syntyr.core.css",
+    markup: "<p>Hello</p>", format: "datastar"});
+  assert.match(doc, /^<!doctype html>/);
+  assert.match(doc, /<head>[\s\S]*datastar-v1\.0\.5\.js[\s\S]*<\/head>/);
+  assert.match(doc, /<body>[\s\S]*<p>Hello<\/p>[\s\S]*<\/body>/);
+});
+
+test("curated reactive filters use validated, distinct local signal namespaces", () => {
+  const one = api.datastarFilter("first");
+  const two = api.datastarFilter("second");
+  assert.match(one, /data-bind:_syn_first_query/);
+  assert.match(one, /\$_syn_first_query/);
+  assert.doesNotMatch(two, /_syn_first_query/);
+  assert.match(two, /for="syn-second-query"/);
+  assert.match(two, /id="syn-second-query"/);
+  assert.throws(() => api.datastarFilter('bad" onclick="x'));
+});
+
+test("shared format head is deterministic and rejects unknown formats", () => {
+  assert.equal(api.formatHead("html"), "");
+  assert.match(api.formatHead("datastar"), /datastar-v1\.0\.5\.js/);
+  assert.throws(() => api.formatHead("external"));
+});
+
+test("reactive recipes preserve native controls and namespace every signal", () => {
+  assert.deepEqual(Array.from(api.reactiveRecipes, entry => entry.id),
+    ["filter", "disclosure", "toggle", "views"]);
+  for (const entry of api.reactiveRecipes) {
+    const first = api.reactiveMarkup(entry.id, "alpha");
+    const second = api.reactiveMarkup(entry.id, "beta");
+    assert.match(first, /_syn_alpha_/);
+    assert.doesNotMatch(second, /_syn_alpha_/);
+    assert.equal(first, api.reactiveMarkup(entry.id, "alpha"));
+    assert.throws(() => api.reactiveMarkup(entry.id, "bad!"));
+  }
+  assert.match(api.reactiveMarkup("disclosure", "alpha"), /<details/);
+  assert.match(api.reactiveMarkup("toggle", "alpha"), /type="checkbox"/);
+  assert.match(api.reactiveMarkup("views", "alpha"), /type="radio"/);
+  assert.throws(() => api.reactiveMarkup("unregistered", "alpha"));
+});
