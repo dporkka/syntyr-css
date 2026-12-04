@@ -22,6 +22,7 @@ INVENTORIES = {
     "examples/rust-axum/Cargo.lock": "crates.io",
     "examples/server-components-templ/go.sum": "Go",
     "requirements-docs.txt": "PyPI",
+    "examples/ssr-fixtures/django/requirements.txt": "PyPI",
     "examples/ssr-fixtures/laravel/composer.lock": "Packagist",
 }
 PIN = re.compile(r"([A-Za-z0-9_.-]+)==([A-Za-z0-9_.+!-]+)")

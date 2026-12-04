@@ -17,6 +17,7 @@ class NonNpmAuditTest(unittest.TestCase):
         self.assertEqual({key[0] for key in packages}, {"crates.io", "Go", "PyPI", "Packagist"})
         self.assertIn(("PyPI", "markdown-it-py", "3.0.0"), packages)
         self.assertIn(("PyPI", "mdurl", "0.1.2"), packages)
+        self.assertIn(("PyPI", "Django", "5.2.20"), packages)
         self.assertIn(("Packagist", "laravel/framework", "13.45.0"), packages)
         self.assertIn(("Packagist", "livewire/livewire", "4.4.11"), packages)
         self.assertIn(("Packagist", "phpunit/phpunit", "12.5.47"), packages)

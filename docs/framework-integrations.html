@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Integrate Syntyr CSS with server-rendered HTML, HTMX, LiveView, Livewire, and frontend frameworks without requiring client-side JavaScript.">
-  <meta name="syntyr-source-sha256" content="c077e3ae748c8c9f10eeea782ebaf28617ebf6ba3fa3e1e2bbe6bc219523ccd7">
+  <meta name="syntyr-source-sha256" content="f216724ea9f6933abccee499a93ee5912e5338e245a86a32b00d77a2d26b023f">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr CSS integration guide: server-rendered HTML and frontend stacks — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/framework-integrations">
@@ -612,7 +612,14 @@ covers four native tests (16 assertions), tokenless HTTP update rejection
 status rendering. The fixture has its own Composer lock and adds no core
 runtime. This is version-specific evidence, not independent review or a full
 production or accessibility certification.</p>
-<p>Phoenix, Rails and Django native runtime qualification remains outstanding.
+<p>The optional <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/django">Django native acceptance fixture</a>
+uses pinned Django 5.2.20 and exact canonical templates and CSS. Five native
+tests verify filtered rendering, escaped hostile input, bounded queries,
+disabled controls and GET-only/CSRF boundaries. Actual Chromium and Firefox
+browser checks verify no-JavaScript search, reset, escaped input, table
+and status semantics, and successful CSS loading. This is focused,
+version-specific evidence, not independent or full accessibility review.</p>
+<p>Phoenix and Rails native runtime qualification remains outstanding.
 Static source and registry tests, simulated CSS states, and native framework
 tests are distinct evidence. Run actual host-specific compilation, rendering,
 hostile-input, lifecycle, authorization, CSRF and accessibility tests before

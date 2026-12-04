@@ -556,7 +556,15 @@ status rendering. The fixture has its own Composer lock and adds no core
 runtime. This is version-specific evidence, not independent review or a full
 production or accessibility certification.
 
-Phoenix, Rails and Django native runtime qualification remains outstanding.
+The optional [Django native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/django)
+uses pinned Django 5.2.20 and exact canonical templates and CSS. Five native
+tests verify filtered rendering, escaped hostile input, bounded queries,
+disabled controls and GET-only/CSRF boundaries. Actual Chromium and Firefox
+browser checks verify no-JavaScript search, reset, escaped input, table
+and status semantics, and successful CSS loading. This is focused,
+version-specific evidence, not independent or full accessibility review.
+
+Phoenix and Rails native runtime qualification remains outstanding.
 Static source and registry tests, simulated CSS states, and native framework
 tests are distinct evidence. Run actual host-specific compilation, rendering,
 hostile-input, lifecycle, authorization, CSRF and accessibility tests before
