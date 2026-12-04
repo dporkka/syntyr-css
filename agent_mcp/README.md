@@ -166,6 +166,14 @@ for actual source files. Candidate registry items are not available through
 the immutable alpha.4 contract. Pro and Studio repositories, paid
 entitlements, third-party brands and untrusted URLs are outside this adapter.
 
+Native SSR source recipes require an explicit matching host:
+`livewire`, `liveview`, `blade`, `hotwire`, `templ`,
+`go-html-template`, or `django`. Discovery returns the template format,
+lifecycle and `source-recipe` qualification, not an assertion of compiled
+framework compatibility. The local copy planner accepts the same host
+through `--host`; no runtime is installed, and actual app integration is
+manual. See the framework integration guide for the complete contract.
+
 The canonical shadcn generator remains the only registry inventory; this
 projection does not duplicate component sources.
 

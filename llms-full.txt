@@ -4004,6 +4004,65 @@ not production data access or authorization. Keep your app's normal CSRF and
 validation on mutations. The checked-in Syntyr alpha.5 code is not the
 published alpha.4 release; vendor a CSS file from one pinned revision.
 
+## Native SSR registry source recipes (unreleased alpha.5)
+
+Select a native source recipe in the [component catalog](catalog.html#catalog-ssr-title),
+or plan a local copy with the existing registry CLI. These are **MIT, copy-owned
+source candidates**, not arbitrary HTML-to-template conversions or framework
+packages. The public registry and MCP discovery expose the same framework,
+template format, lifecycle and source qualification metadata.
+
+| Registry item | Explicit host | Integration |
+| --- | --- | --- |
+| `livewire-form` | `livewire` | Blade form, button and field; host Livewire actions |
+| `liveview-form` | `liveview` | HEEx form and function components; host LiveView events |
+| `laravel-blade-search` | `blade` | Blade project-search route and anonymous components |
+| `rails-hotwire-search` | `hotwire` | ERB view, controller, button partial; optional Turbo |
+| `go-templ-search` | `templ` | Escaped native campaign-search template |
+| `go-html-template-components` | `go-html-template` | Field, notice, button, table and pagination partials |
+| `django-search` | `django` | GET-only project search, view and reusable button |
+
+For example, from this checkout:
+
+```sh
+python3 scripts/registry_install.py livewire-form --host livewire --project /path/to/your/app
+```
+
+The default is a dry run. Add `--apply` only after reviewing the plan. The
+installer copies into the inert `syntyr/server/<host>/` holding directory,
+not directly into routes, autoloaded components or application templates. It
+checks canonical source, digests, version, explicit host, and safe destinations.
+The CSS dependencies are copied under `syntyr/css/`. Review the MIT license
+and integrate into your app manually.
+
+- **Blade / Livewire:** copy the anonymous button and field components to the
+  host's component directory. Supply stable unique IDs, escaped values and
+  server validation messages. Only developer-authored Livewire binding attributes
+  belong in component calls; never construct event expressions from untrusted text.
+  The host supplies the form's `name` property and `save()` action.
+- **LiveView:** copy and import the `Syntyr.ServerComponents` module in the
+  existing Phoenix host. The host owns `validate` and `save` events and
+  provides values and errors; keep the theme root stable through patches.
+- **Rails:** integrate the controller, GET route and ERB partial in the host.
+  The optional Turbo client is host-owned.
+- **Django:** place the templates in the host's `templates/syntyr/` directory,
+  include the example URL patterns once, and serve matching CSS through Django's
+  staticfiles. The example only reads synthetic data. No production authentication
+  or write endpoint is supplied.
+- **Go:** use the native template recipes, or the separate deterministic full
+  Go source bundles described in this guide.
+
+MCP `search_registry(query, release, offset)` and
+`resolve_registry(name, release, host)` require explicit source candidate
+`0.3.0-alpha.5`. The resolver rejects a native recipe when the host does not
+match. No host installation or runtime execution occurs through MCP.
+
+These new reusable native sources are **not yet independently qualified in
+actual Laravel, Phoenix, Rails or Django runtimes**. Static source and registry
+tests, simulated CSS states, and predecessor framework tests are distinct
+evidence. Run actual host-specific compilation, rendering, hostile-input,
+lifecycle, authorization, CSRF and accessibility tests before production use.
+
 ## Phoenix LiveView (HEEx)
 
 [Copyable HEEx form](https://github.com/dporkka/syntyr-css/blob/main/examples/server-rendered/liveview.heex)

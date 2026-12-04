@@ -1,5 +1,6 @@
 """Public copy-owned SSR exports: host, license, lifecycle and installer parity."""
 import hashlib
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import tempfile
@@ -22,6 +23,26 @@ TARGETS = {
 
 
 class SSRRegistryTests(unittest.TestCase):
+    def test_catalog_selector_covers_exact_registry_recipe_ids(self):
+        class Parser(HTMLParser):
+            active = False
+            choices = set()
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == "select" and attrs.get("id") == "catalog-ssr-recipe":
+                    self.active = True
+                elif tag == "option" and self.active:
+                    self.choices.add(attrs["value"])
+
+            def handle_endtag(self, tag):
+                if tag == "select":
+                    self.active = False
+
+        parser = Parser()
+        parser.feed((ROOT / "docs/catalog.html").read_text())
+        self.assertEqual(parser.choices, set(TARGETS))
+
     def test_source_recipes_have_explicit_host_and_lifecycle_contracts(self):
         generated = generate()
         for name, (host, fmt, lifecycle, bridge) in TARGETS.items():
