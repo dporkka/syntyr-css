@@ -278,6 +278,67 @@ async function run(engine, name, url) {
       console.log(name+": three-level menu and dynamic multiple invokers passed");
     } finally {await multi.close();}
 
+    const scale=await browser.newPage();
+    try {
+      await scale.goto(url+"/examples/dropdowns.html");
+      const counts=await scale.evaluate(async()=>{
+        const {enhanceMenu}=await import("/integrations/dropdown/menu.mjs");
+        const host=document.createElement("section"),count=100;
+        host.innerHTML=Array.from({length:count},(_,i)=>'<button id="scale-invoker-'+i+'" popovertarget="scale-menu-'+i+'">Open</button><div id="scale-menu-'+i+'" popover data-syn-menu><button data-syn-menu-item>Action</button></div>').join("");
+        document.querySelector("main").append(host);
+        const original=document.querySelectorAll.bind(document);
+        let scans=0;
+        document.querySelectorAll=function(selector){if(selector==="[popovertarget]")scans++;return original(selector);};
+        const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
+        const panels=[...host.querySelectorAll("[data-syn-menu]")],disposers=panels.map(enhanceMenu);
+        const mount=scans;
+        scans=0;
+        const unrelated=document.createElement("section");
+        unrelated.innerHTML="<span>Unrelated</span>".repeat(1000);
+        host.append(unrelated);
+        await tick();
+        const unrelatedScans=scans;
+        scans=0;
+        const dynamic=document.createElement("button");dynamic.setAttribute("popovertarget","scale-menu-99");dynamic.textContent="New invoker";host.append(dynamic);
+        await tick();
+        const relevantScans=scans;
+        if(dynamic.getAttribute("aria-controls")!=="scale-menu-99")throw Error("dynamic invoker not enhanced");
+        dynamic.setAttribute("popovertarget","scale-menu-0");
+        await tick();
+        if(dynamic.getAttribute("aria-controls")!=="scale-menu-0")throw Error("retarget not enhanced");
+        disposers.reverse().forEach(f=>f());
+        if(dynamic.hasAttribute("aria-controls"))throw Error("original attributes not restored");
+        scans=0;
+        host.append(document.createElement("span"));
+        await tick();
+        const disposedScans=scans;
+        const shadowHost=document.createElement("div");
+        host.append(shadowHost);
+        const shadow=shadowHost.attachShadow({mode:"open"});
+        shadow.innerHTML='<button id="shadow-invoker" popovertarget="scale-menu-0">Shadow open</button><div id="scale-menu-0" popover data-syn-menu><button data-syn-menu-item>Shadow action</button></div>';
+        const panel=shadow.querySelector("[data-syn-menu]");
+        const disposeShadow=enhanceMenu(panel);
+        if(shadow.querySelector("#shadow-invoker").getAttribute("aria-controls")!=="scale-menu-0")throw Error("shadow root invoker missing");
+        if(host.querySelector("#scale-invoker-0").hasAttribute("aria-controls"))throw Error("shadow root leaked into document");
+        const late=document.createElement("button");late.setAttribute("popovertarget","scale-menu-0");late.textContent="Late shadow opener";shadow.append(late);
+        late.click();
+        await tick();
+        if(!panel.matches(":popover-open")||late.getAttribute("aria-expanded")!=="true")throw Error("same-tick shadow invoker failed");
+        panel.hidePopover();
+        await tick();
+        disposeShadow();
+        if(late.hasAttribute("aria-controls"))throw Error("shadow disposal did not restore attributes");
+        document.querySelectorAll=original;
+        host.remove();
+        return {mount,unrelatedScans,relevantScans,disposedScans};
+      });
+      console.log(name+": 100 mounted menus, 1000 unrelated nodes "+JSON.stringify(counts));
+      assert.ok(counts.mount<=2,"mount scans bounded per root");
+      assert.equal(counts.unrelatedScans,0,"unrelated changes do not rescan root");
+      assert.ok(counts.relevantScans<=1,"relevant mutation scans root once");
+      assert.equal(counts.disposedScans,0,"last disposal disconnects root observation");
+    } finally {await scale.close();}
+
     const nativeNested=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:800}});
     try{
       await nativeNested.goto(url+"/examples/dropdowns.html");

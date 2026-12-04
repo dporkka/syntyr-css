@@ -4,6 +4,66 @@ const ITEM = '[data-syn-menu-item]';
 const mounted = new WeakMap();
 const openingSources = new WeakMap();
 const invokerOwners = new WeakMap();
+const roots = new WeakMap();
+const INVOKER = '[popovertarget]';
+
+// Share one invoker index, observer and capture listener per document/shadow
+// root. Item ownership remains local to each explicitly mounted menu.
+function subscribeRoot(root, menu, sync, click) {
+  let state = roots.get(root);
+  if (!state) {
+    const subscribers = new Map();
+    const buildIndex = () => {
+      const index = new Map();
+      for (const el of root.querySelectorAll(INVOKER)) {
+        const id = el.getAttribute('popovertarget');
+        if (!id || el.getAttribute('popovertargetaction') === 'hide') continue;
+        if (!index.has(id)) index.set(id, new Set());
+        index.get(id).add(el);
+      }
+      return index;
+    };
+    const containsInvoker = node => node.nodeType === 1 &&
+      (node.matches(INVOKER) || node.querySelector(INVOKER));
+    const relevant = records => records.some(record => record.type === 'attributes' ?
+      record.attributeName !== 'id' || subscribers.has(record.target) :
+      [...record.addedNodes, ...record.removedNodes].some(containsInvoker));
+    state = {subscribers, index: buildIndex()};
+    const refresh = records => {
+      if (!relevant(records)) return;
+      state.index = buildIndex();
+      for (const entry of subscribers.values()) entry.sync(state.index);
+    };
+    const observer = new menu.ownerDocument.defaultView.MutationObserver(refresh);
+    state.flush = () => refresh(observer.takeRecords());
+    const onClick = event => {
+      // A native invoker may have been inserted or retargeted in this tick.
+      state.flush();
+      const el = event.target.closest?.(INVOKER);
+      const owner = el && invokerOwners.get(el);
+      if (owner) subscribers.get(owner.menu)?.click(event);
+    };
+    state.destroy = () => {
+      observer.disconnect();
+      root.removeEventListener('click', onClick, true);
+      roots.delete(root);
+    };
+    observer.observe(root, {childList:true, subtree:true, attributes:true,
+      attributeFilter:['id','popovertarget','popovertargetaction']});
+    root.addEventListener('click', onClick, true);
+    roots.set(root, state);
+  }
+  state.flush();
+  state.subscribers.set(menu, {sync, click});
+  sync(state.index);
+  return {
+    sync() { state.flush(); sync(state.index); },
+    dispose() {
+      state.subscribers.delete(menu);
+      if (!state.subscribers.size) state.destroy();
+    }
+  };
+}
 
 export function enhanceMenu(menu) {
   if (!menu || !menu.matches?.('[popover][data-syn-menu]')) {
@@ -37,10 +97,8 @@ export function enhanceMenu(menu) {
       else el.setAttribute(name, value);
     }
   }
-  function syncInvokers() {
-    const current = new Set(menu.id ? [...root.querySelectorAll('[popovertarget]')].filter(el =>
-      el.getAttribute('popovertarget') === menu.id &&
-      el.getAttribute('popovertargetaction') !== 'hide') : []);
+  function syncInvokers(index) {
+    const current = index.get(menu.id) ?? new Set();
     for (const [el, attrs] of invokers) {
       if (!current.has(el)) {
         restoreInvoker(el, attrs);
@@ -55,9 +113,11 @@ export function enhanceMenu(menu) {
         invokers.set(el, original);
         invokerOwners.set(el, {menu, attributes: original});
       }
-      el.setAttribute('aria-haspopup', 'menu');
-      el.setAttribute('aria-controls', menu.id);
-      el.setAttribute('aria-expanded', String(menu.matches(':popover-open')));
+      const attributes = {'aria-haspopup':'menu', 'aria-controls':menu.id,
+        'aria-expanded':String(menu.matches(':popover-open'))};
+      for (const [name,value] of Object.entries(attributes)) {
+        if (el.getAttribute(name) !== value) el.setAttribute(name,value);
+      }
     }
   }
   const usable = el => el && invokerOwners.get(el)?.menu === menu && invokers.has(el) && el.isConnected &&
@@ -77,16 +137,12 @@ export function enhanceMenu(menu) {
   }
   function onBeforeToggle(event) {
     if (event.newState !== 'open') return;
-    syncInvokers();
+    rootSubscription.sync();
     const source = event.source ?? openingSources.get(menu);
     opener = usable(source) ? source : usable(active()) ? active() : null;
     openingSources.delete(menu);
   }
-  syncInvokers();
-  const invokerObserver = new document.defaultView.MutationObserver(syncInvokers);
-  invokerObserver.observe(root, {childList:true,subtree:true,attributes:true,
-    attributeFilter:['id','popovertarget','popovertargetaction']});
-  root.addEventListener('click', onInvokerClick, true);
+  const rootSubscription = subscribeRoot(root, menu, syncInvokers, onInvokerClick);
   menu.addEventListener('beforetoggle', onBeforeToggle);
   const ownedItems = () => [...menu.querySelectorAll(ITEM)].filter(el =>
     el.closest('[popover][data-syn-menu]') === menu);
@@ -138,7 +194,7 @@ export function enhanceMenu(menu) {
     attributeFilter: ['data-syn-menu-item'] });
 
   function onToggle(event) {
-    syncInvokers();
+    rootSubscription.sync();
     if (event.newState === 'open') {
       typed = '';
       enabled()[0]?.focus();
@@ -236,9 +292,8 @@ export function enhanceMenu(menu) {
     if (disposed) return;
     disposed = true;
     observer.disconnect();
-    invokerObserver.disconnect();
+    rootSubscription.dispose();
     openingSources.delete(menu);
-    root.removeEventListener('click', onInvokerClick, true);
     menu.removeEventListener('beforetoggle', onBeforeToggle);
     mounted.delete(menu);
     menu.removeEventListener('toggle', onToggle);
