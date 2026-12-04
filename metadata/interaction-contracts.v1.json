@@ -78,6 +78,51 @@
       "reference": "docs/headless-interactions.md"
     },
     {
+      "id": "command-palette",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "syntyr.recipes.css"
+      ],
+      "parts": [
+        {
+          "id": "dialog",
+          "element": "dialog",
+          "classes": [
+            "syn-command-panel"
+          ]
+        },
+        {
+          "id": "query",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "result",
+          "element": "a",
+          "classes": [
+            "syn-command-row"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "open",
+        "hidden"
+      ],
+      "intentions": [
+        "filter",
+        "navigate",
+        "dismiss"
+      ],
+      "accessibility": [
+        "Use a labeled native dialog, real links, live result count, keyboard focus and Escape restoration."
+      ],
+      "fallback": "Ordinary navigation links remain visible.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
       "id": "date-range",
       "behavior_owner": "browser-and-host",
       "stylesheets": [
@@ -232,7 +277,8 @@
       ],
       "accessibility": [
         "Native popover contains ordinary links or buttons with Tab navigation.",
-        "ARIA menu roles require explicit menu keyboard and focus behavior."
+        "ARIA menu roles require explicit menu keyboard and focus behavior.",
+        "The optional menu.mjs adapter supports explicitly mounted DOM-nested auto popovers with logical forward/backward keys and child Escape focus restoration; provide ordinary navigation fallback."
       ],
       "fallback": "Keep essential actions accessible as ordinary links or forms.",
       "reference": "docs/dropdowns.md"
@@ -541,6 +587,51 @@
         "Use labeled local panels and roving focus; arrows follow direction, Home and End select endpoints."
       ],
       "fallback": "Ordinary links to visible sections.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
+      "id": "tag-input",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css"
+      ],
+      "parts": [
+        {
+          "id": "field",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "tags",
+          "element": "div",
+          "classes": [
+            "syn-inline"
+          ]
+        },
+        {
+          "id": "remove",
+          "element": "button",
+          "classes": [
+            "syn-button"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "disabled",
+        "readonly",
+        "required"
+      ],
+      "intentions": [
+        "enter",
+        "remove",
+        "validate"
+      ],
+      "accessibility": [
+        "Use a labeled named text field with visible comma separator instructions; preserve native form validation and focus."
+      ],
+      "fallback": "Native comma-separated text input, with server-side validation.",
       "reference": "docs/headless-interactions.md"
     },
     {

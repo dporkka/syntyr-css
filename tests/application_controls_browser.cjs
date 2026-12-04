@@ -27,6 +27,40 @@ const server=http.createServer((req,res)=>{
       const page=await context.newPage();
       const errors=[]; page.on('pageerror',e=>errors.push(e.message));
       await page.goto(fixture);
+      // Free-form tags preserve the native named text control and block duplicates.
+      await page.evaluate(async()=>{
+        const {enhanceTagInput}=await import('/integrations/headless/controls.mjs');
+        const form=document.createElement('form');form.id='tag-form';
+        form.innerHTML='<label for="free-tags">Tags</label><input id="free-tags" name="tags" required value="alpha" class="syn-input"><button type="submit">Save tags</button><button type="reset">Reset tags</button>';
+        document.querySelector('main').append(form);
+        form.addEventListener('submit',e=>{e.preventDefault();form.dataset.submitted=JSON.stringify([...new FormData(form)]);});
+        window.tagController=enhanceTagInput(form.querySelector('input'),{maxTags:3,maxTagLength:12});
+      });
+      const tagsInput=page.getByRole('textbox',{name:'Tags',exact:true});
+      await tagsInput.fill('alpha, beta');
+      await page.getByRole('button',{name:'Remove alpha',exact:true}).click();
+      assert.equal(await tagsInput.inputValue(),'beta');
+      await tagsInput.fill('beta, beta');
+      await page.getByRole('button',{name:'Save tags'}).click();
+      assert.equal(await page.locator('#tag-form').getAttribute('data-submitted'),null);
+      assert.equal(await tagsInput.evaluate(el=>el.validity.customError),true);
+      for(const invalid of ['   ','beta,,gamma','one,two,three,four','1234567890123']){
+        await tagsInput.fill(invalid);
+        assert.equal(await tagsInput.evaluate(el=>el.checkValidity()),false,invalid);
+      }
+      await tagsInput.fill('<img src=x>, beta');
+      assert.equal(await page.locator('#tag-form img').count(),0);
+      await page.getByRole('button',{name:'Remove <img src=x>',exact:true}).click();
+      assert.equal(await tagsInput.inputValue(),'beta');
+      await tagsInput.fill('beta, gamma');
+      await page.getByRole('button',{name:'Save tags'}).click();
+      assert.equal(await page.locator('#tag-form').getAttribute('data-submitted'),'[["tags","beta, gamma"]]');
+      await page.getByRole('button',{name:'Reset tags'}).click();
+      await page.getByRole('button',{name:'Remove alpha',exact:true}).waitFor();
+      await page.evaluate(()=>window.tagController.destroy());
+      assert.ok(await tagsInput.isVisible());
+      assert.equal(await page.getByRole('button',{name:'Remove alpha',exact:true}).count(),0);
+      await page.evaluate(()=>document.querySelector('#tag-form').remove());
       // Required native select: accessible name, description, invalid focus, and real form serialization.
       await page.evaluate(async()=>{
         const {enhanceCombobox}=await import('/integrations/headless/controls.mjs');
@@ -121,6 +155,8 @@ const server=http.createServer((req,res)=>{
       const fallback=await native.newPage(); await fallback.goto(fixture);
       assert.ok(await fallback.locator('#city').isVisible());
       assert.ok(await fallback.locator('#categories').isVisible());
+      assert.equal(await fallback.locator('#project-tags').inputValue(),'design, review');
+      assert.equal(await fallback.locator('#project-tags').getAttribute('name'),'tags');
       assert.ok(await fallback.locator('#overview-panel').isVisible());
       assert.ok(await fallback.locator('#details-panel').isVisible());
       assert.equal(await fallback.locator('#password').getAttribute('type'),'password');
