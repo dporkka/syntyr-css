@@ -369,6 +369,13 @@ PUBLIC_DOCS = (
 def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool = True) -> dict[str, bytes]:
     site_url = validate_site_url(site_url)
     if __package__:
+        from .site_navigation import render_homepage
+    else:
+        from site_navigation import render_homepage
+    homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+    if homepage != render_homepage(homepage):
+        raise ValueError("Stale homepage navigation: run scripts/site_navigation.py")
+    if __package__:
         from .build_interaction_catalog import load_catalog, render_catalog
     else:
         from build_interaction_catalog import load_catalog, render_catalog
