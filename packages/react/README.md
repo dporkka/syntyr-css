@@ -11,3 +11,7 @@ Consume via a local file dependency after building; import
 Exports: SyntyrRoot, Button, Card, Badge, Input, Select, Textarea.
 These wrappers are optional. Interactive widgets stay in the application,
 native HTML, or independently maintained behavior libraries.
+
+Copy-owned distribution: the public source-candidate registry item
+`react-primitives` embeds this exact `src/index.tsx` and the MIT license.
+The framework guide documents the direct download and CSS dependency.
