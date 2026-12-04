@@ -1,0 +1,112 @@
+"""Generate original, standalone Community SVG trust assets and gallery."""
+import argparse
+import html
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+GLYPHS = {
+    "card": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M6 15h5"/>',
+    "wallet": '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h18M15 13h6v4h-6z"/>',
+    "bank": '<path d="M3 9 12 3l9 6M4 10h16M6 12v6m6-6v6m6-6v6M3 21h18"/>',
+    "lock": '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+    "shield": '<path d="M12 3 20 6v6c0 4-3 7-8 9-5-2-8-5-8-9V6zM8 12l3 3 5-6"/>',
+    "file": '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
+    "return": '<path d="M8 5 3 10l5 5M3 10h11a5 5 0 0 1 0 10h-3"/>',
+    "star": '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.6l6.2-.9z"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+    "truck": '<path d="M3 5h12v12H3zM15 10h4l3 4v3h-7"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>',
+    "support": '<path d="M4 13v-2a8 8 0 0 1 16 0v5c0 3-2 5-6 5h-2"/><rect x="3" y="11" width="4" height="7" rx="2"/><rect x="17" y="11" width="4" height="7" rx="2"/>',
+    "check": '<circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/>',
+}
+# Labels are descriptive templates, not attestations or provider artwork.
+ASSETS = (
+    ("credit-card", "Credit cards accepted", "Payment methods", "card", "Only where credit cards are accepted."),
+    ("debit-card", "Debit cards accepted", "Payment methods", "card", "Only where debit cards are accepted."),
+    ("digital-wallet", "Digital wallets accepted", "Payment methods", "wallet", "Only where supported wallets are accepted."),
+    ("bank-transfer", "Bank transfer accepted", "Payment methods", "bank", "Only where bank transfers are supported."),
+    ("instant-payment", "Instant payments", "Payment methods", "clock", "Only where the payment method supports instant payment."),
+    ("secure-checkout", "Secure checkout", "Security and privacy", "lock", "Only when checkout security controls support this statement."),
+    ("encrypted-connection", "Encrypted connection", "Security and privacy", "lock", "Only for connections protected by encryption."),
+    ("two-factor", "Two-factor authentication", "Security and privacy", "shield", "Only where two-factor authentication is available."),
+    ("privacy-policy", "Privacy policy", "Security and privacy", "file", "Link to your actual privacy policy."),
+    ("security-policy", "Security policy", "Security and privacy", "shield", "Link to your actual security policy."),
+    ("compliance-information", "Compliance information", "Security and privacy", "file", "Link to scoped, current compliance evidence; not a certification."),
+    ("accessibility-statement", "Accessibility statement", "Security and privacy", "file", "Link to your actual accessibility statement."),
+    ("refund-policy", "Refund policy", "Refunds and guarantees", "return", "Link to your current refund policy."),
+    ("money-back", "Money-back guarantee", "Refunds and guarantees", "return", "Only where your terms provide a money-back guarantee."),
+    ("30-day-refund", "30-day refund", "Refunds and guarantees", "clock", "Only where the published refund period is 30 days."),
+    ("satisfaction", "Satisfaction guarantee", "Refunds and guarantees", "star", "Only where your published guarantee supports this claim."),
+    ("easy-returns", "Easy returns", "Refunds and guarantees", "return", "Only where the actual returns process supports this claim."),
+    ("cancel-anytime", "Cancel anytime", "Refunds and guarantees", "check", "Only where cancellation terms permit cancellation at any time."),
+    ("free-trial", "Free trial", "Refunds and guarantees", "clock", "Disclose trial duration, eligibility and any automatic renewal."),
+    ("free-shipping", "Free shipping", "Service and delivery", "truck", "Disclose applicable thresholds, territories and exclusions."),
+    ("tracked-delivery", "Tracked delivery", "Service and delivery", "truck", "Only when tracking is provided."),
+    ("customer-support", "Customer support", "Service and delivery", "support", "Only where customer support is offered."),
+    ("24-hour-support", "24/7 support", "Service and delivery", "support", "Only when support is available around the clock every day."),
+    ("warranty", "Warranty information", "Service and delivery", "file", "Link to actual warranty terms and exclusions."),
+)
+BRANDS = (
+    ("Visa", "https://merchantsignage.visa.com/brandguidelines"),
+    ("Mastercard", "https://www.mastercard.com/brandcenter/us/en/download-artwork.html"),
+    ("Stripe: official Powered by Stripe badge and brand assets", "https://stripe.com/newsroom/information"),
+    ("Apple Pay", "https://developer.apple.com/apple-pay/marketing/"),
+    ("Google Pay", "https://developers.google.com/pay/api/web/guides/brand-guidelines"),
+    ("Stripe: accepted card marks and provider links", "https://support.stripe.com/questions/where-to-find-logos-for-accepted-credit-card-types"),
+    ("PCI SSC: official seal policy", "https://www.pcisecuritystandards.org/faqs/1325/"),
+)
+
+def svg(label, glyph, badge):
+    title = html.escape(label)
+    body = GLYPHS[glyph]
+    if not badge:
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="{title}"><title>{title}</title><g fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{body}</g></svg>\n'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 48" width="264" height="48" role="img" aria-label="{title}"><title>{title}</title><rect x="0.5" y="0.5" width="263" height="47" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><g transform="translate(12 12)" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{body}</g><text x="46" y="29" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#0f172a">{title}</text></svg>\n'
+
+def outputs():
+    result = {}
+    manifest = []
+    sections = {}
+    for ident, label, category, glyph, condition in ASSETS:
+        entry = dict(id=ident, label=label, category=category, condition=condition, icon=ident+'-icon.svg', badge=ident+'-badge.svg')
+        manifest.append(entry)
+        cards = []
+        for kind in ("badge", "icon"):
+            name = entry[kind]
+            content = svg(label, glyph, kind == "badge")
+            result["assets/trust/" + name] = content
+            href = "../assets/trust/" + name
+            width, height = (264, 48) if kind == "badge" else (24, 24)
+            embed = f'<img src="/assets/trust/{name}" alt="{html.escape(label)}" width="{width}" height="{height}">'
+            # No external dependency; editable snippets remain selectable without JS.
+            cards.append(f'<div class="asset-variant"><img src="{href}" alt="{html.escape(label)} ({kind})" width="{width}" height="{height}"><a href="{href}" download>Download {kind} SVG</a><details><summary>Embed {kind}</summary><label>HTML image (self-host file)<textarea readonly rows="3">{html.escape(embed)}</textarea></label><button type="button" hidden>Copy HTML</button><label>Inline SVG<textarea readonly rows="4">{html.escape(content.strip())}</textarea></label><button type="button" hidden>Copy SVG</button></details></div>')
+        sections.setdefault(category, []).append(f'<article class="asset-card"><h3>{html.escape(label)}</h3><p>{html.escape(condition)}</p>{"".join(cards)}</article>')
+    result["assets/trust/manifest.json"] = json.dumps({"version": 1, "license": "MIT", "assets": manifest}, indent=2, ensure_ascii=False) + "\n"
+    groups = "".join(f'<section><h2>{html.escape(category)}</h2><div class="asset-grid">{"".join(cards)}</div></section>' for category, cards in sections.items())
+    links = "".join(f'<li><a href="{url}">{html.escape(name)}</a></li>' for name, url in BRANDS)
+    result["docs/trust-assets.html"] = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Original embeddable SVG payment, privacy, refund and service badges and icons."><title>Trust badges and payment icons — Syntyr</title><link rel="canonical" href="https://syntyr-css.pages.dev/docs/trust-assets"><link rel="stylesheet" href="../dist/syntyr.core.css"><link rel="stylesheet" href="trust-assets.css"><script src="trust-assets.js" defer></script></head>
+<body class="syn-root syn-page" data-syn-theme="studio"><main class="asset-shell"><nav aria-label="Breadcrumb"><a href="../index.html">Syntyr</a> / <a href="design-resources.html">Design resources</a></nav><h1>Trust badges &amp; payment icons</h1><p>24 original MIT-licensed Community templates. Download SVG images or copy inline SVG and HTML. No Syntyr runtime is required to embed them.</p><p>These are templates, not evidence of security, certification or a guarantee. No official certification seal or provider artwork is included. Use only when the stated condition is true. Link claims to actual policies or evidence.</p><p><a href="../assets/trust/manifest.json">Machine-readable asset manifest</a> · <a href="../LICENSE">MIT license</a></p><label id="asset-search-label" hidden>Search assets <input id="asset-search" type="search" placeholder="Refund, card, privacy…"></label><p id="asset-status" role="status"></p>{groups}<section><h2>Official payment marks and compliance guidance</h2><p>Obtain authorized marks directly from providers. Do not recolor, redraw or redistribute third-party marks under Syntyr's MIT license. PCI SSC does not issue a generic merchant compliance seal.</p><ul>{links}</ul></section></main></body></html>
+"""
+    return result
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    stale = []
+    for name, content in outputs().items():
+        path = ROOT / name
+        if args.check:
+            if not path.is_file() or path.read_text() != content:
+                stale.append(name)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
+    if stale:
+        print("Stale trust assets:", *stale)
+        return 1
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

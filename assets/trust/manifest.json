@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "license": "MIT",
+  "assets": [
+    {
+      "id": "credit-card",
+      "label": "Credit cards accepted",
+      "category": "Payment methods",
+      "condition": "Only where credit cards are accepted.",
+      "icon": "credit-card-icon.svg",
+      "badge": "credit-card-badge.svg"
+    },
+    {
+      "id": "debit-card",
+      "label": "Debit cards accepted",
+      "category": "Payment methods",
+      "condition": "Only where debit cards are accepted.",
+      "icon": "debit-card-icon.svg",
+      "badge": "debit-card-badge.svg"
+    },
+    {
+      "id": "digital-wallet",
+      "label": "Digital wallets accepted",
+      "category": "Payment methods",
+      "condition": "Only where supported wallets are accepted.",
+      "icon": "digital-wallet-icon.svg",
+      "badge": "digital-wallet-badge.svg"
+    },
+    {
+      "id": "bank-transfer",
+      "label": "Bank transfer accepted",
+      "category": "Payment methods",
+      "condition": "Only where bank transfers are supported.",
+      "icon": "bank-transfer-icon.svg",
+      "badge": "bank-transfer-badge.svg"
+    },
+    {
+      "id": "instant-payment",
+      "label": "Instant payments",
+      "category": "Payment methods",
+      "condition": "Only where the payment method supports instant payment.",
+      "icon": "instant-payment-icon.svg",
+      "badge": "instant-payment-badge.svg"
+    },
+    {
+      "id": "secure-checkout",
+      "label": "Secure checkout",
+      "category": "Security and privacy",
+      "condition": "Only when checkout security controls support this statement.",
+      "icon": "secure-checkout-icon.svg",
+      "badge": "secure-checkout-badge.svg"
+    },
+    {
+      "id": "encrypted-connection",
+      "label": "Encrypted connection",
+      "category": "Security and privacy",
+      "condition": "Only for connections protected by encryption.",
+      "icon": "encrypted-connection-icon.svg",
+      "badge": "encrypted-connection-badge.svg"
+    },
+    {
+      "id": "two-factor",
+      "label": "Two-factor authentication",
+      "category": "Security and privacy",
+      "condition": "Only where two-factor authentication is available.",
+      "icon": "two-factor-icon.svg",
+      "badge": "two-factor-badge.svg"
+    },
+    {
+      "id": "privacy-policy",
+      "label": "Privacy policy",
+      "category": "Security and privacy",
+      "condition": "Link to your actual privacy policy.",
+      "icon": "privacy-policy-icon.svg",
+      "badge": "privacy-policy-badge.svg"
+    },
+    {
+      "id": "security-policy",
+      "label": "Security policy",
+      "category": "Security and privacy",
+      "condition": "Link to your actual security policy.",
+      "icon": "security-policy-icon.svg",
+      "badge": "security-policy-badge.svg"
+    },
+    {
+      "id": "compliance-information",
+      "label": "Compliance information",
+      "category": "Security and privacy",
+      "condition": "Link to scoped, current compliance evidence; not a certification.",
+      "icon": "compliance-information-icon.svg",
+      "badge": "compliance-information-badge.svg"
+    },
+    {
+      "id": "accessibility-statement",
+      "label": "Accessibility statement",
+      "category": "Security and privacy",
+      "condition": "Link to your actual accessibility statement.",
+      "icon": "accessibility-statement-icon.svg",
+      "badge": "accessibility-statement-badge.svg"
+    },
+    {
+      "id": "refund-policy",
+      "label": "Refund policy",
+      "category": "Refunds and guarantees",
+      "condition": "Link to your current refund policy.",
+      "icon": "refund-policy-icon.svg",
+      "badge": "refund-policy-badge.svg"
+    },
+    {
+      "id": "money-back",
+      "label": "Money-back guarantee",
+      "category": "Refunds and guarantees",
+      "condition": "Only where your terms provide a money-back guarantee.",
+      "icon": "money-back-icon.svg",
+      "badge": "money-back-badge.svg"
+    },
+    {
+      "id": "30-day-refund",
+      "label": "30-day refund",
+      "category": "Refunds and guarantees",
+      "condition": "Only where the published refund period is 30 days.",
+      "icon": "30-day-refund-icon.svg",
+      "badge": "30-day-refund-badge.svg"
+    },
+    {
+      "id": "satisfaction",
+      "label": "Satisfaction guarantee",
+      "category": "Refunds and guarantees",
+      "condition": "Only where your published guarantee supports this claim.",
+      "icon": "satisfaction-icon.svg",
+      "badge": "satisfaction-badge.svg"
+    },
+    {
+      "id": "easy-returns",
+      "label": "Easy returns",
+      "category": "Refunds and guarantees",
+      "condition": "Only where the actual returns process supports this claim.",
+      "icon": "easy-returns-icon.svg",
+      "badge": "easy-returns-badge.svg"
+    },
+    {
+      "id": "cancel-anytime",
+      "label": "Cancel anytime",
+      "category": "Refunds and guarantees",
+      "condition": "Only where cancellation terms permit cancellation at any time.",
+      "icon": "cancel-anytime-icon.svg",
+      "badge": "cancel-anytime-badge.svg"
+    },
+    {
+      "id": "free-trial",
+      "label": "Free trial",
+      "category": "Refunds and guarantees",
+      "condition": "Disclose trial duration, eligibility and any automatic renewal.",
+      "icon": "free-trial-icon.svg",
+      "badge": "free-trial-badge.svg"
+    },
+    {
+      "id": "free-shipping",
+      "label": "Free shipping",
+      "category": "Service and delivery",
+      "condition": "Disclose applicable thresholds, territories and exclusions.",
+      "icon": "free-shipping-icon.svg",
+      "badge": "free-shipping-badge.svg"
+    },
+    {
+      "id": "tracked-delivery",
+      "label": "Tracked delivery",
+      "category": "Service and delivery",
+      "condition": "Only when tracking is provided.",
+      "icon": "tracked-delivery-icon.svg",
+      "badge": "tracked-delivery-badge.svg"
+    },
+    {
+      "id": "customer-support",
+      "label": "Customer support",
+      "category": "Service and delivery",
+      "condition": "Only where customer support is offered.",
+      "icon": "customer-support-icon.svg",
+      "badge": "customer-support-badge.svg"
+    },
+    {
+      "id": "24-hour-support",
+      "label": "24/7 support",
+      "category": "Service and delivery",
+      "condition": "Only when support is available around the clock every day.",
+      "icon": "24-hour-support-icon.svg",
+      "badge": "24-hour-support-badge.svg"
+    },
+    {
+      "id": "warranty",
+      "label": "Warranty information",
+      "category": "Service and delivery",
+      "condition": "Link to actual warranty terms and exclusions.",
+      "icon": "warranty-icon.svg",
+      "badge": "warranty-badge.svg"
+    }
+  ]
+}
