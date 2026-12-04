@@ -1,5 +1,6 @@
 import {normalizeGlyph,searchGlyphPresets,buildGlyphExport,loadGlyphComposition,parseGlyphFrames,formatGlyphFrames,generateGlyphFrames} from './glyph-editor-model.mjs';
-import {decodeBraille,encodeBraille,editGlyphFrames,transformBraille,composeBraille,buildGlyphSheet,buildGlyphTSX,buildGlyphSVG,buildBrailleGIF} from './glyph-visual-model.mjs';
+import {decodeBraille,encodeBraille,editGlyphFrames,transformBraille,composeBraille,buildGlyphSheet,buildGlyphTSX,buildGlyphSVG,buildBrailleGIF,buildRasterGIF} from './glyph-visual-model.mjs';
+import {mountGlyphLayers} from './glyph-layer-editor.mjs';
 import {copyText} from '../dist/syntyr.copy.mjs';
 
 const $=id=>document.getElementById('glyph-'+id);
@@ -8,7 +9,7 @@ async function init(){
   const response=await Promise.all([fetch(new URL('./glyph-presets.json',import.meta.url)),fetch(new URL('../dist/syntyr.ascii.css',import.meta.url))]);
   if(response.some(r=>!r.ok)) throw Error('Could not load glyph assets');
   const [catalog,css]=await Promise.all([response[0].json(),response[1].text()]);
-  let current=null, output=null;
+  let current=null, output=null, layerEditor=null;
   const dotButtons=Array.from({length:8},(_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Dot row '+(Math.floor(i/2)+1)+', column '+(i%2+1));b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>editCell(dots=>{dots[Math.floor(i/2)][i%2]^=1;}));$('dot-grid').append(b);return b;});
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const status=message=>{$('status').textContent=message};
@@ -32,7 +33,7 @@ async function init(){
       $('duration').min=String(current.frames.length*500);
       showOutput();preview();
       $('copy').disabled=false;
-      try{buildBrailleGIF(next);$('gif-download').disabled=false}catch{$('gif-download').disabled=true;}
+      $('gif-download').disabled=false;
       status('Ready. '+current.frames.length+' frames; '+current.duration+' ms. '+(reduced.matches?'Reduced motion: static preview.':''));
     }catch(error){
       current=null;output=null;$('preview').replaceChildren();$('code').value='';$('inspect').textContent='';$('copy').disabled=true;$('gif-download').disabled=true;status(error.message);
@@ -61,6 +62,7 @@ async function init(){
     $('dot-clear').disabled=$('dot-fill').disabled=!cell;
     $('cell-value').textContent=cell?cell.rows[cell.row][cell.column]:'Not a Braille cell';
     $('draft-status').textContent=n?('Draft: '+n+' frame'+(n===1?'':'s')+([4,8].includes(n)?'. Apply to validate and export.':'. Export requires four or eight.')):'Invalid draft';
+    layerEditor?.refresh();
   }
   function replaceDraft(frames,index){
     $('frames').value=formatGlyphFrames(frames);
@@ -90,6 +92,8 @@ async function init(){
   }
   const requested=new URLSearchParams(location.search).get('glyph');
   populate(requested);choose();
+  layerEditor=mountGlyphLayers({getDraft:draft,replaceDraft,getSelection:selection,getCurrent:()=>current,css,announce:status});
+  layerEditor.refresh();
   $('search').addEventListener('input',()=>populate());$('family').addEventListener('change',()=>populate());
   $('preset').addEventListener('change',choose);$('load-preset').addEventListener('click',choose);
   $('apply').addEventListener('click',apply);
@@ -114,10 +118,26 @@ async function init(){
   $('replay').addEventListener('click',()=>{if(output)preview()});
   $('pause').addEventListener('click',()=>{const a=$('preview').querySelector('.syn-glyph-cycle__strip')?.getAnimations()[0];if(a){if(a.playState==='paused')a.play();else a.pause();}});
   $('seek').addEventListener('input',()=>{if(!current)return;const selected=$('seek').value;let a=inspect();if(!a&&!reduced.matches){preview();$('seek').value=selected;a=inspect();}if(a){a.pause();a.currentTime=(Number(selected)-.5)*current.duration/current.frames.length;}});
+  function rasterGIF(input){
+    if(input.frames.every(f=>/^[\u2800-\u28ff\n]+$/u.test(f)))return buildBrailleGIF(input);
+    const canvas=document.createElement('canvas');
+    const width=Math.max(...input.frames.flatMap(f=>f.split('\n').map(row=>[...row].length)))*16+8,height=input.frames[0].split('\n').length*24+8;
+    canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    if(!ctx)throw Error('Canvas text rasterization unavailable');
+    ctx.font='16px monospace';ctx.textBaseline='top';
+    const grids=input.frames.map(f=>{
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);ctx.fillStyle='#000';
+      f.split('\n').forEach((row,y)=>ctx.fillText(row,4,4+y*24,width-8));
+      const data=ctx.getImageData(0,0,width,height).data;
+      return Array.from({length:height},(_,y)=>Array.from({length:width},(_,x)=>data[(y*width+x)*4]<128?1:0));
+    });
+    return buildRasterGIF(grids,input.duration);
+  }
   $('gif-download').addEventListener('click',()=>{
     try{
       if(!current)return;
-      const url=URL.createObjectURL(new Blob([buildBrailleGIF(current)],{type:'image/gif'}));
+      const url=URL.createObjectURL(new Blob([rasterGIF(current)],{type:'image/gif'}));
       const link=document.createElement('a');link.href=url;link.download='syntyr-glyph.gif';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     }catch(error){status(error.message)}
   });

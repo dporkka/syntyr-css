@@ -118,6 +118,45 @@ class SyntyrCatalog:
                 return file
         return None
 
+    def generate_glyph(self, release: str, format: str = "json", family: str = "braille",
+                       pattern: str = "wave", columns: int = 8, rows: int = 3,
+                       count: int = 8, seed: int = 1):
+        """Bounded, candidate-only local authoring; no arbitrary paths or URLs."""
+        import subprocess
+        import shutil
+        import json
+        if release != CANDIDATE or self.root.resolve() != ROOT.resolve():
+            raise CatalogError("Explicit public source candidate required")
+        if family not in ("braille", "ascii", "unicode") or pattern not in (
+            "wave", "ripple", "scan", "network", "equalizer", "starfield", "plasma",
+            "rain", "particles", "circuits", "terrain", "orbit", "gradient", "noise", "fractal"):
+            raise CatalogError("Unknown glyph family or pattern")
+        if format not in ("json", "html", "svg", "sheet", "tsx"):
+            raise CatalogError("Unsupported MCP glyph export format")
+        if any(type(n) is not int for n in (columns, rows, count, seed)) or not (
+            4 <= columns <= 12 and 2 <= rows <= 4 and count in (4, 8) and 0 <= seed <= 4294967295
+        ):
+            raise CatalogError("Glyph parameters outside supported bounds")
+        node = shutil.which("node")
+        if node is None:
+            raise CatalogError("Optional local Node runtime required")
+        source = self.root / "scripts/glyph.mjs"
+        if source.is_symlink() or not source.is_file():
+            raise CatalogError("Trusted glyph generator unavailable")
+        try:
+            result = subprocess.run([node, str(source), "--format", format, "--family", family,
+                "--pattern", pattern, "--columns", str(columns), "--rows", str(rows),
+                "--count", str(count), "--seed", str(seed)], cwd=self.root,
+                capture_output=True, timeout=5, check=True)
+            if len(result.stdout) > 65536:
+                raise CatalogError("Glyph output exceeds bounds")
+            content = result.stdout.decode("utf-8")
+            payload = {"composition": json.loads(content)} if format == "json" else {"content": content}
+        except (OSError, subprocess.SubprocessError, UnicodeError, ValueError) as error:
+            raise CatalogError("Local glyph generation failed") from error
+        return {"release": release, "release_status": "unreleased_candidate", "license": "MIT",
+                "format": format, **payload}
+
     def search_assets(self, kind: str, query: str = "", release: str = PUBLISHED, offset: int = 0):
         from .assets import search
         return search(self.root, kind, query, release, offset)
