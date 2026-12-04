@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 from difflib import get_close_matches
+from functools import lru_cache
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -36,10 +37,17 @@ def _is_dynamic(value: str) -> bool:
     return any(char in value for char in "{}$<>")  # conservative template escape
 
 
+@lru_cache(maxsize=512)
+def _cached_matches(name: str, classes: tuple[str, ...]) -> tuple[str, ...]:
+    # Cache names only, not mutable diagnostics or stylesheet metadata.
+    return tuple(get_close_matches(name, classes, n=3, cutoff=0.75))
+
+
 class _SyntyrParser(HTMLParser):
     def __init__(self, contract: dict, *, design: bool = False):
         super().__init__(convert_charrefs=True)
         self.classes = {c["name"]: c for c in contract["classes"]}
+        self.class_names = tuple(self.classes)
         self.design = design
         self.variant_bases = {}
         if design:
@@ -111,7 +119,9 @@ class _SyntyrParser(HTMLParser):
                 if not name.startswith("syn-"):
                     continue
                 if name not in self.classes:
-                    matches = get_close_matches(name, self.classes, n=3, cutoff=0.75)
+                    # Do not retain oversized user-controlled strings in the cache.
+                    matches = (_cached_matches(name, self.class_names) if len(name) <= 256
+                               else get_close_matches(name, self.classes, n=3, cutoff=0.75))
                     suggestions = [
                         {"name": match, "stylesheets": sorted(self.classes[match]["stylesheets"])}
                         for match in matches
