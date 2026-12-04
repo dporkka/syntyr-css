@@ -246,3 +246,54 @@ export function createToastRegion(root) {
     return{notify};
   });
 }
+
+// Free-form tags are a comma-separated native text field, not a second submitted model.
+export function enhanceTagInput(input,{maxTags=20,maxTagLength=80}={}) {
+  if(!input?.matches('input[type=text],input:not([type])')||!fieldName(input)||!input.name||
+     input.validity.customError||!Number.isSafeInteger(maxTags)||maxTags<1||
+     !Number.isSafeInteger(maxTagLength)||maxTagLength<1)
+    throw new TypeError('Expected a labeled named text field and positive tag limits');
+  return controller(input,'tags',({document,on,cleanups})=>{
+    const name=fieldName(input);
+    const panel=node(document,'div',{class:'syn-inline',role:'group','aria-label':name+' — selected tags'});
+    (input.closest('label')||input).after(panel);
+    let dead=false,ownedError='',lastView=null;
+    cleanups.push(()=>{dead=true;panel.remove();if(input.validity.customError&&input.validationMessage===ownedError)input.setCustomValidity('');});
+    const tokens=()=>input.value.trim()===''?[]:input.value.split(',').map(x=>x.trim());
+    function render(){
+      if(dead)return;
+      const values=tokens();
+      const message=input.required&&values.length===0&&input.value!==''?'Enter at least one tag.':
+        values.some(x=>!x)?'Enter non-empty tags separated by commas.':
+        values.length>maxTags?'Enter at most '+maxTags+' tags.':
+        values.some(x=>[...x].length>maxTagLength)?'Each tag must be at most '+maxTagLength+' characters.':
+        new Set(values).size!==values.length?'Enter each tag only once.':'';
+      // Do not erase a custom error installed by a host after mount.
+      if(!input.validity.customError||input.validationMessage===ownedError){
+        input.setCustomValidity(message);ownedError=message;
+      }
+      const disabled=input.matches(':disabled')||input.readOnly;
+      const view=JSON.stringify([values,disabled]);
+      if(view===lastView)return;
+      lastView=view;
+      panel.replaceChildren();
+      for(const value of new Set(values.filter(Boolean))){
+        const remove=button(document,'Remove '+value,value+' ×');
+        remove.disabled=input.matches(':disabled')||input.readOnly;
+        remove.addEventListener('click',()=>{
+          if(input.matches(':disabled')||input.readOnly)return;
+          input.value=tokens().filter(x=>x!==value).join(', ');
+          emit(input);render();input.focus();
+        });
+        panel.append(remove);
+      }
+    }
+    on(input,'input',render);on(input,'change',render);resetLater(input,on,render);
+    const observer=new document.defaultView.MutationObserver(render);
+    observer.observe(input,{attributes:true,attributeFilter:['disabled','readonly','required']});
+    for(let parent=input.parentElement;parent;parent=parent.parentElement)
+      if(parent.matches('fieldset'))observer.observe(parent,{attributes:true,attributeFilter:['disabled']});
+    cleanups.push(()=>observer.disconnect());
+    render();return {refresh:render};
+  });
+}
