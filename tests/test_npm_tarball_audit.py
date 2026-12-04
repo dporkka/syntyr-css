@@ -71,6 +71,8 @@ class NpmTarballAuditTests(unittest.TestCase):
             "package/integrations/headless/interactions.css",
             "package/integrations/htmx/syntyr.htmx.css",
             "package/integrations/dropdown/menu.mjs",
+            "package/integrations/viz/charts.mjs",
+            "package/integrations/viz/charts.d.mts",
             "package/metadata/css-contract.v1.json",
             "package/metadata/component-gallery.v1.json",
             "package/dist/syntyr.animate.mjs",
