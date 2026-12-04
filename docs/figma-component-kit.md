@@ -8,9 +8,11 @@ complete accessible component library, or a pixel-perfect mirror of CSS.
 ## Created in Figma
 
 - Seven independent **single-mode** collections: Studio, Grid, Noir,
-  Industrial, Terminal, Corporate and Minimal; nine literal palette
-  color variables per collection (**63 variables**). Code syntax maps to
-  `var(--syn-*)`.
+  Industrial, Terminal, Corporate and Minimal; 13 literal palette colors,
+  two literal palette dimensions and seven direct semantic color aliases
+  per collection (**154 variables**). Code syntax maps to `var(--syn-*)`.
+  The 91 palette colors were checked against the source candidate, including
+  opacity and CSS syntax; all existing color variable identities were preserved.
 - Existing four Studio components: primary and outline button, panel, and
   success status, plus their original review.
 - New **Syntyr / Button Variants v1** component set: Style=Primary/Outline
@@ -21,18 +23,20 @@ complete accessible component library, or a pixel-perfect mirror of CSS.
 - New standalone **Syntyr / Navigation v1** and **Syntyr / Table v1**
   components; review frames contain instances rather than copies.
 
-Both new review frames were inspected visually. The input review still has
-a **compact invalid-state instance** despite an attempted width correction,
-and the primary focus ring is an approximation. Do not publish until these
-discrepancies and all relevant contrast states are resolved.
+Both new review frames were inspected visually. The invalid input preview instance `5:45` was repaired and rechecked at
+280 × 44 px, with original component `5:17` preserved. The primary focus
+ring remains an approximation. Do not publish until relevant contrast and
+rendered-state checks are resolved.
 
 ## What Figma does not guarantee
 
 The Figma Starter workspace only permits **one variable mode per collection**.
 Theme switching is not implemented as seven modes in a single collection.
 The source JSON includes 13 literal colors and 2 dimensions per theme;
-the current native kit contains only nine selected color roles per theme.
-Do not claim exact 1:1 token parity or copy over incomplete modes blindly.
+the native kit now includes all 13 color roles and both palette dimensions
+per theme. Dimensions use a 16px root assumption; seven source-derived
+semantic color aliases per theme refer to the existing palette variables.
+This is not full responsive or component parity.
 
 Studio references from `src/tokens.css`: background #F5F7FB, surface
 #FFFFFF, text #15233A, accent #2458C6, accent foreground #FFFFFF,
@@ -44,9 +48,9 @@ native focus outline positioning, disabled behavior, ARIA semantics, layout
 reflow, responsive rules and hover states **must be verified in a browser**.
 Component instances are visual examples only; they are not interactive UI.
 
-The Figma MCP request quota was reached during this iteration. Remaining
-work requires additional tool access and review rather than guessing at
-the resulting canvas.
+Live inspection confirmed the palette values, variable IDs and repaired
+input instance. Remaining typography and density foundations and component
+bindings require targeted verification.
 
 ## Source-derived design handoff (code-side)
 
@@ -72,13 +76,14 @@ controls, and the compact invalid-input instance against rendered CSS at
 real browser zoom. Check that button and input variants use variable bindings,
 reusable component instances and correct focus/disabled states.
 
-This contract is **not** live Figma synchronization or a parity certificate.
-Figma editing was blocked by Starter-plan MCP tool limits during this pass.
-The existing native kit, including its known defects, was not modified.
+This generated contract is **not** live Figma synchronization or a parity
+certificate. Its pilot-status fields describe a historical source-only
+handoff, not a new Figma inspection. The live kit reconciliation above is
+separate evidence.
 
 ## Remaining designer release gates
 
-1. Repair the invalid input preview width and accurate focus-visible rings.
+1. Preserve the repaired invalid input width and qualify accurate focus-visible rings.
 2. Add full spacing/typography roles and component-level semantic token aliases.
 3. Validate color and layout against browser screenshots at all seven themes,
    both default and high contrast / disabled states.
