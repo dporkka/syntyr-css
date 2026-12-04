@@ -6,6 +6,7 @@ Only the checked-in prerelease registry matching VERSION is supported.
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
 import os
@@ -82,9 +83,13 @@ def plan_install(name: str, project: Path, registry_root: Path = OUTPUT, *, host
             obj = json.loads(file.read_text(encoding="utf-8"))
         except (OSError, ValueError) as error:
             raise RegistryError("Missing or unreadable registry item: " + item_name) from error
+        if not isinstance(obj, dict):
+            raise RegistryError("Expected registry item object: " + item_name)
         if obj.get("name") != item_name or obj.get("type") != "registry:item":
             raise RegistryError("Unexpected registry item identity")
         meta = obj.get("meta", {})
+        if not isinstance(meta, dict):
+            raise RegistryError("Expected registry item metadata object: " + item_name)
         if meta.get("syntyrVersion") != version or meta.get("runtimeJavaScript") is not False:
             raise RegistryError("Incompatible item version or runtime")
         native_recipe = SSR_RECIPES.get(item_name)
@@ -106,7 +111,10 @@ def plan_install(name: str, project: Path, registry_root: Path = OUTPUT, *, host
             raise RegistryError("Unknown native recipe")
         if obj.get("dependencies") != []:
             raise RegistryError("Runtime dependencies are not supported")
-        for dep in obj.get("registryDependencies", []):
+        dependencies = obj.get("registryDependencies", [])
+        if not isinstance(dependencies, list):
+            raise RegistryError("Expected registry dependency list: " + item_name)
+        for dep in dependencies:
             prefix = DEFAULT_REGISTRY_URL + "/"
             if not isinstance(dep, str) or not dep.startswith(prefix) or not dep.endswith(".json"):
                 raise RegistryError("Untrusted registry dependency URL")
@@ -221,26 +229,6 @@ def verify_install(project: Path) -> list[dict]:
     return results
 
 
-def _write_new_file(target: Path, data: bytes) -> tuple[int, int]:
-    """Exclusive create; never follow an already-existing file."""
-    flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0)
-    fd = os.open(target, flags, 0o644)
-    owned = os.fstat(fd)
-    try:
-        with os.fdopen(fd, "wb") as output:
-            output.write(data)
-    except BaseException:
-        # Remove a partial write only if the target still refers to our inode.
-        try:
-            current = target.stat(follow_symlinks=False)
-            if (current.st_dev, current.st_ino) == (owned.st_dev, owned.st_ino):
-                target.unlink()
-        except FileNotFoundError:
-            pass
-        raise
-    return owned.st_dev, owned.st_ino
-
-
 def _write_lock(project: Path, content: bytes, previous: bytes | None) -> None:
     """Stage lock bytes then atomically publish if no external change is observed."""
     lockfile = project / LOCKFILE
@@ -273,7 +261,7 @@ def _write_lock(project: Path, content: bytes, previous: bytes | None) -> None:
 
 
 def _apply_install(plan: dict, project: Path) -> None:
-    """Copy missing files and write integrity metadata; roll back new files on failure."""
+    """Publish complete files without overwrites; retain them for retry on failure."""
     project = Path(project).absolute()
     if plan.get("project") != str(project):
         raise RegistryError("Installation target does not match the reviewed plan")
@@ -304,35 +292,39 @@ def _apply_install(plan: dict, project: Path) -> None:
     lock_data = {"schema": 1, "version": plan["version"],
                  "items": items, "files": dict(sorted(files.items()))}
     serialized = (json.dumps(lock_data, sort_keys=True, indent=2) + "\n").encode("utf-8")
-    created: list[tuple[Path, bytes, tuple[int, int]]] = []
-    try:
-        for relative, content in planned_bytes.items():
+    # Stage every asset before publishing any destination. A later failure
+    # leaves only complete assets; never unlink a consumer path on recovery.
+    with tempfile.TemporaryDirectory(prefix=".syntyr-stage-", dir=project) as staging:
+        staged = []
+        for i, (relative, content) in enumerate(planned_bytes.items()):
+            temporary = Path(staging) / f"{i:04d}"
+            with temporary.open("xb") as stream:
+                count = stream.write(content)
+                if count != len(content):
+                    raise OSError("Incomplete staging write: " + relative)
+            staged.append((relative, temporary, content))
+        for relative, temporary, content in staged:
             target = _safe_destination(project, "~/" + relative)
             target.parent.mkdir(parents=True, exist_ok=True)
             target = _safe_destination(project, "~/" + relative)
             if target.exists():
-                if target.read_bytes() != content:
-                    raise RegistryError("Existing target changed during installation: " + relative)
+                if not target.is_file() or target.read_bytes() != content:
+                    raise RegistryError("Changed during installation: " + relative)
                 continue
-            identity = _write_new_file(target, content)
-            created.append((target, content, identity))
-        # Revalidate all tracked assets immediately before publishing the lock.
+            try:
+                os.link(temporary, target, follow_symlinks=False)
+            except FileExistsError as error:
+                raise RegistryError("Concurrent installation conflict: " + relative) from error
+            except OSError as error:
+                if error.errno == errno.EXDEV:
+                    raise RegistryError("Cannot publish " + relative + ": hard links require the destination to share the project staging filesystem") from error
+                raise
         for relative, expected in files.items():
             target = _safe_destination(project, "~/" + relative)
             if not target.is_file() or _digest(target.read_bytes()) != expected:
                 raise RegistryError("Tracked asset changed during installation: " + relative)
-        _write_lock(project, serialized, prior_bytes)
-    except BaseException:
-        for target, content, identity in reversed(created):
-            # Never delete a file whose bytes were modified after creation.
-            try:
-                current = target.stat(follow_symlinks=False)
-                if ((current.st_dev, current.st_ino) == identity and not target.is_symlink()
-                        and target.is_file() and target.read_bytes() == content):
-                    target.unlink()
-            except OSError:
-                pass  # preserve the original exception and unrelated assets
-        raise
+    # Private stage cleanup has finished. Publish only after all assets exist.
+    _write_lock(project, serialized, prior_bytes)
 
 
 @contextmanager
@@ -359,31 +351,54 @@ def _installation_guard(project: Path):
 
 
 def apply_install(plan: dict, project: Path) -> None:
-    """Serialize cooperating installers; keep existing files and lock on failure."""
+    """Serialize cooperating installers; publish complete files and retain prior lock on failure."""
     project = Path(project).absolute()
     with _installation_guard(project):
         _apply_install(plan, project)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Plan or explicitly install a local Syntyr registry item")
+    parser = argparse.ArgumentParser(description="Plan, install, or verify a local Syntyr registry item")
     parser.add_argument("item", help="Name from registry/registry.json")
     parser.add_argument("--project", type=Path, required=True)
-    parser.add_argument("--host", choices=sorted({"html", *SSR_HOSTS}), default="html",
-                        help="Explicit host for copy-owned server recipes")
-    parser.add_argument("--apply", action="store_true", help="Opt in to creating missing assets; never overwrites")
+    parser.add_argument("--host", choices=sorted({"html", *SSR_HOSTS}), default="html")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--apply", action="store_true",
+                        help="Opt in to creating missing assets; never overwrites")
+    action.add_argument("--verify", action="store_true",
+                        help="Exit nonzero if any expected installed file is missing or modified")
+    parser.add_argument("--json", action="store_true",
+                        help="Output machine-readable paths, digests, and statuses (never source)")
     args = parser.parse_args()
     try:
         plan = plan_install(args.item, args.project, host=args.host)
-        for entry in plan["files"]:
-            print(f"{entry['status']:9} {entry['path']} ({entry['bytes']} bytes, sha256:{entry['sha256'][:12]})")
-        print(f"Syntyr {plan['version']} / {len(plan['files'])} files")
         if args.apply:
             apply_install(plan, args.project)
-            print("Installed; existing identical files untouched; syntyr.lock.json updated")
+            plan = plan_install(args.item, args.project, host=args.host)
+        verified = all(entry["status"] == "identical" for entry in plan["files"])
+        if args.json:
+            print(json.dumps({
+                "item": plan["item"], "version": plan["version"],
+                "project": plan["project"],
+                "verified": verified,
+                "canApply": all(entry["status"] != "conflict" for entry in plan["files"]),
+                "applied": args.apply,
+                "files": [
+                    {key: entry[key] for key in ("path", "status", "sha256", "bytes")}
+                    for entry in plan["files"]
+                ],
+            }, indent=2))
         else:
-            print("Dry run only. Pass --apply to copy missing files.")
-        return 0
+            for entry in plan["files"]:
+                print(f"{entry['status']:9} {entry['path']} ({entry['bytes']} bytes, sha256:{entry['sha256'][:12]})")
+            print(f"Syntyr {plan['version']} / {len(plan['files'])} files")
+            if args.apply:
+                print("Installed; existing identical files untouched")
+            elif args.verify:
+                print("Verified" if verified else "Verification failed: missing or modified assets")
+            else:
+                print("Dry run only. Pass --apply to copy missing files.")
+        return 0 if not args.verify or verified else 1
     except (RegistryError, OSError) as error:
         parser.exit(2, f"Registry installation rejected: {error}\n")
 
