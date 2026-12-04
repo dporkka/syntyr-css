@@ -86,10 +86,10 @@ class RegistryCliReconciliationTests(unittest.TestCase):
                     apply_install(plan, p)
             self.assertEqual((p / "syntyr.lock.json").read_bytes(), lock)
             self.assertTrue(all((p / name).read_bytes() == content for name, content in existing.items()))
-            self.assertFalse((p / "syntyr/blocks/settings-form.html").exists())
+            self.assertTrue((p / "syntyr/blocks/settings-form.html").exists())
             self.assertFalse((p / ".syntyr-installing").exists())
 
-    def test_rollback_does_not_delete_replacement_with_same_bytes(self):
+    def test_failed_commit_never_deletes_replacement_or_complete_assets(self):
         from unittest.mock import patch
         from scripts import registry_install as registry
         with tempfile.TemporaryDirectory() as tmp:
@@ -104,7 +104,7 @@ class RegistryCliReconciliationTests(unittest.TestCase):
                 with self.assertRaises(OSError):
                     apply_install(plan_install("core", p), p)
             self.assertTrue(target.is_file())
-            self.assertFalse((p / "syntyr/LICENSE").exists())
+            self.assertTrue((p / "syntyr/LICENSE").exists())
             self.assertFalse((p / "syntyr.lock.json").exists())
 
     def test_mutated_plan_digest_rejected_before_asset_writes(self):

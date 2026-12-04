@@ -207,8 +207,8 @@ The Python unified CLI now exposes `list`, dry-run `add`, explicit `add --apply`
 and `verify`. Native server recipes require `--host`. Existing consumer files
 are never intentionally overwritten. A schema-1 lock records local installed
 file digests; it is not a signature or an authorization token. A cooperating
-installer guard serializes writes and exception recovery removes only owned
-unchanged newly created files. A crash can leave a guard and/or copied files;
+installer guard serializes writes and stages complete assets before no-clobber publication. Published assets
+are never removed by failure recovery; retry the same item to complete it. A crash can leave a guard, private staging directory and/or complete copied files;
 inspect and reconcile manually before removing a stale guard. This does not
 claim power-loss atomicity or protection against a hostile process concurrently
 replacing project directories. The original CSS archive is unaffected.

@@ -25,21 +25,23 @@ class RegistryIntegrityTests(unittest.TestCase):
             with self.assertRaises(RegistryError):
                 apply_install(plan_install("recipes", project), project)
 
-    def test_write_error_rolls_back_only_new_files_and_lockfile(self):
+    def test_late_write_error_retains_complete_files_and_no_lock(self):
         with tempfile.TemporaryDirectory() as folder:
             project = Path(folder)
             plan = plan_install("settings-form", project)
-            original = registry_install._write_new_file
-            def fail_later(path, data):
-                if path.name == "settings-form.html":
+            original = registry_install.os.link
+            def fail_later(source, target, **kwargs):
+                if target.name == "settings-form.html":
                     raise OSError("disk full")
-                return original(path, data)
-            with mock.patch.object(registry_install, "_write_new_file", side_effect=fail_later):
+                return original(source, target, **kwargs)
+            with mock.patch.object(registry_install.os, "link", side_effect=fail_later):
                 with self.assertRaises(OSError):
                     apply_install(plan, project)
-            self.assertFalse((project / "syntyr/css/syntyr.core.css").exists())
-            self.assertFalse((project / "syntyr/LICENSE").exists())
+            self.assertTrue((project / "syntyr/css/syntyr.core.css").exists())
+            self.assertTrue((project / "syntyr/LICENSE").exists())
             self.assertFalse((project / "syntyr.lock.json").exists())
+            apply_install(plan_install("settings-form", project), project)
+            self.assertEqual(verify_install(project), [])
 
     def test_repeated_add_merges_lockfile_without_discarding_other_items(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -66,7 +68,7 @@ class RegistryIntegrityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             project = Path(folder)
             plan = plan_install("core", project)
-            original = registry_install.os.fdopen
+            original = Path.open
             class FailingOutput:
                 def __init__(self, stream):
                     self.stream = stream
@@ -77,7 +79,10 @@ class RegistryIntegrityTests(unittest.TestCase):
                 def write(self, data):
                     self.stream.write(data[:8])
                     raise OSError("disk full mid-write")
-            with mock.patch.object(registry_install.os, "fdopen", side_effect=lambda fd, mode: FailingOutput(original(fd, mode))):
+            def fail_stage(path, *args, **kwargs):
+                stream = original(path, *args, **kwargs)
+                return FailingOutput(stream) if path.parent.name.startswith(".syntyr-stage-") and args and args[0]=="xb" else stream
+            with mock.patch.object(Path, "open", fail_stage):
                 with self.assertRaises(OSError):
                     apply_install(plan, project)
             self.assertFalse((project / "syntyr/css/syntyr.core.css").exists())
