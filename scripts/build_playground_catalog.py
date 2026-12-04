@@ -13,10 +13,12 @@ import re
 import sys
 
 if __package__:
+    from .export_catalog_tsx import examples, export_example, CANDIDATE
     from .build import all_distributions
     from .export_api_metadata import collect
     from .inspect_design import source_graph, token_report, variant_matrix
 else:
+    from export_catalog_tsx import examples, export_example, CANDIDATE
     from build import all_distributions
     from export_api_metadata import collect
     from inspect_design import source_graph, token_report, variant_matrix
@@ -209,6 +211,21 @@ def generate() -> str:
             entry["guidance"] = matched["notes"]
         else:
             entry["guidance"] = "See the component API reference for compatible classes and CSS modules."
+    # The same bounded source exporter serves CLI, MCP and static playground.
+    # Only exact canonical component IDs, never editable/free-block markup.
+    canonical = {row["id"]: row for row in examples(CANDIDATE)}
+    seen = set()
+    for entry in entries:
+        if entry.get("kind") == "block":
+            continue
+        item = canonical[entry["id"]]
+        if (entry["html"] != item["html"] or
+                entry["module"].split(" + ") != item["required_stylesheets"]):
+            raise ValueError("Catalog TSX source or stylesheets differ from canonical manifest")
+        entry["tsx"] = export_example(entry["id"], CANDIDATE)
+        seen.add(entry["id"])
+    if seen != set(canonical):
+        raise ValueError("Catalog TSX discovery coverage mismatch")
     payload = json.dumps(entries, ensure_ascii=True, indent=2).replace("<", r"\u003c")
     return f"window.SYNTYR_PLAYGROUND_CATALOG = {payload};\n"
 
