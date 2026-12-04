@@ -88,7 +88,7 @@ class AsciiEffectsContract(unittest.TestCase):
             self.assertNotIn("syn-glyph-cycle", (ROOT / "dist" / bundle).read_text())
         self.assertIn("syn-glyph-cycle", (ROOT / "dist/syntyr.ascii.css").read_text())
 
-    def test_glyph_gallery_has_six_original_sequences_per_family(self):
+    def test_glyph_gallery_has_eighteen_original_sequences_per_family(self):
         from html.parser import HTMLParser
         from collections import Counter
         class Inspect(HTMLParser):
@@ -116,8 +116,8 @@ class AsciiEffectsContract(unittest.TestCase):
         parser = Inspect()
         parser.feed((ROOT / "examples/ascii.html").read_text())
         self.assertEqual(Counter(c["family"] for c in parser.cards),
-                         {"braille": 6, "ascii": 6, "unicode": 6})
-        self.assertEqual(len({c["id"] for c in parser.cards}), 18)
+                         {"braille": 18, "ascii": 18, "unicode": 18})
+        self.assertEqual(len({c["id"] for c in parser.cards}), 54)
         for card in parser.cards:
             attrs, frames = card["attrs"], card["frames"]
             self.assertEqual(attrs.get("aria-hidden"), "true")
@@ -130,3 +130,8 @@ class AsciiEffectsContract(unittest.TestCase):
                 self.assertTrue(all(frame.isascii() for frame in frames))
             if card["family"] == "braille":
                 self.assertTrue(all(all(0x2800 <= ord(c) <= 0x28ff for c in frame) for frame in frames))
+
+
+    def test_glyph_gallery_matches_canonical_catalog(self):
+        from scripts.build_glyph_gallery import render
+        self.assertIn(render(), (ROOT / "examples/ascii.html").read_text())

@@ -10,8 +10,8 @@ const path=require('node:path');
       for(const width of [320,390,1280]){
         const page=await browser.newPage({viewport:{width,height:800}});
         await page.goto(pathToFileURL(path.resolve(__dirname,'../examples/ascii.html')).href);
-        assert.equal(await page.locator('[data-glyph-family]').count(),18);
-        assert.equal(await page.locator('[data-glyph-family] details:not([open])').count(),18);
+        assert.equal(await page.locator('[data-glyph-family]').count(),54);
+        assert.equal(await page.locator('[data-glyph-family] details:not([open])').count(),54);
         await page.locator('[data-glyph-family] details').evaluateAll(ds=>ds.forEach(d=>d.open=true));
         await page.locator('.syn-glyph-cycle').first().waitFor({state:'visible'});
         const results=await page.locator('.syn-glyph-cycle').evaluateAll(nodes=>nodes.map(n=>{
@@ -44,7 +44,7 @@ const path=require('node:path');
           })));
         }
         await page.close();
-        console.log('PASS',name,width,'18 frame strips, all frames, rest, preference fallbacks, reflow');
+        console.log('PASS',name,width,'54 frame strips, all frames, rest, preference fallbacks, reflow');
       }
     } finally {await browser.close();}
   }

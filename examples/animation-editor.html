@@ -7,8 +7,10 @@
   <title>Syntyr — CSS and SVG animation editor</title>
   <link rel="stylesheet" href="../dist/syntyr.core.css">
   <link rel="stylesheet" id="motion-styles" href="../dist/syntyr.motion.css">
+  <link rel="stylesheet" href="../dist/syntyr.ascii.css">
   <link rel="stylesheet" href="animation-editor.css">
   <script type="module" src="animation-editor.mjs"></script>
+  <script type="module" src="glyph-editor.mjs"></script>
 </head>
 <body class="syn-root syn-page" data-syn-theme="studio">
   <div class="syn-shell">
@@ -18,6 +20,7 @@
         <a href="animation.html">Animation examples</a>
         <a href="animation-gallery.html">Animation gallery</a>
         <a href="animation-timeline.html">Timeline editor</a>
+        <a href="#glyph-editor">Glyph editor</a>
         <a href="../docs/animation.html">Animation guide</a>
       </nav>
     </header>
@@ -196,6 +199,36 @@
         </div>
       </div>
       <p id="editor-error" role="status"></p>
+      <section class="syn-panel syn-stack" id="glyph-editor" aria-labelledby="glyph-editor-title">
+        <h2 class="syn-heading" id="glyph-editor-title">Glyph animation editor</h2>
+        <p>Choose or edit literal Braille, ASCII and Unicode frames. Export the existing CSS-only glyph primitive, or add a separate real status label for an application loading state.</p>
+        <p><a href="ascii.html#glyph-animations">Browse the script-free glyph gallery</a></p>
+        <div id="glyph-controls" hidden class="syn-stack">
+          <div class="animation-fields">
+            <label>Find glyphs<input id="glyph-search" type="search" placeholder="Orbit, wave, packet…" aria-controls="glyph-preset"></label>
+            <label>Family<select id="glyph-family"><option value="all">All families</option><option value="braille">Braille</option><option value="ascii">ASCII</option><option value="unicode">Unicode</option></select></label>
+            <label class="animation-wide">Preset<select id="glyph-preset"></select></label>
+            <button type="button" class="syn-button animation-wide" id="glyph-load-preset">Load selected preset</button>
+            <label class="animation-wide">Frames (four or eight, one per line)<textarea id="glyph-frames" rows="8" maxlength="160" spellcheck="false"></textarea></label>
+            <label>Duration (ms)<input id="glyph-duration" type="number" min="2000" max="5000" step="100" value="2400"></label>
+            <label>Mode<select id="glyph-mode"><option value="decorative">Decorative</option><option value="status">Loading status</option></select></label>
+            <label class="animation-wide">Status label<input id="glyph-label" maxlength="120" value="Loading…" disabled></label>
+            <label class="animation-wide">Status recipe<select id="glyph-status-recipe"><option value="">Choose a status example</option><option>Loading results…</option><option>Searching…</option><option>Saving changes…</option><option>Uploading files…</option><option>Downloading…</option><option>Synchronizing…</option><option>Connecting…</option><option>Processing request…</option><option>Preparing report…</option><option>Building project…</option><option>Generating response…</option><option>Refreshing data…</option></select></label>
+          </div>
+          <button type="button" class="syn-button" id="glyph-apply">Apply frames</button>
+          <div class="animation-preview" id="glyph-preview" role="group" aria-label="Glyph animation preview"></div>
+          <div class="syn-cluster"><button type="button" class="syn-button" id="glyph-replay">Replay</button><button type="button" class="syn-button" id="glyph-pause">Pause / resume</button></div>
+          <label>Inspect frame<input id="glyph-seek" type="range" min="1" max="4" value="1"></label>
+          <p>Selected frame: <code id="glyph-inspect" aria-hidden="true"></code></p>
+          <label>Export format<select id="glyph-format"><option value="embed">Standalone HTML + CSS</option><option value="html">HTML (ASCII module required)</option><option value="css">CSS module</option><option value="react">React JSX (ASCII module required)</option><option value="composition">Composition JSON</option></select></label>
+          <label>Generated glyph code<textarea id="glyph-code" rows="8" readonly spellcheck="false"></textarea></label>
+          <button type="button" class="syn-button" id="glyph-copy">Copy glyph code</button>
+          <details><summary>Restore glyph composition</summary><label>Composition JSON<textarea id="glyph-restore-json" maxlength="4096" rows="5" spellcheck="false"></textarea></label><button type="button" class="syn-button" id="glyph-restore">Restore</button></details>
+        </div>
+        <p id="glyph-status" role="status" class="syn-caption">The interactive editor requires JavaScript; the exported animation does not.</p>
+      </section>
+
+
     </main>
   </div>
 </body>
