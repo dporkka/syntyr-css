@@ -19,3 +19,23 @@ If approved separately, first-party aggregate measurement should use fixed event
 ## Remaining scope
 
 Translate canonical catalog and block controls, labels, filters and result messages; add reviewed example labels and per-language terminology. Expand free tools, comparison/integration articles and private Pro/Studio interfaces separately. Implement explicit language preference with no automatic crawl redirects. Extend agent docs only when translated resources are stable. Consolidate active motion and SVG/trust branches after their exact-head reviews, then regenerate from their canonical sources.
+
+## Catalog editorial workflow
+
+The public catalog selector supports all eight locales; the seven non-English
+packs currently translate common controls and only three of the 148 canonical
+items each. Examples, other items, status messages and some controls remain
+English. Do not describe this as a fully translated catalog.
+
+Edit `metadata/catalog-locales.json` (not the generated browser script).
+Use `python3 -m scripts.catalog_locale_report` to list missing IDs per locale.
+For each translated title and description, record the fingerprint of its
+canonical source using `scripts.catalog_locale_report.fingerprint`. The build
+rejects stale entries and incomplete basic control arrays. A source fingerprint
+does not certify linguistic quality. Obtain independent linguistic review
+before publishing new translations; no external translation API is used.
+
+Explicit language navigation and catalog selection share a local preference;
+it changes the search shortcut destination on English documentation pages,
+not the requested URL. Localized routes retain their own language; no
+automatic redirect or server-side identification occurs.

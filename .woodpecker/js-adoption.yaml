@@ -73,6 +73,9 @@ steps:
           include:
             - assets/localized-search.js
             - assets/search-shortcut.js
+            - assets/catalog-locale.js
+            - metadata/catalog-locales.json
+            - scripts/catalog_locale_report.py
             - tests/search-shortcut.test.mjs
             - scripts/component_discovery.py
             - scripts/localized_site.py
