@@ -4,6 +4,57 @@
   "note": "Candidate-only descriptive contracts; intentions are not callable actions or accessibility certification. Element names are examples, not exclusive restrictions.",
   "contracts": [
     {
+      "id": "calendar",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "headless/interactions.css"
+      ],
+      "parts": [
+        {
+          "id": "input",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "calendar",
+          "element": "section",
+          "classes": [
+            "syn-calendar"
+          ]
+        },
+        {
+          "id": "days",
+          "element": "div",
+          "classes": [
+            "syn-calendar-days"
+          ]
+        },
+        {
+          "id": "day",
+          "element": "button",
+          "classes": [
+            "syn-button"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "aria-pressed",
+        "disabled"
+      ],
+      "intentions": [
+        "browse",
+        "select"
+      ],
+      "accessibility": [
+        "Native date input remains visible; labeled month and day buttons reflect native constraints."
+      ],
+      "fallback": "Named native date input.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
       "id": "combobox",
       "behavior_owner": "host",
       "stylesheets": [
@@ -72,9 +123,55 @@
       "accessibility": [
         "Provide a visible label and correct combobox/listbox relationships.",
         "Host owns active option, keyboard navigation, IME and focus.",
-        "For the optional fixed-select controller, preserve accessible naming, descriptions and required validation; uncommitted queries block normal form submission."
+        "For the optional fixed-select controller, preserve accessible naming, descriptions and required validation; uncommitted queries block normal form submission.",
+        "Optional host-supplied asynchronous search must announce progress/results/errors, cancel stale requests, keep the native selected value and reject unmatched submissions."
       ],
       "fallback": "Use a labeled native select for a short fixed list.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
+      "id": "command-palette",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "syntyr.recipes.css"
+      ],
+      "parts": [
+        {
+          "id": "dialog",
+          "element": "dialog",
+          "classes": [
+            "syn-command-panel"
+          ]
+        },
+        {
+          "id": "query",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "result",
+          "element": "a",
+          "classes": [
+            "syn-command-row"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "open",
+        "hidden"
+      ],
+      "intentions": [
+        "filter",
+        "navigate",
+        "dismiss"
+      ],
+      "accessibility": [
+        "Use a labeled native dialog, real links, live result count, keyboard focus and Escape restoration."
+      ],
+      "fallback": "Ordinary navigation links remain visible.",
       "reference": "docs/headless-interactions.md"
     },
     {
@@ -232,10 +329,53 @@
       ],
       "accessibility": [
         "Native popover contains ordinary links or buttons with Tab navigation.",
-        "ARIA menu roles require explicit menu keyboard and focus behavior."
+        "ARIA menu roles require explicit menu keyboard and focus behavior.",
+        "The optional menu.mjs adapter supports explicitly mounted DOM-nested auto popovers with logical forward/backward keys and child Escape focus restoration; provide ordinary navigation fallback."
       ],
       "fallback": "Keep essential actions accessible as ordinary links or forms.",
       "reference": "docs/dropdowns.md"
+    },
+    {
+      "id": "dual-range",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css"
+      ],
+      "parts": [
+        {
+          "id": "group",
+          "element": "fieldset",
+          "classes": []
+        },
+        {
+          "id": "endpoint",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "summary",
+          "element": "output",
+          "classes": [
+            "syn-caption"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "min",
+        "max",
+        "step"
+      ],
+      "intentions": [
+        "adjust",
+        "validate"
+      ],
+      "accessibility": [
+        "Two named labeled native sliders; clamp crossing endpoint and announce summary."
+      ],
+      "fallback": "Two native sliders; server validates ordering.",
+      "reference": "docs/headless-interactions.md"
     },
     {
       "id": "multiselect",
@@ -371,6 +511,91 @@
         "Keep actual password field and restore masking on reset or disposal."
       ],
       "fallback": "Native password field.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
+      "id": "rating",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css"
+      ],
+      "parts": [
+        {
+          "id": "group",
+          "element": "fieldset",
+          "classes": []
+        },
+        {
+          "id": "choice",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "summary",
+          "element": "output",
+          "classes": [
+            "syn-caption"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "checked",
+        "required"
+      ],
+      "intentions": [
+        "select"
+      ],
+      "accessibility": [
+        "Labeled native radio group with numeric summary and native keyboard behavior."
+      ],
+      "fallback": "Native radio choices.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
+      "id": "resizable-workspace",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "syntyr.recipes.css"
+      ],
+      "parts": [
+        {
+          "id": "workspace",
+          "element": "section",
+          "classes": [
+            "syn-resizable-workspace"
+          ]
+        },
+        {
+          "id": "panes",
+          "element": "div",
+          "classes": [
+            "syn-resizable-workspace__panes"
+          ]
+        },
+        {
+          "id": "separator",
+          "element": "div",
+          "classes": [
+            "syn-resizable-workspace__separator"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "aria-valuenow",
+        "aria-valuemin",
+        "aria-valuemax",
+        "hidden"
+      ],
+      "intentions": [
+        "resize"
+      ],
+      "accessibility": [
+        "Labeled separator, bounded keyboard and pointer resizing, RTL and stacked narrow layout."
+      ],
+      "fallback": "Both panes visible; separator hidden.",
       "reference": "docs/headless-interactions.md"
     },
     {
@@ -544,6 +769,51 @@
       "reference": "docs/headless-interactions.md"
     },
     {
+      "id": "tag-input",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css"
+      ],
+      "parts": [
+        {
+          "id": "field",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        },
+        {
+          "id": "tags",
+          "element": "div",
+          "classes": [
+            "syn-inline"
+          ]
+        },
+        {
+          "id": "remove",
+          "element": "button",
+          "classes": [
+            "syn-button"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "disabled",
+        "readonly",
+        "required"
+      ],
+      "intentions": [
+        "enter",
+        "remove",
+        "validate"
+      ],
+      "accessibility": [
+        "Use a labeled named text field with visible comma separator instructions; preserve native form validation and focus."
+      ],
+      "fallback": "Native comma-separated text input, with server-side validation.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
       "id": "toast",
       "behavior_owner": "host",
       "stylesheets": [
@@ -618,6 +888,54 @@
         "Keep content noninteractive; associate description, support Escape and touch."
       ],
       "fallback": "Visible help text.",
+      "reference": "docs/headless-interactions.md"
+    },
+    {
+      "id": "treeview",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "headless/interactions.css"
+      ],
+      "parts": [
+        {
+          "id": "tree",
+          "element": "ul",
+          "classes": [
+            "syn-treeview"
+          ]
+        },
+        {
+          "id": "item",
+          "element": "li",
+          "classes": []
+        },
+        {
+          "id": "label",
+          "element": "span",
+          "classes": []
+        },
+        {
+          "id": "group",
+          "element": "ul",
+          "classes": []
+        }
+      ],
+      "state_hooks": [
+        "aria-expanded",
+        "aria-selected",
+        "tabindex",
+        "hidden"
+      ],
+      "intentions": [
+        "navigate",
+        "expand",
+        "select"
+      ],
+      "accessibility": [
+        "Labeled static tree, roving focus, visible-item navigation, typeahead and single selection; host owns application actions."
+      ],
+      "fallback": "Visible nested list; use native resource outline for links.",
       "reference": "docs/headless-interactions.md"
     }
   ]

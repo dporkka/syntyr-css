@@ -12,7 +12,7 @@ class InteractionDiscoveryTests(unittest.TestCase):
         result = self.catalog.get_interaction_recipes(release=CANDIDATE)
         self.assertEqual(result["release_status"], "unreleased_candidate")
         self.assertEqual(result["schema_version"], 1)
-        self.assertEqual(len(result["recipes"]), 10)
+        self.assertEqual(len(result["recipes"]), 12)
         self.assertEqual(result, self.catalog.get_interaction_recipes(release=CANDIDATE))
         self.assertNotIn("actions", result)
         self.assertTrue(all("contract_links" in r for r in result["recipes"]))

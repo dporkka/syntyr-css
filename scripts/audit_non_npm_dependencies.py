@@ -2,7 +2,7 @@
 
 Checks registry crates, every Go checksum entry (a conservative inventory,
 not a reachability claim), pinned docs-maintainer Python dependencies, and
-the optional Laravel fixture's locked public Composer dependencies.
+locked public Composer, Hex and RubyGems fixture dependencies.
 Only package coordinates are transmitted; no source, credentials or Git data.
 Requires network access to the OSV querybatch API, not registry installs.
 """
@@ -24,6 +24,7 @@ INVENTORIES = {
     "requirements-docs.txt": "PyPI",
     "examples/ssr-fixtures/django/requirements.txt": "PyPI",
     "examples/ssr-fixtures/phoenix/mix.lock": "Hex",
+    "examples/ssr-fixtures/rails/Gemfile.lock": "RubyGems",
     "examples/ssr-fixtures/laravel/composer.lock": "Packagist",
 }
 PIN = re.compile(r"([A-Za-z0-9_.-]+)==([A-Za-z0-9_.+!-]+)")
@@ -70,6 +71,33 @@ def package_inventory(root: Path) -> dict[tuple[str, str, str], set[str]]:
                     raise ValueError(f"Expected an exact public Hex lock entry in {relative}")
                 names.add(match[1])
                 entries.add((match[2], match[3]))
+        elif ecosystem == "RubyGems":
+            sections = contents.strip().split("\n\n")
+            headings = [section.splitlines()[0] for section in sections]
+            if headings != ["GEM", "PLATFORMS", "DEPENDENCIES", "BUNDLED WITH"]:
+                raise ValueError(f"Unsupported Gemfile.lock sections in {relative}")
+            specs = sections[0].splitlines()
+            if specs[:3] != ["GEM", "  remote: https://rubygems.org/", "  specs:"]:
+                raise ValueError(f"Expected only the public RubyGems registry in {relative}")
+            platforms = {line.strip() for line in sections[1].splitlines()[1:]}
+            if not platforms or any(not re.fullmatch(r"[a-zA-Z0-9_.-]+", value) for value in platforms):
+                raise ValueError(f"Invalid RubyGems platforms in {relative}")
+            pattern = re.compile(r"    ([A-Za-z0-9_.-]+) \(([0-9]+(?:\.[0-9]+)+)(?:-([a-zA-Z0-9_.-]+))?\)")
+            dependency = re.compile(r"      [A-Za-z0-9_.-]+(?: \([~<>=!, 0-9.A-Za-z-]+\))?")
+            seen = set()
+            for line in specs[3:]:
+                match = pattern.fullmatch(line)
+                if match:
+                    name, version, platform = match.groups()
+                    if platform is not None and platform not in platforms:
+                        raise ValueError(f"Unknown RubyGems platform in {relative}")
+                    key = (name, version, platform)
+                    if key in seen:
+                        raise ValueError(f"Duplicate RubyGems record in {relative}")
+                    seen.add(key)
+                    entries.add((name, version))
+                elif not seen or not dependency.fullmatch(line):
+                    raise ValueError(f"Invalid RubyGems record in {relative}")
         elif ecosystem == "Packagist":
             lock = json.loads(contents)
             if not isinstance(lock, dict):
