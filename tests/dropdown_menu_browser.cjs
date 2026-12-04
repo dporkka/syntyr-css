@@ -205,6 +205,69 @@ async function run(engine, name, url) {
       console.log(name+": nested submenu keyboard, pointer, RTL and teardown passed");
     } finally { await nested.close(); }
 
+    const multi=await browser.newPage({viewport:{width:900,height:700}});
+    try {
+      await multi.goto(url+"/examples/dropdowns.html");
+      await multi.evaluate(async()=>{
+        const {enhanceMenu}=await import("/integrations/dropdown/menu.mjs");
+        const host=document.createElement("section");
+        host.innerHTML='<button id="multi-a" popovertarget="multi-menu" aria-expanded="false">First invoker</button>'+
+          '<button id="multi-b" popovertarget="multi-menu">Second invoker</button>'+
+          '<div id="multi-menu" popover data-syn-menu role="group" aria-label="Actions"><button data-syn-menu-item id="multi-child-open" popovertarget="multi-child">More</button>'+
+          '<div id="multi-child" popover data-syn-menu role="group" aria-label="More"><button data-syn-menu-item id="multi-grand-open" popovertarget="multi-grand">Deep</button>'+
+          '<div id="multi-grand" popover data-syn-menu role="group" aria-label="Deep"><button data-syn-menu-item id="multi-leaf">Leaf</button></div></div></div>';
+        document.querySelector("main").prepend(host);
+        const menus=["multi-menu","multi-child","multi-grand"].map(id=>document.getElementById(id));
+        window.multiDisposers=menus.map(enhanceMenu);
+      });
+      const b=multi.locator("#multi-b");
+      assert.equal(await b.getAttribute("aria-haspopup"),"menu","second invoker enhanced");
+      await b.click();
+      await multi.waitForFunction(()=>document.activeElement.id==="multi-child-open");
+      assert.equal(await b.getAttribute("aria-expanded"),"true");
+      await multi.keyboard.press("ArrowRight");
+      await multi.waitForFunction(()=>document.activeElement.id==="multi-grand-open");
+      await multi.keyboard.press("ArrowRight");
+      await multi.waitForFunction(()=>document.activeElement.id==="multi-leaf");
+      await multi.keyboard.press("Escape");
+      assert.equal(await multi.evaluate(()=>document.activeElement.id),"multi-grand-open");
+      await multi.keyboard.press("Escape");
+      assert.equal(await multi.evaluate(()=>document.activeElement.id),"multi-child-open");
+      await multi.keyboard.press("Escape");
+      await multi.waitForFunction(()=>document.activeElement.id==="multi-b");
+      await multi.evaluate(()=>{
+        const a=document.createElement("button");a.id="multi-c";a.setAttribute("popovertarget","multi-menu");a.textContent="Dynamic invoker";document.querySelector("#multi-b").after(a);
+      });
+      const c=multi.locator("#multi-c");
+      await multi.waitForFunction(()=>document.querySelector("#multi-c").getAttribute("aria-haspopup")==="menu");
+      await c.click();
+      await multi.waitForFunction(()=>document.activeElement.id==="multi-child-open");
+      await multi.keyboard.press("Escape");
+      await multi.waitForFunction(()=>document.activeElement.id==="multi-c");
+      await multi.evaluate(()=>{
+        const c=document.querySelector("#multi-c");
+        c.setAttribute("popovertarget","unrelated-target");
+      });
+      await multi.waitForFunction(()=>document.querySelector("#multi-c").getAttribute("aria-haspopup")===null);
+      await multi.evaluate(()=>{document.querySelector("#multi-c").setAttribute("popovertarget","multi-menu");});
+      await multi.waitForFunction(()=>document.querySelector("#multi-c").getAttribute("aria-haspopup")==="menu");
+      await multi.evaluate(()=>{const c=document.querySelector("#multi-c");window.removedInvoker=c;c.remove();});
+      await multi.waitForFunction(()=>window.removedInvoker.getAttribute("aria-haspopup")===null);
+      await b.click();
+      await multi.waitForFunction(()=>document.activeElement.id==="multi-child-open");
+      await multi.keyboard.press("ArrowRight");
+      await multi.waitForFunction(()=>document.activeElement.id==="multi-grand-open");
+      await multi.keyboard.press("ArrowRight");
+      await multi.waitForFunction(()=>document.activeElement.id==="multi-leaf");
+      await multi.locator("#multi-leaf").click();
+      for(const id of ["multi-grand","multi-child","multi-menu"]) assert.equal(await multi.locator("#"+id).evaluate(e=>e.matches(":popover-open")),false);
+      await multi.evaluate(()=>{window.multiDisposers.reverse().forEach(f=>f());});
+      assert.equal(await b.getAttribute("aria-haspopup"),null);
+      assert.equal(await multi.evaluate(()=>window.removedInvoker.getAttribute("aria-haspopup")),null);
+      assert.equal(await multi.locator("#multi-a").getAttribute("aria-expanded"),"false");
+      console.log(name+": three-level menu and dynamic multiple invokers passed");
+    } finally {await multi.close();}
+
     const nativeNested=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:800}});
     try{
       await nativeNested.goto(url+"/examples/dropdowns.html");
