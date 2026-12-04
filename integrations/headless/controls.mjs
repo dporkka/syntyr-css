@@ -99,10 +99,12 @@ export function enhanceCombobox(select,{search=null,minChars=1,debounceMs=150}={
       input.setAttribute('aria-busy','true');status.textContent='Searching…';
       timer=win.setTimeout(async()=>{
         if(dead||version!==generation)return;
+        if(!select.isConnected||select.matches(':disabled')){sync();return;}
         const abort=new win.AbortController();request=abort;
         try{
           const rows=await search(query,{signal:abort.signal});
           if(dead||version!==generation||abort.signal.aborted)return;
+          if(!select.isConnected||select.matches(':disabled')){sync();return;}
           if(!Array.isArray(rows)||rows.length>100)throw new TypeError('Invalid search results');
           const seen=new Set(), options=[];
           for(const row of rows){
@@ -140,9 +142,9 @@ export function enhanceCombobox(select,{search=null,minChars=1,debounceMs=150}={
       if(!option||!select.contains(option)||!enabledOption(option))return sync();
       select.selectedIndex=option.index;emit(select);sync();input.focus();
     }
-    on(input,'compositionstart',()=>{composing=true;close();});
+    on(input,'compositionstart',()=>{composing=true;close();validate();});
     on(input,'compositionend',()=>{composing=false;render(input.value);});
-    on(input,'input',()=>{if(!composing)render(input.value);});
+    on(input,'input',()=>{if(!composing)render(input.value);else validate();});
     on(input,'keydown',e=>{
       if(e.isComposing||composing||e.altKey||e.ctrlKey||e.metaKey)return;
       if(e.key==='Escape'){if(!popup.hidden||input.value!==select.selectedOptions[0]?.textContent.trim()){e.preventDefault();e.stopPropagation();sync();}return;}
@@ -156,7 +158,10 @@ export function enhanceCombobox(select,{search=null,minChars=1,debounceMs=150}={
     on(select,'invalid',e=>{e.preventDefault();validate();input.focus();});
     on(select,'change',sync);resetLater(select,on,sync);
     const observer=new document.defaultView.MutationObserver(sync);
-    observer.observe(select,{attributes:true,childList:true,subtree:true,characterData:true});cleanups.push(()=>observer.disconnect());
+    observer.observe(select,{attributes:true,childList:true,subtree:true,characterData:true});
+    for(let parent=select.parentElement;parent;parent=parent.parentElement)
+      if(parent.matches('fieldset'))observer.observe(parent,{attributes:true,attributeFilter:['disabled']});
+    cleanups.push(()=>observer.disconnect());
     sync();return {refresh:sync};
   });
 }
