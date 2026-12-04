@@ -2115,6 +2115,34 @@ Refer to [framework integrations](framework-integrations.md) and the
 [progressive enhancement guide (online)](https://syntyr-css.pages.dev/docs/progressive-enhancement.md) for host behavior
 and fallbacks.
 
+## Common application controls
+
+The candidate [native elements reference](https://syntyr-css.pages.dev/examples/native-elements.html#common-controls-title) includes script-free switch, radio segment, single-field OTP, password, quantity, date range, time, datalist and multiselect markup. Load core and the optional native-recipes stylesheet. A switch uses a real checkbox and label; unchecked values are omitted by native form submission. A segmented choice uses a named radio group; toggled action buttons instead use host-managed aria-pressed and the existing view switcher.
+
+Use a single text OTP field to support paste, leading zeros and browser autofill. Never submit secrets via GET. The host must verify codes, authenticate requests and validate numerical bounds and date ordering. Native datalist suggestions are not a complete searchable combobox; use the existing React Aria reference where strict selection and keyboard navigation are needed. Native multiple select is not a removable tag input. For persistent help use descriptions or disclosures. Existing headless toast styling requires host-owned announcements and dismissal; never imply a static toast proves a successful operation.
+
+### Native HTML coverage audit (candidate)
+
+Reference: [HTML elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements) and [input types](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input).
+
+| Category | Elements and disposition |
+| --- | --- |
+| Document and metadata | html, head, body, title, base, link, meta, style: browser/author owned |
+| Sectioning and landmarks | address, article, aside, footer, header, h1–h6, hgroup, main, nav, section, search: semantic layout, native landmarks |
+| Text content | blockquote, dd, div, dl, dt, figcaption, figure, hr, li, menu, ol, p, pre, ul: native or semantic styling |
+| Inline semantics | a, abbr, b, bdi, bdo, br, cite, code, data, dfn, em, i, kbd, mark, q, rp, rt, ruby, s, samp, small, span, strong, sub, sup, time, u, var, wbr: preserve native semantics; specialized multilingual reflow remains to be qualified |
+| Media | audio, img, picture, source, track, video: native media, responsive presentation; captions and art direction host-owned |
+| Embedded content | embed, iframe, object, canvas, map, area: host owns source, accessibility, dimensions and sandbox; no simulated renderer |
+| Editing | del, ins: native revisions; contenteditable requires a host editor contract |
+| Tables | caption, col, colgroup, table, tbody, td, tfoot, th, thead, tr: native table contract |
+| Forms | button, datalist, fieldset, form, input, label, legend, meter, optgroup, option, output, progress, select, textarea: native controls; server validates |
+| Interaction | details, dialog, summary: browser-managed state with documented fallbacks; popover and inert are attributes, not elements |
+| Script and components | script, noscript, slot, template: author-owned; no CSS widget behavior |
+| Emerging and legacy | selectedcontent and other experimental elements: progressive enhancement only; obsolete elements excluded from new recipes |
+| Foreign content | svg, math: separate namespaces; no blanket styling promise |
+
+Input-type disposition: text, search, tel, url, email, password, number, date, datetime-local, month, week, time, color, range, file, checkbox, radio, button, submit, reset use native controls. Hidden is not visual; image requires meaningful alternative text and remains browser-native. Unknown types fall back to text. Browser-native rendering is not proof of cross-engine accessibility or support for every picker.
+
 ---
 
 ## Source: docs/semantic-components.md
@@ -4057,11 +4085,20 @@ MCP `search_registry(query, release, offset)` and
 `0.3.0-alpha.5`. The resolver rejects a native recipe when the host does not
 match. No host installation or runtime execution occurs through MCP.
 
-These new reusable native sources are **not yet independently qualified in
-actual Laravel, Phoenix, Rails or Django runtimes**. Static source and registry
-tests, simulated CSS states, and predecessor framework tests are distinct
-evidence. Run actual host-specific compilation, rendering, hostile-input,
-lifecycle, authorization, CSRF and accessibility tests before production use.
+The optional [Laravel / Livewire native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/laravel)
+stages these exact canonical Blade sources and matching CSS into a disposable
+host. Local qualification with PHP 8.5.12, Laravel 13.45.0 and Livewire 4.4.11
+covers four native tests (16 assertions), tokenless HTTP update rejection
+(419), and actual Chromium and Firefox invalid/valid submissions and escaped
+status rendering. The fixture has its own Composer lock and adds no core
+runtime. This is version-specific evidence, not independent review or a full
+production or accessibility certification.
+
+Phoenix, Rails and Django native runtime qualification remains outstanding.
+Static source and registry tests, simulated CSS states, and native framework
+tests are distinct evidence. Run actual host-specific compilation, rendering,
+hostile-input, lifecycle, authorization, CSRF and accessibility tests before
+production use.
 
 ## Phoenix LiveView (HEEx)
 
@@ -5067,6 +5104,7 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 | [React Aria searchable combobox](#react-aria-searchable-combobox) | Need filtered selection, keyboard option navigation and accessible active focus. | React Aria ComboBox; host owns async fetching and persistence | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [React Aria sortable inventory grid](#react-aria-sortable-inventory-grid) | Need real keyboard grid interactions and client-side sortable columns. | React Aria Table for focus and ARIA; application sorts data | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [Radix noncritical notification](#radix-noncritical-notification) | Show transient noncritical feedback with a tested dismissal lifecycle. | Radix Toast; host owns notification semantics and timing | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
+| [Native application controls](#native-application-controls) | Settings, code entry, multiple selection and scheduling without scripted widgets. | Browser owns native input state; host owns persistence, validation and verification. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py) |
 
 ## Integration contracts
 
@@ -5149,6 +5187,16 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 - **Keyboard:** Focus, dismiss and nonblocking access provided by the toast primitive.
 - **Fallback:** Keep critical or irreversible messages inline or in a real dialog; do not auto-dismiss them.
 - **Regression source:** [examples/headless-react/tests/interactions.spec.ts](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts).
+
+
+### Native application controls
+
+- **Type:** native — **behavior:** Browser owns native input state; host owns persistence, validation and verification..
+- **Source:** [examples/native-elements.html](../examples/native-elements.html); [guide](native-patterns.md).
+- **CSS:** `dist/syntyr.core.css + dist/syntyr.semantic.css + dist/syntyr.native-recipes.css`.
+- **Keyboard:** Native Tab, Space, radio arrow navigation, typing and selection..
+- **Fallback:** Use plain labeled inputs, radio groups and select elements.
+- **Regression source:** [tests/interaction_recipe_browser.py](https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py).
 
 ## Run the regressions
 
@@ -6102,7 +6150,7 @@ For new designs, compose existing `syn-ascii`, geometric frames, theme tokens an
 
 ## Lightweight glyph sequences
 
-The [glyph gallery](../examples/ascii.html#glyph-animations) includes six Braille, six ASCII and six Unicode sequences (open a preview to play or close and reopen to replay): orbits, sweeps, waves, density and terminal activity. The reusable primitive displays literal DOM frames with a single stepped CSS transform. It introduces no runtime, external fonts, images, or pseudo-element text.
+The [glyph gallery](../examples/ascii.html#glyph-animations) includes 18 Braille, 18 ASCII and 18 Unicode sequences (open a preview to play or close and reopen to replay): orbits, sweeps, waves, density and terminal activity. The reusable primitive displays literal DOM frames with a single stepped CSS transform. It introduces no runtime, external fonts, images, or pseudo-element text.
 
 ```html
 <span class="syn-glyph-cycle" aria-hidden="true" tabindex="-1" data-syn-glyph-frames="4">
@@ -6118,6 +6166,8 @@ The [glyph gallery](../examples/ascii.html#glyph-animations) includes six Braill
 Supply exactly four or eight short, single-line frames, with a visible first frame. Set `data-syn-glyph-frames` to the matching count; unsupported counts do not animate. The optional `--syn-glyph-duration` token is clamped to 2–5 seconds (four frames) or 4–5 seconds (eight frames). The animation changes at most twice per second, runs once and returns to the first frame. The first frame is also the static fallback for reduced motion, increased contrast, forced colors and print. Use plain ASCII when glyph coverage is uncertain; Braille patterns are visual decoration, not Braille-language content.
 
 Use only with `aria-hidden="true"` on the entire noninteractive glyph strip. Actual loading state, status text, progress and completion must be supplied by the application separately. Do not replay automatically, flash high-contrast colors, or use these sequences as the only status indicator. The optional ASCII bundle contains all styles; core remains unchanged.
+
+The [glyph animation editor](../examples/animation-editor.html#glyph-editor) searches all 54 presets by family, edits literal frame text and duration, inspects individual frames, and exports standalone HTML/CSS, Syntyr markup, JSX or versioned composition JSON. Twelve status recipes pair a decorative glyph with real, visible status text; the application owns when to announce, update or remove the status. The editor requires JavaScript but exports do not. The CSS export is the existing optional ASCII stylesheet; no new consumer module is required.
 
 ## Optional build-time ASCII CLI
 

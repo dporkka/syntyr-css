@@ -260,7 +260,7 @@
   // implying that a partial component snippet includes its CSS dependencies.
   const knownStylesheets = new Set([
     'syntyr.core.css', 'syntyr.recipes.css', 'syntyr.geometry.css',
-    'syntyr.viz.css', 'syntyr.semantic.css', 'syntyr.utilities.css', 'syntyr.motion.css',
+    'syntyr.viz.css', 'syntyr.semantic.css', 'syntyr.utilities.css', 'syntyr.motion.css', 'syntyr.native-recipes.css',
   ]);
   function standalonePage(card, markup) {
     const badge = card.querySelector('.catalog-card-top .syn-badge');

@@ -10,7 +10,7 @@ with sync_playwright() as p:
     for width in (320, 390, 1280):
         page = browser.new_page(viewport={"width": width, "height": 800})
         page.goto((ROOT / "examples/ascii.html").as_uri())
-        assert page.locator("main article").count() == 36
+        assert page.locator("main article").count() == 72
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
         animation = page.locator(".syn-ascii--typewriter")
         mask = page.locator(".syn-ascii--gradient").first
@@ -38,4 +38,4 @@ with sync_playwright() as p:
         assert prop(page.locator("body > .syn-ascii--typewriter"), "animationName") == "none"
         page.close()
     browser.close()
-print("PASS Chromium: 36 examples, 320/390/1280px reflow, finite motion, reduced motion, forced colors, print and scoping")
+print("PASS Chromium: 72 examples, 320/390/1280px reflow, finite motion, reduced motion, forced colors, print and scoping")

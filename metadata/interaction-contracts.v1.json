@@ -73,6 +73,42 @@
       "reference": "docs/headless-interactions.md"
     },
     {
+      "id": "date-range",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "syntyr.native-recipes.css"
+      ],
+      "parts": [
+        {
+          "id": "root",
+          "element": "div",
+          "classes": [
+            "syn-date-range"
+          ]
+        },
+        {
+          "id": "date",
+          "element": "input",
+          "classes": [
+            "syn-input"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "aria-invalid",
+        "disabled"
+      ],
+      "intentions": [
+        "select"
+      ],
+      "accessibility": [
+        "Label both dates; validate ordering, timezone and bounds on the host."
+      ],
+      "fallback": "Use two native date fields.",
+      "reference": "docs/native-patterns.md"
+    },
+    {
       "id": "dialog",
       "behavior_owner": "browser-and-host",
       "stylesheets": [
@@ -197,6 +233,109 @@
       "reference": "docs/dropdowns.md"
     },
     {
+      "id": "multiselect",
+      "behavior_owner": "browser",
+      "stylesheets": [
+        "syntyr.core.css"
+      ],
+      "parts": [
+        {
+          "id": "input",
+          "element": "select",
+          "classes": [
+            "syn-select"
+          ]
+        },
+        {
+          "id": "option",
+          "element": "option",
+          "classes": []
+        }
+      ],
+      "state_hooks": [
+        "selected",
+        "disabled"
+      ],
+      "intentions": [
+        "select"
+      ],
+      "accessibility": [
+        "Use a labeled multiple select; provide platform-specific help."
+      ],
+      "fallback": "Use a labeled checkbox group.",
+      "reference": "docs/native-patterns.md"
+    },
+    {
+      "id": "one-time-code",
+      "behavior_owner": "browser-and-host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "syntyr.native-recipes.css"
+      ],
+      "parts": [
+        {
+          "id": "input",
+          "element": "input",
+          "classes": [
+            "syn-input",
+            "syn-otp-input"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "aria-invalid",
+        "disabled"
+      ],
+      "intentions": [
+        "enter"
+      ],
+      "accessibility": [
+        "Use one labeled text input with inputmode numeric and autocomplete one-time-code; server verifies codes."
+      ],
+      "fallback": "Use a labeled text field; never convert codes to numbers.",
+      "reference": "docs/native-patterns.md"
+    },
+    {
+      "id": "segmented-control",
+      "behavior_owner": "browser",
+      "stylesheets": [
+        "syntyr.core.css"
+      ],
+      "parts": [
+        {
+          "id": "root",
+          "element": "div",
+          "classes": [
+            "syn-filter-choices"
+          ]
+        },
+        {
+          "id": "choice",
+          "element": "input",
+          "classes": []
+        },
+        {
+          "id": "label",
+          "element": "label",
+          "classes": [
+            "syn-chip"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "checked",
+        "disabled"
+      ],
+      "intentions": [
+        "select"
+      ],
+      "accessibility": [
+        "Use same-name radios in a fieldset with a legend."
+      ],
+      "fallback": "Use ordinary radios.",
+      "reference": "docs/native-patterns.md"
+    },
+    {
       "id": "sortable-table",
       "behavior_owner": "host",
       "stylesheets": [
@@ -247,6 +386,88 @@
       ],
       "fallback": "Use server-sorted links in a native table.",
       "reference": "docs/data-tables.md"
+    },
+    {
+      "id": "switch",
+      "behavior_owner": "browser",
+      "stylesheets": [
+        "syntyr.core.css",
+        "syntyr.native-recipes.css"
+      ],
+      "parts": [
+        {
+          "id": "root",
+          "element": "div",
+          "classes": [
+            "syn-switch-control"
+          ]
+        },
+        {
+          "id": "input",
+          "element": "input",
+          "classes": []
+        },
+        {
+          "id": "label",
+          "element": "label",
+          "classes": []
+        }
+      ],
+      "state_hooks": [
+        "checked",
+        "disabled"
+      ],
+      "intentions": [
+        "toggle"
+      ],
+      "accessibility": [
+        "Use a labeled checkbox with role switch; do not duplicate checked state with aria-checked."
+      ],
+      "fallback": "Use a plain native checkbox.",
+      "reference": "docs/native-patterns.md"
+    },
+    {
+      "id": "toast",
+      "behavior_owner": "host",
+      "stylesheets": [
+        "syntyr.core.css",
+        "headless/interactions.css"
+      ],
+      "parts": [
+        {
+          "id": "region",
+          "element": "div",
+          "classes": [
+            "syn-toast-region"
+          ]
+        },
+        {
+          "id": "message",
+          "element": "div",
+          "classes": [
+            "syn-toast"
+          ]
+        },
+        {
+          "id": "dismiss",
+          "element": "button",
+          "classes": [
+            "syn-button"
+          ]
+        }
+      ],
+      "state_hooks": [
+        "data-tone"
+      ],
+      "intentions": [
+        "announce",
+        "dismiss"
+      ],
+      "accessibility": [
+        "Host manages a preexisting live region, dismissal and timing; critical errors remain visible."
+      ],
+      "fallback": "Use persistent inline alerts.",
+      "reference": "docs/native-patterns.md"
     }
   ]
 }

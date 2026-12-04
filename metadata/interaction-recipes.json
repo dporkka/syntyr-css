@@ -185,6 +185,32 @@
       ],
       "keyboard": "Focus, dismiss and nonblocking access provided by the toast primitive",
       "fallback": "Keep critical or irreversible messages inline or in a real dialog; do not auto-dismiss them."
+    },
+    {
+      "id": "common-native-controls",
+      "title": "Native application controls",
+      "kind": "native",
+      "use_when": "Settings, code entry, multiple selection and scheduling without scripted widgets.",
+      "behavior_owner": "Browser owns native input state; host owns persistence, validation and verification.",
+      "source": "examples/native-elements.html",
+      "docs": "docs/native-patterns.md",
+      "css": [
+        "dist/syntyr.core.css",
+        "dist/syntyr.semantic.css",
+        "dist/syntyr.native-recipes.css"
+      ],
+      "source_markers": [
+        "id=\"common-notifications\"",
+        "id=\"common-code\"",
+        "id=\"common-tags\"",
+        "id=\"common-start\""
+      ],
+      "test_file": "tests/interaction_recipe_browser.py",
+      "test_markers": [
+        "def check_common_controls("
+      ],
+      "keyboard": "Native Tab, Space, radio arrow navigation, typing and selection.",
+      "fallback": "Use plain labeled inputs, radio groups and select elements."
     }
   ]
 }
