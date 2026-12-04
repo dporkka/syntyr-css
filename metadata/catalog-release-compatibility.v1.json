@@ -5,6 +5,46 @@
   "method": "Conservative frozen alpha.4 stylesheet and CSS class-selector coverage; not visual or behavioral certification.",
   "examples": [
     {
+      "id": "catalog-selectable-cards-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-choice-card"
+      ]
+    },
+    {
+      "id": "catalog-split-actions-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-button--icon",
+        "syn-button-group"
+      ]
+    },
+    {
+      "id": "catalog-button-styles-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-button--icon",
+        "syn-button-group"
+      ]
+    },
+    {
+      "id": "catalog-card-styles-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-panel--raised"
+      ]
+    },
+    {
+      "id": "catalog-application-cards-title",
+      "published_css_covered": true,
+      "missing_stylesheets": [],
+      "missing_classes": []
+    },
+    {
       "id": "catalog-buttons-title",
       "published_css_covered": true,
       "missing_stylesheets": [],
@@ -116,9 +156,13 @@
     },
     {
       "id": "catalog-ordered-and-unordered-lists-title",
-      "published_css_covered": true,
+      "published_css_covered": false,
       "missing_stylesheets": [],
-      "missing_classes": []
+      "missing_classes": [
+        "syn-list",
+        "syn-list--accent",
+        "syn-list--compact"
+      ]
     },
     {
       "id": "catalog-definition-list-title",
@@ -199,9 +243,11 @@
     },
     {
       "id": "catalog-geometry-frame-title",
-      "published_css_covered": true,
+      "published_css_covered": false,
       "missing_stylesheets": [],
-      "missing_classes": []
+      "missing_classes": [
+        "syn-frame--accent"
+      ]
     },
     {
       "id": "catalog-viz-bars-title",

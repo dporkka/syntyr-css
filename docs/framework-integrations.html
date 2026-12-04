@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Integrate Syntyr CSS with server-rendered HTML, HTMX, LiveView, Livewire, and frontend frameworks without requiring client-side JavaScript.">
-  <meta name="syntyr-source-sha256" content="5cb931bace8c808e0feb843765c73df0d404ce75ba5ed88350f61ca7390daa5e">
+  <meta name="syntyr-source-sha256" content="db3412e7b06d2acd2bac106ee3a93526e2e992ca633094d81a947177beafcd38">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr CSS integration guide: server-rendered HTML and frontend stacks — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/framework-integrations">
@@ -177,7 +177,7 @@ cache entries). No framework build passed or failed in those attempts.
 Resolve toolchain and dependency availability, then test actual installed
 tarballs in clean consumer apps before upgrading evidence claims.</p>
 <h2 id="copy-a-catalog-example-into-your-stack">Copy a catalog example into your stack</h2>
-<p>The <a href="catalog.html">49-example component catalog</a> has a <strong>Copy HTML</strong> action for
+<p>The <a href="catalog.html">54-example component catalog</a> has a <strong>Copy HTML</strong> action for
 snippets and an optional <strong>Copy full page</strong> action that includes the
 <strong>actual required stylesheets</strong>, the document shell and <code>.syn-root</code> theme
 scope. Copying uses docs-only JavaScript; view the ordinary HTML source
@@ -663,6 +663,35 @@ SSE morph target and return a stable ID for the target.</p>
 and adopt Datastar's documented nonce-based <strong>CSP</strong> mode when forbidding
 <code>unsafe-eval</code>. Syntyr requires neither <code>unsafe-eval</code> nor a nonce.
 Neither framework owns the other's initialization lifecycle.</p>
+<h3 id="export-from-the-component-playground">Export from the component playground</h3>
+<p>Open the <a href="playground.html">component playground</a>, select an example and choose
+<strong>Datastar Core v1.0.5</strong> as the export format. Copy the configured fragment or
+download a complete HTML document. The same canonical markup, CSS module
+selection, theme and token overrides are used for both formats. HTML remains
+the default; the adapter adds a local script reference, not automatic behavior
+conversion. The isolated preview never executes Datastar or submitted forms.</p>
+<p>For a runnable export, place the required Syntyr CSS and the MIT Core bundle
+beside the downloaded document. Obtain the pinned
+<a href="https://github.com/starfederation/datastar/releases/tag/v1.0.5">Datastar v1.0.5 release</a>,
+verify its provenance and retain its license notice. Save its Core bundle as
+<code>datastar-v1.0.5.js</code>. Serve the directory over HTTP (for example
+<code>python3 -m http.server --bind 127.0.0.1 8080</code>) rather than opening a file URL.
+No Datastar runtime is redistributed by Syntyr.</p>
+<p>In the component catalog, the full-page export format selector uses the same pinned runtime adapter and preserves the selected CSS release. Raw snippet copy remains unchanged.</p>
+<p>Choose the <strong>Datastar local customer filter</strong> example for a labeled native
+search input with a local-only signal and fixed expressions. Without scripts
+all records remain visible. When embedding repeated filters, give each a
+distinct lowercase instance identifier to namespace its signal and input ID.
+Additional recipes include a native disclosure with optional state feedback, a preference checkbox and a radio-group dashboard view selector. All use fixed expressions and distinct local signal names. Native controls remain operable without the runtime; both dashboard views are readable without JavaScript. The radio group is not an ARIA tab widget. Do not assemble expressions from user input. The examples have no network
+requests; the separate SSE search example above demonstrates a real backend.</p>
+<p>For server requests, allowlist expected public signals and bound their sizes;
+never trust signal state as authorization. Use read-only GET for retrieval and
+CSRF-protected non-GET requests for mutations, enforce session and resource
+authorization server-side, and keep tokens and secrets out of signals.
+Use bounded SSE connections, cancel work on disconnect, and escape HTML
+before serialization. Keep the theme root and focused input outside the
+patch target. Review runtime CSP requirements before deployment; the
+playground does not relax its preview CSP.</p>
 <h2 id="unpoly">Unpoly</h2>
 <p><a href="https://github.com/dporkka/syntyr-css/blob/main/examples/unpoly.html">Runnable Unpoly 3.15.0 demo</a>
 shares the <a href="https://github.com/dporkka/syntyr-css/blob/main/examples/hypertext_server.py">local HTTP server</a>
@@ -704,6 +733,22 @@ outside any fragment Unpoly replaces; do not interpret <code>.up-loading</code> 
 reason to suppress keyboard interaction or hide results. Syntyr does not
 include Unpoly or override its default CSS.</p>
 <h2 id="react-nextjs">React / Next.js</h2>
+<h3 id="copy-owned-tsx-source-experimental">Copy-owned TSX source (experimental)</h3>
+<p><a href="../packages/react/src/index.tsx">Download primitives.tsx</a> and retain the
+<a href="../LICENSE">MIT license</a>, or install the same source plus its CSS and
+license into an existing React TypeScript project using the optional registry:</p>
+<pre tabindex="0"><code class="language-sh">npx shadcn@latest add https://syntyr-css.pages.dev/registry/r/react-primitives.json
+</code></pre>
+<p>This source-candidate registry item is available after deployment of the
+corresponding site build. It contains SyntyrRoot, Button, Card, Badge, Input,
+Select and Textarea. The registry copies source to
+<code>syntyr/react/primitives.tsx</code> and CSS to <code>syntyr/css/syntyr.core.css</code>.
+Import the CSS once at the application's root; import the components from the
+copied TSX file. An existing React 18.3 or 19 project with TypeScript is
+required. No Syntyr React package installation or client directive is required
+for these presentational components. The universal local Python installer
+intentionally rejects React items; use the source download or the shadcn CLI.
+The core HTML/CSS workflow is unchanged.</p>
 <pre tabindex="0"><code class="language-jsx">import &quot;./syntyr.core.css&quot;;
 
 export function StatusCard({ status }) {
@@ -795,8 +840,10 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-2" href="#lit-web-components">Lit / Web Components</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#alpinejs">Alpine.js</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#datastar-signals-htmlsse-morphing">Datastar (signals + HTML/SSE morphing)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#export-from-the-component-playground">Export from the component playground</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#unpoly">Unpoly</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#react-nextjs">React / Next.js</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#copy-owned-tsx-source-experimental">Copy-owned TSX source (experimental)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#vue-nuxt-and-svelte-sveltekit">Vue / Nuxt and Svelte / SvelteKit</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#runnable-sveltekit-3-form-action-and-nested-layout-reference">Runnable SvelteKit 3 form-action and nested-layout reference</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#astro-hugo-zola-django-rails-gotempl-and-rust-templates">Astro, Hugo, Zola, Django, Rails, Go/templ and Rust templates</a>
@@ -828,8 +875,10 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-2" href="#lit-web-components">Lit / Web Components</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#alpinejs">Alpine.js</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#datastar-signals-htmlsse-morphing">Datastar (signals + HTML/SSE morphing)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#export-from-the-component-playground">Export from the component playground</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#unpoly">Unpoly</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#react-nextjs">React / Next.js</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#copy-owned-tsx-source-experimental">Copy-owned TSX source (experimental)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#vue-nuxt-and-svelte-sveltekit">Vue / Nuxt and Svelte / SvelteKit</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#runnable-sveltekit-3-form-action-and-nested-layout-reference">Runnable SvelteKit 3 form-action and nested-layout reference</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#astro-hugo-zola-django-rails-gotempl-and-rust-templates">Astro, Hugo, Zola, Django, Rails, Go/templ and Rust templates</a>
