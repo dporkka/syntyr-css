@@ -87,6 +87,7 @@ class CloudflareSiteTests(unittest.TestCase):
             # only the exact first-party script tags, not arbitrary scripts.
             exact_scripts = {
                 "docs/reference.html": ('<script src="reference-search.js" defer></script>',),
+                "docs/typography-studio.html": ('<script src="typography-studio.js" defer></script>',),
                 "examples/animation-editor.html": ('<script type="module" src="animation-editor.mjs"></script>',),
                 "examples/animation-gallery.html": ('<script type="module" src="animation-gallery.mjs"></script>',),
                 "examples/animation-timeline.html": ('<script type="module" src="animation-timeline.mjs"></script>',),
