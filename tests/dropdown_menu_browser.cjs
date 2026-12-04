@@ -173,6 +173,11 @@ async function run(engine, name, url) {
         assert.equal(await isOpen(child),true,"logical forward arrow opens child");
         assert.equal(await isOpen(parent),true,"parent remains open");
         await nested.waitForFunction(()=>document.activeElement.id==="nested-settings");
+        assert.equal(await opener.getAttribute("aria-haspopup"),"menu");
+        await nested.waitForFunction(()=>document.querySelector("#nested-open").getAttribute("aria-expanded")==="true");
+        assert.match(await child.ariaSnapshot(), /menu "Manage workspace"/);
+        assert.match(await child.ariaSnapshot(), /menuitem "Settings"/);
+
         await nested.keyboard.press("ArrowDown");
         assert.equal(await nested.evaluate(()=>document.activeElement.id),"nested-members","child owns arrow navigation");
         await nested.keyboard.press(dir==="ltr"?"ArrowLeft":"ArrowRight");
@@ -195,7 +200,8 @@ async function run(engine, name, url) {
       await nested.evaluate(()=>window.disposeNested());
       assert.equal(await opener.getAttribute("role"),null);
       assert.equal(await opener.getAttribute("aria-haspopup"),null);
-      assert.equal(await child.getAttribute("role"),null);
+      assert.equal(await child.getAttribute("role"),"group");
+      assert.equal(await parent.getAttribute("role"),"group");
       console.log(name+": nested submenu keyboard, pointer, RTL and teardown passed");
     } finally { await nested.close(); }
 
@@ -206,7 +212,7 @@ async function run(engine, name, url) {
       await nativeNested.locator("#nested-open").click();
       assert.equal(await nativeNested.locator("#nested-child").evaluate(el=>el.matches(":popover-open")),true);
       assert.equal(await nativeNested.locator("#nested-parent").evaluate(el=>el.matches(":popover-open")),true);
-      assert.equal(await nativeNested.locator("#nested-child").getAttribute("role"),null);
+      assert.equal(await nativeNested.locator("#nested-child").getAttribute("role"),"group");
       await nativeNested.keyboard.press("Escape");
       await nativeNested.keyboard.press("Escape");
       await nativeNested.locator("#nested-fallback summary").click();

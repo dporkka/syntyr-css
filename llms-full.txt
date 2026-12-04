@@ -5377,9 +5377,9 @@ For a nested menu, place a named auto popover inside its parent menu and give it
 
 ```html
 <button type="button" popovertarget="workspace-menu">Workspace actions</button>
-<div id="workspace-menu" popover data-syn-menu aria-label="Workspace actions" class="syn-popover syn-dropdown">
+<div id="workspace-menu" popover data-syn-menu role="group" aria-label="Workspace actions" class="syn-popover syn-dropdown">
   <button type="button" data-syn-menu-item popovertarget="manage-menu" class="syn-dropdown__item">Manage</button>
-  <div id="manage-menu" popover data-syn-menu aria-label="Manage workspace" class="syn-popover syn-dropdown syn-popover--anchored">
+  <div id="manage-menu" popover data-syn-menu role="group" aria-label="Manage workspace" class="syn-popover syn-dropdown syn-popover--anchored">
     <a href="/settings" data-syn-menu-item class="syn-dropdown__item">Settings</a>
   </div>
   <a href="/help" data-syn-menu-item class="syn-dropdown__item">Help</a>
