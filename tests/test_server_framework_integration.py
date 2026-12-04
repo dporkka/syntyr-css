@@ -151,7 +151,11 @@ class ServerFrameworkIntegrationTests(unittest.TestCase):
             self.assertIn("examples/" + path, guide)
             self.assertIn("examples/" + path, llms)
         self.assertNotIn("<script", node_html.lower())
-        self.assertNotIn("<script", templ_markup.lower())
+        native_markup, optional_markup = templ_markup.split("templ DatastarWorkspace", 1)
+        self.assertNotIn("<script", native_markup.lower())
+        self.assertEqual(optional_markup.lower().count("<script"), 1)
+        self.assertIn("if hasRuntime {", optional_markup)
+        self.assertIn('src="/assets/datastar-v1.0.5.js"', optional_markup)
         self.assertNotIn('"./server-components-node"', (ROOT / "package.json").read_text())
 
     def test_opt_in_htmx_and_datastar_fragments_reuse_node_components(self):

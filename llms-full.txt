@@ -3932,12 +3932,14 @@ The bridge is **presentation-only**. It styles the cursor on Syntyr buttons
 during `data-loading`, `.htmx-request`, `.up-active`,
 `.phx-click-loading`, `.phx-submit-loading`, `.phx-change-loading`, or
 `[data-syn-state="loading"]`. It also supports `turbo-frame[busy]` and
-request classes on enclosing HTMX, Unpoly and LiveView forms.
+request classes on enclosing HTMX, Unpoly and LiveView forms, and
+`form[aria-busy="true"]` for Turbo sibling-frame submissions.
 Datastar can explicitly bind `data-syn-state` to its own request-indicator
 signal; Syntyr does not inspect or create Datastar signals. It never manages
 `aria-busy`, disabled state, network requests, focus, announcements,
-morphing, DOM lifecycle, or retries. Native disabled buttons retain
-their disabled cursor; visual feedback does not block double submissions.
+morphing, DOM lifecycle, or retries. Ordinary disabled controls retain their disabled cursor. Explicitly busy submit
+buttons retain a progress cursor even while disabled; the host still owns the
+disabled state and duplicate-submission prevention.
 
 Keep `.syn-root` and `data-syn-theme` on a stable ancestor **outside**
 the element that Turbo/HTMX replaces or that LiveView/Livewire morphs.
@@ -4015,10 +4017,10 @@ and [examples/hypertext_server.py](https://github.com/dporkka/syntyr-css/blob/ma
 
 The server must return a matching `<turbo-frame id="campaign-results">`
 element. Turbo toggles `turbo-frame[busy]` while it fetches a replacement. The
-optional CSS bridge styles enabled Syntyr buttons **inside** a busy frame;
-for a button outside that frame, bind an application-owned
-`data-syn-state="loading"` rather than expecting CSS to infer cross-frame
-request ownership.
+optional CSS bridge styles enabled Syntyr buttons **inside** a busy frame.
+Turbo's submitting form can have `aria-busy="true"`, which also styles its
+submit button when the target frame is a sibling. Other unrelated controls
+require an explicit application-owned loading state.
 For the runnable example, start `python3 examples/hypertext_server.py` and
 open `http://127.0.0.1:8767/examples/turbo.html`. The server distinguishes
 `Turbo-Frame: customer-results` from native navigation, returns a matching
@@ -4083,7 +4085,10 @@ survival, and no-JavaScript form fallback in Chromium and Firefox
 (and in WebKit only on a compatible Playwright container). The demo servers
 also have request/response tests. Simulated browser checks confirm that
 Livewire 4's `data-loading` and LiveView's `phx-*loading` cursor selectors
-are scoped to Syntyr and do not override native disabled controls.
+are scoped to Syntyr. Busy submit buttons may show progress while disabled;
+this does not enable them. Run the dedicated CSS/focus regression with
+`python3 tests/server_framework_browser.py --browsers chromium,firefox,webkit`.
+These simulated checks do not substitute for actual framework lifecycle tests.
 This is **not** a claim that Phoenix,
 Laravel, Rails, or Go application runtime tests have run. Add framework-owned
 end-to-end tests when adopting templates.
