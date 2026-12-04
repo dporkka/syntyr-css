@@ -92,7 +92,12 @@ const server=http.createServer((req,res)=>{
  await page.locator('#timeline-repeat').fill('1');
  await page.locator('#timeline-gap').fill('0');
  await page.locator('#timeline-play').click();
- assert.equal(await page.locator('#timeline-preview').evaluate(n=>n.getAnimations({subtree:true}).length),6);
+ // Playback runs on a real clock. A separate browser round trip may
+ // arrive after a short clip finishes (fill:none removes it from
+ // getAnimations). Seek to a known playhead before asserting counts.
+ await page.locator('#timeline-seek').evaluate(n=>{n.value=0;n.dispatchEvent(new Event('input'));});
+ const initial=await page.locator('#timeline-preview').evaluate(n=>n.getAnimations({subtree:true}).map(a=>[a.playState,a.currentTime]));
+ assert.equal(initial.length,6);assert.ok(initial.every(([state,time])=>state==='paused'&&time===0));
  await page.locator('#timeline-seek').evaluate(n=>{n.value=600;n.dispatchEvent(new Event('input'));});
  const later=await page.locator('#timeline-preview').evaluate(n=>n.getAnimations({subtree:true}).map(a=>[a.playState,a.currentTime]));
  assert.equal(later.length,3);assert.ok(later.every(([state,time])=>state==='paused'&&time===600));

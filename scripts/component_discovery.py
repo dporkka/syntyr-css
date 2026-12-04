@@ -1,6 +1,6 @@
 """Build public search records from the canonical gallery, blocks and API."""
 import json
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 import re
 from pathlib import PurePosixPath
@@ -129,6 +129,13 @@ def add_asset_details(files, entries):
     gallery = {r["id"]: r for r in json.loads(files["metadata/component-gallery.v1.json"])["examples"]}
     blocks = {"block-title-" + r["id"]: r for r in json.loads(files["metadata/section-composer.v1.json"])["sections"]}
     trust = {"trust-" + r["id"]: r for r in json.loads(files["assets/trust/manifest.json"])["assets"]}
+    loading = {}
+    for match in re.finditer(r'<article[^>]*id="(loading-[a-z0-9-]+)"[^>]*>(.*?)</article>', files["examples/animation-gallery.html"].decode(), re.S):
+        key, card = match.groups()
+        source = re.search(r'<details class="loading-source">.*?<pre><code>(.*?)</code></pre>', card, re.S)
+        if source is None:
+            raise ValueError("Missing loading export: " + key)
+        loading[key] = unescape(source.group(1))
     for row in entries:
         kind, href = row["kind"], row["href"]
         detail = detail_path(kind, href)
@@ -158,6 +165,15 @@ def add_asset_details(files, entries):
             if kind in {"component", "block"}:
                 item = gallery[key] if kind == "component" else blocks[key]
                 body.append('<h2>HTML source</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>' + escape(item["html"]) + '</code></pre>')
+            if kind == "motion":
+                if key in loading:
+                    snippet = loading[key]
+                    export = detail.lstrip("/") + "snippet.txt"
+                    files[export] = (snippet + "\n").encode("utf-8")
+                    body.append('<h2>HTML source</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>' + escape(snippet) + '</code></pre>')
+                    body.append(f'<p><a href="{detail}snippet.txt" download>Download HTML snippet</a> · <a href="/dist/syntyr.core.css" download>Candidate core CSS</a> · <a href="/dist/syntyr.motion.css" download>Candidate motion CSS</a></p>')
+                else:
+                    body.append('<p><a href="/examples/animation-gallery.html">Explore interactive motion previews</a> · <a href="/examples/animation-editor.html">Customize animations and export</a></p>')
             body.append('<p><a href="/docs/distribution.html">Installation and release compatibility guide</a></p>')
         body.append(f'<p><a class="syn-button syn-button--primary" href="{source}">View original preview and source</a></p>')
         body.append('<p><a href="/LICENSE">MIT license</a> · <a href="/search/">Back to search</a></p>')

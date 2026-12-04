@@ -5,6 +5,43 @@
   "method": "Conservative frozen alpha.4 stylesheet and CSS class-selector coverage; not visual or behavioral certification.",
   "examples": [
     {
+      "id": "catalog-business-cards-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-avatar"
+      ]
+    },
+    {
+      "id": "catalog-segmented-controls-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-chip",
+        "syn-filter-choices"
+      ]
+    },
+    {
+      "id": "catalog-expandable-card-title",
+      "published_css_covered": false,
+      "missing_stylesheets": [],
+      "missing_classes": [
+        "syn-list"
+      ]
+    },
+    {
+      "id": "catalog-expressive-surfaces-title",
+      "published_css_covered": true,
+      "missing_stylesheets": [],
+      "missing_classes": []
+    },
+    {
+      "id": "catalog-editorial-cards-title",
+      "published_css_covered": true,
+      "missing_stylesheets": [],
+      "missing_classes": []
+    },
+    {
       "id": "catalog-selectable-cards-title",
       "published_css_covered": false,
       "missing_stylesheets": [],
