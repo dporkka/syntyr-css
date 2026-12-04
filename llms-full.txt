@@ -3301,7 +3301,7 @@ reviewed consistently before `1.0.0`. It is not a new compatibility guarantee.
 | `syntyr.media.css`: `syn-media-rail--controls`, `syn-media-rail--markers`, `data-syn-scroll-label` | Experimental alpha.5 progressive carousel affordances; require CSS Overflow 5 and anchor positioning | Evaluate cross-browser parity and marker accessibility before v1 |
 | `syntyr.recipes.css`, `syntyr.geometry.css` | Experimental, opt-in | Evaluate for individual stabilization |
 | `syntyr.effects.css`, `syntyr.utilities.css` | Experimental, opt-in | Evaluate for individual stabilization |
-| `syntyr.motion.css` `data-syn-animate` presets, `--syn-animation-*` speed/loop/rotation controls and optional `syntyr.animate.mjs` loops | Experimental alpha.5 opt-in; not published in alpha.4 | Evaluate naming, reduced-motion behavior and semantic exits before stabilization |
+| `syntyr.motion.css` `data-syn-animate` presets, `--syn-animation-*` speed/loop/rotation controls and optional `syntyr.animate.mjs` loops | Experimental alpha.5 opt-in; not published in alpha.4 | Evaluate naming, reduced-motion behavior and semantic exits before stabilization; SVG stroke/electron/grid presets and native wrapper triggers remain experimental |
 | `syn-logo-marquee`, `syn-logo-marquee__row`, group/track selectors and `--syn-logo-*` tokens | Experimental alpha.5 CSS-only logo strip, not in published alpha.4 | Verify seamless looping, responsive sizing, and reduced-motion fallback before stabilization |
 | `syntyr.css`, `syntyr.all.css` | Public convenience bundles | Maintain documented contents/meaning at v1 |
 | `terminal/palettes.json` | Optional example/palette asset | Separate compatibility decision from CSS |
@@ -3334,7 +3334,7 @@ as a permanent compatibility commitment by default.
 | `.syn-button`, `.syn-input`, `.syn-select`, `.syn-textarea`, `.syn-table`, `.syn-table-wrap` | Common native controls and readable tabular content | Advanced widget behavior, grid interaction and framework states |
 | `.syn-heading`, `.syn-muted`, `.syn-badge` | Small portable typographic affordances | Theme-specific graphic treatments and decorative variants |
 | `--syn-bg`, `--syn-surface`, `--syn-text`, `--syn-muted`, `--syn-accent`, `--syn-on-accent`, `--syn-frame` | Minimal semantic palette roles; values may change for contrast fixes | Internal derived shades and theme-specific effect tokens |
-| `--syn-font`, `--syn-radius`, `--syn-space-1` through `--syn-space-4` | Basic typography, shape and spacing customization | Experimental component-local layout overrides |
+| `--syn-font`, `--syn-radius`, `--syn-space-1`, `--syn-space-2`, `--syn-space-3`, `--syn-space-4` | Basic typography, shape and spacing customization | Experimental component-local layout overrides |
 | `data-syn-theme`, native HTML and semantic ARIA states | Token-based theme boundaries and state presentation | Freezing every named palette, intensity and density profile |
 
 The list is deliberately small and **not exhaustive**. Additional existing
@@ -3345,6 +3345,27 @@ two independent, non-showcase consumer contexts, has documented composition and
 extension behavior, passes browser/accessibility review, and has no necessary
 framework-specific coupling. Consider opt-in `.syn-semantic` independently
 once the accessibility and scope review is complete.
+
+### Machine-checked proposal
+
+The maintainer regression suite checks the proposed minimum surface against
+the current generated CSS contract. A reviewed fixture at
+`tests/fixtures/proposed-v1-contract.json` records only the core stylesheet
+entrypoint, the shortlisted selectors and token names provided by core, and
+the presence of the theme attribute (not a frozen set of theme names).
+The tests verify that the fixture agrees with this table and that the
+generated inventory still exports the proposal. Run from the source checkout:
+
+```sh
+python3 -m unittest discover -s tests -p test_api_stability_documentation.py -v
+```
+
+A failure requires explicit review of a proposed change, not automatic
+restoration of an experimental API. The fixture is a minimum-surface
+proposal, not a published release snapshot or a v1 certification. The
+existing full contract diff remains useful for migration analysis; its
+report alone cannot establish visual, behavioral, or accessibility
+compatibility. Browser and consumer adoption evidence remain separate gates.
 
 Versioned release assets and pre-v1 compatibility rules remain unchanged.
 Removal of unnecessary experimental aliases is possible **before** the v1
@@ -4177,11 +4198,13 @@ verify its provenance and retain its license notice. Save its Core bundle as
 `python3 -m http.server --bind 127.0.0.1 8080`) rather than opening a file URL.
 No Datastar runtime is redistributed by Syntyr.
 
+In the component catalog, the full-page export format selector uses the same pinned runtime adapter and preserves the selected CSS release. Raw snippet copy remains unchanged.
+
 Choose the **Datastar local customer filter** example for a labeled native
 search input with a local-only signal and fixed expressions. Without scripts
 all records remain visible. When embedding repeated filters, give each a
 distinct lowercase instance identifier to namespace its signal and input ID.
-Do not assemble expressions from user input. The example has no network
+Additional recipes include a native disclosure with optional state feedback, a preference checkbox and a radio-group dashboard view selector. All use fixed expressions and distinct local signal names. Native controls remain operable without the runtime; both dashboard views are readable without JavaScript. The radio group is not an ARIA tab widget. Do not assemble expressions from user input. The examples have no network
 requests; the separate SSE search example above demonstrates a real backend.
 
 For server requests, allowlist expected public signals and bound their sizes;
@@ -6064,6 +6087,56 @@ not impose arbitrary CSS size budgets. Use the library's existing deterministic
 build and performance tests and measure real browser behavior.
 
 Try the [seven-theme static Viz gallery](../examples/viz.html).
+
+## Optional chart and Mermaid adapter (unreleased)
+
+For applications that want a renderer rather than CSS hooks alone, the
+candidate adds the separately imported `@syntyr/css/charts` ESM module.
+It does not change core or Viz CSS and has no mandatory dependencies.
+
+```js
+import { renderChart, diagramExamples, renderMermaid } from '@syntyr/css/charts';
+
+const svg = renderChart({
+  type: 'bar',
+  title: 'Monthly revenue',
+  data: [{ label: 'Jan', value: 12 }, { label: 'Feb', value: 30 }]
+});
+// Server-render into a themed figure, or save as an SVG file.
+```
+
+Supported numeric charts: vertical and horizontal bars, line, area,
+scatter (optional numeric x coordinates for every point), and donut.
+The bounded input is 1–100 points; values must be finite numbers, and
+donuts require nonnegative values with a positive total. The SVG contains
+a title and complete textual data description. For dense charts, provide
+a visible table or legend with full labels. The renderer has no tooltip,
+zoom, or multi-series interaction; use an optional application engine
+such as ECharts for those needs.
+
+Mermaid is installed and pinned by the consuming application, not Syntyr.
+Supply an isolated Mermaid engine instance and six-digit hexadecimal colors
+resolved from your Syntyr theme. The adapter serializes calls to that
+instance, disables click bindings, rejects source configuration blocks, and
+returns SVG without mounting it.
+
+```js
+import mermaid from 'mermaid';
+const svg = await renderMermaid(mermaid, 'release-plan', diagramExamples.gantt,
+  { surface: '#ffffff', text: '#171717', accent: '#3261b8', border: '#767676' });
+```
+
+Ten examples are included: flowchart, sequence, state, class, ER, Gantt,
+journey, mindmap, pie and timeline. This API is for trusted, application-owned
+diagram source only. Strict Mermaid configuration is not a complete security
+boundary for arbitrary untrusted input. Do not inject returned SVG from
+untrusted source into the parent document. An untrusted editor needs an
+isolated origin, restrictive CSP, resource limits and audited sanitization.
+Use the same adapter exclusively for the supplied Mermaid instance; other
+direct calls can change its global configuration.
+
+The adapter is opt-in and is not part of the currently published immutable
+alpha.4 release.
 
 ---
 

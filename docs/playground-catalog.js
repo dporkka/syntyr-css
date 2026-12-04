@@ -129,7 +129,7 @@ window.SYNTYR_PLAYGROUND_CATALOG = [
     "id": "catalog-progress-title",
     "title": "Progress indicator",
     "module": "syntyr.core.css",
-    "description": "Native progress exposes a meaningful value to assistive technology.",
+    "description": "Native progress exposes a meaningful value to assistive technology. For indeterminate loading, browse loading icons and animated skeletons.",
     "html": "\u003clabel class=\"syn-label\" for=\"catalog-progress\">Uploading files\u003c/label>\n\u003cprogress id=\"catalog-progress\" class=\"syn-meter\" value=\"65\" max=\"100\">65%\u003c/progress>",
     "keywords": "meter native progress loading",
     "guidance": "Real handlers and field validation belong to the application."

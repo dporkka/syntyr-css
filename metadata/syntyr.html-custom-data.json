@@ -262,6 +262,78 @@
           "description": "Chart tooltip presentation in the viz.css module; use semantic HTML and consult its component example."
         },
         {
+          "name": "syn-chat-actions",
+          "description": "Chat actions presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-artifact",
+          "description": "Chat artifact presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-attachments",
+          "description": "Chat attachments presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-author",
+          "description": "Chat author presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-composer",
+          "description": "Chat composer presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-content",
+          "description": "Chat content presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-header",
+          "description": "Chat header presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-history",
+          "description": "Chat history presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-layout",
+          "description": "Chat layout presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-main",
+          "description": "Chat main presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-message",
+          "description": "Chat message presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-receipt",
+          "description": "Chat receipt presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-sidebar",
+          "description": "Chat sidebar presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-status",
+          "description": "Chat status presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-table",
+          "description": "Chat table presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-toolbar",
+          "description": "Chat toolbar presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-transcript",
+          "description": "Chat transcript presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-chat-workspace",
+          "description": "Chat workspace presentation in the chat.css module; use semantic HTML and consult its component example."
+        },
+        {
           "name": "syn-check",
           "description": "Inline label layout for native checkbox or radio inputs; state remains native."
         },
@@ -946,6 +1018,50 @@
           "description": "Media part of the list row component; see components/patterns.css for markup."
         },
         {
+          "name": "syn-loader",
+          "description": "Loader presentation in the motion.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-loader--bars",
+          "description": "Bars appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--dashed",
+          "description": "Dashed appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--dots",
+          "description": "Dots appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--dual-ring",
+          "description": "Dual ring appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--hourglass",
+          "description": "Hourglass appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--icon",
+          "description": "Icon appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--orbital",
+          "description": "Orbital appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--progress",
+          "description": "Progress appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--ring",
+          "description": "Ring appearance variant of the loader component; see motion.css for styles."
+        },
+        {
+          "name": "syn-loader--ripple",
+          "description": "Ripple appearance variant of the loader component; see motion.css for styles."
+        },
+        {
           "name": "syn-logo",
           "description": "Logo presentation in the components/typography.css module; use semantic HTML and consult its component example."
         },
@@ -1312,6 +1428,22 @@
         {
           "name": "syn-skeleton",
           "description": "Visual loading placeholder; do not mistake styling for live loading state."
+        },
+        {
+          "name": "syn-skeleton--avatar",
+          "description": "Avatar appearance variant of the skeleton component; see motion.css for styles."
+        },
+        {
+          "name": "syn-skeleton--media",
+          "description": "Media appearance variant of the skeleton component; see motion.css for styles."
+        },
+        {
+          "name": "syn-skeleton--pulse",
+          "description": "Pulse appearance variant of the skeleton component; see motion.css for styles."
+        },
+        {
+          "name": "syn-skeleton--shimmer",
+          "description": "Shimmer appearance variant of the skeleton component; see motion.css for styles."
         },
         {
           "name": "syn-skeleton--short",
@@ -1772,6 +1904,9 @@
           "name": "active"
         },
         {
+          "name": "cancelled"
+        },
+        {
           "name": "complete"
         },
         {
@@ -1806,6 +1941,9 @@
         },
         {
           "name": "selected"
+        },
+        {
+          "name": "streaming"
         },
         {
           "name": "unknown"

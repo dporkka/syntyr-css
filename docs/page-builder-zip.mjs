@@ -11,7 +11,14 @@ function crc32(bytes) {
   }
   return (crc ^ 0xffffffff) >>> 0;
 }
-export function createStoredZip(entries, {maxBytes = LIMIT, maxEntries = 128} = {}) {
+export function createStoredZip(entries, options = {}) {
+  return storedZip(entries, options, PERMITTED);
+}
+const TRUST_FILES = /^(?:index\.html|sprite\.svg|collection\.json|README\.txt|LICENSE|assets\/[a-z0-9-]{1,48}\.svg)$/;
+export function createTrustZip(entries) {
+  return storedZip(entries, {maxBytes: 2 * 1024 * 1024, maxEntries: 64}, TRUST_FILES);
+}
+function storedZip(entries, {maxBytes = LIMIT, maxEntries = 128} = {}, permitted) {
   if (!Number.isInteger(maxEntries) || maxEntries < 1 || maxEntries > SITE_ZIP_MAX_ENTRIES ||
       !Array.isArray(entries) || !entries.length || entries.length > maxEntries)
     throw new Error("Invalid ZIP file count");
@@ -21,7 +28,7 @@ export function createStoredZip(entries, {maxBytes = LIMIT, maxEntries = 128} = 
   const items = [];
   let total = 22;
   for (const entry of entries) {
-    if (!entry || typeof entry.name !== "string" || !PERMITTED.test(entry.name))
+    if (!entry || typeof entry.name !== "string" || !permitted.test(entry.name))
       throw new Error("Invalid static site file path");
     if (names.has(entry.name)) throw new Error("Duplicate ZIP file name");
     names.add(entry.name);

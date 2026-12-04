@@ -5,6 +5,7 @@
   const KNOWN_MODULES = new Set([
     "syntyr.core.css",
     "syntyr.ascii.css",
+    "syntyr.chat.css",
     "syntyr.recipes.css",
     "syntyr.geometry.css",
     "syntyr.viz.css",
@@ -58,11 +59,21 @@
       head: '<!-- Self-host the pinned MIT Datastar Core bundle; review all expressions before use. -->\n<script type="module" src="./datastar-v1.0.5.js"></script>' })
   ]);
 
-  function datastarFilter(instance) {
+  function formatHead(format = "html") {
+    const adapter = formats.find(entry => entry.id === format);
+    if (!adapter) throw new Error("Unsupported export format");
+    return adapter.head;
+  }
+
+  function signalPrefix(instance) {
     if (typeof instance !== "string" || !/^[a-z][a-z0-9]{0,31}$/.test(instance)) {
       throw new Error("Invalid Datastar instance identifier");
     }
-    const signal = "_syn_" + instance + "_query";
+    return "_syn_" + instance + "_";
+  }
+
+  function datastarFilter(instance) {
+    const signal = signalPrefix(instance) + "query";
     const id = "syn-" + instance + "-query";
     return [
       '<section class="syn-panel" data-signals:' + signal + '="&quot;&quot;">',
@@ -77,6 +88,55 @@
     ].join("\n");
   }
 
+  const reactiveRecipes = Object.freeze([
+    Object.freeze({id: "filter", title: "Local customer filter", description: "All customers remain visible without JavaScript."}),
+    Object.freeze({id: "disclosure", title: "Native disclosure", description: "Native details remains keyboard operable without JavaScript."}),
+    Object.freeze({id: "toggle", title: "Preference toggle", description: "Native checkbox; optional local state feedback."}),
+    Object.freeze({id: "views", title: "Radio view selector", description: "Native radio group; all views remain available without JavaScript."})
+  ]);
+
+  function reactiveMarkup(kind, instance) {
+    const prefix = signalPrefix(instance);
+    const open = prefix + "open";
+    const enabled = prefix + "enabled";
+    const view = prefix + "view";
+    const id = "syn-" + instance;
+    switch (kind) {
+      case "filter":
+        return datastarFilter(instance);
+      case "disclosure":
+        return [
+          '<section class="syn-panel" data-signals:' + open + '="false">',
+          '  <details data-on:toggle="$' + open + ' = evt.target.open">',
+          '    <summary>Deployment details</summary>',
+          '    <p>All checks are local examples.</p>',
+          '  </details>',
+          '  <p role="status" data-text="$' + open + ' ? &quot;Expanded&quot; : &quot;Collapsed&quot;"></p>',
+          '</section>'
+        ].join("\n");
+      case "toggle":
+        return [
+          '<section class="syn-panel" data-signals:' + enabled + '="false">',
+          '  <h2 class="syn-heading">Notifications</h2>',
+          '  <label class="syn-check" for="' + id + '-enabled"><input id="' + id + '-enabled" type="checkbox" data-bind:' + enabled + '=""> Enable notifications</label>',
+          '  <p role="status" data-text="$' + enabled + ' ? &quot;Enabled locally&quot; : &quot;Disabled locally&quot;"></p>',
+          '</section>'
+        ].join("\n");
+      case "views":
+        return [
+          '<section class="syn-panel" data-signals:' + view + '="&quot;overview&quot;">',
+          '  <fieldset><legend>Dashboard view</legend>',
+          '    <label><input type="radio" name="' + id + '-view" value="overview" checked data-bind:' + view + '=""> Overview</label>',
+          '    <label><input type="radio" name="' + id + '-view" value="activity" data-bind:' + view + '=""> Activity</label>',
+          '  </fieldset>',
+          '  <section data-show="$' + view + ' === &quot;overview&quot;"><h3>Overview metrics</h3><p>3 healthy services</p></section>',
+          '  <section data-show="$' + view + ' === &quot;activity&quot;"><h3>Recent activity</h3><p>Last check succeeded</p></section>',
+          '</section>'
+        ].join("\n");
+      default: throw new Error("Unsupported reactive recipe");
+    }
+  }
+
   function exportParts({ theme, tokens = "", module, markup = "", format = "html" }) {
     if (!THEMES.has(theme)) throw new Error("Unsupported Syntyr theme");
     // Values originate from the documentation sliders, not pasted HTML.
@@ -87,10 +147,8 @@
     const links = requiredStylesheets(module).map(
       name => `<link rel="stylesheet" href="./${name}">`
     );
-    const adapter = formats.find(entry => entry.id === format);
-    if (!adapter) throw new Error("Unsupported export format");
     const head = ["<!-- Self-host these files from one pinned Syntyr release. Put links in <head>. -->",
-      ...links, adapter.head].filter(Boolean).join("\n");
+      ...links, formatHead(format)].filter(Boolean).join("\n");
     const body = '<div class="syn-root" data-syn-theme="' + theme + '" style="' + tokens + '">\n' +
       markup + '\n</div>';
     return { head, body };
@@ -111,6 +169,6 @@
   window.SYNTYR_PLAYGROUND_SNIPPET = Object.freeze({
     requiredStylesheets,
     previewStylesheets,
-    configuredSnippet, configuredDocument, formats, datastarFilter
+    configuredSnippet, configuredDocument, formats, formatHead, datastarFilter, reactiveRecipes, reactiveMarkup
   });
 })();

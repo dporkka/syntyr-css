@@ -8,6 +8,7 @@
   <link id="catalog-framework-stylesheet" rel="stylesheet" href="../dist/syntyr.all.css">
   <link rel="stylesheet" href="docs.css">
   <link rel="stylesheet" href="catalog.css">
+  <script defer src="playground-snippet.js"></script>
   <script defer src="catalog.js"></script>
 </head>
 <body class="syn-root syn-page" data-syn-theme="studio" id="catalog-top">
@@ -162,6 +163,12 @@
           <option value="published-alpha4" selected>Published alpha.4 · CSS-checked examples</option>
           <option value="source-alpha5">Unreleased alpha.5 · all source examples</option>
         </select>
+        <label class="syn-label" for="catalog-export-format">Full-page export format</label>
+        <select id="catalog-export-format" class="syn-input" aria-describedby="catalog-export-note">
+          <option value="html" selected>HTML</option>
+          <option value="datastar">Datastar Core v1.0.5</option>
+        </select>
+        <p id="catalog-export-note" class="syn-caption">Datastar adds a self-hosted script reference to full-page exports only. It does not convert component behavior automatically.</p>
         <p id="catalog-release-note" class="syn-caption" role="status" aria-live="polite">Published alpha.4 selection checks CSS module and class coverage, not full visual or browser compatibility. For production, self-host the pinned CSS.</p>
         </div>
         <div class="syn-actions">
@@ -784,7 +791,7 @@
             <span class="syn-badge">syntyr.core.css</span>
             <span class="catalog-release-label" title="Unreleased alpha.5 source preview">alpha.5 preview</span>
           </div>
-          <p class="syn-muted">Native progress exposes a meaningful value to assistive technology.</p>
+          <p class="syn-muted">Native progress exposes a meaningful value to assistive technology. For indeterminate loading, browse <a href="animation.html#loading-indicators-and-skeletons">loading icons and animated skeletons</a>.</p>
           <span class="catalog-preview-anchor" id="catalog-progress-title-preview" aria-hidden="true"></span>
           <div class="catalog-preview">
 <label class="syn-label" for="catalog-progress">Uploading files</label>

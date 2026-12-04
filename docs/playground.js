@@ -61,15 +61,16 @@
     ? window.SYNTYR_PLAYGROUND_CATALOG : [];
   const catalogMap = new Map(catalog.map(item => [item.id, item]));
   const snippet = window.SYNTYR_PLAYGROUND_SNIPPET;
+  const recipeMap = new Map((snippet?.reactiveRecipes || []).map(entry => ["datastar-" + entry.id, entry]));
   const starterModules = {
     metrics: "syntyr.core.css",
     actions: "syntyr.core.css + syntyr.utilities.css",
     form: "syntyr.core.css + syntyr.utilities.css",
     cards: "syntyr.core.css",
-    "datastar-filter": "syntyr.core.css",
     "starter-custom": "syntyr.core.css"
   };
   function selectedModule() {
+    if (recipeMap.has(example.value)) return "syntyr.core.css";
     return catalogMap.get(example.value)?.module ||
       starterModules[example.value] || "syntyr.core.css";
   }
@@ -78,12 +79,19 @@
     actions: "A native button toolbar; connect actions in your application.",
     form: "Native labeled fields; validation and submission belong to your application.",
     cards: "Semantic marketing cards using a responsive CSS grid.",
-    "datastar-filter": "Opt-in Datastar local filtering; all customers remain visible without JavaScript."
+
   };
   let importedStarter = null;
     let framePending = false;
   if (!example || !theme || !markup || !preview || !viewport || !radius || !padding || !snippet) return;
 
+  for (const [id, recipe] of recipeMap) {
+    if ([...example.options].some(option => option.value === id)) continue;
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = "Datastar — " + recipe.title;
+    example.append(option);
+  }
   for (const entry of snippet.formats) {
     const option = document.createElement("option");
     option.value = entry.id;
@@ -200,12 +208,13 @@ ${snippet.previewStylesheets(selectedModule())}
 
   function loadExample() {
     const item = catalogMap.get(example.value);
-    if (example.value === "datastar-filter") format.value = "datastar";
-    markup.value = example.value === "datastar-filter" ? snippet.datastarFilter("demo") : item ? item.html : (
+    const recipe = recipeMap.get(example.value);
+    if (recipe) format.value = "datastar";
+    markup.value = recipe ? snippet.reactiveMarkup(recipe.id, "demo") : item ? item.html : (
       example.value === "starter-custom" && importedStarter
         ? importedStarter.fragment : (examples[example.value] || examples.metrics));
     markup.dispatchEvent(new Event("syntyr:load-example"));
-    byId("playground-reference-title").textContent = item ? item.title : "Starter example";
+    byId("playground-reference-title").textContent = item ? item.title : recipe?.title || "Starter example";
     byId("playground-reference-module").textContent = selectedModule();
     byId("playground-required-stylesheets").textContent = snippet.requiredStylesheets(
       selectedModule()
@@ -213,7 +222,7 @@ ${snippet.previewStylesheets(selectedModule())}
     byId("playground-reference-description").textContent = item ? item.description :
       (example.value === "starter-custom" && importedStarter
         ? "Imported from Syntyr's starter wizard. This preview uses the current CSS candidate; export against pinned alpha.4 before shipping."
-        : starterGuide[example.value]);
+        : recipe?.description || starterGuide[example.value]);
     byId("playground-reference-guidance").textContent = item ? item.guidance :
       "The documentation examples are illustrative. Implement real application actions yourself.";
     const source = byId("playground-source-link");
