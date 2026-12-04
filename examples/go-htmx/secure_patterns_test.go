@@ -71,12 +71,17 @@ func TestSecurePatternFixture(t *testing.T) {
 		return string(b)
 	}
 	read(req("GET", "/secure/settings", "", false, false, nil), 403)
-	page := read(req("GET", "/secure/settings", "", false, true, nil), 200)
+	nativePage := req("GET", "/secure/settings", "", false, true, nil)
+	if nativePage.Header.Get("Referrer-Policy") != "same-origin" {
+		t.Fatal("native form origin preservation")
+	}
+	page := read(nativePage, 200)
 	if !strings.Contains(page, "<!doctype html") || !strings.Contains(page, "&lt;img src=x&gt;") || strings.Contains(page, "<img src=x>") {
 		t.Fatal(page)
 	}
 	form := url.Values{"csrf": {"fixture-csrf"}, "label": {"Updated"}}
 	read(req("POST", "/secure/settings", "https://foreign.invalid", true, true, form), 403)
+	read(req("POST", "/secure/settings", "null", false, true, form), 403)
 	form.Set("csrf", "bad")
 	read(req("POST", "/secure/settings", origin, true, true, form), 403)
 	form.Set("csrf", "fixture-csrf")
@@ -88,6 +93,10 @@ func TestSecurePatternFixture(t *testing.T) {
 	frag := read(req("GET", "/secure/settings", "", true, true, nil), 200)
 	if strings.Contains(frag, "<!doctype") || !strings.Contains(frag, "Updated") {
 		t.Fatal(frag)
+	}
+	events := read(req("GET", "/secure/events", "", false, true, nil), 200)
+	if !strings.Contains(events, `sse-close="complete"`) || !strings.Contains(events, `hx-target="this" hx-swap="innerHTML"`) {
+		t.Fatal("stream lifecycle markup", events)
 	}
 	a := req("GET", "/secure/stream", "", false, true, nil)
 	defer a.Body.Close()
@@ -103,4 +112,15 @@ func TestSecurePatternFixture(t *testing.T) {
 			t.Fatal(body)
 		}
 	}
+	late := read(req("GET", "/secure/stream", "", false, true, nil), 200)
+	if !strings.Contains(late, "event: snapshot") || !strings.Contains(late, "Unavailable") || !strings.Contains(late, "event: complete") || strings.Contains(late, "Updated") {
+		t.Fatal(late)
+	}
+	refresh := read(req("GET", "/secure/events", "", true, true, nil), 200)
+	if !strings.Contains(refresh, `id="event-panel"`) || !strings.Contains(refresh, "Unavailable") || strings.Contains(refresh, "Updated") {
+		t.Fatal(refresh)
+	}
+	read(req("GET", "/secure/events", "", false, true, nil), 403)
+	read(req("GET", "/secure/stream", "https://foreign.invalid", false, true, nil), 403)
+
 }

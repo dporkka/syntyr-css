@@ -21,8 +21,15 @@ class AgentMcpSdkTests(unittest.TestCase):
                 self.assertGreaterEqual(names, {
                     "search_components", "get_component", "lookup_api",
                     "get_theme_tokens", "validate_markup", "get_interaction_contracts",
-                    "get_interaction_recipes", "search_registry", "resolve_registry", "search_assets", "get_go_export",
+                    "get_interaction_recipes", "search_registry", "resolve_registry", "search_assets", "get_go_export", "generate_glyph",
                 })
+                import shutil
+                if shutil.which("node"):
+                    glyph = await client.call_tool("generate_glyph", {"release": "0.3.0-alpha.5", "pattern": "fractal", "count": 4})
+                    self.assertFalse(glyph.is_error)
+                    self.assertEqual(len(glyph.structured_content["composition"]["frames"]), 4)
+                    denied = await client.call_tool("generate_glyph", {"release": "0.3.0-alpha.4"})
+                    self.assertTrue(denied.is_error)
                 from scripts.export_go import describe
                 for target in ("stdlib", "templ"):
                     export = await client.call_tool("get_go_export", {
@@ -48,6 +55,14 @@ class AgentMcpSdkTests(unittest.TestCase):
                     self.assertFalse(example.is_error)
                     self.assertIn(module, example.structured_content["component"]["stylesheets"])
                     self.assertTrue(example.structured_content["component"]["html"])
+                    typed = await client.call_tool("get_component", {
+                        "name": ident, "release": "0.3.0-alpha.5", "format": "tsx",
+                    })
+                    self.assertFalse(typed.is_error)
+                    self.assertIn("export default function CatalogExample()", typed.structured_content["component"]["tsx"])
+                    self.assertNotIn("html", typed.structured_content["component"])
+                    rejected = await client.call_tool("get_component", {"name": ident, "format": "tsx"})
+                    self.assertTrue(rejected.is_error)
                     denied = await client.call_tool("get_component", {"name": ident})
                     self.assertTrue(denied.is_error)
                 registry = await client.call_tool("search_registry", {

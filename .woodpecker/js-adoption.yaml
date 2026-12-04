@@ -36,6 +36,7 @@ steps:
             - tests/glyph_editor.test.mjs
             - tests/glyph_procedural.test.mjs
             - tests/glyph_visual.test.mjs
+            - tests/glyph_layers.test.mjs
             - scripts/glyph.mjs
             - examples/glyph-*
             - scripts/build_glyph_gallery.py
@@ -58,7 +59,7 @@ steps:
     image: node:24-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54
     commands:
       - node --version && npm --version
-      - node --test tests/animate.test.mjs tests/copy.test.mjs tests/animation-editor.test.mjs tests/ascii_playground.test.mjs tests/ascii_cli.test.mjs tests/compose_cli.test.mjs tests/compose_intent.test.mjs tests/viz-charts.test.mjs tests/pretext_adapter.test.mjs tests/glyph_editor.test.mjs tests/glyph_procedural.test.mjs tests/glyph_visual.test.mjs
+      - node --test tests/animate.test.mjs tests/copy.test.mjs tests/animation-editor.test.mjs tests/ascii_playground.test.mjs tests/ascii_cli.test.mjs tests/compose_cli.test.mjs tests/compose_intent.test.mjs tests/viz-charts.test.mjs tests/pretext_adapter.test.mjs tests/glyph_editor.test.mjs tests/glyph_procedural.test.mjs tests/glyph_visual.test.mjs tests/glyph_layers.test.mjs
       - npm ci --prefix packages/react --ignore-scripts --no-audit --no-fund
       - npm test --prefix packages/react
       - npm ci --prefix examples/react-vite --ignore-scripts --no-audit --no-fund

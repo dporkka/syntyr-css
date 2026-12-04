@@ -65,6 +65,7 @@
   const copyFallback = byId("playground-copy-fallback");
   const format = byId("playground-format");
   const downloadButton = byId("playground-download");
+  const downloadTsx = byId("playground-download-tsx");
   const catalog = Array.isArray(window.SYNTYR_PLAYGROUND_CATALOG)
     ? window.SYNTYR_PLAYGROUND_CATALOG : [];
   const catalogMap = new Map(catalog.map(item => [item.id, item]));
@@ -384,6 +385,7 @@ ${snippet.previewStylesheets(selectedModule())}
   function loadExample() {
     const item = catalogMap.get(example.value);
     const recipe = recipeMap.get(example.value);
+    if (downloadTsx) downloadTsx.disabled = !(item?.id.startsWith("catalog-") && typeof item.tsx === "string");
     if (recipe) format.value = "datastar";
     markup.value = recipe ? snippet.reactiveMarkup(recipe.id, "demo") : item ? item.html : (
       example.value === "starter-custom" && importedStarter
@@ -426,6 +428,19 @@ ${snippet.previewStylesheets(selectedModule())}
   search.addEventListener("input", populateCatalog);
   renderButton.addEventListener("click", render);
   format.addEventListener("change", () => { copyFallback.hidden = true; });
+  if (downloadTsx) downloadTsx.addEventListener("click", () => {
+    const item = catalogMap.get(example.value);
+    if (!item?.id.startsWith("catalog-") || typeof item.tsx !== "string") return;
+    const url = URL.createObjectURL(new Blob([item.tsx], {type: "text/plain;charset=utf-8"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = item.id + ".tsx";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = "Canonical TSX download requested; editor changes are not included.";
+  });
   downloadButton.addEventListener("click", () => {
     const url = URL.createObjectURL(new Blob([snippet.configuredDocument(exportConfig())], {type: "text/html"}));
     const link = document.createElement("a");
