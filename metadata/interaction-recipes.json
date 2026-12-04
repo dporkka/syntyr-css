@@ -216,7 +216,7 @@
       "id": "optional-application-controls",
       "title": "Optional local application controllers",
       "kind": "optional",
-      "use_when": "Enhance fixed single selection, native multiple selection, tabs, descriptions and local feedback.",
+      "use_when": "Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback.",
       "behavior_owner": "Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence.",
       "source": "examples/application-controls.html",
       "docs": "docs/headless-interactions.md",
@@ -235,7 +235,8 @@
       "test_file": "tests/application_controls_browser.cjs",
       "test_markers": [
         "PASS",
-        "no-JS fallback"
+        "no-JS fallback",
+        "Required native select: accessible name, description, invalid focus, and real form serialization."
       ],
       "keyboard": "Combobox arrows, Enter and Escape; tabs arrows, Home and End; native buttons and inputs.",
       "fallback": "Native select and multiple select, visible content and descriptions, masked password and number input."
