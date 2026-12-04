@@ -176,6 +176,22 @@ async function run(engine, name, url) {
       }
     } finally { await native.close(); }
 
+    const desktop = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
+    try {
+      await desktop.goto(url + "/index.html");
+      const groups = desktop.locator(".site-nav-group");
+      assert.equal(await groups.count(), 4);
+      await groups.first().locator("summary").focus();
+      await desktop.keyboard.press("Enter");
+      assert.equal(await groups.first().locator(".site-nav-panel a").first().isVisible(), true);
+      await groups.nth(1).locator("summary").click();
+      assert.equal(await groups.first().locator(".site-nav-panel a").first().isVisible(), false);
+      const panel = groups.nth(1).locator(".site-nav-panel");
+      const rect = await panel.boundingBox();
+      assert.ok(rect.x >= 0 && rect.x + rect.width <= 1441);
+      assert.equal(await panel.getByText("Console Kit").isVisible(), true);
+    } finally { await desktop.close(); }
+
     assert.deepEqual(errors, []);
     await page.close();
     console.log(name + ": optional menu adapter passed");
