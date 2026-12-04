@@ -27,6 +27,14 @@ complete accessible component library, or a pixel-perfect mirror of CSS.
   Invalid and Disabled (**four variants**) with editable placeholder text.
 - New standalone **Syntyr / Navigation v1** and **Syntyr / Table v1**
   components; review frames contain instances rather than copies.
+- Independent **Syntyr / Palette specimen** set `18:156` with fifteen
+  native `Theme` variants and fifteen linked preview instances in sheet
+  [`18:157`](https://www.figma.com/design/Lj8uKUtgJfXMyzVb96x5Q1?node-id=18-157).
+  Readback verified 315 palette-specific paint and radius bindings with
+  zero discrepancies; a temporary instance switched through all fifteen
+  theme choices successfully. All 377 original variables and existing
+  component identities were preserved. This is a specimen family, not
+  an application-wide variable mode or a replacement component library.
 
 Both new review frames were inspected visually. The invalid input preview instance `5:45` was repaired and rechecked at
 280 × 44 px, with original component `5:17` preserved. The primary focus
@@ -36,7 +44,7 @@ rendered-state checks are resolved.
 ## What Figma does not guarantee
 
 The Figma Starter workspace only permits **one variable mode per collection**.
-Theme switching is not implemented as seven modes in a single collection.
+Theme switching is not implemented as fifteen modes in a single collection.
 The source JSON includes 13 literal colors and 2 dimensions per theme;
 the native kit now includes all 13 color roles and both palette dimensions
 per theme. Dimensions use a 16px root assumption; seven source-derived
