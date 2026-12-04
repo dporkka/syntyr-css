@@ -26,6 +26,7 @@ def render():
 def studio():
     data=inventory()
     controls=[]
+    compare_options=''
     for key,label in [('fonts','Font pairing'),('palettes','Text color palette'),('scales','Responsive scale'),('headings','Heading style'),('subheadings','Subheading style')]:
         options = []
         for name, values in data[key].items():
@@ -36,6 +37,8 @@ def studio():
                 label_text += f' — {heading} / {body}'
             options.append(f'<option value="{name}">{escape(label_text)}</option>')
         options = ''.join(options)
+        if key == 'fonts':
+            compare_options = options
         controls.append(f'<label for="{key}">{label}<select id="{key}">{options}</select></label>')
     template = (ROOT/'docs/typography-studio.template.html').read_text()
     headings = []
@@ -46,10 +49,29 @@ def studio():
     for name in data['subheadings']:
         title = escape(name.replace('-', ' ').title())
         subheadings.append(f'<section class="type-example"><h3 class="syn-card-heading">{title}</h3><p class="syn-type-subheading syn-type-subheading--{name}">A foundation for better experiences.</p><code>syn-type-subheading--{name}</code></section>')
-    return template.replace('<!-- PROFILE_CONTROLS -->', '\n'.join(controls)).replace('<!-- HEADING_GALLERY -->', '\n'.join(headings)).replace('<!-- SUBHEADING_GALLERY -->', '\n'.join(subheadings))
+    return template.replace('<!-- PROFILE_CONTROLS -->', '\n'.join(controls)).replace('<!-- COMPARE_OPTIONS -->', compare_options).replace('<!-- HEADING_GALLERY -->', '\n'.join(headings)).replace('<!-- SUBHEADING_GALLERY -->', '\n'.join(subheadings))
+
+def website():
+    # Use existing MIT block sources without changing frozen copy-owned snippets.
+    hero=(ROOT/'blocks/snippets/hero-product.html').read_text()
+    hero=hero.replace('data-syn-theme="studio"', 'data-syn-theme="studio" data-syn-font="modern-product" data-syn-text-palette="pure-minimal" data-syn-type-scale="marketing"',1)
+    hero=hero.replace('class="syn-site-heading"', 'class="syn-display syn-type-heading syn-type-heading--minimal-bold"').replace('class="syn-lede"', 'class="syn-type-subheading syn-type-subheading--lead"')
+    hero=hero.replace('href="/start"','href="#syn-layout-intro-heading"').replace('href="/demo"','href="#source-note"').replace('Start free','Explore the approach')
+    editorial=(ROOT/'blocks/snippets/editorial-intro-split.html').read_text()
+    editorial=editorial.replace('data-syn-theme="studio"', 'data-syn-theme="studio" data-syn-font="editorial" data-syn-text-palette="warm-editorial" data-syn-type-scale="editorial"',1)
+    editorial=editorial.replace('class="syn-heading" id="syn-layout-intro-heading"','class="syn-section-heading syn-type-heading syn-type-heading--editorial-serif" id="syn-layout-intro-heading"').replace('class="syn-lede"','class="syn-type-subheading syn-type-subheading--editorial"')
+    editorial=editorial.replace('href="/approach"','href="#source-note"').replace('href="/work"','href="#syn-hero-product"')
+    return (ROOT/'examples/typography-website.template.html').read_text().replace('<!-- HERO -->',hero).replace('<!-- EDITORIAL -->',editorial)
 
 def outputs():
-    return {ROOT/'metadata/typography-registry.v1.json':render(),ROOT/'docs/typography-studio.html':studio()}
+    if __package__:
+        from .typography_interchange import figma_styles, dtcg_tokens
+    else:
+        from typography_interchange import figma_styles, dtcg_tokens
+    data=inventory()
+    return {ROOT/'metadata/typography-registry.v1.json':render(),ROOT/'docs/typography-studio.html':studio(),ROOT/'examples/typography-website.html':website(),
+            ROOT/'metadata/figma/syntyr-typography.v1.json':json.dumps(figma_styles(data),indent=2,ensure_ascii=False)+'\n',
+            ROOT/'metadata/typography-tokens.v1.json':json.dumps(dtcg_tokens(data),indent=2,ensure_ascii=False)+'\n'}
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

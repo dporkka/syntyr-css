@@ -3,16 +3,16 @@
   "font_loading": "local-installed-only",
   "fonts": {
     "modern-minimal": {
-      "--syn-font": "\"Inter\", system-ui, sans-serif",
-      "--syn-font-display": "\"Inter\", system-ui, sans-serif"
+      "--syn-font": "\"Inter\", \"Inter Variable\", system-ui, sans-serif",
+      "--syn-font-display": "\"Inter\", \"Inter Variable\", system-ui, sans-serif"
     },
     "precision": {
       "--syn-font": "\"Geist\", system-ui, sans-serif",
       "--syn-font-display": "\"Geist\", system-ui, sans-serif"
     },
     "modern-product": {
-      "--syn-font": "\"Inter\", system-ui, sans-serif",
-      "--syn-font-display": "\"Manrope\", system-ui, sans-serif"
+      "--syn-font": "\"Inter\", \"Inter Variable\", system-ui, sans-serif",
+      "--syn-font-display": "\"Manrope\", \"Manrope Variable\", system-ui, sans-serif"
     },
     "soft-modern": {
       "--syn-font": "\"DM Sans\", system-ui, sans-serif",
@@ -27,7 +27,7 @@
       "--syn-font-display": "\"IBM Plex Sans\", system-ui, sans-serif"
     },
     "contemporary": {
-      "--syn-font": "\"Inter\", system-ui, sans-serif",
+      "--syn-font": "\"Inter\", \"Inter Variable\", system-ui, sans-serif",
       "--syn-font-display": "\"Bricolage Grotesque\", system-ui, sans-serif"
     },
     "clean-enterprise": {
@@ -35,11 +35,11 @@
       "--syn-font-display": "\"Public Sans\", system-ui, sans-serif"
     },
     "bold-modern": {
-      "--syn-font": "\"Inter\", system-ui, sans-serif",
+      "--syn-font": "\"Inter\", \"Inter Variable\", system-ui, sans-serif",
       "--syn-font-display": "\"Space Grotesk\", system-ui, sans-serif"
     },
     "creative-studio": {
-      "--syn-font": "\"Manrope\", system-ui, sans-serif",
+      "--syn-font": "\"Manrope\", \"Manrope Variable\", system-ui, sans-serif",
       "--syn-font-display": "\"Syne\", system-ui, sans-serif"
     },
     "architectural": {
@@ -55,7 +55,7 @@
       "--syn-font-display": "\"Poppins\", system-ui, sans-serif"
     },
     "product-launch": {
-      "--syn-font": "\"Inter\", system-ui, sans-serif",
+      "--syn-font": "\"Inter\", \"Inter Variable\", system-ui, sans-serif",
       "--syn-font-display": "\"Inter Tight\", system-ui, sans-serif"
     },
     "editorial": {
@@ -63,7 +63,7 @@
       "--syn-font-display": "\"Playfair Display\", Georgia, serif"
     },
     "luxury-minimal": {
-      "--syn-font": "\"Inter\", system-ui, sans-serif",
+      "--syn-font": "\"Inter\", \"Inter Variable\", system-ui, sans-serif",
       "--syn-font-display": "\"Instrument Serif\", Georgia, serif"
     },
     "refined": {
@@ -71,11 +71,11 @@
       "--syn-font-display": "\"Cormorant Garamond\", Georgia, serif"
     },
     "contemporary-serif": {
-      "--syn-font": "\"Manrope\", system-ui, sans-serif",
+      "--syn-font": "\"Manrope\", \"Manrope Variable\", system-ui, sans-serif",
       "--syn-font-display": "\"Fraunces\", Georgia, serif"
     },
     "publishing": {
-      "--syn-font": "\"Inter\", system-ui, sans-serif",
+      "--syn-font": "\"Inter\", \"Inter Variable\", system-ui, sans-serif",
       "--syn-font-display": "\"Newsreader\", Georgia, serif"
     },
     "academic": {

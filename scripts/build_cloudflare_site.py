@@ -424,6 +424,8 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         ROOT / "llms-full.txt",
         ROOT / "metadata/theme-registry.v1.json",
         ROOT / "metadata/typography-registry.v1.json",
+        ROOT / "metadata/typography-tokens.v1.json",
+        ROOT / "metadata/figma/syntyr-typography.v1.json",
         ROOT / "metadata/components.json",
         ROOT / "metadata/component-gallery.v1.json",
         ROOT / "metadata/interaction-recipes.json",
@@ -458,7 +460,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     # Explicit per-file allowlist: new repo files are private until reviewed.
 
     public_examples = (
-        "business.html", "form-state-contracts.html",
+        "business.html", "form-state-contracts.html", "typography-website.html",
         "media-entertainment.html", "email.html", "chat.html", "common-ui.html", "platform-embed.html", "console.html", "form-composition.html", "geometry-terminal.html", "intensity-geometry.html", "landing.html", "semantic-starter.html",
         "minimalist-patterns.html", "design-states.html", "native-elements.html", "semantic-compositions.html", "native-interactions.html", "native-recipes.html", "resource-outline.html", "query-review.html", "command-launcher.html", "command-launcher.mjs", "native-choice-filter-list.html", "composition-adoption.html", "native-apis.html", "dropdowns.html", "performance-first.html",
         "operations-console.css", "operations-console.html", "pricing.html", "workflow-steps.html", "settings-billing.html", "settings-billing.css",

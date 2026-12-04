@@ -434,3 +434,16 @@ proof of all valid states. See the [catalog](catalog.html) and
 
 Both commands are read-only, emit JSON, and report the unreleased source
 candidate version. No application runtime dependencies or CSS are added.
+
+The Typography Studio supports filtering font profiles, side-by-side comparison, and HTML, CSS, TSX, JSON preset and DTCG exports. DTCG snapshots preserve fluid expressions as explicitly namespaced extensions; fixed rem values are not converted to pixels. The source-generated Figma handoff in `metadata/figma/syntyr-typography.v1.json` provides suggested role sizes at a 16px root, font families, weights and line-height ratios; it is not a claim that live Figma styles or fonts are installed. The specimen includes Latin, Portuguese, Greek, Arabic and Simplified Chinese; actual glyph support depends on the installed face and fallbacks.
+
+### Optional self-hosted WOFF2 packs
+
+The source checkout includes an offline, checksum-pinned pack builder for Inter and Manrope 5.2.8 (upstream Fontsource variable packages, SIL OFL 1.1). Acquire the exact tarball from its official npm registry URL, then run:
+
+```sh
+python3 scripts/build_typography_font_pack.py inter inter-5.2.8.tgz inter-fonts.zip --glyph-report
+python3 scripts/build_typography_font_pack.py manrope manrope-5.2.8.tgz manrope-fonts.zip --glyph-report
+```
+
+The optional glyph report uses installed Fontconfig to inspect real upright WOFF2 cmap coverage of named language specimens. It is not a shaping or whole-language guarantee. Copy the unpacked stylesheet, relative `files/` directory and original OFL license together to a local host. Load the stylesheet explicitly; the core never requests fonts. Inter also includes the original optional weight-italic CSS. Do not rename or alter the font files. The `modern-minimal` and `modern-product` profiles recognize the bundled upstream variable family names. Arabic and Chinese require a separate, appropriately licensed fallback face. No fonts are automatically bundled into core or published by Syntyr.

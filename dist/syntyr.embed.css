@@ -514,16 +514,16 @@
 
   /* Opt-in typography profiles; named fonts are local/host-provided, never downloaded. */
   :where(.syn-root[data-syn-font="modern-minimal"], .syn-root [data-syn-font="modern-minimal"]) {
-    --syn-font: "Inter", system-ui, sans-serif;
-    --syn-font-display: "Inter", system-ui, sans-serif;
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Inter", "Inter Variable", system-ui, sans-serif;
   }
   :where(.syn-root[data-syn-font="precision"], .syn-root [data-syn-font="precision"]) {
     --syn-font: "Geist", system-ui, sans-serif;
     --syn-font-display: "Geist", system-ui, sans-serif;
   }
   :where(.syn-root[data-syn-font="modern-product"], .syn-root [data-syn-font="modern-product"]) {
-    --syn-font: "Inter", system-ui, sans-serif;
-    --syn-font-display: "Manrope", system-ui, sans-serif;
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Manrope", "Manrope Variable", system-ui, sans-serif;
   }
   :where(.syn-root[data-syn-font="soft-modern"], .syn-root [data-syn-font="soft-modern"]) {
     --syn-font: "DM Sans", system-ui, sans-serif;
@@ -538,7 +538,7 @@
     --syn-font-display: "IBM Plex Sans", system-ui, sans-serif;
   }
   :where(.syn-root[data-syn-font="contemporary"], .syn-root [data-syn-font="contemporary"]) {
-    --syn-font: "Inter", system-ui, sans-serif;
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
     --syn-font-display: "Bricolage Grotesque", system-ui, sans-serif;
   }
   :where(.syn-root[data-syn-font="clean-enterprise"], .syn-root [data-syn-font="clean-enterprise"]) {
@@ -546,11 +546,11 @@
     --syn-font-display: "Public Sans", system-ui, sans-serif;
   }
   :where(.syn-root[data-syn-font="bold-modern"], .syn-root [data-syn-font="bold-modern"]) {
-    --syn-font: "Inter", system-ui, sans-serif;
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
     --syn-font-display: "Space Grotesk", system-ui, sans-serif;
   }
   :where(.syn-root[data-syn-font="creative-studio"], .syn-root [data-syn-font="creative-studio"]) {
-    --syn-font: "Manrope", system-ui, sans-serif;
+    --syn-font: "Manrope", "Manrope Variable", system-ui, sans-serif;
     --syn-font-display: "Syne", system-ui, sans-serif;
   }
   :where(.syn-root[data-syn-font="architectural"], .syn-root [data-syn-font="architectural"]) {
@@ -566,7 +566,7 @@
     --syn-font-display: "Poppins", system-ui, sans-serif;
   }
   :where(.syn-root[data-syn-font="product-launch"], .syn-root [data-syn-font="product-launch"]) {
-    --syn-font: "Inter", system-ui, sans-serif;
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
     --syn-font-display: "Inter Tight", system-ui, sans-serif;
   }
   :where(.syn-root[data-syn-font="editorial"], .syn-root [data-syn-font="editorial"]) {
@@ -574,7 +574,7 @@
     --syn-font-display: "Playfair Display", Georgia, serif;
   }
   :where(.syn-root[data-syn-font="luxury-minimal"], .syn-root [data-syn-font="luxury-minimal"]) {
-    --syn-font: "Inter", system-ui, sans-serif;
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
     --syn-font-display: "Instrument Serif", Georgia, serif;
   }
   :where(.syn-root[data-syn-font="refined"], .syn-root [data-syn-font="refined"]) {
@@ -582,11 +582,11 @@
     --syn-font-display: "Cormorant Garamond", Georgia, serif;
   }
   :where(.syn-root[data-syn-font="contemporary-serif"], .syn-root [data-syn-font="contemporary-serif"]) {
-    --syn-font: "Manrope", system-ui, sans-serif;
+    --syn-font: "Manrope", "Manrope Variable", system-ui, sans-serif;
     --syn-font-display: "Fraunces", Georgia, serif;
   }
   :where(.syn-root[data-syn-font="publishing"], .syn-root [data-syn-font="publishing"]) {
-    --syn-font: "Inter", system-ui, sans-serif;
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
     --syn-font-display: "Newsreader", Georgia, serif;
   }
   :where(.syn-root[data-syn-font="academic"], .syn-root [data-syn-font="academic"]) {
@@ -776,6 +776,7 @@
          .syn-root [data-syn-typography="application"] [data-syn-theme]) {
     font-family: var(--syn-font-ui);
   }
+  .syn-root[data-syn-typography="application"] { font-family: var(--syn-font-ui); }
   .syn-root.syn-page { min-height: 100svh; }
   .syn-root :where(h1,h2,h3,h4,p) { margin-block-start: 0; }
   .syn-root :where(h1,h2,h3,h4) { line-height: 1.12; letter-spacing: -.025em; overflow-wrap: anywhere; }
