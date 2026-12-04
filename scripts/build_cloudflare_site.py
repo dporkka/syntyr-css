@@ -374,6 +374,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         ROOT / "integrations/react-native/tokens.ts",
         ROOT / "integrations/react-native/styles.ts",
         ROOT / "examples/react-native/App.tsx",
+        ROOT / "packages/react/src/index.tsx",  # Explicit MIT source download; no package internals.
         ROOT / "metadata/commercial-offers.json",
         ROOT / "agents/syntyr/SKILL.md",
         ROOT / "terminal/palettes.json",

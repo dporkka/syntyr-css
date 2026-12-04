@@ -1,6 +1,6 @@
 """Build an opt-in, dependency-free shadcn universal-item registry for MIT assets.
 
-Each item is copy-owned HTML or CSS with explicit targets. This generator does
+Items are copy-owned HTML/CSS or explicitly opt-in React source with explicit targets. This generator does
 not publish a registry, install packages, use npm, or modify consumer projects.
 """
 from __future__ import annotations
@@ -85,7 +85,19 @@ def generate(registry_url: str = DEFAULT_REGISTRY_URL) -> dict[str, bytes]:
             "registryDependencies": [f"{registry_url}/{module}.json" for module in modules],
             "files": block_files,
         })
+    if "react-primitives" in seen:
+        raise ValueError("Reserved React registry item name")
+    items.append({
+        "name": "react-primitives", "type": "registry:item",
+        "title": "Syntyr React primitives (TSX)",
+        "description": "MIT typed source for seven presentational primitives; requires an existing React app.",
+        "dependencies": [],
+        "registryDependencies": [f"{registry_url}/core.json"],
+        "files": [{"path": "packages/react/src/index.tsx", "type": "registry:file",
+                   "target": "~/syntyr/react/primitives.tsx"}],
+    })
     for item in items:
+        is_react = item["name"] == "react-primitives"
         # Copy-owned MIT files must retain the license notice when installed.
         item["files"].append({"path": "LICENSE", "type": "registry:file",
                               "target": "~/syntyr/LICENSE"})
@@ -100,10 +112,12 @@ def generate(registry_url: str = DEFAULT_REGISTRY_URL) -> dict[str, bytes]:
             **item,
             "files": files,
             "meta": {"syntyrVersion": version, "source": "MIT source candidate",
-                     "runtimeJavaScript": False,
+                     "runtimeJavaScript": is_react,
+                     **({"framework": "react", "requiresExistingReact": True} if is_react else {}),
                      "fileDigests": {f["target"]: hashlib.sha256(f["content"].encode("utf-8")).hexdigest() for f in files}},
             "docs": ("Experimental source-candidate asset. Review exact version, "
-                     "HTML routes, keyboard behavior and integration before production use."),
+                     "HTML routes, keyboard behavior and integration before production use."
+                     + (" Requires host React 18.3 or 19 and TypeScript; import the installed core stylesheet once." if is_react else "")),
         }
         payloads[f"r/{item['name']}.json"] = serialize(payload)
     index = {"$schema": BASE + "registry.json",
