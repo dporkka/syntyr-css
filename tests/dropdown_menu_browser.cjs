@@ -154,6 +154,80 @@ async function run(engine, name, url) {
     assert.deepEqual(lifecycle, { enhanced: true, removedRestored: true, disposed: true },
       "dynamic SSR items and repeat initialization must preserve original semantics");
 
+    const nested = await browser.newPage({viewport:{width:640,height:600}});
+    try {
+      await nested.goto(url+"/examples/dropdowns.html");
+      await nested.evaluate(async()=>{
+        const {enhanceMenu}=await import("/integrations/dropdown/menu.mjs");
+        const parent=document.querySelector("#nested-parent"),child=document.querySelector("#nested-child");
+        const disposeParent=enhanceMenu(parent),disposeChild=enhanceMenu(child);
+        window.disposeNested=()=>{disposeChild();disposeParent();};
+      });
+      const parent=nested.locator("#nested-parent"),child=nested.locator("#nested-child"),opener=nested.locator("#nested-open");
+      const isOpen=l=>l.evaluate(el=>el.matches(":popover-open"));
+      for(const dir of ["ltr","rtl"]){
+        await nested.locator("html").evaluate((e,d)=>e.dir=d,dir);
+        await nested.locator("#nested-trigger").click();
+        await opener.focus();
+        await nested.keyboard.press(dir==="ltr"?"ArrowRight":"ArrowLeft");
+        assert.equal(await isOpen(child),true,"logical forward arrow opens child");
+        assert.equal(await isOpen(parent),true,"parent remains open");
+        await nested.waitForFunction(()=>document.activeElement.id==="nested-settings");
+        assert.equal(await opener.getAttribute("aria-haspopup"),"menu");
+        await nested.waitForFunction(()=>document.querySelector("#nested-open").getAttribute("aria-expanded")==="true");
+        assert.match(await child.ariaSnapshot(), /menu "Manage workspace"/);
+        assert.match(await child.ariaSnapshot(), /menuitem "Settings"/);
+
+        await nested.keyboard.press("ArrowDown");
+        assert.equal(await nested.evaluate(()=>document.activeElement.id),"nested-members","child owns arrow navigation");
+        await nested.keyboard.press(dir==="ltr"?"ArrowLeft":"ArrowRight");
+        assert.equal(await isOpen(child),false);
+        assert.equal(await isOpen(parent),true);
+        assert.equal(await nested.evaluate(()=>document.activeElement.id),"nested-open");
+        await opener.click();
+        assert.equal(await isOpen(child),true,"native pointer invoker opens child");
+        assert.equal(await isOpen(parent),true,"pointer opening keeps parent");
+        await nested.waitForFunction(()=>document.activeElement.id==="nested-settings");
+        await nested.keyboard.press("Escape");
+        assert.equal(await isOpen(child),false);
+        assert.equal(await isOpen(parent),true);
+        assert.equal(await nested.evaluate(()=>document.activeElement.id),"nested-open");
+        await opener.click();
+        await nested.locator("#nested-members").click();
+        assert.equal(await isOpen(child),false);
+        assert.equal(await isOpen(parent),false,"leaf closes entire menu hierarchy");
+      }
+      await nested.evaluate(()=>window.disposeNested());
+      assert.equal(await opener.getAttribute("role"),null);
+      assert.equal(await opener.getAttribute("aria-haspopup"),null);
+      assert.equal(await child.getAttribute("role"),"group");
+      assert.equal(await parent.getAttribute("role"),"group");
+      console.log(name+": nested submenu keyboard, pointer, RTL and teardown passed");
+    } finally { await nested.close(); }
+
+    const nativeNested=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:800}});
+    try{
+      await nativeNested.goto(url+"/examples/dropdowns.html");
+      await nativeNested.locator("#nested-trigger").click();
+      await nativeNested.locator("#nested-open").click();
+      assert.equal(await nativeNested.locator("#nested-child").evaluate(el=>el.matches(":popover-open")),true);
+      assert.equal(await nativeNested.locator("#nested-parent").evaluate(el=>el.matches(":popover-open")),true);
+      assert.equal(await nativeNested.locator("#nested-child").getAttribute("role"),"group");
+      await nativeNested.keyboard.press("Escape");
+      await nativeNested.keyboard.press("Escape");
+      await nativeNested.locator("#nested-fallback summary").click();
+      assert.equal(await nativeNested.locator("#nested-fallback nav a").count(),3);
+      assert.equal(await nativeNested.locator("#nested-fallback nav a").last().isVisible(),true);
+      await nativeNested.locator("#workspace-scope").selectOption("current");
+      await nativeNested.getByRole("checkbox",{name:"Available",exact:true}).last().check();
+      await nativeNested.getByRole("button",{name:"Apply example filters"}).click();
+      const submitted=new URL(nativeNested.url());
+      assert.equal(submitted.searchParams.get("scope"),"current");
+      assert.equal(submitted.searchParams.get("availability"),"available");
+      console.log(name+": no-JS nested popover, disclosure fallback and GET filter passed");
+    } finally {await nativeNested.close();}
+
+
     const native = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 360 } });
     try {
       for (const route of ["/index.html", "/docs/index.html"]) {
@@ -175,6 +249,111 @@ async function run(engine, name, url) {
         assert.equal(await disclosure.locator("nav a").last().isVisible(), true);
       }
     } finally { await native.close(); }
+
+    const desktop = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
+    try {
+      await desktop.goto(url + "/index.html");
+      const groups = desktop.locator(".site-nav-group");
+      assert.equal(await groups.count(), 4);
+      await groups.first().locator("summary").focus();
+      await desktop.keyboard.press("Enter");
+      assert.equal(await groups.first().locator(".site-nav-panel a").first().isVisible(), true);
+      await groups.nth(1).locator("summary").click();
+      assert.equal(await groups.first().locator(".site-nav-panel a").first().isVisible(), false);
+      const panel = groups.nth(1).locator(".site-nav-panel");
+      const rect = await panel.boundingBox();
+      assert.ok(rect.x >= 0 && rect.x + rect.width <= 1441);
+      assert.equal(await panel.getByText("Console Kit").isVisible(), true);
+      const main = await desktop.locator("main").boundingBox();
+      assert.ok(rect.y + rect.height <= main.y + 1, "open desktop navigation must not obscure page content");
+
+    } finally { await desktop.close(); }
+
+    const overlays = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 360 } });
+    try {
+      await overlays.goto(url + "/examples/dropdowns.html");
+      for (const id of ["nav-drawer", "nav-sheet"]) {
+        await overlays.locator("#" + id).evaluate(el => el.showModal());
+        const box = await overlays.locator("#" + id).boundingBox();
+        assert.ok(Math.abs(box.x + box.width - 320) <= 2, id + " touches right edge");
+        assert.ok(Math.abs(box.y + box.height - 360) <= 2, id + " touches bottom edge");
+        assert.ok(box.x >= -1 && box.y >= -1 && box.width <= 321 && box.height <= 361, id + " fits viewport");
+        if (id === "nav-drawer") assert.ok(box.height >= 359, "drawer fills viewport height");
+        else assert.ok(box.width >= 319 && box.height < 360, "sheet fills narrow viewport width");
+        await overlays.locator("#" + id + " button").click();
+        assert.equal(await overlays.locator("#" + id).evaluate(el => el.open), false);
+      }
+      await overlays.setViewportSize({ width: 1280, height: 800 });
+      for (const id of ["nav-wide", "nav-compact"]) {
+        await overlays.locator("#" + id).evaluate(el => el.showPopover());
+        const box = await overlays.locator("#" + id).boundingBox();
+        if (id === "nav-wide") assert.ok(box.width >= 400, "wide panel has intentional width");
+        else assert.ok(box.width <= 200, "compact panel has narrower width");
+        await overlays.locator("#" + id).evaluate(el => el.hidePopover());
+      }
+      for (const dir of ["ltr", "rtl"]) {
+        await overlays.locator("html").evaluate((el,dir)=>el.dir=dir,dir);
+        for (const [id,align] of [["nav-wide","start"],["nav-compact","end"]]) {
+          const panel=overlays.locator("#"+id);
+          await panel.evaluate((el,align)=>{el.classList.add("syn-dropdown--align-"+align);el.showPopover();},align);
+          const box=await panel.boundingBox();
+          const left = (dir==="ltr") === (align==="start");
+          assert.ok(left ? box.x<40 : box.x+box.width>1240, align+" "+dir+" logical alignment");
+          await panel.evaluate(el=>el.hidePopover());
+        }
+      }
+      const slot = await overlays.locator(".syn-dropdown__description").evaluate(el => getComputedStyle(el).display);
+      assert.equal(slot, "block", "description wraps onto its own line");
+    } finally { await overlays.close(); }
+
+    const collision = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
+    try {
+      await collision.goto(url + "/examples/dropdowns.html");
+      await collision.evaluate(() => {
+        const host = document.createElement("section");
+        host.innerHTML = '<button type="button" id="collision-trigger" popovertarget="collision-panel" style="position:fixed;z-index:2">Open test</button>' +
+          '<div id="collision-panel" popover class="syn-popover syn-popover--anchored syn-dropdown syn-dropdown--wide syn-dropdown--align-start" aria-label="Collision test">' +
+          Array.from({length: 14}, (_, i) => '<button class="syn-dropdown__item" type="button">Action ' + (i+1) + '</button>').join("") + '</div>';
+        document.querySelector("main").append(host);
+      });
+      const supported = await collision.evaluate(() => CSS.supports("position-area", "block-end"));
+      const trigger = collision.locator("#collision-trigger");
+      const panel = collision.locator("#collision-panel");
+      for (const [width,height] of [[1280,800],[640,600],[320,360]]) {
+        await collision.setViewportSize({width,height});
+        for (const dir of ["ltr","rtl"]) {
+          await collision.locator("html").evaluate((el,d)=>el.dir=d,dir);
+          for (const align of ["start","end"]) {
+            for (const corner of ["top-left","bottom-right","top-right","bottom-left"]) {
+              await trigger.evaluate((el,corner)=>{
+                el.style.top=corner.startsWith("top")?"8px":"auto";
+                el.style.bottom=corner.startsWith("bottom")?"8px":"auto";
+                el.style.left=corner.endsWith("left")?"8px":"auto";
+                el.style.right=corner.endsWith("right")?"8px":"auto";
+              },corner);
+              await panel.evaluate((el,align)=>{
+                el.classList.toggle("syn-dropdown--align-start",align==="start");
+                el.classList.toggle("syn-dropdown--align-end",align==="end");
+              },align);
+              await trigger.click();
+              assert.equal(await panel.evaluate(el=>el.matches(":popover-open")),true);
+              const box=await panel.boundingBox();
+              const label=name+" "+width+"x"+height+" "+dir+" "+align+" "+corner+" "+JSON.stringify(box);
+              assert.ok(box.x>=-1 && box.y>=-1 && box.x+box.width<=width+1 && box.y+box.height<=height+1, label);
+              if (width===1280 && supported) assert.ok(box.width>=400,label+" preserves wide size");
+              await panel.locator("button").last().scrollIntoViewIfNeeded();
+              assert.ok(await panel.locator("button").last().evaluate(el=>{
+                const a=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();
+                return a.bottom<=Math.min(p.bottom,innerHeight)+1 && a.top>=Math.max(p.top,0)-1;
+              }),label+" last action reachable");
+              await collision.keyboard.press("Escape");
+              assert.equal(await panel.evaluate(el=>el.matches(":popover-open")),false);
+            }
+          }
+        }
+      }
+      console.log(name+": 48 anchored collision states, anchor support="+supported);
+    } finally { await collision.close(); }
 
     assert.deepEqual(errors, []);
     await page.close();

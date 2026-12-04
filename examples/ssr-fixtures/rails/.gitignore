@@ -1,0 +1,8 @@
+/.bundle/
+/vendor/
+/log/
+/tmp/
+/app/controllers/syntyr_projects_controller.rb
+/app/views/syntyr_projects/
+/app/views/syntyr/_button.html.erb
+/public/assets/

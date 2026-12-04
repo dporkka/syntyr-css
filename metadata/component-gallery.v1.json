@@ -398,6 +398,15 @@
       "classes": [
         "syn-popover",
         "syn-dropdown",
+        "syn-dropdown--compact",
+        "syn-dropdown--wide",
+        "syn-dropdown--comfortable",
+        "syn-dropdown--align-start",
+        "syn-dropdown--align-end",
+        "syn-dropdown__icon",
+        "syn-dropdown__content",
+        "syn-dropdown__description",
+        "syn-dropdown__indicator",
         "syn-dropdown__item",
         "syn-dropdown__group-label",
         "syn-dropdown__separator",
@@ -405,6 +414,21 @@
         "syn-select--enhanced"
       ],
       "notes": "Scriptless action panels use Tab/Escape. Optional @syntyr/css/menu.mjs adds ARIA menu keyboard behavior only when explicitly initialized; see docs/dropdowns.md."
+    },
+    {
+      "name": "Native navigation drawer and bottom sheet",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "dialog",
+        "form",
+        "button",
+        "nav"
+      ],
+      "classes": [
+        "syn-drawer",
+        "syn-bottom-sheet"
+      ],
+      "notes": "Compose with core syn-dialog. Native show-modal command support varies; provide a normal navigation disclosure or link as fallback. Host owns opening and application state. Unreleased alpha.5."
     },
     {
       "name": "Scrollable card rail",
@@ -430,6 +454,59 @@
         "syn-bento-card--wide"
       ],
       "notes": "Experimental alpha.5. Container-aware wide card spans; use meaningful article headings and syn-feature-card for surfaces."
+    },
+    {
+      "name": "Native switch",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "div",
+        "input",
+        "label"
+      ],
+      "classes": [
+        "syn-switch-control"
+      ],
+      "notes": "Real checkbox with role switch; browser owns checked state and form submission."
+    },
+    {
+      "name": "Segmented choice",
+      "module": "syntyr.core.css",
+      "elements": [
+        "fieldset",
+        "div",
+        "label",
+        "input"
+      ],
+      "classes": [
+        "syn-filter-choices",
+        "syn-chip"
+      ],
+      "notes": "Use same-name radio controls; browser owns selection. For action buttons, host owns aria-pressed."
+    },
+    {
+      "name": "One-time code",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "label",
+        "input"
+      ],
+      "classes": [
+        "syn-otp-input"
+      ],
+      "notes": "Single text input with numeric inputmode and one-time-code autocomplete; host verifies code. Requires core."
+    },
+    {
+      "name": "Date range",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "div",
+        "label",
+        "input"
+      ],
+      "classes": [
+        "syn-date-range"
+      ],
+      "notes": "Two labeled native date fields; host validates chronological order and timezone. Requires core."
     }
   ],
   "recipes": [
@@ -666,6 +743,117 @@
     "terminal"
   ],
   "examples": [
+    {
+      "id": "catalog-switch-title",
+      "title": "Native switch",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css",
+        "syntyr.native-recipes.css"
+      ],
+      "description": "A real checkbox controls state and can be submitted by a host form.",
+      "keywords": [
+        "switch",
+        "checkbox",
+        "toggle",
+        "preferences",
+        "settings"
+      ],
+      "category": "forms",
+      "use_cases": [
+        "forms-workflow",
+        "saas-dashboard"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-switch-title",
+      "playground_url": "docs/playground.html#component=catalog-switch-title",
+      "elements": [
+        "div",
+        "input",
+        "label"
+      ],
+      "classes": [
+        "syn-switch-control"
+      ],
+      "native_feature_requirements": [],
+      "html": "<div class=\"syn-switch-control\">\n  <input id=\"catalog-notifications-switch\" type=\"checkbox\" role=\"switch\" name=\"notifications\" value=\"on\" checked>\n  <label for=\"catalog-notifications-switch\">Email notifications</label>\n</div>"
+    },
+    {
+      "id": "catalog-otp-title",
+      "title": "One-time code",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css",
+        "syntyr.native-recipes.css"
+      ],
+      "description": "One native text field supports paste and leading zeros. Verification belongs to the host.",
+      "keywords": [
+        "otp",
+        "one",
+        "time",
+        "code",
+        "verification",
+        "input",
+        "authentication"
+      ],
+      "category": "forms",
+      "use_cases": [
+        "forms-workflow",
+        "saas-dashboard"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-otp-title",
+      "playground_url": "docs/playground.html#component=catalog-otp-title",
+      "elements": [
+        "input",
+        "label"
+      ],
+      "classes": [
+        "syn-input",
+        "syn-label",
+        "syn-otp-input"
+      ],
+      "native_feature_requirements": [],
+      "html": "<label class=\"syn-label\" for=\"catalog-code-field\">Example six-digit code</label>\n<input class=\"syn-input syn-otp-input\" id=\"catalog-code-field\" type=\"text\" name=\"code\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" pattern=\"[0-9]{6}\" dir=\"ltr\">"
+    },
+    {
+      "id": "catalog-date-range-title",
+      "title": "Native date range",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css",
+        "syntyr.native-recipes.css"
+      ],
+      "description": "Two native date fields; chronological order is validated by the host.",
+      "keywords": [
+        "date",
+        "range",
+        "scheduling",
+        "calendar",
+        "input",
+        "time"
+      ],
+      "category": "forms",
+      "use_cases": [
+        "forms-workflow",
+        "saas-dashboard"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-date-range-title",
+      "playground_url": "docs/playground.html#component=catalog-date-range-title",
+      "elements": [
+        "div",
+        "fieldset",
+        "input",
+        "label",
+        "legend"
+      ],
+      "classes": [
+        "syn-date-range",
+        "syn-fieldset",
+        "syn-input",
+        "syn-label"
+      ],
+      "native_feature_requirements": [],
+      "html": "<fieldset class=\"syn-fieldset\"><legend>Schedule</legend>\n  <div class=\"syn-date-range\">\n    <label class=\"syn-label\">Start date<input class=\"syn-input\" type=\"date\" name=\"start\"></label>\n    <label class=\"syn-label\">End date<input class=\"syn-input\" type=\"date\" name=\"end\"></label>\n  </div>\n</fieldset>"
+    },
     {
       "id": "catalog-button-motion-title",
       "title": "Optional button motion",
@@ -2209,6 +2397,61 @@
         "popover"
       ],
       "html": "<button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-help-popover\">More information</button>\n<div id=\"catalog-help-popover\" popover class=\"syn-popover\">\n  <p>Browser-native popover; no JavaScript component required.</p>\n  <button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-help-popover\" popovertargetaction=\"hide\">Close</button>\n</div>"
+    },
+    {
+      "id": "catalog-dropdown-variants-title",
+      "title": "Native dropdown variants",
+      "module": "syntyr.core.css",
+      "required_stylesheets": [
+        "syntyr.core.css"
+      ],
+      "description": "Compact and wide action panels with logical alignment and comfortable targets.",
+      "keywords": [
+        "dropdown",
+        "workspace",
+        "account",
+        "compact",
+        "wide",
+        "comfortable",
+        "logical",
+        "alignment",
+        "rtl",
+        "native"
+      ],
+      "category": "interactive",
+      "use_cases": [
+        "navigation",
+        "saas-dashboard"
+      ],
+      "catalog_url": "docs/catalog.html#catalog-dropdown-variants-title",
+      "playground_url": "docs/playground.html#component=catalog-dropdown-variants-title",
+      "elements": [
+        "a",
+        "button",
+        "div",
+        "p",
+        "span"
+      ],
+      "classes": [
+        "syn-button",
+        "syn-dropdown",
+        "syn-dropdown--align-end",
+        "syn-dropdown--align-start",
+        "syn-dropdown--comfortable",
+        "syn-dropdown--compact",
+        "syn-dropdown--wide",
+        "syn-dropdown__content",
+        "syn-dropdown__description",
+        "syn-dropdown__group-label",
+        "syn-dropdown__icon",
+        "syn-dropdown__item",
+        "syn-popover",
+        "syn-stack"
+      ],
+      "native_feature_requirements": [
+        "popover"
+      ],
+      "html": "<div class=\"syn-stack\">\n  <button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-workspace-menu\">Workspace</button>\n  <div id=\"catalog-workspace-menu\" popover class=\"syn-popover syn-dropdown syn-dropdown--wide syn-dropdown--comfortable syn-dropdown--align-start\">\n    <p class=\"syn-dropdown__group-label\">Workspace</p>\n    <a class=\"syn-dropdown__item\" href=\"../examples/dropdowns.html\">\n      <span class=\"syn-dropdown__icon\" aria-hidden=\"true\">W</span>\n      <span class=\"syn-dropdown__content\">Browse workspace example<span class=\"syn-dropdown__description\">Native links and actions</span></span>\n    </a>\n    <button type=\"button\" class=\"syn-dropdown__item\" popovertarget=\"catalog-workspace-menu\" popovertargetaction=\"hide\">Close</button>\n  </div>\n  <button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-compact-menu\">Account actions</button>\n  <div id=\"catalog-compact-menu\" popover class=\"syn-popover syn-dropdown syn-dropdown--compact syn-dropdown--align-end\">\n    <a class=\"syn-dropdown__item\" href=\"../examples/dropdowns.html\">Account example</a>\n    <button type=\"button\" class=\"syn-dropdown__item\" popovertarget=\"catalog-compact-menu\" popovertargetaction=\"hide\">Close</button>\n  </div>\n  <a href=\"../examples/dropdowns.html\">Native navigation example and fallback</a>\n</div>"
     },
     {
       "id": "catalog-input-group-title",

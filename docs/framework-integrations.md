@@ -547,11 +547,44 @@ MCP `search_registry(query, release, offset)` and
 `0.3.0-alpha.5`. The resolver rejects a native recipe when the host does not
 match. No host installation or runtime execution occurs through MCP.
 
-These new reusable native sources are **not yet independently qualified in
-actual Laravel, Phoenix, Rails or Django runtimes**. Static source and registry
-tests, simulated CSS states, and predecessor framework tests are distinct
-evidence. Run actual host-specific compilation, rendering, hostile-input,
-lifecycle, authorization, CSRF and accessibility tests before production use.
+The optional [Laravel / Livewire native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/laravel)
+stages these exact canonical Blade sources and matching CSS into a disposable
+host. Local qualification with PHP 8.5.12, Laravel 13.45.0 and Livewire 4.4.11
+covers four native tests (16 assertions), tokenless HTTP update rejection
+(419), and actual Chromium and Firefox invalid/valid submissions and escaped
+status rendering. The fixture has its own Composer lock and adds no core
+runtime. This is version-specific evidence, not independent review or a full
+production or accessibility certification.
+
+The optional [Django native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/django)
+uses pinned Django 5.2.20 and exact canonical templates and CSS. Five native
+tests verify filtered rendering, escaped hostile input, bounded queries,
+disabled controls and GET-only/CSRF boundaries. Actual Chromium and Firefox
+browser checks verify no-JavaScript search, reset, escaped input, table
+and status semantics, and successful CSS loading. This is focused,
+version-specific evidence, not independent or full accessibility review.
+
+The optional [Phoenix / LiveView native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/phoenix)
+uses Elixir 1.19.7, OTP 28, Phoenix 1.8.17 and LiveView 1.2.15. Three native
+ExUnit tests and actual Chromium, Firefox and WebKit browser checks exercise
+the canonical HEEx template and field, real connected LiveView validation
+and submission, escaped status and accessible errors, plus tokenless HTTP
+POST rejection (403) on a synthetic route. Hex audit reported no retired
+or advisory packages in its locked inventory. The local browser and
+runtime are optional and host-owned.
+
+The optional [Rails / Hotwire native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/rails)
+uses Ruby 3.4.13, Rails 8.1.4.1 and turbo-rails 2.0.23 (Turbo 8.0.23).
+Five native tests (23 assertions) exercise the canonical ERB search and
+button, escaping, bounded parameters, GET-only routing and tokenless CSRF
+rejection. Chromium, Firefox and WebKit verify actual Turbo frame requests
+and keyboard focus retention, as well as native navigation without JavaScript.
+The host owns Turbo, and the fixture adds no Syntyr core runtime. Its locked
+public gems are included in the optional dependency advisory inventory.
+Static source and registry tests, simulated CSS states, and native framework
+tests are distinct evidence. Run actual host-specific compilation, rendering,
+hostile-input, lifecycle, authorization, CSRF and accessibility tests before
+production use.
 
 ## Phoenix LiveView (HEEx)
 

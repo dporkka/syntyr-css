@@ -1269,7 +1269,7 @@
         margin: .5rem 0 0;
         position-anchor: auto;
         position-area: bottom;
-        position-try-fallbacks: flip-block, flip-inline;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
       }
     }
     /* Compact, scriptless action-panel presentation. Links/buttons retain Tab behavior.
@@ -1285,6 +1285,30 @@
       padding: .35rem;
       border-color: var(--syn-border-floating);
       background: var(--syn-surface-floating);
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--compact {
+      min-inline-size: min(10rem, calc(100vw - 2rem));
+      max-inline-size: min(12rem, calc(100vw - 2rem));
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--wide {
+      inline-size: min(30rem, calc(100vw - 2rem));
+      max-inline-size: min(30rem, calc(100vw - 2rem));
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--align-start {
+      inset-inline-start: 1rem;
+      inset-inline-end: auto;
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--align-end {
+      inset-inline-start: auto;
+      inset-inline-end: 1rem;
+    }
+    &.syn-dropdown--comfortable .syn-dropdown__item { min-block-size: 3.25rem; }
+    &.syn-dropdown__icon, &.syn-dropdown__indicator { flex: none; }
+    &.syn-dropdown__content { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+    &.syn-dropdown__description {
+      display: block;
+      color: var(--syn-text-subtle);
+      font: 450 var(--syn-type-xs)/1.4 var(--syn-font-ui);
     }
     &.syn-dropdown__item {
       display: flex;
@@ -1368,21 +1392,28 @@
     @supports (position-area: block-end) {
       &.syn-popover.syn-popover--anchored {
         position-area: block-end span-inline-end;
-        position-try-fallbacks: flip-block, flip-inline;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
         inset: auto;
         margin: .5rem 0;
         /* Base overlay max-width/max-height already bound physical axes. */
       }
-      /* Preserve the compact dropdown width even with logical anchor placement. */
-      &.syn-popover.syn-dropdown.syn-popover--anchored {
-        max-inline-size: min(22rem, calc(100vw - 2rem));
+      &.syn-popover.syn-dropdown.syn-popover--anchored.syn-dropdown--align-start {
+        inset: auto;
+        position-area: block-end span-inline-end;
       }
+      &.syn-popover.syn-dropdown.syn-popover--anchored.syn-dropdown--align-end {
+        inset: auto;
+        position-area: block-end span-inline-start;
+      }
+      /* Keep the base or explicit width variant; anchor placement must not
+         override the compact/wide constraints. */
     }
     /* At browser zoom or in a short landscape viewport, neither side of
        the trigger may have room for a menu. Center the scrollable native
        popover instead of clipping its bottom actions outside the viewport. */
     @media (max-height: 30rem) {
-      &.syn-popover.syn-dropdown.syn-popover--anchored {
+      &.syn-popover.syn-dropdown.syn-popover--anchored,
+      &.syn-popover.syn-dropdown.syn-popover--anchored:is(.syn-dropdown--align-start, .syn-dropdown--align-end) {
         position-area: none;
         position-try-fallbacks: none;
         inset: .5rem;
@@ -3010,6 +3041,39 @@
 /* Optional native HTML recipes: no runtime JavaScript or global selectors.
    Load after Syntyr core or alongside selective component imports. */
 @layer syn.recipes {
+  /* Native modal layouts composed with syn-dialog; no opening runtime. */
+  :where(.syn-root.syn-drawer, .syn-root .syn-drawer):where(dialog.syn-dialog),
+  :where(.syn-root.syn-bottom-sheet, .syn-root .syn-bottom-sheet):where(dialog.syn-dialog) {
+    position: fixed;
+    box-sizing: border-box;
+    inset: auto;
+    margin: 0;
+    max-width: 100vw;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: max(1rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) max(1rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+    overflow-wrap: anywhere;
+  }
+  :where(.syn-root.syn-drawer, .syn-root .syn-drawer):where(dialog.syn-dialog) {
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: min(28rem, 100vw);
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  :where(.syn-root.syn-bottom-sheet, .syn-root .syn-bottom-sheet):where(dialog.syn-dialog) {
+    inset-inline: 0;
+    inset-block-end: 0;
+    margin-inline: auto;
+    width: min(36rem, 100vw);
+    max-height: 85vh;
+    max-height: 85dvh;
+    border-radius: var(--syn-radius) var(--syn-radius) 0 0;
+  }
+
   :where(.syn-root.syn-field--floating, .syn-root .syn-field--floating) {
     position: relative;
     display: grid;
@@ -3217,6 +3281,47 @@
     :where(.syn-root.syn-code-figure, .syn-root .syn-code-figure) {
       border-color: CanvasText;
     }
+  }
+}
+
+/* Common native controls. Real input state is authoritative; no synthetic ARIA state. */
+@layer syn.recipes {
+  :where(.syn-root, .syn-root *) {
+    &.syn-switch-control {
+      display: flex; align-items: center; flex-wrap: wrap; gap: .75rem;
+      min-block-size: 2.75rem; min-inline-size: 0;
+    }
+    &.syn-switch-control > input[type="checkbox"][role="switch"] {
+      appearance: none; flex: none; inline-size: 2.75rem; block-size: 1.5rem;
+      margin: 0; border: 2px solid var(--syn-border-default);
+      border-radius: 999px; background: var(--syn-surface-recessed);
+      color: var(--syn-text); position: relative; cursor: pointer;
+    }
+    &.syn-switch-control > input[type="checkbox"][role="switch"]::before {
+      content: ""; position: absolute; inset-block-start: .125rem; inset-inline-start: .125rem;
+      inline-size: 1rem; block-size: 1rem; border-radius: 50%; background: currentColor;
+    }
+    &.syn-switch-control > input[type="checkbox"][role="switch"]:checked {
+      background: var(--syn-accent); color: var(--syn-on-accent); border-color: var(--syn-accent);
+    }
+    &.syn-switch-control > input[type="checkbox"][role="switch"]:checked::before {
+      inset-inline-start: auto; inset-inline-end: .125rem;
+    }
+    &.syn-switch-control > input:focus-visible { outline: 2px solid var(--syn-border-focus); outline-offset: 3px; }
+    &.syn-switch-control > input:disabled { opacity: .55; cursor: not-allowed; }
+    &.syn-switch-control > label { cursor: pointer; min-block-size: 2.75rem; display: flex; align-items: center; }
+    &.syn-otp-input { font-family: var(--syn-mono); font-variant-numeric: tabular-nums; letter-spacing: .12em; max-inline-size: 100%; }
+    &.syn-date-range {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+      gap: var(--syn-space-2); min-inline-size: 0;
+    }
+    &.syn-date-range > label, &.syn-date-range input { min-inline-size: 0; max-inline-size: 100%; }
+  }
+  @media (forced-colors: active) {
+    :where(.syn-root, .syn-root *) .syn-switch-control > input[type="checkbox"][role="switch"] {
+      appearance: auto; inline-size: 1.25rem; block-size: 1.25rem;
+    }
+    :where(.syn-root, .syn-root *) .syn-switch-control > input[type="checkbox"][role="switch"]::before { content: none; }
   }
 }
 /* Optional server-driven HTML state bridge.

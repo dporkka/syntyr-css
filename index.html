@@ -24,13 +24,23 @@
     /* Marketing-site layout only. The reusable styling contract stays in src/. */
     .site-skip { position: absolute; inset-block-start: -10rem; inset-inline-start: 1rem; z-index: 20; }
     .site-skip:focus-visible { inset-block-start: 1rem; }
-    .site-header { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: .75rem; border-block-end: 1px solid var(--syn-border-subtle); }
+    .site-header { position: relative; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: .75rem; border-block-end: 1px solid var(--syn-border-subtle); }
     .site-brand { display: inline-flex; align-items: center; min-block-size: 2rem; font: 750 1.15rem/1 var(--syn-font); letter-spacing: -.055em; }
     .site-brand span { color: var(--syn-muted); font-weight: 500; font-size: .8em; letter-spacing: 0; }
     .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
     .site-nav a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm)/1.4 var(--syn-font-ui); }
     .site-nav a:hover, .site-nav a:focus-visible { color: var(--syn-text); }
-    .site-nav a:last-child { color: var(--syn-accent); }
+    .site-nav > a:last-child { color: var(--syn-accent); }
+    .site-nav-group > summary { cursor: pointer; min-block-size: 44px; align-content: center; font: 600 var(--syn-type-sm)/1.4 var(--syn-font-ui); }
+    .site-nav-group[open] > summary { color: var(--syn-accent); }
+    .site-nav { min-inline-size: 0; align-items: flex-start; }
+    .site-nav-group { min-inline-size: 0; }
+    .site-nav-group[open] { flex: 0 1 28rem; }
+    .site-header:has(.site-nav-group[open]) { align-items: flex-start; }
+    .site-nav-panel { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .35rem; padding: .75rem; border: 1px solid var(--syn-border-floating); border-radius: var(--syn-radius); background: var(--syn-surface); box-shadow: var(--syn-shadow-overlay); max-height: 65vh; max-height: 65dvh; overflow: auto; }
+    .site-nav-panel a { min-block-size: 44px; padding-inline: .65rem; overflow-wrap: anywhere; }
+    .site-nav-label { margin: .65rem .75rem .1rem; color: var(--syn-muted); font-weight: 650; font-size: var(--syn-type-xs); }
+    @media (forced-colors: active) { .site-nav-panel { border-color: CanvasText; } }
     .site-tertiary-link { display: inline-flex; align-items: center; min-block-size: 2rem; align-self: center; color: var(--syn-muted); text-underline-offset: .2em; font-size: .9rem; }
     .site-mobile-menu { display: none; position: relative; margin-inline-start: auto; }
     .site-mobile-menu summary { cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 5rem; padding: .55rem .85rem; border: 1px solid var(--syn-border-subtle); border-radius: .4rem; background: var(--syn-surface); list-style: none; color: var(--syn-text); font-weight: 650; }
@@ -200,30 +210,66 @@
     <header class="site-header">
       <a class="site-brand" href="#top" aria-label="Syntyr CSS home">SYNTYR <span>/ CSS</span></a>
       <nav class="site-nav" aria-label="Main navigation">
+        <details class="site-nav-group" name="site-category">
+          <summary>Explore</summary>
+          <div class="site-nav-panel">
+            <a href="docs/catalog.html">Components</a>
+            <a href="docs/blocks.html">Blocks</a>
+            <a href="#themes">Themes</a>
+            <a href="examples/animation-gallery.html">Animations</a>
+            <a href="docs/trust-assets.html">Icons &amp; badges</a>
+            <a href="docs/playground.html">Playground</a>
+          </div>
+        </details>
+        <details class="site-nav-group" name="site-category">
+          <summary>Products</summary>
+          <div class="site-nav-panel">
+            <a href="docs/products.html">Products and roadmap</a>
+            <a href="docs/console-kit.html">Console Kit</a>
+          </div>
+        </details>
+        <details class="site-nav-group" name="site-category">
+          <summary>Developers</summary>
+          <div class="site-nav-panel">
+            <a href="examples/semantic-starter.html">Semantic starter</a>
+            <a href="docs/framework-integrations.html">Framework integrations</a>
+            <a href="tools/">Free tools</a>
+            <a href="https://github.com/dporkka/syntyr-css">GitHub</a>
+          </div>
+        </details>
+        <details class="site-nav-group" name="site-category">
+          <summary>Resources</summary>
+          <div class="site-nav-panel">
+            <a href="docs/">Docs</a>
+            <a href="blog/">Blog</a>
+            <a href="docs/compare.html">Compare</a>
+          </div>
+        </details>
         <a href="#quickstart">Get started</a>
-        <a href="docs/catalog.html">Components</a>
-        <a href="docs/blocks.html">Blocks</a>
-        <a href="tools/">Free tools</a>
-        <a href="docs/">Docs</a>
-        <a href="https://github.com/dporkka/syntyr-css">GitHub</a>
-        <a href="docs/console-kit.html">Console Kit</a>
-        <a href="examples/semantic-starter.html">Semantic starter</a>
       </nav>
       <details class="site-mobile-menu">
         <summary>Menu</summary>
         <nav aria-label="Mobile navigation">
-          <a href="#quickstart">Get started</a>
+          <p class="site-nav-label">Explore</p>
           <a href="docs/catalog.html">Components</a>
           <a href="docs/blocks.html">Blocks</a>
-          <a href="tools/">Free tools</a>
-          <a href="docs/">Docs</a>
-          <a href="https://github.com/dporkka/syntyr-css">GitHub</a>
-          <a href="docs/console-kit.html">Console Kit</a>
-          <a href="examples/semantic-starter.html">Semantic starter</a>
           <a href="#themes">Themes</a>
-          <a href="docs/products.html">Products</a>
+          <a href="examples/animation-gallery.html">Animations</a>
+          <a href="docs/trust-assets.html">Icons &amp; badges</a>
+          <a href="docs/playground.html">Playground</a>
+          <p class="site-nav-label">Products</p>
+          <a href="docs/products.html">Products and roadmap</a>
+          <a href="docs/console-kit.html">Console Kit</a>
+          <p class="site-nav-label">Developers</p>
+          <a href="examples/semantic-starter.html">Semantic starter</a>
+          <a href="docs/framework-integrations.html">Framework integrations</a>
+          <a href="tools/">Free tools</a>
+          <a href="https://github.com/dporkka/syntyr-css">GitHub</a>
+          <p class="site-nav-label">Resources</p>
+          <a href="docs/">Docs</a>
           <a href="blog/">Blog</a>
           <a href="docs/compare.html">Compare</a>
+          <a href="#quickstart">Get started</a>
         </nav>
       </details>
     </header>
