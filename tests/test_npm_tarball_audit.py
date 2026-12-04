@@ -69,6 +69,7 @@ class NpmTarballAuditTests(unittest.TestCase):
         package_files = expected_files(ROOT)
         for path in (
             "package/integrations/headless/interactions.css",
+            "package/integrations/headless/controls.mjs",
             "package/integrations/htmx/syntyr.htmx.css",
             "package/integrations/dropdown/menu.mjs",
             "package/integrations/viz/charts.mjs",

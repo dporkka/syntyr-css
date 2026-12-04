@@ -86,6 +86,7 @@ class CloudflareSiteTests(unittest.TestCase):
             # JSON-LD is inert data. For reviewed motion and trust tools, permit
             # only the exact first-party script tags, not arbitrary scripts.
             exact_scripts = {
+                "examples/application-controls.html": ('<script type="module" src="application-controls-demo.mjs"></script>',),
                 "docs/reference.html": ('<script src="reference-search.js" defer></script>',),
                 "docs/typography-studio.html": ('<script src="typography-studio.js" defer></script>',),
                 "examples/animation-editor.html": ('<script type="module" src="animation-editor.mjs"></script>', '<script type="module" src="glyph-editor.mjs"></script>'),
