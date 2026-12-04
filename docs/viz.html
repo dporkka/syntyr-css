@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Style server-rendered charts with Syntyr Viz, an optional CSS-only module using theme-aware visualization tokens and native HTML.">
-  <meta name="syntyr-source-sha256" content="24dcf48c0b2fa3ef2732344e1e7dcf57a63330069b26e92e69e3f93eacc8c084">
+  <meta name="syntyr-source-sha256" content="5c637c8d21870305ec829b274710b4a2b4e433918f50980c03a52ad5348b7998">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr Viz: optional, renderer-neutral charts — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/viz">
@@ -49,7 +49,7 @@ contain Viz.</p>
 <h2 id="chart-token-api">Chart token API</h2>
 <p>All visualization colors are CSS variables. Their defaults recompute on
 <code>.syn-root</code> and nested <code>[data-syn-theme]</code> containers.</p>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Token</th>
@@ -188,6 +188,46 @@ fonts, animations, script tags or client-side data transforms. Syntyr Viz does
 not impose arbitrary CSS size budgets. Use the library's existing deterministic
 build and performance tests and measure real browser behavior.</p>
 <p>Try the <a href="../examples/viz.html">seven-theme static Viz gallery</a>.</p>
+<h2 id="optional-chart-and-mermaid-adapter-unreleased">Optional chart and Mermaid adapter (unreleased)</h2>
+<p>For applications that want a renderer rather than CSS hooks alone, the
+candidate adds the separately imported <code>@syntyr/css/charts</code> ESM module.
+It does not change core or Viz CSS and has no mandatory dependencies.</p>
+<pre tabindex="0"><code class="language-js">import { renderChart, diagramExamples, renderMermaid } from '@syntyr/css/charts';
+
+const svg = renderChart({
+  type: 'bar',
+  title: 'Monthly revenue',
+  data: [{ label: 'Jan', value: 12 }, { label: 'Feb', value: 30 }]
+});
+// Server-render into a themed figure, or save as an SVG file.
+</code></pre>
+<p>Supported numeric charts: vertical and horizontal bars, line, area,
+scatter (optional numeric x coordinates for every point), and donut.
+The bounded input is 1–100 points; values must be finite numbers, and
+donuts require nonnegative values with a positive total. The SVG contains
+a title and complete textual data description. For dense charts, provide
+a visible table or legend with full labels. The renderer has no tooltip,
+zoom, or multi-series interaction; use an optional application engine
+such as ECharts for those needs.</p>
+<p>Mermaid is installed and pinned by the consuming application, not Syntyr.
+Supply an isolated Mermaid engine instance and six-digit hexadecimal colors
+resolved from your Syntyr theme. The adapter serializes calls to that
+instance, disables click bindings, rejects source configuration blocks, and
+returns SVG without mounting it.</p>
+<pre tabindex="0"><code class="language-js">import mermaid from 'mermaid';
+const svg = await renderMermaid(mermaid, 'release-plan', diagramExamples.gantt,
+  { surface: '#ffffff', text: '#171717', accent: '#3261b8', border: '#767676' });
+</code></pre>
+<p>Ten examples are included: flowchart, sequence, state, class, ER, Gantt,
+journey, mindmap, pie and timeline. This API is for trusted, application-owned
+diagram source only. Strict Mermaid configuration is not a complete security
+boundary for arbitrary untrusted input. Do not inject returned SVG from
+untrusted source into the parent document. An untrusted editor needs an
+isolated origin, restrictive CSP, resource limits and audited sanitization.
+Use the same adapter exclusively for the supplied Mermaid instance; other
+direct calls can change its global configuration.</p>
+<p>The adapter is opt-in and is not part of the currently published immutable
+alpha.4 release.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -199,6 +239,7 @@ build and performance tests and measure real browser behavior.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#4-activity-heatmap">4. Activity heatmap</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#generic-chart-styling-and-integrations">Generic chart styling and integrations</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#accessibility-and-performance">Accessibility and performance</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#optional-chart-and-mermaid-adapter-unreleased">Optional chart and Mermaid adapter (unreleased)</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -211,6 +252,7 @@ build and performance tests and measure real browser behavior.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#4-activity-heatmap">4. Activity heatmap</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#generic-chart-styling-and-integrations">Generic chart styling and integrations</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#accessibility-and-performance">Accessibility and performance</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#optional-chart-and-mermaid-adapter-unreleased">Optional chart and Mermaid adapter (unreleased)</a>
             </nav>
           </details>
         </aside>

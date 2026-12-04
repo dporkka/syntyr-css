@@ -19,6 +19,7 @@
     "presets/saas.css",
     "syntyr.all.css",
     "syntyr.ascii.css",
+    "syntyr.chat.css",
     "syntyr.core.css",
     "syntyr.css",
     "syntyr.data-grid.css",
@@ -502,6 +503,16 @@
       ]
     },
     {
+      "name": "syn-bottom-sheet",
+      "module": "native-recipes.css",
+      "description": "Optional bottom-aligned native dialog recipe with viewport-bounded scrolling; host owns opening.",
+      "stylesheets": [
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.native-recipes.css"
+      ]
+    },
+    {
       "name": "syn-breadcrumbs",
       "module": "components/patterns.css",
       "description": "Breadcrumb navigation styling; use a real navigation list.",
@@ -545,6 +556,16 @@
       ]
     },
     {
+      "name": "syn-button--arrow",
+      "module": "motion.css",
+      "description": "Arrow appearance variant of the button component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
       "name": "syn-button--danger",
       "module": "components/buttons.css",
       "description": "Danger-emphasis variant for destructive actions; confirmation is host-owned.",
@@ -574,6 +595,16 @@
         "syntyr.css",
         "syntyr.embed.css",
         "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-button--gradient-border",
+      "module": "motion.css",
+      "description": "Gradient border appearance variant of the button component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
       ]
     },
     {
@@ -625,6 +656,26 @@
       ]
     },
     {
+      "name": "syn-button--ripple",
+      "module": "motion.css",
+      "description": "Ripple appearance variant of the button component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-button--shimmer",
+      "module": "motion.css",
+      "description": "Shimmer appearance variant of the button component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
       "name": "syn-button--small",
       "module": "components/buttons.css",
       "description": "Compact-size button variant; preserve accessible interaction targets.",
@@ -660,6 +711,22 @@
       "name": "syn-caption",
       "module": "components/typography.css",
       "description": "Secondary caption text for supporting context.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-card-heading",
+      "module": "components/typography.css",
+      "description": "Compact application card heading independent of marketing display typography.",
       "stylesheets": [
         "components/typography.css",
         "presets/cinematic.css",
@@ -823,6 +890,168 @@
       "stylesheets": [
         "syntyr.all.css",
         "syntyr.viz.css"
+      ]
+    },
+    {
+      "name": "syn-chat-actions",
+      "module": "chat.css",
+      "description": "Chat actions presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-artifact",
+      "module": "chat.css",
+      "description": "Chat artifact presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-attachments",
+      "module": "chat.css",
+      "description": "Chat attachments presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-author",
+      "module": "chat.css",
+      "description": "Chat author presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-composer",
+      "module": "chat.css",
+      "description": "Chat composer presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-content",
+      "module": "chat.css",
+      "description": "Chat content presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-header",
+      "module": "chat.css",
+      "description": "Chat header presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-history",
+      "module": "chat.css",
+      "description": "Chat history presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-layout",
+      "module": "chat.css",
+      "description": "Chat layout presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-main",
+      "module": "chat.css",
+      "description": "Chat main presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-message",
+      "module": "chat.css",
+      "description": "Chat message presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-receipt",
+      "module": "chat.css",
+      "description": "Chat receipt presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-sidebar",
+      "module": "chat.css",
+      "description": "Chat sidebar presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-status",
+      "module": "chat.css",
+      "description": "Chat status presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-table",
+      "module": "chat.css",
+      "description": "Chat table presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-toolbar",
+      "module": "chat.css",
+      "description": "Chat toolbar presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-transcript",
+      "module": "chat.css",
+      "description": "Chat transcript presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-workspace",
+      "module": "chat.css",
+      "description": "Chat workspace presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
       ]
     },
     {
@@ -1152,6 +1381,16 @@
       ]
     },
     {
+      "name": "syn-date-range",
+      "module": "native-recipes.css",
+      "description": "Date range presentation in the native-recipes.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.native-recipes.css"
+      ]
+    },
+    {
       "name": "syn-defer-section",
       "module": "recipes.css",
       "description": "Defer section presentation in the recipes.css module; use semantic HTML and consult its component example.",
@@ -1270,6 +1509,16 @@
       ]
     },
     {
+      "name": "syn-drawer",
+      "module": "native-recipes.css",
+      "description": "Optional edge-aligned native dialog recipe with viewport-bounded scrolling; host owns opening.",
+      "stylesheets": [
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.native-recipes.css"
+      ]
+    },
+    {
       "name": "syn-dropdown",
       "module": "components/overlays.css",
       "description": "Dropdown presentation in the components/overlays.css module; use semantic HTML and consult its component example.",
@@ -1286,9 +1535,153 @@
       ]
     },
     {
+      "name": "syn-dropdown--align-end",
+      "module": "components/overlays.css",
+      "description": "Logical inline-end corner or anchor alignment; supports RTL and native fallback.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown--align-start",
+      "module": "components/overlays.css",
+      "description": "Logical inline-start corner or anchor alignment; supports RTL and native fallback.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown--comfortable",
+      "module": "components/overlays.css",
+      "description": "Taller action panel items without changing their native semantics.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown--compact",
+      "module": "components/overlays.css",
+      "description": "Narrow native action panel variant with the same touch-target height.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown--wide",
+      "module": "components/overlays.css",
+      "description": "Wide native action panel variant bounded by viewport size.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown__content",
+      "module": "components/overlays.css",
+      "description": "Flexible wrapping text slot for a dropdown label and description.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown__description",
+      "module": "components/overlays.css",
+      "description": "Secondary description text on its own line in a dropdown item.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
       "name": "syn-dropdown__group-label",
       "module": "components/overlays.css",
       "description": "Group label part of the dropdown component; see components/overlays.css for markup.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown__icon",
+      "module": "components/overlays.css",
+      "description": "Non-shrinking leading icon slot; decorative icons should be hidden from assistive technology.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown__indicator",
+      "module": "components/overlays.css",
+      "description": "Non-shrinking trailing indicator slot; host owns any selected state.",
       "stylesheets": [
         "components/overlays.css",
         "presets/cinematic.css",
@@ -2266,6 +2659,33 @@
       ]
     },
     {
+      "name": "syn-glyph-cycle",
+      "module": "ascii.css",
+      "description": "Glyph cycle presentation in the ascii.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.ascii.css"
+      ]
+    },
+    {
+      "name": "syn-glyph-cycle__frame",
+      "module": "ascii.css",
+      "description": "Frame part of the glyph cycle component; see ascii.css for markup.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.ascii.css"
+      ]
+    },
+    {
+      "name": "syn-glyph-cycle__strip",
+      "module": "ascii.css",
+      "description": "Strip part of the glyph cycle component; see ascii.css for markup.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.ascii.css"
+      ]
+    },
+    {
       "name": "syn-gradient-wash",
       "module": "effects.css",
       "description": "Gradient wash presentation in the effects.css module; use semantic HTML and consult its component example.",
@@ -2790,6 +3210,116 @@
       ]
     },
     {
+      "name": "syn-loader",
+      "module": "motion.css",
+      "description": "Loader presentation in the motion.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--bars",
+      "module": "motion.css",
+      "description": "Bars appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--dashed",
+      "module": "motion.css",
+      "description": "Dashed appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--dots",
+      "module": "motion.css",
+      "description": "Dots appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--dual-ring",
+      "module": "motion.css",
+      "description": "Dual ring appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--hourglass",
+      "module": "motion.css",
+      "description": "Hourglass appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--icon",
+      "module": "motion.css",
+      "description": "Icon appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--orbital",
+      "module": "motion.css",
+      "description": "Orbital appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--progress",
+      "module": "motion.css",
+      "description": "Progress appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--ring",
+      "module": "motion.css",
+      "description": "Ring appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--ripple",
+      "module": "motion.css",
+      "description": "Ripple appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
       "name": "syn-logo",
       "module": "components/typography.css",
       "description": "Logo presentation in the components/typography.css module; use semantic HTML and consult its component example.",
@@ -3179,6 +3709,16 @@
       ]
     },
     {
+      "name": "syn-otp-input",
+      "module": "native-recipes.css",
+      "description": "Otp input presentation in the native-recipes.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.native-recipes.css"
+      ]
+    },
+    {
       "name": "syn-page",
       "module": "base.css",
       "description": "Page presentation in the base.css module; use semantic HTML and consult its component example.",
@@ -3233,6 +3773,22 @@
       "description": "Page link presentation in the components/patterns.css module; use semantic HTML and consult its component example.",
       "stylesheets": [
         "components/patterns.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-page-title",
+      "module": "components/typography.css",
+      "description": "Application page title with responsive UI typography; use a semantic heading.",
+      "stylesheets": [
+        "components/typography.css",
         "presets/cinematic.css",
         "presets/minimal.css",
         "presets/saas.css",
@@ -3864,6 +4420,46 @@
       ]
     },
     {
+      "name": "syn-skeleton--avatar",
+      "module": "motion.css",
+      "description": "Avatar appearance variant of the skeleton component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-skeleton--media",
+      "module": "motion.css",
+      "description": "Media appearance variant of the skeleton component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-skeleton--pulse",
+      "module": "motion.css",
+      "description": "Pulse appearance variant of the skeleton component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-skeleton--shimmer",
+      "module": "motion.css",
+      "description": "Shimmer appearance variant of the skeleton component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
       "name": "syn-skeleton--short",
       "module": "components/patterns.css",
       "description": "Short appearance variant of the skeleton component; see components/patterns.css for styles.",
@@ -4204,6 +4800,16 @@
         "presets/saas.css",
         "syntyr.all.css",
         "syntyr.recipes.css"
+      ]
+    },
+    {
+      "name": "syn-switch-control",
+      "module": "native-recipes.css",
+      "description": "Switch control presentation in the native-recipes.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.native-recipes.css"
       ]
     },
     {
@@ -4648,6 +5254,806 @@
       ]
     },
     {
+      "name": "syn-type-body",
+      "module": "components/typography.css",
+      "description": "Type body presentation in the components/typography.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-caption",
+      "module": "components/typography.css",
+      "description": "Type caption presentation in the components/typography.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading",
+      "module": "components/typography.css",
+      "description": "Type heading presentation in the components/typography.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--accent",
+      "module": "components/typography.css",
+      "description": "Accent appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--accent-rule",
+      "module": "components/typography.css",
+      "description": "Accent rule appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--balanced",
+      "module": "components/typography.css",
+      "description": "Balanced appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--centered",
+      "module": "components/typography.css",
+      "description": "Centered appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--compact",
+      "module": "components/typography.css",
+      "description": "Compact appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--condensed",
+      "module": "components/typography.css",
+      "description": "Condensed appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--double-rule",
+      "module": "components/typography.css",
+      "description": "Double rule appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--editorial-serif",
+      "module": "components/typography.css",
+      "description": "Editorial serif appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--enterprise",
+      "module": "components/typography.css",
+      "description": "Enterprise appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--flush-end",
+      "module": "components/typography.css",
+      "description": "Flush end appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--heavy",
+      "module": "components/typography.css",
+      "description": "Heavy appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--italic",
+      "module": "components/typography.css",
+      "description": "Italic appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--large-display",
+      "module": "components/typography.css",
+      "description": "Large display appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--long-measure",
+      "module": "components/typography.css",
+      "description": "Long measure appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--minimal-bold",
+      "module": "components/typography.css",
+      "description": "Minimal bold appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--monospace",
+      "module": "components/typography.css",
+      "description": "Monospace appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--numbered",
+      "module": "components/typography.css",
+      "description": "Numbered appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--quiet",
+      "module": "components/typography.css",
+      "description": "Quiet appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--relaxed",
+      "module": "components/typography.css",
+      "description": "Relaxed appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--section-rule",
+      "module": "components/typography.css",
+      "description": "Section rule appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--short-measure",
+      "module": "components/typography.css",
+      "description": "Short measure appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--small-caps",
+      "module": "components/typography.css",
+      "description": "Small caps appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--technical",
+      "module": "components/typography.css",
+      "description": "Technical appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--tight",
+      "module": "components/typography.css",
+      "description": "Tight appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--top-rule",
+      "module": "components/typography.css",
+      "description": "Top rule appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--ultralight",
+      "module": "components/typography.css",
+      "description": "Ultralight appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--underline",
+      "module": "components/typography.css",
+      "description": "Underline appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--uppercase",
+      "module": "components/typography.css",
+      "description": "Uppercase appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--vertical-accent",
+      "module": "components/typography.css",
+      "description": "Vertical accent appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-heading--wide",
+      "module": "components/typography.css",
+      "description": "Wide appearance variant of the type heading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-link",
+      "module": "components/typography.css",
+      "description": "Type link presentation in the components/typography.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading",
+      "module": "components/typography.css",
+      "description": "Type subheading presentation in the components/typography.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--accent",
+      "module": "components/typography.css",
+      "description": "Accent appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--centered",
+      "module": "components/typography.css",
+      "description": "Centered appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--compact",
+      "module": "components/typography.css",
+      "description": "Compact appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--editorial",
+      "module": "components/typography.css",
+      "description": "Editorial appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--eyebrow",
+      "module": "components/typography.css",
+      "description": "Eyebrow appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--italic",
+      "module": "components/typography.css",
+      "description": "Italic appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--lead",
+      "module": "components/typography.css",
+      "description": "Lead appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--long-measure",
+      "module": "components/typography.css",
+      "description": "Long measure appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--rule",
+      "module": "components/typography.css",
+      "description": "Rule appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--short-measure",
+      "module": "components/typography.css",
+      "description": "Short measure appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--spaced",
+      "module": "components/typography.css",
+      "description": "Spaced appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--standard",
+      "module": "components/typography.css",
+      "description": "Standard appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--strong",
+      "module": "components/typography.css",
+      "description": "Strong appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--technical",
+      "module": "components/typography.css",
+      "description": "Technical appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-type-subheading--vertical-accent",
+      "module": "components/typography.css",
+      "description": "Vertical accent appearance variant of the type subheading component; see components/typography.css for styles.",
+      "stylesheets": [
+        "components/typography.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
       "name": "syn-u-between",
       "module": "utilities.css",
       "description": "Optional between utility; load utilities.css when used.",
@@ -4838,9 +6244,39 @@
       ]
     },
     {
+      "name": "syn-u-text-balance",
+      "module": "utilities.css",
+      "description": "Native balanced heading wraps when supported.",
+      "stylesheets": [
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.utilities.css"
+      ]
+    },
+    {
       "name": "syn-u-text-center",
       "module": "utilities.css",
       "description": "Optional text center utility; load utilities.css when used.",
+      "stylesheets": [
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.utilities.css"
+      ]
+    },
+    {
+      "name": "syn-u-text-pretty",
+      "module": "utilities.css",
+      "description": "Native improved paragraph wrapping when supported.",
+      "stylesheets": [
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.utilities.css"
+      ]
+    },
+    {
+      "name": "syn-u-text-safe",
+      "module": "utilities.css",
+      "description": "Prevent unbroken text from overflowing narrow containers.",
       "stylesheets": [
         "presets/saas.css",
         "syntyr.all.css",
@@ -6867,6 +8303,86 @@
       ]
     },
     {
+      "name": "--syn-text-body",
+      "module": "tokens.css",
+      "description": "Text body design token from tokens.css; override in the appropriate Syntyr scope when needed.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "--syn-text-caption",
+      "module": "tokens.css",
+      "description": "Text caption design token from tokens.css; override in the appropriate Syntyr scope when needed.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "--syn-text-heading",
+      "module": "tokens.css",
+      "description": "Text heading design token from tokens.css; override in the appropriate Syntyr scope when needed.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "--syn-text-link",
+      "module": "tokens.css",
+      "description": "Text link design token from tokens.css; override in the appropriate Syntyr scope when needed.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "--syn-text-subheading",
+      "module": "tokens.css",
+      "description": "Text subheading design token from tokens.css; override in the appropriate Syntyr scope when needed.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
       "name": "--syn-text-subtle",
       "module": "tokens.css",
       "description": "Text subtle design token from tokens.css; override in the appropriate Syntyr scope when needed.",
@@ -6931,6 +8447,22 @@
       ]
     },
     {
+      "name": "--syn-type-card-heading",
+      "module": "tokens.css",
+      "description": "Typography scale role type card heading; use consistently within the theme.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
       "name": "--syn-type-display",
       "module": "tokens.css",
       "description": "Large display typography size role for emphasized headings.",
@@ -6974,6 +8506,22 @@
       ]
     },
     {
+      "name": "--syn-type-page-title",
+      "module": "tokens.css",
+      "description": "Typography scale role type page title; use consistently within the theme.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
       "name": "--syn-type-section",
       "module": "tokens.css",
       "description": "Section-heading typography size role.",
@@ -6993,6 +8541,22 @@
       "name": "--syn-type-sm",
       "module": "tokens.css",
       "description": "Typography scale role type sm; use consistently within the theme.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "--syn-type-surface",
+      "module": "tokens.css",
+      "description": "Typography scale role type surface; use consistently within the theme.",
       "stylesheets": [
         "components/tokens.css",
         "presets/cinematic.css",
@@ -7082,23 +8646,39 @@
     }
   ],
   "themes": [
+    "amethyst",
     "auto",
+    "carbon",
     "corporate",
+    "dim",
+    "graphite",
     "grid",
     "industrial",
+    "midnight",
     "minimal",
     "noir",
+    "obsidian",
+    "paper",
+    "sage",
     "studio",
     "terminal"
   ],
   "attributes": {
     "data-syn-theme": [
+      "amethyst",
       "auto",
+      "carbon",
       "corporate",
+      "dim",
+      "graphite",
       "grid",
       "industrial",
+      "midnight",
       "minimal",
       "noir",
+      "obsidian",
+      "paper",
+      "sage",
       "studio",
       "terminal"
     ],
@@ -7107,16 +8687,23 @@
       "standard",
       "cinematic"
     ],
+    "data-syn-typography": [
+      "application"
+    ],
     "data-syn-density": [
       "compact",
       "comfortable",
       "spacious"
+    ],
+    "data-syn-auto-dark": [
+      "neutral"
     ],
     "data-syn-color-space": [
       "oklch"
     ],
     "data-syn-state": [
       "active",
+      "cancelled",
       "complete",
       "conflict",
       "degraded",
@@ -7129,6 +8716,7 @@
       "queued",
       "saved",
       "selected",
+      "streaming",
       "unknown",
       "unsaved",
       "uploading"
@@ -7472,6 +9060,15 @@
       "classes": [
         "syn-popover",
         "syn-dropdown",
+        "syn-dropdown--compact",
+        "syn-dropdown--wide",
+        "syn-dropdown--comfortable",
+        "syn-dropdown--align-start",
+        "syn-dropdown--align-end",
+        "syn-dropdown__icon",
+        "syn-dropdown__content",
+        "syn-dropdown__description",
+        "syn-dropdown__indicator",
         "syn-dropdown__item",
         "syn-dropdown__group-label",
         "syn-dropdown__separator",
@@ -7479,6 +9076,21 @@
         "syn-select--enhanced"
       ],
       "notes": "Scriptless action panels use Tab/Escape. Optional @syntyr/css/menu.mjs adds ARIA menu keyboard behavior only when explicitly initialized; see docs/dropdowns.md."
+    },
+    {
+      "name": "Native navigation drawer and bottom sheet",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "dialog",
+        "form",
+        "button",
+        "nav"
+      ],
+      "classes": [
+        "syn-drawer",
+        "syn-bottom-sheet"
+      ],
+      "notes": "Compose with core syn-dialog. Native show-modal command support varies; provide a normal navigation disclosure or link as fallback. Host owns opening and application state. Unreleased alpha.5."
     },
     {
       "name": "Scrollable card rail",
@@ -7504,6 +9116,59 @@
         "syn-bento-card--wide"
       ],
       "notes": "Experimental alpha.5. Container-aware wide card spans; use meaningful article headings and syn-feature-card for surfaces."
+    },
+    {
+      "name": "Native switch",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "div",
+        "input",
+        "label"
+      ],
+      "classes": [
+        "syn-switch-control"
+      ],
+      "notes": "Real checkbox with role switch; browser owns checked state and form submission."
+    },
+    {
+      "name": "Segmented choice",
+      "module": "syntyr.core.css",
+      "elements": [
+        "fieldset",
+        "div",
+        "label",
+        "input"
+      ],
+      "classes": [
+        "syn-filter-choices",
+        "syn-chip"
+      ],
+      "notes": "Use same-name radio controls; browser owns selection. For action buttons, host owns aria-pressed."
+    },
+    {
+      "name": "One-time code",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "label",
+        "input"
+      ],
+      "classes": [
+        "syn-otp-input"
+      ],
+      "notes": "Single text input with numeric inputmode and one-time-code autocomplete; host verifies code. Requires core."
+    },
+    {
+      "name": "Date range",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "div",
+        "label",
+        "input"
+      ],
+      "classes": [
+        "syn-date-range"
+      ],
+      "notes": "Two labeled native date fields; host validates chronological order and timezone. Requires core."
     }
   ],
   "recipes": [
