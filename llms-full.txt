@@ -4111,7 +4111,14 @@ POST rejection (403) on a synthetic route. Hex audit reported no retired
 or advisory packages in its locked inventory. The local browser and
 runtime are optional and host-owned.
 
-Rails native runtime qualification remains outstanding.
+The optional [Rails / Hotwire native acceptance fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/rails)
+uses Ruby 3.4.13, Rails 8.1.4.1 and turbo-rails 2.0.23 (Turbo 8.0.23).
+Five native tests (23 assertions) exercise the canonical ERB search and
+button, escaping, bounded parameters, GET-only routing and tokenless CSRF
+rejection. Chromium, Firefox and WebKit verify actual Turbo frame requests
+and keyboard focus retention, as well as native navigation without JavaScript.
+The host owns Turbo, and the fixture adds no Syntyr core runtime. Its locked
+public gems are included in the optional dependency advisory inventory.
 Static source and registry tests, simulated CSS states, and native framework
 tests are distinct evidence. Run actual host-specific compilation, rendering,
 hostile-input, lifecycle, authorization, CSRF and accessibility tests before
