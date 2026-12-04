@@ -2953,6 +2953,66 @@
       ]
     },
     {
+      "name": "syn-loader",
+      "module": "motion.css",
+      "description": "Loader presentation in the motion.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--bars",
+      "module": "motion.css",
+      "description": "Bars appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--dashed",
+      "module": "motion.css",
+      "description": "Dashed appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--dots",
+      "module": "motion.css",
+      "description": "Dots appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--icon",
+      "module": "motion.css",
+      "description": "Icon appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--ring",
+      "module": "motion.css",
+      "description": "Ring appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
       "name": "syn-logo",
       "module": "components/typography.css",
       "description": "Logo presentation in the components/typography.css module; use semantic HTML and consult its component example.",
@@ -4024,6 +4084,46 @@
         "syntyr.css",
         "syntyr.embed.css",
         "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-skeleton--avatar",
+      "module": "motion.css",
+      "description": "Avatar appearance variant of the skeleton component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-skeleton--media",
+      "module": "motion.css",
+      "description": "Media appearance variant of the skeleton component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-skeleton--pulse",
+      "module": "motion.css",
+      "description": "Pulse appearance variant of the skeleton component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-skeleton--shimmer",
+      "module": "motion.css",
+      "description": "Shimmer appearance variant of the skeleton component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
       ]
     },
     {
