@@ -74,7 +74,7 @@ class AgentMcpSdkTests(unittest.TestCase):
                 })
                 self.assertFalse(recipes.is_error)
                 self.assertEqual({r["id"] for r in recipes.structured_content["recipes"]},
-                                 {"native-select", "react-aria-combobox"})
+                                 {"native-select", "react-aria-combobox", "optional-application-controls"})
                 unavailable_recipes = await client.call_tool("get_interaction_recipes", {})
                 self.assertTrue(unavailable_recipes.is_error)
                 unavailable = await client.call_tool("get_interaction_contracts", {})
