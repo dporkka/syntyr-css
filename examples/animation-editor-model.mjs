@@ -460,6 +460,8 @@ export function normalizeTimeline(input) {
     return n;
   };
   const targets=integer(input.targets,3,1,8,'target count');
+  const repeat=integer(input.repeat,1,1,4,'repeat');
+  const gap=integer(input.gap,0,0,5000,'gap');
   const tracks=Array.from({length:targets},()=>[]);
   const steps=input.steps.map(step=>{
     if(!step || !presets.some(p=>p.id===step.preset&&p.kind==='css')) throw new TypeError('Invalid timeline preset');
@@ -485,11 +487,16 @@ export function normalizeTimeline(input) {
       duration=Math.max(duration,end);
     }
   }
-  return {targets,steps,tracks,duration};
+  const cycleDuration=duration;
+  duration=cycleDuration*repeat+gap*(repeat-1);
+  if(duration>30000) throw new TypeError('Repeated timeline duration exceeds 30 seconds');
+  if(tracks.reduce((n,track)=>n+track.length,0)*repeat>256) throw new TypeError('Repeated timeline exceeds animation budget');
+  const expanded=tracks.map(track=>Array.from({length:repeat},(_,cycle)=>track.map(step=>({...step,start:step.start+cycle*(cycleDuration+gap)}))).flat());
+  return {targets,steps,tracks:expanded,duration,cycleDuration,repeat,gap};
 }
 export function saveTimeline(input) {
-  const {targets,steps}=normalizeTimeline(input);
-  return JSON.stringify({version:1,timeline:{targets,steps}},null,2);
+  const {targets,steps,repeat,gap}=normalizeTimeline(input);
+  return JSON.stringify({version:1,timeline:{targets,steps,...(repeat!==1?{repeat}:{}),...(gap?{gap}:{})}},null,2);
 }
 export function loadTimeline(source) {
   if(typeof source!=='string'||source.length>32768) throw new TypeError('Invalid timeline size');
@@ -501,6 +508,9 @@ export function timelineRecipe(name) {
   if(name==='staggered-cards') return {targets:4,steps:[{preset:'fade-in-up',target:1,count:4,start:0,duration:400,stagger:90}]};
   if(name==='enter-hold-exit') return {targets:3,steps:[{preset:'fade-in-up',target:1,count:3,start:0,duration:350,stagger:90},{preset:'fade-out-up',target:1,count:3,start:1100,duration:250,stagger:90}]};
   if(name==='page-sections') return {targets:3,steps:[{preset:'page-fade-in',target:1,start:0,duration:300},{preset:'slide-right',target:2,start:300,duration:350},{preset:'fade-in-up',target:3,start:450,duration:400}]};
+  if(name==='notification-stack') return {targets:3,steps:[{preset:'slide-left',target:1,count:3,start:0,duration:300,stagger:120},{preset:'fade-out-right',target:1,count:3,start:1800,duration:250,stagger:120}]};
+  if(name==='dashboard-reveal') return {targets:4,steps:[{preset:'page-fade-in',target:1,start:0,duration:250},{preset:'fade-in-up',target:2,count:3,start:200,duration:350,stagger:100}]};
+  if(name==='attention-wave') return {targets:4,repeat:3,gap:500,steps:[{preset:'pulse',target:1,count:4,start:0,duration:300,stagger:100}]};
   throw new TypeError('Unknown timeline recipe');
 }
 export function buildTimelineExport(input,getFrames) {
@@ -516,4 +526,49 @@ export function buildTimelineExport(input,getFrames) {
   const html='<div class="'+scope+'">\n'+t.tracks.map((_,i)=>'  <div data-syn-timeline-target="'+(i+1)+'">Content '+(i+1)+'</div>').join('\n')+'\n</div>';
   const css='@media (prefers-reduced-motion: no-preference) {\n'+definitions.concat(rules).join('\n')+'\n}';
   return {html,css,embed:'<style>\n'+css+'\n</style>\n'+html,react:'<>\n  <style>{'+JSON.stringify(css)+'}</style>\n  '+jsx(html)+'\n</>',composition:saveTimeline(t)};
+}
+
+// The visible clip is a projection of one editable step, not an independent
+// animation. Moving any staggered member moves the whole group atomically.
+export function timelineClips(input) {
+  const t=normalizeTimeline(input),tracks=Array.from({length:t.targets},()=>[]);
+  for(const [stepIndex,step] of t.steps.entries()) {
+    for(let cycle=0;cycle<t.repeat;cycle++) {
+      for(let member=0;member<step.count;member++) {
+        const offset=member*step.stagger+cycle*(t.cycleDuration+t.gap);
+        tracks[step.target+member-1].push({stepIndex,cycle,offset,start:step.start+offset,duration:step.duration,preset:step.preset});
+      }
+    }
+  }
+  for(const track of tracks)track.sort((a,b)=>a.start-b.start);
+  return tracks;
+}
+export function moveTimelineClip(input,stepIndex,start,snap=50) {
+  const t=normalizeTimeline(input);
+  if(!Number.isInteger(stepIndex)||stepIndex<0||stepIndex>=t.steps.length)throw new TypeError('Invalid timeline clip');
+  if(!Number.isInteger(snap)||snap<1||snap>1000)throw new TypeError('Invalid snap interval');
+  if(!Number.isFinite(start))throw new TypeError('Invalid clip start');
+  const moved=Math.max(0,Math.round(start/snap)*snap);
+  return normalizeTimeline({...t,steps:t.steps.map((s,i)=>i===stepIndex?{...s,start:moved}:s)});
+}
+// Directed binary-tree generator: one trunk and up to three branching levels.
+// Distinct, shared integer endpoints are preserved exactly.
+export function generateNetwork({depth=2,seed=1}={}) {
+  depth=bounded(depth,2,1,3,'network depth');
+  seed=bounded(seed,1,0,2147483647,'network seed');
+  if(!Number.isInteger(depth)||!Number.isInteger(seed))throw new TypeError('Invalid network depth or seed');
+  let state=seed>>>0;
+  const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
+  const paths=[[[4,50],[22,50]]];
+  function branch(from,level,lo,hi) {
+    if(level>depth)return;
+    const mid=(lo+hi)/2;
+    for(const [a,b] of [[lo,mid],[mid,hi]]) {
+      const x=Math.round(22+level*74/depth);
+      const y=Math.round((a+b)/2+(random()-.5)*(b-a)*.35);
+      const to=[x,y];paths.push([from,to]);branch(to,level+1,a,b);
+    }
+  }
+  branch([22,50],1,4,96);
+  return serializePolylinePaths(paths);
 }

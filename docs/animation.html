@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="4525321f05356e14f75456c4e72aa61e8127b930eb74a31b4742d023312a10b2">
+  <meta name="syntyr-source-sha256" content="a9fc8c9ccb961a8ca15b9206a234cca15360253b8c591d6b5f2847f805a71abf">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -1048,6 +1048,20 @@ Datastar, include motion attributes in swapped server-rendered fragments;
 for Alpine, apply the attributes to the element rendered by the existing
 state transition. Use application-owned removal/focus logic for exits.
 No framework adapter is required for the CSS-only presets.</p>
+<h3 id="move-repeat-and-generate">Move, repeat and generate</h3>
+<p>Drag a first-cycle clip horizontally or use its Left/Right arrow keys to
+move by the selected 25, 50, 100 or 250 ms snap interval. The entire
+staggered step moves together; collisions are rejected without modifying
+the sequence. Later cycles are derived, not independently editable.
+Repeat the complete sequence up to four times with an optional cycle gap.
+Exports expand finite cycles into ordinary CSS animation lists, so no
+script or timer is needed. The 30-second total duration and 256-animation
+budget protect previews from excessive concurrent work. Notification stack,
+dashboard reveal and attention wave recipes complement the original three.</p>
+<p>In the single-animation editor, choose electron-flow or grid-trace-flow and
+generate a directed connected tree from a seed and one to three branching
+levels. The generated trunk and branches share exact integer endpoints,
+use the existing network timing model, and remain editable as SVG paths.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -1082,6 +1096,7 @@ No framework adapter is required for the CSS-only presets.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#native-same-document-view-transitions">Native same-document view transitions</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#animation-sequences-and-synchronized-circuit-sources">Animation sequences and synchronized circuit sources</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#framework-adoption">Framework adoption</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#move-repeat-and-generate">Move, repeat and generate</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -1117,6 +1132,7 @@ No framework adapter is required for the CSS-only presets.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#native-same-document-view-transitions">Native same-document view transitions</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#animation-sequences-and-synchronized-circuit-sources">Animation sequences and synchronized circuit sources</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#framework-adoption">Framework adoption</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#move-repeat-and-generate">Move, repeat and generate</a>
             </nav>
           </details>
         </aside>

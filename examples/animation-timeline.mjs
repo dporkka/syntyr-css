@@ -1,4 +1,4 @@
-import { presets, normalizeTimeline, buildTimelineExport, timelineRecipe, loadTimeline } from './animation-editor-model.mjs';
+import { presets, normalizeTimeline, buildTimelineExport, timelineRecipe, loadTimeline, timelineClips, moveTimelineClip } from './animation-editor-model.mjs';
 import { copyText } from '../dist/syntyr.copy.mjs';
 const $=id=>document.getElementById(id);
 const media=matchMedia('(prefers-reduced-motion: reduce)');
@@ -22,16 +22,56 @@ function preview(){const template=document.createElement('template');template.in
 function render(){
   clearMotion();$('timeline-error').textContent='';$('timeline-status').textContent='';
   try {
-    timeline=normalizeTimeline({targets:$('target-count').value,steps});
+    timeline=normalizeTimeline({targets:$('target-count').value,steps,repeat:$('timeline-repeat').value,gap:$('timeline-gap').value});
     output=buildTimelineExport(timeline,id=>frames.get('syn-animate-'+id));
     preview();$('timeline-duration').textContent=timeline.duration+' ms total';
     $('timeline-seek').max=timeline.duration;$('timeline-seek').value=0;
     $('timeline-tracks').replaceChildren();
-    timeline.tracks.forEach((track,i)=>{
+    const ruler=Math.min(30000,Math.max(2000,Math.ceil((timeline.duration+500)/500)*500));
+    timelineClips(timeline).forEach((track,i)=>{
       const row=make('div');row.className='timeline-track';
       row.append(make('span','Target '+(i+1)+' · '+track.map(s=>s.preset+' '+s.start+'–'+(s.start+s.duration)+'ms').join(', ')));
-      const bars=make('div');bars.className='timeline-track-bars';bars.setAttribute('aria-hidden','true');
-      for(const step of track){const bar=make('span');bar.className='timeline-bar';bar.style.insetInlineStart=(100*step.start/timeline.duration)+'%';bar.style.inlineSize=(100*step.duration/timeline.duration)+'%';bars.append(bar);}
+      const bars=make('div');bars.className='timeline-track-bars';
+      for(const clip of track){
+        const bar=make(clip.cycle?'span':'button');
+        bar.className='timeline-bar';bar.style.insetInlineStart=(100*clip.start/ruler)+'%';bar.style.inlineSize=(100*clip.duration/ruler)+'%';
+        if(clip.cycle){bar.setAttribute('aria-hidden','true');bar.classList.add('timeline-repeat-clip');}
+        else{
+          bar.type='button';bar.dataset.clipStep=clip.stepIndex;bar.dataset.clipTarget=i;
+          bar.setAttribute('aria-label',clip.preset+', target '+(i+1)+', '+clip.start+' ms. Move grouped step with arrow keys.');
+          const commit=start=>{
+            try{
+              const moved=moveTimelineClip(timeline,clip.stepIndex,start,Number($('timeline-snap').value));
+              steps=moved.steps.map(s=>({...s}));paint();render();
+              $('timeline-tracks').querySelector('[data-clip-step="'+clip.stepIndex+'"][data-clip-target="'+i+'"]')?.focus();
+              $('timeline-status').textContent='Step moved to '+moved.steps[clip.stepIndex].start+' ms.';
+            }catch(error){bar.style.transform='';$('timeline-status').textContent=error.message;}
+          };
+          bar.addEventListener('keydown',event=>{
+            if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+            event.preventDefault();const rtl=getComputedStyle(bars).direction==='rtl';
+            commit(timeline.steps[clip.stepIndex].start+(event.key==='ArrowRight'?1:-1)*(rtl?-1:1)*Number($('timeline-snap').value));
+          });
+          let drag=null;
+          bar.addEventListener('pointerdown',event=>{
+            if(event.button!==0||drag)return;
+            drag={id:event.pointerId,x:event.clientX,width:bars.clientWidth,rtl:getComputedStyle(bars).direction==='rtl'};
+            if(!drag.width){drag=null;return;}
+            bar.setPointerCapture(event.pointerId);
+          });
+          bar.addEventListener('pointermove',event=>{
+            if(drag?.id===event.pointerId)bar.style.transform='translateX('+(event.clientX-drag.x)+'px)';
+          });
+          bar.addEventListener('pointerup',event=>{
+            if(drag?.id!==event.pointerId)return;
+            const d=drag;drag=null;bar.style.transform='';
+            const delta=event.clientX-d.x;
+            if(Math.abs(delta)>=3)commit(timeline.steps[clip.stepIndex].start+delta/d.width*ruler*(d.rtl?-1:1));
+          });
+          for(const event of ['pointercancel','lostpointercapture'])bar.addEventListener(event,()=>{drag=null;bar.style.transform='';});
+        }
+        bars.append(bar);
+      }
       row.append(bars);$('timeline-tracks').append(row);
     });
   }catch(error){timeline=null;output=null;$('timeline-preview').replaceChildren();$('timeline-tracks').replaceChildren();$('timeline-duration').textContent='';$('timeline-error').textContent=error.message;}
@@ -62,7 +102,7 @@ function paint(){
   });
   $('add-step').disabled=steps.length>=16;
 }
-function restore(input){const t=normalizeTimeline(input);steps=t.steps.map(s=>({...s}));$('target-count').value=t.targets;paint();render();}
+function restore(input){const t=normalizeTimeline(input);steps=t.steps.map(s=>({...s}));$('target-count').value=t.targets;$('timeline-repeat').value=t.repeat;$('timeline-gap').value=t.gap;paint();render();}
 function play(){
   if(!output||media.matches)return;
   clearMotion();preview();
@@ -71,8 +111,8 @@ function play(){
   $('timeline-pause').textContent='Pause';$('timeline-seek').value=0;
 }
 $('load-recipe').addEventListener('click',()=>restore(timelineRecipe($('timeline-recipe').value)));
-$('target-count').addEventListener('input',render);
-$('add-step').addEventListener('click',()=>{if(steps.length>=16)return;steps.push({preset:'fade-in',target:1,count:1,start:timeline?.duration??0,duration:400,stagger:0,easing:'ease-out'});paint();render();});
+for(const id of ['target-count','timeline-repeat','timeline-gap'])$(id).addEventListener('input',render);
+$('add-step').addEventListener('click',()=>{if(steps.length>=16)return;steps.push({preset:'fade-in',target:1,count:1,start:timeline?.cycleDuration??0,duration:400,stagger:0,easing:'ease-out'});paint();render();});
 $('timeline-play').addEventListener('click',play);
 $('timeline-reset').addEventListener('click',render);
 $('timeline-pause').addEventListener('click',()=>{
