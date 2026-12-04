@@ -878,6 +878,18 @@
           "description": "Opt-in themed shadow; decoration controlled by data-syn-intensity."
         },
         {
+          "name": "syn-glyph-cycle",
+          "description": "Glyph cycle presentation in the ascii.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-glyph-cycle__frame",
+          "description": "Frame part of the glyph cycle component; see ascii.css for markup."
+        },
+        {
+          "name": "syn-glyph-cycle__strip",
+          "description": "Strip part of the glyph cycle component; see ascii.css for markup."
+        },
+        {
           "name": "syn-gradient-wash",
           "description": "Gradient wash presentation in the effects.css module; use semantic HTML and consult its component example."
         },

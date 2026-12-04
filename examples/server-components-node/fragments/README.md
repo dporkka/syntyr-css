@@ -153,3 +153,27 @@ connections, bounded header/request/socket timeouts), authorization failures
 return 403 without private markup, and authorized SSE requests return a
 single escaped patch and close. This is not a continuous dashboard stream
 or a production authentication implementation.
+
+## Scoped resource authorization and finite snapshot streams
+
+`createScopedFragmentServer({resolvePrincipal, listResources, canReadResource, runtime})`
+is a separate opt-in host integration. The three required synchronous callbacks
+must resolve a verified principal, fetch bounded resources **for that principal**
+and make a resource-specific authorization decision. The principal has string
+`id` and `tenantId`; resources carry `id`, `tenantId`, `title` and
+`description`. The adapter independently excludes other tenants, denies
+non-boolean-true resource decisions, and never accepts identity from client
+signals or query parameters. It fails closed on invalid callback results.
+Do not use this as a login, session, database or RLS implementation.
+
+The optional GET `/datastar/stream?datastar={"q":""}` endpoint (URL-encode the
+JSON; send Accept: text/event-stream) produces up to three scoped snapshots,
+250 ms apart, with a 5-second deadline, 256 input-row limit, 64 KiB per patch,
+and 32 connection limit. The same principal and each resource's permission are
+rechecked before each event. Disconnect, denial, changed principal,
+deadline, callback error or write backpressure ends the stream and cancels
+the timer. The host callbacks themselves must be bounded; this is not an
+infinite subscription, durable event log, replay protocol or a guarantee
+against bytes already transmitted before revocation. Real deployments need
+host session/tenant authorization, rate limits and appropriate data-source
+timeouts. No credentials belong in query strings.

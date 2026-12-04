@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Syntyr Rust example</title>
   <link rel="stylesheet" href="/assets/syntyr.core.css">
+  {% block optional_runtime %}{% endblock %}
 </head>
 <body class="syn-root syn-page" data-syn-theme="studio">
   <a class="syn-button" href="#main">Skip to content</a>
@@ -15,20 +16,23 @@
       <p>Server-rendered operations dashboard, with local CSS and no client-side JavaScript.</p>
     </header>
 
+    {% block workspace %}
+    <div id="project-workspace">
     <section class="syn-panel" aria-labelledby="search-heading">
       <h2 class="syn-heading" id="search-heading">Find a project</h2>
-      <form method="get" action="/" class="syn-form" role="search">
+      <form method="get" action="{% if enhanced %}/datastar{% else %}/{% endif %}" class="syn-form" role="search"{% if enhanced %} data-indicator:_fetching="" data-on:submit="!$_fetching &amp;&amp; @get('/datastar')" data-attr:aria-busy="String($_fetching)"{% endif %}>
         <label class="syn-label" for="project-search">Project or owner</label>
         <p id="search-hint">Enter up to 40 characters; the server filters the result table.</p>
         <input class="syn-input" id="project-search" name="q" type="search"
-               value="{{ query }}" maxlength="40"
+               value="{{ query }}" maxlength="40"{% if enhanced %} data-bind:q=""{% endif %}
                aria-invalid="{% if has_error %}true{% else %}false{% endif %}"
                aria-describedby="search-hint{% if has_error %} search-error{% endif %}">
         {% if has_error %}
         <p class="syn-alert syn-alert--danger" role="alert" id="search-error">{{ error }}</p>
         {% endif %}
-        <button class="syn-button syn-button--primary" type="submit">Search projects</button>
-        <a class="syn-button" href="/">Reset</a>
+        <button class="syn-button syn-button--primary" type="submit"{% if enhanced %} data-attr:disabled="$_fetching"{% endif %}>Search projects</button>
+        <a class="syn-button" href="{% if enhanced %}/datastar{% else %}/{% endif %}">Reset</a>
+        {% if enhanced %}<output role="status" data-show="$_fetching" style="display:none">Searching…</output>{% endif %}
       </form>
     </section>
 
@@ -50,6 +54,8 @@
       <p role="status">No matching projects. Try another search.</p>
       {% endif %}
     </section>
+    </div>
+    {% endblock %}
   </main>
 </body>
 </html>

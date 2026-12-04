@@ -238,6 +238,24 @@
   applyRelease();
   revealHashTarget();
 
+  // The native recipe selector links to an explicit source recipe, not a
+  // purported conversion of the arbitrary HTML in each catalog card.
+  const ssrSelector = document.getElementById('catalog-ssr-selector');
+  const ssrRecipe = document.getElementById('catalog-ssr-recipe');
+  const ssrSource = document.getElementById('catalog-ssr-source');
+  if (ssrSelector && ssrRecipe && ssrSource) {
+    const allowed = new Set([...ssrRecipe.options].map(option => option.value));
+    const updateSSRSource = () => {
+      const id = ssrRecipe.value;
+      if (allowed.has(id) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
+        ssrSource.setAttribute('href', '../registry/r/' + id + '.json');
+      }
+    };
+    ssrRecipe.addEventListener('change', updateSSRSource);
+    updateSSRSource();
+    ssrSelector.hidden = false;
+  }
+
   // Docs-only: create an actual, version-local HTML document rather than
   // implying that a partial component snippet includes its CSS dependencies.
   const knownStylesheets = new Set([
