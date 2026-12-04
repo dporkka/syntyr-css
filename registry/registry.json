@@ -24,6 +24,26 @@
       ]
     },
     {
+      "name": "server",
+      "type": "registry:item",
+      "title": "Syntyr server CSS",
+      "description": "MIT Syntyr server stylesheet. No runtime JavaScript.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "dist/syntyr.server.css",
+          "type": "registry:file",
+          "target": "~/syntyr/css/syntyr.server.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/syntyr/LICENSE"
+        }
+      ]
+    },
+    {
       "name": "recipes",
       "type": "registry:item",
       "title": "Syntyr recipes CSS",
@@ -2435,6 +2455,213 @@
           "path": "blocks/snippets/product-specifications.html",
           "type": "registry:file",
           "target": "~/syntyr/blocks/product-specifications.html"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/syntyr/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "livewire-form",
+      "type": "registry:item",
+      "title": "Laravel Livewire form and Blade primitives",
+      "description": "MIT blade source recipe for an existing livewire host; host owns rendering, validation, security and lifecycle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://syntyr-css.pages.dev/registry/r/core.json",
+        "https://syntyr-css.pages.dev/registry/r/server.json"
+      ],
+      "files": [
+        {
+          "path": "examples/server-rendered/livewire.blade.php",
+          "type": "registry:file",
+          "target": "~/syntyr/server/livewire/livewire.blade.php"
+        },
+        {
+          "path": "examples/server-rendered/blade/button.blade.php",
+          "type": "registry:file",
+          "target": "~/syntyr/server/livewire/button.blade.php"
+        },
+        {
+          "path": "examples/server-rendered/blade/field.blade.php",
+          "type": "registry:file",
+          "target": "~/syntyr/server/livewire/field.blade.php"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/syntyr/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "liveview-form",
+      "type": "registry:item",
+      "title": "Phoenix LiveView form and HEEx primitives",
+      "description": "MIT heex source recipe for an existing liveview host; host owns rendering, validation, security and lifecycle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://syntyr-css.pages.dev/registry/r/core.json",
+        "https://syntyr-css.pages.dev/registry/r/server.json"
+      ],
+      "files": [
+        {
+          "path": "examples/server-rendered/liveview.heex",
+          "type": "registry:file",
+          "target": "~/syntyr/server/liveview/liveview.heex"
+        },
+        {
+          "path": "examples/server-rendered/liveview_components.ex",
+          "type": "registry:file",
+          "target": "~/syntyr/server/liveview/liveview_components.ex"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/syntyr/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "laravel-blade-search",
+      "type": "registry:item",
+      "title": "Laravel Blade project search and primitives",
+      "description": "MIT blade source recipe for an existing blade host; host owns rendering, validation, security and lifecycle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://syntyr-css.pages.dev/registry/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "examples/laravel-blade/resources/views/syntyr/projects.blade.php",
+          "type": "registry:file",
+          "target": "~/syntyr/server/blade/projects.blade.php"
+        },
+        {
+          "path": "examples/laravel-blade/routes/syntyr-projects.php",
+          "type": "registry:file",
+          "target": "~/syntyr/server/blade/syntyr-projects.php"
+        },
+        {
+          "path": "examples/server-rendered/blade/button.blade.php",
+          "type": "registry:file",
+          "target": "~/syntyr/server/blade/button.blade.php"
+        },
+        {
+          "path": "examples/server-rendered/blade/field.blade.php",
+          "type": "registry:file",
+          "target": "~/syntyr/server/blade/field.blade.php"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/syntyr/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "rails-hotwire-search",
+      "type": "registry:item",
+      "title": "Rails ERB and optional Turbo project search",
+      "description": "MIT erb source recipe for an existing hotwire host; host owns rendering, validation, security and lifecycle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://syntyr-css.pages.dev/registry/r/core.json",
+        "https://syntyr-css.pages.dev/registry/r/server.json"
+      ],
+      "files": [
+        {
+          "path": "examples/rails-hotwire/app/views/syntyr_projects/index.html.erb",
+          "type": "registry:file",
+          "target": "~/syntyr/server/hotwire/projects.html.erb"
+        },
+        {
+          "path": "examples/rails-hotwire/app/controllers/syntyr_projects_controller.rb",
+          "type": "registry:file",
+          "target": "~/syntyr/server/hotwire/syntyr_projects_controller.rb"
+        },
+        {
+          "path": "examples/server-rendered/rails/button.html.erb",
+          "type": "registry:file",
+          "target": "~/syntyr/server/hotwire/button.html.erb"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/syntyr/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "go-templ-search",
+      "type": "registry:item",
+      "title": "Go templ campaign search",
+      "description": "MIT templ source recipe for an existing templ host; host owns rendering, validation, security and lifecycle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://syntyr-css.pages.dev/registry/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "examples/server-rendered/search.templ",
+          "type": "registry:file",
+          "target": "~/syntyr/server/templ/search.templ"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/syntyr/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "go-html-template-components",
+      "type": "registry:item",
+      "title": "Go standard-library reusable HTML templates",
+      "description": "MIT gohtml source recipe for an existing go-html-template host; host owns rendering, validation, security and lifecycle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://syntyr-css.pages.dev/registry/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "examples/server-components-go/templates/components.html",
+          "type": "registry:file",
+          "target": "~/syntyr/server/go-html-template/components.gohtml"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/syntyr/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "django-search",
+      "type": "registry:item",
+      "title": "Django project search and reusable button template",
+      "description": "MIT django source recipe for an existing django host; host owns rendering, validation, security and lifecycle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://syntyr-css.pages.dev/registry/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "examples/server-rendered/django/templates/projects.html",
+          "type": "registry:file",
+          "target": "~/syntyr/server/django/projects.html"
+        },
+        {
+          "path": "examples/server-rendered/django/templates/button.html",
+          "type": "registry:file",
+          "target": "~/syntyr/server/django/button.html"
+        },
+        {
+          "path": "examples/server-rendered/django/views.py",
+          "type": "registry:file",
+          "target": "~/syntyr/server/django/views.py"
         },
         {
           "path": "LICENSE",

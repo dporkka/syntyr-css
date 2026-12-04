@@ -1,6 +1,6 @@
 """Fail-closed contracts for the optional copy-owned universal registry."""
 from pathlib import Path
-from scripts.build_shadcn_registry import DEFAULT_REGISTRY_URL
+from scripts.build_shadcn_registry import DEFAULT_REGISTRY_URL, SSR_RECIPES
 import json
 import subprocess
 import sys
@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "registry"
 MANIFEST = json.loads((ROOT / "blocks/manifest.json").read_text(encoding="utf-8"))
-MODULES = {"core": "syntyr.core.css", "recipes": "syntyr.recipes.css",
+MODULES = {"core": "syntyr.core.css", "server": "syntyr.server.css", "recipes": "syntyr.recipes.css",
            "geometry": "syntyr.geometry.css", "symbols": "syntyr.symbols.css",
            "viz": "syntyr.viz.css", "geo": "syntyr.geo.css", "motion": "syntyr.motion.css",
            "effects": "syntyr.effects.css", "utilities": "syntyr.utilities.css"}
@@ -25,7 +25,7 @@ class UniversalRegistryTests(unittest.TestCase):
         index = json.loads((REGISTRY / "registry.json").read_text(encoding="utf-8"))
         names = {item["name"] for item in index["items"]}
         block_ids = {item["id"] for item in MANIFEST["blocks"]}
-        self.assertEqual(names, block_ids | set(MODULES) | {"react-primitives"})
+        self.assertEqual(names, block_ids | set(MODULES) | {"react-primitives"} | set(SSR_RECIPES))
         self.assertEqual(index["$schema"], "https://ui.shadcn.com/schema/registry.json")
         self.assertEqual(index["name"], "syntyr")
         self.assertEqual(index["homepage"], "https://github.com/dporkka/syntyr-css")
