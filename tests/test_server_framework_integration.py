@@ -43,6 +43,8 @@ class ServerFrameworkIntegrationTests(unittest.TestCase):
         ):
             with self.subTest(token=token):
                 self.assertIn(token, css)
+        self.assertIn('form[aria-busy="true"]', css)
+        self.assertIn("form.up-active", css)
         self.assertNotIn("!important", css)
         self.assertNotIn("pointer-events: none", css)
         self.assertNotIn("opacity:", css)
