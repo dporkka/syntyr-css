@@ -48,7 +48,7 @@
 <p>Open <code>http://127.0.0.1:8765/</code>. It composes the existing <code>syntyr.core.css</code>, <code>syntyr.recipes.css</code> and <code>syntyr.geo.css</code> files into a responsive inventory search, accessible results/inspector, and fictional map schematic. Map coordinates are <strong>illustrative pixel percentages</strong>, not geographic coordinates. The Python file is a <strong>source-only reference</strong> and is not included in the distributable release ZIP. The server binds to localhost and contains fictional in-memory records; it has no credentials, accounts, tenant isolation, authorization, persistence or booking capability. Never expose this sample on a public interface as a production service.</p>
 <h3 id="district-drill-down-and-selection-interaction-contract">District drill-down and selection: interaction contract</h3>
 <p>The optional server example uses <strong>real, browser-native GET navigation</strong> for a small fictional district facet. The new <code>district</code> select and district links share search, status and format filters. District counts are computed after those other filters but before choosing a district, so the number on each link represents the results it would show. There is no JavaScript filtering or hidden application state.</p>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>User action</th>
