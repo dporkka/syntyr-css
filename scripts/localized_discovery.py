@@ -5,12 +5,12 @@ if __package__:
     from .localized_site import LOCALES, COPY
     from . import locale_expansion as expansion
     from .locale_integrity import validate
-    from .component_discovery import search_sections, add_shortcuts, add_catalog_locale, LABELS
+    from .component_discovery import search_sections, add_shortcuts, add_catalog_locale, LABELS, publish_asset_index, INDEX_PATH
 else:
     from localized_site import LOCALES, COPY
     import locale_expansion as expansion
     from locale_integrity import validate
-    from component_discovery import search_sections, add_shortcuts, add_catalog_locale, LABELS
+    from component_discovery import search_sections, add_shortcuts, add_catalog_locale, LABELS, publish_asset_index, INDEX_PATH
 
 # Localize human-facing terms, never the stable CSS class names.
 TEXT = {
@@ -148,6 +148,7 @@ def add_discovery(files, site_url, noindex, api, revisions):
         entries.append((path, language, unescape(title.group(1)).strip(),
                         unescape(desc.group(1)).strip() if desc else ""))
 
+    asset_index = publish_asset_index(files, api)
     for language, copy in TEXT.items():
         prefix = route_prefix(language)
         rows = []
@@ -163,7 +164,8 @@ def add_discovery(files, site_url, noindex, api, revisions):
                 f'<div id="site-search-controls" hidden><label for="site-search-input">{escape(copy["query"])}</label>'
                 '<input type="search" id="site-search-input" class="syn-input" autocomplete="off">'
                 f'<p role="status" id="site-search-status" data-empty="{escape(copy["empty"], quote=True)}" data-count="{escape(copy["count"], quote=True)}"></p></div>'
-                '<ul id="site-search-list">' + "".join(rows) + '</ul>' + search_sections(files, api, language))
+                '<ul id="site-search-list">' + "".join(rows) + '</ul>' + search_sections(files, api, language, asset_index)
+                + f'<p><a href="/{INDEX_PATH}" lang="en">Public asset index (JSON)</a></p>')
         files[prefix + "search/index.html"] = page(language, "search", copy["search"], copy["note"], body,
                                                     '<script src="/assets/localized-search.js" defer></script>').encode()
 

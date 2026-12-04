@@ -83,6 +83,37 @@ def canonical_path(name: str, *, portable: bool = False) -> str:
     return "/" + (name if portable else name.removesuffix(".html"))
 
 
+PUBLIC_LIBRARY_NAV = (
+    ("Search library", "/search/#site-search-input"),
+    ("Components", "/docs/catalog.html"),
+    ("Blocks", "/docs/blocks.html"),
+    ("Animations", "/examples/animation-gallery.html"),
+    ("Icons & badges", "/docs/trust-assets.html"),
+    ("Free tools", "/tools/"),
+    ("Products", "/docs/products.html"),
+)
+
+
+def add_public_library_navigation(files):
+    """Share one browse navigation across English public discovery surfaces."""
+    from html import escape
+    paths = ("index.html", "docs/index.html", "docs/catalog.html", "docs/blocks.html",
+             "docs/trust-assets.html", "examples/animation-gallery.html")
+    for path in paths:
+        html = files[path].decode()
+        links = []
+        for label, href in PUBLIC_LIBRARY_NAV:
+            current = ' aria-current="page"' if href == "/" + path else ""
+            links.append(f'<a href="{escape(href, quote=True)}"{current}>{escape(label)}</a>')
+        nav = ('<nav class="syn-cluster" aria-label="Browse public library" data-public-library-nav>'
+               + " ".join(links) + '</nav>')
+        html, count = re.subn(r"<main\b[^>]*>", lambda match: match.group() + "\n" + nav,
+                              html, count=1)
+        if count != 1:
+            raise ValueError("Missing public library navigation mount: " + path)
+        files[path] = html.encode("utf-8")
+
+
 def add_seo_metadata(files: dict[str, bytes], site_url: str = SITE_URL, *, portable: bool = False) -> None:
     """Build-time-only SEO: preserve readable sources and avoid browser JS."""
     for name, data in tuple(files.items()):
@@ -522,6 +553,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     add_localized_landings(files, site_url)
     add_discovery(files, site_url, NOINDEX_HTML, json.loads((ROOT / "metadata/syntyr-api.json").read_text(encoding="utf-8")),
                   json.loads((ROOT / "metadata/locale-revisions.json").read_text(encoding="utf-8")))
+    add_public_library_navigation(files)
     add_seo_metadata(files, site_url, portable=not include_cloudflare_headers)
     indexable = sorted(
         site_url + canonical_path(name, portable=not include_cloudflare_headers)

@@ -82,15 +82,66 @@ def records(files, api):
         for key, title in Anchors(files[path].decode()).headings:
             yield "motion", "/" + path + "#" + key, title, "", "animation animação animación movimento movimiento SVG ícones iconos fade slide 动画 アニメーション Animation Animations الحركة"
 
-def search_sections(files, api, language):
+def asset_records(files, api):
+    """One deterministic, public-only inventory; no private premium sources."""
+    yield from records(files, api)
+    path = "docs/trust-assets.html"
+    anchors = Anchors(files[path].decode()).ids
+    manifest = json.loads(files["assets/trust/manifest.json"])
+    if manifest["license"] != "MIT":
+        raise ValueError("Unexpected trust asset license")
+    for item in manifest["assets"]:
+        key = "trust-" + item["id"]
+        if key not in anchors:
+            raise ValueError("Missing trust asset anchor: " + key)
+        for filename in (item["icon"], item["badge"], *item["variants"].values()):
+            if "assets/trust/" + filename not in files:
+                raise ValueError("Missing public trust asset: " + filename)
+        yield ("trust", "/" + path + "#" + key, item["label"], item["condition"],
+               item["category"] + " badge SVG icon selo ícone confianza")
+    path = "examples/animation-gallery.html"
+    html = files[path].decode()
+    for match in re.finditer(r'<article[^>]*id="(loading-[a-z0-9-]+)"[^>]*data-loading-keywords="([^"]*)"[^>]*>\s*<h3[^>]*>([^<]+)</h3>', html):
+        key, keywords, title = match.groups()
+        yield ("motion", "/" + path + "#" + key, title, "Loading preview and HTML source",
+               keywords + " loading animation skeleton carregamento animación")
+
+
+INDEX_PATH = "metadata/public-asset-index.v1.json"
+
+
+def publish_asset_index(files, api):
+    matrix = json.loads(files["metadata/catalog-release-compatibility.v1.json"])
+    coverage = {r["id"]: r["published_css_covered"] for r in matrix["examples"]}
+    entries = []
+    seen = set()
+    for kind, href, title, description, keywords in asset_records(files, api):
+        identity = (kind, href, title)
+        if identity in seen:
+            raise ValueError("Duplicate discovery entry: " + repr(identity))
+        seen.add(identity)
+        availability = "source-preview"
+        if kind == "trust":
+            availability = "standalone-mit-svg"
+        elif kind == "component" and coverage.get(href.partition("#")[2], False):
+            availability = "published-css-coverage-only"
+        entries.append(dict(kind=kind, href=href, title=title, description=description,
+                            keywords=keywords, availability=availability))
+    files[INDEX_PATH] = (json.dumps(dict(schema_version=1, published_release=matrix["published_release"],
+        source_candidate=matrix["source_candidate"], entries=entries), ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    return entries
+
+
+def search_sections(files, api, language, entries=None):
     labels = LABELS[language]
     groups = [({"component", "block"}, labels[0]), ({"class"}, labels[1]),
-              ({"token"}, labels[2]), ({"motion"}, labels[3])]
-    items = list(records(files, api))
+              ({"token"}, labels[2]), ({"motion", "trust"}, labels[3])]
+    items = entries if entries is not None else publish_asset_index(files, api)
     out = []
     for kinds, title in groups:
         rows = []
-        for kind, href, name, desc, keywords in items:
+        for item in items:
+            kind, href, name, desc, keywords = (item[k] for k in ("kind", "href", "title", "description", "keywords"))
             if kind not in kinds:
                 continue
             rows.append(f'<li data-search-entry data-search-kind="{kind}" data-keywords="{escape(keywords, quote=True)}">'

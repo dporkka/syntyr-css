@@ -156,7 +156,7 @@ def outputs():
                 entry["variants"][shape] = name
         variants = " ".join(f'<a href="../assets/trust/{name}" download>{html.escape(key.replace("-", " "))}</a>' for key, name in entry["variants"].items())
         cards.append(f'<details><summary>More styles ({len(entry["variants"])})</summary><p>{variants}</p></details>')
-        sections.setdefault(category, []).append(f'<article class="asset-card"><h3>{html.escape(label)}</h3><p>{html.escape(condition)}</p>{"".join(cards)}</article>')
+        sections.setdefault(category, []).append(f'<article class="asset-card" id="trust-{html.escape(ident)}"><h3>{html.escape(label)}</h3><p>{html.escape(condition)}</p>{"".join(cards)}</article>')
     result["assets/trust/manifest.json"] = json.dumps({"version": 1, "license": "MIT", "assets": manifest}, indent=2, ensure_ascii=False) + "\n"
     result["assets/trust/editor-data.mjs"] = "export const assets = " + json.dumps([dict(id=i,label=l,glyph=GLYPHS[g],condition=c) for i,l,_,g,c in ASSETS], ensure_ascii=False) + ";\n"
     groups = "".join(f'<section><h2>{html.escape(category)}</h2><div class="asset-grid">{"".join(cards)}</div></section>' for category, cards in sections.items())
