@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Integrate Syntyr CSS with server-rendered HTML, HTMX, LiveView, Livewire, and frontend frameworks without requiring client-side JavaScript.">
-  <meta name="syntyr-source-sha256" content="a1fcf62b892e0e1dd97500c75cec7e9a9ca6636da2379a941878a0938304cf89">
+  <meta name="syntyr-source-sha256" content="c077e3ae748c8c9f10eeea782ebaf28617ebf6ba3fa3e1e2bbe6bc219523ccd7">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr CSS integration guide: server-rendered HTML and frontend stacks — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/framework-integrations">
@@ -604,11 +604,19 @@ Go source bundles described in this guide.</li>
 <code>resolve_registry(name, release, host)</code> require explicit source candidate
 <code>0.3.0-alpha.5</code>. The resolver rejects a native recipe when the host does not
 match. No host installation or runtime execution occurs through MCP.</p>
-<p>These new reusable native sources are <strong>not yet independently qualified in
-actual Laravel, Phoenix, Rails or Django runtimes</strong>. Static source and registry
-tests, simulated CSS states, and predecessor framework tests are distinct
-evidence. Run actual host-specific compilation, rendering, hostile-input,
-lifecycle, authorization, CSRF and accessibility tests before production use.</p>
+<p>The optional <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/ssr-fixtures/laravel">Laravel / Livewire native acceptance fixture</a>
+stages these exact canonical Blade sources and matching CSS into a disposable
+host. Local qualification with PHP 8.5.12, Laravel 13.45.0 and Livewire 4.4.11
+covers four native tests (16 assertions), tokenless HTTP update rejection
+(419), and actual Chromium and Firefox invalid/valid submissions and escaped
+status rendering. The fixture has its own Composer lock and adds no core
+runtime. This is version-specific evidence, not independent review or a full
+production or accessibility certification.</p>
+<p>Phoenix, Rails and Django native runtime qualification remains outstanding.
+Static source and registry tests, simulated CSS states, and native framework
+tests are distinct evidence. Run actual host-specific compilation, rendering,
+hostile-input, lifecycle, authorization, CSRF and accessibility tests before
+production use.</p>
 <h2 id="phoenix-liveview-heex">Phoenix LiveView (HEEx)</h2>
 <p><a href="https://github.com/dporkka/syntyr-css/blob/main/examples/server-rendered/liveview.heex">Copyable HEEx form</a>
 uses the normal <code>phx-change</code> and <code>phx-submit</code> handlers. Server assigns
