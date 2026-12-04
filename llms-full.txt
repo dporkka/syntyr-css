@@ -5189,7 +5189,7 @@ When using a bundler instead, import from the package subpath
 URL by the CSS framework. The adapter rejects popover="manual" because
 manual popovers do not natively dismiss on Escape.
 
-The adapter sets and restores the trigger's `aria-haspopup`, `aria-controls`, and `aria-expanded` attributes. It enables `role="menu"`, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. Checkboxes, radio groups, nested submenus and searchable comboboxes are **not** provided; don't use their ARIA roles without implementing and testing their full behavior.
+The adapter sets and restores the trigger's `aria-haspopup`, `aria-controls`, and `aria-expanded` attributes. It enables `role="menu"`, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. While mounted, the adapter observes added and removed marked items and restores their previous attributes when they leave the menu. Repeated initialization returns the same disposer; dispose once when the host unmounts the menu, then initialize any replacement menu explicitly. Checkboxes, radio groups, nested submenus and searchable comboboxes are **not** provided; don't use their ARIA roles without implementing and testing their full behavior.
 
 ## QA checklist
 
