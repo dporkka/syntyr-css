@@ -37,6 +37,20 @@ export function enhanceMenu(menu) {
   const enabled = () => ownedItems().filter((el) =>
     !el.matches(':disabled, [aria-disabled="true"], [hidden]') &&
     !el.closest('[hidden], [inert]') && el.getClientRects().length > 0);
+  // Only explicitly mounted, DOM-nested auto popovers are submenus.
+  // A popovertarget pointing to an unrelated overlay remains an ordinary action.
+  const parentMenu = panel => panel.parentElement?.closest('[popover][data-syn-menu]');
+  function submenu(item) {
+    const id = item?.getAttribute('popovertarget');
+    if (!id || item.getAttribute('popovertargetaction') === 'hide') return null;
+    const child = root.getElementById(id);
+    return child && mounted.has(child) && parentMenu(child) === menu ? child : null;
+  }
+  function closeHierarchy() {
+    for (let panel = menu; panel && mounted.has(panel); panel = parentMenu(panel)) {
+      if (panel.matches(':popover-open')) panel.hidePopover();
+    }
+  }
   let typed = '';
   let lastTyped = 0;
 
@@ -77,11 +91,30 @@ export function enhanceMenu(menu) {
     }
   }
   function onKeyDown(event) {
+    if (event.target.closest?.('[popover][data-syn-menu]') !== menu) return;
     if (event.altKey || event.ctrlKey || event.metaKey ||
         event.target.matches('input, textarea, select, [contenteditable="true"]')) return;
     const items = enabled();
     if (!items.length) return;
     const index = items.indexOf(active());
+    const rtl = document.defaultView.getComputedStyle(menu).direction === 'rtl';
+    const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const backward = rtl ? 'ArrowRight' : 'ArrowLeft';
+    if (event.key === forward) {
+      const item = items[index];
+      const child = submenu(item);
+      if (child) {
+        event.preventDefault();
+        if (!child.matches(':popover-open')) child.showPopover({source: item});
+      }
+      return;
+    }
+    if ((event.key === backward || event.key === 'Escape') && mounted.has(parentMenu(menu))) {
+      event.preventDefault();
+      menu.hidePopover();
+      trigger?.focus();
+      return;
+    }
     let next;
     switch (event.key) {
       case 'ArrowDown': next = (index + 1) % items.length; break;
@@ -89,7 +122,7 @@ export function enhanceMenu(menu) {
       case 'Home': next = 0; break;
       case 'End': next = items.length - 1; break;
       case 'Tab':
-        menu.hidePopover();
+        closeHierarchy();
         return; // Preserve native sequential focus navigation.
       default:
         if (event.key.length !== 1 || !/\S/u.test(event.key)) return;
@@ -122,9 +155,10 @@ export function enhanceMenu(menu) {
   function onClick(event) {
     const item = event.target.closest?.(ITEM);
     if (!item || item.closest('[popover][data-syn-menu]') !== menu) return;
-    // Application handlers may run before this bubbling listener; ordinary
-    // enabled actions are application-owned, then the menu is dismissed.
-    menu.hidePopover();
+    // The native invoker opens a mounted child after the click event. Do
+    // not dismiss its parent. Ordinary leaf actions close the whole chain.
+    if (submenu(item)) return;
+    closeHierarchy();
   }
 
   menu.addEventListener('toggle', onToggle);
