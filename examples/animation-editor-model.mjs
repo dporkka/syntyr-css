@@ -1,10 +1,29 @@
 // Editor-only model. Canonical named keyframes live in syntyr.motion.css.
 export const presets = Object.freeze([
-  ...('fade-in fade-out slide-up slide-down slide-left slide-right zoom-in zoom-out pop bounce pulse shake rotate rotate-in flip-in float wiggle heartbeat swing blur-in skew-in expand-in flip-out'.split(' ').map(id => Object.freeze({id, kind:'css'}))),
+  ...('fade-in fade-out fade-in-up fade-out-up slide-out-up fade-in-down fade-out-down slide-out-down fade-in-left fade-out-left slide-out-left fade-in-right fade-out-right slide-out-right page-fade-in page-fade-out shadow-bottom-pulse slide-up slide-down slide-left slide-right zoom-in zoom-out pop bounce pulse shake rotate rotate-in flip-in float wiggle heartbeat swing blur-in skew-in expand-in flip-out'.split(' ').map(id => Object.freeze({id, kind:'css'}))),
   ...('stroke-draw stroke-erase stroke-draw-erase stroke-flow stroke-pulse'.split(' ').map(id => Object.freeze({id, kind:'stroke'}))),
-  ...('electron-flow electron-reverse electron-train electron-packet electron-surge electron-scan'.split(' ').map(id => Object.freeze({id, kind:'circuit'}))),
+  ...('electron-flow electron-reverse electron-train electron-packet electron-surge electron-scan electron-burst electron-dual electron-dotted electron-comet'.split(' ').map(id => Object.freeze({id, kind:'circuit'}))),
   ...('grid-trace-flow grid-trace-reverse grid-trace-pulse grid-trace-scan'.split(' ').map(id => Object.freeze({id, kind:'grid'}))),
 ]);
+// Search human-friendly names and common use cases without a second inventory.
+export function searchPresets(query = '') {
+  const terms = String(query).toLowerCase().replaceAll('-', ' ').trim().split(/\s+/).filter(Boolean);
+  return presets.filter(({id,kind}) => {
+    const aliases = kind === 'circuit' ? 'pcb electronic circuit trace signal' :
+      kind === 'grid' ? 'grid trace background' : kind === 'stroke' ? 'svg path stroke' :
+      id.startsWith('shadow-') ? 'scroll shadow slider search bar overflow' :
+      id.startsWith('page-') ? 'page route navigation transition' : 'css element motion';
+    const haystack = id.replaceAll('-', ' ')+' '+aliases;
+    return terms.every(term=>haystack.includes(term));
+  });
+}
+export function galleryEntries(query = '') {
+  return searchPresets(query).map(({id,kind}) => ({id,kind,editor:'animation-editor.html?preset='+encodeURIComponent(id)}));
+}
+export function editorPreset(search) {
+  const values = new URLSearchParams(search).getAll('preset');
+  return values.length === 1 && presets.some(p=>p.id===values[0]) ? values[0] : null;
+}
 export const defaultPath = 'M 12 50 L 38 76 L 88 24';
 export const layouts = Object.freeze({
   'grid-square': 'M 10 10 H 90\nM 10 30 H 90\nM 10 50 H 90\nM 10 70 H 90\nM 10 90 H 90\nM 10 10 V 90\nM 30 10 V 90\nM 50 10 V 90\nM 70 10 V 90\nM 90 10 V 90',
@@ -22,6 +41,10 @@ export const layouts = Object.freeze({
   'grid-triangular': generateGrid({pattern:'triangular',density:6,seed:17}),
   'grid-contour': generateGrid({pattern:'contour',density:6,seed:17}),
   'grid-organic': generateGrid({pattern:'organic',density:6,seed:17}),
+  pcb: 'M 5 15 H 30 L 45 30 H 72 V 50 H 95\nM 5 50 H 24 V 70 H 55 L 70 85 H 95\nM 5 85 H 20 L 35 70\nM 55 5 V 30\nM 72 50 V 70 H 95',
+  'ring-bus': 'M 15 15 H 85 V 85 H 15 Z\nM 30 30 H 70 V 70 H 30 Z\nM 5 50 H 30\nM 70 50 H 95',
+  fanout: 'M 5 50 H 30 L 60 15 H 95\nM 30 50 L 60 35 H 95\nM 30 50 L 60 65 H 95\nM 30 50 L 60 85 H 95',
+  serpentine: 'M 5 15 H 85 V 35 H 15 V 55 H 85 V 75 H 15 V 95 H 95\nM 5 5 H 95 V 45 H 35\nM 35 65 H 95 V 85 H 35',
   chip: 'M 5 15 H 25 L 40 30 H 58 L 74 14 H 95\nM 5 38 H 25 L 39 52 H 65 L 80 38 H 95\nM 5 62 H 25 L 40 77 H 58 L 74 62 H 95\nM 5 85 H 18 L 32 71\nM 68 30 L 82 45 H 95',
   bus: 'M 5 15 H 95\nM 5 35 H 95\nM 5 55 H 95\nM 5 75 H 95\nM 5 95 H 95',
   branch: 'M 5 50 H 35 L 55 15 H 95\nM 35 50 H 95\nM 35 50 L 55 85 H 95\nM 55 15 V 35 H 80\nM 55 85 V 65 H 80',

@@ -289,3 +289,40 @@ test('layer rendering budget rejects excessive animated paths instead of silentl
   assert.equal(loadLayerStack(saveLayerStack({layers,pathBudget:32})).pathBudget,32);
   assert.throws(()=>normalizeLayerStack({layers,pathBudget:65}),/budget/i);
 });
+
+test('directional motion, page fades, shadow and circuit presets are discoverable and embeddable', async () => {
+  const {searchPresets,layouts}=await import('../examples/animation-editor-model.mjs');
+  for (const direction of ['up','down','left','right']) {
+    for (const prefix of ['fade-in','fade-out','slide-out']) {
+      const id=prefix+'-'+direction;
+      assert.equal(normalize({preset:id}).kind,'css');
+      assert.ok(searchPresets(id.replaceAll('-',' ')).some(p=>p.id===id));
+    }
+  }
+  for(const id of ['page-fade-in','page-fade-out','shadow-bottom-pulse','electron-burst','electron-dual','electron-dotted','electron-comet']) {
+    const entry=presets.find(p=>p.id===id);
+    assert.ok(entry,id);
+    assert.ok(source.includes('@keyframes syn-animate-'+id+' '));
+    const out=buildExport({preset:id},'@keyframes syn-animate-'+id+' { from { opacity: 0; } to { opacity: 1; } }');
+    assert.match(out.embed,/prefers-reduced-motion: no-preference/);
+    assert.doesNotMatch(out.embed,/<script|<link/);
+    if(entry.kind==='circuit') assert.ok(out.svg);
+  }
+  assert.ok(searchPresets('PCB').some(p=>p.id==='electron-comet'));
+  assert.ok(searchPresets('scroll shadow').some(p=>p.id==='shadow-bottom-pulse'));
+  for(const name of ['pcb','ring-bus','fanout','serpentine']) assert.ok(normalize({preset:'electron-comet',layout:name}).paths.length>1);
+});
+
+test('gallery uses the canonical preset catalog and produces a validated editor link for each preview', async () => {
+  const {galleryEntries,editorPreset}=await import('../examples/animation-editor-model.mjs');
+  const entries=galleryEntries();
+  assert.equal(entries.length,presets.length);
+  assert.equal(new Set(entries.map(e=>e.id)).size,presets.length);
+  for (const entry of entries) {
+    assert.equal(editorPreset(new URL(entry.editor,'https://example.test').search),entry.id);
+    assert.equal(normalize({preset:entry.id}).iterations,1);
+  }
+  assert.ok(galleryEntries('pcb').every(e=>e.kind==='circuit'));
+  assert.equal(editorPreset('?preset=%3Cscript%3E'),null);
+  assert.equal(editorPreset('?preset=fade-in&preset=fade-out'),null);
+});

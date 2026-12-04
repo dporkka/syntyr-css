@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse Syntyr CSS, SVG and electronic circuit animations. Preview, copy portable embeds or customize each preset.">
+  <title>Syntyr — Animation gallery</title>
+  <link rel="stylesheet" href="../dist/syntyr.core.css">
+  <link rel="stylesheet" href="../dist/syntyr.motion.css" id="motion-styles">
+  <link rel="stylesheet" href="../dist/syntyr.recipes.css">
+  <link rel="stylesheet" href="animation-gallery.css">
+  <script type="module" src="animation-gallery.mjs"></script>
+</head>
+<body class="syn-root syn-page" data-syn-theme="studio">
+  <div class="syn-shell">
+    <header class="syn-header">
+      <a class="syn-logo" href="../index.html">SYNTYR</a>
+      <nav class="syn-nav" aria-label="Animation navigation">
+        <a href="animation.html">Examples</a>
+        <a href="animation-editor.html">Editor</a>
+        <a href="../docs/animation.html">Guide</a>
+      </nav>
+    </header>
+    <main class="syn-stage syn-stack">
+      <div>
+        <p class="syn-eyebrow">DESIGN TOOLS / COMMUNITY</p>
+        <h1 class="syn-title">Animation gallery</h1>
+        <p class="syn-lede">Explore every named motion preset. Play one at a time, copy a standalone embed or customize in the editor. Source candidate; animations respect reduced motion.</p>
+      </div>
+      <noscript><p>Interactive previews require JavaScript. Browse <a href="animation.html">static CSS examples</a> or the <a href="../docs/animation.html">animation guide</a> instead.</p></noscript>
+      <section class="syn-stack" aria-labelledby="rail-title">
+        <h2 class="syn-heading" id="rail-title">Scrollable card rail with edge shadows</h2>
+        <p>Swipe, scroll, or use the keyboard. The shadows show which direction has more content.</p>
+        <div id="edge-wrapper" class="gallery-edge-wrapper">
+          <div class="syn-scroll-rail" id="edge-rail" tabindex="0" role="region" aria-label="Animation category examples">
+            <article class="syn-panel">Directional fades</article>
+            <article class="syn-panel">Page transitions</article>
+            <article class="syn-panel">Shadow cues</article>
+            <article class="syn-panel">Electronic circuit traces</article>
+          </div>
+        </div>
+      </section>
+      <section id="gallery" class="syn-stack" hidden aria-labelledby="gallery-title">
+        <h2 class="syn-heading" id="gallery-title">All presets</h2>
+        <label for="gallery-search">Find animations</label>
+        <input type="search" id="gallery-search" class="syn-input" placeholder="Fade, PCB, page, slider…">
+        <label for="gallery-kind">Category</label>
+        <select id="gallery-kind" class="syn-select">
+          <option value="">All categories</option><option value="css">CSS motion</option><option value="stroke">SVG strokes</option><option value="circuit">Circuit traces</option><option value="grid">Grid traces</option>
+        </select>
+        <p id="gallery-status" role="status"></p>
+        <div id="gallery-cards" class="motion-gallery-grid"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
