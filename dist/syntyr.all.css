@@ -2804,6 +2804,59 @@
     }
   }
 }
+/* Optional conversational presentation. Transport, sanitization and state are host-owned. */
+@layer syn.chat {
+  :where(.syn-root, .syn-root *) {
+    &.syn-chat-workspace { container: syn-chat / inline-size; min-inline-size: 0; }
+    &.syn-chat-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--syn-space-3); min-inline-size: 0; }
+    &.syn-chat-sidebar { min-inline-size: 0; padding: var(--syn-space-3); background: var(--syn-surface); border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius); }
+    &.syn-chat-history { list-style: none; padding: 0; margin: 0; }
+    &.syn-chat-history a { display: block; padding: .65rem; min-block-size: 44px; color: var(--syn-text); text-decoration: none; overflow-wrap: anywhere; border-radius: var(--syn-radius); }
+    &.syn-chat-history a:hover { background: var(--syn-surface-hover); }
+    &.syn-chat-history a[aria-current="page"] { background: var(--syn-accent-soft); font-weight: 650; }
+    &.syn-chat-main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--syn-space-3); min-inline-size: 0; min-block-size: 0; }
+    &.syn-chat-header, &.syn-chat-actions, &.syn-chat-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--syn-space-2); min-inline-size: 0; }
+    &.syn-chat-header { justify-content: space-between; }
+    &.syn-chat-transcript { display: grid; align-content: start; gap: var(--syn-space-4); min-inline-size: 0; min-block-size: 0; list-style: none; margin: 0; padding: var(--syn-space-2); }
+    &.syn-chat-transcript[data-syn-scroll="contained"] { max-block-size: 55dvh; overflow: auto; overscroll-behavior: contain; }
+    &.syn-chat-message { display: grid; gap: var(--syn-space-2); min-inline-size: 0; inline-size: 100%; max-inline-size: 48rem; justify-self: center; overflow-wrap: anywhere; }
+    &.syn-chat-message[data-syn-role="user"] { inline-size: fit-content; max-inline-size: min(88%, 38rem); justify-self: end; background: var(--syn-surface-recessed); border-radius: calc(var(--syn-radius) * 1.5); padding: var(--syn-space-3); }
+    &.syn-chat-message:is([data-syn-role="tool"], [data-syn-role="system"]) { border-inline-start: 2px solid var(--syn-border-default); padding-inline-start: var(--syn-space-2); }
+    &.syn-chat-author { color: var(--syn-muted); font-size: var(--syn-type-sm); font-weight: 650; }
+    &.syn-chat-content { min-inline-size: 0; line-height: 1.65; overflow-wrap: anywhere; }
+    &.syn-chat-content > :first-child { margin-block-start: 0; }
+    &.syn-chat-content > :last-child { margin-block-end: 0; }
+    &.syn-chat-content :where(img, video) { max-inline-size: 100%; block-size: auto; }
+    &.syn-chat-content pre, &.syn-chat-table { max-inline-size: 100%; overflow-x: auto; }
+    &.syn-chat-content pre { padding: var(--syn-space-3); background: var(--syn-surface-recessed); border: 1px solid var(--syn-border-subtle); border-radius: var(--syn-radius); white-space: pre; overflow-wrap: normal; }
+    &.syn-chat-content[data-syn-format="plain"] { white-space: pre-wrap; }
+    &.syn-chat-artifact, &.syn-chat-receipt, &.syn-chat-composer { min-inline-size: 0; border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius); background: var(--syn-surface); padding: var(--syn-space-3); overflow-wrap: anywhere; }
+    &.syn-chat-artifact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--syn-space-2); }
+    &.syn-chat-composer { display: grid; gap: var(--syn-space-2); inline-size: 100%; max-inline-size: 48rem; justify-self: center; border-radius: calc(var(--syn-radius) * 1.5); }
+    &.syn-chat-composer:focus-within { border-color: var(--syn-focus-ring); }
+    &.syn-chat-composer textarea { inline-size: 100%; min-block-size: 5rem; max-block-size: 16rem; resize: vertical; }
+    &.syn-chat-composer input[type="file"] { max-inline-size: 100%; min-inline-size: 0; }
+    &.syn-chat-attachments { display: flex; flex-wrap: wrap; gap: var(--syn-space-2); list-style: none; padding: 0; margin: 0; }
+    &.syn-chat-attachments > li { min-inline-size: 0; max-inline-size: 100%; border: 1px solid var(--syn-border-subtle); border-radius: var(--syn-radius); padding: .5rem; overflow-wrap: anywhere; }
+    &.syn-chat-toolbar > :last-child { margin-inline-start: auto; }
+    &.syn-chat-status { color: var(--syn-muted); font-size: var(--syn-type-sm); }
+    &.syn-chat-status[data-syn-state="streaming"]::before { content: ""; display: inline-block; inline-size: .55em; block-size: .55em; margin-inline-end: .5em; border-radius: 50%; background: currentColor; animation: syn-chat-pulse 1.3s ease-in-out infinite; }
+    &.syn-chat-status[data-syn-state="error"] { font-weight: 650; }
+    &.syn-chat-status[data-syn-state="cancelled"] { font-style: italic; }
+    &.syn-chat-history a:focus-visible, &.syn-chat-receipt summary:focus-visible, &.syn-chat-content pre:focus-visible, &.syn-chat-table:focus-visible { outline: 2px solid var(--syn-focus-ring); outline-offset: 2px; }
+    @container syn-chat (min-width: 48rem) {
+      &.syn-chat-layout { grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      &.syn-chat-status[data-syn-state="streaming"]::before { animation: none; }
+    }
+    @media (forced-colors: active) {
+      &.syn-chat-sidebar, &.syn-chat-composer, &.syn-chat-artifact, &.syn-chat-receipt, &.syn-chat-message[data-syn-role="user"] { border: 1px solid CanvasText; }
+      &.syn-chat-history a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
+    }
+  }
+  @keyframes syn-chat-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+}
 /* Optional original frame treatments: pure CSS, independently loadable.
    Pair .syn-frame with exactly one shape modifier. No canvas, images or JS.
    The cut shapes paint their own outlines; they do not mask the host's parent. */
@@ -3487,6 +3540,25 @@
 
   /* Website UI animations are separate from scroll-linked and icon motion.
      No baseline state is hidden; no animation runs without data-syn-animate. */
+  @keyframes syn-animate-fade-in-up { from { opacity: 0; translate: 0 var(--syn-animation-distance, 1rem); } to { opacity: 1; translate: 0 0; } }
+  @keyframes syn-animate-fade-out-up { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 calc(-1 * var(--syn-animation-distance, 1rem)); } }
+  @keyframes syn-animate-slide-out-up { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 calc(-1 * var(--syn-animation-distance, 1rem)); } }
+  @keyframes syn-animate-fade-in-down { from { opacity: 0; translate: 0 calc(-1 * var(--syn-animation-distance, 1rem)); } to { opacity: 1; translate: 0 0; } }
+  @keyframes syn-animate-fade-out-down { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 var(--syn-animation-distance, 1rem); } }
+  @keyframes syn-animate-slide-out-down { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 var(--syn-animation-distance, 1rem); } }
+  @keyframes syn-animate-fade-in-left { from { opacity: 0; translate: var(--syn-animation-distance, 1rem) 0; } to { opacity: 1; translate: 0 0; } }
+  @keyframes syn-animate-fade-out-left { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: calc(-1 * var(--syn-animation-distance, 1rem)) 0; } }
+  @keyframes syn-animate-slide-out-left { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: calc(-1 * var(--syn-animation-distance, 1rem)) 0; } }
+  @keyframes syn-animate-fade-in-right { from { opacity: 0; translate: calc(-1 * var(--syn-animation-distance, 1rem)) 0; } to { opacity: 1; translate: 0 0; } }
+  @keyframes syn-animate-fade-out-right { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: var(--syn-animation-distance, 1rem) 0; } }
+  @keyframes syn-animate-slide-out-right { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: var(--syn-animation-distance, 1rem) 0; } }
+  @keyframes syn-animate-page-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes syn-animate-page-fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes syn-animate-shadow-bottom-pulse { 0%, 100% { box-shadow: 0 2px 4px -3px var(--syn-scroll-shadow-color, #0006); } 50% { box-shadow: 0 10px 14px -6px var(--syn-scroll-shadow-color, #0006); } }
+  @keyframes syn-animate-electron-burst { from { stroke-opacity: 1; stroke-dasharray: .025 .045 .025 .045 .025 .835; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .025 .045 .025 .045 .025 .835; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-dual { from { stroke-opacity: 1; stroke-dasharray: .08 .42; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .08 .42; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-dotted { from { stroke-opacity: 1; stroke-dasharray: .015 .085; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .015 .085; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-comet { from { stroke-opacity: 1; stroke-dasharray: .12 .025 .035 .025 .015 .78; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .12 .025 .035 .025 .015 .78; stroke-dashoffset: -1; } }
   @keyframes syn-animate-fade-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes syn-animate-fade-out { from { opacity: 1; } to { opacity: 0; } }
   @keyframes syn-animate-slide-up {
@@ -3544,6 +3616,35 @@
     to { opacity: 1; rotate: y 0deg; }
   }
 
+  /* SVG stroke lengths use pathLength="1"; static paths remain visible. */
+  @keyframes syn-animate-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(-1 * var(--syn-animation-distance, 1rem)); } }
+  @keyframes syn-animate-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -8deg; } 75% { rotate: 8deg; } }
+  @keyframes syn-animate-heartbeat { 0%, 100% { scale: 1; } 20%, 45% { scale: 1.12; } 32%, 60% { scale: 1; } }
+  @keyframes syn-animate-swing { 0%, 100% { rotate: 0deg; } 30% { rotate: 12deg; } 70% { rotate: -12deg; } }
+  @keyframes syn-animate-blur-in { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
+  @keyframes syn-animate-skew-in { from { opacity: 0; transform: skewX(-12deg); } to { opacity: 1; transform: skewX(0deg); } }
+  @keyframes syn-animate-expand-in { from { opacity: 0; scale: .5 1; } to { opacity: 1; scale: 1 1; } }
+  @keyframes syn-animate-flip-out { from { opacity: 1; rotate: y 0deg; } to { opacity: 0; rotate: y 80deg; } }
+  @keyframes syn-animate-stroke-draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+  @keyframes syn-animate-stroke-erase { from { stroke-dasharray: 1 1; stroke-dashoffset: 0; } to { stroke-dasharray: 1 1; stroke-dashoffset: 1; } }
+  @keyframes syn-animate-stroke-draw-erase { 0%, 100% { stroke-dasharray: 1 1; stroke-dashoffset: 1; } 50% { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+  @keyframes syn-animate-stroke-flow { from { stroke-dasharray: .15 .1; stroke-dashoffset: 1; } to { stroke-dasharray: .15 .1; stroke-dashoffset: 0; } }
+  @keyframes syn-animate-stroke-pulse { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .3; } }
+
+  /* Decorative charge packets travel along normalized SVG paths. A separate static track remains visible. */
+  @keyframes syn-animate-electron-flow { from { stroke-opacity: 1; stroke-dasharray: .08 .92; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .08 .92; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-reverse { from { stroke-opacity: 1; stroke-dasharray: .08 .92; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .08 .92; stroke-dashoffset: 1; } }
+  @keyframes syn-animate-electron-train { from { stroke-opacity: 1; stroke-dasharray: .04 .21; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .04 .21; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-packet { from { stroke-opacity: 1; stroke-dasharray: .12 .04 .04 .8; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .12 .04 .04 .8; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-surge { 0% { stroke-opacity: 0; stroke-dasharray: .03 .97; stroke-dashoffset: 0; } 30% { stroke-opacity: 1; stroke-dasharray: .25 .75; } 80% { stroke-opacity: 1; } 100% { stroke-opacity: 0; stroke-dasharray: .03 .97; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-scan { 0%, 100% { stroke-opacity: 1; stroke-dasharray: .16 .84; stroke-dashoffset: 0; } 50% { stroke-opacity: 1; stroke-dasharray: .16 .84; stroke-dashoffset: -1; } }
+
+  /* Minimalist grid traces: short packets over separate thin static tracks. */
+  @keyframes syn-animate-grid-trace-flow { from { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: 0; } to { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: -1; } }
+  @keyframes syn-animate-grid-trace-reverse { from { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: 0; } to { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: 1; } }
+  @keyframes syn-animate-grid-trace-pulse { 0% { stroke-opacity: 0; stroke-dasharray: var(--syn-grid-packet-length, .04) var(--syn-grid-packet-gap, .96); stroke-dashoffset: 0; } 35% { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-pulse-length, .16) var(--syn-grid-pulse-gap, .84); } 100% { stroke-opacity: 0; stroke-dasharray: var(--syn-grid-packet-length, .04) var(--syn-grid-packet-gap, .96); stroke-dashoffset: -1; } }
+  @keyframes syn-animate-grid-trace-scan { 0%, 100% { stroke-opacity: var(--syn-grid-signal-opacity, .85); stroke-dasharray: var(--syn-grid-packet-length, .12) var(--syn-grid-packet-gap, .88); stroke-dashoffset: 0; } 50% { stroke-opacity: var(--syn-grid-signal-opacity, .85); stroke-dasharray: var(--syn-grid-packet-length, .12) var(--syn-grid-packet-gap, .88); stroke-dashoffset: -1; } }
+
   /* CSS-only playback controls. Looping is never the default. Reduced motion
      gets a static document because no animation rule is activated for it. */
   @media (prefers-reduced-motion: no-preference) {
@@ -3566,6 +3667,63 @@
       :where(.syn-root[data-syn-animate], .syn-root [data-syn-animate]) {
         animation-duration: calc(var(--syn-animation-duration, 420ms) / var(--syn-animation-speed, 1));
       }
+    }
+    :where(.syn-root[data-syn-animate="fade-in-up"], .syn-root [data-syn-animate="fade-in-up"]) {
+      --syn-animation-keyframes: syn-animate-fade-in-up;
+    }
+    :where(.syn-root[data-syn-animate="fade-out-up"], .syn-root [data-syn-animate="fade-out-up"]) {
+      --syn-animation-keyframes: syn-animate-fade-out-up;
+    }
+    :where(.syn-root[data-syn-animate="slide-out-up"], .syn-root [data-syn-animate="slide-out-up"]) {
+      --syn-animation-keyframes: syn-animate-slide-out-up;
+    }
+    :where(.syn-root[data-syn-animate="fade-in-down"], .syn-root [data-syn-animate="fade-in-down"]) {
+      --syn-animation-keyframes: syn-animate-fade-in-down;
+    }
+    :where(.syn-root[data-syn-animate="fade-out-down"], .syn-root [data-syn-animate="fade-out-down"]) {
+      --syn-animation-keyframes: syn-animate-fade-out-down;
+    }
+    :where(.syn-root[data-syn-animate="slide-out-down"], .syn-root [data-syn-animate="slide-out-down"]) {
+      --syn-animation-keyframes: syn-animate-slide-out-down;
+    }
+    :where(.syn-root[data-syn-animate="fade-in-left"], .syn-root [data-syn-animate="fade-in-left"]) {
+      --syn-animation-keyframes: syn-animate-fade-in-left;
+    }
+    :where(.syn-root[data-syn-animate="fade-out-left"], .syn-root [data-syn-animate="fade-out-left"]) {
+      --syn-animation-keyframes: syn-animate-fade-out-left;
+    }
+    :where(.syn-root[data-syn-animate="slide-out-left"], .syn-root [data-syn-animate="slide-out-left"]) {
+      --syn-animation-keyframes: syn-animate-slide-out-left;
+    }
+    :where(.syn-root[data-syn-animate="fade-in-right"], .syn-root [data-syn-animate="fade-in-right"]) {
+      --syn-animation-keyframes: syn-animate-fade-in-right;
+    }
+    :where(.syn-root[data-syn-animate="fade-out-right"], .syn-root [data-syn-animate="fade-out-right"]) {
+      --syn-animation-keyframes: syn-animate-fade-out-right;
+    }
+    :where(.syn-root[data-syn-animate="slide-out-right"], .syn-root [data-syn-animate="slide-out-right"]) {
+      --syn-animation-keyframes: syn-animate-slide-out-right;
+    }
+    :where(.syn-root[data-syn-animate="page-fade-in"], .syn-root [data-syn-animate="page-fade-in"]) {
+      --syn-animation-keyframes: syn-animate-page-fade-in;
+    }
+    :where(.syn-root[data-syn-animate="page-fade-out"], .syn-root [data-syn-animate="page-fade-out"]) {
+      --syn-animation-keyframes: syn-animate-page-fade-out;
+    }
+    :where(.syn-root[data-syn-animate="shadow-bottom-pulse"], .syn-root [data-syn-animate="shadow-bottom-pulse"]) {
+      --syn-animation-keyframes: syn-animate-shadow-bottom-pulse;
+    }
+    :where(.syn-root[data-syn-animate="electron-burst"][pathLength="1"], .syn-root [data-syn-animate="electron-burst"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-burst;
+    }
+    :where(.syn-root[data-syn-animate="electron-dual"][pathLength="1"], .syn-root [data-syn-animate="electron-dual"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-dual;
+    }
+    :where(.syn-root[data-syn-animate="electron-dotted"][pathLength="1"], .syn-root [data-syn-animate="electron-dotted"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-dotted;
+    }
+    :where(.syn-root[data-syn-animate="electron-comet"][pathLength="1"], .syn-root [data-syn-animate="electron-comet"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-comet;
     }
     :where(.syn-root[data-syn-animate="fade-in"], .syn-root [data-syn-animate="fade-in"]) {
       --syn-animation-keyframes: syn-animate-fade-in;
@@ -3612,6 +3770,102 @@
     }
     :where(.syn-root[data-syn-animate="flip-in"], .syn-root [data-syn-animate="flip-in"]) {
       --syn-animation-keyframes: syn-animate-flip-in;
+    }
+    :where(.syn-root[data-syn-animate="float"], .syn-root [data-syn-animate="float"]) {
+      --syn-animation-keyframes: syn-animate-float;
+    }
+    :where(.syn-root[data-syn-animate="wiggle"], .syn-root [data-syn-animate="wiggle"]) {
+      --syn-animation-keyframes: syn-animate-wiggle;
+    }
+    :where(.syn-root[data-syn-animate="heartbeat"], .syn-root [data-syn-animate="heartbeat"]) {
+      --syn-animation-keyframes: syn-animate-heartbeat;
+    }
+    :where(.syn-root[data-syn-animate="swing"], .syn-root [data-syn-animate="swing"]) {
+      --syn-animation-keyframes: syn-animate-swing;
+    }
+    :where(.syn-root[data-syn-animate="blur-in"], .syn-root [data-syn-animate="blur-in"]) {
+      --syn-animation-keyframes: syn-animate-blur-in;
+    }
+    :where(.syn-root[data-syn-animate="skew-in"], .syn-root [data-syn-animate="skew-in"]) {
+      --syn-animation-keyframes: syn-animate-skew-in;
+    }
+    :where(.syn-root[data-syn-animate="expand-in"], .syn-root [data-syn-animate="expand-in"]) {
+      --syn-animation-keyframes: syn-animate-expand-in;
+    }
+    :where(.syn-root[data-syn-animate="flip-out"], .syn-root [data-syn-animate="flip-out"]) {
+      --syn-animation-keyframes: syn-animate-flip-out;
+    }
+    :where(.syn-root[data-syn-animate="stroke-draw"][pathLength="1"], .syn-root [data-syn-animate="stroke-draw"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-draw;
+    }
+    :where(.syn-root[data-syn-animate="stroke-erase"][pathLength="1"], .syn-root [data-syn-animate="stroke-erase"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-erase;
+    }
+    :where(.syn-root[data-syn-animate="stroke-draw-erase"][pathLength="1"], .syn-root [data-syn-animate="stroke-draw-erase"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-draw-erase;
+    }
+    :where(.syn-root[data-syn-animate="stroke-flow"][pathLength="1"], .syn-root [data-syn-animate="stroke-flow"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-flow;
+    }
+    :where(.syn-root[data-syn-animate="stroke-pulse"][pathLength="1"], .syn-root [data-syn-animate="stroke-pulse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-pulse;
+    }
+    :where(.syn-root[data-syn-animate="electron-flow"][pathLength="1"], .syn-root [data-syn-animate="electron-flow"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-flow;
+    }
+    :where(.syn-root[data-syn-animate="electron-reverse"][pathLength="1"], .syn-root [data-syn-animate="electron-reverse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-reverse;
+    }
+    :where(.syn-root[data-syn-animate="electron-train"][pathLength="1"], .syn-root [data-syn-animate="electron-train"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-train;
+    }
+    :where(.syn-root[data-syn-animate="electron-packet"][pathLength="1"], .syn-root [data-syn-animate="electron-packet"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-packet;
+    }
+    :where(.syn-root[data-syn-animate="electron-surge"][pathLength="1"], .syn-root [data-syn-animate="electron-surge"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-surge;
+    }
+    :where(.syn-root[data-syn-animate="electron-scan"][pathLength="1"], .syn-root [data-syn-animate="electron-scan"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-scan;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-flow"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-flow"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-flow;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-reverse"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-reverse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-reverse;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-pulse"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-pulse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-pulse;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-scan"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-scan"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-scan;
+    }
+    /* Optional wrapper trigger, with equivalent keyboard focus activation. */
+    :where(.syn-root[data-syn-animation-trigger="hover"]:not(:hover):not(:focus-within) [data-syn-animate]) {
+      animation-name: none;
+    }
+    :where(.syn-root[data-syn-animation-trigger="click"] [data-syn-animate],
+           .syn-root[data-syn-animation-trigger="scroll"] [data-syn-animate]) {
+      animation-name: none;
+    }
+    @supports selector(:has(*)) {
+      :where(.syn-root[data-syn-animation-trigger="click"]:has(> label > input:checked) [data-syn-animate]) {
+        animation-name: var(--syn-animation-keyframes);
+      }
+    }
+    @supports (animation-timeline: view()) and (view-timeline-name: --syn-animation-view) and (animation-range: entry 0% cover 50%) {
+      :where(.syn-root[data-syn-animation-trigger="scroll"]) {
+        view-timeline-name: --syn-animation-view;
+        view-timeline-axis: block;
+      }
+      :where(.syn-root[data-syn-animation-trigger="scroll"] [data-syn-animate]) {
+        animation-name: var(--syn-animation-keyframes);
+        animation-timeline: --syn-animation-view;
+        animation-range: entry 0% cover 50%;
+        animation-duration: auto;
+        animation-delay: 0s;
+        animation-iteration-count: 1;
+      }
     }
     :where(.syn-root[data-syn-animate].syn-animate--loop,
            .syn-root [data-syn-animate].syn-animate--loop) {
@@ -3739,6 +3993,339 @@
         > .syn-logo-marquee__track:has(> .syn-logo-marquee__group:first-child + .syn-logo-marquee__group:last-child) {
         animation-play-state: paused;
       }
+    }
+  }
+  /* Host-owned overflow state: no false affordance when all content is visible. */
+  :where(.syn-root[data-syn-scroll-cue], .syn-root [data-syn-scroll-cue]) {
+    position: relative;
+  }
+  :where(.syn-root[data-syn-scroll-cue], .syn-root [data-syn-scroll-cue])::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: .75rem;
+    box-shadow: inset 0 -.6rem .65rem -.65rem var(--syn-scroll-shadow-color, #0006);
+    pointer-events: none;
+    opacity: 0;
+  }
+  :where(.syn-root[data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]), .syn-root [data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]))::after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.syn-root[data-syn-scroll-cue], .syn-root [data-syn-scroll-cue])::after {
+      transition: opacity 180ms ease-out;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.syn-root[data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]), .syn-root [data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]))::after {
+      border-block-end: 1px solid CanvasText;
+    }
+  }
+
+  /* Optional start/end affordances, independent of the legacy bottom cue.
+     Use a non-scrolling wrapper; preserve pointer and keyboard interaction. */
+  :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges]) {
+    position: relative;
+  }
+  :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::before,
+  :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    border: 0;
+    z-index: 1;
+  }
+  :where(.syn-root[data-syn-scroll-edges~="start"], .syn-root [data-syn-scroll-edges~="start"])::before,
+  :where(.syn-root[data-syn-scroll-edges~="end"], .syn-root [data-syn-scroll-edges~="end"])::after {
+    opacity: 1;
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::before,
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::after {
+    inset: auto;
+    inset-block: 0;
+    inline-size: .75rem;
+    block-size: auto;
+    box-shadow: none;
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::before {
+    inset-inline-start: 0;
+    background: linear-gradient(to right, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::after {
+    inset-inline-end: 0;
+    background: linear-gradient(to left, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"]:dir(rtl), .syn-root [data-syn-scroll-axis="horizontal"]:dir(rtl))::before {
+    background: linear-gradient(to left, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"]:dir(rtl), .syn-root [data-syn-scroll-axis="horizontal"]:dir(rtl))::after {
+    background: linear-gradient(to right, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::before,
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::after {
+    inset-inline: 0;
+    block-size: .75rem;
+    box-shadow: none;
+  }
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::before {
+    inset-block-start: 0;
+    background: linear-gradient(to bottom, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::after {
+    inset-block-end: 0;
+    background: linear-gradient(to top, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::before,
+    :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::after {
+      transition: opacity 180ms ease-out;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.syn-root[data-syn-scroll-axis="horizontal"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="horizontal"][data-syn-scroll-edges])::before {
+      border-inline-start: 1px solid CanvasText;
+    }
+    :where(.syn-root[data-syn-scroll-axis="horizontal"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="horizontal"][data-syn-scroll-edges])::after {
+      border-inline-end: 1px solid CanvasText;
+      border-block-end: 0;
+    }
+    :where(.syn-root[data-syn-scroll-axis="vertical"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="vertical"][data-syn-scroll-edges])::before {
+      border-block-start: 1px solid CanvasText;
+    }
+    :where(.syn-root[data-syn-scroll-axis="vertical"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="vertical"][data-syn-scroll-edges])::after {
+      border-block-end: 1px solid CanvasText;
+    }
+  }
+
+}
+
+/* Loading indicators: opt-in, decorative primitives. Host owns request status. */
+@layer syn.effects {
+  @keyframes syn-loader-spin { to { transform: rotate(1turn); } }
+  @keyframes syn-loader-dot {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-.3em); }
+  }
+  @keyframes syn-loader-bar {
+    0%, 60%, 100% { transform: scaleY(.5); }
+    30% { transform: scaleY(1); }
+  }
+  @keyframes syn-skeleton-pulse { 50% { opacity: .55; } }
+  @keyframes syn-skeleton-shimmer { to { transform: translateX(200%); } }
+  :where(.syn-root, .syn-root *) {
+    &.syn-loader {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .2em;
+      flex: none;
+      vertical-align: middle;
+      inline-size: var(--syn-loader-size, 1.5em);
+      block-size: var(--syn-loader-size, 1.5em);
+      color: var(--syn-loader-color, currentColor);
+      box-sizing: border-box;
+    }
+    &.syn-loader--ring, &.syn-loader--dashed {
+      border: calc(.16em * var(--syn-loader-stroke, 1)) solid currentColor;
+      border-inline-end-color: transparent;
+      border-radius: 50%;
+    }
+    &.syn-loader--dashed { border-style: dashed; }
+    &.syn-loader--dots > span {
+      inline-size: .25em;
+      block-size: .25em;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    &.syn-loader--bars > span {
+      inline-size: .19em;
+      block-size: .9em;
+      border-radius: .1em;
+      background: currentColor;
+    }
+    &.syn-loader--icon { fill: none; stroke: currentColor; }
+    &.syn-skeleton.syn-skeleton--avatar {
+      inline-size: var(--syn-skeleton-size, 3rem);
+      block-size: var(--syn-skeleton-size, 3rem);
+      border-radius: 50%;
+      flex: none;
+    }
+    &.syn-skeleton.syn-skeleton--media { aspect-ratio: var(--syn-skeleton-ratio, 16 / 9); }
+    &.syn-skeleton.syn-skeleton--shimmer { position: relative; overflow: hidden; }
+    @media (prefers-reduced-motion: no-preference) {
+      &.syn-loader--ring, &.syn-loader--dashed, &.syn-loader--icon {
+        animation: syn-loader-spin var(--syn-loader-duration, 1s) var(--syn-loader-easing, linear) infinite;
+      }
+      &.syn-loader--dots > span {
+        animation: syn-loader-dot var(--syn-loader-duration, 1.2s) var(--syn-loader-easing, ease-in-out) infinite;
+      }
+      &.syn-loader--bars > span {
+        animation: syn-loader-bar var(--syn-loader-duration, 1.2s) var(--syn-loader-easing, ease-in-out) infinite;
+      }
+      &.syn-loader--dots > span:nth-child(2), &.syn-loader--bars > span:nth-child(2) { animation-delay: .12s; }
+      &.syn-loader--dots > span:nth-child(3), &.syn-loader--bars > span:nth-child(3) { animation-delay: .24s; }
+      &.syn-skeleton.syn-skeleton--pulse { animation: syn-skeleton-pulse var(--syn-skeleton-duration, 1.8s) var(--syn-skeleton-easing, ease-in-out) infinite; }
+      &.syn-skeleton.syn-skeleton--shimmer::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, var(--syn-skeleton-highlight, var(--syn-frame-strong)), transparent);
+        opacity: .4;
+        transform: translateX(-100%);
+        pointer-events: none;
+        animation: syn-skeleton-shimmer var(--syn-skeleton-duration, 1.8s) var(--syn-skeleton-easing, ease-in-out) infinite;
+      }
+    }
+    @media (forced-colors: active) {
+      &.syn-loader--ring, &.syn-loader--dashed { border-color: CanvasText; border-inline-end-color: transparent; }
+      &.syn-loader--dots > span, &.syn-loader--bars > span { forced-color-adjust: none; background: CanvasText; }
+      &.syn-skeleton.syn-skeleton--shimmer::after { display: none; }
+    }
+  }
+}
+
+/* Extended loading shapes share the existing opt-in loader token contract. */
+@layer syn.effects {
+  @keyframes syn-loader-ripple {
+    from { transform: scale(.45); opacity: 1; }
+    to { transform: scale(1); opacity: .15; }
+  }
+  @keyframes syn-loader-travel {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+  }
+  :where(.syn-root, .syn-root *) {
+    &.syn-loader--orbital, &.syn-loader--dual-ring, &.syn-loader--ripple {
+      position: relative;
+      border: calc(.12em * var(--syn-loader-stroke, 1)) solid currentColor;
+      border-radius: 50%;
+    }
+    &.syn-loader--orbital::before {
+      content: "";
+      position: absolute;
+      inset-block-start: -.15em;
+      inset-inline-start: calc(50% - .2em);
+      inline-size: .4em;
+      block-size: .4em;
+      background: currentColor;
+      border-radius: 50%;
+    }
+    &.syn-loader--dual-ring { border-inline-end-color: transparent; }
+    &.syn-loader--dual-ring::before {
+      content: "";
+      position: absolute;
+      inset: .18em;
+      border: calc(.12em * var(--syn-loader-stroke, 1)) solid currentColor;
+      border-inline-start-color: transparent;
+      border-radius: 50%;
+    }
+    &.syn-loader--ripple::before {
+      content: "";
+      position: absolute;
+      inset: .08em;
+      border: calc(.12em * var(--syn-loader-stroke, 1)) solid currentColor;
+      border-radius: 50%;
+    }
+    &.syn-loader--hourglass {
+      border-block: calc(.12em * var(--syn-loader-stroke, 1)) solid currentColor;
+      inline-size: calc(var(--syn-loader-size, 1.5em) * .8);
+    }
+    &.syn-loader--hourglass::before {
+      content: "";
+      inline-size: 100%;
+      block-size: 100%;
+      background: currentColor;
+      clip-path: polygon(0 0,100% 0,56% 50%,100% 100%,0 100%,44% 50%);
+    }
+    &.syn-loader--progress {
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      inline-size: var(--syn-loader-size, 100%);
+      max-inline-size: 100%;
+      block-size: .3em;
+      border: 1px solid currentColor;
+      border-radius: 1em;
+      justify-content: flex-start;
+    }
+    &.syn-loader--progress::before {
+      content: "";
+      inline-size: 33%;
+      block-size: 100%;
+      background: currentColor;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      &.syn-loader--orbital, &.syn-loader--dual-ring {
+        animation: syn-loader-spin var(--syn-loader-duration, 1s) var(--syn-loader-easing, linear) infinite;
+      }
+      &.syn-loader--dual-ring::before {
+        animation: syn-loader-spin calc(var(--syn-loader-duration, 1s) * .6) var(--syn-loader-easing, linear) infinite reverse;
+      }
+      &.syn-loader--ripple::before {
+        animation: syn-loader-ripple var(--syn-loader-duration, 1.2s) var(--syn-loader-easing, ease-out) infinite;
+      }
+      &.syn-loader--hourglass {
+        animation: syn-loader-spin var(--syn-loader-duration, 1.8s) steps(2, end) infinite;
+      }
+      &.syn-loader--progress::before {
+        animation: syn-loader-travel var(--syn-loader-duration, 1.5s) var(--syn-loader-easing, ease-in-out) infinite;
+      }
+    }
+    @media (forced-colors: active) {
+      &.syn-loader--orbital::before, &.syn-loader--hourglass::before, &.syn-loader--progress::before {
+        forced-color-adjust: none;
+        background: CanvasText;
+      }
+      &.syn-loader--dual-ring, &.syn-loader--dual-ring::before {
+        border-color: CanvasText;
+        border-inline-end-color: transparent;
+      }
+    }
+  }
+}
+
+/* Optional decorative button treatments. Native activation, focus and labels
+   remain the responsibility of the existing button contract. */
+@layer syn.effects {
+  :where(.syn-root, .syn-root *) {
+    &.syn-button:is(.syn-button--shimmer, .syn-button--ripple) {
+      position: relative; isolation: isolate; overflow: clip;
+    }
+    &.syn-button--gradient-border {
+      border-image: linear-gradient(110deg, var(--syn-accent), var(--syn-accent-2)) 1;
+      border-radius: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      &.syn-button:is(.syn-button--shimmer, .syn-button--ripple)::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        opacity: 0;
+      }
+      &.syn-button--shimmer::after {
+        background: linear-gradient(110deg, transparent 25%, color-mix(in srgb, currentColor 14%, transparent) 50%, transparent 75%);
+        transform: translateX(-110%); transition: transform .45s ease, opacity .15s ease;
+      }
+      &.syn-button--shimmer:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)::after {
+        opacity: 1; transform: translateX(110%);
+      }
+      &.syn-button--ripple::after {
+        background: radial-gradient(circle, color-mix(in srgb, currentColor 18%, transparent), transparent 66%);
+        transform: scale(.25); transition: transform .3s ease, opacity .3s ease;
+      }
+      &.syn-button--ripple:not(:disabled):not([aria-disabled="true"]):active::after {
+        opacity: 1; transform: scale(2);
+      }
+      &.syn-button--arrow > [aria-hidden="true"] { transition: transform .18s ease; }
+      &.syn-button--arrow:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"] {
+        transform: translateX(.2rem);
+      }
+      &.syn-button--arrow:dir(rtl):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"] {
+        transform: translateX(-.2rem);
+      }
+    }
+    @media (forced-colors: active) {
+      &.syn-button--gradient-border { border-image: none; border-color: ButtonText; }
     }
   }
 }

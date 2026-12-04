@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="cf0bfd0a33da2941c05b2bc092532b90cc4c83d8f7c542851be95f65086881ac">
+  <meta name="syntyr-source-sha256" content="aa5c01011dc52b53917a271e3214e387cd53595da234571289c0177dbaff4a02">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -681,6 +681,530 @@ combination's contrast.</p>
 companion and do not add timers, DOM cloning, inaccessible character
 splitting, or component variants. They are <strong>alpha.5 source-candidate APIs</strong>
 until included in a published Syntyr version.</p>
+<h2 id="css-and-svg-animation-editor">CSS and SVG animation editor</h2>
+<p>Open the <a href="../examples/animation-editor.html">animation editor</a> to preview and
+customize 23 website CSS presets, five SVG stroke presets, six electronic
+circuit trace presets, four minimalist grid trace presets, and custom keyframes. Adjust duration, delay, easing,
+repetition, direction, geometry, and stagger. In on-load and click-toggle
+modes, replay, pause or scrub the first cycle across all paths. Hover/focus
+and scroll-linked modes follow their native triggers instead.</p>
+<p>Paste up to 16 SVG paths, one per line, or import a geometry-only SVG
+(up to 64 KiB). Import accepts plain SVG path elements and groups, retains
+the viewBox, discards presentation attributes, and rejects transforms,
+scripts, event attributes, external references, and unsupported elements.
+Set stroke width, trace color, and static track color in the editor.
+The default viewBox is 0 0 100 100; adjust it for your own geometry.</p>
+<p>The custom keyframe editor supports 2–12 unique offsets, including 0%
+and 100%, with opacity, X/Y translation, scale and rotation. Intermediate
+frames are sorted by offset during export.</p>
+<p>Copy standalone HTML + CSS, matching separate HTML/CSS, a standalone SVG,
+a React JSX fragment, or Syntyr markup
+that uses the source-candidate <code>syntyr.motion.css</code>. Standalone code needs no
+Syntyr dependency or JavaScript. Custom keyframes require standalone CSS;
+the click-toggle trigger requires HTML (not a standalone SVG). Use separate CSS for strict content security
+policies. All exports honor reduced-motion preferences, and the unanimated
+state is visible. Infinite repeats are opt-in; use them only for decorative
+content and provide pause controls in your own application when needed.</p>
+<p>New website CSS presets: <code>float</code>, <code>wiggle</code>, <code>heartbeat</code>, <code>swing</code>,
+<code>blur-in</code>, <code>skew-in</code>, <code>expand-in</code>, and <code>flip-out</code>.
+SVG presets: <code>stroke-draw</code>, <code>stroke-erase</code>, <code>stroke-draw-erase</code>,
+<code>stroke-flow</code>, and <code>stroke-pulse</code>. Apply these directly to an SVG path
+with <code>pathLength=&quot;1&quot;</code> so stroke lengths are normalized. They are CSS-only,
+not new presets for the optional JavaScript helper.</p>
+<pre tabindex="0"><code class="language-html">&lt;svg class=&quot;syn-root&quot; viewBox=&quot;0 0 100 100&quot; width=&quot;100&quot; height=&quot;100&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;path d=&quot;M 12 50 L 38 76 L 88 24&quot; pathLength=&quot;1&quot;
+    fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;4&quot;
+    data-syn-animate=&quot;stroke-draw&quot;
+    style=&quot;--syn-animation-duration: 900ms&quot;/&gt;
+&lt;/svg&gt;
+</code></pre>
+<h2 id="electronic-circuit-traces">Electronic circuit traces</h2>
+<p>The editor includes chip traces, parallel bus, branching circuit and network
+mesh layouts, each with multiple paths. Circuit effects animate a separate
+highlight path over a solid static track. The effect represents a decorative
+signal or charge packet, not a physical simulation of electron movement.
+Use a linear easing and an explicit repeat count or loop for continuous flow.</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Visual effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>electron-flow</td>
+<td>Single forward charge packet</td>
+</tr>
+<tr>
+<td>electron-reverse</td>
+<td>Reverse-direction charge packet</td>
+</tr>
+<tr>
+<td>electron-train</td>
+<td>Repeating train of short pulses</td>
+</tr>
+<tr>
+<td>electron-packet</td>
+<td>Paired short and long data pulses</td>
+</tr>
+<tr>
+<td>electron-surge</td>
+<td>Expanding and fading burst</td>
+</tr>
+<tr>
+<td>electron-scan</td>
+<td>Back-and-forth scanning pulse</td>
+</tr>
+</tbody>
+</table>
+<p>Use a normalized pathLength=&quot;1&quot; on the animated overlay and retain an
+ordinary static SVG path beneath it. The animated overlay has a baseline
+stroke-opacity=&quot;0&quot;, so reduced-motion users and unsupported browsers see
+only the static circuit. Avoid essential information encoded solely in motion.</p>
+<h3 id="native-triggers">Native triggers</h3>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On load</td>
+<td>Timed animation; delay, stagger and repeats are available</td>
+</tr>
+<tr>
+<td>Hover / focus</td>
+<td>Timed animation while the wrapper is hovered or focused</td>
+</tr>
+<tr>
+<td>Click / checkbox</td>
+<td>Accessible native checkbox toggles animation; no script</td>
+</tr>
+<tr>
+<td>Scroll-linked viewport entry</td>
+<td>A named CSS view timeline drives animation from entry to cover 50%</td>
+</tr>
+</tbody>
+</table>
+<p>The latter three triggers are opt-in wrapper attributes in Syntyr markup:
+<code>data-syn-animation-trigger=&quot;hover&quot;</code>, <code>&quot;click&quot;</code> and <code>&quot;scroll&quot;</code>.
+The click wrapper contains a direct label with its checkbox. Scroll motion
+is feature-detected and has no time-based delay, repeat or stagger; browsers
+without scroll-timeline support retain a visible static state. Scroll-linked
+entry is not a one-shot JavaScript viewport observer.</p>
+<p>Standalone exports use isolated, settings-derived selectors and keyframes.
+No editor script, CDN or CSS framework is required for playback.</p>
+<h2 id="minimalist-grid-traces">Minimalist grid traces</h2>
+<p>The grid family uses fine orthogonal lines and short, sparse signal packets
+rather than dense glowing circuit art. Choose square grid (10 paths),
+column grid (7 paths), or crosshatch grid (6 paths), then customize the
+geometry using the existing SVG path controls.</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grid-trace-flow</td>
+<td>Short forward-moving signal</td>
+</tr>
+<tr>
+<td>grid-trace-reverse</td>
+<td>Short reverse-moving signal</td>
+</tr>
+<tr>
+<td>grid-trace-pulse</td>
+<td>Expanding and fading signal</td>
+</tr>
+<tr>
+<td>grid-trace-scan</td>
+<td>Back-and-forth scanning line</td>
+</tr>
+</tbody>
+</table>
+<p>Default styling is a 2-unit static stroke with a 2.5-unit overlay, slate
+track color #cbd5e1, blue signal #2563eb, linear easing, and 80 ms stagger.
+For a dark dashboard, use #334155 tracks and #e2e8f0 signals. All colors,
+widths, delays, and paths remain editable. The editor offers a dedicated
+style reset without discarding custom geometry. Repeats are opt-in.</p>
+<p>Grid traces reuse the normalized path and static track contract of the
+circuit family, support all four native triggers and six applicable export
+formats, and preserve the static tracks under reduced motion. Scroll-linked
+mode intentionally omits time-based stagger; standalone SVG does not include
+the HTML checkbox trigger.</p>
+<h3 id="irregular-grids-and-responsive-backgrounds">Irregular grids and responsive backgrounds</h3>
+<p>Eight additional layouts expand the editor's geometric library to fifteen:
+asymmetric, broken segments, offset junctions, maze traces, diagonal
+lattice, isometric lattice, hexagonal network and dot matrix.</p>
+<p>Use the grid generator to create irregular segments, staggered turns,
+orthogonal lines or diagonal traces. Choose 2–8 lines per axis (at most
+16 paths), an unsigned 32-bit seed and 4–24 viewBox units of edge spacing.
+The same settings produce the same geometry. Generated paths remain
+editable; there is no random generator in the exported code.</p>
+<p>The presentation selector offers inline SVG, responsive SVG, hero
+background and card background. Background exports contain a decorative
+SVG behind replaceable content, use non-scaling strokes, preserve aspect
+ratio with crop-to-cover and retain static geometry under reduced motion.
+Layout CSS is outside the motion media query. The SVG cannot intercept
+pointer input. Responsive SVG and background modes use standalone HTML/CSS
+or JSX rather than Syntyr-native markup; a responsive SVG can also be
+exported as SVG when the trigger does not require HTML. Hero and card
+wrappers are HTML-only compositions, not standalone SVG files.</p>
+<p>Grid signal controls include packet length (0.01–0.25 of the packet
+period), one to four packets per path, signal opacity, track opacity,
+duration and stagger. The editor emits optional grid-specific custom
+properties for the normalized dash lengths, gaps and opacity. Scroll
+triggers still use viewport progress instead of time-based timing.
+Adjust background and signal contrast for the final page; the geometry
+is decorative rather than a source of essential information.</p>
+<h3 id="saved-and-layered-compositions">Saved and layered compositions</h3>
+<p>Copy a versioned composition JSON file and paste it into Restore saved
+composition to restore the validated settings and geometry. JSON is an
+editor configuration, not an embeddable animation. Imports are bounded
+and never interpreted as markup or executable code.</p>
+<p>Use Layered background to capture up to four independently timed on-load
+SVG stroke, circuit or grid layers. Change settings in the main editor,
+add another layer, or edit/replace/reorder/remove existing layers. Each
+layer retains its preset, geometry, color, duration, delay, easing,
+direction, iteration count and stagger. The exported hero wrapper stacks
+decorative SVGs behind replaceable content. Copy HTML/CSS, JSX or versioned
+layer JSON; restore a saved layer composition independently of the main
+editor. Independent hover, click and scroll triggers are not supported in
+layer stacks. Repeats remain opt-in, and playback needs no runtime library.</p>
+<h3 id="background-masks-and-composition-gallery">Background masks and composition gallery</h3>
+<p>Select an edge fade, clear center, or directional left/right/top/bottom
+fade and adjust its strength. The CSS mask applies only to decorative art,
+not the foreground content, and remains outside the reduced-motion media
+query. Unsupported mask implementations retain the unmasked background.</p>
+<p>The composition gallery loads eight ready-to-customize backgrounds:
+Architectural light, Midnight network, Paper lattice, Cellular map,
+Contour field, Organic weave, Triangular mesh and Signal corridor.
+Select a recipe and load it into the layered editor, then customize its
+layers, mask and background color or copy the standalone HTML/CSS,
+React JSX or versioned layer JSON.</p>
+<p>Four additional named layouts and seeded procedural patterns extend the
+geometry library to 19 layouts and eight generator patterns: clipped
+Voronoi cells, triangulated strips, topographic contour rings and organic
+cubic curves. Voronoi cell boundaries may overlap adjacent cells; contour
+rings are decorative rather than actual elevation measurements.</p>
+<h3 id="visual-polyline-editing-and-connected-propagation">Visual polyline editing and connected propagation</h3>
+<p>Open the visual polyline editor to load simple absolute M/L/H/V geometry,
+start a new drawing, add or remove nodes, drag a point, or edit its X/Y
+coordinates using keyboard-accessible inputs. Apply explicitly replaces
+the active geometry. This editor is bounded to 16 paths and 64 points per
+path in a 0 0 100 100 viewBox. Unsupported curves, closed paths and
+relative commands are rejected rather than silently converted.</p>
+<p>Connected network propagation supports on-load forward grid and electron
+flow. It calculates first-arrival delays over directed paths sharing
+explicit endpoints, using the first path's start as the source. Duration
+is milliseconds per 100 SVG units; each trace receives a length-dependent
+duration. Disconnected traces, non-polyline paths and schedules longer
+than 120 seconds are rejected. Network mode uses linear, normal, one-shot
+playback. It does not infer connectivity at geometric crossings, simulate
+electricity, or wait for multiple signals to converge. Split paths at
+junctions and orient them explicitly to create branches. All scheduling
+is baked into exported CSS; no graph traversal runs on the consuming site.</p>
+<h3 id="preview-performance">Preview performance</h3>
+<p>The layered editor accepts an animated path budget from 1 to 64 paths.
+Exceeding the selected budget disables export with an error rather than
+discarding geometry. Both previews can suspend offscreen timed CSS
+animations using IntersectionObserver and resume automatically when
+visible. Scroll-linked animations are excluded from automatic suspension.
+Manual pause/resume is available for layers as well as the single preview.
+The offscreen observer is editor-only: standalone embeds remain CSS-only
+and do not carry an offscreen runtime controller.</p>
+<h2 id="directional-fades-page-motion-and-scroll-affordances">Directional fades, page motion and scroll affordances</h2>
+<p>The source candidate adds eight directional fades: fade-in-up, fade-in-down,
+fade-in-left, fade-in-right, fade-out-up, fade-out-down, fade-out-left and
+fade-out-right. Directions describe travel (fade-in-right enters from the left).
+Existing slide-up, slide-down, slide-left and slide-right retain their
+opacity-plus-translation behavior. Use slide-out-up, slide-out-down,
+slide-out-left and slide-out-right for exits. All directional presets work
+with the CSS module and the optional typed WAAPI helper.</p>
+<pre tabindex="0"><code>&lt;main class=&quot;syn-root&quot; data-syn-animate=&quot;page-fade-in&quot;
+      style=&quot;--syn-animation-duration: 240ms&quot;&gt;
+  &lt;article data-syn-animate=&quot;fade-in-up&quot;&gt;Content&lt;/article&gt;
+&lt;/main&gt;
+</code></pre>
+<p>Page-fade-in and page-fade-out animate an opted-in page region, not browser
+navigation itself. For an application-owned exit, call
+animate(region, 'page-fade-out', { duration: 180 }) and await the returned
+animation's finished promise before removing the outgoing region. Handle
+cancellation and a null return (including reduced motion) by continuing
+navigation. Do not delay normal links or permanently hide focusable content.
+CSS and WAAPI release animation properties at completion.</p>
+<p>For a decorative bottom box-shadow pulse, select shadow-bottom-pulse in the
+editor. For search filters, sliding rails and scrollable results, prefer a
+state-driven cue: it fades out at the end and does not falsely indicate more
+content when everything fits.</p>
+<pre tabindex="0"><code>&lt;div class=&quot;syn-root&quot; id=&quot;cue&quot; data-syn-scroll-cue=&quot;end&quot;&gt;
+  &lt;div id=&quot;rail&quot; tabindex=&quot;0&quot; aria-label=&quot;Search filters&quot; role=&quot;region&quot;
+       style=&quot;overflow-x:auto&quot;&gt;
+    &lt;div id=&quot;filters&quot; style=&quot;display:flex;width:max-content;gap:1rem&quot;&gt;
+      &lt;button type=&quot;button&quot;&gt;Available&lt;/button&gt;
+      &lt;button type=&quot;button&quot;&gt;Nearby&lt;/button&gt;
+      &lt;button type=&quot;button&quot;&gt;Price range&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+import { observeScrollCue } from '@syntyr/css/animate';
+const cue = observeScrollCue(document.querySelector('#cue'),
+  document.querySelector('#rail'), {
+    axis: 'horizontal', content: document.querySelector('#filters')
+  });
+// Call cue.refresh() after content changes not captured by resizing.
+// Call cue.disconnect() when unmounting.
+</code></pre>
+<p>For vertical content use the default axis. The wrapper is distinct from the
+scroller, so the shadow is stationary and pointer-transparent. The cue remains
+static under reduced motion. Host applications can also set
+data-syn-scroll-cue=&quot;more&quot; or &quot;end&quot; directly without JavaScript from Syntyr.
+Customize with --syn-scroll-shadow-color.</p>
+<p>The <a href="../examples/animation-editor.html">animation editor</a> has searchable
+preset groups; search for fade, slide, page, PCB, scroll shadow, slider, or
+circuit trace. Additional normalized SVG circuit signals include
+electron-burst, electron-dual, electron-dotted and electron-comet,
+with PCB routing, ring bus, fan-out and serpentine layouts. Export standalone
+HTML/CSS, SVG (for trace presets), JSX, or Syntyr markup. The static circuit
+track remains visible with reduced motion and the signal is opt-in.</p>
+<h2 id="visual-gallery-and-directional-overflow-shadows">Visual gallery and directional overflow shadows</h2>
+<p>Browse the <a href="../examples/animation-gallery.html">animation gallery</a> to find
+every canonical named preset, play an isolated one-shot preview, copy its
+standalone HTML/CSS embed, or open the editor with that preset selected.
+The gallery and editor share the same preset inventory. No animation
+autoplays across the gallery; reduced motion keeps previews static.</p>
+<p>For card carousels, compose the existing syn-scroll-rail recipe from the
+optional recipes stylesheet with directional scroll cues from the motion
+stylesheet. Keep the wrapper separate from the scrolling element:</p>
+<pre tabindex="0"><code>&lt;div class=&quot;syn-root&quot; id=&quot;edges&quot;&gt;
+  &lt;div class=&quot;syn-scroll-rail&quot; id=&quot;cards&quot; role=&quot;region&quot;
+       aria-label=&quot;Product highlights&quot; tabindex=&quot;0&quot;&gt;
+    &lt;article class=&quot;syn-panel&quot;&gt;First card&lt;/article&gt;
+    &lt;article class=&quot;syn-panel&quot;&gt;Second card&lt;/article&gt;
+    &lt;article class=&quot;syn-panel&quot;&gt;Third card&lt;/article&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+const cue = observeScrollCue(document.querySelector('#edges'),
+  document.querySelector('#cards'), {axis: 'horizontal', edges: true});
+// On unmount: cue.disconnect();
+</code></pre>
+<p>With edges enabled, the wrapper receives data-syn-scroll-axis and
+data-syn-scroll-edges. Start and end shadows independently reflect actual
+remaining overflow, including RTL horizontal scrolling. The existing bottom
+cue remains the default when edges is omitted. Use axis: 'vertical' for
+top and bottom shadows. Native scroll snapping, keyboard scrolling and
+ordinary links work without JavaScript; only the affordance is enhanced.</p>
+<h2 id="native-same-document-view-transitions">Native same-document view transitions</h2>
+<p>The optional transitionPage helper uses the browser View Transition API when
+available and reduced motion is not requested. It otherwise invokes the
+application's update directly, once. No routing framework is required.</p>
+<pre tabindex="0"><code>import { transitionPage } from '@syntyr/css/animate';
+await transitionPage(() =&gt; {
+  // Commit the new page content here using your application's renderer.
+});
+</code></pre>
+<p>The promise resolves after the host's update callback completes, not after
+the animation finishes. Host update errors are propagated. A skipped native
+animation does not prevent a successful update. For asynchronous framework
+renderers, return a promise that resolves only after the DOM commit.
+Keep navigation, focus management and announcements in the application.
+This helper does not enable cross-document navigation transitions or change
+global CSS.</p>
+<h2 id="animation-sequences-and-synchronized-circuit-sources">Animation sequences and synchronized circuit sources</h2>
+<p>The <a href="../examples/animation-timeline.html">timeline editor</a> composes the
+existing CSS motion presets across one to eight targets, with explicit start
+times, durations, easing and optional stagger. Start with the staggered cards,
+enter/hold/exit or page sections recipe. Preview and scrub the first cycle,
+export standalone HTML/CSS or JSX, or save a versioned composition JSON.
+Up to 16 steps and 30 seconds are supported; overlapping steps on a single
+target are rejected rather than silently overriding animation properties.
+Every target remains visible when CSS animation is unavailable or reduced
+motion is enabled. Exit effects release properties when finished; removing
+content and managing focus remain the application's responsibility.</p>
+<p>The single-animation editor supports a custom cubic-bezier curve with a
+visual graph and four bounded control-point inputs. It validates X coordinates
+within 0–1 and Y coordinates within -2–2. Exported timing is native CSS.</p>
+<p>Connected network propagation supports one or more explicit source paths.
+Select the connected fan-out, connected tree or dual-source network layout,
+then specify comma-separated 1-based source path numbers (for example 1,2).
+The existing directed endpoint graph computes earliest arrivals at a common
+junction and preserves equal signal speed per SVG distance. Only explicit
+shared endpoints connect; crossings and curved paths are not inferred.
+Networks remain one-shot, linear and bounded, with static tracks under
+reduced motion.</p>
+<h3 id="framework-adoption">Framework adoption</h3>
+<p>In React, put the data-syn-animate attribute on the rendered element and
+include the motion stylesheet; for same-document updates, call transitionPage
+with an update callback that resolves after the DOM commit. For HTMX and
+Datastar, include motion attributes in swapped server-rendered fragments;
+for Alpine, apply the attributes to the element rendered by the existing
+state transition. Use application-owned removal/focus logic for exits.
+No framework adapter is required for the CSS-only presets.</p>
+<h3 id="move-repeat-and-generate">Move, repeat and generate</h3>
+<p>Drag a first-cycle clip horizontally or use its Left/Right arrow keys to
+move by the selected 25, 50, 100 or 250 ms snap interval. The entire
+staggered step moves together; collisions are rejected without modifying
+the sequence. Later cycles are derived, not independently editable.
+Repeat the complete sequence up to four times with an optional cycle gap.
+Exports expand finite cycles into ordinary CSS animation lists, so no
+script or timer is needed. The 30-second total duration and 256-animation
+budget protect previews from excessive concurrent work. Notification stack,
+dashboard reveal and attention wave recipes complement the original three.</p>
+<p>In the single-animation editor, choose electron-flow or grid-trace-flow and
+generate a directed connected tree from a seed and one to three branching
+levels. The generated trunk and branches share exact integer endpoints,
+use the existing network timing model, and remain editable as SVG paths.</p>
+<h2 id="loading-indicators-and-skeletons">Loading indicators and skeletons</h2>
+<p>These Community (MIT), CSS-only patterns use the optional <code>syntyr.motion.css</code>
+alongside <code>syntyr.core.css</code>. They are candidate APIs, not part of the published
+alpha.4 release. Every indicator remains visible without animation under
+<code>prefers-reduced-motion</code>. Use the host request lifecycle to insert and remove
+loading states; CSS does not detect network activity.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Classes</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ring</td>
+<td><code>syn-loader syn-loader--ring</code></td>
+<td>Compact inline or button loading</td>
+</tr>
+<tr>
+<td>Dashed ring</td>
+<td><code>syn-loader syn-loader--dashed</code></td>
+<td>Alternate spinner</td>
+</tr>
+<tr>
+<td>Bouncing dots</td>
+<td><code>syn-loader syn-loader--dots</code></td>
+<td>Typing or background work</td>
+</tr>
+<tr>
+<td>Equalizer bars</td>
+<td><code>syn-loader syn-loader--bars</code></td>
+<td>Processing</td>
+</tr>
+<tr>
+<td>SVG icon</td>
+<td><code>syn-loader syn-loader--icon</code></td>
+<td>Custom inline vector icon</td>
+</tr>
+<tr>
+<td>Shimmer skeleton</td>
+<td><code>syn-skeleton syn-skeleton--shimmer</code></td>
+<td>Content placeholders</td>
+</tr>
+<tr>
+<td>Pulse skeleton</td>
+<td><code>syn-skeleton syn-skeleton--pulse</code></td>
+<td>Low-distraction placeholders</td>
+</tr>
+<tr>
+<td>Avatar / media</td>
+<td><code>syn-skeleton--avatar</code> / <code>syn-skeleton--media</code></td>
+<td>Preserve content geometry</td>
+</tr>
+</tbody>
+</table>
+<p>Open the <a href="../examples/animation-gallery.html#loading-gallery-title">loading preview in the animation gallery</a>.
+Copy any of these original, dependency-free indicator snippets into a
+<code>syn-root</code>. Hide decorative shapes from assistive technology and expose a
+single meaningful status message. Do not rely on motion to communicate state.</p>
+<pre tabindex="0"><code class="language-html">&lt;p role=&quot;status&quot;&gt;
+  &lt;span class=&quot;syn-loader syn-loader--ring&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  Loading results…
+&lt;/p&gt;
+&lt;span class=&quot;syn-loader syn-loader--dashed&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;syn-loader syn-loader--dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;syn-loader syn-loader--bars&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;
+&lt;svg class=&quot;syn-loader syn-loader--icon&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;
+     viewBox=&quot;0 0 24 24&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;&gt;
+  &lt;path d=&quot;M12 3a9 9 0 1 1-9 9&quot;/&gt;
+&lt;/svg&gt;
+&lt;!-- Refresh arrows --&gt;
+&lt;svg class=&quot;syn-loader syn-loader--icon&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;
+     viewBox=&quot;0 0 24 24&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;&gt;
+  &lt;path d=&quot;M20 8a8 8 0 0 0-14-2L3 9m0-5v5h5M4 16a8 8 0 0 0 14 2l3-3m0 5v-5h-5&quot;/&gt;
+&lt;/svg&gt;
+&lt;!-- Radial ticks --&gt;
+&lt;svg class=&quot;syn-loader syn-loader--icon&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;
+     viewBox=&quot;0 0 24 24&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;&gt;
+  &lt;path d=&quot;M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3&quot;/&gt;
+&lt;/svg&gt;
+</code></pre>
+<p>For data cards, tables and lists, reserve the same space as the final content.
+Keep the status outside the busy region so announcements are not deferred.</p>
+<pre tabindex="0"><code class="language-html">&lt;p role=&quot;status&quot;&gt;Loading profiles…&lt;/p&gt;
+&lt;section aria-busy=&quot;true&quot; aria-label=&quot;Profiles&quot;&gt;
+  &lt;div class=&quot;syn-stack&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;span class=&quot;syn-skeleton syn-skeleton--avatar syn-skeleton--pulse&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;syn-skeleton syn-skeleton--shimmer&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;syn-skeleton syn-skeleton--short syn-skeleton--shimmer&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;syn-skeleton syn-skeleton--media syn-skeleton--pulse&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+</code></pre>
+<p>For buttons, preserve an accessible label and manage disabled/retry state
+in the host application. Use native progress for known percentages. Adjust
+<code>--syn-loader-size</code>, <code>--syn-loader-color</code>, <code>--syn-loader-duration</code>,
+<code>--syn-skeleton-duration</code>, <code>--syn-skeleton-highlight</code>,
+<code>--syn-skeleton-size</code> and <code>--syn-skeleton-ratio</code> on the relevant element.
+For long-lived decorative animations, provide a pause or stop mechanism
+and remove the animation classes when work ends.</p>
+<h3 id="extended-loading-catalog">Extended loading catalog</h3>
+<p>The <a href="../examples/animation-gallery.html#loading-catalog">loading catalog</a>
+contains 23 copyable examples, including orbital, dual-ring, ripple,
+hourglass and indeterminate linear progress indicators. Use the
+<code>syn-loader--orbital</code>, <code>syn-loader--dual-ring</code>, <code>syn-loader--ripple</code>,
+<code>syn-loader--hourglass</code> and <code>syn-loader--progress</code> classes with
+<code>syn-loader</code>. The progress variant reserves full width by default, and does
+not imply a percentage. The gallery also provides page, dashboard, table
+and search-result skeleton kits, filtered by category and search. Change
+size and speed, preview one example at a time, and copy its HTML.
+The copy requires core and motion stylesheets, not the gallery's JavaScript.</p>
+<p>For HTMX, keep request-state styling in the optional HTMX adapter.
+Place a decorative <code>syn-loader</code> inside <code>syn-htmx-indicator</code> and use
+<code>hx-indicator</code> to identify the request indicator; keep accessible status
+announcements and <code>aria-busy</code> lifecycle owned by your application.</p>
+<h3 id="advanced-loading-customization-and-state-transitions">Advanced loading customization and state transitions</h3>
+<p>The loading catalog also supports theme-accent or custom hex colors, bounded
+easing choices, and ring/SVG stroke thickness. Use
+<code>--syn-loader-easing</code>, <code>--syn-loader-stroke</code> (a numeric multiplier),
+and <code>--syn-skeleton-easing</code> for CSS variants. SVG stroke thickness is an
+SVG attribute; the hourglass intentionally keeps stepped motion. Custom
+skeleton colors affect the shimmer highlight, not the static placeholder.
+The catalog provides product, CRM-record and map-result placeholders, plus
+AI thinking and generating-response status patterns. These are indicators
+only; applications own the actual generation lifecycle. For streaming
+responses, announce generation start/end separately from token updates;
+do not announce each token through a live status region.</p>
+<p>For skeleton-to-content transitions, remove the decorative skeleton after
+the actual result arrives, clear <code>aria-busy</code>, and insert content with
+<code>data-syn-animate=&quot;fade-in&quot;</code> when desired. Keep status outside the busy
+region, preserve layout geometry, and never animate or hide an error
+instead of presenting it. The gallery has an explicit local transition demo
+that uses the existing fade-in primitive and reduced-motion policy.</p>
+<p>Copy visible snippets for a batch of examples, or copy the original MIT
+SVG symbol sprite. The sprite contains arc, refresh and radial-tick
+symbols (IDs <code>syn-loading-arc</code>, <code>syn-loading-refresh</code> and
+<code>syn-loading-ticks</code>). Save it as an SVG file and use a same-origin
+<code>&lt;use href=&quot;loading.svg#syn-loading-arc&quot;&gt;</code> inside an accessible
+decorative SVG; apply the existing <code>syn-loader syn-loader--icon</code> classes
+to animate it. Copying a batch does not start all animations or imply
+that all snippets should be inserted in a single live region.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -701,6 +1225,24 @@ until included in a published Syntyr version.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#media-hover-zoom-and-existing-hover-lift">Media hover zoom and existing hover lift</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#animated-gradient-wash-composable-css">Animated gradient wash (composable CSS)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#text-accents-no-splitting-or-javascript">Text accents (no splitting or JavaScript)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#css-and-svg-animation-editor">CSS and SVG animation editor</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#electronic-circuit-traces">Electronic circuit traces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-triggers">Native triggers</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#minimalist-grid-traces">Minimalist grid traces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#irregular-grids-and-responsive-backgrounds">Irregular grids and responsive backgrounds</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#saved-and-layered-compositions">Saved and layered compositions</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#background-masks-and-composition-gallery">Background masks and composition gallery</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#visual-polyline-editing-and-connected-propagation">Visual polyline editing and connected propagation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#preview-performance">Preview performance</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#directional-fades-page-motion-and-scroll-affordances">Directional fades, page motion and scroll affordances</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#visual-gallery-and-directional-overflow-shadows">Visual gallery and directional overflow shadows</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#native-same-document-view-transitions">Native same-document view transitions</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#animation-sequences-and-synchronized-circuit-sources">Animation sequences and synchronized circuit sources</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#framework-adoption">Framework adoption</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#move-repeat-and-generate">Move, repeat and generate</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#loading-indicators-and-skeletons">Loading indicators and skeletons</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#extended-loading-catalog">Extended loading catalog</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#advanced-loading-customization-and-state-transitions">Advanced loading customization and state transitions</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -722,6 +1264,24 @@ until included in a published Syntyr version.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#media-hover-zoom-and-existing-hover-lift">Media hover zoom and existing hover lift</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#animated-gradient-wash-composable-css">Animated gradient wash (composable CSS)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#text-accents-no-splitting-or-javascript">Text accents (no splitting or JavaScript)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#css-and-svg-animation-editor">CSS and SVG animation editor</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#electronic-circuit-traces">Electronic circuit traces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-triggers">Native triggers</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#minimalist-grid-traces">Minimalist grid traces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#irregular-grids-and-responsive-backgrounds">Irregular grids and responsive backgrounds</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#saved-and-layered-compositions">Saved and layered compositions</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#background-masks-and-composition-gallery">Background masks and composition gallery</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#visual-polyline-editing-and-connected-propagation">Visual polyline editing and connected propagation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#preview-performance">Preview performance</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#directional-fades-page-motion-and-scroll-affordances">Directional fades, page motion and scroll affordances</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#visual-gallery-and-directional-overflow-shadows">Visual gallery and directional overflow shadows</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#native-same-document-view-transitions">Native same-document view transitions</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#animation-sequences-and-synchronized-circuit-sources">Animation sequences and synchronized circuit sources</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#framework-adoption">Framework adoption</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#move-repeat-and-generate">Move, repeat and generate</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#loading-indicators-and-skeletons">Loading indicators and skeletons</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#extended-loading-catalog">Extended loading catalog</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#advanced-loading-customization-and-state-transitions">Advanced loading customization and state transitions</a>
             </nav>
           </details>
         </aside>

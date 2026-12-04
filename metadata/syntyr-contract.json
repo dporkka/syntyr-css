@@ -19,6 +19,7 @@
     "presets/saas.css",
     "syntyr.all.css",
     "syntyr.ascii.css",
+    "syntyr.chat.css",
     "syntyr.core.css",
     "syntyr.css",
     "syntyr.data-grid.css",
@@ -545,6 +546,16 @@
       ]
     },
     {
+      "name": "syn-button--arrow",
+      "module": "motion.css",
+      "description": "Arrow appearance variant of the button component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
       "name": "syn-button--danger",
       "module": "components/buttons.css",
       "description": "Danger-emphasis variant for destructive actions; confirmation is host-owned.",
@@ -574,6 +585,16 @@
         "syntyr.css",
         "syntyr.embed.css",
         "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-button--gradient-border",
+      "module": "motion.css",
+      "description": "Gradient border appearance variant of the button component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
       ]
     },
     {
@@ -622,6 +643,26 @@
         "syntyr.css",
         "syntyr.embed.css",
         "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-button--ripple",
+      "module": "motion.css",
+      "description": "Ripple appearance variant of the button component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-button--shimmer",
+      "module": "motion.css",
+      "description": "Shimmer appearance variant of the button component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
       ]
     },
     {
@@ -823,6 +864,168 @@
       "stylesheets": [
         "syntyr.all.css",
         "syntyr.viz.css"
+      ]
+    },
+    {
+      "name": "syn-chat-actions",
+      "module": "chat.css",
+      "description": "Chat actions presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-artifact",
+      "module": "chat.css",
+      "description": "Chat artifact presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-attachments",
+      "module": "chat.css",
+      "description": "Chat attachments presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-author",
+      "module": "chat.css",
+      "description": "Chat author presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-composer",
+      "module": "chat.css",
+      "description": "Chat composer presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-content",
+      "module": "chat.css",
+      "description": "Chat content presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-header",
+      "module": "chat.css",
+      "description": "Chat header presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-history",
+      "module": "chat.css",
+      "description": "Chat history presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-layout",
+      "module": "chat.css",
+      "description": "Chat layout presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-main",
+      "module": "chat.css",
+      "description": "Chat main presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-message",
+      "module": "chat.css",
+      "description": "Chat message presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-receipt",
+      "module": "chat.css",
+      "description": "Chat receipt presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-sidebar",
+      "module": "chat.css",
+      "description": "Chat sidebar presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-status",
+      "module": "chat.css",
+      "description": "Chat status presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-table",
+      "module": "chat.css",
+      "description": "Chat table presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-toolbar",
+      "module": "chat.css",
+      "description": "Chat toolbar presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-transcript",
+      "module": "chat.css",
+      "description": "Chat transcript presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
+      ]
+    },
+    {
+      "name": "syn-chat-workspace",
+      "module": "chat.css",
+      "description": "Chat workspace presentation in the chat.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "syntyr.all.css",
+        "syntyr.chat.css"
       ]
     },
     {
@@ -2790,6 +2993,116 @@
       ]
     },
     {
+      "name": "syn-loader",
+      "module": "motion.css",
+      "description": "Loader presentation in the motion.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--bars",
+      "module": "motion.css",
+      "description": "Bars appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--dashed",
+      "module": "motion.css",
+      "description": "Dashed appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--dots",
+      "module": "motion.css",
+      "description": "Dots appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--dual-ring",
+      "module": "motion.css",
+      "description": "Dual ring appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--hourglass",
+      "module": "motion.css",
+      "description": "Hourglass appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--icon",
+      "module": "motion.css",
+      "description": "Icon appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--orbital",
+      "module": "motion.css",
+      "description": "Orbital appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--progress",
+      "module": "motion.css",
+      "description": "Progress appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--ring",
+      "module": "motion.css",
+      "description": "Ring appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-loader--ripple",
+      "module": "motion.css",
+      "description": "Ripple appearance variant of the loader component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
       "name": "syn-logo",
       "module": "components/typography.css",
       "description": "Logo presentation in the components/typography.css module; use semantic HTML and consult its component example.",
@@ -3861,6 +4174,46 @@
         "syntyr.css",
         "syntyr.embed.css",
         "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-skeleton--avatar",
+      "module": "motion.css",
+      "description": "Avatar appearance variant of the skeleton component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-skeleton--media",
+      "module": "motion.css",
+      "description": "Media appearance variant of the skeleton component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-skeleton--pulse",
+      "module": "motion.css",
+      "description": "Pulse appearance variant of the skeleton component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-skeleton--shimmer",
+      "module": "motion.css",
+      "description": "Shimmer appearance variant of the skeleton component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
       ]
     },
     {
@@ -7117,6 +7470,7 @@
     ],
     "data-syn-state": [
       "active",
+      "cancelled",
       "complete",
       "conflict",
       "degraded",
@@ -7129,6 +7483,7 @@
       "queued",
       "saved",
       "selected",
+      "streaming",
       "unknown",
       "unsaved",
       "uploading"
