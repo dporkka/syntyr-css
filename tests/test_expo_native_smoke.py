@@ -52,6 +52,19 @@ class ExpoNativeSmokeTest(unittest.TestCase):
                 affected.append((name, meta["version"]))
         self.assertEqual(affected, [], f"GHSA-3g3m-2fjr-6pw4 in lock: {affected}")
 
+    def test_expo_lock_avoids_current_cross_spawn_and_glob_advisories(self):
+        """Guard the optional fixture against current Windows injection and glob DoS ranges."""
+        lock = json.loads((FIXTURE / "package-lock.json").read_text())
+        affected = []
+        for name, meta in lock["packages"].items():
+            leaf = name.rsplit("/", 1)[-1]
+            if leaf not in ("cross-spawn", "glob"):
+                continue
+            version = tuple(int(n) for n in meta["version"].split(".")[:3])
+            if (leaf == "cross-spawn" and (7, 0, 0) <= version < (7, 1, 0)) or (leaf == "glob" and (13, 0, 5) <= version < (14, 0, 6)):
+                affected.append((name, meta["version"]))
+        self.assertEqual(affected, [])
+
     @unittest.skipUnless(shutil.which("node"), "Node is optional; Expo sync requires Node")
     def test_source_sync_reuses_exact_canonical_adapter(self):
         with tempfile.TemporaryDirectory() as temp:
