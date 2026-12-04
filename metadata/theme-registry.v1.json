@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "source": "src/tokens.css",
+  "named": [
+    "studio",
+    "grid",
+    "noir",
+    "industrial",
+    "terminal",
+    "corporate",
+    "minimal",
+    "paper",
+    "graphite",
+    "sage",
+    "carbon",
+    "midnight",
+    "dim",
+    "obsidian",
+    "amethyst"
+  ],
+  "published_alpha4": [
+    "studio",
+    "grid",
+    "noir"
+  ],
+  "system": [
+    "auto"
+  ],
+  "auto_dark_modes": [
+    "grid",
+    "neutral"
+  ]
+}
