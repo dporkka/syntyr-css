@@ -1,8 +1,8 @@
 package main
 
 // Experimental literal validator in the existing Go inspector module.
-// Not a replacement for the canonical Python validator. Ambiguous syntax and
-// semantic checks defer rather than returning incomplete diagnostics.
+// Not a replacement for the canonical Python validator. Ambiguous syntax
+// defers rather than returning incomplete diagnostics.
 import (
 	"errors"
 	"fmt"
@@ -92,9 +92,7 @@ func (p *probe) validate(source string) ([]map[string]any, error) {
 	return p.validateOptions(source, false, false)
 }
 func (p *probe) validateOptions(source string, design, semantic bool) ([]map[string]any, error) {
-	if semantic {
-		return nil, errDeferred
-	}
+	var sem semanticState
 	if !utf8.ValidString(source) || utf8.RuneCountInString(source) > 20000 {
 		return nil, errDeferred
 	}
@@ -122,6 +120,9 @@ func (p *probe) validateOptions(source string, design, semantic bool) ([]map[str
 		out = append(out, m)
 	}
 	closeTag := func(tag string) {
+		if semantic {
+			sem.close(tag)
+		}
 		for i := len(stack) - 1; i >= 0; i-- {
 			if stack[i].tag == tag {
 				stack = stack[:i]
@@ -154,9 +155,7 @@ func (p *probe) validateOptions(source string, design, semantic bool) ([]map[str
 		// parser uses the last one. Do not return a misleading result.
 		rawCopy := string(raw)
 		tok := z.Token()
-		if kind != html.EndTagToken && !ordinaryAttributes(rawCopy, len(tok.Attr)) {
-			return nil, errDeferred
-		}
+
 		tag := tok.Data
 		if kind == html.EndTagToken {
 			closeTag(tag)
@@ -168,6 +167,16 @@ func (p *probe) validateOptions(source string, design, semantic bool) ([]map[str
 				return nil, errDeferred
 			}
 			a[v.Key] = v.Val
+		}
+		if !ordinaryAttributes(rawCopy, len(tok.Attr)) {
+			var ok bool
+			a, ok = duplicateLiteralAttributes(rawCopy, len(tok.Attr))
+			if !ok {
+				return nil, errDeferred
+			}
+		}
+		if semantic {
+			sem.open(tag, a, l, c, probeContains([]string{"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}, tag))
 		}
 		if tag == "html" {
 			complete = true
@@ -325,6 +334,9 @@ func (p *probe) validateOptions(source string, design, semantic bool) ([]map[str
 			}
 			add(u.line, u.col, "missing-stylesheet", fmt.Sprintf("'%s' is not in the loaded Syntyr CSS; add %s.", u.name, strings.Join(hints, ", ")), map[string]any{"required_stylesheets": append([]string{}, expected...), "loaded_stylesheets": names})
 		}
+	}
+	if semantic {
+		out = append(out, sem.findings(complete)...)
 	}
 	sort.SliceStable(out, func(i, j int) bool {
 		a, b := out[i], out[j]

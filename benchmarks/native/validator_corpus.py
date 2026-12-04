@@ -44,6 +44,22 @@ def corpus():
         {"name": "semantic/missing-label", "html": "<html><input type='text'></html>", "semantic": True},
         {"name": "semantic/duplicate-id", "html": "<html><div id='x'></div><div id='x'></div></html>", "semantic": True},
     ])
+    semantic_cases = {
+        "labels": '<form><label>Search<input></label><label for="q">Q</label><select id="q"></select><textarea title="Notes"></textarea></form>',
+        "wrong-label": '<html><label for="card">Card</label><div id="card"></div><label for="missing">Missing</label><input id="q"></html>',
+        "hidden": '<html><section hidden><input popovertarget="missing"><input type="image"></section></html>',
+        "native-targets": '<html><input list="missing"><input list="ordinary"><div id="ordinary"></div><button popovertarget="ordinary"></button><button commandfor="ordinary" command="SHOW-MODAL"></button></html>',
+        "valid-targets": '<html><input aria-label="Q" list="items"><datalist id="items"></datalist><button popovertarget="panel"></button><div id="panel" popover></div><button commandfor="modal" command="show-modal"></button><dialog id="modal"></dialog></html>',
+        "aria": '<html><input aria-labelledby="missing other" aria-describedby="missing"><p id="other">Other</p></html>',
+        "summary": '<details><div><summary>Wrong</summary></div></details><summary>Wrong</summary>',
+        "table": '<table><tr aria-selected="true"><th>Column</th></tr></table><table role="grid" aria-label="Grid"><tr aria-selected="true"><td>Row</td></tr></table>',
+        "template": '<html><template><input id="duplicate"><input id="duplicate"></template><input id="{{ field_id }}"><input type="hidden"></html>',
+        "native-names": '<input type="button" value="Add"><input type="image" alt="Save"><input type="reset"><input type="submit"><input type="button" title=" ">',
+        "custom-label": '<html><label for="widget">Widget</label><custom-control id="widget"></custom-control><label for="hidden">Hidden</label><input id="hidden" type="hidden"></html>',
+        "combined": '<html><input class="syn-buton" data-syn-theme="bad" id="q"><input id="q"></html>',
+        "fragment": '<button popovertarget="outside"></button><label for="outside">Label</label>',
+    }
+    docs.extend({"name": "semantic/"+k, "html": h, "semantic": True} for k,h in semantic_cases.items())
     for doc in docs:
         doc["expected"] = validate_html(doc["html"], contract, design=doc.get("design",False), semantic=doc.get("semantic",False))
     contract["attribute_order"] = list(contract["attributes"])

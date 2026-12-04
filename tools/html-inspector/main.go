@@ -19,6 +19,9 @@ func run(args []string, stdout, stderr io.Writer) error {
 }
 
 func runWithInput(args []string, stdin io.Reader, stdout, stderr io.Writer) error {
+	if len(args) == 1 && args[0] == "--validate-shadow" {
+		return runValidatorShadow(stdin, stdout)
+	}
 	fs := flag.NewFlagSet("syntyr-html-inspect", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	catalogPath := fs.String("catalog", "metadata/components.json", "path to Syntyr component catalog")

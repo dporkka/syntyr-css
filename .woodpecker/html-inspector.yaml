@@ -26,4 +26,5 @@ steps:
       - export SYNTYR_HTML_INSPECTOR="$(pwd)/tools/html-inspector/.ci-inspector"
       - python3 -m unittest discover -s tests -p test_html_inspector_bridge.py -v
       - python3 -m unittest discover -s tests -p test_html_variant_plan.py -v
+      - python3 -m unittest discover -s tests -p test_native_validator_shadow.py -v
       - rm tools/html-inspector/.ci-inspector tools/html-inspector/.ci-validator-oracle.json

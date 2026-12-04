@@ -45,9 +45,7 @@ func TestProbeCorpusParity(t *testing.T) {
 	p := newProbe(input.Contract)
 	matched, deferred, mismatched := 0, 0, 0
 	fallback := map[string]bool{
-		"semantic/missing-label":                                true,
-		"semantic/duplicate-id":                                 true,
-		"edge/duplicate-attribute":                              true,
+
 		"examples/go-resource-workbench/templates/page.html":    true,
 		"examples/hugo-cms/layouts/baseof.html":                 true,
 		"examples/hugo-cms/layouts/home.html":                   true,
