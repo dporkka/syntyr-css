@@ -30,6 +30,7 @@ steps:
             - scripts/test_js_adoption.py
             - tests/test_node_react_next_adoption.py
             - examples/animation-editor*
+            - examples/animation-gallery*
             - tests/animation-editor.test.mjs
             - tests/animate.test.mjs
             - tests/viz-charts.test.mjs

@@ -3107,6 +3107,25 @@
 
   /* Website UI animations are separate from scroll-linked and icon motion.
      No baseline state is hidden; no animation runs without data-syn-animate. */
+  @keyframes syn-animate-fade-in-up { from { opacity: 0; translate: 0 var(--syn-animation-distance, 1rem); } to { opacity: 1; translate: 0 0; } }
+  @keyframes syn-animate-fade-out-up { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 calc(-1 * var(--syn-animation-distance, 1rem)); } }
+  @keyframes syn-animate-slide-out-up { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 calc(-1 * var(--syn-animation-distance, 1rem)); } }
+  @keyframes syn-animate-fade-in-down { from { opacity: 0; translate: 0 calc(-1 * var(--syn-animation-distance, 1rem)); } to { opacity: 1; translate: 0 0; } }
+  @keyframes syn-animate-fade-out-down { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 var(--syn-animation-distance, 1rem); } }
+  @keyframes syn-animate-slide-out-down { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 var(--syn-animation-distance, 1rem); } }
+  @keyframes syn-animate-fade-in-left { from { opacity: 0; translate: var(--syn-animation-distance, 1rem) 0; } to { opacity: 1; translate: 0 0; } }
+  @keyframes syn-animate-fade-out-left { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: calc(-1 * var(--syn-animation-distance, 1rem)) 0; } }
+  @keyframes syn-animate-slide-out-left { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: calc(-1 * var(--syn-animation-distance, 1rem)) 0; } }
+  @keyframes syn-animate-fade-in-right { from { opacity: 0; translate: calc(-1 * var(--syn-animation-distance, 1rem)) 0; } to { opacity: 1; translate: 0 0; } }
+  @keyframes syn-animate-fade-out-right { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: var(--syn-animation-distance, 1rem) 0; } }
+  @keyframes syn-animate-slide-out-right { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: var(--syn-animation-distance, 1rem) 0; } }
+  @keyframes syn-animate-page-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes syn-animate-page-fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes syn-animate-shadow-bottom-pulse { 0%, 100% { box-shadow: 0 2px 4px -3px var(--syn-scroll-shadow-color, #0006); } 50% { box-shadow: 0 10px 14px -6px var(--syn-scroll-shadow-color, #0006); } }
+  @keyframes syn-animate-electron-burst { from { stroke-opacity: 1; stroke-dasharray: .025 .045 .025 .045 .025 .835; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .025 .045 .025 .045 .025 .835; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-dual { from { stroke-opacity: 1; stroke-dasharray: .08 .42; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .08 .42; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-dotted { from { stroke-opacity: 1; stroke-dasharray: .015 .085; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .015 .085; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-comet { from { stroke-opacity: 1; stroke-dasharray: .12 .025 .035 .025 .015 .78; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .12 .025 .035 .025 .015 .78; stroke-dashoffset: -1; } }
   @keyframes syn-animate-fade-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes syn-animate-fade-out { from { opacity: 1; } to { opacity: 0; } }
   @keyframes syn-animate-slide-up {
@@ -3215,6 +3234,63 @@
       :where(.syn-root[data-syn-animate], .syn-root [data-syn-animate]) {
         animation-duration: calc(var(--syn-animation-duration, 420ms) / var(--syn-animation-speed, 1));
       }
+    }
+    :where(.syn-root[data-syn-animate="fade-in-up"], .syn-root [data-syn-animate="fade-in-up"]) {
+      --syn-animation-keyframes: syn-animate-fade-in-up;
+    }
+    :where(.syn-root[data-syn-animate="fade-out-up"], .syn-root [data-syn-animate="fade-out-up"]) {
+      --syn-animation-keyframes: syn-animate-fade-out-up;
+    }
+    :where(.syn-root[data-syn-animate="slide-out-up"], .syn-root [data-syn-animate="slide-out-up"]) {
+      --syn-animation-keyframes: syn-animate-slide-out-up;
+    }
+    :where(.syn-root[data-syn-animate="fade-in-down"], .syn-root [data-syn-animate="fade-in-down"]) {
+      --syn-animation-keyframes: syn-animate-fade-in-down;
+    }
+    :where(.syn-root[data-syn-animate="fade-out-down"], .syn-root [data-syn-animate="fade-out-down"]) {
+      --syn-animation-keyframes: syn-animate-fade-out-down;
+    }
+    :where(.syn-root[data-syn-animate="slide-out-down"], .syn-root [data-syn-animate="slide-out-down"]) {
+      --syn-animation-keyframes: syn-animate-slide-out-down;
+    }
+    :where(.syn-root[data-syn-animate="fade-in-left"], .syn-root [data-syn-animate="fade-in-left"]) {
+      --syn-animation-keyframes: syn-animate-fade-in-left;
+    }
+    :where(.syn-root[data-syn-animate="fade-out-left"], .syn-root [data-syn-animate="fade-out-left"]) {
+      --syn-animation-keyframes: syn-animate-fade-out-left;
+    }
+    :where(.syn-root[data-syn-animate="slide-out-left"], .syn-root [data-syn-animate="slide-out-left"]) {
+      --syn-animation-keyframes: syn-animate-slide-out-left;
+    }
+    :where(.syn-root[data-syn-animate="fade-in-right"], .syn-root [data-syn-animate="fade-in-right"]) {
+      --syn-animation-keyframes: syn-animate-fade-in-right;
+    }
+    :where(.syn-root[data-syn-animate="fade-out-right"], .syn-root [data-syn-animate="fade-out-right"]) {
+      --syn-animation-keyframes: syn-animate-fade-out-right;
+    }
+    :where(.syn-root[data-syn-animate="slide-out-right"], .syn-root [data-syn-animate="slide-out-right"]) {
+      --syn-animation-keyframes: syn-animate-slide-out-right;
+    }
+    :where(.syn-root[data-syn-animate="page-fade-in"], .syn-root [data-syn-animate="page-fade-in"]) {
+      --syn-animation-keyframes: syn-animate-page-fade-in;
+    }
+    :where(.syn-root[data-syn-animate="page-fade-out"], .syn-root [data-syn-animate="page-fade-out"]) {
+      --syn-animation-keyframes: syn-animate-page-fade-out;
+    }
+    :where(.syn-root[data-syn-animate="shadow-bottom-pulse"], .syn-root [data-syn-animate="shadow-bottom-pulse"]) {
+      --syn-animation-keyframes: syn-animate-shadow-bottom-pulse;
+    }
+    :where(.syn-root[data-syn-animate="electron-burst"][pathLength="1"], .syn-root [data-syn-animate="electron-burst"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-burst;
+    }
+    :where(.syn-root[data-syn-animate="electron-dual"][pathLength="1"], .syn-root [data-syn-animate="electron-dual"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-dual;
+    }
+    :where(.syn-root[data-syn-animate="electron-dotted"][pathLength="1"], .syn-root [data-syn-animate="electron-dotted"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-dotted;
+    }
+    :where(.syn-root[data-syn-animate="electron-comet"][pathLength="1"], .syn-root [data-syn-animate="electron-comet"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-comet;
     }
     :where(.syn-root[data-syn-animate="fade-in"], .syn-root [data-syn-animate="fade-in"]) {
       --syn-animation-keyframes: syn-animate-fade-in;
@@ -3486,4 +3562,108 @@
       }
     }
   }
+  /* Host-owned overflow state: no false affordance when all content is visible. */
+  :where(.syn-root[data-syn-scroll-cue], .syn-root [data-syn-scroll-cue]) {
+    position: relative;
+  }
+  :where(.syn-root[data-syn-scroll-cue], .syn-root [data-syn-scroll-cue])::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: .75rem;
+    box-shadow: inset 0 -.6rem .65rem -.65rem var(--syn-scroll-shadow-color, #0006);
+    pointer-events: none;
+    opacity: 0;
+  }
+  :where(.syn-root[data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]), .syn-root [data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]))::after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.syn-root[data-syn-scroll-cue], .syn-root [data-syn-scroll-cue])::after {
+      transition: opacity 180ms ease-out;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.syn-root[data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]), .syn-root [data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]))::after {
+      border-block-end: 1px solid CanvasText;
+    }
+  }
+
+  /* Optional start/end affordances, independent of the legacy bottom cue.
+     Use a non-scrolling wrapper; preserve pointer and keyboard interaction. */
+  :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges]) {
+    position: relative;
+  }
+  :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::before,
+  :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    border: 0;
+    z-index: 1;
+  }
+  :where(.syn-root[data-syn-scroll-edges~="start"], .syn-root [data-syn-scroll-edges~="start"])::before,
+  :where(.syn-root[data-syn-scroll-edges~="end"], .syn-root [data-syn-scroll-edges~="end"])::after {
+    opacity: 1;
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::before,
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::after {
+    inset: auto;
+    inset-block: 0;
+    inline-size: .75rem;
+    block-size: auto;
+    box-shadow: none;
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::before {
+    inset-inline-start: 0;
+    background: linear-gradient(to right, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::after {
+    inset-inline-end: 0;
+    background: linear-gradient(to left, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"]:dir(rtl), .syn-root [data-syn-scroll-axis="horizontal"]:dir(rtl))::before {
+    background: linear-gradient(to left, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"]:dir(rtl), .syn-root [data-syn-scroll-axis="horizontal"]:dir(rtl))::after {
+    background: linear-gradient(to right, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::before,
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::after {
+    inset-inline: 0;
+    block-size: .75rem;
+    box-shadow: none;
+  }
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::before {
+    inset-block-start: 0;
+    background: linear-gradient(to bottom, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::after {
+    inset-block-end: 0;
+    background: linear-gradient(to top, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::before,
+    :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::after {
+      transition: opacity 180ms ease-out;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.syn-root[data-syn-scroll-axis="horizontal"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="horizontal"][data-syn-scroll-edges])::before {
+      border-inline-start: 1px solid CanvasText;
+    }
+    :where(.syn-root[data-syn-scroll-axis="horizontal"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="horizontal"][data-syn-scroll-edges])::after {
+      border-inline-end: 1px solid CanvasText;
+      border-block-end: 0;
+    }
+    :where(.syn-root[data-syn-scroll-axis="vertical"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="vertical"][data-syn-scroll-edges])::before {
+      border-block-start: 1px solid CanvasText;
+    }
+    :where(.syn-root[data-syn-scroll-axis="vertical"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="vertical"][data-syn-scroll-edges])::after {
+      border-block-end: 1px solid CanvasText;
+    }
+  }
+
 }
