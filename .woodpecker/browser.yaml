@@ -51,3 +51,9 @@ steps:
       - npm ci --prefix examples/react-vite --ignore-scripts --no-audit --no-fund
       - npm install --prefix /tmp/syntyr-host-browser --no-save --ignore-scripts --no-audit --no-fund playwright@1.65.1
       - SYNTYR_GO_BINARY="$(pwd)/.syntyr-host-fixture" SYNTYR_PLAYWRIGHT_MODULE=/tmp/syntyr-host-browser/node_modules/playwright sh tests/fixtures/host-lifecycle/qualify.sh
+
+  - name: actual-chromium-tab-zoom
+    image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+    commands:
+      - npm install --prefix /tmp/syntyr-zoom-browser --no-save --ignore-scripts --no-audit --no-fund playwright@1.65.1
+      - SYNTYR_PLAYWRIGHT_MODULE=/tmp/syntyr-zoom-browser/node_modules/playwright node tests/actual_zoom_browser.cjs
