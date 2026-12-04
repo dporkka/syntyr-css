@@ -12,6 +12,7 @@ PATTERNS = (
     "Live search", "Pagination", "Sortable table", "Inline edit",
     "Dependent select", "Validated form", "Lazy-loaded navigation", "Popover details",
     "Infinite scroll", "Bulk actions", "Polled status", "Request feedback",
+    "Private settings form", "Current snapshot stream", "Unavailable state",
 )
 
 
@@ -35,7 +36,7 @@ class HtmxComponentCatalogTests(unittest.TestCase):
         self.assertIn(ADAPTER, FILES)
         self.assertIn("docs/htmx-components.md", FILES)
 
-    def test_markdown_catalog_has_twelve_distinct_copyable_recipes(self):
+    def test_markdown_catalog_has_fifteen_distinct_copyable_recipes(self):
         guide = (ROOT / "docs/htmx-components.md").read_text()
         self.assertIn("htmx-components.md", PUBLIC_DOCS)
         for index, title in enumerate(PATTERNS, start=1):
@@ -48,6 +49,12 @@ class HtmxComponentCatalogTests(unittest.TestCase):
         self.assertIn("aria-live", guide)
         self.assertIn("HTMX 2", guide)
         self.assertIn("HTMX 4", guide)
+
+    def test_private_recipe_contract(self):
+        guide = (ROOT / "docs/htmx-components.md").read_text()
+        for token in ('hx-history="false"', 'hx-push-url="false"', 'hx-ext="sse"', 'sse-connect=', 'sse-swap=', 'sse-close="complete"', "303 See Other", "Last-Event-ID", "current authorization", "no-store", "allowEval", "allowScriptTags", "historyCacheSize", "redacted"):
+            self.assertIn(token,guide)
+        self.assertIn("not a production authentication",guide)
 
     def test_catalog_is_discoverable_in_static_site_and_agent_index(self):
         self.assertIn("htmx-components", (ROOT / "llms.txt").read_text())

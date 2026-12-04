@@ -3753,7 +3753,7 @@ For accessible advanced menus, comboboxes and toasts, see the [optional headless
 
 ## HTMX: progressive enhancement
 
-For a dedicated collection of 12 copy-owned patterns (tables, search, forms, dialogs, polling and loading feedback), see the [HTMX components guide](htmx-components.html) and [live server-backed playground](htmx-playground.html). These recipes reuse existing Syntyr classes and an independently removable, CSS-only request-state adapter.
+For a dedicated collection of 15 copy-owned patterns (tables, search, forms, dialogs, polling and loading feedback), see the [HTMX components guide](htmx-components.html) and [live server-backed playground](htmx-playground.html). These recipes reuse existing Syntyr classes and an independently removable, CSS-only request-state adapter.
 
 For a **Go standard-library runnable starter** with no third-party Go modules,
 see [examples/go-htmx](https://github.com/dporkka/syntyr-css/tree/main/examples/go-htmx). The default server runs
@@ -6256,11 +6256,26 @@ Supply exactly four or eight frames, each with the same number of rows (1–4) a
 
 Use only with `aria-hidden="true"` on the entire noninteractive glyph strip. Actual loading state, status text, progress and completion must be supplied by the application separately. Do not replay automatically, flash high-contrast colors, or use these sequences as the only status indicator. The optional ASCII bundle contains all styles; core remains unchanged.
 
-The [glyph animation editor](../examples/animation-editor.html#glyph-editor) searches all 54 presets by family, edits literal single-line or multiline frame text and duration, inspects individual frames, and exports standalone HTML/CSS, Syntyr markup, JSX or versioned composition JSON. Twelve status recipes pair a decorative glyph with real, visible status text; the application owns when to announce, update or remove the status. The editor requires JavaScript but exports do not. The CSS export is the existing optional ASCII stylesheet; no new consumer module is required.
+The [glyph animation editor](../examples/animation-editor.html#glyph-editor) searches all 54 presets by family, edits literal single-line or multiline frame text and duration, inspects individual frames, and exports standalone HTML/CSS, Syntyr markup, JSX, typed TSX, animated SVG, static SVG sprite sheets or versioned composition JSON. Twelve status recipes pair a decorative glyph with real, visible status text; the application owns when to announce, update or remove the status. The editor requires JavaScript but exports do not. The CSS export is the existing optional ASCII stylesheet; no new consumer module is required.
 
 ### Procedural glyph fields
 
-The editor generates waves, ripples, scanners, network traces, equalizers and starfields in Braille, ASCII or Unicode. Choose 4–12 columns, 2–4 rows, four or eight frames and a 32-bit integer seed. Braille generation samples an actual 2×4 dot lattice per cell. Separate multiline frames with a blank line in the editor; one-line presets remain compatible. Generated frames are decorative illustrations, not measured signals. All patterns export literal text, and no generator ships in consumer CSS.
+The editor generates waves, ripples, scanners, network traces, equalizers, starfields, plasma, matrix rain, particles, circuits, terrain and orbital fields in Braille, ASCII or Unicode. Choose 4–12 columns, 2–4 rows, four or eight frames and a 32-bit integer seed. Braille generation samples an actual 2×4 dot lattice per cell. Separate multiline frames with a blank line in the editor; one-line presets remain compatible. Generated frames are decorative illustrations, not measured signals. All patterns export literal text, and no generator ships in consumer CSS.
+
+### Visual Braille editing
+
+Select a frame and cell, then toggle its eight dots by pointer or keyboard; erase or fill the cell with dedicated controls. Duplicate, insert blank, delete or reorder draft frames. One to eight draft frames are allowed while editing; only four or eight valid frames can export. Transform rectangular Braille fields with pixel-level mirroring, inversion, shifting or 90-degree rotation (only if the result fits whole Braille cells). Combine matching generated fields by bitwise dot union; this is a flattened composition, not independent runtime layers. Static SVG sprite sheets use local monospace text, so glyph coverage depends on the viewer. The TSX export includes a React CSSProperties type assertion for CSS custom properties.
+
+### Optional glyph animation CLI
+
+From the source checkout or extracted release, run:
+
+```sh
+node scripts/glyph.mjs --family braille --pattern orbit --seed 42 --format json
+node scripts/glyph.mjs --family ascii --pattern rain --count 4 --format embed
+```
+
+Formats: json, html, embed, css, jsx, tsx, svg (one-shot animation), sheet (static SVG) and gif (binary Braille raster). Use `--format gif > animation.gif` for a matching rectangular Braille field. GIF plays once and rests on the first frame but cannot respect reduced motion; prefer CSS or SVG with static alternatives for web use. SVG uses local monospace fonts and includes reduced-motion/contrast/print fallbacks. SVG/GIF are decorative assets; application status semantics belong outside them. Optional flags: columns, rows, count, seed, duration and label. Output goes to stdout; the generator is local and needs no network. MCP candidate animation search exposes the 54 original public glyph presets without embedding frame payloads or accessing private assets.
 
 ## Optional build-time ASCII CLI
 

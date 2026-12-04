@@ -54,3 +54,11 @@ class AssetDiscoveryTests(unittest.TestCase):
         for name in ("catalog-../premium","catalog-nonexistent-title"):
             with self.assertRaises(CatalogError):
                 self.catalog.get_component(name,CANDIDATE)
+
+    def test_glyph_presets_are_candidate_only_and_discoverable(self):
+        result=self.catalog.search_assets('animation','braille orbit',CANDIDATE)
+        self.assertTrue(any(i['href']=='/examples/ascii.html#braille-orbit' for i in result['items']))
+        self.assertEqual(result['license'],'MIT')
+        self.assertTrue(all('frames' not in i for i in result['items']))
+        with self.assertRaises(CatalogError):
+            self.catalog.search_assets('animation','braille orbit',PUBLISHED)
