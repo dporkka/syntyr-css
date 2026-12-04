@@ -79,6 +79,15 @@ def corpus():
         "same-position": '<html><input class="syn-buton" id="x" aria-describedby="y"><input id="x"></html>',
         "ordinary-duplicate": '<html><input id="old" id="new"><label for="new">Name</label></html>',
     }
+    semantic_edges.update({
+        "bare-contract-attribute": '<div data-syn-theme></div>',
+        "bare-duplicate-contract-attribute": '<i data-syn-theme="light" data-syn-theme></i>',
+        "explicit-empty-contract-attribute": '<div data-syn-theme=""></div>',
+        "bare-native-targets": '<html><input list aria-label="Q"><button popovertarget commandfor></button></html>',
+        "empty-native-targets": '<html><input list="" aria-label="Q"><button popovertarget="" commandfor=""></button></html>',
+        "bare-selection": '<table><tr aria-selected><th>A</th></tr></table>',
+        "empty-selection": '<table><tr aria-selected=""><th>A</th></tr></table>',
+    })
     docs.extend({"name": "adversarial/"+k, "html": h, "semantic": True} for k,h in semantic_edges.items())
     for doc in docs:
         doc["expected"] = validate_html(doc["html"], contract, design=doc.get("design",False), semantic=doc.get("semantic",False))
