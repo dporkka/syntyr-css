@@ -6,6 +6,7 @@
   <meta name="description" content="Scriptless action dropdowns, native selects and disclosure examples in Syntyr CSS.">
   <title>Syntyr — Native dropdowns</title>
   <link rel="stylesheet" href="../dist/syntyr.core.css">
+  <link rel="stylesheet" href="../dist/syntyr.native-recipes.css">
 </head>
 <body class="syn-root syn-page" data-syn-theme="studio">
   <div class="syn-shell">
@@ -52,6 +53,40 @@
             <button type="submit" class="syn-button syn-button--primary">Submit demo form</button>
             <p class="syn-help">Demo only: no settings are saved.</p>
           </form>
+        </section>
+        <section class="syn-panel" aria-labelledby="workspace-heading">
+          <h2 class="syn-heading" id="workspace-heading">Workspace and compact actions</h2>
+          <button class="syn-button" type="button" popovertarget="nav-wide">Workspace</button>
+          <div id="nav-wide" class="syn-popover syn-dropdown syn-dropdown--wide" popover role="group" aria-label="Workspace">
+            <a class="syn-dropdown__item" href="console.html"><span class="syn-dropdown__icon" aria-hidden="true">W</span>
+              <span class="syn-dropdown__content">Workspace<span class="syn-dropdown__description">View workspace settings</span></span>
+              <span class="syn-dropdown__indicator" aria-hidden="true">→</span></a>
+            <button class="syn-dropdown__item" type="button" popovertarget="nav-wide" popovertargetaction="hide">Close</button>
+          </div>
+          <button class="syn-button" type="button" popovertarget="nav-compact">Actions</button>
+          <div id="nav-compact" class="syn-popover syn-dropdown syn-dropdown--compact" popover role="group" aria-label="Compact actions">
+            <button class="syn-dropdown__item" type="button" popovertarget="nav-compact" popovertargetaction="hide">Close</button>
+          </div>
+        </section>
+        <section class="syn-panel" aria-labelledby="mobile-overlays-heading">
+          <h2 class="syn-heading" id="mobile-overlays-heading">Native drawer and bottom sheet</h2>
+          <p>These modal launchers use browser-native commands where supported. The ordinary disclosure below remains available without command support.</p>
+          <button class="syn-button" type="button" commandfor="nav-drawer" command="show-modal">Open navigation drawer</button>
+          <button class="syn-button" type="button" commandfor="nav-sheet" command="show-modal">Open filter sheet</button>
+          <dialog id="nav-drawer" class="syn-dialog syn-drawer" aria-labelledby="nav-drawer-title">
+            <h3 id="nav-drawer-title">Navigation</h3>
+            <nav aria-label="Drawer navigation" class="syn-stack"><a href="#actions">Actions</a><a href="#selection">Selection</a></nav>
+            <form method="dialog"><button class="syn-button" autofocus>Close drawer</button></form>
+          </dialog>
+          <dialog id="nav-sheet" class="syn-dialog syn-bottom-sheet" aria-labelledby="nav-sheet-title">
+            <h3 id="nav-sheet-title">Example filters</h3>
+            <p>Local demo controls only; no settings are saved.</p>
+            <label class="syn-check"><input type="checkbox"> Available</label>
+            <form method="dialog"><button class="syn-button" autofocus>Close sheet</button></form>
+          </dialog>
+          <details class="syn-details"><summary>Browse without a modal</summary>
+            <nav aria-label="Fallback navigation" class="syn-stack"><a href="#actions">Actions</a><a href="#selection">Selection and filters</a></nav>
+          </details>
         </section>
         <section class="syn-panel" aria-labelledby="details-heading">
           <h2 class="syn-heading" id="details-heading">Disclosure, not menu</h2>

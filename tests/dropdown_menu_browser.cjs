@@ -192,6 +192,32 @@ async function run(engine, name, url) {
       assert.equal(await panel.getByText("Console Kit").isVisible(), true);
     } finally { await desktop.close(); }
 
+    const overlays = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 360 } });
+    try {
+      await overlays.goto(url + "/examples/dropdowns.html");
+      for (const id of ["nav-drawer", "nav-sheet"]) {
+        await overlays.locator("#" + id).evaluate(el => el.showModal());
+        const box = await overlays.locator("#" + id).boundingBox();
+        assert.ok(Math.abs(box.x + box.width - 320) <= 2, id + " touches right edge");
+        assert.ok(Math.abs(box.y + box.height - 360) <= 2, id + " touches bottom edge");
+        assert.ok(box.x >= -1 && box.y >= -1 && box.width <= 321 && box.height <= 361, id + " fits viewport");
+        if (id === "nav-drawer") assert.ok(box.height >= 359, "drawer fills viewport height");
+        else assert.ok(box.width >= 319 && box.height < 360, "sheet fills narrow viewport width");
+        await overlays.locator("#" + id + " button").click();
+        assert.equal(await overlays.locator("#" + id).evaluate(el => el.open), false);
+      }
+      await overlays.setViewportSize({ width: 1280, height: 800 });
+      for (const id of ["nav-wide", "nav-compact"]) {
+        await overlays.locator("#" + id).evaluate(el => el.showPopover());
+        const box = await overlays.locator("#" + id).boundingBox();
+        if (id === "nav-wide") assert.ok(box.width >= 400, "wide panel has intentional width");
+        else assert.ok(box.width <= 200, "compact panel has narrower width");
+        await overlays.locator("#" + id).evaluate(el => el.hidePopover());
+      }
+      const slot = await overlays.locator(".syn-dropdown__description").evaluate(el => getComputedStyle(el).display);
+      assert.equal(slot, "block", "description wraps onto its own line");
+    } finally { await overlays.close(); }
+
     assert.deepEqual(errors, []);
     await page.close();
     console.log(name + ": optional menu adapter passed");

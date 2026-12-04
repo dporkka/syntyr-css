@@ -398,6 +398,10 @@
       "classes": [
         "syn-popover",
         "syn-dropdown",
+        "syn-dropdown__icon",
+        "syn-dropdown__content",
+        "syn-dropdown__description",
+        "syn-dropdown__indicator",
         "syn-dropdown__item",
         "syn-dropdown__group-label",
         "syn-dropdown__separator",
@@ -405,6 +409,21 @@
         "syn-select--enhanced"
       ],
       "notes": "Scriptless action panels use Tab/Escape. Optional @syntyr/css/menu.mjs adds ARIA menu keyboard behavior only when explicitly initialized; see docs/dropdowns.md."
+    },
+    {
+      "name": "Native navigation drawer and bottom sheet",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "dialog",
+        "form",
+        "button",
+        "nav"
+      ],
+      "classes": [
+        "syn-drawer",
+        "syn-bottom-sheet"
+      ],
+      "notes": "Compose with core syn-dialog. Native show-modal command support varies; provide a normal navigation disclosure or link as fallback. Host owns opening and application state. Unreleased alpha.5."
     },
     {
       "name": "Scrollable card rail",

@@ -503,6 +503,16 @@
       ]
     },
     {
+      "name": "syn-bottom-sheet",
+      "module": "native-recipes.css",
+      "description": "Optional bottom-aligned native dialog recipe with viewport-bounded scrolling; host owns opening.",
+      "stylesheets": [
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.native-recipes.css"
+      ]
+    },
+    {
       "name": "syn-breadcrumbs",
       "module": "components/patterns.css",
       "description": "Breadcrumb navigation styling; use a real navigation list.",
@@ -1499,6 +1509,16 @@
       ]
     },
     {
+      "name": "syn-drawer",
+      "module": "native-recipes.css",
+      "description": "Optional edge-aligned native dialog recipe with viewport-bounded scrolling; host owns opening.",
+      "stylesheets": [
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.native-recipes.css"
+      ]
+    },
+    {
       "name": "syn-dropdown",
       "module": "components/overlays.css",
       "description": "Dropdown presentation in the components/overlays.css module; use semantic HTML and consult its component example.",
@@ -1515,9 +1535,121 @@
       ]
     },
     {
+      "name": "syn-dropdown--comfortable",
+      "module": "components/overlays.css",
+      "description": "Taller action panel items without changing their native semantics.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown--compact",
+      "module": "components/overlays.css",
+      "description": "Narrow native action panel variant with the same touch-target height.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown--wide",
+      "module": "components/overlays.css",
+      "description": "Wide native action panel variant bounded by viewport size.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown__content",
+      "module": "components/overlays.css",
+      "description": "Flexible wrapping text slot for a dropdown label and description.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown__description",
+      "module": "components/overlays.css",
+      "description": "Secondary description text on its own line in a dropdown item.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
       "name": "syn-dropdown__group-label",
       "module": "components/overlays.css",
       "description": "Group label part of the dropdown component; see components/overlays.css for markup.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown__icon",
+      "module": "components/overlays.css",
+      "description": "Non-shrinking leading icon slot; decorative icons should be hidden from assistive technology.",
+      "stylesheets": [
+        "components/overlays.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-dropdown__indicator",
+      "module": "components/overlays.css",
+      "description": "Non-shrinking trailing indicator slot; host owns any selected state.",
       "stylesheets": [
         "components/overlays.css",
         "presets/cinematic.css",
@@ -8896,6 +9028,10 @@
       "classes": [
         "syn-popover",
         "syn-dropdown",
+        "syn-dropdown__icon",
+        "syn-dropdown__content",
+        "syn-dropdown__description",
+        "syn-dropdown__indicator",
         "syn-dropdown__item",
         "syn-dropdown__group-label",
         "syn-dropdown__separator",
@@ -8903,6 +9039,21 @@
         "syn-select--enhanced"
       ],
       "notes": "Scriptless action panels use Tab/Escape. Optional @syntyr/css/menu.mjs adds ARIA menu keyboard behavior only when explicitly initialized; see docs/dropdowns.md."
+    },
+    {
+      "name": "Native navigation drawer and bottom sheet",
+      "module": "syntyr.native-recipes.css",
+      "elements": [
+        "dialog",
+        "form",
+        "button",
+        "nav"
+      ],
+      "classes": [
+        "syn-drawer",
+        "syn-bottom-sheet"
+      ],
+      "notes": "Compose with core syn-dialog. Native show-modal command support varies; provide a normal navigation disclosure or link as fallback. Host owns opening and application state. Unreleased alpha.5."
     },
     {
       "name": "Scrollable card rail",
