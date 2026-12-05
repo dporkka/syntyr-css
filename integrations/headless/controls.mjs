@@ -620,7 +620,13 @@ export function enhanceCalendar(input) {
   if(!input?.matches('input[type=date]')||!fieldName(input)||!input.name)
     throw new TypeError('Expected a labeled named date input');
   return controller(input,'calendar',({document,on,cleanups})=>{
-    const parse=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')&&Number.isFinite(Date.parse(value+'T00:00:00Z'))?new Date(value+'T00:00:00Z'):null;
+    const dateParser=document.createElement('input');
+    dateParser.type='date';
+    const parse=value=>{
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return null;
+      dateParser.value=value;
+      return dateParser.value===value?dateParser.valueAsDate:null;
+    };
     const iso=date=>date.toISOString().slice(0,10);
     const first=date=>{const copy=new Date(date);copy.setUTCDate(1);return copy;};
     const shift=(date,amount)=>{const copy=first(date);copy.setUTCMonth(copy.getUTCMonth()+amount);return copy;};

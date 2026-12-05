@@ -50,9 +50,22 @@ const server=http.createServer((req,res)=>{
         await new Promise(resolve=>setTimeout(resolve,0));
         result.future=!!form.querySelector('[data-date="2090-06-15"]:not(:disabled)');
         result.stillEmpty=date.value;
+        // Impossible native bounds must not trap the enhanced calendar.
+        date.removeAttribute('min');date.max='0000-12-31';
+        await new Promise(resolve=>setTimeout(resolve,0));
+        result.invalidMax=!!form.querySelector('[data-date="2090-06-15"]:not(:disabled)');
+        result.invalidMaxNav=!form.querySelector('.syn-calendar button[aria-label="Next month"]').disabled;
+        date.removeAttribute('max');date.min='2099-02-30';
+        await new Promise(resolve=>setTimeout(resolve,0));
+        result.invalidMin=!!form.querySelector('[data-date="2090-06-15"]:not(:disabled)');
+        date.min='2092-02-29';date.max='2092-02-29';
+        await new Promise(resolve=>setTimeout(resolve,0));
+        result.leapDay=!!form.querySelector('[data-date="2092-02-29"]:not(:disabled)');
+        result.leapDayCount=form.querySelectorAll('.syn-calendar [data-date]:not(:disabled)').length;
+        result.unchangedNativeValue=date.value;
         calendar.destroy();combo.destroy();asyncCombo.destroy();form.remove();return result;
       });
-      assert.deepEqual(boundsResult,{past:true,empty:'',localDisplay:'Rome',remoteDisplay:'Rome',localResults:['Paris'],remoteResults:['Rome'],newlineDisplay:'New York',newlineValid:true,newlineResults:['New York'],future:true,stillEmpty:''});
+      assert.deepEqual(boundsResult,{past:true,empty:'',localDisplay:'Rome',remoteDisplay:'Rome',localResults:['Paris'],remoteResults:['Rome'],newlineDisplay:'New York',newlineValid:true,newlineResults:['New York'],future:true,stillEmpty:'',invalidMax:true,invalidMaxNav:true,invalidMin:true,leapDay:true,leapDayCount:1,unchangedNativeValue:''});
       // Native file queue, inline edits and bulk selection preserve form ownership.
       await page.evaluate(async()=>{
         const {enhanceFileQueue,enhanceInlineEdit,enhanceBulkSelection}=await import('/integrations/headless/controls.mjs');
