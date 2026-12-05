@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Status: experimental 0.3.0-alpha.5 candidate; no v1 stability promise. This document names the intended public contracts so that changes can be reviewed…">
-  <meta name="syntyr-source-sha256" content="126915fe6ab36d64cda41ca4d8fc769cb7555bd971f4eb2d841694a7adcfa5bd">
+  <meta name="syntyr-source-sha256" content="35077bf675d85e00562ba457cbe2556aba1b09604e00d68f31d45746e989b382">
   <meta name="theme-color" content="#f5f7fb">
   <title>SYNTYR CSS public API and prerelease stability — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/api-stability">
@@ -309,6 +309,16 @@ the supported form-level error presentation.</p>
 planner. It resolves declared CSS dependencies and checks the current
 source version, SHA-256 hashes and file collisions before any opt-in copy.
 It does not fetch remote code, install a runtime or promise v1 API stability.</p>
+<h3 id="alpha5-stationary-native-button-motion-migration">Alpha.5 stationary native button motion migration</h3>
+<p>The unpublished action-motion variants <code>syn-button--lift</code>,
+<code>syn-button--scale</code>, and <code>syn-button--press</code> now animate a direct
+<code>span.syn-action-content</code> label rather than the button itself. Wrap existing
+plain label text in that span to retain motion; without the wrapper the
+native button stays static. Leave decorative <code>syn-action-icon</code> elements
+as direct siblings of the label. The change preserves the native hit area
+and click activation. The optional motion stylesheet is still required;
+no runtime JavaScript or compatibility alias is needed. Horizontal icon
+start/end motion follows RTL direction, not the vertical writing-mode axis.</p>
 <h2 id="compatibility-and-version-policy">Compatibility and version policy</h2>
 <ul>
 <li>Before v1: breaking prerelease changes are possible; document them in the
@@ -365,6 +375,7 @@ without adding JavaScript or changing the base table styles.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#alpha5-semantic-html-authoring-changes">Alpha.5 semantic HTML authoring changes</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#alpha5-data-table-wrapping-migration">Alpha.5 data-table wrapping migration</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#alpha5-component-local-styling-and-registry-installation">Alpha.5 component-local styling and registry installation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#alpha5-stationary-native-button-motion-migration">Alpha.5 stationary native button motion migration</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#compatibility-and-version-policy">Compatibility and version policy</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#pre-10-release-checklist">Pre-1.0 release checklist</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#enterprise-presentation-recipes-unreleased-alpha5">Enterprise presentation recipes (unreleased alpha.5)</a>
@@ -382,6 +393,7 @@ without adding JavaScript or changing the base table styles.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#alpha5-semantic-html-authoring-changes">Alpha.5 semantic HTML authoring changes</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#alpha5-data-table-wrapping-migration">Alpha.5 data-table wrapping migration</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#alpha5-component-local-styling-and-registry-installation">Alpha.5 component-local styling and registry installation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#alpha5-stationary-native-button-motion-migration">Alpha.5 stationary native button motion migration</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#compatibility-and-version-policy">Compatibility and version policy</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#pre-10-release-checklist">Pre-1.0 release checklist</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#enterprise-presentation-recipes-unreleased-alpha5">Enterprise presentation recipes (unreleased alpha.5)</a>

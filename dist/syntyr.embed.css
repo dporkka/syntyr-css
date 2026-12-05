@@ -998,6 +998,14 @@
     &.syn-button--danger { color: var(--syn-button-color, var(--syn-danger)); border-color: var(--syn-button-border-color, var(--syn-danger)); background: var(--syn-button-bg, transparent); }
     &.syn-button--danger:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, color-mix(in srgb, var(--syn-danger), transparent 88%)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-danger))); }
     &.syn-button--small { min-height: 2.25rem; padding: .4rem .65rem; font-size: var(--syn-type-xs); }
+    /* Decorative, caller-supplied icon; works with native buttons and links. */
+    &.syn-action-icon {
+      display: inline-flex; flex: none; align-items: center; justify-content: center;
+      inline-size: var(--syn-action-icon-size, 1em);
+      block-size: var(--syn-action-icon-size, 1em);
+      vertical-align: -.125em; line-height: 1;
+    }
+    &.syn-action-icon > svg { inline-size: 100%; block-size: 100%; }
     /* Icon-only actions need an accessible name on the actual button. */
     &.syn-button--icon {
       min-inline-size: max(2.75rem, var(--syn-control-height));

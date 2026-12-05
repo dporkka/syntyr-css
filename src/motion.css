@@ -1016,16 +1016,65 @@
       &.syn-button--ripple:not(:disabled):not([aria-disabled="true"]):active::after {
         opacity: 1; transform: scale(2);
       }
-      &.syn-button--arrow > [aria-hidden="true"] { transition: transform .18s ease; }
-      &.syn-button--arrow:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"] {
+      &.syn-button--arrow > [aria-hidden="true"]:not([data-syn-icon-motion]) { transition: transform .18s ease; }
+      &.syn-button--arrow:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"]:not([data-syn-icon-motion]) {
         transform: translateX(.2rem);
       }
-      &.syn-button--arrow:dir(rtl):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"] {
+      &.syn-button--arrow:dir(rtl):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"]:not([data-syn-icon-motion]) {
         transform: translateX(-.2rem);
       }
     }
     @media (forced-colors: active) {
       &.syn-button--gradient-border { border-image: none; border-color: ButtonText; }
+    }
+  }
+}
+
+/* Action microinteractions: opt-in, layout-stable, keyboard-equivalent. */
+@layer syn.effects {
+  :where(.syn-root, .syn-root *) {
+    &:is(a).syn-link--underline {
+      text-decoration-line: underline;
+      text-underline-offset: .15em;
+    }
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      &.syn-button:is(.syn-button--lift, .syn-button--scale, .syn-button--press) {
+        & > span.syn-action-content {
+          pointer-events: none;
+          transition: translate var(--syn-action-duration, var(--syn-duration-fast)) var(--syn-ease),
+                      scale var(--syn-action-duration, var(--syn-duration-fast)) var(--syn-ease);
+        }
+      }
+      &:is(a).syn-link--underline {
+        transition: text-underline-offset var(--syn-action-duration, var(--syn-duration-fast)) var(--syn-ease);
+      }
+      &:is(.syn-button, a[href]) > .syn-action-icon[data-syn-icon-motion] {
+        transition: translate var(--syn-action-duration, var(--syn-duration-fast)) var(--syn-ease),
+                    rotate var(--syn-action-duration, var(--syn-duration-fast)) var(--syn-ease);
+      }
+      &.syn-button.syn-button--lift:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > span.syn-action-content { translate: 0 calc(-1 * var(--syn-action-lift, 2px)); }
+      &.syn-button.syn-button--scale:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > span.syn-action-content { scale: var(--syn-action-scale, 1.035); }
+      &:is(a).syn-link--underline:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible { text-underline-offset: .25em; }
+      &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > .syn-action-icon[data-syn-icon-motion="end"] { translate: var(--syn-action-icon-travel, 4px); }
+      &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > .syn-action-icon[data-syn-icon-motion="start"] { translate: calc(-1 * var(--syn-action-icon-travel, 4px)); }
+      &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > .syn-action-icon[data-syn-icon-motion="up"] { translate: 0 calc(-1 * var(--syn-action-icon-travel, 4px)); }
+      &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > .syn-action-icon[data-syn-icon-motion="down"] { translate: 0 var(--syn-action-icon-travel, 4px); }
+      &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > .syn-action-icon[data-syn-icon-motion="rotate"] { rotate: var(--syn-action-icon-rotation, 12deg); }
+      &:is(.syn-button, a[href]):dir(rtl):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > .syn-action-icon[data-syn-icon-motion="end"] { translate: calc(-1 * var(--syn-action-icon-travel, 4px)); }
+      &:is(.syn-button, a[href]):dir(rtl):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > .syn-action-icon[data-syn-icon-motion="start"] { translate: var(--syn-action-icon-travel, 4px); }
+      @media (hover: hover) and (pointer: fine) {
+        &.syn-button.syn-button--lift:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > span.syn-action-content { translate: 0 calc(-1 * var(--syn-action-lift, 2px)); }
+        &.syn-button.syn-button--scale:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > span.syn-action-content { scale: var(--syn-action-scale, 1.035); }
+        &:is(a).syn-link--underline:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover { text-underline-offset: .25em; }
+        &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > .syn-action-icon[data-syn-icon-motion="end"] { translate: var(--syn-action-icon-travel, 4px); }
+        &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > .syn-action-icon[data-syn-icon-motion="start"] { translate: calc(-1 * var(--syn-action-icon-travel, 4px)); }
+        &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > .syn-action-icon[data-syn-icon-motion="up"] { translate: 0 calc(-1 * var(--syn-action-icon-travel, 4px)); }
+        &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > .syn-action-icon[data-syn-icon-motion="down"] { translate: 0 var(--syn-action-icon-travel, 4px); }
+        &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > .syn-action-icon[data-syn-icon-motion="rotate"] { rotate: var(--syn-action-icon-rotation, 12deg); }
+        &:is(.syn-button, a[href]):dir(rtl):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > .syn-action-icon[data-syn-icon-motion="end"] { translate: calc(-1 * var(--syn-action-icon-travel, 4px)); }
+        &:is(.syn-button, a[href]):dir(rtl):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > .syn-action-icon[data-syn-icon-motion="start"] { translate: var(--syn-action-icon-travel, 4px); }
+      }
+      &.syn-button.syn-button--press:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):active > span.syn-action-content { scale: var(--syn-action-press-scale, .97); }
     }
   }
 }

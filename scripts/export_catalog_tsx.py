@@ -19,7 +19,7 @@ ID = re.compile(r"catalog-[a-z0-9-]{1,80}\Z")
 TAGS = frozenset("a abbr address article aside blockquote button caption cite code data datalist dd del details dfn dialog div dl dt em fieldset figcaption figure footer form h2 h3 header hgroup img input ins kbd label legend li mark meter nav ol option output p picture pre progress search section select small source span strong summary table tbody td textarea tfoot th thead time tr ul".split())
 VOID = frozenset(("img", "input", "source"))
 BOOLEAN = frozenset(("autofocus", "checked", "disabled", "open", "required"))
-ATTRS = frozenset("action alt aria-busy aria-current aria-describedby aria-hidden aria-label aria-labelledby autocomplete autofocus checked class command commandfor data-syn-featured datetime dir disabled for height high href id inputmode list loading low max maxlength media method min name open optimum pattern placeholder popover popovertarget popovertargetaction rel required role rows scope src srcset style tabindex title type value width".split())
+ATTRS = frozenset("action alt aria-busy aria-current aria-describedby aria-hidden aria-label aria-labelledby autocomplete autofocus checked class command commandfor data-syn-featured data-syn-icon-motion datetime dir disabled for height high href id inputmode list loading low max maxlength media method min name open optimum pattern placeholder popover popovertarget popovertargetaction rel required role rows scope src srcset style tabindex title type value width".split())
 ALIASES = {"class":"className", "for":"htmlFor", "autofocus":"autoFocus", "datetime":"dateTime",
            "inputmode":"inputMode", "tabindex":"tabIndex", "srcset":"srcSet", "commandfor":"commandFor",
            "popovertarget":"popoverTarget", "popovertargetaction":"popoverTargetAction",
@@ -59,6 +59,8 @@ def attribute(tag, name, value):
             raise ExportError("Invalid native boolean attribute")
         return ("defaultChecked" if name == "checked" and tag == "input" else key) + "={true}"
     value = "" if value is None else value
+    if name == "data-syn-icon-motion" and (tag != "span" or value not in ("start", "end", "up", "down", "rotate")):
+        raise ExportError("Unsupported action icon motion")
     if name in ("href","src","srcset","action"):
         if re.search(r"[\x00-\x20\\]", value) or value.startswith("//"):
             raise ExportError("Unsupported catalog URL")

@@ -251,6 +251,32 @@
   },
   "classes": [
     {
+      "name": "syn-action-content",
+      "module": "motion.css",
+      "description": "Direct plain-label span animated inside a stationary native button; requires motion CSS.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-action-icon",
+      "module": "components/buttons.css",
+      "description": "Optional caller-supplied decorative button or link icon; use an accessible text label.",
+      "stylesheets": [
+        "components/buttons.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
       "name": "syn-actions",
       "module": "components/buttons.css",
       "description": "Flexibly spaced action buttons or links; actions still need native behavior.",
@@ -833,6 +859,16 @@
       ]
     },
     {
+      "name": "syn-button--lift",
+      "module": "motion.css",
+      "description": "Opt-in wrapped label lift on hover or keyboard focus; stationary native button; requires motion CSS.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
       "name": "syn-button--outline",
       "module": "components/buttons.css",
       "description": "Outlined button variant for secondary actions.",
@@ -846,6 +882,16 @@
         "syntyr.css",
         "syntyr.embed.css",
         "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-button--press",
+      "module": "motion.css",
+      "description": "Opt-in wrapped label compression while pressed; requires motion CSS.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
       ]
     },
     {
@@ -868,6 +914,16 @@
       "name": "syn-button--ripple",
       "module": "motion.css",
       "description": "Ripple appearance variant of the button component; see motion.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
+      "name": "syn-button--scale",
+      "module": "motion.css",
+      "description": "Opt-in wrapped label scale on hover or keyboard focus; requires motion CSS.",
       "stylesheets": [
         "presets/cinematic.css",
         "syntyr.all.css",
@@ -3288,6 +3344,16 @@
         "syntyr.css",
         "syntyr.embed.css",
         "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-link--underline",
+      "module": "motion.css",
+      "description": "Opt-in link underline offset transition; requires motion CSS.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
       ]
     },
     {
@@ -8929,6 +8995,13 @@
       "unknown",
       "unsaved",
       "uploading"
+    ],
+    "data-syn-icon-motion": [
+      "start",
+      "end",
+      "up",
+      "down",
+      "rotate"
     ]
   },
   "components": [

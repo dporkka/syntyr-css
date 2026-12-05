@@ -3480,6 +3480,18 @@ planner. It resolves declared CSS dependencies and checks the current
 source version, SHA-256 hashes and file collisions before any opt-in copy.
 It does not fetch remote code, install a runtime or promise v1 API stability.
 
+### Alpha.5 stationary native button motion migration
+
+The unpublished action-motion variants `syn-button--lift`,
+`syn-button--scale`, and `syn-button--press` now animate a direct
+`span.syn-action-content` label rather than the button itself. Wrap existing
+plain label text in that span to retain motion; without the wrapper the
+native button stays static. Leave decorative `syn-action-icon` elements
+as direct siblings of the label. The change preserves the native hit area
+and click activation. The optional motion stylesheet is still required;
+no runtime JavaScript or compatibility alias is needed. Horizontal icon
+start/end motion follows RTL direction, not the vertical writing-mode axis.
+
 ## Compatibility and version policy
 
 - Before v1: breaking prerelease changes are possible; document them in the
