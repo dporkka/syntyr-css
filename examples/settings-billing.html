@@ -136,6 +136,28 @@
             <label for="review-usage" class="syn-label">Review capacity — 62 of 100 units</label>
             <progress class="syn-meter" id="review-usage" value="62" max="100">62%</progress>
             <p class="syn-muted">Illustrative usage only. An application must supply actual metering data.</p>
+            <p class="syn-caption">Sample period: <time datetime="2026-12-02">December 2</time> – <time datetime="2027-01-01">January 1, 2027</time> (UTC)</p>
+            <dl class="settings-usage-metrics">
+              <div><dt>Budget</dt><dd>$100.00</dd></div>
+              <div><dt>Consumed</dt><dd>$32.00</dd></div>
+              <div><dt>Remaining</dt><dd>$68.00</dd></div>
+              <div><dt>Projected period total</dt><dd>$80.00</dd><dd class="syn-caption">Estimate, not an invoice; assumes constant consumption.</dd></div>
+            </dl>
+            <label for="spend-usage" class="syn-label">Spend — $32 of $100 budget</label>
+            <progress class="syn-meter" id="spend-usage" value="32" max="100">32%</progress>
+            <h3>Resource breakdown</h3>
+            <div class="settings-usage-resources">
+              <details><summary><span>AI processing</span><strong>$18.00</strong></summary>
+                <dl class="syn-record-fields"><div><dt>Model inference</dt><dd>$18.00</dd></div><div><dt>Unpriced observations</dt><dd>No measured price; excluded from spend</dd></div></dl>
+              </details>
+              <details><summary><span>Website scans</span><strong>$10.00</strong></summary>
+                <dl class="syn-record-fields"><div><dt>Scheduled audits</dt><dd>$8.00</dd></div><div><dt>On-demand audits</dt><dd>$2.00</dd></div></dl>
+              </details>
+              <details><summary><span>Storage and data</span><strong>$4.00</strong></summary>
+                <dl class="syn-record-fields"><div><dt>Storage</dt><dd>$3.00</dd></div><div><dt>Data transfer</dt><dd>$1.00</dd></div></dl>
+              </details>
+            </div>
+            <p class="syn-caption">Credits, quotas and currency are separate units. Display authoritative server totals, period boundaries and adjustments; never infer charges from this example.</p>
           </section>
           <section id="invoices" class="syn-app-card settings-detail" aria-labelledby="invoices-title">
             <div class="syn-app-card-header"><h2 id="invoices-title">Payments &amp; invoices</h2><span class="syn-caption">Fictional billing record</span></div>
