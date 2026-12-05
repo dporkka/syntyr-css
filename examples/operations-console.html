@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../dist/syntyr.core.css">
   <link rel="stylesheet" href="../dist/syntyr.recipes.css">
   <link rel="stylesheet" href="../dist/syntyr.geometry.css">
+  <link rel="stylesheet" href="../dist/syntyr.viz.css">
   <link rel="stylesheet" href="operations-console.css">
 </head>
 <body class="syn-root syn-page" data-syn-theme="grid" data-syn-density="compact" data-syn-intensity="quiet">
@@ -45,6 +46,7 @@
       <nav class="syn-app-nav" aria-label="Operations sections">
         <a href="#main" aria-current="page">Overview</a>
         <a href="#deployments">Deployments</a>
+        <a href="#action-center">Action center</a>
         <a href="#capacity">Capacity</a>
         <a href="#activity">Activity</a>
         <a href="#diagnostics">Diagnostics</a>
@@ -98,12 +100,20 @@
           <span class="syn-stat-label">REQUESTS PER HOUR</span>
           <p class="syn-stat-value">8,241</p>
           <span class="syn-status syn-status--success">Nominal traffic</span>
+          <p class="syn-caption">Up 8% from the previous hour (sample comparison)</p>
+          <svg class="syn-viz-sparkline" viewBox="0 0 160 38" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="syn-viz-sparkline-path" d="M2 32 L24 27 L46 30 L68 18 L90 22 L112 12 L134 16 L158 5"/>
+          </svg>
           <p class="syn-caption">ILLUSTRATIVE DATA / LAST HOUR</p>
         </article>
         <article class="ops-metric">
           <span class="syn-stat-label">SERVICE AVAILABILITY</span>
           <p class="syn-stat-value">99.97%</p>
           <span class="syn-status syn-status--success">Above target</span>
+          <p class="syn-caption">Stable within the sample target over 30 days</p>
+          <svg class="syn-viz-sparkline" viewBox="0 0 160 38" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="syn-viz-sparkline-path" d="M2 12 L24 12 L46 17 L68 12 L90 12 L112 15 L134 12 L158 12"/>
+          </svg>
           <p class="syn-caption">ILLUSTRATIVE DATA / 30 DAYS</p>
         </article>
         <article class="ops-metric">
@@ -118,6 +128,32 @@
           <span class="syn-status syn-status--warning">Review required</span>
           <p class="syn-caption">ILLUSTRATIVE DATA / OPEN</p>
         </article>
+      </section>
+
+      <section id="action-center" class="syn-app-card ops-panel" aria-labelledby="action-center-title">
+        <div class="ops-section-title">
+          <h2 id="action-center-title" class="syn-heading">Action center</h2>
+          <span class="syn-caption">ILLUSTRATIVE / 2 OPEN ITEMS</span>
+        </div>
+        <p class="syn-muted">Review the evidence behind each sample recommendation. No live recommendations or mutations are performed.</p>
+        <ul class="syn-activity-list">
+          <li>
+            <div>
+              <strong>Review degraded Metrics Store</strong>
+              <p class="syn-caption">Sample latency: 79 ms; reported state: degraded.</p>
+              <span class="syn-status syn-status--warning">Needs review</span>
+            </div>
+            <a class="syn-button syn-button--outline" href="#metrics-store">View service evidence</a>
+          </li>
+          <li>
+            <div>
+              <strong>Review South America capacity</strong>
+              <p class="syn-caption">Sample utilization: 84%; above the example review threshold of 80%.</p>
+              <span class="syn-status syn-status--warning">Needs review</span>
+            </div>
+            <a class="syn-button syn-button--outline" href="#region-south">View capacity evidence</a>
+          </li>
+        </ul>
       </section>
 
       <div class="ops-split">
@@ -137,7 +173,7 @@
               <tbody>
                 <tr><th scope="row">Gateway API <button class="ops-resource-trigger" type="button" popovertarget="ops-resource-peek" aria-label="Show Gateway API resource details">Details</button></th><td>us-east</td><td class="syn-cell--numeric">18 ms</td><td><span class="syn-status syn-status--success">Healthy</span></td></tr>
                 <tr><th scope="row">Worker Queue</th><td>eu-west</td><td class="syn-cell--numeric">42 ms</td><td><span class="syn-status syn-status--success">Healthy</span></td></tr>
-                <tr><th scope="row">Metrics Store</th><td>sa-east</td><td class="syn-cell--numeric">79 ms</td><td><span class="syn-status syn-status--warning">Degraded</span></td></tr>
+                <tr id="metrics-store" tabindex="-1"><th scope="row">Metrics Store</th><td>sa-east</td><td class="syn-cell--numeric">79 ms</td><td><span class="syn-status syn-status--warning">Degraded</span></td></tr>
                 <tr><th scope="row">Edge Cache</th><td>ap-south</td><td class="syn-cell--numeric">26 ms</td><td><span class="syn-status syn-status--success">Healthy</span></td></tr>
               </tbody>
             </table>
@@ -227,11 +263,17 @@
         </details>
         <details class="syn-details">
           <summary>Does this require a frontend framework?</summary>
-          <p>No. The layout uses three standalone SYNTYR CSS modules and a local example stylesheet. Progressive enhancement with HTMX or Datastar is optional and belongs to the consuming application.</p>
+          <p>No. The layout uses four standalone SYNTYR CSS modules and a local example stylesheet. Progressive enhancement with HTMX or Datastar is optional and belongs to the consuming application.</p>
         </details>
         <details class="syn-details">
           <summary>How do quick navigation and resource details work?</summary>
           <p>The buttons use the native HTML Popover API; Escape and explicit close buttons dismiss the panels without JavaScript. The persistent sidebar remains an ordinary-link fallback. Search, global shortcuts such as Ctrl+K, data freshness, permissions and mutations require application behavior and are intentionally absent.</p>
+        </details>
+        <details class="syn-details">
+          <summary>How do I connect filters and action recommendations?</summary>
+          <p>Compose the existing syn-filter-bar, syn-filter-field, syn-collection-toolbar and native labeled controls in a GET form. Encode search, time range and status in GET query parameters, validate supported values on the server, and return the selected values and matching records. URL filter state is not an authorization boundary. Apply server-side authorization before returning records or computing recommendations. In React, keep equivalent URL state and native control semantics.</p>
+          <p>Use syn-kpi-grid with syn-stat-value and the optional syn-viz-sparkline; provide a readable trend summary rather than relying on line shape or color. Use syn-activity-list with explicit status, observed evidence and a real link to the affected record. Review links are read-only; mutations require separate authorization, validation and confirmation where appropriate.</p>
+          <p>For a runtime console, link recommendations to deployments, actors and traces. For an advertising operations console, link to inventory, invoices or campaigns. For a website audit console, link to findings, measurements and previous audit runs. Preserve existing application routes and permissions; do not introduce a second source of telemetry or business state.</p>
         </details>
         <details class="syn-details">
           <summary>Can I reuse this design commercially?</summary>
