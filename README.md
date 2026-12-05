@@ -65,7 +65,7 @@ stylesheets.
 - **0 JavaScript / 0 runtime dependencies / 0 network assets.** Works with server-rendered HTML, React, HTMX, Go templates, Astro, and other HTML renderers.
 - **Compositional layouts:** native container-query responsive telemetry, empty states and pricing layouts. State styles use ARIA when semantic and data attributes otherwise.
 - **Modern, plain CSS.** Native HTML primitives, cascade layers, color-mix, responsive Grid, accessible contrast targets and scoped theme tokens.
-- **Neutral Studio palette by default:** opt into Grid, Noir, Industrial, Terminal, Corporate, or Minimal with `data-syn-theme`. Seven palettes are in the unreleased alpha.5 candidate; published alpha.4 provides Grid, Noir, and Studio.
+- **Neutral Studio palette by default:** opt into Grid, Noir, Industrial, Terminal, Corporate, Minimal, Paper, Graphite, or Sage with `data-syn-theme`. Ten palettes are in the unreleased alpha.5 candidate; published alpha.4 provides Grid, Noir, and Studio.
 - **Quiet component surfaces by default:** use `.syn-surface--accent` from optional recipes and `.syn-badge--accent` for deliberate visual emphasis.
 - **Independent visual intensity:** optional `data-syn-intensity="quiet|standard|cinematic"` controls decorative effects without changing the theme, component semantics or runtime JavaScript contract.
 - **Two modes:** explicit component classes, and a Pico-like *optional* `.syn-semantic` mode.
@@ -86,7 +86,7 @@ The same CSS foundations support professional, restrained interfaces and optiona
 | [![Light Studio dashboard with KPI cards](assets/readme/flagship-studio.png)](https://syntyr-css.pages.dev/examples/flagship-studio.html) | [![Dark Noir editorial landing page with amber typography](assets/readme/flagship-noir.png)](https://syntyr-css.pages.dev/examples/flagship-noir.html) |
 | [Live demo](https://syntyr-css.pages.dev/examples/flagship-studio.html) · [Source](examples/flagship-studio.html) | [Live demo](https://syntyr-css.pages.dev/examples/flagship-noir.html) · [Source](examples/flagship-noir.html) |
 
-[Compare all seven candidate themes](https://syntyr-css.pages.dev/examples/themes.html) · [Browse component catalog](https://syntyr-css.pages.dev/docs/catalog.html) · [Explore the Grid flagship](https://syntyr-css.pages.dev/examples/flagship-grid.html) · [Visual composition guide](docs/visual-composition.md)
+[Compare all ten candidate themes](https://syntyr-css.pages.dev/examples/themes.html) · [Browse component catalog](https://syntyr-css.pages.dev/docs/catalog.html) · [Explore the Grid flagship](https://syntyr-css.pages.dev/examples/flagship-grid.html) · [Visual composition guide](docs/visual-composition.md)
 
 ## Find your next step
 
@@ -140,7 +140,7 @@ Browse the curated entry points above, or expand the full reference index below.
 - [Task-based How-To tutorials](docs/how-to.html): search 10 native HTML workflows and edit 20 existing MIT blocks in the sandboxed CodeMirror playground (unreleased alpha.5 source candidate)
 - [Searchable, copyable component catalog](docs/catalog.html) with theme and width previews; [generated, portable gallery manifest](metadata/component-gallery.v1.json) for visual builders
 - [Media & Entertainment collection](docs/media-entertainment.md) and [original CSS-only example](examples/media-entertainment.html)
-- [Shared design principles, component-state matrix and native composition patterns](docs/design-principles.md) ([dependency-free 84-pair contrast audit](scripts/design_conformance.py)).
+- [Shared design principles, component-state matrix and native composition patterns](docs/design-principles.md) ([dependency-free 120-pair contrast audit](scripts/design_conformance.py)).
 - [Canonical DESIGN.md contract](DESIGN.md): Google-compatible Studio tokens generated from CSS, component states, accessibility rules, and AI implementation guidance ([sync/check tool](scripts/sync_design_md.py)).
 - [AI / coding agent quickstart](docs/ai-quickstart.md) and [agent integration guide](docs/agent-integration.md) (includes optional offline `init`/`check` CLI for portable consumer Skills and version-pinned HTML validation)
 - [LLM documentation index](llms.txt), [full public reference](llms-full.txt), and [validated curated component manifest](metadata/components.json)
@@ -204,7 +204,7 @@ Browse the curated entry points above, or expand the full reference index below.
 - [Preliminary SYNTYR brand-risk review (NOT clearance)](business/syntyr-trademark-screen.md)
 - [Design-partner interview pilot (not yet recruited)](business/design-partner-pilot.md)
 - [Free original Noir resource archive demo](examples/resources.html)
-- [Seven-theme comparison gallery (unreleased)](examples/themes.html)
+- [Ten-theme comparison gallery (unreleased)](examples/themes.html)
 - [Design-system states and typography example](examples/design-states.html): semantic tokens, accessible control states, nested themes and compact density
 - [Minimalist patterns demo (system palette, fluid type, intrinsic layouts and classless form)](examples/minimalist-patterns.html)
 - [Single-file, Pico-style semantic starter (unreleased alpha.5)](examples/semantic-starter.html)
@@ -233,7 +233,7 @@ Browse the curated entry points above, or expand the full reference index below.
 
 </details>
 
-The linked alpha.4 release is already published; it does not include the four additional palettes or the optional utilities module. These are in the unreleased alpha.5 source candidate.
+The linked alpha.4 release is already published; it does not include the seven additional palettes or the optional utilities module. These are in the unreleased alpha.5 source candidate.
 
 Use the release ZIP, copy `dist/syntyr.core.css` into your static assets, and load it with a normal stylesheet link. The **unreleased alpha.5** ZIP candidate also includes `examples/saas.html`, a self-contained offline SaaS demo with relative CSS references (not included in the published alpha.4 archive). The candidate ZIP's interactive `examples/resizable-workspace.html`
 requires a local HTTP server for its optional module: after extracting
@@ -300,7 +300,7 @@ For a smaller two-file installation, add `syntyr.semantic.css` **after** core:
 </div>
 ```
 
-`syn-semantic` styles unclassed semantic elements inside that subtree. Add `data-syn-semantic` to an element that will receive transient framework classes (for example, HTMX's `htmx-request`) so its appearance survives updates. Elements outside the subtree are unaffected. Core component classes do not rely on semantic mode. Switch `data-syn-theme` among all seven palettes in the unreleased alpha.5 candidate, including nested themed areas.
+`syn-semantic` styles unclassed semantic elements inside that subtree. Add `data-syn-semantic` to an element that will receive transient framework classes (for example, HTMX's `htmx-request`) so its appearance survives updates. Elements outside the subtree are unaffected. Core component classes do not rely on semantic mode. Switch `data-syn-theme` among all ten palettes in the unreleased alpha.5 candidate, including nested themed areas.
 
 ## Standalone, low-maintenance CSS presets (alpha.5 source candidate)
 

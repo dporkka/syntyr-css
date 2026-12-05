@@ -650,10 +650,13 @@
   "themes": [
     "auto",
     "corporate",
+    "graphite",
     "grid",
     "industrial",
     "minimal",
     "noir",
+    "paper",
+    "sage",
     "studio",
     "terminal"
   ],

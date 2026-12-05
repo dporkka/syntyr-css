@@ -1706,6 +1706,9 @@
           "name": "corporate"
         },
         {
+          "name": "graphite"
+        },
+        {
           "name": "grid"
         },
         {
@@ -1716,6 +1719,12 @@
         },
         {
           "name": "noir"
+        },
+        {
+          "name": "paper"
+        },
+        {
+          "name": "sage"
         },
         {
           "name": "studio"

@@ -364,7 +364,7 @@ def build() -> str:
             <option value="studio">Studio</option><option value="grid">Grid</option>
             <option value="noir">Noir</option><option value="industrial">Industrial</option>
             <option value="terminal">Terminal</option><option value="corporate">Corporate</option>
-            <option value="minimal">Minimal</option>
+            <option value="minimal">Minimal</option><option value="paper">Paper</option><option value="graphite">Graphite</option><option value="sage">Sage</option>
           </select></div>
       </div>
       <div class="blocks-preview-actions">

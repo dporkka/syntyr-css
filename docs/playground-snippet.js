@@ -24,7 +24,7 @@
   ]);
   const THEMES = new Set([
     "studio", "grid", "noir", "industrial", "terminal",
-    "corporate", "minimal", "auto"
+    "corporate", "minimal", "paper", "graphite", "sage", "auto"
   ]);
 
   function requiredStylesheets(moduleDescription = "syntyr.core.css") {
