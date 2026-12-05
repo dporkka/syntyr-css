@@ -138,3 +138,9 @@ The Keystatic editor is explicitly opted into **local development only**.
 Content changes can be reviewed through Git pull requests and deployed via a
 hosting provider's Git integration. No public editor server, GitHub Actions
 workflow, or new CSS-core dependency is required.
+
+## Astro Starlight documentation
+
+Use the [pinned native Starlight fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/astro-starlight)
+for documentation navigation, Pagefind search and a Studio/Noir palette bridge.
+Syntyr adds no browser script; Starlight retains its own interactive runtime.
