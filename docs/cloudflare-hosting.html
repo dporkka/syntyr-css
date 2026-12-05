@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SYNTYR is a static website and CSS library. It does not need a server, database, JavaScript runtime, Node install, NPM install, or a CDN SDK.">
-  <meta name="syntyr-source-sha256" content="4b56884aec4936aa13f0bb0eca091d58aaf403a405fbfe80f79576093b8a1613">
+  <meta name="syntyr-source-sha256" content="15738299849eb886c5729a42055c091fa1e24ce8d1a19ef5517101e0abb9890b">
   <meta name="theme-color" content="#f5f7fb">
   <title>Hosting SYNTYR on Cloudflare — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/cloudflare-hosting">
@@ -58,10 +58,10 @@ Worker runtime; use Pages when its Git integration is already in place.</p>
 <p>For a Git-connected static deployment, use:</p>
 <ul>
 <li>Repository: <code>dporkka/syntyr-css</code>, production branch <code>main</code></li>
-<li>Build command: <code>python3 -m pip install --disable-pip-version-check --no-input -r requirements-docs.txt &amp;&amp; python3 scripts/build.py --check &amp;&amp; python3 -m unittest discover -s tests -q &amp;&amp; python3 scripts/build_cloudflare_site.py</code></li>
+<li>Build command: <code>python3 scripts/build.py --check &amp;&amp; python3 -m unittest discover -s tests -q &amp;&amp; python3 scripts/build_cloudflare_site.py</code></li>
 <li>Output directory: <code>.cloudflare-public</code></li>
 <li>Project root: repository root</li>
-<li>No server-side functions; the pinned documentation-build dependency is installed by the build command</li>
+<li>No server-side functions or mandatory package installation. The optional pinned documentation regeneration dependency is maintainer-only; Pages publishes the checked-in HTML. The existing dashboard may still include a legacy pip install; removing it is a separate configuration change.</li>
 <li>Python 3.14.10 via the repository-root <code>.python-version</code> (supported on Pages build image v3).</li>
 </ul>
 <p>Cloudflare Pages project: <code>syntyr-css</code>, configured for <code>main</code> and the

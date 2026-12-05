@@ -33,10 +33,10 @@ Worker runtime; use Pages when its Git integration is already in place.
 For a Git-connected static deployment, use:
 
 - Repository: `dporkka/syntyr-css`, production branch `main`
-- Build command: `python3 -m pip install --disable-pip-version-check --no-input -r requirements-docs.txt && python3 scripts/build.py --check && python3 -m unittest discover -s tests -q && python3 scripts/build_cloudflare_site.py`
+- Build command: `python3 scripts/build.py --check && python3 -m unittest discover -s tests -q && python3 scripts/build_cloudflare_site.py`
 - Output directory: `.cloudflare-public`
 - Project root: repository root
-- No server-side functions; the pinned documentation-build dependency is installed by the build command
+- No server-side functions or mandatory package installation. The optional pinned documentation regeneration dependency is maintainer-only; Pages publishes the checked-in HTML. The existing dashboard may still include a legacy pip install; removing it is a separate configuration change.
 - Python 3.14.10 via the repository-root `.python-version` (supported on Pages build image v3).
 
 Cloudflare Pages project: `syntyr-css`, configured for `main` and the
