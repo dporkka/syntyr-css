@@ -48,7 +48,7 @@ The example remains noindexed until its fictional content is replaced.
 | **Eleventy (11ty)** | Copy `dist/syntyr.core.css` through `addPassthroughCopy` | Use `pathPrefix` and Eleventy's `url` filter | [Runnable Eleventy fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/eleventy/) |
 | **Hugo** | Serve prebuilt CSS from `static/` or a Hugo filesystem mount | Use `relURL` for assets, not a bare `/css/` URL on project subpaths | [Runnable CMS-driven Hugo starter](https://github.com/dporkka/syntyr-css/tree/main/examples/hugo-cms/); [isolated docs proof](https://github.com/dporkka/syntyr-css/tree/main/experiments/hugo/) |
 | **Jekyll** | Copy prebuilt CSS into `assets/css/`; do not process it as Sass | Use Liquid `relative_url` and configure `baseurl` for GitHub project pages | Snippet below |
-| **Zola** | Copy prebuilt CSS into `static/assets/` | Use `get_url` and a correctly configured `base_url` | Snippet below |
+| **Zola** | Export a standalone source starter with local semantic CSS | Use `get_url` and a correctly configured `base_url` | [Zola source starter](https://github.com/dporkka/syntyr-css/tree/main/examples/zola/) |
 | **Next.js static export** | Import package CSS once in `app/layout.tsx` or host CSS in `public/` | Configure `output: 'export'` and `basePath` for project subpaths | Notes below |
 | **Gatsby, Docusaurus, VitePress** | Import a single local/package stylesheet in the site's global stylesheet entrypoint | Respect each generator's deployment base and output asset resolution | Same HTML and CSS contract |
 
@@ -77,6 +77,15 @@ To publish under a subdirectory, set `base: '/my-project/'` in
 account for `import.meta.env.BASE_URL`. See
 [Astro's CSS guidance](https://docs.astro.build/en/guides/styling/)
 and [base-path configuration](https://docs.astro.build/en/reference/configuration-reference/).
+
+For Markdown pages, use the example's reusable
+`src/layouts/Article.astro` layout. It imports
+`@syntyr/css/semantic-bundle.css` globally instead of core, and wraps the
+Markdown slot in `syn-semantic syn-prose` inside a themed `syn-root`.
+The `/guide/` route illustrates headings, lists, quotations, tables and code
+without hydration. The dashboard example still uses core CSS alone. The
+opt-in prose scope also insets classed syntax-highlighted code blocks without
+overriding the highlighter's colors, preserving local horizontal scrolling.
 
 ## Eleventy
 
@@ -128,6 +137,11 @@ and local links:
 python3 scripts/verify_hugo_preview.py --hugo /path/to/hugo
 ```
 
+The CMS starter's single-page template composes
+`syn-semantic syn-prose` for readable article measure and vertical rhythm.
+Use the existing Hugo personal, business or documentation presets for complete
+Markdown content sites, rather than duplicating a theme for each use case.
+
 ## Jekyll / GitHub Pages
 
 Jekyll needs only a copied prebuilt asset and native Liquid URL filtering.
@@ -153,7 +167,30 @@ explains `relative_url`.
 
 ## Zola
 
-In the consumer site's root:
+Export a complete Zola content-site starter from the repository:
+
+```sh
+python3 scripts/export_zola_starter.py --output /tmp/syntyr-zola
+cd /tmp/syntyr-zola
+sha256sum -c SHA256SUMS
+zola build
+```
+
+The export includes native Tera layouts, Markdown content, a 404 page,
+the exact local semantic bundle and license. It refuses to overwrite an
+existing directory. The default reserved example URL tests a deployment
+subpath. Change it before publishing. From the Syntyr checkout, verify:
+
+```sh
+python3 scripts/verify_static_generators.py /tmp/syntyr-zola/public --base-path /syntyr-zola/ --site-origin https://example.com
+```
+
+The explicit origin permits Zola's same-origin absolute stylesheet URLs
+without allowing external CDN stylesheets. No Node or Sass is needed. Select a Syntyr theme with Zola's
+`extra.syntyr_theme` configuration. Replace the fictional content before
+disabling the default `demo_noindex` flag.
+
+For manual integration, in the consumer site's root:
 
 ```sh
 mkdir -p static/assets
@@ -211,7 +248,20 @@ with Syntyr; it is not a general-purpose validator for unrelated application
 routes. It checks output correctness but not browser accessibility, responsive
 layout, static exporter security settings, or hosting/CDN rewrite behavior.
 For a visual smoke test, serve the generated output at its configured base
-path and inspect styles/network requests in an actual browser.
+path and inspect styles/network requests in an actual browser. The optional
+cross-generator Playwright test checks real article output at 320, 768 and
+1280 CSS pixels, with browser JavaScript disabled:
+
+```sh
+# Build Astro, Zola and Hugo with --preset documentation and their fixture defaults.
+# Set SYNTYR_PLAYWRIGHT_MODULE to an existing Playwright installation.
+node tests/static_editorial_browser.cjs examples/astro/dist /tmp/syntyr-hugo-site /tmp/syntyr-zola/public
+```
+
+The browser test resolves the fixture deployment URLs to local build files
+without contacting external origins. It checks CSS tokens, one H1, a main
+landmark, native keyboard skip links, page reflow, and locally scrolling
+syntax-highlighted code. It does not establish full accessibility compliance.
 
 **Common pitfalls:** using a root-absolute CSS URL on a subpath deployment;
 importing core plus the semantic bundle (duplicate styles); applying

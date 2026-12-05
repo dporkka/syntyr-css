@@ -61,6 +61,19 @@ only the pinned Hugo executable is needed to rebuild. See the
 [source starter README](../examples/hugo-cms/README.md) for commands,
 release boundaries and archival guidance.
 
+## Zola
+
+[Source](../examples/zola/) — standalone Tera and Markdown content starter
+with local semantic styling, native navigation and a deterministic source
+manifest. No npm or browser runtime is needed.
+
+```sh
+python3 scripts/export_zola_starter.py --output /tmp/syntyr-zola
+cd /tmp/syntyr-zola
+sha256sum -c SHA256SUMS
+zola build
+```
+
 For Hugo, Jekyll, Zola, and static Next.js export, see the
 [static-site generator compatibility guide](static-site-generators.md).
 
