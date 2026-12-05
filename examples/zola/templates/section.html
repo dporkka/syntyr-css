@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block content %}
+  <section class="syn-stack">
+    <h1 class="syn-heading">{{ section.title }}</h1>
+    <div class="syn-semantic syn-prose">{{ section.content | safe }}</div>
+    <ul class="syn-list">
+      {% for item in section.pages %}
+      <li><a href="{{ item.permalink }}">{{ item.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock content %}

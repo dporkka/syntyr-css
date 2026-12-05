@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr&#x27;s distribution is ordinary, scoped CSS. It does not require a JavaScript runtime, hydration, Sass, PostCSS, browser-specific components, or a…">
-  <meta name="syntyr-source-sha256" content="6d1575575531dd61b8cbd3c2ce3ee25d4ed4afaa5072ccbff574b94453fa8da0">
+  <meta name="syntyr-source-sha256" content="3c52245e357893511cb093af97a72e23ffe131031149cd010c2c69cfba6b5c30">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr with static-site generators — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/static-site-generators">
@@ -104,9 +104,9 @@ The example remains noindexed until its fictional content is replaced.</p>
 </tr>
 <tr>
 <td><strong>Zola</strong></td>
-<td>Copy prebuilt CSS into <code>static/assets/</code></td>
+<td>Export a standalone source starter with local semantic CSS</td>
 <td>Use <code>get_url</code> and a correctly configured <code>base_url</code></td>
-<td>Snippet below</td>
+<td><a href="https://github.com/dporkka/syntyr-css/tree/main/examples/zola/">Zola source starter</a></td>
 </tr>
 <tr>
 <td><strong>Next.js static export</strong></td>
@@ -143,6 +143,14 @@ To publish under a subdirectory, set <code>base: '/my-project/'</code> in
 account for <code>import.meta.env.BASE_URL</code>. See
 <a href="https://docs.astro.build/en/guides/styling/">Astro's CSS guidance</a>
 and <a href="https://docs.astro.build/en/reference/configuration-reference/">base-path configuration</a>.</p>
+<p>For Markdown pages, use the example's reusable
+<code>src/layouts/Article.astro</code> layout. It imports
+<code>@syntyr/css/semantic-bundle.css</code> globally instead of core, and wraps the
+Markdown slot in <code>syn-semantic syn-prose</code> inside a themed <code>syn-root</code>.
+The <code>/guide/</code> route illustrates headings, lists, quotations, tables and code
+without hydration. The dashboard example still uses core CSS alone. The
+opt-in prose scope also insets classed syntax-highlighted code blocks without
+overriding the highlighter's colors, preserving local horizontal scrolling.</p>
 <h2 id="eleventy">Eleventy</h2>
 <p>The <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/eleventy/">Eleventy example</a> copies the current dist CSS
 directly to <code>_site/assets/syntyr.core.css</code>; its Nunjucks template uses:</p>
@@ -177,6 +185,10 @@ not a requirement of the Syntyr CSS package.</p>
 and local links:</p>
 <pre tabindex="0"><code class="language-sh">python3 scripts/verify_hugo_preview.py --hugo /path/to/hugo
 </code></pre>
+<p>The CMS starter's single-page template composes
+<code>syn-semantic syn-prose</code> for readable article measure and vertical rhythm.
+Use the existing Hugo personal, business or documentation presets for complete
+Markdown content sites, rather than duplicating a theme for each use case.</p>
 <h2 id="jekyll-github-pages">Jekyll / GitHub Pages</h2>
 <p>Jekyll needs only a copied prebuilt asset and native Liquid URL filtering.
 In a consumer Jekyll site's root:</p>
@@ -193,7 +205,23 @@ site. Do not put front matter in the CSS file or run it through Jekyll's
 Sass compiler. <a href="https://jekyllrb.com/docs/github-pages/">Jekyll's GitHub Pages guide</a>
 explains <code>relative_url</code>.</p>
 <h2 id="zola">Zola</h2>
-<p>In the consumer site's root:</p>
+<p>Export a complete Zola content-site starter from the repository:</p>
+<pre tabindex="0"><code class="language-sh">python3 scripts/export_zola_starter.py --output /tmp/syntyr-zola
+cd /tmp/syntyr-zola
+sha256sum -c SHA256SUMS
+zola build
+</code></pre>
+<p>The export includes native Tera layouts, Markdown content, a 404 page,
+the exact local semantic bundle and license. It refuses to overwrite an
+existing directory. The default reserved example URL tests a deployment
+subpath. Change it before publishing. From the Syntyr checkout, verify:</p>
+<pre tabindex="0"><code class="language-sh">python3 scripts/verify_static_generators.py /tmp/syntyr-zola/public --base-path /syntyr-zola/ --site-origin https://example.com
+</code></pre>
+<p>The explicit origin permits Zola's same-origin absolute stylesheet URLs
+without allowing external CDN stylesheets. No Node or Sass is needed. Select a Syntyr theme with Zola's
+<code>extra.syntyr_theme</code> configuration. Replace the fictional content before
+disabling the default <code>demo_noindex</code> flag.</p>
+<p>For manual integration, in the consumer site's root:</p>
 <pre tabindex="0"><code class="language-sh">mkdir -p static/assets
 cp /path/to/syntyr/dist/syntyr.core.css static/assets/syntyr.core.css
 </code></pre>
@@ -235,7 +263,17 @@ with Syntyr; it is not a general-purpose validator for unrelated application
 routes. It checks output correctness but not browser accessibility, responsive
 layout, static exporter security settings, or hosting/CDN rewrite behavior.
 For a visual smoke test, serve the generated output at its configured base
-path and inspect styles/network requests in an actual browser.</p>
+path and inspect styles/network requests in an actual browser. The optional
+cross-generator Playwright test checks real article output at 320, 768 and
+1280 CSS pixels, with browser JavaScript disabled:</p>
+<pre tabindex="0"><code class="language-sh"># Build Astro, Zola and Hugo with --preset documentation and their fixture defaults.
+# Set SYNTYR_PLAYWRIGHT_MODULE to an existing Playwright installation.
+node tests/static_editorial_browser.cjs examples/astro/dist /tmp/syntyr-hugo-site /tmp/syntyr-zola/public
+</code></pre>
+<p>The browser test resolves the fixture deployment URLs to local build files
+without contacting external origins. It checks CSS tokens, one H1, a main
+landmark, native keyboard skip links, page reflow, and locally scrolling
+syntax-highlighted code. It does not establish full accessibility compliance.</p>
 <p><strong>Common pitfalls:</strong> using a root-absolute CSS URL on a subpath deployment;
 importing core plus the semantic bundle (duplicate styles); applying
 <code>syn-semantic</code> globally to an existing third-party theme; unpinned remote

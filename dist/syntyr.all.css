@@ -2008,6 +2008,19 @@
     font-family: var(--syn-mono);
     font-size: var(--syn-type-sm);
   }
+  /* Markdown generators often attach syntax-highlighter classes to pre.
+     In opt-in prose, preserve their foreground/background colors while
+     giving classed code the same inset, measure and local scrolling. */
+  :is(.syn-root.syn-semantic, .syn-root .syn-semantic).syn-prose :where(pre[class]:not([data-syn-semantic])) {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    overflow-x: auto;
+    padding: var(--syn-space-2);
+    border: 1px solid var(--syn-frame);
+    border-radius: var(--syn-radius);
+    font-family: var(--syn-mono);
+    font-size: var(--syn-type-sm);
+  }
   /* Native modal/non-modal dialogs and popovers: style only, never force
      display or emulate top-layer, focus or dismissal behavior. */
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(dialog:not([class]), dialog[data-syn-semantic], [popover]:not([class]), [popover][data-syn-semantic])) {
