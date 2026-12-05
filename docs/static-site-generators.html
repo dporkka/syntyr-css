@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr&#x27;s distribution is ordinary, scoped CSS. It does not require a JavaScript runtime, hydration, Sass, PostCSS, browser-specific components, or a…">
-  <meta name="syntyr-source-sha256" content="3922ac6fa5f9e382a499d42dd16c5145a61edca73c790c4a37af6fc4727a4ce7">
+  <meta name="syntyr-source-sha256" content="21df501697628540b73c5754e46657008b05a6d2b3424775424a9a7f6b7d1b6b">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr with static-site generators — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/static-site-generators">
@@ -204,6 +204,28 @@ cp /path/to/syntyr/dist/syntyr.core.css assets/css/syntyr.core.css
 site. Do not put front matter in the CSS file or run it through Jekyll's
 Sass compiler. <a href="https://jekyllrb.com/docs/github-pages/">Jekyll's GitHub Pages guide</a>
 explains <code>relative_url</code>.</p>
+<h2 id="astro-starlight">Astro Starlight</h2>
+<p>For documentation sites that need native sidebar navigation, a table of
+contents, search and a persistent theme preference, use the
+<a href="https://github.com/dporkka/syntyr-css/tree/main/examples/astro-starlight">Starlight fixture</a>.
+Its optional CSS bridge maps the Studio light and Noir dark palettes onto
+Starlight's supported <code>--sl-*</code> custom properties. Keep the native components
+and add the stylesheet using the integration's <code>customCss</code> option.</p>
+<pre tabindex="0"><code class="language-js">starlight({
+  title: 'My documentation',
+  customCss: ['./src/styles/syntyr.css'],
+})
+</code></pre>
+<p>Copy the fixture's <code>src/styles/syntyr.css</code> into an existing Starlight
+project. The source fixture has pinned build dependencies and supports
+a deployment subdirectory. It does not require adding Syntyr's full CSS
+bundle or JavaScript to Starlight. Starlight itself includes browser scripts;
+the zero-JavaScript verifier for plain static generators does not apply.</p>
+<p>The optional <code>tests/starlight_browser.cjs</code> test checks real generated
+output with native theme selection, mobile navigation and desktop Pagefind
+search. It exercises representative body and active-sidebar contrast,
+not every accessibility criterion. See the
+<a href="https://starlight.astro.build/guides/css-and-tailwind/">official CSS customization guide</a>.</p>
 <h2 id="zola">Zola</h2>
 <p>Export a complete Zola content-site starter from the repository:</p>
 <pre tabindex="0"><code class="language-sh">python3 scripts/export_zola_starter.py --output /tmp/syntyr-zola
@@ -310,6 +332,7 @@ the generator chosen.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#eleventy">Eleventy</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#hugo">Hugo</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#jekyll-github-pages">Jekyll / GitHub Pages</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#astro-starlight">Astro Starlight</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#zola">Zola</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#nextjs-export-gatsby-and-documentation-generators">Next.js export, Gatsby and documentation generators</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#verification-and-failure-modes">Verification and failure modes</a>
@@ -323,6 +346,7 @@ the generator chosen.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#eleventy">Eleventy</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#hugo">Hugo</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#jekyll-github-pages">Jekyll / GitHub Pages</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#astro-starlight">Astro Starlight</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#zola">Zola</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#nextjs-export-gatsby-and-documentation-generators">Next.js export, Gatsby and documentation generators</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#verification-and-failure-modes">Verification and failure modes</a>

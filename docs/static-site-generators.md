@@ -165,6 +165,34 @@ site. Do not put front matter in the CSS file or run it through Jekyll's
 Sass compiler. [Jekyll's GitHub Pages guide](https://jekyllrb.com/docs/github-pages/)
 explains `relative_url`.
 
+## Astro Starlight
+
+For documentation sites that need native sidebar navigation, a table of
+contents, search and a persistent theme preference, use the
+[Starlight fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/astro-starlight).
+Its optional CSS bridge maps the Studio light and Noir dark palettes onto
+Starlight's supported `--sl-*` custom properties. Keep the native components
+and add the stylesheet using the integration's `customCss` option.
+
+```js
+starlight({
+  title: 'My documentation',
+  customCss: ['./src/styles/syntyr.css'],
+})
+```
+
+Copy the fixture's `src/styles/syntyr.css` into an existing Starlight
+project. The source fixture has pinned build dependencies and supports
+a deployment subdirectory. It does not require adding Syntyr's full CSS
+bundle or JavaScript to Starlight. Starlight itself includes browser scripts;
+the zero-JavaScript verifier for plain static generators does not apply.
+
+The optional `tests/starlight_browser.cjs` test checks real generated
+output with native theme selection, mobile navigation and desktop Pagefind
+search. It exercises representative body and active-sidebar contrast,
+not every accessibility criterion. See the
+[official CSS customization guide](https://starlight.astro.build/guides/css-and-tailwind/).
+
 ## Zola
 
 Export a complete Zola content-site starter from the repository:

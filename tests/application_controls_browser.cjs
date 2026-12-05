@@ -27,6 +27,45 @@ const server=http.createServer((req,res)=>{
       const page=await context.newPage();
       const errors=[]; page.on('pageerror',e=>errors.push(e.message));
       await page.goto(fixture);
+      // Native option label attributes and changing date bounds must survive enhancement.
+      const boundsResult=await page.evaluate(async()=>{
+        const {enhanceCalendar,enhanceCombobox}=await import('/integrations/headless/controls.mjs');
+        const form=document.createElement('form');form.id='bounds-review-fixture';
+        form.innerHTML='<label for="past-date">Past date</label><input id="past-date" type="date" name="past" max="2000-02-10"><label for="label-city">Label city</label><select id="label-city" name="city"><option value="rome" label="Rome"></option><option value="paris" label="Paris">Other text</option><option value="ny" label="New&#10;York"></option></select><label for="remote-label-city">Remote city</label><select id="remote-label-city" name="remote"><option value="rome" label="Rome"></option></select>';
+        document.querySelector('main').append(form);
+        const date=form.querySelector('#past-date'),local=form.querySelector('#label-city'),remote=form.querySelector('#remote-label-city');
+        const calendar=enhanceCalendar(date),combo=enhanceCombobox(local),asyncCombo=enhanceCombobox(remote,{debounceMs:0,search:async()=>[{value:'rome',label:'Server Rome'}]});
+        const box=local.previousElementSibling.querySelector('input'),remoteBox=remote.previousElementSibling.querySelector('input');
+        const result={past:!!form.querySelector('[data-date="2000-02-10"]:not(:disabled)'),empty:date.value,localDisplay:box.value,remoteDisplay:remoteBox.value};
+        box.value='Paris';box.dispatchEvent(new Event('input',{bubbles:true}));
+        result.localResults=[...local.previousElementSibling.querySelectorAll('[role=option]')].map(x=>x.textContent);
+        remoteBox.value='Rome';remoteBox.dispatchEvent(new Event('input',{bubbles:true}));
+        await new Promise(resolve=>setTimeout(resolve,100));
+        result.remoteResults=[...remote.previousElementSibling.querySelectorAll('[role=option]')].map(x=>x.textContent);
+        local.value='ny';local.dispatchEvent(new Event('change',{bubbles:true}));
+        result.newlineDisplay=box.value;result.newlineValid=box.validity.valid;
+        box.value='New York';box.dispatchEvent(new Event('input',{bubbles:true}));
+        result.newlineResults=[...local.previousElementSibling.querySelectorAll('[role=option]')].map(x=>x.textContent);
+        date.min='2090-06-15';date.removeAttribute('max');
+        await new Promise(resolve=>setTimeout(resolve,0));
+        result.future=!!form.querySelector('[data-date="2090-06-15"]:not(:disabled)');
+        result.stillEmpty=date.value;
+        // Impossible native bounds must not trap the enhanced calendar.
+        date.removeAttribute('min');date.max='0000-12-31';
+        await new Promise(resolve=>setTimeout(resolve,0));
+        result.invalidMax=!!form.querySelector('[data-date="2090-06-15"]:not(:disabled)');
+        result.invalidMaxNav=!form.querySelector('.syn-calendar button[aria-label="Next month"]').disabled;
+        date.removeAttribute('max');date.min='2099-02-30';
+        await new Promise(resolve=>setTimeout(resolve,0));
+        result.invalidMin=!!form.querySelector('[data-date="2090-06-15"]:not(:disabled)');
+        date.min='2092-02-29';date.max='2092-02-29';
+        await new Promise(resolve=>setTimeout(resolve,0));
+        result.leapDay=!!form.querySelector('[data-date="2092-02-29"]:not(:disabled)');
+        result.leapDayCount=form.querySelectorAll('.syn-calendar [data-date]:not(:disabled)').length;
+        result.unchangedNativeValue=date.value;
+        calendar.destroy();combo.destroy();asyncCombo.destroy();form.remove();return result;
+      });
+      assert.deepEqual(boundsResult,{past:true,empty:'',localDisplay:'Rome',remoteDisplay:'Rome',localResults:['Paris'],remoteResults:['Rome'],newlineDisplay:'New York',newlineValid:true,newlineResults:['New York'],future:true,stillEmpty:'',invalidMax:true,invalidMaxNav:true,invalidMin:true,leapDay:true,leapDayCount:1,unchangedNativeValue:''});
       // Native file queue, inline edits and bulk selection preserve form ownership.
       await page.evaluate(async()=>{
         const {enhanceFileQueue,enhanceInlineEdit,enhanceBulkSelection}=await import('/integrations/headless/controls.mjs');
