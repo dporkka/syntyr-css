@@ -66,7 +66,7 @@ _PERCENT = re.compile(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)%\Z")
 _PROPERTY = re.compile(r"\s*([a-zA-Z_-][\w-]*)\s*:\s*(.*?)\s*\Z", re.DOTALL)
 _CSS_EXPRESSION = re.compile(
     r"\b(?:var|env|calc|min|max|clamp|color-mix|light-dark)\s*\(|"
-    r"(?:\d|\.)(?:rem|em|vh|vw|svh|dvh|lvh|ch|ex|vmin|vmax|px)\b|!important\b",
+    r"(?:\d|\.)(?:rem|em|vh|vw|svh|dvh|lvh|ch|ex|vmin|vmax|px)\b",
     re.IGNORECASE,
 )
 _HEX_COLOR = re.compile(r"#[0-9a-fA-F]+\Z")
@@ -121,6 +121,14 @@ def _declarations(source: str):
             if chars and not chars[-1].isspace():
                 chars.append(" ")
             comment = True
+            i += 2
+            continue
+        if ch == "\\" and next_char:
+            if not "".join(chars).strip():
+                segment_line = line
+            chars.extend((ch, next_char))
+            if next_char == "\n":
+                line += 1
             i += 2
             continue
         if ch in ("'", '"'):
@@ -257,12 +265,18 @@ def _classify(prop: str, value: str, contexts: tuple[str, ...]) -> tuple[str, st
         return "adapt", "CSS sizing keyword must be mapped to a numeric native value"
     if prop == "font-family" and "," in value:
         return "adapt", "React Native fontFamily expects a resolved font, not a CSS fallback list"
+    # Priority is not a native style value. Classify unsupported literal layout
+    # modes before returning an adaptation finding for the CSS priority marker.
+    priority = re.search(r"!\s*important\s*$", value, re.IGNORECASE)
+    mode = value[:priority.start()].strip().lower() if priority else value.lower()
     if _CSS_EXPRESSION.search(value):
         return "adapt", "CSS length/function syntax must be resolved to native values"
-    if prop == "display" and value.lower() not in {"flex", "none"}:
+    if prop == "display" and mode not in {"flex", "none"}:
         return "web-only", "Only display: flex/none are treated as native-compatible"
-    if prop == "position" and value.lower() not in {"relative", "absolute"}:
+    if prop == "position" and mode not in {"relative", "absolute"}:
         return "web-only", "CSS positioning mode is not a React Native positioning mode"
+    if priority:
+        return "adapt", "CSS declaration priority must be resolved in the native style composition"
     if prop == "overflow" and value.lower() not in {"visible", "hidden"}:
         return "adapt", "Use a native scrolling container when scrolling is required"
     if prop == "flex" and not _NUMERIC.fullmatch(value):

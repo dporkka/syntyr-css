@@ -107,6 +107,17 @@ class MobileCSSAuditTests(unittest.TestCase):
                          [("--options", "adapt"), ("opacity", "portable")])
         self.assertIn("nested: { opacity: .2; }", findings[0]["value"])
 
+    def test_escaped_braces_do_not_swallow_later_declarations(self):
+        findings = audit_css(r".a { --a: { \{ }; opacity: .5; } .b { color: red; }")
+        self.assertEqual([(f["property"], f["status"]) for f in findings],
+                         [("--a", "adapt"), ("opacity", "portable"), ("color", "portable")])
+
+    def test_important_preserves_unsupported_layout_mode_classification(self):
+        findings = audit_css(".a { display: grid !important; position: fixed ! important; "
+                             "display: flex !important; position: var(--mode) !important; }")
+        self.assertEqual([f["status"] for f in findings],
+                         ["web-only", "web-only", "adapt", "adapt"])
+
     def test_at_rules_cannot_silently_pass_as_view_styles(self):
         for rule in ("@page", "@page :first", "@unknown-rule"):
             with self.subTest(rule=rule):
