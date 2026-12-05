@@ -30,20 +30,21 @@ def main():
     zola = os.environ["ZOLA_BIN"]
     base = "https://example.com/docs/"
     mime = {"atom.xml": "application/atom+xml", "rss.xml": "application/rss+xml"}
-    for enabled, names in ((True, ["atom.xml"]), (True, ["rss.xml"]),
+    for enabled, names in ((True, None), (True, ["atom.xml"]), (True, ["rss.xml"]),
                            (True, ["atom.xml", "rss.xml"]), (False, ["atom.xml"])):
         with tempfile.TemporaryDirectory() as work:
             site = Path(work) / "site"
             export(site, preset="blog", base_url=base)
             config = site / "config.toml"
-            config.write_text(config.read_text().replace(
-                "generate_feeds = true",
-                f"generate_feeds = {str(enabled).lower()}\nfeed_filenames = {names!r}"
-            ))
+            if names is not None:
+                config.write_text(config.read_text().replace(
+                    "generate_feeds = true",
+                    f"generate_feeds = {str(enabled).lower()}\nfeed_filenames = {names!r}"
+                ))
             subprocess.run([zola, "build"], cwd=site, check=True)
             out = site / "public"
             verify_static_site(out, base_path="/docs/", site_origin="https://example.com")
-            expected = {base + name: mime[name] for name in names} if enabled else {}
+            expected = {base + name: mime[name] for name in (names if names is not None else ["atom.xml"])} if enabled else {}
             for html in out.rglob("*.html"):
                 parser = Feeds()
                 parser.feed(html.read_text())
