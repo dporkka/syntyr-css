@@ -12,6 +12,21 @@
     /* Example-only page layout; none of these selectors are a core dependency. */
     .sample-hero { padding-block: clamp(2rem, 7vw, 6rem) 2rem; max-width: 57rem; }
     .sample-note { margin-block: 2rem; }
+    .sample-options { display: flex; flex-wrap: wrap; gap: .65rem 1rem; padding: .75rem; margin-block: 1rem; min-inline-size: 0; border: 1px solid var(--syn-frame); }
+    .sample-options label { display: inline-flex; align-items: center; gap: .4rem; max-inline-size: 100%; overflow-wrap: anywhere; }
+    .sample-options input { accent-color: var(--syn-accent); flex-shrink: 0; }
+    .sample-choice { display: none; }
+    @supports selector(:has(*)) {
+      .sample-choice { display: flex; }
+      .sample-commerce:has(#offer-subscription:checked) [data-offer-mode="credits"],
+      .sample-commerce:has(#offer-credits:checked) [data-offer-mode="subscription"],
+      .sample-commerce:has(#period-month:checked) [data-price-period="year"],
+      .sample-commerce:has(#period-year:checked) [data-price-period="month"],
+      .sample-estimates:has(#estimate-small:checked) [data-estimate-preset]:not([data-estimate-preset="small"]),
+      .sample-estimates:has(#estimate-medium:checked) [data-estimate-preset]:not([data-estimate-preset="medium"]),
+      .sample-estimates:has(#estimate-large:checked) [data-estimate-preset]:not([data-estimate-preset="large"]) { display: none; }
+    }
+    .sample-commerce, .sample-estimates { min-inline-size: 0; overflow-wrap: anywhere; }
     .sample-foot { margin-block: 3rem 1rem; border-top: 1px solid var(--syn-frame); padding-block: 1.5rem; }
   </style>
 </head>
@@ -27,28 +42,68 @@
         <h1 class="syn-title">A quieter kind of future.</h1>
         <p class="syn-lede">An MIT-licensed pricing block demonstrating pure HTML, reusable classes, container queries, and native focus semantics. All plans and prices below are fictional examples.</p>
       </header>
-      <div class="syn-region">
-        <section class="syn-pricing" aria-label="Illustrative service plans">
-          <article class="syn-price-card">
-            <div><p class="syn-eyebrow">01 / STARTER</p><h2 class="syn-heading">Signal</h2><p class="syn-lede">For a small, focused team.</p></div>
-            <p class="syn-price-value">$19<small> / month</small></p>
+      <div class="syn-region sample-commerce">
+        <fieldset class="sample-options sample-choice">
+          <legend>Offer type</legend>
+          <label><input id="offer-subscription" type="radio" name="offer-mode" value="subscription" checked> Subscription</label>
+          <label><input id="offer-credits" type="radio" name="offer-mode" value="credits"> Prepaid credits</label>
+        </fieldset>
+        <section data-offer-mode="subscription" aria-labelledby="subscription-title">
+        <h2 id="subscription-title" class="syn-heading">Subscription plans</h2>
+        <fieldset class="sample-options sample-choice">
+          <legend>Billing interval</legend>
+          <label><input id="period-month" type="radio" name="billing-period" value="month" checked> Monthly</label>
+          <label><input id="period-year" type="radio" name="billing-period" value="year"> Annual</label>
+        </fieldset>
+        <p class="syn-caption">Annual totals are billed upfront and cost ten monthly payments.</p>
+        <div class="syn-pricing" role="group" aria-label="Illustrative service plans">
+          <article class="syn-price-card" data-monthly-minor="1900" data-annual-minor="19000">
+            <div><p class="syn-eyebrow">01 / STARTER</p><h3 class="syn-heading">Signal</h3><p class="syn-lede">For a small, focused team.</p></div>
+            <p class="syn-price-value" data-price-period="month">$19<small> / month</small></p><p class="syn-price-value" data-price-period="year">$190<small> / year</small></p>
             <ul class="syn-feature-list"><li>Three workspaces</li><li>Basic telemetry</li><li>Community support</li></ul>
             <a class="syn-button syn-button--outline" href="#demo-note">VIEW EXAMPLE</a>
           </article>
-          <article class="syn-price-card" data-syn-featured>
-            <div><span class="syn-badge">ILLUSTRATIVE POPULAR</span><h2 class="syn-heading">Operator</h2><p class="syn-lede">For a growing operations team.</p></div>
-            <p class="syn-price-value">$49<small> / month</small></p>
+          <article class="syn-price-card" data-syn-featured data-monthly-minor="4900" data-annual-minor="49000">
+            <div><span class="syn-badge">ILLUSTRATIVE POPULAR</span><h3 class="syn-heading">Operator</h3><p class="syn-lede">For a growing operations team.</p></div>
+            <p class="syn-price-value" data-price-period="month">$49<small> / month</small></p><p class="syn-price-value" data-price-period="year">$490<small> / year</small></p>
             <ul class="syn-feature-list"><li>Unlimited workspaces</li><li>Advanced activity reports</li><li>Priority email support</li></ul>
             <a class="syn-button syn-button--primary" href="#demo-note">VIEW EXAMPLE</a>
           </article>
-          <article class="syn-price-card">
-            <div><p class="syn-eyebrow">03 / SCALE</p><h2 class="syn-heading">Network</h2><p class="syn-lede">For a distributed technical team.</p></div>
-            <p class="syn-price-value">$99<small> / month</small></p>
+          <article class="syn-price-card" data-monthly-minor="9900" data-annual-minor="99000">
+            <div><p class="syn-eyebrow">03 / SCALE</p><h3 class="syn-heading">Network</h3><p class="syn-lede">For a distributed technical team.</p></div>
+            <p class="syn-price-value" data-price-period="month">$99<small> / month</small></p><p class="syn-price-value" data-price-period="year">$990<small> / year</small></p>
             <ul class="syn-feature-list"><li>Team permissions</li><li>Custom reporting</li><li>Dedicated onboarding</li></ul>
             <a class="syn-button syn-button--outline" href="#demo-note">VIEW EXAMPLE</a>
           </article>
+        </div>
         </section>
+        <section data-offer-mode="credits" aria-labelledby="credits-title">
+          <h2 id="credits-title" class="syn-heading">Prepaid credit packs</h2>
+          <p>Illustrative one-time purchases, not recurring subscriptions.</p>
+          <div class="syn-grid">
+            <article class="syn-panel" data-pack-units="20" data-pack-minor="1000"><h3>20 credits</h3><p class="syn-price-value">$10</p><p>$0.50 per credit</p></article>
+            <article class="syn-panel" data-pack-units="100" data-pack-minor="4000"><h3>100 credits</h3><p class="syn-price-value">$40</p><p>$0.40 per credit</p></article>
+            <article class="syn-panel" data-pack-units="500" data-pack-minor="15000"><h3>500 credits</h3><p class="syn-price-value">$150</p><p>$0.30 per credit</p></article>
+          </div>
+        </section>
+        <p class="syn-caption">All options remain visible when native selection styling is unavailable.</p>
       </div>
+      <section class="syn-region sample-estimates" aria-labelledby="estimates-title">
+        <h2 id="estimates-title" class="syn-heading">Estimate usage</h2>
+        <p>Separate illustrative pay-as-you-go rate: basic operation $0.25; standard operation $0.50. Choose a preset or compare all three when selection styling is unavailable.</p>
+        <fieldset class="sample-options sample-choice">
+          <legend>Monthly workload preset</legend>
+          <label><input id="estimate-small" type="radio" name="estimate-preset" value="small" checked> Small</label>
+          <label><input id="estimate-medium" type="radio" name="estimate-preset" value="medium"> Medium</label>
+          <label><input id="estimate-large" type="radio" name="estimate-preset" value="large"> Large</label>
+        </fieldset>
+        <div class="syn-grid">
+          <article class="syn-panel" data-estimate-preset="small" data-estimate-basic="20" data-estimate-standard="10" data-estimate-minor="1000"><h3>Small workload</h3><p>20 basic and 10 standard operations</p><p class="syn-price-value">$10</p></article>
+          <article class="syn-panel" data-estimate-preset="medium" data-estimate-basic="100" data-estimate-standard="50" data-estimate-minor="5000"><h3>Medium workload</h3><p>100 basic and 50 standard operations</p><p class="syn-price-value">$50</p></article>
+          <article class="syn-panel" data-estimate-preset="large" data-estimate-basic="500" data-estimate-standard="250" data-estimate-minor="25000"><h3>Large workload</h3><p>500 basic and 250 standard operations</p><p class="syn-price-value">$250</p></article>
+        </div>
+        <p class="syn-muted">Estimate, not an invoice. These are fixed sample scenarios, not a live usage meter or a binding quote.</p>
+      </section>
       <aside id="demo-note" class="syn-alert sample-note" aria-label="Demo disclaimer">
         This is a free visual demonstration, not an offer to sell these fictional plans. No checkout or data collection is connected.
       </aside>
