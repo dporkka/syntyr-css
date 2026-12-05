@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The visual builder is a local-first, optional editing tool in the public Syntyr documentation. It assembles a small set of existing Syntyr CSS/HTML…">
-  <meta name="syntyr-source-sha256" content="29a8832fe4956050b5d7cb0f03be172b79fc9a36ea4c4e07cf92c36bc662bfc4">
+  <meta name="syntyr-source-sha256" content="29ae12160ff951e112ae0aca9942fec1eca8a2c0b67429c0175b62430ae623ab">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr visual page builder (experimental) — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/page-builder-guide">
@@ -134,7 +134,120 @@ for long-term rendering when the optional source catalog changes. The manifest i
 examples are not promised in the published alpha.4 release.</p>
 <p>Single-page projects retain the <code>syntyr.page.v1</code> schema with title, theme, optional description/language and media, plus ordered id/type/props blocks. Multi-page projects use <code>syntyr.site.v1</code> with a list of slug/page-document entries and two optional shared native blocks (<code>header</code> and <code>footer</code>). No arbitrary HTML templates are accepted from project JSON. Both formats can be reopened. The canonical validation and renderer are in page-builder-model.mjs, a dependency-free ESM module. Structural validation is synchronous; the optional media integrity boundary uses Web Crypto.</p>
 <p>The exported index.html uses ordinary HTML sections, anchors, buttons-styled links, native FAQ disclosures, and existing syn-* classes. The local syntyr.all.css stylesheet must be hosted next to it; the page does not contain React, a builder script, or Syntyr editor dependencies. You can instead load CSS modules required by your chosen components using the <a href="distribution.html">distribution guide</a>.</p>
-<p>An HTML export does <strong>not</strong> preserve editor metadata sufficiently for arbitrary HTML import; the JSON project is the editable source of truth. Proprietary embeds, CMS integrations, React/Vue/Svelte code generation, hosting, and collaboration are not yet implemented.</p>
+<p>An HTML export does <strong>not</strong> preserve editor metadata sufficiently for arbitrary HTML import; the JSON project is the editable source of truth. Proprietary embeds, CMS integrations, React/Vue/Svelte code generation, managed hosting, and collaboration are not yet implemented.</p>
+<h2 id="deploy-your-website">Deploy your website</h2>
+<p>Every page starter and multi-page website kit uses the same portable static ZIP.
+Choose a ZIP target in the builder to generate a provider package with public/
+and any required configuration outside it. Docker and Coolify use the same
+container recipe as Heroku; for Coolify choose Dockerfile and expose port 8080.
+Alternatively, download and extract the portable ZIP. Copy the HTML routes, stylesheet and assets into an
+otherwise empty <code>public/</code> directory in a new site repository (or upload that
+directory directly). Keep the license with the distributed assets. Keep editable
+project JSON, private source, secrets and provider configuration outside public/.
+No build command or browser JavaScript is required for these exported sites.
+These instructions are <strong>not a live deployment</strong> or an account integration.
+Provider-specific server features, pricing and accounts are managed by the host.
+Before publishing, replace fictional content, connect any real forms, and check
+the homepage, every nested route, local CSS, images, HTTPS and missing-page 404s.
+Do not enable a single-page-app fallback for these multi-page HTML sites.</p>
+<h3 id="heroku">Heroku</h3>
+<p>Use a separate app with the Dockerfile below. Install the Heroku CLI and Docker,
+authenticate, then run <code>heroku container:login</code>, <code>heroku container:push web -a YOUR_APP</code>
+and <code>heroku container:release web -a YOUR_APP</code> from the site repository.
+The web process must bind to the injected PORT. See
+<a href="https://devcenter.heroku.com/articles/container-registry-and-runtime">Heroku Docker deployment</a>.</p>
+<h3 id="koyeb">Koyeb</h3>
+<p>Create a Web Service from the site repository, choose its Dockerfile builder,
+and configure HTTP routing to port 8080 at /. Use the Dockerfile below.
+See <a href="https://www.koyeb.com/docs/deploy">Koyeb deployment documentation</a>.</p>
+<h3 id="netlify">Netlify</h3>
+<p>Upload the contents of public/ as a folder through <a href="https://app.netlify.com/drop">Netlify Drop</a>.
+For Git integration, use no build command and publish public/. Do not point
+the existing Syntyr documentation or admin hosting project at this directory.</p>
+<h3 id="cloudflare-pages">Cloudflare Pages</h3>
+<p>Create a separate Pages project and use <a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Direct Upload</a>.
+Upload public/ or run <code>npx wrangler pages deploy public --project-name YOUR_PROJECT</code>
+after creating the project and authenticating. The Pages ZIP includes public/404.html to disable the default SPA fallback. If using a portable export instead, create a top-level 404.html before uploading. Verify an unknown route returns HTTP 404. No Pages Functions are needed.</p>
+<h3 id="railway">Railway</h3>
+<p>Create a service from the site repository containing the Dockerfile below.
+Generate a public domain under Networking; the HTTP target port must match PORT
+(or 8080 when PORT is not set). See
+<a href="https://railway.com/guides/migrate-static-site">Railway static site guide</a>.</p>
+<h3 id="render">Render</h3>
+<p>Create a new <a href="https://render.com/docs/static-sites">Static Site</a> from the site
+repository. Set Publish Directory to public/ and use an empty build command
+(or <code>true</code> if a command is required). No web service is necessary.</p>
+<h3 id="vercel">Vercel</h3>
+<p>Import the site repository using <a href="https://vercel.com/new">Vercel New Project</a>,
+or deploy the extracted package using the <a href="https://vercel.com/docs/cli/deploy">Vercel CLI</a>.
+Configure it as a new project with framework Other, no build/install commands,
+and output directory public. Confirm directory index routes work on the preview
+URL before assigning a custom domain.</p>
+<h3 id="cloudflare-workers">Cloudflare Workers</h3>
+<p>Create a Wrangler configuration at the site repository root, outside public/.
+Replace the example name with your own unique Worker name. Static Assets needs
+no Worker script for this site.</p>
+<pre tabindex="0"><code class="language-toml">name = &quot;my-syntyr-site&quot;
+compatibility_date = &quot;2026-11-28&quot;
+
+[assets]
+directory = &quot;./public&quot;
+html_handling = &quot;auto-trailing-slash&quot;
+not_found_handling = &quot;none&quot;
+</code></pre>
+<p>Authenticate with Wrangler, run <code>npx wrangler dev</code> to preview locally and
+<code>npx wrangler deploy</code> when ready to publish. See
+<a href="https://developers.cloudflare.com/workers/static-assets/">Workers Static Assets</a>.</p>
+<h3 id="docker">Docker</h3>
+<p>Select Docker as the ZIP target. Build and run the included Dockerfile using
+the commands under <a href="#shared-container-setup">shared container setup</a>. Use a
+reverse proxy or hosting platform to terminate HTTPS for public traffic.</p>
+<h3 id="coolify">Coolify</h3>
+<p>Select Coolify and push the extracted package to your own repository. In
+<a href="https://coolify.io/docs/">Coolify</a>, choose a Dockerfile-based application,
+expose port 8080, and configure your domain and HTTPS. Review the deployment
+before exposing public traffic.</p>
+<h3 id="github-pages">GitHub Pages</h3>
+<p>Select GitHub Pages. Publish the <strong>contents</strong> of public/ at the root of a
+dedicated publishing branch (including the generated .nojekyll file), not
+the entire package. In Settings → Pages, select Deploy from a branch and
+choose that branch and / (root). For a project site served under a repository
+subpath, check every root-relative link and asset; use an origin-root custom
+domain or adapt those links before publishing. See
+<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages setup</a>.</p>
+<h3 id="flyio">Fly.io</h3>
+<p>Select Fly.io. The package includes a Dockerfile and fly.toml with an internal
+port of 8080 and HTTPS redirection. Replace the example app name with a unique
+name belonging to your account, create the app with flyctl, then run
+<code>fly deploy</code> from the extracted repository. Review machine counts, regional
+placement and costs before deploying. See <a href="https://fly.io/docs/launch/deploy/">Fly.io deployment</a>.</p>
+<h3 id="digitalocean-app-platform">DigitalOcean App Platform</h3>
+<p>Select DigitalOcean App Platform. Push the extracted package to your own
+repository, then create a Static Site component with the repository root as
+source and public as the output directory. Use no build command (or a no-op
+if required), and do not configure an SPA catch-all. Review the preview URL
+and pricing before publication. See <a href="https://docs.digitalocean.com/products/app-platform/">App Platform</a>.</p>
+<h3 id="nulang-cloud-experimental">Nulang Cloud (experimental)</h3>
+<p>The <a href="nulang-cloud-hosting.html">Nulang Cloud adapter</a> remains a separate
+offline preparation workflow; it is not a live hosting integration. Export
+a portable ZIP and follow the adapter's documented limitations. No Nulang
+credentials or publication are implied.</p>
+<h3 id="shared-container-setup">Shared container setup</h3>
+<p>For Heroku, Koyeb and Railway, place this example Dockerfile at the root of the
+new site repository. It copies only the reviewed public/ files, runs a non-root
+static file server and honors the host's PORT (8080 by default). Select a
+supported image version and pin its digest for repeatable production builds.</p>
+<pre tabindex="0"><code class="language-dockerfile">FROM docker.io/library/caddy:2-alpine
+WORKDIR /srv
+COPY public/ /srv/
+USER 65532:65532
+ENV XDG_CONFIG_HOME=/tmp XDG_DATA_HOME=/tmp
+EXPOSE 8080
+CMD [&quot;sh&quot;, &quot;-c&quot;, &quot;exec caddy file-server --root /srv --listen :${PORT:-8080}&quot;]
+</code></pre>
+<p>Preview with <code>docker build -t syntyr-site .</code> and
+<code>docker run --rm -p 8080:8080 syntyr-site</code>. Review the provider's account,
+networking, security headers and custom domain configuration before publication.</p>
 <h2 id="security-boundaries">Security boundaries</h2>
 <p>Imported project data is strictly validated: only recognized string block types and string fields, unique safe IDs, a known theme, up to 50 blocks, bounded property lengths, and a 32 MiB UTF-8 JSON import cap compatible with the maximum valid exported project size. Repeating gallery snippets scopes internal HTML IDs and their <code>for</code>,
 <code>list</code>, <code>commandfor</code>, and ARIA references to each block instance.
@@ -166,6 +279,22 @@ python3 tests/static_sections_mobile_browser.py
 <a class="docs-article-toc-link docs-article-toc-2" href="#static-first-export-and-assets">Static-first export and assets</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#editable-images-and-project-portability">Editable images and project portability</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#framework-independent-output">Framework-independent output</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#deploy-your-website">Deploy your website</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#heroku">Heroku</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#koyeb">Koyeb</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#netlify">Netlify</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#cloudflare-pages">Cloudflare Pages</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#railway">Railway</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#render">Render</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#vercel">Vercel</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#cloudflare-workers">Cloudflare Workers</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#docker">Docker</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#coolify">Coolify</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#github-pages">GitHub Pages</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#flyio">Fly.io</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#digitalocean-app-platform">DigitalOcean App Platform</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#nulang-cloud-experimental">Nulang Cloud (experimental)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#shared-container-setup">Shared container setup</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#security-boundaries">Security boundaries</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#maintainer-verification">Maintainer verification</a>
           </nav>
@@ -177,6 +306,22 @@ python3 tests/static_sections_mobile_browser.py
 <a class="docs-article-toc-link docs-article-toc-2" href="#static-first-export-and-assets">Static-first export and assets</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#editable-images-and-project-portability">Editable images and project portability</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#framework-independent-output">Framework-independent output</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#deploy-your-website">Deploy your website</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#heroku">Heroku</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#koyeb">Koyeb</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#netlify">Netlify</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#cloudflare-pages">Cloudflare Pages</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#railway">Railway</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#render">Render</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#vercel">Vercel</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#cloudflare-workers">Cloudflare Workers</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#docker">Docker</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#coolify">Coolify</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#github-pages">GitHub Pages</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#flyio">Fly.io</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#digitalocean-app-platform">DigitalOcean App Platform</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#nulang-cloud-experimental">Nulang Cloud (experimental)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#shared-container-setup">Shared container setup</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#security-boundaries">Security boundaries</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#maintainer-verification">Maintainer verification</a>
             </nav>

@@ -119,7 +119,158 @@ Single-page projects retain the `syntyr.page.v1` schema with title, theme, optio
 
 The exported index.html uses ordinary HTML sections, anchors, buttons-styled links, native FAQ disclosures, and existing syn-* classes. The local syntyr.all.css stylesheet must be hosted next to it; the page does not contain React, a builder script, or Syntyr editor dependencies. You can instead load CSS modules required by your chosen components using the [distribution guide](distribution.md).
 
-An HTML export does **not** preserve editor metadata sufficiently for arbitrary HTML import; the JSON project is the editable source of truth. Proprietary embeds, CMS integrations, React/Vue/Svelte code generation, hosting, and collaboration are not yet implemented.
+An HTML export does **not** preserve editor metadata sufficiently for arbitrary HTML import; the JSON project is the editable source of truth. Proprietary embeds, CMS integrations, React/Vue/Svelte code generation, managed hosting, and collaboration are not yet implemented.
+
+## Deploy your website
+
+Every page starter and multi-page website kit uses the same portable static ZIP.
+Choose a ZIP target in the builder to generate a provider package with public/
+and any required configuration outside it. Docker and Coolify use the same
+container recipe as Heroku; for Coolify choose Dockerfile and expose port 8080.
+Alternatively, download and extract the portable ZIP. Copy the HTML routes, stylesheet and assets into an
+otherwise empty `public/` directory in a new site repository (or upload that
+directory directly). Keep the license with the distributed assets. Keep editable
+project JSON, private source, secrets and provider configuration outside public/.
+No build command or browser JavaScript is required for these exported sites.
+These instructions are **not a live deployment** or an account integration.
+Provider-specific server features, pricing and accounts are managed by the host.
+Before publishing, replace fictional content, connect any real forms, and check
+the homepage, every nested route, local CSS, images, HTTPS and missing-page 404s.
+Do not enable a single-page-app fallback for these multi-page HTML sites.
+
+### Heroku
+
+Use a separate app with the Dockerfile below. Install the Heroku CLI and Docker,
+authenticate, then run `heroku container:login`, `heroku container:push web -a YOUR_APP`
+and `heroku container:release web -a YOUR_APP` from the site repository.
+The web process must bind to the injected PORT. See
+[Heroku Docker deployment](https://devcenter.heroku.com/articles/container-registry-and-runtime).
+
+### Koyeb
+
+Create a Web Service from the site repository, choose its Dockerfile builder,
+and configure HTTP routing to port 8080 at /. Use the Dockerfile below.
+See [Koyeb deployment documentation](https://www.koyeb.com/docs/deploy).
+
+### Netlify
+
+Upload the contents of public/ as a folder through [Netlify Drop](https://app.netlify.com/drop).
+For Git integration, use no build command and publish public/. Do not point
+the existing Syntyr documentation or admin hosting project at this directory.
+
+### Cloudflare Pages
+
+Create a separate Pages project and use [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/).
+Upload public/ or run `npx wrangler pages deploy public --project-name YOUR_PROJECT`
+after creating the project and authenticating. The Pages ZIP includes public/404.html to disable the default SPA fallback. If using a portable export instead, create a top-level 404.html before uploading. Verify an unknown route returns HTTP 404. No Pages Functions are needed.
+
+### Railway
+
+Create a service from the site repository containing the Dockerfile below.
+Generate a public domain under Networking; the HTTP target port must match PORT
+(or 8080 when PORT is not set). See
+[Railway static site guide](https://railway.com/guides/migrate-static-site).
+
+### Render
+
+Create a new [Static Site](https://render.com/docs/static-sites) from the site
+repository. Set Publish Directory to public/ and use an empty build command
+(or `true` if a command is required). No web service is necessary.
+
+### Vercel
+
+Import the site repository using [Vercel New Project](https://vercel.com/new),
+or deploy the extracted package using the [Vercel CLI](https://vercel.com/docs/cli/deploy).
+Configure it as a new project with framework Other, no build/install commands,
+and output directory public. Confirm directory index routes work on the preview
+URL before assigning a custom domain.
+
+### Cloudflare Workers
+
+Create a Wrangler configuration at the site repository root, outside public/.
+Replace the example name with your own unique Worker name. Static Assets needs
+no Worker script for this site.
+
+```toml
+name = "my-syntyr-site"
+compatibility_date = "2026-11-28"
+
+[assets]
+directory = "./public"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+```
+
+Authenticate with Wrangler, run `npx wrangler dev` to preview locally and
+`npx wrangler deploy` when ready to publish. See
+[Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/).
+
+### Docker
+
+Select Docker as the ZIP target. Build and run the included Dockerfile using
+the commands under [shared container setup](#shared-container-setup). Use a
+reverse proxy or hosting platform to terminate HTTPS for public traffic.
+
+### Coolify
+
+Select Coolify and push the extracted package to your own repository. In
+[Coolify](https://coolify.io/docs/), choose a Dockerfile-based application,
+expose port 8080, and configure your domain and HTTPS. Review the deployment
+before exposing public traffic.
+
+### GitHub Pages
+
+Select GitHub Pages. Publish the **contents** of public/ at the root of a
+dedicated publishing branch (including the generated .nojekyll file), not
+the entire package. In Settings → Pages, select Deploy from a branch and
+choose that branch and / (root). For a project site served under a repository
+subpath, check every root-relative link and asset; use an origin-root custom
+domain or adapt those links before publishing. See
+[GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+### Fly.io
+
+Select Fly.io. The package includes a Dockerfile and fly.toml with an internal
+port of 8080 and HTTPS redirection. Replace the example app name with a unique
+name belonging to your account, create the app with flyctl, then run
+`fly deploy` from the extracted repository. Review machine counts, regional
+placement and costs before deploying. See [Fly.io deployment](https://fly.io/docs/launch/deploy/).
+
+### DigitalOcean App Platform
+
+Select DigitalOcean App Platform. Push the extracted package to your own
+repository, then create a Static Site component with the repository root as
+source and public as the output directory. Use no build command (or a no-op
+if required), and do not configure an SPA catch-all. Review the preview URL
+and pricing before publication. See [App Platform](https://docs.digitalocean.com/products/app-platform/).
+
+### Nulang Cloud (experimental)
+
+The [Nulang Cloud adapter](nulang-cloud-hosting.html) remains a separate
+offline preparation workflow; it is not a live hosting integration. Export
+a portable ZIP and follow the adapter's documented limitations. No Nulang
+credentials or publication are implied.
+
+### Shared container setup
+
+For Heroku, Koyeb and Railway, place this example Dockerfile at the root of the
+new site repository. It copies only the reviewed public/ files, runs a non-root
+static file server and honors the host's PORT (8080 by default). Select a
+supported image version and pin its digest for repeatable production builds.
+
+```dockerfile
+FROM docker.io/library/caddy:2-alpine
+WORKDIR /srv
+COPY public/ /srv/
+USER 65532:65532
+ENV XDG_CONFIG_HOME=/tmp XDG_DATA_HOME=/tmp
+EXPOSE 8080
+CMD ["sh", "-c", "exec caddy file-server --root /srv --listen :${PORT:-8080}"]
+```
+
+Preview with `docker build -t syntyr-site .` and
+`docker run --rm -p 8080:8080 syntyr-site`. Review the provider's account,
+networking, security headers and custom domain configuration before publication.
 
 ## Security boundaries
 
