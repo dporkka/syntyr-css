@@ -2,6 +2,8 @@
 import '@syntyr/css/semantic-bundle.css';
 const { frontmatter } = Astro.props;
 const home = import.meta.env.BASE_URL;
+// Build-time fixture default; per-page frontmatter remains authoritative.
+const theme = frontmatter.theme ?? process.env.SYNTYR_EDITORIAL_THEME ?? "studio";
 ---
 <!doctype html>
 <html lang="en">
@@ -11,7 +13,7 @@ const home = import.meta.env.BASE_URL;
   <title>{frontmatter.title} · Syntyr</title>
   <meta name="description" content={frontmatter.description} />
 </head>
-<body class="syn-root" data-syn-theme={frontmatter.theme ?? "studio"}>
+<body class="syn-root" data-syn-theme={theme}>
   <a href="#content">Skip to content</a>
   <header class="syn-shell syn-header">
     <nav class="syn-nav" aria-label="Primary"><a href={home}>Home</a></nav>

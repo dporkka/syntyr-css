@@ -185,6 +185,16 @@ subpath. Change it before publishing. From the Syntyr checkout, verify:
 python3 scripts/verify_static_generators.py /tmp/syntyr-zola/public --base-path /syntyr-zola/ --site-origin https://example.com
 ```
 
+Choose a native documentation, blog, portfolio or business preset, plus
+the theme and deployment URL at export time (all are checksummed):
+
+```sh
+python3 scripts/export_zola_starter.py --output /tmp/syntyr-zola-noir --preset blog --theme noir --base-url https://example.com/docs/
+```
+
+The blog preset emits dated posts and a native Atom feed; all four presets
+share one Tera layout system and carry only their own Markdown content.
+
 The explicit origin permits Zola's same-origin absolute stylesheet URLs
 without allowing external CDN stylesheets. No Node or Sass is needed. Select a Syntyr theme with Zola's
 `extra.syntyr_theme` configuration. Replace the fictional content before
@@ -258,10 +268,29 @@ cross-generator Playwright test checks real article output at 320, 768 and
 node tests/static_editorial_browser.cjs examples/astro/dist /tmp/syntyr-hugo-site /tmp/syntyr-zola/public
 ```
 
+For a reproducible two-palette, three-engine run, install the optional
+maintainer tools separately, then run:
+
+```sh
+python3 scripts/qualify_static_editorial.py --output /tmp/editorial-evidence --hugo hugo --zola zola --browsers chromium firefox webkit
+```
+
+The runner builds actual Studio and Noir variants with native generators,
+verifies all generated HTML, and stores each browser/theme result separately.
+It requires preinstalled Astro dependencies and Playwright browsers and never
+downloads tools. Set `SYNTYR_PLAYWRIGHT_MODULE` for a nonstandard installation
+and `SYNTYR_FIREFOX_EXECUTABLE`, `SYNTYR_WEBKIT_EXECUTABLE` or
+`SYNTYR_CHROMIUM_EXECUTABLE` for explicit cached binaries. Missing browsers
+or any failed check produce a nonzero result; no result is silently skipped.
+For a narrower local run, explicitly choose the browsers to exercise.
+
 The browser test resolves the fixture deployment URLs to local build files
 without contacting external origins. It checks CSS tokens, one H1, a main
 landmark, native keyboard skip links, page reflow, and locally scrolling
-syntax-highlighted code. It does not establish full accessibility compliance.
+syntax-highlighted code. It checks the expected native theme, color scheme
+and representative body, navigation, code-block and rendered syntax-token
+contrast against 4.5:1. Hugo uses its built-in GitHub Dark highlighting style
+for readable code in both tested palettes. It does not establish full accessibility compliance.
 
 **Common pitfalls:** using a root-absolute CSS URL on a subpath deployment;
 importing core plus the semantic bundle (duplicate styles); applying

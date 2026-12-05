@@ -6,7 +6,7 @@
     <div class="syn-semantic syn-prose">{{ section.content | safe }}</div>
     <ul class="syn-list">
       {% for item in section.pages %}
-      <li><a href="{{ item.permalink }}">{{ item.title }}</a></li>
+      <li><a href="{{ item.permalink }}">{{ item.title }}</a>{% if item.date %} <time class="syn-caption" datetime="{{ item.date | date(format="%Y-%m-%d") }}">{{ item.date | date(format="%Y-%m-%d") }}</time>{% endif %}</li>
       {% endfor %}
     </ul>
   </section>
