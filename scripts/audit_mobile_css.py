@@ -175,6 +175,13 @@ def _declarations(source: str):
                 segment_line = line
             chars.append(ch)
         i += 1
+    # CSS implicitly closes blocks at EOF. Retain the buffered declaration
+    # and flag incomplete lexical constructs instead of certifying a partial scan.
+    fragment = "".join(chars).strip()
+    if quote or comment or parens or brackets or value_braces:
+        yield None, segment_line, tuple(contexts)
+    elif contexts and fragment:
+        yield fragment, segment_line, tuple(contexts)
 
 
 # Positive, property-specific value recognition rather than accepting anything
@@ -298,6 +305,11 @@ def audit_css(css: str, *, source: str = "<inline>") -> list[dict]:
     """Return per-declaration findings; unknowns and ambiguous values are not safe."""
     findings = []
     for fragment, line, contexts in _declarations(css):
+        if fragment is None:
+            findings.append({"source": source, "line": line, "property": "<unparsed>",
+                             "value": "", "status": "unknown",
+                             "reason": "Incomplete CSS lexical construct; audit cannot certify portability"})
+            continue
         match = _PROPERTY.fullmatch(fragment)
         if not match:
             continue

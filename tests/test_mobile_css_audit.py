@@ -135,6 +135,16 @@ class MobileCSSAuditTests(unittest.TestCase):
         findings = audit_css(".item { display: var(--layout); position: var(--placement); display: grid; }")
         self.assertEqual([f["status"] for f in findings], ["adapt", "adapt", "web-only"])
 
+    def test_eof_never_drops_pending_declarations(self):
+        for css in (".screen { display: grid", "@media (min-width: 1px) { .screen { display: grid"):
+            with self.subTest(css=css):
+                findings = audit_css(css)
+                self.assertTrue(any(f["property"] == "display" and f["status"] == "web-only" for f in findings))
+        self.assertEqual(audit_css(".screen { opacity: .5")[0]["property"], "opacity")
+        for css in (".screen { color: rgb(", ".screen { --block: {", ".screen { font-family: \"bad", "/* unclosed"):
+            with self.subTest(css=css):
+                self.assertTrue(any(f["status"] != "portable" for f in audit_css(css)))
+
     def test_cli_provides_machine_readable_report_and_strict_exit(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / 'mobile.css'
