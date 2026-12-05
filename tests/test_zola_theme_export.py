@@ -42,6 +42,8 @@ class ZolaThemeExportTests(unittest.TestCase):
             ["--base-url", "https://example.com/docs/../other/"],
             ["--base-url", "https://example.com/docs/%2e%2e/"],
             ["--base-url", "https://name:password@example.com/docs/"],
+            ["--base-url", "https://example.com/docs/?"],
+            ["--base-url", "https://example.com/docs/#"],
             ["--base-url", "https://example.com/docs/?q=1"],
             ["--base-url", "https://example.com/docs/#fragment"],
             ["--base-url", "javascript:alert(1)"],

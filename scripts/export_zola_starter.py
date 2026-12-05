@@ -44,7 +44,7 @@ def validate_base_url(value: str) -> None:
     decoded = unquote(uri.path)
     if (uri.scheme not in {"http", "https"} or not uri.hostname
             or uri.username is not None or uri.password is not None
-            or uri.query or uri.fragment or not uri.path.endswith("/")
+            or "?" in value or "#" in value or not uri.path.endswith("/")
             or "//" in decoded or chr(92) in decoded
             or any(c in (".", "..") for c in decoded.split("/"))):
         raise ValueError("Expected an absolute HTTP(S) URL with a trailing slash and no traversal")

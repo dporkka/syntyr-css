@@ -40,3 +40,17 @@ python3 scripts/verify_static_generators.py /tmp/syntyr-zola/public --base-path 
 
 The verifier accepts absolute stylesheet URLs only for the explicitly specified
 site origin. No external runtime, fonts or stylesheets are necessary.
+
+### Feed discovery
+
+The blog preset uses Zola's native Atom feed by default. To publish RSS or
+both built-in formats, set the top-level `feed_filenames` list in config.toml
+to `["rss.xml"]` or `["atom.xml", "rss.xml"]`. The base layout advertises
+only configured built-in feed names with the appropriate MIME types. For
+custom feed filenames/templates, provide matching discovery markup yourself.
+
+From the Syntyr checkout, run the optional native feed regression:
+
+```sh
+ZOLA_BIN=/path/to/zola python3 tests/zola_feed_acceptance.py
+```
