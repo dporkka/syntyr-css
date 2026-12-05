@@ -13,6 +13,8 @@
     --syn-type-heading: clamp(1.15rem, 2.4vw, 1.55rem);
     --syn-type-section: clamp(1.5rem, 1.25rem + 1.25vw, 2.125rem);
     --syn-type-display: clamp(2rem, 5.5vw, 4rem);
+    --syn-type-page-title: clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem);
+    --syn-type-card-heading: 1.125rem;
     --syn-leading-body: 1.55;
     --syn-tracking-display: -.045em;
     --syn-space-1: .375rem;
@@ -67,6 +69,12 @@
     --syn-border-subtle: color-mix(in srgb, var(--syn-frame) 60%, transparent);
     /* These aliases recompute in nested themed regions. */
     --syn-text-subtle: var(--syn-muted);
+    --syn-type-surface: var(--syn-bg);
+    --syn-text-heading: var(--syn-text);
+    --syn-text-subheading: var(--syn-muted);
+    --syn-text-body: var(--syn-text);
+    --syn-text-caption: var(--syn-text-subtle);
+    --syn-text-link: var(--syn-accent);
     --syn-border-default: var(--syn-frame);
     --syn-border-hover: var(--syn-frame-strong);
     --syn-border-focus: var(--syn-accent);
@@ -76,7 +84,6 @@
     --syn-surface-pressed: var(--syn-accent-soft);
     /* Keep hover contrast identical to the approved accent/foreground pair by default. */
     --syn-primary-hover-bg: var(--syn-accent);
-    --syn-font-ui: var(--syn-font);
     --syn-font-display: var(--syn-font);
   }
   /* Compact presentation is an opt-in layout control, never a font-size override. */
@@ -323,6 +330,102 @@
     --syn-cut: 0;
   }
 
+  :where(.syn-root[data-syn-theme="carbon"], .syn-root [data-syn-theme="carbon"]) {
+    color-scheme: dark;
+    --syn-bg: #101216;
+    --syn-surface: #191D23;
+    --syn-surface-hi: #242A33;
+    --syn-text: #EEF2F7;
+    --syn-muted: #B6C0CE;
+    --syn-accent: #83B6FF;
+    --syn-accent-2: #9EDEC7;
+    --syn-on-accent: #101923;
+    --syn-frame: #606D7E;
+    --syn-frame-strong: #92A0B4;
+    --syn-danger: #FF9EA8;
+    --syn-success: #85E0B2;
+    --syn-warning: #FFD18D;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="midnight"], .syn-root [data-syn-theme="midnight"]) {
+    color-scheme: dark;
+    --syn-bg: #0A1020;
+    --syn-surface: #111B2D;
+    --syn-surface-hi: #1C2A42;
+    --syn-text: #E9F1FF;
+    --syn-muted: #B2C2DF;
+    --syn-accent: #89B4FF;
+    --syn-accent-2: #87DAD1;
+    --syn-on-accent: #08152C;
+    --syn-frame: #586D95;
+    --syn-frame-strong: #93A5C7;
+    --syn-danger: #FFACBA;
+    --syn-success: #8BE6C4;
+    --syn-warning: #FFD28B;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="dim"], .syn-root [data-syn-theme="dim"]) {
+    color-scheme: dark;
+    --syn-bg: #23252D;
+    --syn-surface: #2C303A;
+    --syn-surface-hi: #373C47;
+    --syn-text: #F1F2F5;
+    --syn-muted: #CED3DC;
+    --syn-accent: #B3A5FF;
+    --syn-accent-2: #94E3D2;
+    --syn-on-accent: #201F30;
+    --syn-frame: #728099;
+    --syn-frame-strong: #A2ADC0;
+    --syn-danger: #FFAFBA;
+    --syn-success: #91E0B8;
+    --syn-warning: #FFD28C;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="obsidian"], .syn-root [data-syn-theme="obsidian"]) {
+    color-scheme: dark;
+    --syn-bg: #000000;
+    --syn-surface: #0F1012;
+    --syn-surface-hi: #1B1C20;
+    --syn-text: #F2F4F7;
+    --syn-muted: #BBC3CE;
+    --syn-accent: #A1C9FF;
+    --syn-accent-2: #91E5D9;
+    --syn-on-accent: #031726;
+    --syn-frame: #606C7C;
+    --syn-frame-strong: #899AB0;
+    --syn-danger: #FFABAF;
+    --syn-success: #98E3C1;
+    --syn-warning: #FFD391;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="amethyst"], .syn-root [data-syn-theme="amethyst"]) {
+    color-scheme: dark;
+    --syn-bg: #171521;
+    --syn-surface: #211D2E;
+    --syn-surface-hi: #2E2940;
+    --syn-text: #F1EFFB;
+    --syn-muted: #CAC4DA;
+    --syn-accent: #C4A4FF;
+    --syn-accent-2: #89DBCF;
+    --syn-on-accent: #20112E;
+    --syn-frame: #675B84;
+    --syn-frame-strong: #A99BCD;
+    --syn-danger: #FFB2C2;
+    --syn-success: #98E8BD;
+    --syn-warning: #F7CD8C;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+
   /* Opt-in system palette: Studio in light mode, Grid in dark mode.
      Engines without light-dark() fall back to the neutral Studio palette. */
   @supports (color: light-dark(white, black)) {
@@ -345,6 +448,26 @@
       --syn-radius: .25rem;
       --syn-cut: .9rem;
     }
+    :where(.syn-root[data-syn-theme="auto"][data-syn-auto-dark="neutral"],
+           .syn-root [data-syn-theme="auto"][data-syn-auto-dark="neutral"]) {
+      color-scheme: light dark;
+      --syn-bg: light-dark(#f5f7fb, #141516);
+      --syn-surface: light-dark(#ffffff, #1c1e20);
+      --syn-surface-hi: light-dark(#eaf0f8, #272a2d);
+      --syn-text: light-dark(#15233a, #f0f1f2);
+      --syn-muted: light-dark(#4b5d76, #b6bac0);
+      --syn-accent: light-dark(#2458c6, #c7d0db);
+      --syn-accent-2: light-dark(#176b80, #9fb4cc);
+      --syn-on-accent: light-dark(#ffffff, #181a1c);
+      --syn-frame: light-dark(#b8c6d8, #6b7179);
+      --syn-frame-strong: light-dark(#6685b2, #949ca5);
+      --syn-danger: light-dark(#ad2637, #ffa9a9);
+      --syn-success: light-dark(#17694b, #9ce0b7);
+      --syn-warning: light-dark(#92500a, #f2cb86);
+      --syn-accent-soft: light-dark(color-mix(in srgb, var(--syn-accent) 9%, transparent), color-mix(in srgb, var(--syn-accent) 9%, transparent));
+      --syn-radius: .25rem;
+      --syn-cut: .9rem;
+    }
   }
   /* Experimental perceptual mixing: explicitly enable per root or themed region.
      The default sRGB role remains intact on unsupported engines and elsewhere.
@@ -360,8 +483,20 @@
   :where(.syn-root[data-syn-theme="grid"],
          .syn-root [data-syn-theme="grid"], .syn-root[data-syn-theme="terminal"],
          .syn-root [data-syn-theme="terminal"]) {
-    --syn-font-ui: var(--syn-mono);
     --syn-font-display: var(--syn-mono);
+  }
+
+  /* One canonical UI default, including explicit application-profile scopes. */
+  :where(.syn-root, .syn-root [data-syn-theme],
+         .syn-root[data-syn-typography="application"], .syn-root [data-syn-typography="application"],
+         .syn-root[data-syn-font], .syn-root [data-syn-font]) {
+    --syn-font-ui: var(--syn-font);
+  }
+  :where(.syn-root[data-syn-theme="grid"]:not([data-syn-typography="application"]):not([data-syn-font]),
+         .syn-root [data-syn-theme="grid"]:not([data-syn-typography="application"]):not([data-syn-font]),
+         .syn-root[data-syn-theme="terminal"]:not([data-syn-typography="application"]):not([data-syn-font]),
+         .syn-root [data-syn-theme="terminal"]:not([data-syn-typography="application"]):not([data-syn-font])) {
+    --syn-font-ui: var(--syn-mono);
   }
 
   /* Higher contrast preserves nested theme and intensity overrides.
@@ -379,6 +514,249 @@
       --syn-scanline-alpha: 0%;
     }
   }
+
+  /* Opt-in typography profiles; named fonts are local/host-provided, never downloaded. */
+  :where(.syn-root[data-syn-font="modern-minimal"], .syn-root [data-syn-font="modern-minimal"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Inter", "Inter Variable", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="precision"], .syn-root [data-syn-font="precision"]) {
+    --syn-font: "Geist", system-ui, sans-serif;
+    --syn-font-display: "Geist", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="modern-product"], .syn-root [data-syn-font="modern-product"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Manrope", "Manrope Variable", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="soft-modern"], .syn-root [data-syn-font="soft-modern"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="friendly-saas"], .syn-root [data-syn-font="friendly-saas"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Outfit", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="professional"], .syn-root [data-syn-font="professional"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="contemporary"], .syn-root [data-syn-font="contemporary"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="clean-enterprise"], .syn-root [data-syn-font="clean-enterprise"]) {
+    --syn-font: "Public Sans", system-ui, sans-serif;
+    --syn-font-display: "Public Sans", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="bold-modern"], .syn-root [data-syn-font="bold-modern"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Space Grotesk", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="creative-studio"], .syn-root [data-syn-font="creative-studio"]) {
+    --syn-font: "Manrope", "Manrope Variable", system-ui, sans-serif;
+    --syn-font-display: "Syne", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="architectural"], .syn-root [data-syn-font="architectural"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "Montserrat", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="geometric"], .syn-root [data-syn-font="geometric"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Sora", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="approachable"], .syn-root [data-syn-font="approachable"]) {
+    --syn-font: "Open Sans", system-ui, sans-serif;
+    --syn-font-display: "Poppins", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="product-launch"], .syn-root [data-syn-font="product-launch"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Inter Tight", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="editorial"], .syn-root [data-syn-font="editorial"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "Playfair Display", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="luxury-minimal"], .syn-root [data-syn-font="luxury-minimal"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Instrument Serif", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="refined"], .syn-root [data-syn-font="refined"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Cormorant Garamond", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="contemporary-serif"], .syn-root [data-syn-font="contemporary-serif"]) {
+    --syn-font: "Manrope", "Manrope Variable", system-ui, sans-serif;
+    --syn-font-display: "Fraunces", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="publishing"], .syn-root [data-syn-font="publishing"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Newsreader", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="academic"], .syn-root [data-syn-font="academic"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "Source Serif 4", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="professional-editorial"], .syn-root [data-syn-font="professional-editorial"]) {
+    --syn-font: "Lato", system-ui, sans-serif;
+    --syn-font-display: "Libre Baskerville", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="wellness"], .syn-root [data-syn-font="wellness"]) {
+    --syn-font: "Nunito Sans", system-ui, sans-serif;
+    --syn-font-display: "Lora", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="developer"], .syn-root [data-syn-font="developer"]) {
+    --syn-font: "Geist", system-ui, sans-serif;
+    --syn-font-display: "Geist", system-ui, sans-serif;
+    --syn-mono: "Geist Mono", ui-monospace, monospace;
+  }
+  :where(.syn-root[data-syn-font="engineering"], .syn-root [data-syn-font="engineering"]) {
+    --syn-font: "IBM Plex Sans", system-ui, sans-serif;
+    --syn-font-display: "IBM Plex Sans", system-ui, sans-serif;
+    --syn-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  :where(.syn-root[data-syn-text-palette="pure-minimal"], .syn-root [data-syn-text-palette="pure-minimal"]) {
+    --syn-type-surface: #FFFFFF;
+    --syn-text-heading: #000000;
+    --syn-text-subheading: #404040;
+    --syn-text-body: #404040;
+    --syn-text-caption: #595959;
+    --syn-text-link: #1D4ED8;
+  }
+  :where(.syn-root[data-syn-text-palette="soft-monochrome"], .syn-root [data-syn-text-palette="soft-monochrome"]) {
+    --syn-type-surface: #FAFAFA;
+    --syn-text-heading: #171717;
+    --syn-text-subheading: #525252;
+    --syn-text-body: #525252;
+    --syn-text-caption: #666666;
+    --syn-text-link: #404040;
+  }
+  :where(.syn-root[data-syn-text-palette="slate-professional"], .syn-root [data-syn-text-palette="slate-professional"]) {
+    --syn-type-surface: #FFFFFF;
+    --syn-text-heading: #0F172A;
+    --syn-text-subheading: #334155;
+    --syn-text-body: #475569;
+    --syn-text-caption: #586579;
+    --syn-text-link: #1D4ED8;
+  }
+  :where(.syn-root[data-syn-text-palette="warm-editorial"], .syn-root [data-syn-text-palette="warm-editorial"]) {
+    --syn-type-surface: #FAF8F4;
+    --syn-text-heading: #292524;
+    --syn-text-subheading: #57534E;
+    --syn-text-body: #57534E;
+    --syn-text-caption: #6B625B;
+    --syn-text-link: #92400E;
+  }
+  :where(.syn-root[data-syn-text-palette="corporate-navy"], .syn-root [data-syn-text-palette="corporate-navy"]) {
+    --syn-type-surface: #FFFFFF;
+    --syn-text-heading: #10213E;
+    --syn-text-subheading: #1E3A5F;
+    --syn-text-body: #475569;
+    --syn-text-caption: #586579;
+    --syn-text-link: #1D4ED8;
+  }
+  :where(.syn-root[data-syn-text-palette="natural-sage"], .syn-root [data-syn-text-palette="natural-sage"]) {
+    --syn-type-surface: #F7F9F5;
+    --syn-text-heading: #1A2E22;
+    --syn-text-subheading: #243D30;
+    --syn-text-body: #43594A;
+    --syn-text-caption: #526659;
+    --syn-text-link: #166534;
+  }
+  :where(.syn-root[data-syn-text-palette="graphite-dark"], .syn-root [data-syn-text-palette="graphite-dark"]) {
+    --syn-type-surface: #121212;
+    --syn-text-heading: #FAFAFA;
+    --syn-text-subheading: #E5E5E5;
+    --syn-text-body: #B3B3B3;
+    --syn-text-caption: #999999;
+    --syn-text-link: #93C5FD;
+  }
+  :where(.syn-root[data-syn-text-palette="midnight-blue"], .syn-root [data-syn-text-palette="midnight-blue"]) {
+    --syn-type-surface: #0B1120;
+    --syn-text-heading: #F8FAFC;
+    --syn-text-subheading: #E2E8F0;
+    --syn-text-body: #CBD5E1;
+    --syn-text-caption: #94A3B8;
+    --syn-text-link: #60A5FA;
+  }
+  :where(.syn-root[data-syn-text-palette="warm-dark"], .syn-root [data-syn-text-palette="warm-dark"]) {
+    --syn-type-surface: #1C1917;
+    --syn-text-heading: #FAFAF9;
+    --syn-text-subheading: #E7E5E4;
+    --syn-text-body: #D6D3D1;
+    --syn-text-caption: #A8A29E;
+    --syn-text-link: #FBBF24;
+  }
+  :where(.syn-root[data-syn-text-palette="oled-minimal"], .syn-root [data-syn-text-palette="oled-minimal"]) {
+    --syn-type-surface: #000000;
+    --syn-text-heading: #FFFFFF;
+    --syn-text-subheading: #E5E5E5;
+    --syn-text-body: #BDBDBD;
+    --syn-text-caption: #A3A3A3;
+    --syn-text-link: #FFFFFF;
+  }
+  :where(.syn-root[data-syn-type-scale="compact-dashboard"], .syn-root [data-syn-type-scale="compact-dashboard"]) {
+    --syn-type-display: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-section: clamp(1.0625rem, 0.9732rem + 0.4464vi, 1.375rem);
+    --syn-type-heading: clamp(1rem, 0.9643rem + 0.1786vi, 1.125rem);
+    --syn-type-body: 0.875rem;
+    --syn-type-page-title: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8750rem + 0.0000vi, 0.875rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="standard-application"], .syn-root [data-syn-type-scale="standard-application"]) {
+    --syn-type-display: clamp(1.5rem, 1.2857rem + 1.0714vi, 2.25rem);
+    --syn-type-section: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-heading: clamp(1.0625rem, 0.9732rem + 0.4464vi, 1.375rem);
+    --syn-type-body: 1rem;
+    --syn-type-page-title: clamp(1.5rem, 1.2857rem + 1.0714vi, 2.25rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8393rem + 0.1786vi, 1rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="marketing"], .syn-root [data-syn-type-scale="marketing"]) {
+    --syn-type-display: clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem);
+    --syn-type-section: clamp(1.875rem, 1.5536rem + 1.6071vi, 3rem);
+    --syn-type-heading: clamp(1.375rem, 1.1964rem + 0.8929vi, 2rem);
+    --syn-type-body: 1.125rem;
+    --syn-type-page-title: clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem);
+    --syn-type-card-heading: clamp(1rem, 0.8571rem + 0.7143vi, 1.5rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="editorial"], .syn-root [data-syn-type-scale="editorial"]) {
+    --syn-type-display: clamp(2.125rem, 1.7321rem + 1.9643vi, 3.5rem);
+    --syn-type-section: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-heading: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-body: 1.125rem;
+    --syn-type-page-title: clamp(2.125rem, 1.7321rem + 1.9643vi, 3.5rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.7500rem + 0.6250vi, 1.3125rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="expressive-display"], .syn-root [data-syn-type-scale="expressive-display"]) {
+    --syn-type-display: clamp(3.375rem, 2.6250rem + 3.7500vi, 6rem);
+    --syn-type-section: clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem);
+    --syn-type-heading: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-body: 1.125rem;
+    --syn-type-page-title: clamp(3.375rem, 2.6250rem + 3.7500vi, 6rem);
+    --syn-type-card-heading: clamp(1.1875rem, 0.9911rem + 0.9821vi, 1.875rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="documentation"], .syn-root [data-syn-type-scale="documentation"]) {
+    --syn-type-display: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-section: clamp(1.3125rem, 1.1518rem + 0.8036vi, 1.875rem);
+    --syn-type-heading: clamp(1.125rem, 1.0179rem + 0.5357vi, 1.5rem);
+    --syn-type-body: 1rem;
+    --syn-type-page-title: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8036rem + 0.3571vi, 1.125rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="reading-optimized"], .syn-root [data-syn-type-scale="reading-optimized"]) {
+    --syn-type-display: clamp(1.6875rem, 1.4196rem + 1.3393vi, 2.625rem);
+    --syn-type-section: clamp(1.375rem, 1.1964rem + 0.8929vi, 2rem);
+    --syn-type-heading: clamp(1.125rem, 1.0179rem + 0.5357vi, 1.5rem);
+    --syn-type-body: 1.25rem;
+    --syn-type-page-title: clamp(1.6875rem, 1.4196rem + 1.3393vi, 2.625rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8036rem + 0.3571vi, 1.125rem);
+    --syn-leading-body: 1.75;
+  }
 }
 @layer syn.base {
   :where(.syn-root), :where(.syn-root) *, :where(.syn-root) *::before, :where(.syn-root) *::after { box-sizing: border-box; }
@@ -395,6 +773,15 @@
     display: none !important;
   }
   .syn-root :where([data-syn-theme]) { color: var(--syn-text); background-color: var(--syn-bg); }
+  /* Apply the opt-in UI font to inherited text and native controls as well
+     as component roles. Nested explicit themes reset the inherited UI font. */
+  :where(.syn-root[data-syn-typography="application"],
+         .syn-root [data-syn-typography="application"],
+         .syn-root[data-syn-typography="application"] [data-syn-theme],
+         .syn-root [data-syn-typography="application"] [data-syn-theme]) {
+    font-family: var(--syn-font-ui);
+  }
+  .syn-root[data-syn-typography="application"] { font-family: var(--syn-font-ui); }
   .syn-root.syn-page { min-height: 100svh; }
   .syn-root :where(h1,h2,h3,h4,p) { margin-block-start: 0; }
   .syn-root :where(h1,h2,h3,h4) { line-height: 1.12; letter-spacing: -.025em; overflow-wrap: anywhere; }
@@ -494,8 +881,13 @@
     &.syn-logo { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; font: 700 .95rem/1 var(--syn-mono); letter-spacing: .22em; text-decoration: none; color: var(--syn-text); }
     &.syn-eyebrow { font: 700 var(--syn-type-xs)/1.4 var(--syn-font-ui); letter-spacing: .15em; text-transform: uppercase; color: var(--syn-accent); }
     &.syn-title, &.syn-display { font-family: var(--syn-font-display); font-size: var(--syn-type-display); line-height: 1.08; letter-spacing: var(--syn-tracking-display); margin-block: 1rem; max-width: var(--syn-display-measure, 14ch); text-wrap: balance; }
+    /* Guard long identifiers in constrained grids. */
+    &.syn-title, &.syn-display, &.syn-heading, &.syn-section-heading { min-inline-size: 0; overflow-wrap: anywhere; }
     &.syn-heading { font-family: var(--syn-font-display); font-size: var(--syn-type-heading); line-height: 1.2; margin-block: .5rem 1rem; }
     &.syn-section-heading { font: 650 var(--syn-type-section)/1.16 var(--syn-font-display); letter-spacing: -.03em; margin-block: .5rem 1rem; max-inline-size: var(--syn-section-heading-measure, 32ch); text-wrap: balance; }
+    /* Application roles are additive: existing display and heading classes retain their defaults. */
+    &.syn-page-title { font: 650 var(--syn-type-page-title)/1.2 var(--syn-font-ui); letter-spacing: -.025em; margin-block: 0 var(--syn-space-1); min-inline-size: 0; overflow-wrap: anywhere; }
+    &.syn-card-heading { font: 600 var(--syn-type-card-heading)/1.35 var(--syn-font-ui); margin-block: 0 var(--syn-space-1); min-inline-size: 0; overflow-wrap: anywhere; }
     &.syn-body { font: 400 var(--syn-type-body)/var(--syn-leading-body) var(--syn-font-ui); }
     &.syn-text-support { font: 400 var(--syn-type-sm)/1.5 var(--syn-font-ui); color: var(--syn-text-subtle); }
     /* Opt-in vertical rhythm; does not alter unwrapped host document styles. */
@@ -538,6 +930,61 @@
     &.syn-alert--warning { border-inline-start-color: var(--syn-warning); }
     &.syn-code { font: .85em/1.5 var(--syn-mono); overflow-wrap: anywhere; background: var(--syn-surface-hi); padding: .12em .35em; }
     @media (forced-colors: active) { &.syn-badge, &.syn-alert { border-color: CanvasText; } }
+
+    /* Opt-in role classes compose with the existing semantic heading classes. */
+    &.syn-type-heading { color: var(--syn-text-heading); min-inline-size: 0; overflow-wrap: anywhere; }
+    &.syn-type-subheading { color: var(--syn-text-subheading); font-family: var(--syn-font-ui); font-size: var(--syn-type-body); line-height: var(--syn-leading-body); max-inline-size: 65ch; overflow-wrap: anywhere; }
+    &.syn-type-body { color: var(--syn-text-body); font: 400 var(--syn-type-body)/var(--syn-leading-body) var(--syn-font-ui); overflow-wrap: anywhere; }
+    &.syn-type-caption { color: var(--syn-text-caption); font-size: var(--syn-type-xs); }
+    &.syn-type-link { color: var(--syn-text-link); text-decoration: underline; }
+    &.syn-type-heading--minimal-bold { font-weight: 700; letter-spacing: -.035em; }
+    &.syn-type-heading--balanced { text-wrap: balance; font-weight: 650; }
+    &.syn-type-heading--centered { text-align: center; margin-inline: auto; text-wrap: balance; }
+    &.syn-type-heading--enterprise { font-family: var(--syn-font-ui); font-weight: 650; letter-spacing: -.02em; }
+    &.syn-type-heading--technical { font-family: var(--syn-mono); letter-spacing: -.04em; }
+    &.syn-type-heading--accent { color: var(--syn-text-link); }
+    &.syn-type-heading--vertical-accent { border-inline-start: .2em solid currentColor; padding-inline-start: .45em; }
+    &.syn-type-heading--numbered { font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+    &.syn-type-heading--editorial-serif { font-family: Georgia, serif; font-weight: 500; line-height: 1.18; }
+    &.syn-type-heading--ultralight { font-weight: 300; letter-spacing: -.035em; }
+    &.syn-type-heading--heavy { font-weight: 900; letter-spacing: -.04em; }
+    &.syn-type-heading--condensed { font-family: 'Arial Narrow', 'Roboto Condensed', sans-serif; font-weight: 700; }
+    &.syn-type-heading--wide { letter-spacing: .065em; font-weight: 600; }
+    &.syn-type-heading--uppercase { text-transform: uppercase; letter-spacing: .06em; }
+    &.syn-type-heading--underline { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .07em; }
+    &.syn-type-heading--section-rule { border-block-end: 1px solid currentColor; padding-block-end: .45em; }
+    &.syn-type-heading--top-rule { border-block-start: 1px solid currentColor; padding-block-start: .45em; }
+    &.syn-type-heading--double-rule { border-block: 3px double currentColor; padding-block: .35em; }
+    &.syn-type-heading--compact { font-size: var(--syn-type-heading); line-height: 1.2; }
+    &.syn-type-heading--large-display { font-size: var(--syn-type-display); line-height: 1.06; }
+    &.syn-type-heading--italic { font-style: italic; font-weight: 500; }
+    &.syn-type-heading--small-caps { font-variant-caps: small-caps; letter-spacing: .04em; }
+    &.syn-type-heading--flush-end { text-align: end; }
+    &.syn-type-heading--monospace { font-family: var(--syn-mono); font-weight: 500; }
+    &.syn-type-heading--relaxed { line-height: 1.4; letter-spacing: 0; }
+    &.syn-type-heading--tight { line-height: 1.05; letter-spacing: -.055em; }
+    &.syn-type-heading--short-measure { max-inline-size: 14ch; text-wrap: balance; }
+    &.syn-type-heading--long-measure { max-inline-size: 34ch; text-wrap: pretty; }
+    &.syn-type-heading--accent-rule { border-block-end: .12em solid var(--syn-text-link); padding-block-end: .3em; }
+    &.syn-type-heading--quiet { font-weight: 500; letter-spacing: -.015em; }
+    &.syn-type-subheading--standard { font-weight: 400; }
+    &.syn-type-subheading--lead { font-size: calc(var(--syn-type-body) * 1.125); line-height: 1.55; }
+    &.syn-type-subheading--compact { font-size: var(--syn-type-sm); line-height: 1.4; }
+    &.syn-type-subheading--centered { text-align: center; margin-inline: auto; }
+    &.syn-type-subheading--eyebrow { font-size: var(--syn-type-xs); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+    &.syn-type-subheading--accent { color: var(--syn-text-link); }
+    &.syn-type-subheading--strong { font-weight: 650; }
+    &.syn-type-subheading--editorial { font-family: Georgia, serif; line-height: 1.7; }
+    &.syn-type-subheading--italic { font-style: italic; }
+    &.syn-type-subheading--technical { font-family: var(--syn-mono); }
+    &.syn-type-subheading--rule { border-block-start: 1px solid currentColor; padding-block-start: .6em; }
+    &.syn-type-subheading--vertical-accent { border-inline-start: 2px solid currentColor; padding-inline-start: .75em; }
+    &.syn-type-subheading--short-measure { max-inline-size: 40ch; text-wrap: balance; }
+    &.syn-type-subheading--long-measure { max-inline-size: 72ch; text-wrap: pretty; }
+    &.syn-type-subheading--spaced { letter-spacing: .04em; line-height: 1.75; }
+    &[data-syn-text-palette] { background-color: var(--syn-type-surface); color: var(--syn-text-body); }
+    &[data-syn-font] { font-family: var(--syn-font-ui); }
+    &[data-syn-type-scale] { font-size: var(--syn-type-body); line-height: var(--syn-leading-body); }
   }
 }
 @layer syn.components {
@@ -822,7 +1269,7 @@
         margin: .5rem 0 0;
         position-anchor: auto;
         position-area: bottom;
-        position-try-fallbacks: flip-block, flip-inline;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
       }
     }
     /* Compact, scriptless action-panel presentation. Links/buttons retain Tab behavior.
@@ -838,6 +1285,30 @@
       padding: .35rem;
       border-color: var(--syn-border-floating);
       background: var(--syn-surface-floating);
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--compact {
+      min-inline-size: min(10rem, calc(100vw - 2rem));
+      max-inline-size: min(12rem, calc(100vw - 2rem));
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--wide {
+      inline-size: min(30rem, calc(100vw - 2rem));
+      max-inline-size: min(30rem, calc(100vw - 2rem));
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--align-start {
+      inset-inline-start: 1rem;
+      inset-inline-end: auto;
+    }
+    &.syn-popover.syn-dropdown.syn-dropdown--align-end {
+      inset-inline-start: auto;
+      inset-inline-end: 1rem;
+    }
+    &.syn-dropdown--comfortable .syn-dropdown__item { min-block-size: 3.25rem; }
+    &.syn-dropdown__icon, &.syn-dropdown__indicator { flex: none; }
+    &.syn-dropdown__content { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+    &.syn-dropdown__description {
+      display: block;
+      color: var(--syn-text-subtle);
+      font: 450 var(--syn-type-xs)/1.4 var(--syn-font-ui);
     }
     &.syn-dropdown__item {
       display: flex;
@@ -921,21 +1392,28 @@
     @supports (position-area: block-end) {
       &.syn-popover.syn-popover--anchored {
         position-area: block-end span-inline-end;
-        position-try-fallbacks: flip-block, flip-inline;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
         inset: auto;
         margin: .5rem 0;
         /* Base overlay max-width/max-height already bound physical axes. */
       }
-      /* Preserve the compact dropdown width even with logical anchor placement. */
-      &.syn-popover.syn-dropdown.syn-popover--anchored {
-        max-inline-size: min(22rem, calc(100vw - 2rem));
+      &.syn-popover.syn-dropdown.syn-popover--anchored.syn-dropdown--align-start {
+        inset: auto;
+        position-area: block-end span-inline-end;
       }
+      &.syn-popover.syn-dropdown.syn-popover--anchored.syn-dropdown--align-end {
+        inset: auto;
+        position-area: block-end span-inline-start;
+      }
+      /* Keep the base or explicit width variant; anchor placement must not
+         override the compact/wide constraints. */
     }
     /* At browser zoom or in a short landscape viewport, neither side of
        the trigger may have room for a menu. Center the scrollable native
        popover instead of clipping its bottom actions outside the viewport. */
     @media (max-height: 30rem) {
-      &.syn-popover.syn-dropdown.syn-popover--anchored {
+      &.syn-popover.syn-dropdown.syn-popover--anchored,
+      &.syn-popover.syn-dropdown.syn-popover--anchored:is(.syn-dropdown--align-start, .syn-dropdown--align-end) {
         position-area: none;
         position-try-fallbacks: none;
         inset: .5rem;
@@ -1527,6 +2005,19 @@
     border: 1px solid var(--syn-frame);
     border-radius: var(--syn-radius);
     background: var(--syn-surface-recessed);
+    font-family: var(--syn-mono);
+    font-size: var(--syn-type-sm);
+  }
+  /* Markdown generators often attach syntax-highlighter classes to pre.
+     In opt-in prose, preserve their foreground/background colors while
+     giving classed code the same inset, measure and local scrolling. */
+  :is(.syn-root.syn-semantic, .syn-root .syn-semantic).syn-prose :where(pre[class]:not([data-syn-semantic])) {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    overflow-x: auto;
+    padding: var(--syn-space-2);
+    border: 1px solid var(--syn-frame);
+    border-radius: var(--syn-radius);
     font-family: var(--syn-mono);
     font-size: var(--syn-type-sm);
   }
@@ -2563,6 +3054,39 @@
 /* Optional native HTML recipes: no runtime JavaScript or global selectors.
    Load after Syntyr core or alongside selective component imports. */
 @layer syn.recipes {
+  /* Native modal layouts composed with syn-dialog; no opening runtime. */
+  :where(.syn-root.syn-drawer, .syn-root .syn-drawer):where(dialog.syn-dialog),
+  :where(.syn-root.syn-bottom-sheet, .syn-root .syn-bottom-sheet):where(dialog.syn-dialog) {
+    position: fixed;
+    box-sizing: border-box;
+    inset: auto;
+    margin: 0;
+    max-width: 100vw;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: max(1rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) max(1rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+    overflow-wrap: anywhere;
+  }
+  :where(.syn-root.syn-drawer, .syn-root .syn-drawer):where(dialog.syn-dialog) {
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: min(28rem, 100vw);
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  :where(.syn-root.syn-bottom-sheet, .syn-root .syn-bottom-sheet):where(dialog.syn-dialog) {
+    inset-inline: 0;
+    inset-block-end: 0;
+    margin-inline: auto;
+    width: min(36rem, 100vw);
+    max-height: 85vh;
+    max-height: 85dvh;
+    border-radius: var(--syn-radius) var(--syn-radius) 0 0;
+  }
+
   :where(.syn-root.syn-field--floating, .syn-root .syn-field--floating) {
     position: relative;
     display: grid;
@@ -2772,6 +3296,47 @@
     }
   }
 }
+
+/* Common native controls. Real input state is authoritative; no synthetic ARIA state. */
+@layer syn.recipes {
+  :where(.syn-root, .syn-root *) {
+    &.syn-switch-control {
+      display: flex; align-items: center; flex-wrap: wrap; gap: .75rem;
+      min-block-size: 2.75rem; min-inline-size: 0;
+    }
+    &.syn-switch-control > input[type="checkbox"][role="switch"] {
+      appearance: none; flex: none; inline-size: 2.75rem; block-size: 1.5rem;
+      margin: 0; border: 2px solid var(--syn-border-default);
+      border-radius: 999px; background: var(--syn-surface-recessed);
+      color: var(--syn-text); position: relative; cursor: pointer;
+    }
+    &.syn-switch-control > input[type="checkbox"][role="switch"]::before {
+      content: ""; position: absolute; inset-block-start: .125rem; inset-inline-start: .125rem;
+      inline-size: 1rem; block-size: 1rem; border-radius: 50%; background: currentColor;
+    }
+    &.syn-switch-control > input[type="checkbox"][role="switch"]:checked {
+      background: var(--syn-accent); color: var(--syn-on-accent); border-color: var(--syn-accent);
+    }
+    &.syn-switch-control > input[type="checkbox"][role="switch"]:checked::before {
+      inset-inline-start: auto; inset-inline-end: .125rem;
+    }
+    &.syn-switch-control > input:focus-visible { outline: 2px solid var(--syn-border-focus); outline-offset: 3px; }
+    &.syn-switch-control > input:disabled { opacity: .55; cursor: not-allowed; }
+    &.syn-switch-control > label { cursor: pointer; min-block-size: 2.75rem; display: flex; align-items: center; }
+    &.syn-otp-input { font-family: var(--syn-mono); font-variant-numeric: tabular-nums; letter-spacing: .12em; max-inline-size: 100%; }
+    &.syn-date-range {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+      gap: var(--syn-space-2); min-inline-size: 0;
+    }
+    &.syn-date-range > label, &.syn-date-range input { min-inline-size: 0; max-inline-size: 100%; }
+  }
+  @media (forced-colors: active) {
+    :where(.syn-root, .syn-root *) .syn-switch-control > input[type="checkbox"][role="switch"] {
+      appearance: auto; inline-size: 1.25rem; block-size: 1.25rem;
+    }
+    :where(.syn-root, .syn-root *) .syn-switch-control > input[type="checkbox"][role="switch"]::before { content: none; }
+  }
+}
 /* Optional email-product presentation. Does not style outbound HTML email.
    Load after syntyr.core.css. Forms, selection, sending and persistence are host owned. */
 @layer syn.email {
@@ -2861,6 +3426,59 @@
       }
     }
   }
+}
+/* Optional conversational presentation. Transport, sanitization and state are host-owned. */
+@layer syn.chat {
+  :where(.syn-root, .syn-root *) {
+    &.syn-chat-workspace { container: syn-chat / inline-size; min-inline-size: 0; }
+    &.syn-chat-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--syn-space-3); min-inline-size: 0; }
+    &.syn-chat-sidebar { min-inline-size: 0; padding: var(--syn-space-3); background: var(--syn-surface); border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius); }
+    &.syn-chat-history { list-style: none; padding: 0; margin: 0; }
+    &.syn-chat-history a { display: block; padding: .65rem; min-block-size: 44px; color: var(--syn-text); text-decoration: none; overflow-wrap: anywhere; border-radius: var(--syn-radius); }
+    &.syn-chat-history a:hover { background: var(--syn-surface-hover); }
+    &.syn-chat-history a[aria-current="page"] { background: var(--syn-accent-soft); font-weight: 650; }
+    &.syn-chat-main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--syn-space-3); min-inline-size: 0; min-block-size: 0; }
+    &.syn-chat-header, &.syn-chat-actions, &.syn-chat-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--syn-space-2); min-inline-size: 0; }
+    &.syn-chat-header { justify-content: space-between; }
+    &.syn-chat-transcript { display: grid; align-content: start; gap: var(--syn-space-4); min-inline-size: 0; min-block-size: 0; list-style: none; margin: 0; padding: var(--syn-space-2); }
+    &.syn-chat-transcript[data-syn-scroll="contained"] { max-block-size: 55dvh; overflow: auto; overscroll-behavior: contain; }
+    &.syn-chat-message { display: grid; gap: var(--syn-space-2); min-inline-size: 0; inline-size: 100%; max-inline-size: 48rem; justify-self: center; overflow-wrap: anywhere; }
+    &.syn-chat-message[data-syn-role="user"] { inline-size: fit-content; max-inline-size: min(88%, 38rem); justify-self: end; background: var(--syn-surface-recessed); border-radius: calc(var(--syn-radius) * 1.5); padding: var(--syn-space-3); }
+    &.syn-chat-message:is([data-syn-role="tool"], [data-syn-role="system"]) { border-inline-start: 2px solid var(--syn-border-default); padding-inline-start: var(--syn-space-2); }
+    &.syn-chat-author { color: var(--syn-muted); font-size: var(--syn-type-sm); font-weight: 650; }
+    &.syn-chat-content { min-inline-size: 0; line-height: 1.65; overflow-wrap: anywhere; }
+    &.syn-chat-content > :first-child { margin-block-start: 0; }
+    &.syn-chat-content > :last-child { margin-block-end: 0; }
+    &.syn-chat-content :where(img, video) { max-inline-size: 100%; block-size: auto; }
+    &.syn-chat-content pre, &.syn-chat-table { max-inline-size: 100%; overflow-x: auto; }
+    &.syn-chat-content pre { padding: var(--syn-space-3); background: var(--syn-surface-recessed); border: 1px solid var(--syn-border-subtle); border-radius: var(--syn-radius); white-space: pre; overflow-wrap: normal; }
+    &.syn-chat-content[data-syn-format="plain"] { white-space: pre-wrap; }
+    &.syn-chat-artifact, &.syn-chat-receipt, &.syn-chat-composer { min-inline-size: 0; border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius); background: var(--syn-surface); padding: var(--syn-space-3); overflow-wrap: anywhere; }
+    &.syn-chat-artifact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--syn-space-2); }
+    &.syn-chat-composer { display: grid; gap: var(--syn-space-2); inline-size: 100%; max-inline-size: 48rem; justify-self: center; border-radius: calc(var(--syn-radius) * 1.5); }
+    &.syn-chat-composer:focus-within { border-color: var(--syn-focus-ring); }
+    &.syn-chat-composer textarea { inline-size: 100%; min-block-size: 5rem; max-block-size: 16rem; resize: vertical; }
+    &.syn-chat-composer input[type="file"] { max-inline-size: 100%; min-inline-size: 0; }
+    &.syn-chat-attachments { display: flex; flex-wrap: wrap; gap: var(--syn-space-2); list-style: none; padding: 0; margin: 0; }
+    &.syn-chat-attachments > li { min-inline-size: 0; max-inline-size: 100%; border: 1px solid var(--syn-border-subtle); border-radius: var(--syn-radius); padding: .5rem; overflow-wrap: anywhere; }
+    &.syn-chat-toolbar > :last-child { margin-inline-start: auto; }
+    &.syn-chat-status { color: var(--syn-muted); font-size: var(--syn-type-sm); }
+    &.syn-chat-status[data-syn-state="streaming"]::before { content: ""; display: inline-block; inline-size: .55em; block-size: .55em; margin-inline-end: .5em; border-radius: 50%; background: currentColor; animation: syn-chat-pulse 1.3s ease-in-out infinite; }
+    &.syn-chat-status[data-syn-state="error"] { font-weight: 650; }
+    &.syn-chat-status[data-syn-state="cancelled"] { font-style: italic; }
+    &.syn-chat-history a:focus-visible, &.syn-chat-receipt summary:focus-visible, &.syn-chat-content pre:focus-visible, &.syn-chat-table:focus-visible { outline: 2px solid var(--syn-focus-ring); outline-offset: 2px; }
+    @container syn-chat (min-width: 48rem) {
+      &.syn-chat-layout { grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      &.syn-chat-status[data-syn-state="streaming"]::before { animation: none; }
+    }
+    @media (forced-colors: active) {
+      &.syn-chat-sidebar, &.syn-chat-composer, &.syn-chat-artifact, &.syn-chat-receipt, &.syn-chat-message[data-syn-role="user"] { border: 1px solid CanvasText; }
+      &.syn-chat-history a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
+    }
+  }
+  @keyframes syn-chat-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 }
 /* Optional original frame treatments: pure CSS, independently loadable.
    Pair .syn-frame with exactly one shape modifier. No canvas, images or JS.
@@ -3227,9 +3845,38 @@
       display: inline-block;
       animation: syn-ascii-loader min(var(--syn-ascii-duration, 2s), 5s) steps(8, end) both;
     }
+    /* Literal glyph frame strips; width is reserved by the widest frame.
+       Decorative opt-in only, four or eight frames, at most two changes/sec.
+       With no animation (including after completion), the first frame remains. */
+    &.syn-glyph-cycle:where([aria-hidden="true"]) {
+      display: inline-block;
+      block-size: calc(1.4em * clamp(1, var(--syn-glyph-rows, 1), 4));
+      max-inline-size: 100%;
+      overflow: hidden;
+      vertical-align: middle;
+      font-family: var(--syn-mono, ui-monospace, monospace);
+      font-variant-ligatures: none;
+      font-kerning: none;
+      line-height: 1.4;
+      white-space: pre;
+      writing-mode: horizontal-tb;
+      direction: ltr;
+      & > .syn-glyph-cycle__strip { display: block; }
+      & > .syn-glyph-cycle__strip > .syn-glyph-cycle__frame {
+        display: block;
+        block-size: calc(1.4em * clamp(1, var(--syn-glyph-rows, 1), 4));
+      }
+      &[data-syn-glyph-frames="4"] > .syn-glyph-cycle__strip {
+        animation: syn-glyph-frames clamp(2s, var(--syn-glyph-duration, 2.4s), 5s) steps(4, end);
+      }
+      &[data-syn-glyph-frames="8"] > .syn-glyph-cycle__strip {
+        animation: syn-glyph-frames clamp(4s, var(--syn-glyph-duration, 4s), 5s) steps(8, end);
+      }
+    }
     @media (prefers-reduced-motion: reduce), (forced-colors: active), (prefers-contrast: more), print {
       &.syn-ascii--typewriter, &.syn-ascii--wave, &.syn-ascii--rain,
       &.syn-ascii--decode, &.syn-ascii--loader { animation: none; }
+      &.syn-glyph-cycle:where([aria-hidden="true"])[data-syn-glyph-frames] > .syn-glyph-cycle__strip { animation: none; }
       &.syn-ascii--gradient, &.syn-ascii--scan { mask-image: none; }
       &.syn-ascii--dither { opacity: 1; }
       &.syn-ascii--phosphor { text-shadow: none; }
@@ -3255,6 +3902,7 @@
     to { letter-spacing: var(--syn-ascii-spacing, 0); }
   }
   @keyframes syn-ascii-loader { to { transform: rotate(360deg); } }
+  @keyframes syn-glyph-frames { to { transform: translateY(-100%); } }
 }
 /* Optional static effects. */
 @layer syn.effects {
@@ -3545,6 +4193,25 @@
 
   /* Website UI animations are separate from scroll-linked and icon motion.
      No baseline state is hidden; no animation runs without data-syn-animate. */
+  @keyframes syn-animate-fade-in-up { from { opacity: 0; translate: 0 var(--syn-animation-distance, 1rem); } to { opacity: 1; translate: 0 0; } }
+  @keyframes syn-animate-fade-out-up { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 calc(-1 * var(--syn-animation-distance, 1rem)); } }
+  @keyframes syn-animate-slide-out-up { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 calc(-1 * var(--syn-animation-distance, 1rem)); } }
+  @keyframes syn-animate-fade-in-down { from { opacity: 0; translate: 0 calc(-1 * var(--syn-animation-distance, 1rem)); } to { opacity: 1; translate: 0 0; } }
+  @keyframes syn-animate-fade-out-down { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 var(--syn-animation-distance, 1rem); } }
+  @keyframes syn-animate-slide-out-down { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 var(--syn-animation-distance, 1rem); } }
+  @keyframes syn-animate-fade-in-left { from { opacity: 0; translate: var(--syn-animation-distance, 1rem) 0; } to { opacity: 1; translate: 0 0; } }
+  @keyframes syn-animate-fade-out-left { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: calc(-1 * var(--syn-animation-distance, 1rem)) 0; } }
+  @keyframes syn-animate-slide-out-left { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: calc(-1 * var(--syn-animation-distance, 1rem)) 0; } }
+  @keyframes syn-animate-fade-in-right { from { opacity: 0; translate: calc(-1 * var(--syn-animation-distance, 1rem)) 0; } to { opacity: 1; translate: 0 0; } }
+  @keyframes syn-animate-fade-out-right { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: var(--syn-animation-distance, 1rem) 0; } }
+  @keyframes syn-animate-slide-out-right { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: var(--syn-animation-distance, 1rem) 0; } }
+  @keyframes syn-animate-page-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes syn-animate-page-fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes syn-animate-shadow-bottom-pulse { 0%, 100% { box-shadow: 0 2px 4px -3px var(--syn-scroll-shadow-color, #0006); } 50% { box-shadow: 0 10px 14px -6px var(--syn-scroll-shadow-color, #0006); } }
+  @keyframes syn-animate-electron-burst { from { stroke-opacity: 1; stroke-dasharray: .025 .045 .025 .045 .025 .835; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .025 .045 .025 .045 .025 .835; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-dual { from { stroke-opacity: 1; stroke-dasharray: .08 .42; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .08 .42; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-dotted { from { stroke-opacity: 1; stroke-dasharray: .015 .085; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .015 .085; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-comet { from { stroke-opacity: 1; stroke-dasharray: .12 .025 .035 .025 .015 .78; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .12 .025 .035 .025 .015 .78; stroke-dashoffset: -1; } }
   @keyframes syn-animate-fade-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes syn-animate-fade-out { from { opacity: 1; } to { opacity: 0; } }
   @keyframes syn-animate-slide-up {
@@ -3602,6 +4269,35 @@
     to { opacity: 1; rotate: y 0deg; }
   }
 
+  /* SVG stroke lengths use pathLength="1"; static paths remain visible. */
+  @keyframes syn-animate-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(-1 * var(--syn-animation-distance, 1rem)); } }
+  @keyframes syn-animate-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -8deg; } 75% { rotate: 8deg; } }
+  @keyframes syn-animate-heartbeat { 0%, 100% { scale: 1; } 20%, 45% { scale: 1.12; } 32%, 60% { scale: 1; } }
+  @keyframes syn-animate-swing { 0%, 100% { rotate: 0deg; } 30% { rotate: 12deg; } 70% { rotate: -12deg; } }
+  @keyframes syn-animate-blur-in { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
+  @keyframes syn-animate-skew-in { from { opacity: 0; transform: skewX(-12deg); } to { opacity: 1; transform: skewX(0deg); } }
+  @keyframes syn-animate-expand-in { from { opacity: 0; scale: .5 1; } to { opacity: 1; scale: 1 1; } }
+  @keyframes syn-animate-flip-out { from { opacity: 1; rotate: y 0deg; } to { opacity: 0; rotate: y 80deg; } }
+  @keyframes syn-animate-stroke-draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+  @keyframes syn-animate-stroke-erase { from { stroke-dasharray: 1 1; stroke-dashoffset: 0; } to { stroke-dasharray: 1 1; stroke-dashoffset: 1; } }
+  @keyframes syn-animate-stroke-draw-erase { 0%, 100% { stroke-dasharray: 1 1; stroke-dashoffset: 1; } 50% { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+  @keyframes syn-animate-stroke-flow { from { stroke-dasharray: .15 .1; stroke-dashoffset: 1; } to { stroke-dasharray: .15 .1; stroke-dashoffset: 0; } }
+  @keyframes syn-animate-stroke-pulse { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .3; } }
+
+  /* Decorative charge packets travel along normalized SVG paths. A separate static track remains visible. */
+  @keyframes syn-animate-electron-flow { from { stroke-opacity: 1; stroke-dasharray: .08 .92; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .08 .92; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-reverse { from { stroke-opacity: 1; stroke-dasharray: .08 .92; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .08 .92; stroke-dashoffset: 1; } }
+  @keyframes syn-animate-electron-train { from { stroke-opacity: 1; stroke-dasharray: .04 .21; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .04 .21; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-packet { from { stroke-opacity: 1; stroke-dasharray: .12 .04 .04 .8; stroke-dashoffset: 0; } to { stroke-opacity: 1; stroke-dasharray: .12 .04 .04 .8; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-surge { 0% { stroke-opacity: 0; stroke-dasharray: .03 .97; stroke-dashoffset: 0; } 30% { stroke-opacity: 1; stroke-dasharray: .25 .75; } 80% { stroke-opacity: 1; } 100% { stroke-opacity: 0; stroke-dasharray: .03 .97; stroke-dashoffset: -1; } }
+  @keyframes syn-animate-electron-scan { 0%, 100% { stroke-opacity: 1; stroke-dasharray: .16 .84; stroke-dashoffset: 0; } 50% { stroke-opacity: 1; stroke-dasharray: .16 .84; stroke-dashoffset: -1; } }
+
+  /* Minimalist grid traces: short packets over separate thin static tracks. */
+  @keyframes syn-animate-grid-trace-flow { from { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: 0; } to { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: -1; } }
+  @keyframes syn-animate-grid-trace-reverse { from { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: 0; } to { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-packet-length, .06) var(--syn-grid-packet-gap, .94); stroke-dashoffset: 1; } }
+  @keyframes syn-animate-grid-trace-pulse { 0% { stroke-opacity: 0; stroke-dasharray: var(--syn-grid-packet-length, .04) var(--syn-grid-packet-gap, .96); stroke-dashoffset: 0; } 35% { stroke-opacity: var(--syn-grid-signal-opacity, .9); stroke-dasharray: var(--syn-grid-pulse-length, .16) var(--syn-grid-pulse-gap, .84); } 100% { stroke-opacity: 0; stroke-dasharray: var(--syn-grid-packet-length, .04) var(--syn-grid-packet-gap, .96); stroke-dashoffset: -1; } }
+  @keyframes syn-animate-grid-trace-scan { 0%, 100% { stroke-opacity: var(--syn-grid-signal-opacity, .85); stroke-dasharray: var(--syn-grid-packet-length, .12) var(--syn-grid-packet-gap, .88); stroke-dashoffset: 0; } 50% { stroke-opacity: var(--syn-grid-signal-opacity, .85); stroke-dasharray: var(--syn-grid-packet-length, .12) var(--syn-grid-packet-gap, .88); stroke-dashoffset: -1; } }
+
   /* CSS-only playback controls. Looping is never the default. Reduced motion
      gets a static document because no animation rule is activated for it. */
   @media (prefers-reduced-motion: no-preference) {
@@ -3624,6 +4320,63 @@
       :where(.syn-root[data-syn-animate], .syn-root [data-syn-animate]) {
         animation-duration: calc(var(--syn-animation-duration, 420ms) / var(--syn-animation-speed, 1));
       }
+    }
+    :where(.syn-root[data-syn-animate="fade-in-up"], .syn-root [data-syn-animate="fade-in-up"]) {
+      --syn-animation-keyframes: syn-animate-fade-in-up;
+    }
+    :where(.syn-root[data-syn-animate="fade-out-up"], .syn-root [data-syn-animate="fade-out-up"]) {
+      --syn-animation-keyframes: syn-animate-fade-out-up;
+    }
+    :where(.syn-root[data-syn-animate="slide-out-up"], .syn-root [data-syn-animate="slide-out-up"]) {
+      --syn-animation-keyframes: syn-animate-slide-out-up;
+    }
+    :where(.syn-root[data-syn-animate="fade-in-down"], .syn-root [data-syn-animate="fade-in-down"]) {
+      --syn-animation-keyframes: syn-animate-fade-in-down;
+    }
+    :where(.syn-root[data-syn-animate="fade-out-down"], .syn-root [data-syn-animate="fade-out-down"]) {
+      --syn-animation-keyframes: syn-animate-fade-out-down;
+    }
+    :where(.syn-root[data-syn-animate="slide-out-down"], .syn-root [data-syn-animate="slide-out-down"]) {
+      --syn-animation-keyframes: syn-animate-slide-out-down;
+    }
+    :where(.syn-root[data-syn-animate="fade-in-left"], .syn-root [data-syn-animate="fade-in-left"]) {
+      --syn-animation-keyframes: syn-animate-fade-in-left;
+    }
+    :where(.syn-root[data-syn-animate="fade-out-left"], .syn-root [data-syn-animate="fade-out-left"]) {
+      --syn-animation-keyframes: syn-animate-fade-out-left;
+    }
+    :where(.syn-root[data-syn-animate="slide-out-left"], .syn-root [data-syn-animate="slide-out-left"]) {
+      --syn-animation-keyframes: syn-animate-slide-out-left;
+    }
+    :where(.syn-root[data-syn-animate="fade-in-right"], .syn-root [data-syn-animate="fade-in-right"]) {
+      --syn-animation-keyframes: syn-animate-fade-in-right;
+    }
+    :where(.syn-root[data-syn-animate="fade-out-right"], .syn-root [data-syn-animate="fade-out-right"]) {
+      --syn-animation-keyframes: syn-animate-fade-out-right;
+    }
+    :where(.syn-root[data-syn-animate="slide-out-right"], .syn-root [data-syn-animate="slide-out-right"]) {
+      --syn-animation-keyframes: syn-animate-slide-out-right;
+    }
+    :where(.syn-root[data-syn-animate="page-fade-in"], .syn-root [data-syn-animate="page-fade-in"]) {
+      --syn-animation-keyframes: syn-animate-page-fade-in;
+    }
+    :where(.syn-root[data-syn-animate="page-fade-out"], .syn-root [data-syn-animate="page-fade-out"]) {
+      --syn-animation-keyframes: syn-animate-page-fade-out;
+    }
+    :where(.syn-root[data-syn-animate="shadow-bottom-pulse"], .syn-root [data-syn-animate="shadow-bottom-pulse"]) {
+      --syn-animation-keyframes: syn-animate-shadow-bottom-pulse;
+    }
+    :where(.syn-root[data-syn-animate="electron-burst"][pathLength="1"], .syn-root [data-syn-animate="electron-burst"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-burst;
+    }
+    :where(.syn-root[data-syn-animate="electron-dual"][pathLength="1"], .syn-root [data-syn-animate="electron-dual"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-dual;
+    }
+    :where(.syn-root[data-syn-animate="electron-dotted"][pathLength="1"], .syn-root [data-syn-animate="electron-dotted"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-dotted;
+    }
+    :where(.syn-root[data-syn-animate="electron-comet"][pathLength="1"], .syn-root [data-syn-animate="electron-comet"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-comet;
     }
     :where(.syn-root[data-syn-animate="fade-in"], .syn-root [data-syn-animate="fade-in"]) {
       --syn-animation-keyframes: syn-animate-fade-in;
@@ -3670,6 +4423,102 @@
     }
     :where(.syn-root[data-syn-animate="flip-in"], .syn-root [data-syn-animate="flip-in"]) {
       --syn-animation-keyframes: syn-animate-flip-in;
+    }
+    :where(.syn-root[data-syn-animate="float"], .syn-root [data-syn-animate="float"]) {
+      --syn-animation-keyframes: syn-animate-float;
+    }
+    :where(.syn-root[data-syn-animate="wiggle"], .syn-root [data-syn-animate="wiggle"]) {
+      --syn-animation-keyframes: syn-animate-wiggle;
+    }
+    :where(.syn-root[data-syn-animate="heartbeat"], .syn-root [data-syn-animate="heartbeat"]) {
+      --syn-animation-keyframes: syn-animate-heartbeat;
+    }
+    :where(.syn-root[data-syn-animate="swing"], .syn-root [data-syn-animate="swing"]) {
+      --syn-animation-keyframes: syn-animate-swing;
+    }
+    :where(.syn-root[data-syn-animate="blur-in"], .syn-root [data-syn-animate="blur-in"]) {
+      --syn-animation-keyframes: syn-animate-blur-in;
+    }
+    :where(.syn-root[data-syn-animate="skew-in"], .syn-root [data-syn-animate="skew-in"]) {
+      --syn-animation-keyframes: syn-animate-skew-in;
+    }
+    :where(.syn-root[data-syn-animate="expand-in"], .syn-root [data-syn-animate="expand-in"]) {
+      --syn-animation-keyframes: syn-animate-expand-in;
+    }
+    :where(.syn-root[data-syn-animate="flip-out"], .syn-root [data-syn-animate="flip-out"]) {
+      --syn-animation-keyframes: syn-animate-flip-out;
+    }
+    :where(.syn-root[data-syn-animate="stroke-draw"][pathLength="1"], .syn-root [data-syn-animate="stroke-draw"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-draw;
+    }
+    :where(.syn-root[data-syn-animate="stroke-erase"][pathLength="1"], .syn-root [data-syn-animate="stroke-erase"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-erase;
+    }
+    :where(.syn-root[data-syn-animate="stroke-draw-erase"][pathLength="1"], .syn-root [data-syn-animate="stroke-draw-erase"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-draw-erase;
+    }
+    :where(.syn-root[data-syn-animate="stroke-flow"][pathLength="1"], .syn-root [data-syn-animate="stroke-flow"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-flow;
+    }
+    :where(.syn-root[data-syn-animate="stroke-pulse"][pathLength="1"], .syn-root [data-syn-animate="stroke-pulse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-stroke-pulse;
+    }
+    :where(.syn-root[data-syn-animate="electron-flow"][pathLength="1"], .syn-root [data-syn-animate="electron-flow"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-flow;
+    }
+    :where(.syn-root[data-syn-animate="electron-reverse"][pathLength="1"], .syn-root [data-syn-animate="electron-reverse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-reverse;
+    }
+    :where(.syn-root[data-syn-animate="electron-train"][pathLength="1"], .syn-root [data-syn-animate="electron-train"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-train;
+    }
+    :where(.syn-root[data-syn-animate="electron-packet"][pathLength="1"], .syn-root [data-syn-animate="electron-packet"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-packet;
+    }
+    :where(.syn-root[data-syn-animate="electron-surge"][pathLength="1"], .syn-root [data-syn-animate="electron-surge"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-surge;
+    }
+    :where(.syn-root[data-syn-animate="electron-scan"][pathLength="1"], .syn-root [data-syn-animate="electron-scan"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-electron-scan;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-flow"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-flow"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-flow;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-reverse"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-reverse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-reverse;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-pulse"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-pulse"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-pulse;
+    }
+    :where(.syn-root[data-syn-animate="grid-trace-scan"][pathLength="1"], .syn-root [data-syn-animate="grid-trace-scan"][pathLength="1"]) {
+      --syn-animation-keyframes: syn-animate-grid-trace-scan;
+    }
+    /* Optional wrapper trigger, with equivalent keyboard focus activation. */
+    :where(.syn-root[data-syn-animation-trigger="hover"]:not(:hover):not(:focus-within) [data-syn-animate]) {
+      animation-name: none;
+    }
+    :where(.syn-root[data-syn-animation-trigger="click"] [data-syn-animate],
+           .syn-root[data-syn-animation-trigger="scroll"] [data-syn-animate]) {
+      animation-name: none;
+    }
+    @supports selector(:has(*)) {
+      :where(.syn-root[data-syn-animation-trigger="click"]:has(> label > input:checked) [data-syn-animate]) {
+        animation-name: var(--syn-animation-keyframes);
+      }
+    }
+    @supports (animation-timeline: view()) and (view-timeline-name: --syn-animation-view) and (animation-range: entry 0% cover 50%) {
+      :where(.syn-root[data-syn-animation-trigger="scroll"]) {
+        view-timeline-name: --syn-animation-view;
+        view-timeline-axis: block;
+      }
+      :where(.syn-root[data-syn-animation-trigger="scroll"] [data-syn-animate]) {
+        animation-name: var(--syn-animation-keyframes);
+        animation-timeline: --syn-animation-view;
+        animation-range: entry 0% cover 50%;
+        animation-duration: auto;
+        animation-delay: 0s;
+        animation-iteration-count: 1;
+      }
     }
     :where(.syn-root[data-syn-animate].syn-animate--loop,
            .syn-root [data-syn-animate].syn-animate--loop) {
@@ -3797,6 +4646,339 @@
         > .syn-logo-marquee__track:has(> .syn-logo-marquee__group:first-child + .syn-logo-marquee__group:last-child) {
         animation-play-state: paused;
       }
+    }
+  }
+  /* Host-owned overflow state: no false affordance when all content is visible. */
+  :where(.syn-root[data-syn-scroll-cue], .syn-root [data-syn-scroll-cue]) {
+    position: relative;
+  }
+  :where(.syn-root[data-syn-scroll-cue], .syn-root [data-syn-scroll-cue])::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: .75rem;
+    box-shadow: inset 0 -.6rem .65rem -.65rem var(--syn-scroll-shadow-color, #0006);
+    pointer-events: none;
+    opacity: 0;
+  }
+  :where(.syn-root[data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]), .syn-root [data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]))::after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.syn-root[data-syn-scroll-cue], .syn-root [data-syn-scroll-cue])::after {
+      transition: opacity 180ms ease-out;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.syn-root[data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]), .syn-root [data-syn-scroll-cue="more"]:not([data-syn-scroll-edges]))::after {
+      border-block-end: 1px solid CanvasText;
+    }
+  }
+
+  /* Optional start/end affordances, independent of the legacy bottom cue.
+     Use a non-scrolling wrapper; preserve pointer and keyboard interaction. */
+  :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges]) {
+    position: relative;
+  }
+  :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::before,
+  :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    border: 0;
+    z-index: 1;
+  }
+  :where(.syn-root[data-syn-scroll-edges~="start"], .syn-root [data-syn-scroll-edges~="start"])::before,
+  :where(.syn-root[data-syn-scroll-edges~="end"], .syn-root [data-syn-scroll-edges~="end"])::after {
+    opacity: 1;
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::before,
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::after {
+    inset: auto;
+    inset-block: 0;
+    inline-size: .75rem;
+    block-size: auto;
+    box-shadow: none;
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::before {
+    inset-inline-start: 0;
+    background: linear-gradient(to right, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"], .syn-root [data-syn-scroll-axis="horizontal"])::after {
+    inset-inline-end: 0;
+    background: linear-gradient(to left, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"]:dir(rtl), .syn-root [data-syn-scroll-axis="horizontal"]:dir(rtl))::before {
+    background: linear-gradient(to left, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="horizontal"]:dir(rtl), .syn-root [data-syn-scroll-axis="horizontal"]:dir(rtl))::after {
+    background: linear-gradient(to right, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::before,
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::after {
+    inset-inline: 0;
+    block-size: .75rem;
+    box-shadow: none;
+  }
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::before {
+    inset-block-start: 0;
+    background: linear-gradient(to bottom, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  :where(.syn-root[data-syn-scroll-axis="vertical"], .syn-root [data-syn-scroll-axis="vertical"])::after {
+    inset-block-end: 0;
+    background: linear-gradient(to top, var(--syn-scroll-shadow-color, #0006), transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::before,
+    :where(.syn-root[data-syn-scroll-edges], .syn-root [data-syn-scroll-edges])::after {
+      transition: opacity 180ms ease-out;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.syn-root[data-syn-scroll-axis="horizontal"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="horizontal"][data-syn-scroll-edges])::before {
+      border-inline-start: 1px solid CanvasText;
+    }
+    :where(.syn-root[data-syn-scroll-axis="horizontal"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="horizontal"][data-syn-scroll-edges])::after {
+      border-inline-end: 1px solid CanvasText;
+      border-block-end: 0;
+    }
+    :where(.syn-root[data-syn-scroll-axis="vertical"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="vertical"][data-syn-scroll-edges])::before {
+      border-block-start: 1px solid CanvasText;
+    }
+    :where(.syn-root[data-syn-scroll-axis="vertical"][data-syn-scroll-edges], .syn-root [data-syn-scroll-axis="vertical"][data-syn-scroll-edges])::after {
+      border-block-end: 1px solid CanvasText;
+    }
+  }
+
+}
+
+/* Loading indicators: opt-in, decorative primitives. Host owns request status. */
+@layer syn.effects {
+  @keyframes syn-loader-spin { to { transform: rotate(1turn); } }
+  @keyframes syn-loader-dot {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-.3em); }
+  }
+  @keyframes syn-loader-bar {
+    0%, 60%, 100% { transform: scaleY(.5); }
+    30% { transform: scaleY(1); }
+  }
+  @keyframes syn-skeleton-pulse { 50% { opacity: .55; } }
+  @keyframes syn-skeleton-shimmer { to { transform: translateX(200%); } }
+  :where(.syn-root, .syn-root *) {
+    &.syn-loader {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .2em;
+      flex: none;
+      vertical-align: middle;
+      inline-size: var(--syn-loader-size, 1.5em);
+      block-size: var(--syn-loader-size, 1.5em);
+      color: var(--syn-loader-color, currentColor);
+      box-sizing: border-box;
+    }
+    &.syn-loader--ring, &.syn-loader--dashed {
+      border: calc(.16em * var(--syn-loader-stroke, 1)) solid currentColor;
+      border-inline-end-color: transparent;
+      border-radius: 50%;
+    }
+    &.syn-loader--dashed { border-style: dashed; }
+    &.syn-loader--dots > span {
+      inline-size: .25em;
+      block-size: .25em;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    &.syn-loader--bars > span {
+      inline-size: .19em;
+      block-size: .9em;
+      border-radius: .1em;
+      background: currentColor;
+    }
+    &.syn-loader--icon { fill: none; stroke: currentColor; }
+    &.syn-skeleton.syn-skeleton--avatar {
+      inline-size: var(--syn-skeleton-size, 3rem);
+      block-size: var(--syn-skeleton-size, 3rem);
+      border-radius: 50%;
+      flex: none;
+    }
+    &.syn-skeleton.syn-skeleton--media { aspect-ratio: var(--syn-skeleton-ratio, 16 / 9); }
+    &.syn-skeleton.syn-skeleton--shimmer { position: relative; overflow: hidden; }
+    @media (prefers-reduced-motion: no-preference) {
+      &.syn-loader--ring, &.syn-loader--dashed, &.syn-loader--icon {
+        animation: syn-loader-spin var(--syn-loader-duration, 1s) var(--syn-loader-easing, linear) infinite;
+      }
+      &.syn-loader--dots > span {
+        animation: syn-loader-dot var(--syn-loader-duration, 1.2s) var(--syn-loader-easing, ease-in-out) infinite;
+      }
+      &.syn-loader--bars > span {
+        animation: syn-loader-bar var(--syn-loader-duration, 1.2s) var(--syn-loader-easing, ease-in-out) infinite;
+      }
+      &.syn-loader--dots > span:nth-child(2), &.syn-loader--bars > span:nth-child(2) { animation-delay: .12s; }
+      &.syn-loader--dots > span:nth-child(3), &.syn-loader--bars > span:nth-child(3) { animation-delay: .24s; }
+      &.syn-skeleton.syn-skeleton--pulse { animation: syn-skeleton-pulse var(--syn-skeleton-duration, 1.8s) var(--syn-skeleton-easing, ease-in-out) infinite; }
+      &.syn-skeleton.syn-skeleton--shimmer::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, var(--syn-skeleton-highlight, var(--syn-frame-strong)), transparent);
+        opacity: .4;
+        transform: translateX(-100%);
+        pointer-events: none;
+        animation: syn-skeleton-shimmer var(--syn-skeleton-duration, 1.8s) var(--syn-skeleton-easing, ease-in-out) infinite;
+      }
+    }
+    @media (forced-colors: active) {
+      &.syn-loader--ring, &.syn-loader--dashed { border-color: CanvasText; border-inline-end-color: transparent; }
+      &.syn-loader--dots > span, &.syn-loader--bars > span { forced-color-adjust: none; background: CanvasText; }
+      &.syn-skeleton.syn-skeleton--shimmer::after { display: none; }
+    }
+  }
+}
+
+/* Extended loading shapes share the existing opt-in loader token contract. */
+@layer syn.effects {
+  @keyframes syn-loader-ripple {
+    from { transform: scale(.45); opacity: 1; }
+    to { transform: scale(1); opacity: .15; }
+  }
+  @keyframes syn-loader-travel {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+  }
+  :where(.syn-root, .syn-root *) {
+    &.syn-loader--orbital, &.syn-loader--dual-ring, &.syn-loader--ripple {
+      position: relative;
+      border: calc(.12em * var(--syn-loader-stroke, 1)) solid currentColor;
+      border-radius: 50%;
+    }
+    &.syn-loader--orbital::before {
+      content: "";
+      position: absolute;
+      inset-block-start: -.15em;
+      inset-inline-start: calc(50% - .2em);
+      inline-size: .4em;
+      block-size: .4em;
+      background: currentColor;
+      border-radius: 50%;
+    }
+    &.syn-loader--dual-ring { border-inline-end-color: transparent; }
+    &.syn-loader--dual-ring::before {
+      content: "";
+      position: absolute;
+      inset: .18em;
+      border: calc(.12em * var(--syn-loader-stroke, 1)) solid currentColor;
+      border-inline-start-color: transparent;
+      border-radius: 50%;
+    }
+    &.syn-loader--ripple::before {
+      content: "";
+      position: absolute;
+      inset: .08em;
+      border: calc(.12em * var(--syn-loader-stroke, 1)) solid currentColor;
+      border-radius: 50%;
+    }
+    &.syn-loader--hourglass {
+      border-block: calc(.12em * var(--syn-loader-stroke, 1)) solid currentColor;
+      inline-size: calc(var(--syn-loader-size, 1.5em) * .8);
+    }
+    &.syn-loader--hourglass::before {
+      content: "";
+      inline-size: 100%;
+      block-size: 100%;
+      background: currentColor;
+      clip-path: polygon(0 0,100% 0,56% 50%,100% 100%,0 100%,44% 50%);
+    }
+    &.syn-loader--progress {
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      inline-size: var(--syn-loader-size, 100%);
+      max-inline-size: 100%;
+      block-size: .3em;
+      border: 1px solid currentColor;
+      border-radius: 1em;
+      justify-content: flex-start;
+    }
+    &.syn-loader--progress::before {
+      content: "";
+      inline-size: 33%;
+      block-size: 100%;
+      background: currentColor;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      &.syn-loader--orbital, &.syn-loader--dual-ring {
+        animation: syn-loader-spin var(--syn-loader-duration, 1s) var(--syn-loader-easing, linear) infinite;
+      }
+      &.syn-loader--dual-ring::before {
+        animation: syn-loader-spin calc(var(--syn-loader-duration, 1s) * .6) var(--syn-loader-easing, linear) infinite reverse;
+      }
+      &.syn-loader--ripple::before {
+        animation: syn-loader-ripple var(--syn-loader-duration, 1.2s) var(--syn-loader-easing, ease-out) infinite;
+      }
+      &.syn-loader--hourglass {
+        animation: syn-loader-spin var(--syn-loader-duration, 1.8s) steps(2, end) infinite;
+      }
+      &.syn-loader--progress::before {
+        animation: syn-loader-travel var(--syn-loader-duration, 1.5s) var(--syn-loader-easing, ease-in-out) infinite;
+      }
+    }
+    @media (forced-colors: active) {
+      &.syn-loader--orbital::before, &.syn-loader--hourglass::before, &.syn-loader--progress::before {
+        forced-color-adjust: none;
+        background: CanvasText;
+      }
+      &.syn-loader--dual-ring, &.syn-loader--dual-ring::before {
+        border-color: CanvasText;
+        border-inline-end-color: transparent;
+      }
+    }
+  }
+}
+
+/* Optional decorative button treatments. Native activation, focus and labels
+   remain the responsibility of the existing button contract. */
+@layer syn.effects {
+  :where(.syn-root, .syn-root *) {
+    &.syn-button:is(.syn-button--shimmer, .syn-button--ripple) {
+      position: relative; isolation: isolate; overflow: clip;
+    }
+    &.syn-button--gradient-border {
+      border-image: linear-gradient(110deg, var(--syn-accent), var(--syn-accent-2)) 1;
+      border-radius: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      &.syn-button:is(.syn-button--shimmer, .syn-button--ripple)::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        opacity: 0;
+      }
+      &.syn-button--shimmer::after {
+        background: linear-gradient(110deg, transparent 25%, color-mix(in srgb, currentColor 14%, transparent) 50%, transparent 75%);
+        transform: translateX(-110%); transition: transform .45s ease, opacity .15s ease;
+      }
+      &.syn-button--shimmer:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)::after {
+        opacity: 1; transform: translateX(110%);
+      }
+      &.syn-button--ripple::after {
+        background: radial-gradient(circle, color-mix(in srgb, currentColor 18%, transparent), transparent 66%);
+        transform: scale(.25); transition: transform .3s ease, opacity .3s ease;
+      }
+      &.syn-button--ripple:not(:disabled):not([aria-disabled="true"]):active::after {
+        opacity: 1; transform: scale(2);
+      }
+      &.syn-button--arrow > [aria-hidden="true"] { transition: transform .18s ease; }
+      &.syn-button--arrow:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"] {
+        transform: translateX(.2rem);
+      }
+      &.syn-button--arrow:dir(rtl):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"] {
+        transform: translateX(-.2rem);
+      }
+    }
+    @media (forced-colors: active) {
+      &.syn-button--gradient-border { border-image: none; border-color: ButtonText; }
     }
   }
 }
@@ -4604,6 +5786,10 @@
   .syn-root :where(.syn-u-max-reading) { max-inline-size: var(--syn-reading-width, 68ch); }
   .syn-root :where(.syn-u-overflow-auto) { overflow: auto; }
   .syn-root :where(.syn-u-text-center) { text-align: center; }
+  /* Explicit native text layout tools; no measurement runtime. */
+  .syn-root :where(.syn-u-text-safe) { min-inline-size: 0; overflow-wrap: anywhere; }
+  .syn-root :where(.syn-u-text-balance) { text-wrap: balance; }
+  .syn-root :where(.syn-u-text-pretty) { text-wrap: pretty; }
   .syn-root :where(.syn-u-min-w-0) { min-width: 0; }
   .syn-root :where(.syn-u-wrap) { flex-wrap: wrap; }
   .syn-root :where(.syn-u-sr-only) {
@@ -4670,15 +5856,26 @@
       .phx-click-loading,        /* Phoenix LiveView */
       .phx-change-loading,
       .phx-submit-loading,
-      [data-syn-state="loading"] /* universal SSR state */
+      [data-syn-state="loading"], /* universal SSR state */
+      [aria-busy="true"]
     ):not(:disabled):not([aria-disabled="true"]) {
       cursor: progress;
     }
   }
 
+  /* Explicitly busy submit controls can be disabled by the host while in flight.
+     Preserve the disabled cursor on unrelated controls and never change behavior. */
+  :where(.syn-root, .syn-root *) {
+    &.syn-button[type="submit"]:is([data-loading], .htmx-request, .up-active,
+      .phx-click-loading, .phx-change-loading, .phx-submit-loading,
+      [data-syn-state="loading"], [aria-busy="true"]) {
+      cursor: progress;
+    }
+  }
+
   /* HTMX, Unpoly and LiveView often mark the enclosing form during submission. */
-  .syn-root :where(form.htmx-request, form.up-active, form.phx-submit-loading)
-    :where(.syn-button[type="submit"]:not(:disabled):not([aria-disabled="true"])) {
+  .syn-root :where(form.htmx-request, form.up-active, form.phx-submit-loading, form[aria-busy="true"])
+    .syn-button[type="submit"] {
     cursor: progress;
   }
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Status: opt-in source adapter (alpha.5 candidate), not published as a native package. Syntyr&#x27;s web CSS does not execute in the native iOS or Android…">
-  <meta name="syntyr-source-sha256" content="189abbbe5f2c6675bcc9a569ed933b28111abd6a9f87fb019bf5b9456d6143fd">
+  <meta name="syntyr-source-sha256" content="a42bb7b371d71dacde4eca6fe35925f3134379f8503e086fa96d1b5b57c9599e">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr on mobile: React Native, Expo, Flutter, SwiftUI and Compose — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/mobile-frameworks">
@@ -40,7 +40,7 @@ package.</strong> Syntyr's web CSS does <strong>not</strong> execute in the nati
 renderers. The supported portable contract is <strong>literal design tokens</strong> from
 one existing source, <code>src/tokens.css</code>. Browser-only components and behaviors
 must be implemented with native controls.</p>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Target</th>
@@ -94,7 +94,7 @@ python3 -m unittest discover -s tests -p test_mobile_adapters.py -v
 </code></pre>
 <p>The generated files are:</p>
 <ul>
-<li><code>metadata/mobile/syntyr.tokens.json</code>: all ten named Syntyr palettes,
+<li><code>metadata/mobile/syntyr.tokens.json</code>: all fifteen named Syntyr palettes,
 with 13 literal SRGB color roles each, per-palette <code>radius</code>/<code>cut</code>,
 shared spacing <code>1–5</code>, font sizes <code>xs/sm/base</code>, and control height.</li>
 <li><code>integrations/react-native/tokens.ts</code>: the <strong>same values</strong> as a standalone

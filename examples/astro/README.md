@@ -29,3 +29,11 @@ Serve `dist/` under that prefix, or change `base` and the verifier argument
 to match your hosting destination. The verifier rejects unexpected scripts
 and missing or unprefixed stylesheets. No third-party runtime is required
 by Syntyr's styles.
+
+The content guide at `/syntyr-astro/guide/` uses a native Markdown layout
+with the semantic bundle and `syn-semantic syn-prose`, while the dashboard
+continues to use core CSS. Both routes are covered by the build verifier.
+
+For the static fixture, set `SYNTYR_EDITORIAL_THEME=noir` during the build
+to select a dark palette. An article's explicit Markdown frontmatter theme
+takes precedence. This is a build-time setting, not a browser script.

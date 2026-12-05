@@ -7,7 +7,7 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PALETTES = ("studio", "grid", "noir", "industrial", "terminal", "corporate", "minimal", "paper", "graphite", "sage")
+PALETTES = ("studio", "grid", "noir", "industrial", "terminal", "corporate", "minimal", "paper", "graphite", "sage", "carbon", "midnight", "dim", "obsidian", "amethyst")
 COLORS = ("bg", "surface", "surface-hi", "text", "muted", "accent", "accent-2",
           "on-accent", "frame", "frame-strong", "danger", "success", "warning")
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr supplies styling; native HTML owns ordinary behavior. Use the native primitive that matches the task rather than treating every popup as a menu.">
-  <meta name="syntyr-source-sha256" content="53dd0e0f7e1bcadc2cc569470aee01c25105758066c0368833e2a036cbdf2a85">
+  <meta name="syntyr-source-sha256" content="98e3f252a8758511a66ef0f3630eb02ab2db4c7514e5e17cd2749562a650b2f1">
   <meta name="theme-color" content="#f5f7fb">
   <title>Dropdowns and selects — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/dropdowns">
@@ -37,7 +37,7 @@
 <h1 id="dropdowns-and-selects">Dropdowns and selects</h1>
 <p>Syntyr supplies styling; native HTML owns ordinary behavior. Use the <strong>native</strong> primitive that matches the task rather than treating every popup as a menu.</p>
 <h2 id="choose-the-right-primitive">Choose the right primitive</h2>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Need</th>
@@ -127,7 +127,29 @@ When using a bundler instead, import from the package subpath
 @syntyr/css/menu.mjs. Neither path is automatically installed as a public
 URL by the CSS framework. The adapter rejects popover=&quot;manual&quot; because
 manual popovers do not natively dismiss on Escape.</p>
-<p>The adapter sets and restores the trigger's <code>aria-haspopup</code>, <code>aria-controls</code>, and <code>aria-expanded</code> attributes. It enables <code>role=&quot;menu&quot;</code>, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. Checkboxes, radio groups, nested submenus and searchable comboboxes are <strong>not</strong> provided; don't use their ARIA roles without implementing and testing their full behavior.</p>
+<p>The adapter sets and restores each opening invoker's <code>aria-haspopup</code>, <code>aria-controls</code>, and <code>aria-expanded</code> attributes. It enables <code>role=&quot;menu&quot;</code>, menuitem semantics, ArrowDown/ArrowUp navigation, Home/End, typeahead, and initial focus only after it starts. Without JavaScript, the same markup remains a normal set of tabbable controls. Escape uses native popover dismissal. While mounted, the adapter observes added and removed marked items and restores their previous attributes when they leave the menu. Repeated initialization returns the same disposer; dispose once when the host unmounts the menu, then initialize any replacement menu explicitly. Checkbox and radio menuitems and searchable combobox behavior are not provided by this adapter; use native form controls or the separate opt-in application control recipes.</p>
+<h3 id="nested-submenus-unreleased-alpha5">Nested submenus (unreleased alpha.5)</h3>
+<p>For a nested menu, place a named auto popover inside its parent menu and give its ordinary button invoker both <code>data-syn-menu-item</code> and <code>popovertarget</code>. Mount each menu explicitly using <code>enhanceMenu</code>; dispose children before their parent. The nested adapter handles logical forward/backward arrows (reversed for RTL), independent child arrow navigation, Escape to return to the parent invoker, and leaf action dismissal of the mounted hierarchy. Native pointer and keyboard button activation still work. Do not use manual popovers or unrelated external targets as submenus. Each submenu needs a unique ID and an accessible name. Multiple opening invokers in the same document or shadow root are supported, including dynamically inserted, removed and retargeted buttons. A shared invoker index, mutation observer and capture listener serve each mounted root; unrelated content mutations do not trigger root-wide invoker rescans, and the last disposal releases the shared observation. Focus is restored to the opening invoker when it is still available; otherwise the adapter uses an available invoker. Dispose every mounted adapter before removing its host, children before parents. Three-level menus are regression-tested; prefer shallow navigation and avoid hover-only menus. A separate ordinary disclosure or navigation link remains available without popover support or enhancement. The <a href="https://syntyr-css.pages.dev/examples/dropdowns.html">scriptless example</a> includes nested workspace actions and a native GET filter form. Host authorization, routing, and real account or workspace switching remain application-owned.</p>
+<pre tabindex="0"><code class="language-html">&lt;button type=&quot;button&quot; popovertarget=&quot;workspace-menu&quot;&gt;Workspace actions&lt;/button&gt;
+&lt;div id=&quot;workspace-menu&quot; popover data-syn-menu role=&quot;group&quot; aria-label=&quot;Workspace actions&quot; class=&quot;syn-popover syn-dropdown&quot;&gt;
+  &lt;button type=&quot;button&quot; data-syn-menu-item popovertarget=&quot;manage-menu&quot; class=&quot;syn-dropdown__item&quot;&gt;Manage&lt;/button&gt;
+  &lt;div id=&quot;manage-menu&quot; popover data-syn-menu role=&quot;group&quot; aria-label=&quot;Manage workspace&quot; class=&quot;syn-popover syn-dropdown syn-popover--anchored&quot;&gt;
+    &lt;a href=&quot;/settings&quot; data-syn-menu-item class=&quot;syn-dropdown__item&quot;&gt;Settings&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;a href=&quot;/help&quot; data-syn-menu-item class=&quot;syn-dropdown__item&quot;&gt;Help&lt;/a&gt;
+&lt;/div&gt;
+&lt;details&gt;&lt;summary&gt;Workspace links&lt;/summary&gt;&lt;a href=&quot;/settings&quot;&gt;Settings&lt;/a&gt; &lt;a href=&quot;/help&quot;&gt;Help&lt;/a&gt;&lt;/details&gt;
+</code></pre>
+<pre tabindex="0"><code class="language-js">const disposeParent = enhanceMenu(document.getElementById('workspace-menu'));
+const disposeChild = enhanceMenu(document.getElementById('manage-menu'));
+// On unmount:
+disposeChild();
+disposeParent();
+</code></pre>
+<p>Browser keyboard and pointer tests are not a screen reader certification.</p>
+<h2 id="size-content-and-mobile-overlay-recipes-unreleased-alpha5">Size, content and mobile overlay recipes (unreleased alpha.5)</h2>
+<p>Use <code>syn-dropdown--compact</code> for short action labels, <code>syn-dropdown--wide</code> for richer workspace or account navigation, and <code>syn-dropdown--comfortable</code> for taller targets. Use <code>syn-dropdown--align-start</code> or <code>syn-dropdown--align-end</code> for logical corner placement and corresponding native anchor alignment where supported; short anchored panels retain the centered fallback. Native anchor positioning tries block, inline and combined block/inline flips. Explicit wide and compact sizing survives anchoring; a short viewport uses a centered scrollable panel. They preserve ordinary native Tab navigation. Inside an item, compose <code>syn-dropdown__icon</code>, <code>syn-dropdown__content</code>, <code>syn-dropdown__description</code> and <code>syn-dropdown__indicator</code>; keep text labels visible and mark purely decorative icons with <code>aria-hidden=&quot;true&quot;</code>.</p>
+<p>Load core and the optional <code>syntyr.native-recipes.css</code> for <code>&lt;dialog class=&quot;syn-dialog syn-drawer&quot;&gt;</code> (inline-end drawer) or <code>&lt;dialog class=&quot;syn-dialog syn-bottom-sheet&quot;&gt;</code> (bottom sheet). These are layout recipes, not a new modal controller. Use a named native dialog with a visible close action in a <code>&lt;form method=&quot;dialog&quot;&gt;</code>. Native <code>commandfor</code> / <code>command=&quot;show-modal&quot;</code> can open the dialog where supported; always offer a working ordinary link or disclosure fallback. The host can alternatively use the native showModal API. Modal focus containment and Escape remain browser-owned. Safe-area padding and scrolling bound the panel. The layouts target horizontal writing modes; test RTL, short viewports and zoom. Do not use a drawer to replace the only access to essential navigation.</p>
 <h2 id="qa-checklist">QA checklist</h2>
 <p>Test at 320px and 400% zoom, with long translated labels, RTL direction, touch, keyboard-only Tab / Shift+Tab / Escape, and screen reader announcements (NVDA/Firefox, VoiceOver/Safari, or Orca/Firefox). Check selected/disabled items, forced colors, reduced motion, multiple simultaneous menus, and near-viewport-edge anchor placement. Automated assertions are necessary but not a substitute for manual screen reader review.</p>
         </article>
@@ -137,6 +159,8 @@ manual popovers do not natively dismiss on Escape.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#scriptless-action-panel">Scriptless action panel</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#customizable-native-select-experimental">Customizable native select (experimental)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-application-menu-adapter">Optional application menu adapter</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#nested-submenus-unreleased-alpha5">Nested submenus (unreleased alpha.5)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#size-content-and-mobile-overlay-recipes-unreleased-alpha5">Size, content and mobile overlay recipes (unreleased alpha.5)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#qa-checklist">QA checklist</a>
           </nav>
           <details class="docs-article-toc-mobile">
@@ -146,6 +170,8 @@ manual popovers do not natively dismiss on Escape.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#scriptless-action-panel">Scriptless action panel</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#customizable-native-select-experimental">Customizable native select (experimental)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-application-menu-adapter">Optional application menu adapter</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#nested-submenus-unreleased-alpha5">Nested submenus (unreleased alpha.5)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#size-content-and-mobile-overlay-recipes-unreleased-alpha5">Size, content and mobile overlay recipes (unreleased alpha.5)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#qa-checklist">QA checklist</a>
             </nav>
           </details>

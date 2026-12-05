@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="syn-stack">
+    <p class="syn-eyebrow">Field notes / static publishing</p>
+    <h1 class="syn-display">{{ section.title }}</h1>
+    <div class="syn-semantic syn-prose">{{ section.content | safe }}</div>
+    <p><a class="syn-button syn-button--primary" href="{{ get_url(path=config.extra.section_path) }}">Explore {{ config.extra.section_label | lower }}</a></p>
+  </section>
+{% endblock content %}

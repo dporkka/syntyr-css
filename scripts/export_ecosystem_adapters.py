@@ -12,11 +12,13 @@ import sys
 
 if __package__:
     from .export_api_metadata import outputs as api_outputs
+    from .theme_registry import named_palettes
 else:
     from export_api_metadata import outputs as api_outputs
+    from theme_registry import named_palettes
 
 ROOT = Path(__file__).resolve().parents[1]
-PALETTES = ("studio", "grid", "noir", "industrial", "terminal", "corporate", "minimal", "paper", "graphite", "sage")
+PALETTES = named_palettes()
 COLORS = ("bg", "surface", "surface-hi", "text", "muted", "accent", "accent-2",
           "on-accent", "frame", "frame-strong", "danger", "success", "warning")
 DIMENSIONS = ("radius", "cut")

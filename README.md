@@ -65,7 +65,7 @@ stylesheets.
 - **0 JavaScript / 0 runtime dependencies / 0 network assets.** Works with server-rendered HTML, React, HTMX, Go templates, Astro, and other HTML renderers.
 - **Compositional layouts:** native container-query responsive telemetry, empty states and pricing layouts. State styles use ARIA when semantic and data attributes otherwise.
 - **Modern, plain CSS.** Native HTML primitives, cascade layers, color-mix, responsive Grid, accessible contrast targets and scoped theme tokens.
-- **Neutral Studio palette by default:** opt into Grid, Noir, Industrial, Terminal, Corporate, Minimal, Paper, Graphite, or Sage with `data-syn-theme`. Ten palettes are in the unreleased alpha.5 candidate; published alpha.4 provides Grid, Noir, and Studio.
+- **Neutral Studio palette by default:** opt into Grid, Noir, Industrial, Terminal, Corporate, Minimal, Paper, Graphite, Sage, Carbon, Midnight, Dim, Obsidian, or Amethyst with `data-syn-theme`. Fifteen palettes are in the unreleased alpha.5 candidate; published alpha.4 provides Grid, Noir, and Studio.
 - **Quiet component surfaces by default:** use `.syn-surface--accent` from optional recipes and `.syn-badge--accent` for deliberate visual emphasis.
 - **Independent visual intensity:** optional `data-syn-intensity="quiet|standard|cinematic"` controls decorative effects without changing the theme, component semantics or runtime JavaScript contract.
 - **Two modes:** explicit component classes, and a Pico-like *optional* `.syn-semantic` mode.
@@ -86,7 +86,7 @@ The same CSS foundations support professional, restrained interfaces and optiona
 | [![Light Studio dashboard with KPI cards](assets/readme/flagship-studio.png)](https://syntyr-css.pages.dev/examples/flagship-studio.html) | [![Dark Noir editorial landing page with amber typography](assets/readme/flagship-noir.png)](https://syntyr-css.pages.dev/examples/flagship-noir.html) |
 | [Live demo](https://syntyr-css.pages.dev/examples/flagship-studio.html) · [Source](examples/flagship-studio.html) | [Live demo](https://syntyr-css.pages.dev/examples/flagship-noir.html) · [Source](examples/flagship-noir.html) |
 
-[Compare all ten candidate themes](https://syntyr-css.pages.dev/examples/themes.html) · [Browse component catalog](https://syntyr-css.pages.dev/docs/catalog.html) · [Explore the Grid flagship](https://syntyr-css.pages.dev/examples/flagship-grid.html) · [Visual composition guide](docs/visual-composition.md)
+[Compare all fifteen candidate themes](https://syntyr-css.pages.dev/examples/themes.html) · [Browse component catalog](https://syntyr-css.pages.dev/docs/catalog.html) · [Explore the Grid flagship](https://syntyr-css.pages.dev/examples/flagship-grid.html) · [Visual composition guide](docs/visual-composition.md)
 
 ## Find your next step
 
@@ -140,7 +140,7 @@ Browse the curated entry points above, or expand the full reference index below.
 - [Task-based How-To tutorials](docs/how-to.html): search 10 native HTML workflows and edit 20 existing MIT blocks in the sandboxed CodeMirror playground (unreleased alpha.5 source candidate)
 - [Searchable, copyable component catalog](docs/catalog.html) with theme and width previews; [generated, portable gallery manifest](metadata/component-gallery.v1.json) for visual builders
 - [Media & Entertainment collection](docs/media-entertainment.md) and [original CSS-only example](examples/media-entertainment.html)
-- [Shared design principles, component-state matrix and native composition patterns](docs/design-principles.md) ([dependency-free 120-pair contrast audit](scripts/design_conformance.py)).
+- [Shared design principles, component-state matrix and native composition patterns](docs/design-principles.md) ([dependency-free 180-pair contrast audit](scripts/design_conformance.py)).
 - [Canonical DESIGN.md contract](DESIGN.md): Google-compatible Studio tokens generated from CSS, component states, accessibility rules, and AI implementation guidance ([sync/check tool](scripts/sync_design_md.py)).
 - [AI / coding agent quickstart](docs/ai-quickstart.md) and [agent integration guide](docs/agent-integration.md) (includes optional offline `init`/`check` CLI for portable consumer Skills and version-pinned HTML validation)
 - [LLM documentation index](llms.txt), [full public reference](llms-full.txt), and [validated curated component manifest](metadata/components.json)
@@ -162,6 +162,7 @@ Browse the curated entry points above, or expand the full reference index below.
 - [Contributing guide](https://github.com/dporkka/syntyr-css/blob/main/CONTRIBUTING.md) and [private security reporting policy](https://github.com/dporkka/syntyr-css/blob/main/SECURITY.md)
 - [Public API and prerelease stability policy](docs/api-stability.md)
 - [Dependency-free CSS distribution guide](docs/distribution.md)
+- [Optional conversational UI](docs/chat-components.md): chat shell, transcript, composer, artifacts and execution states (unreleased source candidate).
 - [Optional email UI components and semantic HTML demo](docs/email-components.md): signup, inbox, composition, preferences and verification with no runtime JS
 - [Animated gradient wash and text accents](docs/animation.md#animated-gradient-wash-composable-css): optional CSS-only drift, underline and headline glint that respect motion preferences.
 - [CSS-only block effects](docs/animation.md#website-block-effects-css-only): opt-in parallax backgrounds, scroll fades/slides/zoom, and hover image zoom with reduced-motion fallbacks.
@@ -173,6 +174,7 @@ Browse the curated entry points above, or expand the full reference index below.
 - [WordPress, Wix, Shopify, Webflow, Framer and CMS/site-builder installation](docs/site-builders.md) (13 platform-specific SEO guides, unlayered alpha.5 embed CSS, WordPress/Shopify source examples, and host-theme isolation fixture).
 - [Framework-independent CMS starter (Sveltia CMS + Pages CMS)](examples/cms-starter/README.md): portable JSON blocks, native HTML/CSS renderer and optional Git-backed editors ([integration guide](docs/cms-integration.md)); experimental alpha.5 source.
 - [Framework integrations: LiveView, Livewire, Hotwire/Turbo, HTMX, Go templ and frontend stacks](docs/framework-integrations.md)
+- [Go vs Rails vs Laravel: same project-search interface](docs/backend-integration-comparison.md) — runnable [Go stdlib server](examples/go-stdlib-projects/README.md), copyable [Rails ERB + Turbo](examples/rails-hotwire/README.md), and [Laravel Blade](examples/laravel-blade/README.md) recipes. [Go templ](examples/server-rendered/search.templ) remains available.
 - [Mobile integration: React Native / Expo native tokens, plus Flutter, SwiftUI, Compose and Ionic](docs/mobile-frameworks.md) (opt-in alpha.5 source adapter; no native CSS runtime)
 - [Runnable Expo SDK 58 native test fixture](examples/expo-native-smoke/README.md) (native component tests, Android/iOS Metro exports; native simulator/device verification still required)
 - [JSX and TSX with React, Preact and Solid: copy-owned recipes and verified builds](docs/jsx-tsx-integration.md)
@@ -190,6 +192,7 @@ Browse the curated entry points above, or expand the full reference index below.
 - [Premium CSS-only compositions](docs/premium-compositions.md) and [Studio/Grid/Noir live gallery](examples/premium-compositions.html): layered surfaces, detail inspector, command presentation, timeline, and showcase
 - [Optional interactive theme editor (documentation-only JavaScript)](docs/theme-editor.html)
 - [Optional framework-independent copy interaction](docs/clipboard.md): separate native ESM, no mandatory JS; [runnable HTML demo](examples/copy.html)
+- [Browser typography and wrapping lab](docs/playground.html#typography-title) with optional [Pretext development adapter](https://github.com/dporkka/syntyr-css/blob/main/integrations/pretext/README.md) (no core dependency).
 - [Interactive component playground — live prerelease preview](https://8cfcb0ce.syntyr-css.pages.dev/docs/playground.html) ([permanent site URL after merge](https://syntyr-css.pages.dev/docs/playground.html); [HTML source](docs/playground.html))
 - [Agent-readable composition recipes with validated slots, variants and stylesheet requirements](docs/editor-integration.md#agent-ready-composition-recipes)
 - [Editor autocomplete, full component contract, class/token namespace collision audit and optional static HTML diagnostics](docs/editor-integration.md) (`metadata/syntyr-contract.json`, `scripts/syntyr_check.py`)
@@ -204,7 +207,7 @@ Browse the curated entry points above, or expand the full reference index below.
 - [Preliminary SYNTYR brand-risk review (NOT clearance)](business/syntyr-trademark-screen.md)
 - [Design-partner interview pilot (not yet recruited)](business/design-partner-pilot.md)
 - [Free original Noir resource archive demo](examples/resources.html)
-- [Ten-theme comparison gallery (unreleased)](examples/themes.html)
+- [Fifteen-theme comparison gallery (unreleased)](examples/themes.html)
 - [Design-system states and typography example](examples/design-states.html): semantic tokens, accessible control states, nested themes and compact density
 - [Minimalist patterns demo (system palette, fluid type, intrinsic layouts and classless form)](examples/minimalist-patterns.html)
 - [Single-file, Pico-style semantic starter (unreleased alpha.5)](examples/semantic-starter.html)
@@ -216,7 +219,8 @@ Browse the curated entry points above, or expand the full reference index below.
 - [Optional SVG icons, Unicode markers and ASCII/box-drawing demo](examples/symbols.html) with [copy-paste guide](docs/symbols.md)
 - [CSS-only geospatial schematic demo](examples/geo.html) and [renderer-neutral GIS styling guide](docs/geo.md): optional `syntyr.geo.css` map/list/inspector workspace, markers, legends, layers and attribution with no bundled map engine (unreleased source candidate)
 - [Opt-in enterprise data-grid CSS module](docs/data-grid.md), with [static styling example](examples/data-grid.html): framework-neutral, no JavaScript, reusable ARIA states, density and aligned column primitives.
-- [Seven-theme static visualization gallery](examples/viz.html) and [Syntyr Viz guide](docs/viz.md): charts, sparklines, bar lists, status trackers and heatmaps, no runtime JavaScript
+- [Fifteen-theme static visualization gallery](examples/viz.html) and [Syntyr Viz guide](docs/viz.md): charts, sparklines, bar lists, status trackers and heatmaps, no runtime JavaScript
+- Optional unreleased [chart and Mermaid adapter](docs/viz.md#optional-chart-and-mermaid-adapter-unreleased): dependency-free SVG rendering and trusted Mermaid integration.
 - [Three flagship visual compositions](docs/visual-composition.md): [Studio operations](examples/flagship-studio.html), [Noir editorial](examples/flagship-noir.html), and [Grid control](examples/flagship-grid.html); original, static, zero-JavaScript showcases.
 - [Free production-shaped operations console](examples/operations-console.html): responsive SaaS dashboard composed from existing CSS modules; no backend or runtime JS
 - [Search, filtering, settings and pagination SaaS workflow demonstration](examples/saas-workflows.html): server-ready semantic HTML, static illustrative data, zero JavaScript
@@ -233,7 +237,7 @@ Browse the curated entry points above, or expand the full reference index below.
 
 </details>
 
-The linked alpha.4 release is already published; it does not include the seven additional palettes or the optional utilities module. These are in the unreleased alpha.5 source candidate.
+The linked alpha.4 release is already published; it does not include the twelve additional palettes or the optional utilities module. These are in the unreleased alpha.5 source candidate.
 
 Use the release ZIP, copy `dist/syntyr.core.css` into your static assets, and load it with a normal stylesheet link. The **unreleased alpha.5** ZIP candidate also includes `examples/saas.html`, a self-contained offline SaaS demo with relative CSS references (not included in the published alpha.4 archive). The candidate ZIP's interactive `examples/resizable-workspace.html`
 requires a local HTTP server for its optional module: after extracting
@@ -300,7 +304,7 @@ For a smaller two-file installation, add `syntyr.semantic.css` **after** core:
 </div>
 ```
 
-`syn-semantic` styles unclassed semantic elements inside that subtree. Add `data-syn-semantic` to an element that will receive transient framework classes (for example, HTMX's `htmx-request`) so its appearance survives updates. Elements outside the subtree are unaffected. Core component classes do not rely on semantic mode. Switch `data-syn-theme` among all ten palettes in the unreleased alpha.5 candidate, including nested themed areas.
+`syn-semantic` styles unclassed semantic elements inside that subtree. Add `data-syn-semantic` to an element that will receive transient framework classes (for example, HTMX's `htmx-request`) so its appearance survives updates. Elements outside the subtree are unaffected. Core component classes do not rely on semantic mode. Switch `data-syn-theme` among all fifteen palettes in the unreleased alpha.5 candidate, including nested themed areas.
 
 ## Standalone, low-maintenance CSS presets (alpha.5 source candidate)
 
@@ -377,13 +381,18 @@ For native platform integration, see the [browser API compatibility and progress
 
 ## Development and verification
 
-Use Python 3.11 or later to run the full unit test suite.
+Use Python 3.14 (the exact hosted version is pinned in `.python-version`)
+to run the complete unit test suite, including the native Unicode 16.0.0
+distribution snapshot. Core CSS generation does not require the optional
+Go inspector or browser tools.
 
 ```sh
 python3 scripts/build.py
 python3 scripts/build.py --check
 python3 scripts/export_api_metadata.py --check # editor metadata stays in sync
 python3 scripts/asset_report.py # informational raw/gzip sizes, no hard ceiling
+# Optional: after installing Playwright in a development test environment:
+python3 tests/server_framework_browser.py --browsers chromium,firefox,webkit
 python3 -m unittest discover -s tests -v
 python3 scripts/package_release.py
 ```
@@ -415,7 +424,7 @@ python3 scripts/check_merge_candidate.py --base FETCH_HEAD
 
 The test checks CSS, editor API metadata, consolidated agent documentation,
 Python contracts, Cloudflare allowlisted assets, and release packaging. It
-leaves the source branch unchanged and requires Python 3.11 or later and Git.
+leaves the source branch unchanged and requires Python 3.14 and Git.
 
 **Race boundary:** A passing check proves compatibility with the specific
 base SHA it fetched. It does not protect against another PR landing afterward.

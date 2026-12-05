@@ -197,8 +197,8 @@ python3 scripts/design_conformance.py --format json
 python3 -m unittest discover -s tests -p 'test_design_conformance.py'
 ```
 
-It evaluates **12 defined semantic foreground/background roles across ten
-built-in palettes (120 pair checks)** and fails closed for missing or
+It evaluates **12 defined semantic foreground/background roles across fifteen
+built-in palettes (180 pair checks)** and fails closed for missing or
 nonliteral colors. Roles are explicit so design changes cannot silently skip a
 required pairing. This checks static source colors, including the primary
 button foreground, link/accent, statuses, visible focus/accent against surfaces,

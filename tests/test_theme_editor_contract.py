@@ -62,9 +62,9 @@ class ThemeEditorContract(unittest.TestCase):
         self.assertGreaterEqual(len(themes), 7)
         self.assertNotIn('--syn-accent-soft: rgb(', tokens)
 
-    def test_editor_offers_all_ten_shipped_palettes(self):
+    def test_editor_offers_all_fifteen_shipped_palettes(self):
         page = (ROOT / 'docs/theme-editor.html').read_text()
-        for name in ('grid', 'noir', 'studio', 'industrial', 'terminal', 'corporate', 'minimal', 'paper', 'graphite', 'sage'):
+        for name in ('grid', 'noir', 'studio', 'industrial', 'terminal', 'corporate', 'minimal', 'paper', 'graphite', 'sage', 'carbon', 'midnight', 'dim', 'obsidian', 'amethyst'):
             with self.subTest(theme=name):
                 self.assertIn(f'<option value="{name}">', page)
 
