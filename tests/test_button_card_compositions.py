@@ -85,6 +85,9 @@ class ButtonCardCompositions(unittest.TestCase):
             self.assertIn("." + name, (ROOT / "dist/syntyr.motion.css").read_text())
             self.assertNotIn("." + name, (ROOT / "dist/syntyr.core.css").read_text())
         self.assertIn(".syn-action-icon", (ROOT / "dist/syntyr.core.css").read_text())
+        self.assertIn('class="syn-action-content"', motion["html"])
+        self.assertIn(".syn-action-content", (ROOT / "dist/syntyr.motion.css").read_text())
+        self.assertNotIn(".syn-action-content", (ROOT / "dist/syntyr.core.css").read_text())
         self.assertIn('data-syn-icon-motion="end"', motion["html"])
         self.assertIn('data-syn-icon-motion={"end"}', export_example("catalog-button-motion-title", CANDIDATE))
         with self.assertRaises(ExportError):

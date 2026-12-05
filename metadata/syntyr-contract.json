@@ -251,6 +251,16 @@
   },
   "classes": [
     {
+      "name": "syn-action-content",
+      "module": "motion.css",
+      "description": "Direct plain-label span animated inside a stationary native button; requires motion CSS.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
+      ]
+    },
+    {
       "name": "syn-action-icon",
       "module": "components/buttons.css",
       "description": "Optional caller-supplied decorative button or link icon; use an accessible text label.",
@@ -851,7 +861,7 @@
     {
       "name": "syn-button--lift",
       "module": "motion.css",
-      "description": "Opt-in button lift on hover or keyboard focus; requires motion CSS.",
+      "description": "Opt-in wrapped label lift on hover or keyboard focus; stationary native button; requires motion CSS.",
       "stylesheets": [
         "presets/cinematic.css",
         "syntyr.all.css",
@@ -877,7 +887,7 @@
     {
       "name": "syn-button--press",
       "module": "motion.css",
-      "description": "Opt-in button compression while pressed; requires motion CSS.",
+      "description": "Opt-in wrapped label compression while pressed; requires motion CSS.",
       "stylesheets": [
         "presets/cinematic.css",
         "syntyr.all.css",
@@ -913,7 +923,7 @@
     {
       "name": "syn-button--scale",
       "module": "motion.css",
-      "description": "Opt-in subtle button scale on hover or keyboard focus; requires motion CSS.",
+      "description": "Opt-in wrapped label scale on hover or keyboard focus; requires motion CSS.",
       "stylesheets": [
         "presets/cinematic.css",
         "syntyr.all.css",

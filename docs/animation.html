@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="6d3f72f3a255dafce085a8823fd22eb9218d049811ba8d4f55c599214ef1df92">
+  <meta name="syntyr-source-sha256" content="fc5618c263d5fe4a0badcf39ef5b6293006a7d9bd2bba4d2dc6b661c7727276b">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -614,7 +614,7 @@ Use native buttons for actions and anchors for navigation. The optional
 without motion.css. Put it before or after the label. A text label stays
 visible; icon-only buttons still need an accessible name.</p>
 <pre tabindex="0"><code class="language-html">&lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--primary syn-button--lift&quot;&gt;
-  Continue &lt;span class=&quot;syn-action-icon&quot; data-syn-icon-motion=&quot;end&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;
+  &lt;span class=&quot;syn-action-content&quot;&gt;Continue&lt;/span&gt; &lt;span class=&quot;syn-action-icon&quot; data-syn-icon-motion=&quot;end&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;
 &lt;/button&gt;
 &lt;a href=&quot;/features&quot; class=&quot;syn-link--underline&quot;&gt;
   Learn more &lt;span class=&quot;syn-action-icon&quot; data-syn-icon-motion=&quot;end&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;
@@ -630,15 +630,15 @@ visible; icon-only buttons still need an accessible name.</p>
 <tbody>
 <tr>
 <td><code>syn-button--lift</code></td>
-<td>Move up 2px on hover or keyboard focus</td>
+<td>Move the wrapped label up 2px on hover or keyboard focus</td>
 </tr>
 <tr>
 <td><code>syn-button--scale</code></td>
-<td>Scale to 1.035 on hover or keyboard focus</td>
+<td>Scale the wrapped label to 1.035 on hover or keyboard focus</td>
 </tr>
 <tr>
 <td><code>syn-button--press</code></td>
-<td>Scale to .97 during native activation</td>
+<td>Scale the wrapped label to .97 during native activation</td>
 </tr>
 <tr>
 <td><code>syn-link--underline</code></td>
@@ -646,7 +646,7 @@ visible; icon-only buttons still need an accessible name.</p>
 </tr>
 <tr>
 <td><code>data-syn-icon-motion=&quot;end&quot;</code> or <code>&quot;start&quot;</code></td>
-<td>Move a direct child icon 4px toward the logical inline end or start (RTL-aware)</td>
+<td>Move a direct child icon 4px horizontally toward end or start (RTL-aware; physical X axis in vertical writing)</td>
 </tr>
 <tr>
 <td><code>data-syn-icon-motion=&quot;up&quot;</code>, <code>&quot;down&quot;</code>, <code>&quot;rotate&quot;</code></td>
@@ -659,7 +659,7 @@ visible; icon-only buttons still need an accessible name.</p>
 <code>--syn-action-icon-travel</code>, and <code>--syn-action-icon-rotation</code>. Existing
 <code>syn-button--arrow</code>, shimmer, ripple and gradient-border variants remain
 available. Avoid adding both legacy and explicit motion to the same icon.
-Use one primary button motion style; press can be combined with lift.
+Wrap plain button label text in a direct child <code>span.syn-action-content</code> for lift, scale, or press. The label moves, while the native button surface and hit area remain stationary; plain unwrapped text stays static. Keep interactive descendants out of buttons. Optional icons remain direct siblings of the label. Use one primary button motion style; press can be combined with lift.
 Hover effects require a fine hover-capable pointer; keyboard focus still
 works without hover. Disabled, ARIA-disabled and busy actions suppress the new
 motion effects. Reduced motion and forced colors keep the static controls

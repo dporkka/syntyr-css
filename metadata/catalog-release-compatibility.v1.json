@@ -41,6 +41,7 @@
         "syntyr.motion.css"
       ],
       "missing_classes": [
+        "syn-action-content",
         "syn-action-icon",
         "syn-button--arrow",
         "syn-button--gradient-border",

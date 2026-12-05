@@ -492,7 +492,7 @@ visible; icon-only buttons still need an accessible name.
 
 ```html
 <button type="button" class="syn-button syn-button--primary syn-button--lift">
-  Continue <span class="syn-action-icon" data-syn-icon-motion="end" aria-hidden="true">→</span>
+  <span class="syn-action-content">Continue</span> <span class="syn-action-icon" data-syn-icon-motion="end" aria-hidden="true">→</span>
 </button>
 <a href="/features" class="syn-link--underline">
   Learn more <span class="syn-action-icon" data-syn-icon-motion="end" aria-hidden="true">→</span>
@@ -501,11 +501,11 @@ visible; icon-only buttons still need an accessible name.
 
 | Opt-in | Behavior |
 |---|---|
-| `syn-button--lift` | Move up 2px on hover or keyboard focus |
-| `syn-button--scale` | Scale to 1.035 on hover or keyboard focus |
-| `syn-button--press` | Scale to .97 during native activation |
+| `syn-button--lift` | Move the wrapped label up 2px on hover or keyboard focus |
+| `syn-button--scale` | Scale the wrapped label to 1.035 on hover or keyboard focus |
+| `syn-button--press` | Scale the wrapped label to .97 during native activation |
 | `syn-link--underline` | Keep the underline visible and animate its offset |
-| `data-syn-icon-motion="end"` or `"start"` | Move a direct child icon 4px toward the logical inline end or start (RTL-aware) |
+| `data-syn-icon-motion="end"` or `"start"` | Move a direct child icon 4px horizontally toward end or start (RTL-aware; physical X axis in vertical writing) |
 | `data-syn-icon-motion="up"`, `"down"`, `"rotate"` | Nudge vertically or rotate 12 degrees |
 
 Customize with `--syn-action-duration`, `--syn-action-lift`,
@@ -513,7 +513,7 @@ Customize with `--syn-action-duration`, `--syn-action-lift`,
 `--syn-action-icon-travel`, and `--syn-action-icon-rotation`. Existing
 `syn-button--arrow`, shimmer, ripple and gradient-border variants remain
 available. Avoid adding both legacy and explicit motion to the same icon.
-Use one primary button motion style; press can be combined with lift.
+Wrap plain button label text in a direct child `span.syn-action-content` for lift, scale, or press. The label moves, while the native button surface and hit area remain stationary; plain unwrapped text stays static. Keep interactive descendants out of buttons. Optional icons remain direct siblings of the label. Use one primary button motion style; press can be combined with lift.
 Hover effects require a fine hover-capable pointer; keyboard focus still
 works without hover. Disabled, ARIA-disabled and busy actions suppress the new
 motion effects. Reduced motion and forced colors keep the static controls

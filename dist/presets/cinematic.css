@@ -4463,8 +4463,11 @@
     }
     @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
       &.syn-button:is(.syn-button--lift, .syn-button--scale, .syn-button--press) {
-        transition-property: background-color, border-color, color, translate, scale;
-        transition-duration: var(--syn-action-duration, var(--syn-duration-fast));
+        & > span.syn-action-content {
+          pointer-events: none;
+          transition: translate var(--syn-action-duration, var(--syn-duration-fast)) var(--syn-ease),
+                      scale var(--syn-action-duration, var(--syn-duration-fast)) var(--syn-ease);
+        }
       }
       &:is(a).syn-link--underline {
         transition: text-underline-offset var(--syn-action-duration, var(--syn-duration-fast)) var(--syn-ease);
@@ -4473,8 +4476,8 @@
         transition: translate var(--syn-action-duration, var(--syn-duration-fast)) var(--syn-ease),
                     rotate var(--syn-action-duration, var(--syn-duration-fast)) var(--syn-ease);
       }
-      &.syn-button.syn-button--lift:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible { translate: 0 calc(-1 * var(--syn-action-lift, 2px)); }
-      &.syn-button.syn-button--scale:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible { scale: var(--syn-action-scale, 1.035); }
+      &.syn-button.syn-button--lift:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > span.syn-action-content { translate: 0 calc(-1 * var(--syn-action-lift, 2px)); }
+      &.syn-button.syn-button--scale:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > span.syn-action-content { scale: var(--syn-action-scale, 1.035); }
       &:is(a).syn-link--underline:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible { text-underline-offset: .25em; }
       &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > .syn-action-icon[data-syn-icon-motion="end"] { translate: var(--syn-action-icon-travel, 4px); }
       &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > .syn-action-icon[data-syn-icon-motion="start"] { translate: calc(-1 * var(--syn-action-icon-travel, 4px)); }
@@ -4484,8 +4487,8 @@
       &:is(.syn-button, a[href]):dir(rtl):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > .syn-action-icon[data-syn-icon-motion="end"] { translate: calc(-1 * var(--syn-action-icon-travel, 4px)); }
       &:is(.syn-button, a[href]):dir(rtl):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):focus-visible > .syn-action-icon[data-syn-icon-motion="start"] { translate: var(--syn-action-icon-travel, 4px); }
       @media (hover: hover) and (pointer: fine) {
-        &.syn-button.syn-button--lift:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover { translate: 0 calc(-1 * var(--syn-action-lift, 2px)); }
-        &.syn-button.syn-button--scale:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover { scale: var(--syn-action-scale, 1.035); }
+        &.syn-button.syn-button--lift:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > span.syn-action-content { translate: 0 calc(-1 * var(--syn-action-lift, 2px)); }
+        &.syn-button.syn-button--scale:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > span.syn-action-content { scale: var(--syn-action-scale, 1.035); }
         &:is(a).syn-link--underline:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover { text-underline-offset: .25em; }
         &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > .syn-action-icon[data-syn-icon-motion="end"] { translate: var(--syn-action-icon-travel, 4px); }
         &:is(.syn-button, a[href]):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > .syn-action-icon[data-syn-icon-motion="start"] { translate: calc(-1 * var(--syn-action-icon-travel, 4px)); }
@@ -4495,7 +4498,7 @@
         &:is(.syn-button, a[href]):dir(rtl):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > .syn-action-icon[data-syn-icon-motion="end"] { translate: calc(-1 * var(--syn-action-icon-travel, 4px)); }
         &:is(.syn-button, a[href]):dir(rtl):where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):hover > .syn-action-icon[data-syn-icon-motion="start"] { translate: var(--syn-action-icon-travel, 4px); }
       }
-      &.syn-button.syn-button--press:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):active { scale: var(--syn-action-press-scale, .97); }
+      &.syn-button.syn-button--press:where(:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"])):active > span.syn-action-content { scale: var(--syn-action-press-scale, .97); }
     }
   }
 }
