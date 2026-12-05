@@ -191,3 +191,23 @@
 @media (forced-colors: active) {
   .settings-usage-metrics > div, .settings-usage-resources details { border-color: CanvasText; }
 }
+
+/* Native date-window selection; both labelled datasets remain visible without :has. */
+.settings-daily { min-inline-size: 0; margin-block: 1rem; }
+.settings-chart-list { display: grid; gap: .3rem; padding: 0; list-style: none; }
+.settings-chart-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center; gap: .4rem; overflow-wrap: anywhere;
+}
+.settings-chart-list strong { text-align: end; font-variant-numeric: tabular-nums; }
+.settings-chart-track { block-size: .65rem; background: var(--syn-surface-recessed); border: 1px solid var(--settings-line); }
+.settings-chart-track > span { display: block; block-size: 100%; inline-size: var(--sample-share); background: var(--syn-accent); }
+@supports selector(:has(*)) {
+  .settings-daily:has(input[value="period"]:checked) [data-usage-window="recent"],
+  .settings-daily:has(input[value="recent"]:checked) [data-usage-window="period"] { display: none; }
+}
+@supports not selector(:has(*)) { .settings-usage-filter { display: none; } }
+@media (forced-colors: active) {
+  .settings-chart-track { border-color: CanvasText; }
+  .settings-chart-track > span { background: Highlight; forced-color-adjust: none; }
+}

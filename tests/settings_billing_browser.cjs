@@ -20,6 +20,17 @@ const { chromium } = require(process.env.SYNTYR_PLAYWRIGHT_MODULE || 'playwright
       assert.equal(await page.locator('.settings-price-card').count(), 3);
       assert.equal(await page.locator('script').count(), 0);
       const usage = page.locator('#usage');
+      const period = usage.locator('[data-usage-window="period"]');
+      const recent = usage.locator('[data-usage-window="recent"]');
+      assert.equal(await period.isVisible(), true);
+      assert.equal(await recent.isVisible(), false);
+      await usage.locator('input[value="recent"]').check();
+      assert.equal(await period.isVisible(), false);
+      assert.equal(await recent.isVisible(), true);
+      await usage.locator('input[value="period"]').check();
+      assert.equal(await period.isVisible(), true);
+      assert.equal(await recent.isVisible(), false);
+
       assert.equal(await usage.locator('details').count(), 3);
       const disclosure = usage.locator('summary').first();
       await disclosure.focus();

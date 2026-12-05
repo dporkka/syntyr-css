@@ -141,10 +141,48 @@
               <div><dt>Budget</dt><dd>$100.00</dd></div>
               <div><dt>Consumed</dt><dd>$32.00</dd></div>
               <div><dt>Remaining</dt><dd>$68.00</dd></div>
-              <div><dt>Projected period total</dt><dd>$80.00</dd><dd class="syn-caption">Estimate, not an invoice; assumes constant consumption.</dd></div>
+              <div><dt>Projected period total</dt><dd>$80.00</dd><dd class="syn-caption">Estimate, not an invoice; $32 over 12 of 30 completed days, assuming constant consumption.</dd></div>
             </dl>
             <label for="spend-usage" class="syn-label">Spend — $32 of $100 budget</label>
             <progress class="syn-meter" id="spend-usage" value="32" max="100">32%</progress>
+            <div class="settings-daily">
+              <h3>Daily consumption</h3>
+              <p class="syn-caption">Fictional observations through December 13 (UTC). Later days are unobserved, not zero. Both windows use a common $4 daily scale; the forecast above always covers the full period.</p>
+              <fieldset class="settings-cycle settings-usage-filter">
+                <legend>Observation window</legend>
+                <label><input type="radio" name="usage-window" value="period" checked> Period to date</label>
+                <label><input type="radio" name="usage-window" value="recent"> Last 7 observed days</label>
+              </fieldset>
+              <section data-usage-window="period" aria-labelledby="usage-period-title">
+                <h4 id="usage-period-title">December 2–13 · $32.00</h4>
+                <ul class="settings-chart-list" aria-label="Daily spend, period to date">
+                  <li data-date="2026-12-02" data-cents="200"><time datetime="2026-12-02">Dec 2</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 50%"></span></span><strong>$2.00</strong></li>
+                  <li data-date="2026-12-03" data-cents="300"><time datetime="2026-12-03">Dec 3</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 75%"></span></span><strong>$3.00</strong></li>
+                  <li data-date="2026-12-04" data-cents="200"><time datetime="2026-12-04">Dec 4</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 50%"></span></span><strong>$2.00</strong></li>
+                  <li data-date="2026-12-05" data-cents="300"><time datetime="2026-12-05">Dec 5</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 75%"></span></span><strong>$3.00</strong></li>
+                  <li data-date="2026-12-06" data-cents="200"><time datetime="2026-12-06">Dec 6</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 50%"></span></span><strong>$2.00</strong></li>
+                  <li data-date="2026-12-07" data-cents="300"><time datetime="2026-12-07">Dec 7</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 75%"></span></span><strong>$3.00</strong></li>
+                  <li data-date="2026-12-08" data-cents="200"><time datetime="2026-12-08">Dec 8</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 50%"></span></span><strong>$2.00</strong></li>
+                  <li data-date="2026-12-09" data-cents="400"><time datetime="2026-12-09">Dec 9</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 100%"></span></span><strong>$4.00</strong></li>
+                  <li data-date="2026-12-10" data-cents="200"><time datetime="2026-12-10">Dec 10</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 50%"></span></span><strong>$2.00</strong></li>
+                  <li data-date="2026-12-11" data-cents="300"><time datetime="2026-12-11">Dec 11</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 75%"></span></span><strong>$3.00</strong></li>
+                  <li data-date="2026-12-12" data-cents="400"><time datetime="2026-12-12">Dec 12</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 100%"></span></span><strong>$4.00</strong></li>
+                  <li data-date="2026-12-13" data-cents="200"><time datetime="2026-12-13">Dec 13</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 50%"></span></span><strong>$2.00</strong></li>
+                </ul>
+              </section>
+              <section data-usage-window="recent" aria-labelledby="usage-recent-title">
+                <h4 id="usage-recent-title">December 7–13 · $20.00</h4>
+                <ul class="settings-chart-list" aria-label="Daily spend, last seven observed days">
+                  <li data-date="2026-12-07" data-cents="300"><time datetime="2026-12-07">Dec 7</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 75%"></span></span><strong>$3.00</strong></li>
+                  <li data-date="2026-12-08" data-cents="200"><time datetime="2026-12-08">Dec 8</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 50%"></span></span><strong>$2.00</strong></li>
+                  <li data-date="2026-12-09" data-cents="400"><time datetime="2026-12-09">Dec 9</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 100%"></span></span><strong>$4.00</strong></li>
+                  <li data-date="2026-12-10" data-cents="200"><time datetime="2026-12-10">Dec 10</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 50%"></span></span><strong>$2.00</strong></li>
+                  <li data-date="2026-12-11" data-cents="300"><time datetime="2026-12-11">Dec 11</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 75%"></span></span><strong>$3.00</strong></li>
+                  <li data-date="2026-12-12" data-cents="400"><time datetime="2026-12-12">Dec 12</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 100%"></span></span><strong>$4.00</strong></li>
+                  <li data-date="2026-12-13" data-cents="200"><time datetime="2026-12-13">Dec 13</time><span class="settings-chart-track" aria-hidden="true"><span style="--sample-share: 50%"></span></span><strong>$2.00</strong></li>
+                </ul>
+              </section>
+            </div>
             <h3>Resource breakdown</h3>
             <div class="settings-usage-resources">
               <details><summary><span>AI processing</span><strong>$18.00</strong></summary>
