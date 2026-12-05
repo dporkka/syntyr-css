@@ -451,13 +451,13 @@
             <a class="syn-button catalog-edit" href="playground.html#component=catalog-date-range-title">Edit in playground</a>
           </div>
         </article>
-        <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="interactive" data-catalog-keywords="shimmer ripple gradient border sliding arrow busy spinner loading button" aria-labelledby="catalog-button-motion-title" data-catalog-use-cases="forms-workflow saas-dashboard marketing-site">
+        <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="interactive" data-catalog-keywords="shimmer ripple gradient border sliding arrow busy spinner loading button hover lift scale press underline icon microinteraction link" aria-labelledby="catalog-button-motion-title" data-catalog-use-cases="forms-workflow saas-dashboard marketing-site">
           <div class="catalog-card-top">
             <h2 class="syn-heading" id="catalog-button-motion-title">Optional button motion</h2>
             <span class="syn-badge">syntyr.core.css + syntyr.motion.css</span>
             <span class="catalog-release-label" title="Unreleased alpha.5 source preview">alpha.5 preview</span>
           </div>
-          <p class="syn-muted">Opt-in motion styles preserve native button behavior. The busy example uses the existing ring loader; host code owns the request.</p>
+          <p class="syn-muted">Opt-in motion for native buttons and links: lift, scale, press, underline, and optional directional icons. The busy example uses the existing ring loader; host code owns the request.</p>
           <span class="catalog-preview-anchor" id="catalog-button-motion-title-preview" aria-hidden="true"></span>
           <div class="catalog-preview">
 <div class="syn-stack">
@@ -466,6 +466,11 @@
     <button type="button" class="syn-button syn-button--ripple">Press effect</button>
     <button type="button" class="syn-button syn-button--gradient-border">Gradient border</button>
     <button type="button" class="syn-button syn-button--arrow">Continue <span aria-hidden="true">→</span></button>
+    <button type="button" class="syn-button syn-button--primary syn-button--lift"><span class="syn-action-content">Get started</span> <span class="syn-action-icon" data-syn-icon-motion="end" aria-hidden="true">→</span></button>
+    <button type="button" class="syn-button syn-button--outline syn-button--scale"><span class="syn-action-icon" data-syn-icon-motion="rotate" aria-hidden="true">+</span> <span class="syn-action-content">Add item</span></button>
+    <button type="button" class="syn-button syn-button--press"><span class="syn-action-content">Press to confirm</span></button>
+    <button type="button" class="syn-button"><span class="syn-action-icon" data-syn-icon-motion="start" aria-hidden="true">←</span> Back</button>
+    <a class="syn-link--underline" href="#catalog-button-motion-title">Read more <span class="syn-action-icon" data-syn-icon-motion="end" aria-hidden="true">→</span></a>
   </div>
   <div class="syn-inline">
     <button type="button" class="syn-button syn-button--primary" aria-busy="true" disabled><span class="syn-loader syn-loader--ring" style="--syn-loader-size:1em" aria-hidden="true"></span>Saving…</button>
@@ -481,6 +486,11 @@
     &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--ripple&quot;&gt;Press effect&lt;/button&gt;
     &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--gradient-border&quot;&gt;Gradient border&lt;/button&gt;
     &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--arrow&quot;&gt;Continue &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--primary syn-button--lift&quot;&gt;&lt;span class=&quot;syn-action-content&quot;&gt;Get started&lt;/span&gt; &lt;span class=&quot;syn-action-icon&quot; data-syn-icon-motion=&quot;end&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--outline syn-button--scale&quot;&gt;&lt;span class=&quot;syn-action-icon&quot; data-syn-icon-motion=&quot;rotate&quot; aria-hidden=&quot;true&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;syn-action-content&quot;&gt;Add item&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--press&quot;&gt;&lt;span class=&quot;syn-action-content&quot;&gt;Press to confirm&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;syn-button&quot;&gt;&lt;span class=&quot;syn-action-icon&quot; data-syn-icon-motion=&quot;start&quot; aria-hidden=&quot;true&quot;&gt;←&lt;/span&gt; Back&lt;/button&gt;
+    &lt;a class=&quot;syn-link--underline&quot; href=&quot;#catalog-button-motion-title&quot;&gt;Read more &lt;span class=&quot;syn-action-icon&quot; data-syn-icon-motion=&quot;end&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;/a&gt;
   &lt;/div&gt;
   &lt;div class=&quot;syn-inline&quot;&gt;
     &lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--primary&quot; aria-busy=&quot;true&quot; disabled&gt;&lt;span class=&quot;syn-loader syn-loader--ring&quot; style=&quot;--syn-loader-size:1em&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Saving…&lt;/button&gt;

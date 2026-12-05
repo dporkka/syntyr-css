@@ -57,3 +57,4 @@ steps:
     commands:
       - npm install --prefix /tmp/syntyr-zoom-browser --no-save --ignore-scripts --no-audit --no-fund playwright@1.65.1
       - SYNTYR_PLAYWRIGHT_MODULE=/tmp/syntyr-zoom-browser/node_modules/playwright node tests/actual_zoom_browser.cjs
+      - PLAYWRIGHT_MODULE=/tmp/syntyr-zoom-browser/node_modules/playwright node tests/action_hover_browser.cjs
