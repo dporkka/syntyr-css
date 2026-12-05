@@ -64,7 +64,8 @@ release boundaries and archival guidance.
 ## Zola
 
 [Source](../examples/zola/) — standalone Tera and Markdown content starter
-with local semantic styling, native navigation and a deterministic source
+with documentation, blog, portfolio and business presets, local semantic styling,
+native navigation and a deterministic source
 manifest. No npm or browser runtime is needed.
 
 ```sh

@@ -6,14 +6,15 @@
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{{ config.description }}">
   {% if config.extra.demo_noindex %}<meta name="robots" content="noindex">{% endif %}
+  {% if config.generate_feeds %}<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') }}">{% endif %}
   <link rel="stylesheet" href="{{ get_url(path='assets/syntyr.semantic-bundle.css') }}">
 </head>
-<body class="syn-root" data-syn-theme="{{ config.extra.syntyr_theme | default(value='studio') }}">
+<body class="syn-root syn-page" data-syn-theme="{{ config.extra.syntyr_theme | default(value='studio') }}">
   <a href="#content">Skip to content</a>
   <header class="syn-shell syn-header">
     <nav class="syn-nav" aria-label="Primary">
       <a href="{{ get_url(path='@/_index.md') }}">Home</a>
-      <a href="{{ get_url(path='@/guide/_index.md') }}">Guides</a>
+      <a href="{{ get_url(path=config.extra.section_path) }}">{{ config.extra.section_label }}</a>
     </nav>
   </header>
   <main id="content" class="syn-shell syn-region" tabindex="-1">

@@ -1,10 +1,11 @@
 ---
 import '@syntyr/css/core.css';
+const theme = process.env.SYNTYR_EDITORIAL_THEME ?? "studio";
 const guide = import.meta.env.BASE_URL + 'guide/';
 const metrics = [{label:'Active campaigns',value:'12'}, {label:'Assets reviewed',value:'148'}];
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Syntyr + Astro</title></head>
-<body><main class="syn-root syn-page" data-syn-theme="studio">
+<body><main class="syn-root syn-page" data-syn-theme={theme}>
 <section class="syn-region syn-panel"><h1 class="syn-display">Operations overview</h1>
 <p class="syn-body">Astro-rendered markup styled with dependency-free Syntyr CSS.</p>
 <div class="syn-stats" aria-label="Operations indicators">
