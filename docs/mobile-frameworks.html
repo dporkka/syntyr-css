@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Status: opt-in source adapter (alpha.5 candidate), not published as a native package. Syntyr&#x27;s web CSS does not execute in the native iOS or Android…">
-  <meta name="syntyr-source-sha256" content="67ddb9f9d16234ee2e8fcea8d168d25a3d727053f8b5b9bb78faa29756ead6f1">
+  <meta name="syntyr-source-sha256" content="d0fc1e75af02236d1a322d71fcc7a6b23625b510da140600304a84367d486bbc">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr on mobile: React Native, Expo, Flutter, SwiftUI and Compose — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/mobile-frameworks">
@@ -180,7 +180,7 @@ literals. CSS units (including <code>pt</code>, <code>cm</code> and container un
 shorthands, generic font families, unrecognized enum values, and color
 functions require explicit adaptation. Numeric values are assessed as native
 style-object candidates, not as proof of valid web CSS. The report can be
-conservative: a rejected value may have a valid platform-specific mapping.</p>
+conservative: a rejected value may have a valid platform-specific mapping. Balanced custom-property blocks remain a single adaptation finding; print rules and unrecognized at-rule contexts are never reported as portable.</p>
 <p>This tool is <strong>not a CSS-to-native compiler</strong> or a standards-complete CSS parser.
 It does not validate selector semantics, inheritance, specific React Native
 versions, runtime accessibility, layout parity, or actual iOS/Android rendering.

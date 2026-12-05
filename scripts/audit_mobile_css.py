@@ -74,7 +74,7 @@ _DIMENSIONS_PERCENT = {"width", "height", "min-width", "min-height", "max-width"
 _CSS_GLOBAL_VALUES = {"inherit", "initial", "unset", "revert", "revert-layer"}
 _INTRINSIC_VALUES = {"min-content", "max-content", "fit-content", "fit-content()", "stretch"}
 _SIMPLE_COLORS = {"transparent", "black", "white", "red", "green", "blue"}
-_WEB_AT_RULES = ("@keyframes", "@-webkit-keyframes", "@font-face", "@property", "@counter-style")
+_WEB_AT_RULES = ("@keyframes", "@-webkit-keyframes", "@font-face", "@property", "@counter-style", "@page")
 _CONTEXT_AT_RULES = ("@media", "@container", "@supports", "@layer", "@scope", "@starting-style")
 
 
@@ -93,6 +93,7 @@ def _declarations(source: str):
     escaped = False
     parens = 0
     brackets = 0
+    value_braces = 0
     i = 0
     while i < len(source):
         ch = source[i]
@@ -117,6 +118,8 @@ def _declarations(source: str):
             i += 1
             continue
         if ch == "/" and next_char == "*":
+            if chars and not chars[-1].isspace():
+                chars.append(" ")
             comment = True
             i += 2
             continue
@@ -135,6 +138,17 @@ def _declarations(source: str):
         elif ch == "]":
             brackets = max(0, brackets - 1)
             chars.append(ch)
+        elif parens == 0 and brackets == 0 and value_braces:
+            chars.append(ch)
+            if ch == "{":
+                value_braces += 1
+            elif ch == "}":
+                value_braces -= 1
+        elif (parens == 0 and brackets == 0 and ch == "{" and contexts
+              and re.match(r"^\s*--[\w-]+\s*:", "".join(chars))):
+            # Custom property values may contain balanced component blocks.
+            chars.append(ch)
+            value_braces = 1
         elif parens == 0 and brackets == 0 and ch in "{};":
             fragment = "".join(chars).strip()
             if ch == "{":
@@ -243,6 +257,8 @@ def _classify(prop: str, value: str, contexts: tuple[str, ...]) -> tuple[str, st
         return "adapt", "CSS sizing keyword must be mapped to a numeric native value"
     if prop == "font-family" and "," in value:
         return "adapt", "React Native fontFamily expects a resolved font, not a CSS fallback list"
+    if _CSS_EXPRESSION.search(value):
+        return "adapt", "CSS length/function syntax must be resolved to native values"
     if prop == "display" and value.lower() not in {"flex", "none"}:
         return "web-only", "Only display: flex/none are treated as native-compatible"
     if prop == "position" and value.lower() not in {"relative", "absolute"}:
@@ -253,14 +269,14 @@ def _classify(prop: str, value: str, contexts: tuple[str, ...]) -> tuple[str, st
         return "adapt", "CSS flex shorthand differs from React Native flex number"
     if prop == "line-height" and _NUMERIC.fullmatch(value):
         return "adapt", "CSS unitless line-height is a ratio; native lineHeight uses points"
-    if _CSS_EXPRESSION.search(value):
-        return "adapt", "CSS length/function syntax must be resolved to native values"
     if "%" in value and not (prop in _DIMENSIONS_PERCENT and _PERCENT.fullmatch(value)):
         return "adapt", "Percentage sizing requires target-specific validation"
     if not _portable_value(prop, value):
         return "adapt", "Value is not a recognized conservative native style literal; resolve or convert explicitly"
     if any(ctx.strip().lower().startswith(_CONTEXT_AT_RULES) for ctx in contexts):
         return "adapt", "CSS conditional/cascade rule needs native runtime adaptation"
+    if any(ctx.strip().startswith("@") for ctx in contexts):
+        return "adapt", "Unrecognized CSS at-rule needs explicit native adaptation"
     return "portable", "Property/value has a straightforward native style mapping; selectors are not portable"
 
 

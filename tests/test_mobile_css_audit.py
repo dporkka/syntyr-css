@@ -101,6 +101,29 @@ class MobileCSSAuditTests(unittest.TestCase):
             with self.subTest(declaration=declaration):
                 self.assertEqual(audit_css(".item { " + declaration + "; }")[0]["status"], "portable")
 
+    def test_custom_property_block_is_not_native_declarations(self):
+        findings = audit_css(".theme { --options: { color: red; nested: { opacity: .2; }; }; opacity: .5; }")
+        self.assertEqual([(f["property"], f["status"]) for f in findings],
+                         [("--options", "adapt"), ("opacity", "portable")])
+        self.assertIn("nested: { opacity: .2; }", findings[0]["value"])
+
+    def test_at_rules_cannot_silently_pass_as_view_styles(self):
+        for rule in ("@page", "@page :first", "@unknown-rule"):
+            with self.subTest(rule=rule):
+                self.assertNotEqual(audit_css(rule + " { margin: 0; }")[0]["status"], "portable")
+        self.assertEqual(audit_css("@page { margin: 0; }")[0]["status"], "web-only")
+
+    def test_css_comments_preserve_identifier_boundaries(self):
+        findings = audit_css(".item { font-family: Foo/**/Bar; color: re/**/d; opacity: .5; }")
+        self.assertEqual(findings[0]["value"], "Foo Bar")
+        self.assertEqual(findings[0]["status"], "adapt")
+        self.assertEqual(findings[1]["status"], "adapt")
+        self.assertEqual(findings[2]["status"], "portable")
+
+    def test_unresolved_native_modes_are_adaptable(self):
+        findings = audit_css(".item { display: var(--layout); position: var(--placement); display: grid; }")
+        self.assertEqual([f["status"] for f in findings], ["adapt", "adapt", "web-only"])
+
     def test_cli_provides_machine_readable_report_and_strict_exit(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / 'mobile.css'

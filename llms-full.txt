@@ -4893,7 +4893,7 @@ literals. CSS units (including `pt`, `cm` and container units), multi-value
 shorthands, generic font families, unrecognized enum values, and color
 functions require explicit adaptation. Numeric values are assessed as native
 style-object candidates, not as proof of valid web CSS. The report can be
-conservative: a rejected value may have a valid platform-specific mapping.
+conservative: a rejected value may have a valid platform-specific mapping. Balanced custom-property blocks remain a single adaptation finding; print rules and unrecognized at-rule contexts are never reported as portable.
 
 
 This tool is **not a CSS-to-native compiler** or a standards-complete CSS parser.
