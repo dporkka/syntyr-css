@@ -6,6 +6,10 @@
       "description": "Syntyr class names in the optional syn-* styling API.",
       "values": [
         {
+          "name": "syn-action-icon",
+          "description": "Optional caller-supplied decorative button or link icon; use an accessible text label."
+        },
+        {
           "name": "syn-actions",
           "description": "Flexibly spaced action buttons or links; actions still need native behavior."
         },
@@ -198,8 +202,16 @@
           "description": "Icon-only button variant; provide an accessible name."
         },
         {
+          "name": "syn-button--lift",
+          "description": "Opt-in button lift on hover or keyboard focus; requires motion CSS."
+        },
+        {
           "name": "syn-button--outline",
           "description": "Outlined button variant for secondary actions."
+        },
+        {
+          "name": "syn-button--press",
+          "description": "Opt-in button compression while pressed; requires motion CSS."
         },
         {
           "name": "syn-button--primary",
@@ -208,6 +220,10 @@
         {
           "name": "syn-button--ripple",
           "description": "Ripple appearance variant of the button component; see motion.css for styles."
+        },
+        {
+          "name": "syn-button--scale",
+          "description": "Opt-in subtle button scale on hover or keyboard focus; requires motion CSS."
         },
         {
           "name": "syn-button--shimmer",
@@ -1064,6 +1080,10 @@
         {
           "name": "syn-lede",
           "description": "Lead paragraph typography beneath a heading."
+        },
+        {
+          "name": "syn-link--underline",
+          "description": "Opt-in link underline offset transition; requires motion CSS."
         },
         {
           "name": "syn-list",
@@ -2299,6 +2319,27 @@
         },
         {
           "name": "uploading"
+        }
+      ]
+    },
+    {
+      "name": "data-syn-icon-motion",
+      "description": "Optional directional motion on a direct syn-action-icon child of a native button or link.",
+      "values": [
+        {
+          "name": "start"
+        },
+        {
+          "name": "end"
+        },
+        {
+          "name": "up"
+        },
+        {
+          "name": "down"
+        },
+        {
+          "name": "rotate"
         }
       ]
     },

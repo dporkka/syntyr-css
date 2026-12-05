@@ -73,3 +73,19 @@ class ButtonCardCompositions(unittest.TestCase):
         self.assertIn('syn-bento-card--wide', bento['classes'])
         self.assertIn('<img ', bento['html'])
         self.assertIn('alt=""', bento['html'])
+
+    def test_action_hover_and_icon_exports(self):
+        from scripts.export_catalog_tsx import export_example, render_fragment, ExportError, CANDIDATE
+        examples = {x["id"]: x for x in json.loads(
+            (ROOT / "metadata/component-gallery.v1.json").read_text())["examples"]}
+        motion = examples["catalog-button-motion-title"]
+        self.assertEqual(motion["required_stylesheets"], ["syntyr.core.css", "syntyr.motion.css"])
+        for name in ("syn-button--lift", "syn-button--scale", "syn-button--press", "syn-link--underline"):
+            self.assertIn(name, motion["classes"])
+            self.assertIn("." + name, (ROOT / "dist/syntyr.motion.css").read_text())
+            self.assertNotIn("." + name, (ROOT / "dist/syntyr.core.css").read_text())
+        self.assertIn(".syn-action-icon", (ROOT / "dist/syntyr.core.css").read_text())
+        self.assertIn('data-syn-icon-motion="end"', motion["html"])
+        self.assertIn('data-syn-icon-motion={"end"}', export_example("catalog-button-motion-title", CANDIDATE))
+        with self.assertRaises(ExportError):
+            render_fragment('<span data-syn-icon-motion="invalid">x</span>')

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="d8d018ec332c0470124a48b83a0cdae9ef48ac7b728e0ecc79fc4f43125e81de">
+  <meta name="syntyr-source-sha256" content="6d3f72f3a255dafce085a8823fd22eb9218d049811ba8d4f55c599214ef1df92">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -607,6 +607,64 @@ an overlay if needed. The layer should never contain essential content
 or controls. When motion is reduced or view timelines are unsupported,
 the image is <strong>static</strong> and all foreground content remains visible.
 Avoid <code>background-attachment: fixed</code> and JavaScript scroll handlers.</p>
+<h3 id="button-and-link-microinteractions">Button and link microinteractions</h3>
+<p>Unreleased alpha.5 source preview. Load core plus the optional motion module.
+Use native buttons for actions and anchors for navigation. The optional
+<code>syn-action-icon</code> class sizes an inline decorative glyph or SVG; it also works
+without motion.css. Put it before or after the label. A text label stays
+visible; icon-only buttons still need an accessible name.</p>
+<pre tabindex="0"><code class="language-html">&lt;button type=&quot;button&quot; class=&quot;syn-button syn-button--primary syn-button--lift&quot;&gt;
+  Continue &lt;span class=&quot;syn-action-icon&quot; data-syn-icon-motion=&quot;end&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;
+&lt;/button&gt;
+&lt;a href=&quot;/features&quot; class=&quot;syn-link--underline&quot;&gt;
+  Learn more &lt;span class=&quot;syn-action-icon&quot; data-syn-icon-motion=&quot;end&quot; aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;
+&lt;/a&gt;
+</code></pre>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Opt-in</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>syn-button--lift</code></td>
+<td>Move up 2px on hover or keyboard focus</td>
+</tr>
+<tr>
+<td><code>syn-button--scale</code></td>
+<td>Scale to 1.035 on hover or keyboard focus</td>
+</tr>
+<tr>
+<td><code>syn-button--press</code></td>
+<td>Scale to .97 during native activation</td>
+</tr>
+<tr>
+<td><code>syn-link--underline</code></td>
+<td>Keep the underline visible and animate its offset</td>
+</tr>
+<tr>
+<td><code>data-syn-icon-motion=&quot;end&quot;</code> or <code>&quot;start&quot;</code></td>
+<td>Move a direct child icon 4px toward the logical inline end or start (RTL-aware)</td>
+</tr>
+<tr>
+<td><code>data-syn-icon-motion=&quot;up&quot;</code>, <code>&quot;down&quot;</code>, <code>&quot;rotate&quot;</code></td>
+<td>Nudge vertically or rotate 12 degrees</td>
+</tr>
+</tbody>
+</table>
+<p>Customize with <code>--syn-action-duration</code>, <code>--syn-action-lift</code>,
+<code>--syn-action-scale</code>, <code>--syn-action-press-scale</code>, <code>--syn-action-icon-size</code>,
+<code>--syn-action-icon-travel</code>, and <code>--syn-action-icon-rotation</code>. Existing
+<code>syn-button--arrow</code>, shimmer, ripple and gradient-border variants remain
+available. Avoid adding both legacy and explicit motion to the same icon.
+Use one primary button motion style; press can be combined with lift.
+Hover effects require a fine hover-capable pointer; keyboard focus still
+works without hover. Disabled, ARIA-disabled and busy actions suppress the new
+motion effects. Reduced motion and forced colors keep the static controls
+and link underline. No runtime JavaScript, layout-space changes, or external
+icon dependencies are required. Directional artwork itself is caller-supplied.</p>
 <h3 id="media-hover-zoom-and-existing-hover-lift">Media hover zoom and existing hover lift</h3>
 <pre tabindex="0"><code class="language-html">&lt;a class=&quot;syn-root syn-panel&quot; style=&quot;display: block&quot; href=&quot;/portfolio/project&quot; data-syn-hover=&quot;zoom&quot;&gt;
   &lt;img src=&quot;/images/project.webp&quot; alt=&quot;Project preview&quot;
@@ -1224,6 +1282,7 @@ that all snippets should be inserted in a single live region.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#style-and-playback-variables">Style and playback variables</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#website-block-effects-css-only">Website block effects (CSS only)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#image-parallax-blocks">Image parallax blocks</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#button-and-link-microinteractions">Button and link microinteractions</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#media-hover-zoom-and-existing-hover-lift">Media hover zoom and existing hover lift</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#animated-gradient-wash-composable-css">Animated gradient wash (composable CSS)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#text-accents-no-splitting-or-javascript">Text accents (no splitting or JavaScript)</a>
@@ -1264,6 +1323,7 @@ that all snippets should be inserted in a single live region.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#style-and-playback-variables">Style and playback variables</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#website-block-effects-css-only">Website block effects (CSS only)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#image-parallax-blocks">Image parallax blocks</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#button-and-link-microinteractions">Button and link microinteractions</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#media-hover-zoom-and-existing-hover-lift">Media hover zoom and existing hover lift</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#animated-gradient-wash-composable-css">Animated gradient wash (composable CSS)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#text-accents-no-splitting-or-javascript">Text accents (no splitting or JavaScript)</a>

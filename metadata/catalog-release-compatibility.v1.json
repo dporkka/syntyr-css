@@ -41,10 +41,15 @@
         "syntyr.motion.css"
       ],
       "missing_classes": [
+        "syn-action-icon",
         "syn-button--arrow",
         "syn-button--gradient-border",
+        "syn-button--lift",
+        "syn-button--press",
         "syn-button--ripple",
+        "syn-button--scale",
         "syn-button--shimmer",
+        "syn-link--underline",
         "syn-loader",
         "syn-loader--ring"
       ]

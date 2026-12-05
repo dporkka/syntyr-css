@@ -862,7 +862,7 @@
         "syntyr.core.css",
         "syntyr.motion.css"
       ],
-      "description": "Opt-in motion styles preserve native button behavior. The busy example uses the existing ring loader; host code owns the request.",
+      "description": "Opt-in motion for native buttons and links: lift, scale, press, underline, and optional directional icons. The busy example uses the existing ring loader; host code owns the request.",
       "keywords": [
         "shimmer",
         "ripple",
@@ -873,7 +873,15 @@
         "busy",
         "spinner",
         "loading",
-        "button"
+        "button",
+        "hover",
+        "lift",
+        "scale",
+        "press",
+        "underline",
+        "icon",
+        "microinteraction",
+        "link"
       ],
       "category": "interactive",
       "use_cases": [
@@ -884,24 +892,31 @@
       "catalog_url": "docs/catalog.html#catalog-button-motion-title",
       "playground_url": "docs/playground.html#component=catalog-button-motion-title",
       "elements": [
+        "a",
         "button",
         "div",
         "span"
       ],
       "classes": [
+        "syn-action-icon",
         "syn-button",
         "syn-button--arrow",
         "syn-button--gradient-border",
+        "syn-button--lift",
+        "syn-button--outline",
+        "syn-button--press",
         "syn-button--primary",
         "syn-button--ripple",
+        "syn-button--scale",
         "syn-button--shimmer",
         "syn-inline",
+        "syn-link--underline",
         "syn-loader",
         "syn-loader--ring",
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-stack\">\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--primary syn-button--shimmer\">Shimmer</button>\n    <button type=\"button\" class=\"syn-button syn-button--ripple\">Press effect</button>\n    <button type=\"button\" class=\"syn-button syn-button--gradient-border\">Gradient border</button>\n    <button type=\"button\" class=\"syn-button syn-button--arrow\">Continue <span aria-hidden=\"true\">→</span></button>\n  </div>\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--primary\" aria-busy=\"true\" disabled><span class=\"syn-loader syn-loader--ring\" style=\"--syn-loader-size:1em\" aria-hidden=\"true\"></span>Saving…</button>\n    <span role=\"status\">Request pending (example)</span>\n  </div>\n</div>"
+      "html": "<div class=\"syn-stack\">\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--primary syn-button--shimmer\">Shimmer</button>\n    <button type=\"button\" class=\"syn-button syn-button--ripple\">Press effect</button>\n    <button type=\"button\" class=\"syn-button syn-button--gradient-border\">Gradient border</button>\n    <button type=\"button\" class=\"syn-button syn-button--arrow\">Continue <span aria-hidden=\"true\">→</span></button>\n    <button type=\"button\" class=\"syn-button syn-button--primary syn-button--lift\">Get started <span class=\"syn-action-icon\" data-syn-icon-motion=\"end\" aria-hidden=\"true\">→</span></button>\n    <button type=\"button\" class=\"syn-button syn-button--outline syn-button--scale\"><span class=\"syn-action-icon\" data-syn-icon-motion=\"rotate\" aria-hidden=\"true\">+</span> Add item</button>\n    <button type=\"button\" class=\"syn-button syn-button--press\">Press to confirm</button>\n    <button type=\"button\" class=\"syn-button\"><span class=\"syn-action-icon\" data-syn-icon-motion=\"start\" aria-hidden=\"true\">←</span> Back</button>\n    <a class=\"syn-link--underline\" href=\"#catalog-button-motion-title\">Read more <span class=\"syn-action-icon\" data-syn-icon-motion=\"end\" aria-hidden=\"true\">→</span></a>\n  </div>\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--primary\" aria-busy=\"true\" disabled><span class=\"syn-loader syn-loader--ring\" style=\"--syn-loader-size:1em\" aria-hidden=\"true\"></span>Saving…</button>\n    <span role=\"status\">Request pending (example)</span>\n  </div>\n</div>"
     },
     {
       "id": "catalog-image-bento-title",

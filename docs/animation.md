@@ -482,6 +482,44 @@ or controls. When motion is reduced or view timelines are unsupported,
 the image is **static** and all foreground content remains visible.
 Avoid `background-attachment: fixed` and JavaScript scroll handlers.
 
+### Button and link microinteractions
+
+Unreleased alpha.5 source preview. Load core plus the optional motion module.
+Use native buttons for actions and anchors for navigation. The optional
+`syn-action-icon` class sizes an inline decorative glyph or SVG; it also works
+without motion.css. Put it before or after the label. A text label stays
+visible; icon-only buttons still need an accessible name.
+
+```html
+<button type="button" class="syn-button syn-button--primary syn-button--lift">
+  Continue <span class="syn-action-icon" data-syn-icon-motion="end" aria-hidden="true">→</span>
+</button>
+<a href="/features" class="syn-link--underline">
+  Learn more <span class="syn-action-icon" data-syn-icon-motion="end" aria-hidden="true">→</span>
+</a>
+```
+
+| Opt-in | Behavior |
+|---|---|
+| `syn-button--lift` | Move up 2px on hover or keyboard focus |
+| `syn-button--scale` | Scale to 1.035 on hover or keyboard focus |
+| `syn-button--press` | Scale to .97 during native activation |
+| `syn-link--underline` | Keep the underline visible and animate its offset |
+| `data-syn-icon-motion="end"` or `"start"` | Move a direct child icon 4px toward the logical inline end or start (RTL-aware) |
+| `data-syn-icon-motion="up"`, `"down"`, `"rotate"` | Nudge vertically or rotate 12 degrees |
+
+Customize with `--syn-action-duration`, `--syn-action-lift`,
+`--syn-action-scale`, `--syn-action-press-scale`, `--syn-action-icon-size`,
+`--syn-action-icon-travel`, and `--syn-action-icon-rotation`. Existing
+`syn-button--arrow`, shimmer, ripple and gradient-border variants remain
+available. Avoid adding both legacy and explicit motion to the same icon.
+Use one primary button motion style; press can be combined with lift.
+Hover effects require a fine hover-capable pointer; keyboard focus still
+works without hover. Disabled, ARIA-disabled and busy actions suppress the new
+motion effects. Reduced motion and forced colors keep the static controls
+and link underline. No runtime JavaScript, layout-space changes, or external
+icon dependencies are required. Directional artwork itself is caller-supplied.
+
 ### Media hover zoom and existing hover lift
 
 ```html

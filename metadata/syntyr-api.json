@@ -2,6 +2,11 @@
   "version": 1,
   "classes": [
     {
+      "name": "syn-action-icon",
+      "module": "components/buttons.css",
+      "description": "Optional caller-supplied decorative button or link icon; use an accessible text label."
+    },
+    {
       "name": "syn-actions",
       "module": "components/buttons.css",
       "description": "Flexibly spaced action buttons or links; actions still need native behavior."
@@ -242,9 +247,19 @@
       "description": "Icon-only button variant; provide an accessible name."
     },
     {
+      "name": "syn-button--lift",
+      "module": "motion.css",
+      "description": "Opt-in button lift on hover or keyboard focus; requires motion CSS."
+    },
+    {
       "name": "syn-button--outline",
       "module": "components/buttons.css",
       "description": "Outlined button variant for secondary actions."
+    },
+    {
+      "name": "syn-button--press",
+      "module": "motion.css",
+      "description": "Opt-in button compression while pressed; requires motion CSS."
     },
     {
       "name": "syn-button--primary",
@@ -255,6 +270,11 @@
       "name": "syn-button--ripple",
       "module": "motion.css",
       "description": "Ripple appearance variant of the button component; see motion.css for styles."
+    },
+    {
+      "name": "syn-button--scale",
+      "module": "motion.css",
+      "description": "Opt-in subtle button scale on hover or keyboard focus; requires motion CSS."
     },
     {
       "name": "syn-button--shimmer",
@@ -1325,6 +1345,11 @@
       "name": "syn-lede",
       "module": "components/typography.css",
       "description": "Lead paragraph typography beneath a heading."
+    },
+    {
+      "name": "syn-link--underline",
+      "module": "motion.css",
+      "description": "Opt-in link underline offset transition; requires motion CSS."
     },
     {
       "name": "syn-list",
