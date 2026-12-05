@@ -28,9 +28,9 @@ class CommandLauncherRecipeTests(unittest.TestCase):
         self.assertNotIn('role="combobox"', html)
 
     def test_optional_adapter_uses_native_dialog_and_safe_text(self):
-        js = read("examples/command-launcher.mjs")
-        for needle in ('showModal()', 'close()', 'addEventListener("keydown"',
-                       'addEventListener("input"', 'event.metaKey', 'event.ctrlKey',
+        js = read("integrations/headless/controls.mjs").split("export function enhanceResizableWorkspace")[0].split("const normalizedCommand")[1]
+        for needle in ('showModal()', 'close()', 'on(dialog,"keydown"',
+                       'on(input,"input"', 'event.metaKey', 'event.ctrlKey',
                        'textContent', 'item.hidden =', 'export function matchCommand'):
             with self.subTest(needle=needle):
                 self.assertIn(needle, js)

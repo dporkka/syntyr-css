@@ -8,8 +8,10 @@ from __future__ import annotations
 
 import argparse
 from difflib import get_close_matches
+from functools import lru_cache
 from html.parser import HTMLParser
 import json
+import re
 from pathlib import Path
 import sys
 from urllib.parse import urlsplit
@@ -36,14 +38,53 @@ def _is_dynamic(value: str) -> bool:
     return any(char in value for char in "{}$<>")  # conservative template escape
 
 
+@lru_cache(maxsize=512)
+def _cached_matches(name: str, classes: tuple[str, ...]) -> tuple[str, ...]:
+    # Cache names only, not mutable diagnostics or stylesheet metadata.
+    return tuple(get_close_matches(name, classes, n=3, cutoff=0.75))
+
+
+# Restrict the opt-in lint to ordinary literal inline CSS. Escapes, URL
+# functions and template expressions need a real CSS/template parser.
+_CSS_NON_CODE = re.compile(r""" /\*.*?\*/ | "(?:[^"\\]|\\.)*" | '(?:[^'\\]|\\.)*' """, re.S | re.X)
+_TOKEN_REFERENCE = re.compile(r"(?<![\w-])var\(\s*(--syn-[a-zA-Z0-9_-]+)\s*[,)]", re.I)
+_TOKEN_DECLARATION = re.compile(r"(?:^|;)\s*(--syn-[a-zA-Z0-9_-]+)\s*:")
+
+
+def _literal_token_references(style: str) -> set[str]:
+    if not style or _is_dynamic(style) or "\\" in style or re.search(r"\burl\s*\(", style, re.I):
+        return set()
+    # Remove comments and quoted CSS strings, preserving token boundaries.
+    code = _CSS_NON_CODE.sub(" ", style)
+    if any(mark in code for mark in ("/*", "'", '"')):
+        return set()  # incomplete string/comment; no reliable static inference
+    declared = set(_TOKEN_DECLARATION.findall(code))
+    return {name for name in _TOKEN_REFERENCE.findall(code)
+            if name.startswith("--syn-") and name not in declared}
+
+
 class _SyntyrParser(HTMLParser):
-    def __init__(self, contract: dict):
+    def __init__(self, contract: dict, *, design: bool = False, doctor: bool = False, tokens: bool = False):
         super().__init__(convert_charrefs=True)
         self.classes = {c["name"]: c for c in contract["classes"]}
+        self.class_names = tuple(self.classes)
+        self.design = design
+        self.doctor = doctor
+        self.tokens = tokens
+        self.variant_bases = {}
+        if design:
+            for component in contract.get("components", []):
+                for base in component["classes"]:
+                    for modifier in component["classes"]:
+                        if modifier.startswith(base + "--"):
+                            self.variant_bases[modifier] = base
+
         self.attribute_values = contract["attributes"]
         self.stylesheet_names = set(contract["stylesheets"])
         self.linked_stylesheets: set[str] = set()
+        self.stylesheet_links: list[tuple[int, int, str, str | None]] = []
         self.used_classes: list[tuple[int, int, str]] = []
+        self.token_references: list[tuple[int, int, str]] = []
         self.unscoped_classes: list[tuple[int, int, str]] = []
         self.complete_document = False
         # (tag, known-root-ancestor, possible-dynamic-root-ancestor)
@@ -64,6 +105,21 @@ class _SyntyrParser(HTMLParser):
         if tag == "html":
             self.complete_document = True
         class_values = [data.get(key) or "" for key in ("class", "classname")]
+        if self.design and not any(_is_dynamic(value) for value in class_values):
+            literal = set(" ".join(class_values).split())
+            for modifier in sorted(literal & self.variant_bases.keys()):
+                base = self.variant_bases[modifier]
+                if base not in literal:
+                    self._error("missing-variant-base",
+                                f"'{modifier}' needs '{base}' on the same element.",
+                                line, col, class_name=modifier, required_base=base)
+            # Known mutually exclusive shapes; accent emphasis is additive.
+            shapes = literal & {"syn-frame--" + name for name in
+                                ("bevel", "notch", "bracket", "facet", "step")}
+            if len(shapes) > 1 and shapes <= self.classes.keys():
+                self._error("conflicting-frame-shapes",
+                            "Choose one frame shape: " + ", ".join(sorted(shapes)) + ".",
+                            line, col, conflicting_classes=sorted(shapes))
         local_root = any("syn-root" in value.split()
                          for value in class_values if not _is_dynamic(value))
         dynamic_scope = any(_is_dynamic(value) for value in class_values)
@@ -79,6 +135,13 @@ class _SyntyrParser(HTMLParser):
             name = _stylesheet_name(data.get("href") or "", self.stylesheet_names)
             if name:
                 self.linked_stylesheets.add(name)
+                href = data.get("href") or ""
+                if (self.doctor or self.tokens) and not _is_dynamic(href) and not within_template:
+                    pinned = re.search(r"/v/(\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?)/", urlsplit(href).path)
+                    self.stylesheet_links.append((line, col, name, pinned.group(1) if pinned else None))
+        if self.tokens and not within_template:
+            self.token_references.extend((line, col, name) for name in
+                                         sorted(_literal_token_references(data.get("style") or "")))
         for class_attr in ("class", "classname"):
             class_value = data.get(class_attr) or ""
             if _is_dynamic(class_value):
@@ -87,7 +150,9 @@ class _SyntyrParser(HTMLParser):
                 if not name.startswith("syn-"):
                     continue
                 if name not in self.classes:
-                    matches = get_close_matches(name, self.classes, n=3, cutoff=0.75)
+                    # Do not retain oversized user-controlled strings in the cache.
+                    matches = (_cached_matches(name, self.class_names) if len(name) <= 256
+                               else get_close_matches(name, self.classes, n=3, cutoff=0.75))
                     suggestions = [
                         {"name": match, "stylesheets": sorted(self.classes[match]["stylesheets"])}
                         for match in matches
@@ -280,14 +345,79 @@ class _SemanticParser(HTMLParser):
         return result
 
 
+def _doctor_findings(parser: _SyntyrParser, contract: dict) -> list[dict]:
+    """Detect duplicate CSS sources and explicit mixed release pins in linked HTML.
+
+    The contract's source ownership is generated from the canonical build
+    manifest, not maintained as a second module list. Unpinned local files
+    and CSS loaded via bundlers cannot be version-verified by static HTML.
+    """
+    sources = contract.get("distribution_sources", {})
+    found = []
+    earlier = []
+    pinned_version = None
+    for line, column, name, version in parser.stylesheet_links:
+        for prev in earlier:
+            previous_name = prev[2]
+            if name == previous_name:
+                code = "duplicate-stylesheet"
+                message = f"'{name}' is linked more than once; load it only once."
+            else:
+                repeated = set(sources.get(name, ())) & set(sources.get(previous_name, ()))
+                if not repeated:
+                    continue
+                code = "overlapping-stylesheets"
+                sample = ", ".join(sorted(repeated)[:3])
+                message = (f"'{name}' overlaps '{previous_name}' (shared CSS sources: {sample}); "
+                           "prefer one complete preset or non-overlapping modules.")
+            found.append({
+                "line": line, "column": column + 1, "severity": "warning",
+                "code": code, "message": message,
+                "stylesheets": [previous_name, name],
+            })
+        if version:
+            if pinned_version and version != pinned_version:
+                found.append({
+                    "line": line, "column": column + 1, "severity": "error",
+                    "code": "mixed-stylesheet-versions",
+                    "message": (f"'{name}' is pinned to {version}, but another Syntyr "
+                                f"stylesheet is pinned to {pinned_version}; use one release."),
+                    "detected_versions": sorted({pinned_version, version}),
+                })
+            elif not pinned_version:
+                pinned_version = version
+        earlier.append((line, column, name, version))
+    return found
+
+def _token_findings(parser, contract, loaded, explicit_stylesheets):
+    inventory = contract.get("tokens")
+    if not isinstance(inventory, list):
+        raise ValueError("Token mode requires a matching Syntyr token inventory.")
+    known = {entry["name"]: entry for entry in inventory}
+    findings = []
+    for line, column, name in parser.token_references:
+        base = {"line": line, "column": column + 1, "severity": "warning", "token": name}
+        if name not in known:
+            suggestions = get_close_matches(name, sorted(known), n=3, cutoff=0.75)
+            findings.append({**base, "code": "unknown-token-reference",
+                "message": f"'{name}' is not in this Syntyr token inventory; check spelling or host definitions.",
+                "suggestions": [{"name": item, "stylesheets": known[item]["stylesheets"]} for item in suggestions]})
+        elif (loaded or explicit_stylesheets) and not set(known[name]["stylesheets"]).intersection(loaded):
+            findings.append({**base, "code": "missing-token-stylesheet",
+                "message": f"No known provider of '{name}' is declared loaded; check host overrides and imports.",
+                "required_stylesheets": known[name]["stylesheets"],
+                "loaded_stylesheets": sorted(loaded)})
+    return findings
+
+
 def validate_html(html: str, contract: dict, *, stylesheets: set[str] | None = None,
-                  semantic: bool = False) -> list[dict]:
+                  semantic: bool = False, design: bool = False, doctor: bool = False, tokens: bool = False) -> list[dict]:
     """Return deterministic diagnostics for literal HTML.
 
     When no Syntyr stylesheet is linked and none is explicitly provided,
     treat input as a partial HTML fragment and skip module presence checks.
     """
-    parser = _SyntyrParser(contract)
+    parser = _SyntyrParser(contract, design=design, doctor=doctor, tokens=tokens)
     parser.feed(html)
     parser.close()
     # A fragment may inherit .syn-root from its host, so only diagnose root
@@ -304,11 +434,22 @@ def validate_html(html: str, contract: dict, *, stylesheets: set[str] | None = N
         for line, col, name in parser.used_classes:
             expected = set(parser.classes[name]["stylesheets"])
             if not expected.intersection(loaded):
-                hint = ", ".join(sorted(expected, key=lambda n: (n.count("/"), len(n)))[:3])
+                hint = ", ".join(sorted(expected, key=lambda n: (n.count("/"), len(n), n))[:3])
                 parser._error("missing-stylesheet",
                               f"'{name}' is not in the loaded Syntyr CSS; add {hint}.",
                               line, col, required_stylesheets=sorted(expected),
                               loaded_stylesheets=sorted(loaded))
+    if tokens:
+        # Token-provider checks only trust active literal links, as doctor does.
+        # Preserve the existing default class-validation contract.
+        token_loaded = ({name for _, _, name, _ in parser.stylesheet_links}
+                        if stylesheets is None else stylesheets)
+        parser.diagnostics.extend(_token_findings(parser, contract, token_loaded, stylesheets is not None))
+    if doctor:
+        sources = contract.get("distribution_sources")
+        if not isinstance(sources, dict) or set(sources) != set(contract["stylesheets"]):
+            raise ValueError("Doctor mode requires distribution_sources from a matching current Syntyr contract.")
+        parser.diagnostics.extend(_doctor_findings(parser, contract))
     if semantic:
         inspector = _SemanticParser()
         inspector.feed(html)
@@ -325,10 +466,19 @@ def main(argv=None) -> int:
     p.add_argument("--format", choices=("text", "json"), default="text")
     p.add_argument("--semantic", action="store_true",
                    help="Additionally lint literal native HTML semantics (conservative; templates need rendered checks).")
+    p.add_argument("--design", action="store_true",
+                   help="Additionally check curated modifier base classes and known conflicting frame shapes.")
+    p.add_argument("--tokens", action="store_true", help="Lint literal inline Syntyr token references.")
+    p.add_argument("--doctor", action="store_true",
+                   help="Report overlapping CSS bundles, repeated links and explicit mixed release pins.")
     p.add_argument("--stylesheets", action="append", default=None,
                    help="Known loaded Syntyr stylesheets, comma-separated; overrides HTML links.")
+    native = p.add_mutually_exclusive_group()
+    native.add_argument("--native-shadow", action="store_true", help="Compare with explicitly configured local native inspector; retain Python diagnostics.")
+    native.add_argument("--native-worker", action="store_true", help="Compare using a persistent local native worker; retain Python diagnostics.")
     p.add_argument("--contract", type=Path, default=CONTRACT)
     args = p.parse_args(argv)
+    worker = None
     try:
         contract = json.loads(args.contract.read_text(encoding="utf-8"))
         configured = None
@@ -340,15 +490,38 @@ def main(argv=None) -> int:
                     if found is None:
                         p.error(f"Unrecognized Syntyr stylesheet: {item}")
                     configured.add(found)
+        if args.native_worker and configured is None and not (args.doctor or args.tokens):
+            import os
+            try:
+                from scripts.native_validator_worker import NativeWorker
+            except ModuleNotFoundError:
+                from native_validator_worker import NativeWorker
+            worker = NativeWorker(os.environ.get("SYNTYR_HTML_INSPECTOR", ""), contract)
+            worker.__enter__()
         results = []
         for file in args.files:
             source = sys.stdin.read() if str(file) == "-" else file.read_text(encoding="utf-8")
-            diagnostics = validate_html(source, contract, stylesheets=configured, semantic=args.semantic)
+            diagnostics = validate_html(source, contract, stylesheets=configured, semantic=args.semantic, design=args.design, doctor=args.doctor, tokens=args.tokens)
+            if args.native_shadow and configured is None and not (args.doctor or args.tokens):
+                import os
+                try:
+                    from scripts.native_validator_shadow import verify_native
+                except ModuleNotFoundError:
+                    from native_validator_shadow import verify_native
+                diagnostics = verify_native(source, contract, diagnostics, executable=os.environ.get("SYNTYR_HTML_INSPECTOR", ""), semantic=args.semantic, design=args.design)
+            if worker is not None:
+                candidate = worker.diagnostics(source, semantic=args.semantic, design=args.design)
+                status = ("deferred or unavailable" if candidate is None else
+                          "exact match" if candidate == diagnostics else "mismatch; canonical Python retained")
+                print("syntyr native worker: " + status, file=sys.stderr)
             label = "<stdin>" if str(file) == "-" else str(file)
             results += [{"file": label, **diag} for diag in diagnostics]
     except (OSError, UnicodeError, ValueError, KeyError) as exc:
         print(f"syntyr check: {exc}", file=sys.stderr)
         return 2
+    finally:
+        if worker is not None:
+            worker.close()
     if args.format == "json":
         print(json.dumps(results, indent=2))
     else:

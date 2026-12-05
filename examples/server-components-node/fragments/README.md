@@ -111,3 +111,69 @@ checks actual HTMX fragment/history and validation recovery, checks Datastar
 SSE DOM morphing, and checks native GET fallback with JavaScript disabled.
 The optional browser tooling is **not** part of the Python standard-library
 or CSS build requirements. Test only against your pinned browser/tool versions.
+
+## Protected read-only Datastar reference (optional)
+
+Use the same native form, table, pagination, validation and finite SSE patch
+with an application-owned identity and resource authorization boundary:
+
+```js
+import { readFileSync } from 'node:fs';
+import { createAuthenticatedFragmentServer } from './server.mjs';
+
+// Resolve and authorize the current principal using your application's
+// existing verified session authority, before any private data is fetched.
+// This callback is synchronous and must return the boolean true to admit.
+const server = createAuthenticatedFragmentServer({
+  authorize: request => hostAuthority.canReadResources(request) === true,
+  runtime: readFileSync('/path/to/verified/datastar-v1.0.5.js'),
+});
+server.listen(8770, '127.0.0.1');
+```
+
+The snippet intentionally leaves `hostAuthority` application-owned; it is not
+a login/session implementation. The fixture dataset is synthetic and shared,
+not tenant-isolated. Real resource queries must additionally be constrained
+by the authorized tenant and principal, not by client signals. A trusted
+session cookie or middleware-established principal is appropriate for browser
+requests; do not embed authorization credentials into Datastar signals or URL
+parameters. Use TLS, a secure session lifecycle, resource-specific
+authorization, rate limits and a tested deployment CSP in the actual host.
+
+Protected mode requires an authority callback, denies by default, rejects
+non-boolean and asynchronous results, and never exposes the unauthenticated
+HTMX data route. It permits only the local native GET page, CSS, and optional
+self-hosted Core asset. The runtime is copied and checked against the exact
+v1.0.5 SHA-256
+`7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd`;
+without it, the native GET fallback still works and no external script is
+loaded. The runtime remains a host-supplied MIT asset, not redistributed here.
+Requests and rendered output are bounded (16 KiB URL, 64 KiB body, 32
+connections, bounded header/request/socket timeouts), authorization failures
+return 403 without private markup, and authorized SSE requests return a
+single escaped patch and close. This is not a continuous dashboard stream
+or a production authentication implementation.
+
+## Scoped resource authorization and finite snapshot streams
+
+`createScopedFragmentServer({resolvePrincipal, listResources, canReadResource, runtime})`
+is a separate opt-in host integration. The three required synchronous callbacks
+must resolve a verified principal, fetch bounded resources **for that principal**
+and make a resource-specific authorization decision. The principal has string
+`id` and `tenantId`; resources carry `id`, `tenantId`, `title` and
+`description`. The adapter independently excludes other tenants, denies
+non-boolean-true resource decisions, and never accepts identity from client
+signals or query parameters. It fails closed on invalid callback results.
+Do not use this as a login, session, database or RLS implementation.
+
+The optional GET `/datastar/stream?datastar={"q":""}` endpoint (URL-encode the
+JSON; send Accept: text/event-stream) produces up to three scoped snapshots,
+250 ms apart, with a 5-second deadline, 256 input-row limit, 64 KiB per patch,
+and 32 connection limit. The same principal and each resource's permission are
+rechecked before each event. Disconnect, denial, changed principal,
+deadline, callback error or write backpressure ends the stream and cancels
+the timer. The host callbacks themselves must be bounded; this is not an
+infinite subscription, durable event log, replay protocol or a guarantee
+against bytes already transmitted before revocation. Real deployments need
+host session/tenant authorization, rate limits and appropriate data-source
+timeouts. No credentials belong in query strings.

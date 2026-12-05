@@ -43,13 +43,19 @@ class Page(HTMLParser):
             self.stylesheets.append(attributes.get("href", ""))
 
 
-def verify_static_site(destination: Path, *, base_path: str = "/") -> int:
+def verify_static_site(destination: Path, *, base_path: str = "/", site_origin: str | None = None) -> int:
     """Return verified HTML count; raise AssertionError on contract violations."""
     root = destination.resolve()
     if not root.is_dir():
         raise AssertionError(f"Missing build output: {root}")
     if not base_path.startswith("/") or not base_path.endswith("/") or "//" in base_path:
         raise ValueError("base_path must start and end with / (e.g. /my-site/)")
+    origin = site_origin or "https://syntyr.invalid"
+    parsed_origin = urlsplit(origin)
+    if (parsed_origin.scheme not in {"http", "https"} or not parsed_origin.netloc
+            or parsed_origin.username is not None or parsed_origin.password is not None
+            or parsed_origin.path or parsed_origin.query or parsed_origin.fragment):
+        raise ValueError("site_origin must be an HTTP(S) origin without a path")
     pages = sorted(root.rglob("*.html"))
     if not pages:
         raise AssertionError("No generated HTML pages")
@@ -63,7 +69,6 @@ def verify_static_site(destination: Path, *, base_path: str = "/") -> int:
             raise AssertionError(f"Missing scoped syn-root in {name}")
         if not page.stylesheets:
             raise AssertionError(f"Missing stylesheet reference in {name}")
-        origin = "https://syntyr.invalid"
         document_url = origin + base_path + name
         base_url = document_url
         if page.base_href is not None:
@@ -79,11 +84,13 @@ def verify_static_site(destination: Path, *, base_path: str = "/") -> int:
         for url in page.stylesheets:
             parsed = urlsplit(url)
             if parsed.scheme or parsed.netloc or url.startswith("//"):
-                raise AssertionError(f"External stylesheet in {name}: {url}")
+                if (site_origin is None or parsed.scheme != parsed_origin.scheme
+                        or parsed.netloc != parsed_origin.netloc):
+                    raise AssertionError(f"External stylesheet in {name}: {url}")
             if not parsed.path:
                 raise AssertionError(f"Empty stylesheet URL in {name}")
             resolved = urlsplit(urljoin(base_url, url))
-            if resolved.scheme != "https" or resolved.netloc != "syntyr.invalid":
+            if resolved.scheme != parsed_origin.scheme or resolved.netloc != parsed_origin.netloc:
                 raise AssertionError(f"External stylesheet in {name}: {url}")
             path = posixpath.normpath(unquote(resolved.path))
             if "\\" in path:
@@ -104,6 +111,7 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="Generated site output directory")
     parser.add_argument("--base-path", default="/", help="Published mount path, including trailing slash")
+    parser.add_argument("--site-origin", help="Explicit same-site HTTP(S) origin for absolute stylesheet URLs")
     args = parser.parse_args()
-    pages = verify_static_site(args.destination, base_path=args.base_path)
+    pages = verify_static_site(args.destination, base_path=args.base_path, site_origin=args.site_origin)
     print(f"PASS: {pages} static HTML pages; local Syntyr CSS, base URLs and zero browser scripts.")

@@ -25,6 +25,10 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 | [React Aria searchable combobox](#react-aria-searchable-combobox) | Need filtered selection, keyboard option navigation and accessible active focus. | React Aria ComboBox; host owns async fetching and persistence | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [React Aria sortable inventory grid](#react-aria-sortable-inventory-grid) | Need real keyboard grid interactions and client-side sortable columns. | React Aria Table for focus and ARIA; application sorts data | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
 | [Radix noncritical notification](#radix-noncritical-notification) | Show transient noncritical feedback with a tested dismissal lifecycle. | Radix Toast; host owns notification semantics and timing | [test source](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts) |
+| [Native application controls](#native-application-controls) | Settings, code entry, multiple selection and scheduling without scripted widgets. | Browser owns native input state; host owns persistence, validation and verification. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py) |
+| [Optional local application controllers](#optional-local-application-controllers) | Enhance fixed single selection (including required fields), native multiple selection, tabs, descriptions and local feedback. Free-form comma-separated tags. Static tree selection. Calendar, ordered ranges and radio ratings. Native file queues, local inline edits and mounted bulk selection. | Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs) |
+| [Optional native command navigation](#optional-native-command-navigation) | Filter a fixed navigation list in a modal dialog. | Browser owns native dialog and links; copy-owned script handles search and keyboard focus. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/command_launcher_browser.cjs) |
+| [Optional resizable workspace](#optional-resizable-workspace) | Resize two visible workspace panes with keyboard or pointer. | Explicit optional controller; host owns layout preferences. | [test source](https://github.com/dporkka/syntyr-css/blob/main/tests/resizable_workspace_browser.js) |
 
 ## Integration contracts
 
@@ -107,6 +111,46 @@ The canonical data is [interaction-recipes.json](../metadata/interaction-recipes
 - **Keyboard:** Focus, dismiss and nonblocking access provided by the toast primitive.
 - **Fallback:** Keep critical or irreversible messages inline or in a real dialog; do not auto-dismiss them.
 - **Regression source:** [examples/headless-react/tests/interactions.spec.ts](https://github.com/dporkka/syntyr-css/blob/main/examples/headless-react/tests/interactions.spec.ts).
+
+
+### Native application controls
+
+- **Type:** native — **behavior:** Browser owns native input state; host owns persistence, validation and verification..
+- **Source:** [examples/native-elements.html](../examples/native-elements.html); [guide](native-patterns.md).
+- **CSS:** `dist/syntyr.core.css + dist/syntyr.semantic.css + dist/syntyr.native-recipes.css`.
+- **Keyboard:** Native Tab, Space, radio arrow navigation, typing and selection..
+- **Fallback:** Use plain labeled inputs, radio groups and select elements.
+- **Regression source:** [tests/interaction_recipe_browser.py](https://github.com/dporkka/syntyr-css/blob/main/tests/interaction_recipe_browser.py).
+
+
+### Optional local application controllers
+
+- **Type:** optional — **behavior:** Explicit opt-in DOM controllers; native inputs submit values; host owns data, authorization and persistence..
+- **Source:** [examples/application-controls.html](../examples/application-controls.html); [guide](headless-interactions.md).
+- **CSS:** `dist/syntyr.core.css + integrations/headless/interactions.css`.
+- **Keyboard:** Combobox arrows, Enter and Escape; tabs arrows, Home and End; native buttons and inputs..
+- **Fallback:** Native select and multiple select, visible content and descriptions, masked password and number input. Native date, sliders and radio choices.
+- **Regression source:** [tests/application_controls_browser.cjs](https://github.com/dporkka/syntyr-css/blob/main/tests/application_controls_browser.cjs).
+
+
+### Optional native command navigation
+
+- **Type:** optional — **behavior:** Browser owns native dialog and links; copy-owned script handles search and keyboard focus..
+- **Source:** [examples/command-launcher.html](../examples/command-launcher.html); [guide](headless-interactions.md).
+- **CSS:** `dist/syntyr.core.css + dist/syntyr.recipes.css`.
+- **Keyboard:** Tab, arrows, Home, End, native Enter activation and Escape dismissal..
+- **Fallback:** Visible ordinary destination links.
+- **Regression source:** [tests/command_launcher_browser.cjs](https://github.com/dporkka/syntyr-css/blob/main/tests/command_launcher_browser.cjs).
+
+
+### Optional resizable workspace
+
+- **Type:** optional — **behavior:** Explicit optional controller; host owns layout preferences..
+- **Source:** [examples/resizable-workspace.html](../examples/resizable-workspace.html); [guide](headless-interactions.md).
+- **CSS:** `dist/syntyr.core.css + dist/syntyr.recipes.css`.
+- **Keyboard:** Arrows, Shift+arrows, Home and End..
+- **Fallback:** Visible panes and hidden separator.
+- **Regression source:** [tests/resizable_workspace_browser.js](https://github.com/dporkka/syntyr-css/blob/main/tests/resizable_workspace_browser.js).
 
 ## Run the regressions
 

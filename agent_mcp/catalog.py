@@ -69,6 +69,7 @@ class SyntyrCatalog:
         if (self.root / "VERSION").read_text().strip() != CANDIDATE:
             raise RuntimeError("Syntyr candidate metadata differs from source VERSION")
         self._cache = {}
+        self._contract_cache = {}
 
     def _release(self, release: str):
         if release not in RELEASES:
@@ -107,16 +108,74 @@ class SyntyrCatalog:
             raise RuntimeError(f"Missing checked-in core stylesheet for {release}")
         classes = set().union(*(v["classes"] for v in found.values()))
         tokens = set().union(*(v["tokens"] for v in found.values()))
-        info = {"files": found, "classes": classes, "tokens": tokens}
+        # Preserve PREFER ordering for recommendations and lexical order for
+        # diagnostics. Build once per immutable release snapshot.
+        providers = {"classes": {}, "tokens": {}}
+        for file in PREFER:
+            if file in found:
+                for kind, index in providers.items():
+                    for name in found[file][kind]:
+                        index.setdefault(name, []).append(file)
+        info = {"files": found, "classes": classes, "tokens": tokens,
+                "providers": providers}
         self._cache[release] = info
         return info
 
     def _stylesheet(self, name: str, kind: str, release: str):
-        for file in PREFER:
-            info = self._catalog(release)["files"].get(file)
-            if info and name in info["classes" if kind == "class" else "tokens"]:
-                return file
-        return None
+        providers = self._catalog(release)["providers"]["classes" if kind == "class" else "tokens"]
+        matches = providers.get(name)
+        return matches[0] if matches else None
+
+    def generate_glyph(self, release: str, format: str = "json", family: str = "braille",
+                       pattern: str = "wave", columns: int = 8, rows: int = 3,
+                       count: int = 8, seed: int = 1):
+        """Bounded, candidate-only local authoring; no arbitrary paths or URLs."""
+        import subprocess
+        import shutil
+        import json
+        if release != CANDIDATE or self.root.resolve() != ROOT.resolve():
+            raise CatalogError("Explicit public source candidate required")
+        if family not in ("braille", "ascii", "unicode") or pattern not in (
+            "wave", "ripple", "scan", "network", "equalizer", "starfield", "plasma",
+            "rain", "particles", "circuits", "terrain", "orbit", "gradient", "noise", "fractal"):
+            raise CatalogError("Unknown glyph family or pattern")
+        if format not in ("json", "html", "svg", "sheet", "tsx"):
+            raise CatalogError("Unsupported MCP glyph export format")
+        if any(type(n) is not int for n in (columns, rows, count, seed)) or not (
+            4 <= columns <= 12 and 2 <= rows <= 4 and count in (4, 8) and 0 <= seed <= 4294967295
+        ):
+            raise CatalogError("Glyph parameters outside supported bounds")
+        node = shutil.which("node")
+        if node is None:
+            raise CatalogError("Optional local Node runtime required")
+        source = self.root / "scripts/glyph.mjs"
+        if source.is_symlink() or not source.is_file():
+            raise CatalogError("Trusted glyph generator unavailable")
+        try:
+            result = subprocess.run([node, str(source), "--format", format, "--family", family,
+                "--pattern", pattern, "--columns", str(columns), "--rows", str(rows),
+                "--count", str(count), "--seed", str(seed)], cwd=self.root,
+                capture_output=True, timeout=5, check=True)
+            if len(result.stdout) > 65536:
+                raise CatalogError("Glyph output exceeds bounds")
+            content = result.stdout.decode("utf-8")
+            payload = {"composition": json.loads(content)} if format == "json" else {"content": content}
+        except (OSError, subprocess.SubprocessError, UnicodeError, ValueError) as error:
+            raise CatalogError("Local glyph generation failed") from error
+        return {"release": release, "release_status": "unreleased_candidate", "license": "MIT",
+                "format": format, **payload}
+
+    def search_assets(self, kind: str, query: str = "", release: str = PUBLISHED, offset: int = 0):
+        from .assets import search
+        return search(self.root, kind, query, release, offset)
+
+    def search_registry(self, query: str = "", release: str = PUBLISHED, offset: int = 0):
+        from .registry import search
+        return search(self.root, query, release, offset)
+
+    def resolve_registry(self, name: str, release: str = PUBLISHED, host: str = "html"):
+        from .registry import resolve
+        return resolve(self.root, name, release, host)
 
     def search_components(self, query: str = "", release: str = PUBLISHED):
         info = self._catalog(release)
@@ -141,8 +200,32 @@ class SyntyrCatalog:
         return {**base, "components": matches[:MAX_RESULTS],
                 "note": "Curated examples only, not a complete class inventory."}
 
-    def get_component(self, name: str, release: str = PUBLISHED):
+    def get_go_export(self, target: str, release: str = PUBLISHED):
+        """Inspect the public Go archive manifest without writing or exporting files."""
+        from scripts.export_go import describe, GoExportError
+        if self.root.resolve() != ROOT.resolve():
+            raise CatalogError("Go export discovery requires the canonical public source checkout")
+        try:
+            return describe(target, release)
+        except GoExportError as error:
+            raise CatalogError(str(error)) from None
+
+    def get_component(self, name: str, release: str = PUBLISHED, format: str = "html"):
         base = self._release(release)
+        if format not in ("html", "tsx") or (format == "tsx" and not name.startswith("catalog-")):
+            raise CatalogError("Choose html, or tsx for an exact public candidate catalog ID")
+        if name.startswith("catalog-"):
+            from .assets import get_gallery_example
+            component = get_gallery_example(self.root, name, release)
+            if format == "tsx":
+                from scripts.export_catalog_tsx import export_example, ExportError
+                try:
+                    component["tsx"] = export_example(name, release)
+                except (ExportError, OSError, KeyError, TypeError, ValueError) as error:
+                    raise CatalogError("Canonical TSX export refused") from error
+                del component["html"]
+            return {**base, "component": component,
+                    "note": "Public source candidate snippet; application behavior remains host-owned."}
         component = next((entry for entry in self.component_data["components"]
                           if entry["name"].casefold() == name.strip().casefold()), None)
         if component is None:
@@ -190,7 +273,13 @@ class SyntyrCatalog:
             "radix-menu": [("dropdown", "alternative")],
             "react-aria-combobox": [("combobox", "implementation")],
             "react-aria-sortable-grid": [("sortable-table", "implementation")],
-            "radix-toast": [],
+            "radix-toast": [("toast", "implementation")],
+            "optional-application-controls": [(name, "alternative") for name in
+                ("combobox", "multiselect", "toast", "tabs", "tooltip", "password-visibility", "numeric-stepper", "tag-input", "treeview", "calendar", "dual-range", "rating", "file-queue", "inline-edit", "bulk-selection")],
+            "optional-command-launcher": [("command-palette", "implementation")],
+            "optional-resizable-workspace": [("resizable-workspace", "implementation")],
+            "common-native-controls": [(name, "implementation") for name in
+                ("switch", "segmented-control", "one-time-code", "date-range", "multiselect")],
         }
         recipes = manifest["recipes"]
         if len(recipes) != len(links) or {item["id"] for item in recipes} != set(links):
@@ -253,21 +342,31 @@ class SyntyrCatalog:
         available in the published immutable alpha.4 release.
         """
         info = self._catalog(release)
+        # Candidate metadata can be regenerated in development. Invalidate on
+        # replacement or modification instead of serving an obsolete contract.
+        source = self.root / "metadata/syntyr-contract.json"
+        signature = None
+        if release != PUBLISHED:
+            stat = source.stat()
+            signature = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+        cached = self._contract_cache.get(release)
+        if cached is not None and cached[0] == signature:
+            return cached[1]
         classes = [
-            {"name": name, "stylesheets": sorted(
-                file for file, data in info["files"].items() if name in data["classes"]
-            )}
+            {"name": name, "stylesheets": sorted(info["providers"]["classes"][name])}
             for name in sorted(info["classes"])
         ]
         if release == PUBLISHED:
             attributes = {"data-syn-theme": ["grid", "noir", "studio"]}
         else:
-            source_contract = json.loads((self.root / "metadata/syntyr-contract.json").read_text())
+            source_contract = json.loads(source.read_text())
             if source_contract.get("source_version") != release:
                 raise RuntimeError("Candidate validator metadata version differs from installed CSS")
             attributes = source_contract["attributes"]
-        return {"classes": classes, "attributes": attributes,
-                "stylesheets": sorted(info["files"])}
+        contract = {"classes": classes, "attributes": attributes,
+                    "stylesheets": sorted(info["files"])}
+        self._contract_cache[release] = (signature, contract)
+        return contract
 
     def validate_markup(self, html: str, release: str = PUBLISHED,
                         stylesheets: list[str] | None = None):

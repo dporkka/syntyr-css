@@ -48,6 +48,54 @@ The server offers these **read-only** tools:
   allowed theme/state values, missing CSS files, and structured repair hints.
   This is not an accessibility conformance audit.
 
+### Optional selector-based inspection (source candidate only)
+
+The separate Go inspector is never built or downloaded by the server. To enable
+it, build the checked-in tool yourself with Go 1.26+ and configure the absolute
+path to the trusted executable before launching the server:
+
+```sh
+(cd tools/html-inspector && go build -o /tmp/syntyr-html-inspect .)
+export SYNTYR_HTML_INSPECTOR=/tmp/syntyr-html-inspect
+```
+
+Call `inspect_markup(html, release, selector="")` with explicit release
+`0.3.0-alpha.5` (unreleased source candidate). It accepts literal HTML, not
+a path or URL, and returns selected elements, curated component names and
+advisory recipe-slot counts. Inputs are capped at 20,000 characters and selectors
+at 256 characters; results contain at most 40 elements and a `truncated` flag.
+The local executable has a five-second timeout. An unconfigured binary,
+unsupported release, or invalid selector is a tool error. There is no automatic
+repair, browser evaluation, or source-file access. Use `validate_markup` for
+release-pinned class and stylesheet checks, and browser tests for rendered behavior.
+
+### Transactional variant previews (experimental)
+
+After inspection, call `plan_variant_changes(html, release, document_sha256,
+operations)`. Each operation contains `element_id`, `selector`, `from`, and
+`to`. The planner accepts one to eight independent class replacements on
+distinct elements in the same exact snapshot; one invalid operation rejects
+the entire response. All operations are evaluated against the original HTML,
+not sequentially applied. A shared five-second execution budget bounds the
+local inspector subprocesses. Returned changes are decoded attribute
+before/after pairs, not source diffs. No files are written. Use the canonical
+validator and browser testing after any human-applied edit.
+
+### Exact source-patch previews
+
+For literal HTML, `plan_html_source_patches` accepts the same arguments as
+`plan_variant_changes` and produces UTF-8 byte offsets, expected token bytes,
+replacement tokens, candidate digest, unified diff and combined static
+contract/semantic diagnostics. A patch is returned only when the Go parser
+can prove a unique candidate edit changes the intended DOM attribute and
+nothing else. All byte ranges refer to the original snapshot. Unsupported
+syntax, encoded class values, duplicate class attributes, overlapping edits,
+or more than 16 matching source candidates reject the entire plan; the
+semantic preview remains available. The combined validation includes existing
+errors, not just introduced ones; `valid: false` is not permission to apply.
+The combined DOM is also checked against all intended attribute mutations. No MCP application or write operation exists; a separate local CLI can materialize an explicitly approved new candidate file. The static validator does not
+certify accessibility, browser behavior or rendered geometry.
+
 ### Agent verification loop
 
 Call `validate_markup` with the generated **literal HTML**, explicit release,
@@ -89,6 +137,13 @@ because a selector exists.
 This is a local stdio tool, *not* an HTTP MCP server, paid API, hosted service,
 chatbot, code execution endpoint, or license checker. It never reads user
 projects or network resources and does not handle payment credentials.
+
+## Go source exports (candidate only)
+
+Call get_go_export with target stdlib or templ and release 0.3.0-alpha.5.
+It returns the same manifest as the local export_go.py CLI, including public
+MIT file hashes and explicit unreleased status. The tool never writes a ZIP,
+installs a dependency, accepts a path, or accesses private kits.
 
 ## Tests
 
@@ -142,3 +197,136 @@ Recipe `stylesheets` identifiers are accepted by `validate_markup`. The
 original `css` paths remain source references. Discovery never runs the tests,
 executes interactions, or certifies accessibility. The published alpha.4 release
 does not expose candidate recipes.
+
+### Discover copy-owned public registry items
+
+Use `search_registry(query, release, offset)` with explicit candidate
+`0.3.0-alpha.5`. Results expose schema version 1, MIT license, item IDs,
+formats, host requirements, dependency IDs, repository-relative registry paths
+and file digests. Follow `next_offset` until null; the result is metadata,
+not a remote download or evidence of publication.
+
+Use `resolve_registry(name, release, host)` to retrieve a dependency-first
+closure. The default host is HTML; explicitly select `react` for TSX, and
+install compatible React and TypeScript in the host yourself. No files are
+written. Use the existing registry generator and shadcn consumer workflow
+for actual source files. Candidate registry items are not available through
+the immutable alpha.4 contract. Pro and Studio repositories, paid
+entitlements, third-party brands and untrusted URLs are outside this adapter.
+
+Native SSR source recipes require an explicit matching host:
+`livewire`, `liveview`, `blade`, `hotwire`, `templ`,
+`go-html-template`, or `django`. Discovery returns the template format,
+lifecycle and `source-recipe` qualification, not an assertion of compiled
+framework compatibility. The local copy planner accepts the same host
+through `--host`; no runtime is installed, and actual app integration is
+manual. See the framework integration guide for the complete contract.
+
+The canonical shadcn generator remains the only registry inventory; this
+projection does not duplicate component sources.
+
+### Public asset discovery
+
+`search_assets(kind, query, release, offset)` accepts `component`, `animation`, `icon`, or
+`template` (block templates, not arbitrary full sites). It projects the same
+public website catalog and first-party icon manifest. Explicitly select
+`0.3.0-alpha.5`; results are paginated source references, not raw SVG or paid
+assets. No third-party or premium source is searched. For a component result,
+pass its exact `catalog-…` ID to `get_component(name, release)` with the
+explicit source candidate release. The response contains the canonical HTML,
+classes and required stylesheets (not an arbitrary path or executable action).
+
+### Optional authenticated Streamable HTTP (private self-hosting pilot)
+
+Use the same read-only tools over the official SDK Streamable HTTP transport.
+Set `SYNTYR_MCP_HTTP_TOKEN` in your environment from a trusted local secret
+manager (at least 32 random bytes, base64url without padding). Do not put a
+credential into the repository, a command-line argument, or a shared client
+configuration. Start from the checkout:
+
+```sh
+uv run --no-project --with 'mcp>=2,<3' python -m agent_mcp.http --port 8765
+```
+
+Connect to `http://127.0.0.1:8765/mcp` with an Authorization Bearer header.
+The listener is IPv4 loopback-only, stateless, limited to 64 KiB request bodies
+and 16 concurrent connections, rejects unexpected Host and Origin headers,
+and does not trust forwarded headers. An authorized encrypted tunnel may
+provide remote access to the same loopback authority; do not expose this
+pilot directly to the internet. This shared-secret gate is not per-customer
+OAuth, license entitlement verification, or an approved ChatGPT remote app.
+No external endpoint is provisioned. Stdio remains the default.
+
+### Local Codex, Claude Code, Cursor and Copilot distribution
+
+The public portable Skill is packaged from its canonical source, without CSS,
+credentials, premium assets, hooks, or a marketplace entry. Export a new local
+archive (an existing archive is never overwritten):
+
+```sh
+python3 scripts/export_agent_plugin.py --output /path/to/syntyr-plugin.zip
+```
+
+The archive contains the portable root manifest and compatibility manifests for
+Codex and Claude Code. Extract to a trusted directory and use the respective
+host's local plugin workflow; no automatic installation or publication occurs.
+For optional MCP, generate a separate local stdio configuration from a trusted
+checkout:
+
+```sh
+python3 scripts/export_agent_plugin.py --client codex
+python3 scripts/export_agent_plugin.py --client claude
+python3 scripts/export_agent_plugin.py --client cursor
+python3 scripts/export_agent_plugin.py --client copilot
+```
+
+Review and merge the output into your own configuration, never replace existing
+servers blindly. Codex uses `~/.codex/config.toml`; Claude Code uses project
+`.mcp.json`; Cursor uses `.cursor/mcp.json`; VS Code Copilot editor-managed
+configuration uses `.vscode/mcp.json`. Copilot's portable CLI configuration has
+a separate schema; the `copilot` output is specifically the VS Code form.
+See [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli),
+[Claude Code plugins](https://code.claude.com/docs/en/plugins),
+[Cursor MCP](https://cursor.com/docs/context/mcp), and
+[VS Code MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
+
+For a private tunnel, keep the same local and remote port so the HTTP Host
+allowlist remains exact. An authorized SSH operator can use
+`ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8765:127.0.0.1:8765 user@approved-host`
+with normal host-key verification, then connect to local loopback as above.
+Do not change SSH policy, expose the listener, or forward credentials to an
+untrusted host. Actual tunnel and host-specific client acceptance are separate
+from the local TCP integration test. A ChatGPT hosted interactive integration
+requires a separately registered reachable HTTPS MCP service with OAuth and
+an approved UI contract; this skill archive is not that service.
+
+### OAuth-compatible public resource adapter and optional UI
+
+`agent_mcp.oauth.create_resource_app(issuer, resource, introspect)` creates a
+separate public-only SDK resource server. The deployment operator must supply
+an approved asynchronous introspection callable that authenticates to the
+trusted issuer and verifies the access token (never trusts decoded JWT claims).
+It requires canonical HTTPS URLs, exact issuer/audience, a nonexpired token,
+nonempty subject/client identity, and `catalog:read`. The SDK publishes
+protected resource metadata; invalid credentials fail before tool execution.
+The adapter neither provisions an authorization server nor implements a login
+flow or commercial entitlement. Configure TLS, bounded concurrency and trusted
+proxy forwarding externally before any authorized hosting. No production server
+is enabled. Synthetic introspection fixtures are not live provider acceptance.
+
+`browse_registry` is an optional presentation tool linked to
+`ui://syntyr/registry-v1.html`. The underlying public search remains usable
+without UI. The widget uses the MCP Apps message bridge, filters the returned
+bounded page locally and inserts metadata as text only, without external
+resources or network requests. Hosted ChatGPT connection, UI review and
+marketplace submission are separate gates.
+
+
+For exact public source-candidate catalog IDs, `get_component(name, release,
+format="tsx")` returns the same reviewed static React TSX as the source CLI
+and playground download. The default remains HTML. TSX does not accept free
+markup, published-release requests, premium IDs or arbitrary paths.
+
+The process-backed `generate_glyph` tool is intentionally limited to the local
+server. It is not exposed by the OAuth public resource adapter until an approved
+remote execution quota and concurrency policy are qualified.
