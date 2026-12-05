@@ -19,6 +19,17 @@ const { chromium } = require(process.env.SYNTYR_PLAYWRIGHT_MODULE || 'playwright
       assert.equal(await page.locator('main').count(), 1);
       assert.equal(await page.locator('.settings-price-card').count(), 3);
       assert.equal(await page.locator('script').count(), 0);
+      const usage = page.locator('#usage');
+      assert.equal(await usage.locator('details').count(), 3);
+      const disclosure = usage.locator('summary').first();
+      await disclosure.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await usage.locator('details').first().getAttribute('open'), '');
+      assert.equal(await usage.getByText('No measured price; excluded from spend').isVisible(), true);
+      await page.keyboard.press('Enter');
+      assert.equal(await usage.locator('details').first().getAttribute('open'), null);
+      assert.equal(await usage.getByText('No measured price; excluded from spend').isVisible(), false);
+
       assert.equal(await page.locator('#cycle-yearly').isChecked(), true);
       assert.equal(await page.locator('.settings-price-card:first-child .settings-price--yearly').first().isVisible(), true);
       assert.equal(await page.locator('.settings-price-card:first-child .settings-price--monthly').first().isVisible(), false);
