@@ -25,6 +25,24 @@ class AgentMcpSdkTests(unittest.TestCase):
                     "get_interaction_recipes", "validate_composition", "search_registry", "resolve_registry", "search_assets", "get_go_export", "generate_glyph",
                     "inspect_markup", "plan_variant_changes", "plan_html_source_patches",
                 })
+                preflight = next(tool for tool in listing.tools if tool.name == "validate_composition")
+                schema = preflight.input_schema
+                item = schema["properties"]["interactions"]["items"]
+                if "$ref" in item:
+                    item = schema["$defs"][item["$ref"].rsplit("/", 1)[-1]]
+                self.assertEqual(set(item["required"]), {"contract", "recipe", "relationship"})
+                self.assertEqual(set(item["properties"]), {"contract", "recipe", "relationship", "intentions", "state_hooks"})
+                self.assertEqual(set(item["properties"]["relationship"]["enum"]),
+                                 {"implementation", "alternative", "fallback", "example"})
+                self.assertIs(item["additionalProperties"], False)
+                invalid_plan = await client.call_tool("validate_composition", {
+                    "section_ids": ["hero-product"],
+                    "interactions": [{"contract": "dialog", "recipe": "native-modal-dialog",
+                                      "relationship": "implementation", "execute": "forbidden"}],
+                    "stylesheets": ["syntyr.core.css", "syntyr.recipes.css"],
+                    "release": "0.3.0-alpha.5",
+                })
+                self.assertTrue(invalid_plan.is_error)
                 import shutil
                 if shutil.which("node"):
                     glyph = await client.call_tool("generate_glyph", {"release": "0.3.0-alpha.5", "pattern": "fractal", "count": 4})
