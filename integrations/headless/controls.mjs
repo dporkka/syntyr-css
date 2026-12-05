@@ -67,7 +67,8 @@ export function enhanceCombobox(select,{search=null,minChars=1,debounceMs=150}={
     }
     cleanups.push(()=>{dead=true;cancel();});
     function close(){cancel();if(status)status.textContent='';popup.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;}
-    const committed=()=>select.selectedOptions[0]?.textContent.trim() || '';
+    const singleLineLabel=value=>value.replace(/[\r\n]+/g,' ').trim();
+    const committed=()=>singleLineLabel(select.selectedOptions[0]?.label||'');
     const dirty=()=>input.value!==committed();
     function validate(){
       input.disabled=select.matches(':disabled');
@@ -90,7 +91,7 @@ export function enhanceCombobox(select,{search=null,minChars=1,debounceMs=150}={
       if(select.matches(':disabled')){sync();return;}
       validate();
       if(!search){
-        showOptions([...select.options].filter(o=>enabledOption(o)&&o.textContent.toLocaleLowerCase().includes(query.toLocaleLowerCase())).map(option=>({option,label:option.textContent.trim()})));
+        showOptions([...select.options].filter(o=>enabledOption(o)&&singleLineLabel(o.label).toLocaleLowerCase().includes(query.toLocaleLowerCase())).map(option=>({option,label:singleLineLabel(option.label)})));
         return;
       }
       cancel();showOptions([]);
@@ -114,7 +115,7 @@ export function enhanceCombobox(select,{search=null,minChars=1,debounceMs=150}={
             seen.add(row.value);
             const existing=[...select.options].find(o=>o.value===row.value);
             if(existing&&!enabledOption(existing))continue;
-            options.push({option:existing,value:row.value,label:existing?existing.textContent.trim():row.label.trim()});
+            options.push({option:existing,value:row.value,label:singleLineLabel(existing?existing.label:row.label)});
           }
           showOptions(options);
           status.textContent=options.length?options.length+' results.':'No results.';
@@ -147,7 +148,7 @@ export function enhanceCombobox(select,{search=null,minChars=1,debounceMs=150}={
     on(input,'input',()=>{if(!composing)render(input.value);else validate();});
     on(input,'keydown',e=>{
       if(e.isComposing||composing||e.altKey||e.ctrlKey||e.metaKey)return;
-      if(e.key==='Escape'){if(!popup.hidden||input.value!==select.selectedOptions[0]?.textContent.trim()){e.preventDefault();e.stopPropagation();sync();}return;}
+      if(e.key==='Escape'){if(!popup.hidden||input.value!==committed()){e.preventDefault();e.stopPropagation();sync();}return;}
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){
         e.preventDefault();if(popup.hidden&&(!search||input.getAttribute('aria-busy')!=='true'))render(search?input.value:'');activate(active<0?(e.key==='ArrowDown'?0:matches.length-1):active+(e.key==='ArrowDown'?1:-1));
       } else if(e.key==='Enter'&&(!popup.hidden||dirty())){e.preventDefault();if(!popup.hidden&&active>=0)choose(active);else {close();validate();}}
@@ -640,6 +641,9 @@ export function enhanceCalendar(input) {
     }
     function render(focusValue=null){
       if(dead)return;
+      const min=parse(input.min),max=parse(input.max);
+      if(min&&month<first(min))month=first(min);
+      if(max&&month>first(max))month=first(max);
       const locked=input.matches(':disabled')||input.readOnly;
       previous.disabled=locked||!available(shift(month,-1));
       next.disabled=locked||!available(shift(month,1));

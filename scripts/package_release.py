@@ -67,6 +67,7 @@ FILES = (
     "examples/ascii.html",
     "docs/ascii-effects.md",
     "docs/ascii-effects.html",
+    "docs/docs.css",  # Local styles for packaged HTML guides.
     "examples/animation-demo.mjs",  # One local CSS file per named preset.
     "examples/copy.html",
     "examples/copy-demo.mjs",

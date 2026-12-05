@@ -26,6 +26,15 @@ class RegistryCliReconciliationTests(unittest.TestCase):
             self.assertTrue(all("_content" not in row for row in report["files"]))
             self.assertEqual(list(p.iterdir()), [])
 
+    def test_local_install_list_excludes_shadcn_only_runtime(self):
+        for category in ("all", "css"):
+            with self.subTest(category=category):
+                result = self.run_cli("list", "--category", category, "--format", "json")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                names = [row["name"] for row in json.loads(result.stdout)]
+                self.assertIn("core", names)
+                self.assertNotIn("react-primitives", names)
+
     def test_explicit_ssr_apply_and_verify_detect_drift(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)

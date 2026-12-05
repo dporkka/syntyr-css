@@ -138,6 +138,11 @@ def _list_items(category: str) -> list[dict]:
     manifest = json.loads((registry_install.OUTPUT / "registry.json").read_text(encoding="utf-8"))
     items = []
     for item in manifest["items"]:
+        # The shadcn manifest also advertises runtime-dependent items that
+        # the local source-only installer deliberately refuses.
+        source = json.loads((registry_install.OUTPUT / "r" / (item["name"] + ".json")).read_text(encoding="utf-8"))
+        if source.get("meta", {}).get("runtimeJavaScript") is not False:
+            continue
         files = item.get("files", [])
         item_category = "server" if any("/server/" in file.get("target", "") for file in files) else "blocks" if any("/blocks/" in file.get("target", "") for file in files) else "css"
         if category != "all" and item_category != category:
