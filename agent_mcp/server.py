@@ -5,7 +5,9 @@ CSS assets, website, and build never import this adapter.
 """
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from mcp.server import MCPServer
 from mcp.types import ToolAnnotations
@@ -87,6 +89,26 @@ def get_interaction_contracts(name: str = "", release: str = PUBLISHED) -> dict[
 def get_interaction_recipes(contract: str = "", release: str = PUBLISHED) -> dict[str, Any]:
     """Discover candidate-only implementation, alternative and fallback recipe references."""
     return checked(catalog.get_interaction_recipes, contract, release)
+
+
+class CompositionInteraction(BaseModel):
+    """A bounded, explicitly declared recipe/contract relationship."""
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    contract: str = Field(min_length=1, max_length=128)
+    recipe: str = Field(min_length=1, max_length=128)
+    relationship: Literal["implementation", "alternative", "fallback", "example"]
+    intentions: list[str] = Field(default_factory=list, max_length=40)
+    state_hooks: list[str] = Field(default_factory=list, max_length=40)
+
+
+@server.tool(annotations=READ_ONLY, structured_output=True)
+def validate_composition(section_ids: list[str], interactions: list[CompositionInteraction],
+                         stylesheets: list[str], runtime_policy: Literal["scriptless", "host-enabled"] = "scriptless",
+                         release: str = PUBLISHED) -> dict[str, Any]:
+    """Preflight candidate section IDs, declared interaction requirements and CSS modules."""
+    return checked(catalog.validate_composition, section_ids,
+                   [entry.model_dump() for entry in interactions], stylesheets, runtime_policy, release)
 
 
 @server.tool(annotations=READ_ONLY, structured_output=True)
