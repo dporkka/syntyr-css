@@ -90,6 +90,7 @@ def _declarations(source: str):
     line = 1
     quote = ""
     comment = False
+    comment_line = 1
     escaped = False
     parens = 0
     brackets = 0
@@ -121,6 +122,7 @@ def _declarations(source: str):
             if chars and not chars[-1].isspace():
                 chars.append(" ")
             comment = True
+            comment_line = line
             i += 2
             continue
         if ch == "\\" and next_char:
@@ -178,10 +180,12 @@ def _declarations(source: str):
     # CSS implicitly closes blocks at EOF. Retain the buffered declaration
     # and flag incomplete lexical constructs instead of certifying a partial scan.
     fragment = "".join(chars).strip()
-    if quote or comment or parens or brackets or value_braces:
+    if quote or parens or brackets or value_braces:
         yield None, segment_line, tuple(contexts)
     elif contexts and fragment:
         yield fragment, segment_line, tuple(contexts)
+    if comment:
+        yield None, comment_line, tuple(contexts)
 
 
 # Positive, property-specific value recognition rather than accepting anything

@@ -145,6 +145,14 @@ class MobileCSSAuditTests(unittest.TestCase):
             with self.subTest(css=css):
                 self.assertTrue(any(f["status"] != "portable" for f in audit_css(css)))
 
+    def test_unclosed_comment_preserves_complete_declaration_and_line(self):
+        findings = audit_css(".screen { display: grid /* unfinished")
+        self.assertEqual([(f["property"], f["status"]) for f in findings],
+                         [("display", "web-only"), ("<unparsed>", "unknown")])
+        findings = audit_css(".screen { opacity: .5; }\n\n/* unfinished")
+        self.assertEqual(findings[-1]["property"], "<unparsed>")
+        self.assertEqual(findings[-1]["line"], 3)
+
     def test_cli_provides_machine_readable_report_and_strict_exit(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / 'mobile.css'
