@@ -4,6 +4,7 @@ Requires developer-only Playwright and Chromium. The component library still
 ships zero runtime JavaScript and has no Python package dependencies.
 """
 import base64
+import json
 import os
 from pathlib import Path
 import shutil
@@ -12,6 +13,7 @@ import unittest
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+THEMES = tuple(json.loads((ROOT / "metadata/theme-registry.v1.json").read_text(encoding="utf-8"))["named"])
 
 
 def ink_count(page, screenshot: bytes) -> int:
@@ -66,7 +68,11 @@ class ForcedColorsTest(unittest.TestCase):
             page.goto((ROOT / "examples/themes.html").as_uri())
             self.assertTrue(page.evaluate("matchMedia('(forced-colors: active)').matches"))
             links = page.locator(".theme-tile .syn-button--primary")
-            self.assertEqual(links.count(), 7)
+            self.assertEqual(
+                set(page.eval_on_selector_all(".theme-tile", "tiles => tiles.map(tile => tile.dataset.synTheme)")),
+                set(THEMES),
+            )
+            self.assertEqual(links.count(), len(THEMES))
             for i in range(links.count()):
                 with self.subTest(theme=i):
                     button = links.nth(i)
@@ -86,7 +92,9 @@ class ForcedColorsTest(unittest.TestCase):
         try:
             page = context.new_page()
             page.goto((ROOT / "examples/themes.html").as_uri())
-            for i in range(7):
+            links = page.locator(".theme-tile .syn-button--primary")
+            self.assertEqual(links.count(), len(THEMES))
+            for i in range(links.count()):
                 with self.subTest(theme=i):
                     link = page.locator(".theme-tile .syn-button--primary").nth(i)
                     link.focus()
