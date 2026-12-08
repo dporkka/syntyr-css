@@ -4,12 +4,14 @@ Run after ``python3 scripts/build.py`` with a developer Playwright install:
     python tests/theme_layout_browser.py
 """
 from pathlib import Path
+import json
 import os
 import unittest
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+THEMES = tuple(json.loads((ROOT / "metadata/theme-registry.v1.json").read_text(encoding="utf-8"))["named"])
 
 
 class ThemeLayoutBrowser(unittest.TestCase):
@@ -122,7 +124,7 @@ class ThemeLayoutBrowser(unittest.TestCase):
           return {theme: tile.dataset.synTheme, readonly: field?.readOnly, labeled: !!label,
                   badge: !!tile.querySelector('.theme-sample .syn-badge')};
         })""")
-        self.assertEqual(len(previews), 7)
+        self.assertEqual({preview["theme"] for preview in previews}, set(THEMES))
         for preview in previews:
             with self.subTest(theme=preview['theme']):
                 self.assertTrue(preview['readonly'])
@@ -154,7 +156,7 @@ class ThemeLayoutBrowser(unittest.TestCase):
         })""")
         self.assertLessEqual(widths["page"], widths["viewport"] + 1)
 
-    def test_all_seven_theme_tiles_reflow_without_page_overflow(self):
+    def test_all_theme_tiles_reflow_without_page_overflow(self):
         for width in (320, 375, 768, 1280):
             with self.subTest(viewport=width):
                 self.page.set_viewport_size({"width": width, "height": 900})
@@ -163,7 +165,7 @@ class ThemeLayoutBrowser(unittest.TestCase):
                   viewport: document.documentElement.clientWidth,
                   tiles: document.querySelectorAll('.theme-tile').length
                 })""")
-                self.assertEqual(measurements["tiles"], 7)
+                self.assertEqual(measurements["tiles"], len(THEMES))
                 self.assertLessEqual(measurements["pageWidth"], measurements["viewport"] + 1)
 
 
