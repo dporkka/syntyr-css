@@ -22,9 +22,27 @@ class AgentMcpSdkTests(unittest.TestCase):
                 self.assertGreaterEqual(names, {
                     "search_components", "get_component", "lookup_api",
                     "get_theme_tokens", "validate_markup", "get_interaction_contracts",
-                    "get_interaction_recipes", "search_registry", "resolve_registry", "search_assets", "get_go_export", "generate_glyph",
+                    "get_interaction_recipes", "validate_composition", "search_registry", "resolve_registry", "search_assets", "get_go_export", "generate_glyph",
                     "inspect_markup", "plan_variant_changes", "plan_html_source_patches",
                 })
+                preflight = next(tool for tool in listing.tools if tool.name == "validate_composition")
+                schema = preflight.input_schema
+                item = schema["properties"]["interactions"]["items"]
+                if "$ref" in item:
+                    item = schema["$defs"][item["$ref"].rsplit("/", 1)[-1]]
+                self.assertEqual(set(item["required"]), {"contract", "recipe", "relationship"})
+                self.assertEqual(set(item["properties"]), {"contract", "recipe", "relationship", "intentions", "state_hooks"})
+                self.assertEqual(set(item["properties"]["relationship"]["enum"]),
+                                 {"implementation", "alternative", "fallback", "example"})
+                self.assertIs(item["additionalProperties"], False)
+                invalid_plan = await client.call_tool("validate_composition", {
+                    "section_ids": ["hero-product"],
+                    "interactions": [{"contract": "dialog", "recipe": "native-modal-dialog",
+                                      "relationship": "implementation", "execute": "forbidden"}],
+                    "stylesheets": ["syntyr.core.css", "syntyr.recipes.css"],
+                    "release": "0.3.0-alpha.5",
+                })
+                self.assertTrue(invalid_plan.is_error)
                 import shutil
                 if shutil.which("node"):
                     glyph = await client.call_tool("generate_glyph", {"release": "0.3.0-alpha.5", "pattern": "fractal", "count": 4})
@@ -92,6 +110,20 @@ class AgentMcpSdkTests(unittest.TestCase):
                 self.assertFalse(recipes.is_error)
                 self.assertEqual({r["id"] for r in recipes.structured_content["recipes"]},
                                  {"native-select", "react-aria-combobox", "optional-application-controls"})
+                plan = await client.call_tool("validate_composition", {
+                    "section_ids": ["hero-product"], "interactions": [],
+                    "stylesheets": ["syntyr.core.css"], "release": "0.3.0-alpha.5",
+                })
+                self.assertFalse(plan.is_error)
+                self.assertFalse(plan.structured_content["valid"])
+                self.assertEqual(plan.structured_content["missing_stylesheets"], ["syntyr.recipes.css"])
+                plan_valid = await client.call_tool("validate_composition", {
+                    "section_ids": ["hero-product"], "interactions": [],
+                    "stylesheets": ["syntyr.core.css", "syntyr.recipes.css"],
+                    "release": "0.3.0-alpha.5",
+                })
+                self.assertFalse(plan_valid.is_error)
+                self.assertTrue(plan_valid.structured_content["valid"])
                 unavailable_recipes = await client.call_tool("get_interaction_recipes", {})
                 self.assertTrue(unavailable_recipes.is_error)
                 unavailable = await client.call_tool("get_interaction_contracts", {})
