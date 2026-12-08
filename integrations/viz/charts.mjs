@@ -3,16 +3,18 @@
 const types = new Set(['bar','horizontal-bar','line','area','scatter','donut']);
 const escape = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const number = n => Number(n.toFixed(3));
+const truncateLabel = (label, limit) => Array.from(label).slice(0, limit).join('');
 const color = i => 'var(--syn-chart-'+(i%4+1)+', '+['#3261b8','#8055b5','#198060','#b96916'][i%4]+')';
 const text = (x,y,label,anchor='middle') => '<text x="'+number(x)+'" y="'+number(y)+'" text-anchor="'+anchor+'" fill="var(--syn-text, currentColor)" font-size="12">'+escape(label)+'</text>';
 const point = (x,y) => number(x)+','+number(y);
 const line = (x1,y1,x2,y2) => '<line x1="'+number(x1)+'" y1="'+number(y1)+'" x2="'+number(x2)+'" y2="'+number(y2)+'" stroke="var(--syn-chart-grid, #909090)" stroke-width="1"/>';
 const rect = (x,y,w,h,fill) => '<rect x="'+number(x)+'" y="'+number(y)+'" width="'+number(w)+'" height="'+number(h)+'" fill="'+fill+'"/>';
+const xmlText = value => /^[\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]*$/u.test(value);
 function validate(spec) {
-  if (!spec || !types.has(spec.type) || typeof spec.title !== 'string' || !spec.title.trim() || spec.title.length>200 ||
+  if (!spec || !types.has(spec.type) || typeof spec.title !== 'string' || !spec.title.trim() || !xmlText(spec.title) || spec.title.length>200 ||
     !Array.isArray(spec.data) || !spec.data.length || spec.data.length>100) throw new TypeError('Invalid chart specification');
   for (const item of spec.data) {
-    if (!item || typeof item.label !== 'string' || !item.label.trim() || item.label.length>100 ||
+    if (!item || typeof item.label !== 'string' || !item.label.trim() || !xmlText(item.label) || item.label.length>100 ||
       typeof item.value !== 'number' || !Number.isFinite(item.value) || Math.abs(item.value)>1e12 ||
       (spec.type==='donut' && item.value<0)) throw new TypeError('Invalid chart point');
   }
@@ -38,13 +40,13 @@ export function renderChart(spec) {
       offset+=length;
     }
     body+=text(320,158,String(total));
-    if(data.length<=4) for(const [i,d] of data.entries()) body+=rect(18+i*155,283,10,10,color(i))+text(32+i*155,293,d.label.slice(0,14),'start');
+    if(data.length<=4) for(const [i,d] of data.entries()) body+=rect(18+i*155,283,10,10,color(i))+text(32+i*155,293,truncateLabel(d.label,14),'start');
   } else if(type==='horizontal-bar') {
     const step=(bottom-top)/data.length;
     body+=line(x(0),top,x(0),bottom);
     for(const [i,d] of data.entries()) {
       body+=rect(Math.min(x(0),x(d.value)),top+i*step+step*.15,Math.abs(x(d.value)-x(0)),step*.7,color(0));
-      if(i%Math.ceil(data.length/10)===0) body+=text(left-5,top+(i+.65)*step,d.label.slice(0,8),'end');
+      if(i%Math.ceil(data.length/10)===0) body+=text(left-5,top+(i+.65)*step,truncateLabel(d.label,8),'end');
     }
     body+=text(left,290,String(low))+text(right,290,String(high));
   } else {
@@ -62,7 +64,7 @@ export function renderChart(spec) {
     for(const [i,d] of data.entries()) {
       if(type==='bar') body+=rect(px(i)-step*.33,Math.min(y(0),y(d.value)),step*.66,Math.abs(y(d.value)-y(0)),color(0));
       else body+='<circle cx="'+number(px(i))+'" cy="'+number(y(d.value))+'" r="3.5" fill="'+color(0)+'"><title>'+escape(d.label+': '+d.value)+'</title></circle>';
-      if(!numericX && i%Math.ceil(data.length/8)===0) body+=text(px(i),290,d.label.slice(0,10));
+      if(!numericX && i%Math.ceil(data.length/8)===0) body+=text(px(i),290,truncateLabel(d.label,10));
     }
     if(numericX) body+=text(left,290,String(xMin))+text(right,290,String(xMax));
   }
