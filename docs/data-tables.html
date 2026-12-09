@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr applies general design principles visible in permissively licensed design systems such as GitHub Primer (MIT), IBM Carbon (Apache-2.0), and…">
-  <meta name="syntyr-source-sha256" content="8bbbddd58cc5e3b68f20f35a307fc245120b8de134fb79928e4785b9c3fa3b00">
+  <meta name="syntyr-source-sha256" content="e1363fe621d3e1ebc51b37e66d1634a6bbb940244e79d91ca0defce4f5d09472">
   <meta name="theme-color" content="#f5f7fb">
   <title>Enterprise data tables with native HTML — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/data-tables">
@@ -116,6 +116,23 @@ Verify 200% and 400% reflow, keyboard scroll and focus, and real screen
 reader behavior in consuming applications. Do not confuse CSS-only
 presentation with an accessible grid widget implementation. Large
 datasets still need server pagination or selective delivery.</p>
+<h2 id="grouped-operational-boards">Grouped operational boards</h2>
+<p>The <a href="../examples/operational-board.html">native operational board</a> composes
+existing <code>syn-details</code>, <code>syn-table-wrap</code>, <code>syn-table</code>, <code>syn-status</code>, and
+<code>syn-cell--numeric</code> primitives. Each group has an independent native
+disclosure, a named keyboard-scrollable region, a table caption, readable
+status text, and an explicit footer total. The group heading retains its
+record count and value when collapsed. No new CSS classes or runtime
+JavaScript are required.</p>
+<p>The example is a fictional, read-only source-candidate snapshot. In a live
+application the server owns grouping, record counts, and group totals.
+Label totals as visible-page or full-group aggregates as appropriate;
+never imply that a paginated subset is the complete group. Reuse a single
+authorized query definition for table and alternate views. Routine field
+changes require server-side field authorization and validation; reservations,
+financial mutations, and workflow transitions require authorized domain commands.
+Native disclosures do not implement spreadsheet navigation, saved views,
+or record editing; those remain host or optional adapter responsibilities.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -124,6 +141,7 @@ datasets still need server pagination or selective delivery.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#keyboard-scrollable-table-example">Keyboard-scrollable table example</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#sorting-is-owned-by-get-and-the-server">Sorting is owned by GET and the server</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#accessibility-performance-and-themes">Accessibility, performance, and themes</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#grouped-operational-boards">Grouped operational boards</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -133,6 +151,7 @@ datasets still need server pagination or selective delivery.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#keyboard-scrollable-table-example">Keyboard-scrollable table example</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#sorting-is-owned-by-get-and-the-server">Sorting is owned by GET and the server</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#accessibility-performance-and-themes">Accessibility, performance, and themes</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#grouped-operational-boards">Grouped operational boards</a>
             </nav>
           </details>
         </aside>
