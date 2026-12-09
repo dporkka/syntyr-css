@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syntyr · Operational board</title>
+  <link rel="stylesheet" href="../dist/syntyr.core.css">
+</head>
+<body class="syn-root syn-page" data-syn-theme="studio" data-syn-density="compact">
+  <main class="syn-shell" id="main">
+    <header class="syn-header">
+      <a class="syn-logo" href="../index.html">SYNTYR / CSS</a>
+      <a href="../docs/data-tables.html">Table guide</a>
+    </header>
+    <section class="syn-stack" aria-labelledby="board-title">
+      <h1 class="syn-title" id="board-title">Operations board</h1>
+      <p class="syn-muted">Fictional, read-only records grouped by work stage. Expand or collapse either group using its heading. Values are illustrative.</p>
+      <details class="syn-details" open>
+        <summary>In progress · 2 records · $20,900</summary>
+        <div class="syn-table-wrap" role="region" aria-label="In-progress records" tabindex="0">
+          <table class="syn-table">
+            <caption>In-progress work</caption>
+            <thead><tr><th scope="col">Record</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col" class="syn-cell--numeric">Value</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">North district</th><td>Alex</td><td><span class="syn-status syn-status--success">Active</span></td><td class="syn-cell--numeric">$12,500</td></tr>
+              <tr><th scope="row">West district</th><td>Casey</td><td><span class="syn-status syn-status--warning">Review</span></td><td class="syn-cell--numeric">$8,400</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row" colspan="3">Group total</th><td class="syn-cell--numeric">$20,900</td></tr></tfoot>
+          </table>
+        </div>
+      </details>
+      <details class="syn-details" open>
+        <summary>Upcoming · 2 records · $22,200</summary>
+        <div class="syn-table-wrap" role="region" aria-label="Upcoming records" tabindex="0">
+          <table class="syn-table">
+            <caption>Upcoming work</caption>
+            <thead><tr><th scope="col">Record</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col" class="syn-cell--numeric">Value</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Central district</th><td>Alex</td><td><span class="syn-status syn-status--warning">Pending</span></td><td class="syn-cell--numeric">$18,000</td></tr>
+              <tr><th scope="row">East district</th><td>Casey</td><td><span class="syn-status">Draft</span></td><td class="syn-cell--numeric">$4,200</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row" colspan="3">Group total</th><td class="syn-cell--numeric">$22,200</td></tr></tfoot>
+          </table>
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

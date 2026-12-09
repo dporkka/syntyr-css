@@ -53,6 +53,7 @@ NOINDEX_HTML = frozenset({
     "examples/resource-workspace.html", "examples/form-state-contracts.html", "examples/geo.html",
     "examples/permission-matrix.html",
     "examples/query-review.html",
+    "examples/operational-board.html",
     "examples/command-launcher.html",
     "examples/settings-billing.html",
     "examples/app-onboarding.html", "examples/app-team.html", "examples/app-notifications.html",
