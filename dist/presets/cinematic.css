@@ -2562,6 +2562,26 @@
       border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius);
     }
     &.syn-pipeline-lane > :first-child { margin-block: 0; }
+    /* Optional native stage header. Keep lane and card surfaces neutral.
+       The heading text is authoritative; the semantic edge is a secondary cue.
+       Inherit the established compact/comfortable/spacious card-padding token. */
+    &.syn-pipeline-lane-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: var(--syn-space-1); min-inline-size: 0; padding: var(--syn-card-padding);
+      background: var(--syn-surface); color: var(--syn-text);
+      border: 1px solid var(--syn-border-default);
+      border-block-start: 3px solid var(--syn-pipeline-stage-accent, var(--syn-border-default));
+      border-radius: var(--syn-radius); overflow-wrap: anywhere;
+    }
+    &.syn-pipeline-lane-header > :where(h2, h3, h4, p) { min-inline-size: 0; margin-block: 0; }
+    &.syn-pipeline-lane-header--accent { --syn-pipeline-stage-accent: var(--syn-accent); }
+    &.syn-pipeline-lane-header--success { --syn-pipeline-stage-accent: var(--syn-success); }
+    &.syn-pipeline-lane-header--warning { --syn-pipeline-stage-accent: var(--syn-warning); }
+    &.syn-pipeline-lane-header--danger { --syn-pipeline-stage-accent: var(--syn-danger); }
+    @media (forced-colors: active) {
+      &.syn-pipeline-lane-header { border-color: CanvasText; border-block-start-color: Highlight; }
+    }
+
     &.syn-pipeline-list {
       display: grid; gap: var(--syn-space-2);
       margin: 0; padding: 0; list-style: none;
