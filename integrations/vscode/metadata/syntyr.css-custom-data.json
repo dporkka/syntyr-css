@@ -426,6 +426,10 @@
       "description": "Per-panel border radius; defaults to square corners."
     },
     {
+      "name": "--syn-pipeline-stage-accent",
+      "description": "Pipeline stage accent design token from recipes.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
       "name": "--syn-primary-hover-bg",
       "description": "Primary hover bg design token from tokens.css; override in the appropriate Syntyr scope when needed."
     },

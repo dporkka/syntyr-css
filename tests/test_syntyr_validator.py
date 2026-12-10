@@ -13,6 +13,16 @@ from syntyr_check import validate_html  # noqa: E402
 
 
 class ContractTests(unittest.TestCase):
+    def test_pipeline_header_public_contract(self):
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        expected = {"syn-pipeline-lane-header"} | {"syn-pipeline-lane-header--" + tone for tone in ("accent", "success", "warning", "danger")}
+        for name in ("syntyr-api.json", "syntyr-contract.json"):
+            data = json.loads((root / "metadata" / name).read_text())
+            self.assertTrue(expected <= {c["name"] for c in data["classes"]}, name)
+            self.assertIn("--syn-pipeline-stage-accent", {t["name"] for t in data["tokens"]}, name)
+
     def test_contract_is_generated_and_complete(self):
         output = outputs()[ROOT / "metadata/syntyr-contract.json"]
         contract = json.loads(output)

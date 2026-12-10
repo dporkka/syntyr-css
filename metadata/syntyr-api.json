@@ -1717,6 +1717,31 @@
       "description": "Named stage column with semantic list of records."
     },
     {
+      "name": "syn-pipeline-lane-header",
+      "module": "recipes.css",
+      "description": "Optional native stage heading with density-aware padding; preserve readable stage text."
+    },
+    {
+      "name": "syn-pipeline-lane-header--accent",
+      "module": "recipes.css",
+      "description": "Optional accent edge on a stage header; not a workflow state or permission."
+    },
+    {
+      "name": "syn-pipeline-lane-header--danger",
+      "module": "recipes.css",
+      "description": "Optional danger edge on a stage header; not a workflow state or permission."
+    },
+    {
+      "name": "syn-pipeline-lane-header--success",
+      "module": "recipes.css",
+      "description": "Optional success edge on a stage header; not a workflow state or permission."
+    },
+    {
+      "name": "syn-pipeline-lane-header--warning",
+      "module": "recipes.css",
+      "description": "Optional warning edge on a stage header; not a workflow state or permission."
+    },
+    {
       "name": "syn-pipeline-list",
       "module": "recipes.css",
       "description": "Pipeline list presentation in the recipes.css module; use semantic HTML and consult its component example."
@@ -3217,6 +3242,11 @@
       "name": "--syn-panel-radius",
       "module": "components/layout.css",
       "description": "Per-panel border radius; defaults to square corners."
+    },
+    {
+      "name": "--syn-pipeline-stage-accent",
+      "module": "recipes.css",
+      "description": "Pipeline stage accent design token from recipes.css; override in the appropriate Syntyr scope when needed."
     },
     {
       "name": "--syn-primary-hover-bg",
