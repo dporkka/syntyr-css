@@ -4174,7 +4174,7 @@
     {
       "name": "syn-pipeline-lane-header",
       "module": "recipes.css",
-      "description": "Optional native stage heading and count; color is supplementary and workflow remains host-owned.",
+      "description": "Optional native stage heading with density-aware padding; preserve readable stage text.",
       "stylesheets": [
         "presets/cinematic.css",
         "presets/saas.css",
@@ -4185,7 +4185,7 @@
     {
       "name": "syn-pipeline-lane-header--accent",
       "module": "recipes.css",
-      "description": "Accent appearance variant of the pipeline lane header component; see recipes.css for styles.",
+      "description": "Optional accent edge on a stage header; not a workflow state or permission.",
       "stylesheets": [
         "presets/cinematic.css",
         "presets/saas.css",
@@ -4196,7 +4196,7 @@
     {
       "name": "syn-pipeline-lane-header--danger",
       "module": "recipes.css",
-      "description": "Danger appearance variant of the pipeline lane header component; see recipes.css for styles.",
+      "description": "Optional danger edge on a stage header; not a workflow state or permission.",
       "stylesheets": [
         "presets/cinematic.css",
         "presets/saas.css",
@@ -4207,7 +4207,7 @@
     {
       "name": "syn-pipeline-lane-header--success",
       "module": "recipes.css",
-      "description": "Success appearance variant of the pipeline lane header component; see recipes.css for styles.",
+      "description": "Optional success edge on a stage header; not a workflow state or permission.",
       "stylesheets": [
         "presets/cinematic.css",
         "presets/saas.css",
@@ -4218,7 +4218,7 @@
     {
       "name": "syn-pipeline-lane-header--warning",
       "module": "recipes.css",
-      "description": "Warning appearance variant of the pipeline lane header component; see recipes.css for styles.",
+      "description": "Optional warning edge on a stage header; not a workflow state or permission.",
       "stylesheets": [
         "presets/cinematic.css",
         "presets/saas.css",

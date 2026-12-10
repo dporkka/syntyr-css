@@ -1379,23 +1379,23 @@
         },
         {
           "name": "syn-pipeline-lane-header",
-          "description": "Optional native stage heading and count; color is supplementary and workflow remains host-owned."
+          "description": "Optional native stage heading with density-aware padding; preserve readable stage text."
         },
         {
           "name": "syn-pipeline-lane-header--accent",
-          "description": "Accent appearance variant of the pipeline lane header component; see recipes.css for styles."
+          "description": "Optional accent edge on a stage header; not a workflow state or permission."
         },
         {
           "name": "syn-pipeline-lane-header--danger",
-          "description": "Danger appearance variant of the pipeline lane header component; see recipes.css for styles."
+          "description": "Optional danger edge on a stage header; not a workflow state or permission."
         },
         {
           "name": "syn-pipeline-lane-header--success",
-          "description": "Success appearance variant of the pipeline lane header component; see recipes.css for styles."
+          "description": "Optional success edge on a stage header; not a workflow state or permission."
         },
         {
           "name": "syn-pipeline-lane-header--warning",
-          "description": "Warning appearance variant of the pipeline lane header component; see recipes.css for styles."
+          "description": "Optional warning edge on a stage header; not a workflow state or permission."
         },
         {
           "name": "syn-pipeline-list",
