@@ -93,6 +93,26 @@ def check_page(browser, path: str, width: int, scale: float) -> None:
         assert data["scrollWidth"] <= data["clientWidth"] + 1 and not data["clipped"], (
             f"{path}: viewport={width}px, font scale={scale}x: {data}"
         )
+        if path == 'docs/catalog.html':
+            # The release-status tag stays single-line only while it fits. It
+            # must not size the card's auto grid track wider than the card at
+            # enlarged text, which widened the page and clipped sibling actions.
+            overflow = page.evaluate("""() => Array.from(
+                document.querySelectorAll('.catalog-release-label')).map(e => {
+                    const card = e.closest('.catalog-card');
+                    if (!card) return null;
+                    const r = e.getBoundingClientRect();
+                    const c = card.getBoundingClientRect();
+                    return r.left < c.left - 1 || r.right > c.right + 1
+                        ? [e.textContent.trim().slice(0, 30),
+                           Math.round(r.left), Math.round(r.right),
+                           Math.round(c.left), Math.round(c.right)]
+                        : null;
+                }).filter(Boolean).slice(0, 5)""")
+            assert not overflow, (
+                f"{path}: release label overflows its card at viewport={width}px, "
+                f"font scale={scale}x: {overflow}"
+            )
         if path == 'examples/crm.html':
             # The pipeline is intentionally scrollable horizontally and must
             # remain keyboard-focusable and named for assistive technology.

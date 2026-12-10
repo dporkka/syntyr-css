@@ -34,7 +34,10 @@
   .catalog-release-control select { width: 100%; min-width: 0; }
   .catalog-release-control .syn-caption { margin: 0; }
 
-  .catalog-release-label { align-self: center; color: var(--syn-muted); font: 700 .72rem/1.4 var(--syn-font-ui); text-transform: uppercase; white-space: nowrap; }
+  /* A status tag, not a layout floor: keep it on one line while it fits, but let
+     enlarged text wrap instead of widening the card's auto grid track past the
+     viewport. */
+  .catalog-release-label { align-self: center; color: var(--syn-muted); font: 700 .72rem/1.4 var(--syn-font-ui); text-transform: uppercase; max-inline-size: 100%; overflow-wrap: anywhere; }
 
   .catalog-preview { min-width: 0; padding: 1rem; border: 1px solid var(--syn-border-subtle); background: var(--syn-surface-recessed); overflow: auto; }
   .catalog-grid[data-catalog-preview="compact"] .catalog-preview { inline-size: min(100%, 23rem); box-sizing: border-box; justify-self: start; }
