@@ -94,6 +94,21 @@ def check_page(browser, path: str, width: int, scale: float) -> None:
             f"{path}: viewport={width}px, font scale={scale}x: {data}"
         )
         if path == 'docs/catalog.html':
+            # The default published view replaces the framework stylesheet.
+            # Its older tokens must still support the documentation chrome.
+            preview = page.locator('.catalog-card:not([hidden]) .catalog-preview').first
+            label = page.locator('.catalog-card:not([hidden]) .catalog-release-label').first
+            assert preview.is_visible() and label.is_visible(), (path, width, scale)
+            styles = preview.evaluate("""e => {
+                const style = getComputedStyle(e);
+                return {border: style.borderTopStyle, background: style.backgroundColor};
+            }""")
+            assert styles['border'] == 'solid' and styles['background'] != 'rgba(0, 0, 0, 0)', styles
+            size = label.evaluate("""e => ({
+                actual: parseFloat(getComputedStyle(e).fontSize),
+                root: parseFloat(getComputedStyle(document.documentElement).fontSize)
+            })""")
+            assert abs(size['actual'] - .72 * size['root']) < .05, size
             # The release-status tag stays single-line only while it fits. It
             # must not size the card's auto grid track wider than the card at
             # enlarged text, which widened the page and clipped sibling actions.
