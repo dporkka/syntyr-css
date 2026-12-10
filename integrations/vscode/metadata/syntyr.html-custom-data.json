@@ -1378,6 +1378,26 @@
           "description": "Named stage column with semantic list of records."
         },
         {
+          "name": "syn-pipeline-lane-header",
+          "description": "Optional native stage heading with density-aware padding; preserve readable stage text."
+        },
+        {
+          "name": "syn-pipeline-lane-header--accent",
+          "description": "Optional accent edge on a stage header; not a workflow state or permission."
+        },
+        {
+          "name": "syn-pipeline-lane-header--danger",
+          "description": "Optional danger edge on a stage header; not a workflow state or permission."
+        },
+        {
+          "name": "syn-pipeline-lane-header--success",
+          "description": "Optional success edge on a stage header; not a workflow state or permission."
+        },
+        {
+          "name": "syn-pipeline-lane-header--warning",
+          "description": "Optional warning edge on a stage header; not a workflow state or permission."
+        },
+        {
           "name": "syn-pipeline-list",
           "description": "Pipeline list presentation in the recipes.css module; use semantic HTML and consult its component example."
         },

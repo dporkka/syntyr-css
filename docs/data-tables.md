@@ -96,3 +96,23 @@ Verify 200% and 400% reflow, keyboard scroll and focus, and real screen
 reader behavior in consuming applications. Do not confuse CSS-only
 presentation with an accessible grid widget implementation. Large
 datasets still need server pagination or selective delivery.
+
+## Grouped operational boards
+
+The [native operational board](../examples/operational-board.html) composes
+existing `syn-details`, `syn-table-wrap`, `syn-table`, `syn-status`, and
+`syn-cell--numeric` primitives. Each group has an independent native
+disclosure, a named keyboard-scrollable region, a table caption, readable
+status text, and an explicit footer total. The group heading retains its
+record count and value when collapsed. No new CSS classes or runtime
+JavaScript are required.
+
+The example is a fictional, read-only source-candidate snapshot. In a live
+application the server owns grouping, record counts, and group totals.
+Label totals as visible-page or full-group aggregates as appropriate;
+never imply that a paginated subset is the complete group. Reuse a single
+authorized query definition for table and alternate views. Routine field
+changes require server-side field authorization and validation; reservations,
+financial mutations, and workflow transitions require authorized domain commands.
+Native disclosures do not implement spreadsheet navigation, saved views,
+or record editing; those remain host or optional adapter responsibilities.

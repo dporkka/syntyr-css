@@ -63,6 +63,19 @@ class CRMCompositions(unittest.TestCase):
         self.assertIn("@media (forced-colors: active)", recipes)
         self.assertNotIn("!important", recipes)
 
+    def test_optional_semantic_lane_headers_reuse_density_and_native_markup(self):
+        recipes = (ROOT / "src/recipes.css").read_text()
+        header = recipes.split("&.syn-pipeline-lane-header {", 1)[1].split("}", 1)[0]
+        self.assertIn("padding: var(--syn-card-padding)", header)
+        self.assertIn("background: var(--syn-surface)", header)
+        self.assertIn("border-block-start: 3px solid", header)
+        for tone in ("accent", "success", "warning", "danger"):
+            self.assertIn(f"&.syn-pipeline-lane-header--{tone}", recipes)
+        starter = (ROOT / "examples/saas-admin-starter/pipeline.html").read_text()
+        self.assertEqual(starter.count('<header class="syn-pipeline-lane-header '), 4)
+        self.assertEqual(starter.count('</span></h2></header><ul class="syn-pipeline-list">'), 4)
+        self.assertIn("syn-pipeline-lane-header", (ROOT / "docs/recipes.md").read_text())
+
     def test_crm_example_is_native_and_accessible(self):
         source = (ROOT / "examples/crm.html").read_text()
         parser = CRMMarkup()

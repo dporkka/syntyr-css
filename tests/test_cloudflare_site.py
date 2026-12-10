@@ -31,6 +31,14 @@ class CloudflareSiteTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_operational_board_is_publicly_linkable_but_not_indexed(self):
+        from scripts.build_cloudflare_site import source_files
+        files = source_files()
+        path = "examples/operational-board.html"
+        self.assertTrue(path in files, "Operational board missing from public site allowlist")
+        self.assertIn(b'content="noindex,follow"', files[path])
+        self.assertNotIn(b"/examples/operational-board", files["sitemap.xml"])
+
     def test_public_allowlist_and_relative_links(self):
         with TemporaryDirectory() as temp:
             out = Path(temp) / "public"
