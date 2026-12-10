@@ -4172,6 +4172,61 @@
       ]
     },
     {
+      "name": "syn-pipeline-lane-header",
+      "module": "recipes.css",
+      "description": "Optional native stage heading and count; color is supplementary and workflow remains host-owned.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
+      "name": "syn-pipeline-lane-header--accent",
+      "module": "recipes.css",
+      "description": "Accent appearance variant of the pipeline lane header component; see recipes.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
+      "name": "syn-pipeline-lane-header--danger",
+      "module": "recipes.css",
+      "description": "Danger appearance variant of the pipeline lane header component; see recipes.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
+      "name": "syn-pipeline-lane-header--success",
+      "module": "recipes.css",
+      "description": "Success appearance variant of the pipeline lane header component; see recipes.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
+      "name": "syn-pipeline-lane-header--warning",
+      "module": "recipes.css",
+      "description": "Warning appearance variant of the pipeline lane header component; see recipes.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
       "name": "syn-pipeline-list",
       "module": "recipes.css",
       "description": "Pipeline list presentation in the recipes.css module; use semantic HTML and consult its component example.",
@@ -8045,6 +8100,17 @@
         "syntyr.css",
         "syntyr.embed.css",
         "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "--syn-pipeline-stage-accent",
+      "module": "recipes.css",
+      "description": "Pipeline stage accent design token from recipes.css; override in the appropriate Syntyr scope when needed.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
       ]
     },
     {

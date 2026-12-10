@@ -50,6 +50,7 @@ CLASS_DOCS = {
     "syn-filter-actions": "Wrapping submit and reset action group for CRM filters.",
     "syn-pipeline": "Keyboard-focusable scrollable CRM stage layout; host manages state.",
     "syn-pipeline-lane": "Named stage column with semantic list of records.",
+    "syn-pipeline-lane-header": "Optional native stage heading and count; color is supplementary and workflow remains host-owned.",
     "syn-pipeline-card": "Opt-in CRM record presentation, not a drag-drop widget.",
     "syn-record-fields": "Responsive definition-list layout for key/value record details.",
     "syn-operation-feedback": "Optional host-managed operation feedback with truthful state text.",
