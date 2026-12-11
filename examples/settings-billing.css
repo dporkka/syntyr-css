@@ -162,3 +162,32 @@
   .settings-cycle label:has(:checked), .settings-local-nav a[aria-current="location"],
   .settings-showcase .syn-app-nav a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
+
+/* Usage reference: native disclosure, no truncation or new public API. */
+.settings-usage-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .6rem;
+  margin-block: 1rem;
+}
+.settings-usage-metrics > div {
+  min-inline-size: 0;
+  padding: .65rem;
+  border: 1px solid var(--settings-line);
+  border-radius: .65rem;
+  overflow-wrap: anywhere;
+}
+.settings-usage-metrics dt { color: var(--syn-muted); }
+.settings-usage-metrics dd { margin-inline-start: 0; font-variant-numeric: tabular-nums; }
+.settings-usage-metrics dd:first-of-type { font-weight: 650; font-size: 1.25rem; }
+.settings-usage-resources { display: grid; gap: .45rem; min-inline-size: 0; }
+.settings-usage-resources details {
+  min-inline-size: 0; border: 1px solid var(--settings-line);
+  border-radius: .65rem; padding: .65rem; overflow-wrap: anywhere;
+}
+.settings-usage-resources summary { cursor: pointer; min-inline-size: 0; }
+.settings-usage-resources summary strong { margin-inline-start: .5rem; font-variant-numeric: tabular-nums; }
+.settings-usage-resources summary:focus-visible { outline: 2px solid var(--syn-focus-ring); outline-offset: 3px; }
+@media (forced-colors: active) {
+  .settings-usage-metrics > div, .settings-usage-resources details { border-color: CanvasText; }
+}
