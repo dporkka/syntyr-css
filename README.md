@@ -1,10 +1,10 @@
-# SYNTYR CSS
+# SYNTYR CSS — by Adavaro
 
 <p align="center">
   <a href="https://syntyr-css.pages.dev/"><img src="assets/syntyr-mark.svg" width="72" height="72" alt="Syntyr mark"></a>
 </p>
 
-**Build expressive, durable interfaces with HTML and CSS.** Syntyr is a framework-neutral, CSS-first design system for SaaS dashboards, business websites, developer tools and cinematic interfaces. Copy a stylesheet, compose native HTML, and keep application behavior in your own stack.
+**Build expressive, durable interfaces with HTML and CSS.** Syntyr is part of the Adavaro developer infrastructure family. Its [Adavaro website](https://ui.adavaro.com/) is an additional entry point; existing releases, URLs and the `syn-` public API remain supported. Syntyr is a framework-neutral, CSS-first design system for SaaS dashboards, business websites, developer tools and cinematic interfaces. Copy a stylesheet, compose native HTML, and keep application behavior in your own stack.
 
 [Website](https://syntyr-css.pages.dev/) · [Documentation](https://syntyr-css.pages.dev/docs/) · [Examples](#visual-showcase) · [Releases](https://github.com/dporkka/syntyr-css/releases) · [Issues](https://github.com/dporkka/syntyr-css/issues) · [Contributing](https://github.com/dporkka/syntyr-css/blob/main/CONTRIBUTING.md)
 
