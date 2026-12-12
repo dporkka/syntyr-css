@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Approval workspace · Syntyr CSS</title>
+  <link rel="stylesheet" href="../dist/syntyr.semantic-bundle.css">
+</head>
+<body class="syn-root syn-page syn-semantic" data-syn-theme="studio">
+  <main class="syn-shell">
+    <header>
+      <p><a href="../index.html">Syntyr CSS</a></p>
+      <h1>Approvals</h1>
+      <p>Example workspace with fictional records.</p>
+      <nav aria-label="Approval queues">
+        <ul>
+          <li><a href="#needs-review">Needs your review (1)</a></li>
+          <li><a href="#waiting">Waiting on others (1)</a></li>
+          <li><a href="#completed">Completed (1)</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="needs-review" aria-labelledby="review-heading">
+      <h2 id="review-heading">Needs your review</h2>
+      <article>
+        <h3>Riverfront placement change</h3>
+        <p>Review by <time datetime="2027-01-12">January 12</time>. Assigned to Operations.</p>
+        <details>
+          <summary>Review change details</summary>
+          <p>Move the installation from January 18 to January 21. Placement and price stay the same.</p>
+        </details>
+      </article>
+    </section>
+
+    <section id="waiting" aria-labelledby="waiting-heading">
+      <h2 id="waiting-heading">Waiting on others</h2>
+      <article>
+        <h3>North Terminal installation</h3>
+        <p>Waiting on the site owner. Due <time datetime="2027-01-15">January 15</time>.</p>
+      </article>
+    </section>
+
+    <section id="completed" aria-labelledby="completed-heading">
+      <h2 id="completed-heading">Completed</h2>
+      <article>
+        <h3>Central Station artwork</h3>
+        <p>Approved by Creative on <time datetime="2027-01-08">January 8</time>.</p>
+        <details>
+          <summary>View decision record</summary>
+          <p>Artwork revision 3 approved for the January campaign.</p>
+        </details>
+      </article>
+    </section>
+
+    <section aria-labelledby="templates-heading">
+      <h2 id="templates-heading">Templates</h2>
+      <details>
+        <summary>Preview placement change template</summary>
+        <dl>
+          <dt>Required information</dt>
+          <dd>Placement, current dates, proposed dates, and reason for the change.</dd>
+          <dt>Reviewer</dt>
+          <dd>Operations</dd>
+        </dl>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
