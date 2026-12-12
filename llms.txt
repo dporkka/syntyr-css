@@ -141,3 +141,5 @@ For browser readers, use the [human-readable HTML documentation directory](https
 - [Conversational UI components](https://syntyr-css.pages.dev/docs/chat-components.md): optional source-candidate chat module and semantic HTML patterns.
 
 - [Trust badges and payment icons](https://syntyr-css.pages.dev/docs/trust-assets.html): Original MIT SVG templates, self-hostable assets and usage conditions. Not certifications or official payment marks.
+
+For AI visual iteration, see the [visual change planning guidance](https://syntyr-css.pages.dev/docs/ai-quickstart.html) for release-aware component selection and preview review.
