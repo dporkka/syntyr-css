@@ -46,7 +46,7 @@ class PublicAssetDiscovery(unittest.TestCase):
             self.assertIn('href="/search/#site-search-input"', page)
         home = self.site['index.html'].decode()
         self.assertIn('Build expressive interfaces.', home)
-        self.assertIn('Explore the library', home)
+        self.assertIn('Browse components', home)
         self.assertIn('Download published alpha.4 CSS', home)
 
     def test_consistent_detail_views_keep_preview_and_export_boundaries(self):
