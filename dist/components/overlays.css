@@ -8,6 +8,9 @@
       max-height: min(80vh, 40rem);
       max-height: min(80dvh, 40rem);
       overflow: auto;
+      /* Long unbreakable tokens must wrap instead of scrolling the overlay
+         sideways, matching .syn-panel and .syn-feature-list. */
+      overflow-wrap: anywhere;
       width: min(calc(100vw - 2rem), 26rem); padding: 1.5rem;
       border: 1px solid var(--syn-accent); border-radius: var(--syn-radius);
       background: var(--syn-surface); color: var(--syn-text);
