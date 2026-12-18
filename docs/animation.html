@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="syntyr.animate.mjs is an opt-in, dependency-free ES module for application-triggered motion. It delegates timing and compositing to the native Web…">
-  <meta name="syntyr-source-sha256" content="fc5618c263d5fe4a0badcf39ef5b6293006a7d9bd2bba4d2dc6b661c7727276b">
+  <meta name="syntyr-source-sha256" content="3bdd87a0418802634b883216b33f0efb69d68ad6eb36f7398e9d14b1f09b55bd">
   <meta name="theme-color" content="#f5f7fb">
   <title>Optional Syntyr animation library — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/animation">
@@ -739,6 +739,55 @@ combination's contrast.</p>
 companion and do not add timers, DOM cloning, inaccessible character
 splitting, or component variants. They are <strong>alpha.5 source-candidate APIs</strong>
 until included in a published Syntyr version.</p>
+<h3 id="post-freeze-review-candidate-editorial-text-reveals">Post-freeze review candidate: editorial text reveals</h3>
+<p>These experimental additions are <strong>not part of the frozen alpha.5 release</strong>.
+Use them only on short, non-interactive display headings in a horizontal
+writing mode. The optional motion stylesheet is sufficient.</p>
+<pre tabindex="0"><code class="language-html">&lt;section class=&quot;syn-root&quot;&gt;
+  &lt;h2 data-syn-text=&quot;reveal-up&quot;&gt;Ideas into action&lt;/h2&gt;
+  &lt;h2 data-syn-text=&quot;reveal-start&quot;&gt;Start with clarity&lt;/h2&gt;
+  &lt;h2 data-syn-text=&quot;reveal-center&quot;&gt;Make it memorable&lt;/h2&gt;
+&lt;/section&gt;
+</code></pre>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reveal-up</code></td>
+<td>Bottom-to-top editorial wipe</td>
+</tr>
+<tr>
+<td><code>reveal-start</code></td>
+<td>Wipe from the reading start; right-to-left in RTL</td>
+</tr>
+<tr>
+<td><code>reveal-center</code></td>
+<td>Reveal outward from the center</td>
+</tr>
+</tbody>
+</table>
+<p>Each uses a single 650ms clip animation, no permanent clipping, no text
+duplication and no JavaScript. Reuse <code>--syn-animation-duration</code> (clamped
+to 1–1500ms) and <code>--syn-animation-easing</code>; delay and looping are deliberately
+not exposed. The unanimated text remains in the original layout and DOM.
+Unsupported clipping, reduced motion, high contrast, forced colors and print
+all keep the static baseline. Avoid combining with other animation attributes
+on the same element, interactive descendants, essential instructions, or
+long body copy. The reveal clips the whole heading rather than its individual
+lines or characters.</p>
+<p>For a staggered word entrance, compose existing <code>slide-up</code> and delay tokens
+on authored inline-block spans (keep actual spaces between words). No new
+splitting API or duplicate accessible label is needed:</p>
+<pre tabindex="0"><code class="language-html">&lt;h2 class=&quot;syn-root&quot;&gt;
+  &lt;span data-syn-animate=&quot;slide-up&quot; style=&quot;display:inline-block;--syn-animation-fill-mode:backwards&quot;&gt;Create&lt;/span&gt;
+  &lt;span data-syn-animate=&quot;slide-up&quot; style=&quot;display:inline-block;--syn-animation-fill-mode:backwards;--syn-animation-delay:90ms&quot;&gt;with intent.&lt;/span&gt;
+&lt;/h2&gt;
+</code></pre>
 <h2 id="css-and-svg-animation-editor">CSS and SVG animation editor</h2>
 <p>Open the <a href="../examples/animation-editor.html">animation editor</a> to preview and
 customize 23 website CSS presets, five SVG stroke presets, six electronic
@@ -1286,6 +1335,7 @@ that all snippets should be inserted in a single live region.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#media-hover-zoom-and-existing-hover-lift">Media hover zoom and existing hover lift</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#animated-gradient-wash-composable-css">Animated gradient wash (composable CSS)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#text-accents-no-splitting-or-javascript">Text accents (no splitting or JavaScript)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#post-freeze-review-candidate-editorial-text-reveals">Post-freeze review candidate: editorial text reveals</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#css-and-svg-animation-editor">CSS and SVG animation editor</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#electronic-circuit-traces">Electronic circuit traces</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#native-triggers">Native triggers</a>
@@ -1327,6 +1377,7 @@ that all snippets should be inserted in a single live region.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#media-hover-zoom-and-existing-hover-lift">Media hover zoom and existing hover lift</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#animated-gradient-wash-composable-css">Animated gradient wash (composable CSS)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#text-accents-no-splitting-or-javascript">Text accents (no splitting or JavaScript)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#post-freeze-review-candidate-editorial-text-reveals">Post-freeze review candidate: editorial text reveals</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#css-and-svg-animation-editor">CSS and SVG animation editor</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#electronic-circuit-traces">Electronic circuit traces</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#native-triggers">Native triggers</a>
