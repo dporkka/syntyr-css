@@ -611,6 +611,47 @@ companion and do not add timers, DOM cloning, inaccessible character
 splitting, or component variants. They are **alpha.5 source-candidate APIs**
 until included in a published Syntyr version.
 
+### Post-freeze review candidate: editorial text reveals
+
+These experimental additions are **not part of the frozen alpha.5 release**.
+Use them only on short, non-interactive display headings in a horizontal
+writing mode. The optional motion stylesheet is sufficient.
+
+```html
+<section class="syn-root">
+  <h2 data-syn-text="reveal-up">Ideas into action</h2>
+  <h2 data-syn-text="reveal-start">Start with clarity</h2>
+  <h2 data-syn-text="reveal-center">Make it memorable</h2>
+</section>
+```
+
+| Value | Behavior |
+| --- | --- |
+| `reveal-up` | Bottom-to-top editorial wipe |
+| `reveal-start` | Wipe from the reading start; right-to-left in RTL |
+| `reveal-center` | Reveal outward from the center |
+
+Each uses a single 650ms clip animation, no permanent clipping, no text
+duplication and no JavaScript. Reuse `--syn-animation-duration` (clamped
+to 1–1500ms) and `--syn-animation-easing`; delay and looping are deliberately
+not exposed. The unanimated text remains in the original layout and DOM.
+Unsupported clipping, reduced motion, high contrast, forced colors and print
+all keep the static baseline. Avoid combining with other animation attributes
+on the same element, interactive descendants, essential instructions, or
+long body copy. The reveal clips the whole heading rather than its individual
+lines or characters.
+
+For a staggered word entrance, compose existing `slide-up` and delay tokens
+on authored inline-block spans (keep actual spaces between words). No new
+splitting API or duplicate accessible label is needed:
+
+```html
+<h2 class="syn-root">
+  <span data-syn-animate="slide-up" style="display:inline-block;--syn-animation-fill-mode:backwards">Create</span>
+  <span data-syn-animate="slide-up" style="display:inline-block;--syn-animation-fill-mode:backwards;--syn-animation-delay:90ms">with intent.</span>
+</h2>
+```
+
 ## CSS and SVG animation editor
 
 Open the [animation editor](../examples/animation-editor.html) to preview and

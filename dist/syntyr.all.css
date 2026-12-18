@@ -4199,6 +4199,48 @@
     }
   }
 
+  /* Text reveals: finite clipping of real, non-interactive display text.
+     Keep the unanimated baseline in flow, including in print and assistive modes. */
+  @keyframes syn-text-reveal-up {
+    from { clip-path: inset(100% -.15em -.15em -.15em); }
+    to { clip-path: inset(-.15em); }
+  }
+  @keyframes syn-text-reveal-start {
+    from { clip-path: inset(-.15em 100% -.15em -.15em); }
+    to { clip-path: inset(-.15em); }
+  }
+  @keyframes syn-text-reveal-start-rtl {
+    from { clip-path: inset(-.15em -.15em -.15em 100%); }
+    to { clip-path: inset(-.15em); }
+  }
+  @keyframes syn-text-reveal-center {
+    from { clip-path: inset(-.15em 50%); }
+    to { clip-path: inset(-.15em); }
+  }
+  @media screen and (prefers-reduced-motion: no-preference)
+    and (prefers-contrast: no-preference) and (forced-colors: none) {
+    @supports (clip-path: inset(0)) {
+      :where(.syn-root[data-syn-text="reveal-up"], .syn-root [data-syn-text="reveal-up"],
+             .syn-root[data-syn-text="reveal-start"], .syn-root [data-syn-text="reveal-start"],
+             .syn-root[data-syn-text="reveal-center"], .syn-root [data-syn-text="reveal-center"]):where(:not(:focus-within)) {
+        animation: var(--_syn-text-reveal) clamp(1ms, var(--syn-animation-duration, 650ms), 1500ms)
+          var(--syn-animation-easing, cubic-bezier(.22, 1, .36, 1)) 0s 1 normal none;
+      }
+      :where(.syn-root[data-syn-text="reveal-up"], .syn-root [data-syn-text="reveal-up"]) {
+        --_syn-text-reveal: syn-text-reveal-up;
+      }
+      :where(.syn-root[data-syn-text="reveal-start"], .syn-root [data-syn-text="reveal-start"]) {
+        --_syn-text-reveal: syn-text-reveal-start;
+      }
+      :where(.syn-root[data-syn-text="reveal-start"]:dir(rtl), .syn-root [data-syn-text="reveal-start"]:dir(rtl)) {
+        --_syn-text-reveal: syn-text-reveal-start-rtl;
+      }
+      :where(.syn-root[data-syn-text="reveal-center"], .syn-root [data-syn-text="reveal-center"]) {
+        --_syn-text-reveal: syn-text-reveal-center;
+      }
+    }
+  }
+
   /* Website UI animations are separate from scroll-linked and icon motion.
      No baseline state is hidden; no animation runs without data-syn-animate. */
   @keyframes syn-animate-fade-in-up { from { opacity: 0; translate: 0 var(--syn-animation-distance, 1rem); } to { opacity: 1; translate: 0 0; } }
