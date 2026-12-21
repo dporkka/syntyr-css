@@ -801,6 +801,21 @@
     .syn-root :where(:focus-visible) { outline-color: Highlight; }
   }
 }
+
+/* Named position-try fallback consumed by anchored dropdowns in
+   components/overlays.css when enlarged text leaves no room on either side
+   of the trigger. Defined here because component sources must keep a single
+   scoped rule boundary; an unused @position-try is inert. */
+@position-try --syn-dropdown-viewport-fit {
+  position-area: none;
+  inset: .5rem;
+  margin: auto;
+  block-size: fit-content;
+  max-width: max(0px, min(22rem, calc(100vw - 1rem)));
+  min-height: 0;
+  max-height: max(0px, calc(100vh - 1rem));
+  max-height: max(0px, calc(100dvh - 1rem));
+}
 @layer syn.components {
   /* All component rules match the root itself or a descendant, never a host sibling. */
   :where(.syn-root, .syn-root *) {
@@ -1404,6 +1419,12 @@
         inset: auto;
         margin: .5rem 0;
         /* Base overlay max-width/max-height already bound physical axes. */
+      }
+      /* Enlarged text can make the panel taller than either side of the
+         trigger. Fall back to a viewport-pinned panel so the top-layer
+         dropdown stays reachable instead of extending past the bottom edge. */
+      &.syn-popover--anchored.syn-dropdown {
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --syn-dropdown-viewport-fit;
       }
       &.syn-popover.syn-dropdown.syn-popover--anchored.syn-dropdown--align-start {
         inset: auto;
