@@ -41,3 +41,18 @@
     .syn-root :where(:focus-visible) { outline-color: Highlight; }
   }
 }
+
+/* Named position-try fallback consumed by anchored dropdowns in
+   components/overlays.css when enlarged text leaves no room on either side
+   of the trigger. Defined here because component sources must keep a single
+   scoped rule boundary; an unused @position-try is inert. */
+@position-try --syn-dropdown-viewport-fit {
+  position-area: none;
+  inset: .5rem;
+  margin: auto;
+  block-size: fit-content;
+  max-width: max(0px, min(22rem, calc(100vw - 1rem)));
+  min-height: 0;
+  max-height: max(0px, calc(100vh - 1rem));
+  max-height: max(0px, calc(100dvh - 1rem));
+}

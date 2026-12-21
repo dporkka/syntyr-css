@@ -156,6 +156,12 @@
         margin: .5rem 0;
         /* Base overlay max-width/max-height already bound physical axes. */
       }
+      /* Enlarged text can make the panel taller than either side of the
+         trigger. Fall back to a viewport-pinned panel so the top-layer
+         dropdown stays reachable instead of extending past the bottom edge. */
+      &.syn-popover--anchored.syn-dropdown {
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --syn-dropdown-viewport-fit;
+      }
       &.syn-popover.syn-dropdown.syn-popover--anchored.syn-dropdown--align-start {
         inset: auto;
         position-area: block-end span-inline-end;
