@@ -57,7 +57,7 @@ This is not full responsive or component parity.
 
 Studio references from `src/tokens.css`: background #F5F7FB, surface
 #FFFFFF, text #15233A, accent #2458C6, accent foreground #FFFFFF,
-frame #B8C6D8 and success #17694B. Default button min-height 44px,
+frame #7D8EA6 and success #17694B. Default button min-height 44px,
 14px semibold text, 16px horizontal padding, 4px radius at 16px root.
 
 The design uses Inter as a practical font substitute for CSS's system stack;

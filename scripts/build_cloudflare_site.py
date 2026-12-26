@@ -111,9 +111,14 @@ def add_public_library_navigation(files):
         html = files[path].decode()
         links = []
         for label, href in PUBLIC_LIBRARY_NAV:
-            current = ' aria-current="page"' if href == "/" + path else ""
+            target = href.split("#", 1)[0]
+            current = (' aria-current="page"'
+                       if target in {"/" + path, "/" + path.removesuffix("index.html")} else "")
             links.append(f'<a href="{escape(href, quote=True)}"{current}>{escape(label)}</a>')
-        nav = ('<nav class="syn-cluster" aria-label="Browse public library" data-public-library-nav>'
+        # .syn-nav is the core navigation primitive (wrapping, muted links,
+        # accent hover and aria-current); there is no .syn-cluster class.
+        nav = ('<nav class="syn-nav" aria-label="Browse public library" data-public-library-nav'
+               ' style="margin-block-end: var(--syn-space-3)">'
                + " ".join(links) + '</nav>')
         html, count = re.subn(r"<main\b[^>]*>", lambda match: match.group() + "\n" + nav,
                               html, count=1)

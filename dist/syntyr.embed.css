@@ -144,7 +144,7 @@
     --syn-accent: #2458c6;
     --syn-accent-2: #176b80;
     --syn-on-accent: #ffffff;
-    --syn-frame: #b8c6d8;
+    --syn-frame: #7d8ea6;
     --syn-frame-strong: #6685b2;
     --syn-danger: #ad2637;
     --syn-success: #17694b;
@@ -163,7 +163,7 @@
     --syn-accent: #76e7f7;
     --syn-accent-2: #f7b06c;
     --syn-on-accent: #07121a;
-    --syn-frame: #345569;
+    --syn-frame: #4f768c;
     --syn-frame-strong: #5086a0;
     --syn-danger: #ffaaa4;
     --syn-success: #8ce6bb;
@@ -182,7 +182,7 @@
     --syn-accent: #f1b574;
     --syn-accent-2: #9acfd5;
     --syn-on-accent: #1c100b;
-    --syn-frame: #625048;
+    --syn-frame: #806a5e;
     --syn-frame-strong: #9a7557;
     --syn-danger: #ffc1ac;
     --syn-success: #a5e4bc;
@@ -413,7 +413,7 @@
     --syn-accent: #C4A4FF;
     --syn-accent-2: #89DBCF;
     --syn-on-accent: #20112E;
-    --syn-frame: #675B84;
+    --syn-frame: #7F72A0;
     --syn-frame-strong: #A99BCD;
     --syn-danger: #FFB2C2;
     --syn-success: #98E8BD;
@@ -436,7 +436,7 @@
       --syn-accent: light-dark(#2458c6, #76e7f7);
       --syn-accent-2: light-dark(#176b80, #f7b06c);
       --syn-on-accent: light-dark(#ffffff, #07121a);
-      --syn-frame: light-dark(#b8c6d8, #345569);
+      --syn-frame: light-dark(#7d8ea6, #4f768c);
       --syn-frame-strong: light-dark(#6685b2, #5086a0);
       --syn-danger: light-dark(#ad2637, #ffaaa4);
       --syn-success: light-dark(#17694b, #8ce6bb);
@@ -456,7 +456,7 @@
       --syn-accent: light-dark(#2458c6, #c7d0db);
       --syn-accent-2: light-dark(#176b80, #9fb4cc);
       --syn-on-accent: light-dark(#ffffff, #181a1c);
-      --syn-frame: light-dark(#b8c6d8, #6b7179);
+      --syn-frame: light-dark(#7d8ea6, #6b7179);
       --syn-frame-strong: light-dark(#6685b2, #949ca5);
       --syn-danger: light-dark(#ad2637, #ffa9a9);
       --syn-success: light-dark(#17694b, #9ce0b7);

@@ -11,7 +11,7 @@ colors:
   text: "#15233a"
   muted: "#4b5d76"
   on-primary: "#ffffff"
-  border: "#b8c6d8"
+  border: "#7d8ea6"
   border-strong: "#6685b2"
   danger: "#ad2637"
   success: "#17694b"
