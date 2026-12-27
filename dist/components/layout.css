@@ -4,10 +4,13 @@
     &.syn-shell { width: min(100% - var(--syn-shell-inline-inset, calc(var(--syn-page-gutter) + var(--syn-page-gutter))), var(--syn-shell-max, var(--syn-content-max))); margin-inline: auto; }
     &.syn-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--syn-header-gap, var(--syn-spacing-16)); padding-block: var(--syn-header-padding-block, var(--syn-spacing-32)); }
     &.syn-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-nav-gap, var(--syn-spacing-16)); }
-    &.syn-nav a { display: inline-flex; align-items: center; min-block-size: var(--syn-control-height); color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm) var(--syn-font-ui); }
+    &.syn-nav a { min-inline-size: 0; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-block-size: var(--syn-control-height); color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm) var(--syn-font-ui); }
     /* aria-current="false" (and an empty value) explicitly means not current. */
     &.syn-nav a:hover,
     &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) { color: var(--syn-accent); }
+    &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) {
+      text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em;
+    }
     &.syn-stage {
       --syn-stage-pad: var(--syn-page-gutter);
       background: var(--syn-bg);

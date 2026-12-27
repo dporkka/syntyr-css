@@ -29,19 +29,23 @@
       min-height: 100svh; min-width: 0;
     }
     &.syn-app-rail {
+      min-inline-size: 0; overflow-wrap: anywhere;
       display: flex; flex-direction: column; gap: var(--syn-space-2);
       padding: var(--syn-space-3); border-block-end: 1px solid var(--syn-border-subtle);
       background: var(--syn-surface-recessed); color: var(--syn-text);
     }
     &.syn-app-nav { display: flex; gap: var(--syn-spacing-4); flex-wrap: wrap; }
     &.syn-app-nav a {
-      display: block; padding: var(--syn-spacing-8) .75rem; border-radius: var(--syn-radius);
+      display: flex; align-items: center; min-block-size: 2.75rem;
+      min-inline-size: 0; overflow-wrap: anywhere;
+      padding: var(--syn-spacing-8) var(--syn-spacing-12); border-radius: var(--syn-radius);
       color: var(--syn-muted); text-decoration: none; font-size: .875rem; font-weight: 600;
     }
     &.syn-app-nav a:where(:hover, [aria-current="page"]) {
       color: var(--syn-accent); background: var(--syn-accent-soft);
     }
     &.syn-app-nav a[aria-current="page"] { box-shadow: inset 3px 0 var(--syn-accent); }
+    &.syn-app-nav a[aria-current="page"]:dir(rtl) { box-shadow: inset -3px 0 var(--syn-accent); }
     &.syn-workspace { width: 100%; min-width: 0; overflow-wrap: anywhere; padding: var(--syn-page-gutter); }
     /* Optional resizable split workspace. CSS owns only layout and state
        presentation; a copied application module owns input and ARIA values.
@@ -115,6 +119,10 @@
 
     &.syn-app-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: 1.5rem; }
     &.syn-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--syn-kpi-min, 13rem)), 1fr)); gap: var(--syn-kpi-gap, var(--syn-space-2)); }
+    &.syn-kpi-grid > *, &.syn-app-topbar > *, &.syn-app-card-header > * {
+      min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere;
+    }
+    &.syn-kpi-grid .syn-stat-value { font-variant-numeric: tabular-nums; }
     &.syn-app-card {
       min-width: 0; overflow-wrap: anywhere; padding: var(--syn-card-padding);
       border: 1px solid var(--syn-border-subtle); border-radius: var(--syn-radius);
@@ -502,6 +510,7 @@
     /* Search/command presentation only: the application owns actual commands. */
     &.syn-command-panel {
       width: min(100%, var(--syn-command-width, 36rem));
+      min-inline-size: 0; overflow-wrap: anywhere;
       overflow: hidden; border: 1px solid var(--syn-border-floating);
       border-radius: var(--syn-radius); background: var(--syn-surface-floating);
       color: var(--syn-text); box-shadow: var(--syn-shadow-overlay);
@@ -509,6 +518,7 @@
     /* Reuse visual command styles in an opt-in native dialog. No default JS. */
     &.syn-command-panel:where(dialog) {
       box-sizing: border-box; max-inline-size: calc(100% - 2rem);
+      margin: auto; padding: 0; scroll-padding-block: var(--syn-spacing-8);
       max-block-size: min(80dvh, 44rem); overflow-y: auto;
       overscroll-behavior: contain;
     }
@@ -516,24 +526,31 @@
     &.syn-command-panel .syn-command-search {
       padding: var(--syn-space-2); border-block-end: 1px solid var(--syn-border-subtle);
     }
+    &.syn-command-search .syn-label + .syn-input { margin-block-start: var(--syn-spacing-8); }
+    &.syn-command-panel .syn-command-search:last-child {
+      border-block-start: 1px solid var(--syn-border-subtle); border-block-end: 0;
+    }
     &.syn-command-group { margin: 0; padding: var(--syn-spacing-8); list-style: none; }
     &.syn-command-group-label {
       margin: 0; padding: var(--syn-spacing-8) var(--syn-spacing-12); color: var(--syn-muted);
       font-size: var(--syn-type-xs); font-weight: 650; letter-spacing: .035em;
     }
     &.syn-command-row {
-      display: flex; align-items: center; gap: var(--syn-space-2);
+      display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-spacing-8);
+      min-block-size: 2.75rem; overflow-wrap: anywhere;
       min-width: 0; padding: var(--syn-spacing-12) var(--syn-spacing-12); border: 1px solid transparent;
       border-radius: var(--syn-radius); text-decoration: none;
       background: transparent; color: var(--syn-text);
       transition: background-color var(--syn-duration-fast) var(--syn-ease),
                   border-color var(--syn-duration-fast) var(--syn-ease);
     }
-    &.syn-command-row > :first-child { min-width: 0; flex: 1; }
-    &.syn-command-row:where([aria-current="true"], [aria-selected="true"]) {
+    &.syn-command-row > :first-child { min-width: 0; flex: 1 1 12rem; }
+    &.syn-command-row:where([aria-current="true"], [aria-current="page"], [aria-selected="true"]) {
       background: var(--syn-surface-pressed); border-color: var(--syn-border-hover);
+      border-inline-start: 3px solid var(--syn-accent);
     }
     &.syn-command-row:focus-visible {
+      background: var(--syn-surface-raised);
       outline: 2px solid var(--syn-focus-ring); outline-offset: -2px;
     }
     &.syn-command-row .syn-command-description {
@@ -543,7 +560,7 @@
       display: inline-block; font: 500 var(--syn-type-xs)/1.3 var(--syn-mono);
       color: var(--syn-muted); padding: .25rem var(--syn-spacing-8);
       border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius);
-      background: var(--syn-surface-recessed); white-space: nowrap;
+      background: var(--syn-surface-recessed); max-inline-size: 100%; overflow-wrap: anywhere;
     }
     @media (hover: hover) and (pointer: fine) {
       &.syn-command-row:hover { background: var(--syn-surface-hover); }
@@ -625,9 +642,6 @@
       &.syn-showcase { padding: min(12px, var(--syn-space-2)); overflow-wrap: anywhere; }
       &.syn-showcase-copy, &.syn-showcase-visual { min-width: 0; overflow-wrap: anywhere; }
       &.syn-showcase-visual { padding: min(12px, var(--syn-space-2)); }
-      &.syn-command-row { flex-wrap: wrap; overflow-wrap: anywhere; }
-      &.syn-command-row > :first-child { flex: 1 1 100%; overflow-wrap: anywhere; }
-      &.syn-command-group-label { overflow-wrap: anywhere; }
       &.syn-command-panel .syn-input-group { flex-wrap: wrap; }
       &.syn-command-panel .syn-input-group > * { flex: 1 1 100%; min-width: 0; }
     }
@@ -652,6 +666,9 @@
       &.syn-app-nav { display: grid; }
     }
     @media (forced-colors: active) {
+      &.syn-app-nav a[aria-current="page"] { text-decoration: underline; }
+      &.syn-command-row:where([aria-current="true"], [aria-current="page"], [aria-selected="true"]) { border-color: Highlight; }
+      &.syn-command-row:focus-visible { outline-color: Highlight; }
       &.syn-app-card, &.syn-site-hero, &.syn-feature-card, &.syn-terminal, &.syn-frame--precision, &.syn-frame--industrial { border-color: CanvasText; }
       &.syn-frame--precision::before, &.syn-site-hero::before { display: none; }
       &.syn-surface--accent { box-shadow: none; border-block-start: 3px solid Highlight; background: Canvas; }

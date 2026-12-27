@@ -851,10 +851,13 @@
     &.syn-shell { width: min(100% - var(--syn-shell-inline-inset, calc(var(--syn-page-gutter) + var(--syn-page-gutter))), var(--syn-shell-max, var(--syn-content-max))); margin-inline: auto; }
     &.syn-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--syn-header-gap, var(--syn-spacing-16)); padding-block: var(--syn-header-padding-block, var(--syn-spacing-32)); }
     &.syn-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-nav-gap, var(--syn-spacing-16)); }
-    &.syn-nav a { display: inline-flex; align-items: center; min-block-size: var(--syn-control-height); color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm) var(--syn-font-ui); }
+    &.syn-nav a { min-inline-size: 0; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-block-size: var(--syn-control-height); color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm) var(--syn-font-ui); }
     /* aria-current="false" (and an empty value) explicitly means not current. */
     &.syn-nav a:hover,
     &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) { color: var(--syn-accent); }
+    &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) {
+      text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em;
+    }
     &.syn-stage {
       --syn-stage-pad: var(--syn-page-gutter);
       background: var(--syn-bg);
@@ -1441,12 +1444,21 @@
     }
     &.syn-dialog {
       margin: auto;
+      padding: var(--syn-page-gutter);
+      overflow-wrap: anywhere;
+      scroll-padding-block: var(--syn-spacing-12);
+      border-color: var(--syn-border-floating);
+      background: var(--syn-surface-floating);
+      box-shadow: var(--syn-shadow-overlay);
       max-block-size: calc(100vh - 2rem);
       max-block-size: calc(100dvh - 2rem);
       overflow-y: auto;
       overscroll-behavior: contain;
     }
-    &.syn-dialog::backdrop { background: rgb(0 0 0 / 70%); }
+    &.syn-dialog > :first-child { margin-block-start: 0; }
+    &.syn-dialog > :last-child { margin-block-end: 0; }
+    &.syn-dialog .syn-actions > * { min-inline-size: 0; }
+    &.syn-dialog::backdrop { background: rgb(0 0 0 / 55%); }
     &.syn-details { padding: 1rem 0; border-block-start: 1px solid var(--syn-frame); }
     &.syn-details summary {
       cursor: pointer;
@@ -1519,7 +1531,7 @@
     &.syn-meter::-webkit-progress-bar { background: var(--syn-bg); }
     &.syn-meter::-webkit-progress-value { background: var(--syn-accent); }
     &.syn-meter::-moz-progress-bar { background: var(--syn-accent); }
-    &.syn-table-wrap { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+    &.syn-table-wrap { min-inline-size: 0; max-inline-size: 100%; scroll-padding-inline: var(--syn-spacing-8); overflow-x: auto; overscroll-behavior-inline: contain; }
     /* Code samples with long unbreakable content scroll locally rather than
        forcing the entire document wider than a phone screen. */
     &.syn-code-scroll {
@@ -1532,8 +1544,11 @@
     }
     /* Bounded, keyboard-scrollable overflow for large native tables. */
     &.syn-table-wrap--scroll { max-block-size: var(--syn-table-scroll-height, 24rem); overflow: auto; }
-    &.syn-table { width: 100%; border-collapse: collapse; text-align: left; font: var(--syn-type-sm)/1.55 var(--syn-font-ui); }
-    &.syn-table th, &.syn-table td { padding: var(--syn-row-padding-block) .65rem; border-block-end: 1px solid var(--syn-border-subtle); overflow-wrap: anywhere; }
+    &.syn-table { width: 100%; border-collapse: collapse; text-align: start; font: var(--syn-type-sm)/1.55 var(--syn-font-ui); }
+    &.syn-table th, &.syn-table td { padding: var(--syn-row-padding-block) var(--syn-spacing-12); border-block-end: 1px solid var(--syn-border-subtle); overflow-wrap: anywhere; }
+    &.syn-table caption { text-align: start; padding-block-end: var(--syn-spacing-8); }
+    &.syn-table thead th { background: var(--syn-surface-recessed); }
+    &.syn-table thead th:is([aria-sort="ascending"], [aria-sort="descending"]) { color: var(--syn-text); }
     /* Keep identifiers and quantities on one line only when explicitly requested. */
     &.syn-table .syn-cell--nowrap { white-space: nowrap; }
     /* Allow descriptive cells to wrap without changing compact identifier/numeric cells. */
@@ -1552,7 +1567,7 @@
     }
     /* aria-sort belongs on th. These arrows only reflect the actual HTML state. */
     &.syn-table .syn-table-sort { display: inline-flex; align-items: center; gap: .5rem; color: inherit; font: inherit; }
-    &.syn-table :is(a, button).syn-table-sort { text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    &.syn-table :is(a, button).syn-table-sort { min-block-size: 2.75rem; min-inline-size: 2.75rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
     &.syn-table button.syn-table-sort { padding: 0; border: 0; background: transparent; }
     &.syn-table th[aria-sort="ascending"] .syn-table-sort::after,
     &.syn-table th[aria-sort="descending"] .syn-table-sort::after {
@@ -1566,10 +1581,11 @@
     &.syn-table:is([role="grid"], [role="treegrid"]) tr[aria-selected="true"] > :first-child,
     &.syn-table tr[data-syn-state="selected"] > :first-child { border-inline-start: 3px solid var(--syn-accent); }
     &.syn-table tr:focus-within { outline: 2px solid var(--syn-focus-ring); outline-offset: -2px; }
-    &.syn-table th { color: var(--syn-text-subtle); font-weight: 550; }
+    &.syn-table tbody th[scope="row"] { color: var(--syn-text); font-weight: 600; }
+    &.syn-table th { text-align: start; color: var(--syn-text-subtle); font-weight: 550; }
     /* No implicit last-column accent: table columns may contain any kind of data. */
     &.syn-table .syn-table-emphasis { color: var(--syn-accent); font-weight: 650; }
-    &.syn-table .syn-cell--numeric { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    &.syn-table .syn-cell--numeric { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
     &.syn-status { display: inline-flex; gap: .4em; align-items: center; color: var(--syn-text); font: 650 var(--syn-type-xs)/1.5 var(--syn-font-ui); }
     &.syn-status::before { content: ""; flex: none; width: .45em; height: .45em; border-radius: 50%; background: currentColor; }
     &.syn-status--success { color: var(--syn-success); }
@@ -2381,19 +2397,23 @@
       min-height: 100svh; min-width: 0;
     }
     &.syn-app-rail {
+      min-inline-size: 0; overflow-wrap: anywhere;
       display: flex; flex-direction: column; gap: var(--syn-space-2);
       padding: var(--syn-space-3); border-block-end: 1px solid var(--syn-border-subtle);
       background: var(--syn-surface-recessed); color: var(--syn-text);
     }
     &.syn-app-nav { display: flex; gap: var(--syn-spacing-4); flex-wrap: wrap; }
     &.syn-app-nav a {
-      display: block; padding: var(--syn-spacing-8) .75rem; border-radius: var(--syn-radius);
+      display: flex; align-items: center; min-block-size: 2.75rem;
+      min-inline-size: 0; overflow-wrap: anywhere;
+      padding: var(--syn-spacing-8) var(--syn-spacing-12); border-radius: var(--syn-radius);
       color: var(--syn-muted); text-decoration: none; font-size: .875rem; font-weight: 600;
     }
     &.syn-app-nav a:where(:hover, [aria-current="page"]) {
       color: var(--syn-accent); background: var(--syn-accent-soft);
     }
     &.syn-app-nav a[aria-current="page"] { box-shadow: inset 3px 0 var(--syn-accent); }
+    &.syn-app-nav a[aria-current="page"]:dir(rtl) { box-shadow: inset -3px 0 var(--syn-accent); }
     &.syn-workspace { width: 100%; min-width: 0; overflow-wrap: anywhere; padding: var(--syn-page-gutter); }
     /* Optional resizable split workspace. CSS owns only layout and state
        presentation; a copied application module owns input and ARIA values.
@@ -2467,6 +2487,10 @@
 
     &.syn-app-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: 1.5rem; }
     &.syn-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--syn-kpi-min, 13rem)), 1fr)); gap: var(--syn-kpi-gap, var(--syn-space-2)); }
+    &.syn-kpi-grid > *, &.syn-app-topbar > *, &.syn-app-card-header > * {
+      min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere;
+    }
+    &.syn-kpi-grid .syn-stat-value { font-variant-numeric: tabular-nums; }
     &.syn-app-card {
       min-width: 0; overflow-wrap: anywhere; padding: var(--syn-card-padding);
       border: 1px solid var(--syn-border-subtle); border-radius: var(--syn-radius);
@@ -2854,6 +2878,7 @@
     /* Search/command presentation only: the application owns actual commands. */
     &.syn-command-panel {
       width: min(100%, var(--syn-command-width, 36rem));
+      min-inline-size: 0; overflow-wrap: anywhere;
       overflow: hidden; border: 1px solid var(--syn-border-floating);
       border-radius: var(--syn-radius); background: var(--syn-surface-floating);
       color: var(--syn-text); box-shadow: var(--syn-shadow-overlay);
@@ -2861,6 +2886,7 @@
     /* Reuse visual command styles in an opt-in native dialog. No default JS. */
     &.syn-command-panel:where(dialog) {
       box-sizing: border-box; max-inline-size: calc(100% - 2rem);
+      margin: auto; padding: 0; scroll-padding-block: var(--syn-spacing-8);
       max-block-size: min(80dvh, 44rem); overflow-y: auto;
       overscroll-behavior: contain;
     }
@@ -2868,24 +2894,31 @@
     &.syn-command-panel .syn-command-search {
       padding: var(--syn-space-2); border-block-end: 1px solid var(--syn-border-subtle);
     }
+    &.syn-command-search .syn-label + .syn-input { margin-block-start: var(--syn-spacing-8); }
+    &.syn-command-panel .syn-command-search:last-child {
+      border-block-start: 1px solid var(--syn-border-subtle); border-block-end: 0;
+    }
     &.syn-command-group { margin: 0; padding: var(--syn-spacing-8); list-style: none; }
     &.syn-command-group-label {
       margin: 0; padding: var(--syn-spacing-8) var(--syn-spacing-12); color: var(--syn-muted);
       font-size: var(--syn-type-xs); font-weight: 650; letter-spacing: .035em;
     }
     &.syn-command-row {
-      display: flex; align-items: center; gap: var(--syn-space-2);
+      display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-spacing-8);
+      min-block-size: 2.75rem; overflow-wrap: anywhere;
       min-width: 0; padding: var(--syn-spacing-12) var(--syn-spacing-12); border: 1px solid transparent;
       border-radius: var(--syn-radius); text-decoration: none;
       background: transparent; color: var(--syn-text);
       transition: background-color var(--syn-duration-fast) var(--syn-ease),
                   border-color var(--syn-duration-fast) var(--syn-ease);
     }
-    &.syn-command-row > :first-child { min-width: 0; flex: 1; }
-    &.syn-command-row:where([aria-current="true"], [aria-selected="true"]) {
+    &.syn-command-row > :first-child { min-width: 0; flex: 1 1 12rem; }
+    &.syn-command-row:where([aria-current="true"], [aria-current="page"], [aria-selected="true"]) {
       background: var(--syn-surface-pressed); border-color: var(--syn-border-hover);
+      border-inline-start: 3px solid var(--syn-accent);
     }
     &.syn-command-row:focus-visible {
+      background: var(--syn-surface-raised);
       outline: 2px solid var(--syn-focus-ring); outline-offset: -2px;
     }
     &.syn-command-row .syn-command-description {
@@ -2895,7 +2928,7 @@
       display: inline-block; font: 500 var(--syn-type-xs)/1.3 var(--syn-mono);
       color: var(--syn-muted); padding: .25rem var(--syn-spacing-8);
       border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius);
-      background: var(--syn-surface-recessed); white-space: nowrap;
+      background: var(--syn-surface-recessed); max-inline-size: 100%; overflow-wrap: anywhere;
     }
     @media (hover: hover) and (pointer: fine) {
       &.syn-command-row:hover { background: var(--syn-surface-hover); }
@@ -2977,9 +3010,6 @@
       &.syn-showcase { padding: min(12px, var(--syn-space-2)); overflow-wrap: anywhere; }
       &.syn-showcase-copy, &.syn-showcase-visual { min-width: 0; overflow-wrap: anywhere; }
       &.syn-showcase-visual { padding: min(12px, var(--syn-space-2)); }
-      &.syn-command-row { flex-wrap: wrap; overflow-wrap: anywhere; }
-      &.syn-command-row > :first-child { flex: 1 1 100%; overflow-wrap: anywhere; }
-      &.syn-command-group-label { overflow-wrap: anywhere; }
       &.syn-command-panel .syn-input-group { flex-wrap: wrap; }
       &.syn-command-panel .syn-input-group > * { flex: 1 1 100%; min-width: 0; }
     }
@@ -3004,6 +3034,9 @@
       &.syn-app-nav { display: grid; }
     }
     @media (forced-colors: active) {
+      &.syn-app-nav a[aria-current="page"] { text-decoration: underline; }
+      &.syn-command-row:where([aria-current="true"], [aria-current="page"], [aria-selected="true"]) { border-color: Highlight; }
+      &.syn-command-row:focus-visible { outline-color: Highlight; }
       &.syn-app-card, &.syn-site-hero, &.syn-feature-card, &.syn-terminal, &.syn-frame--precision, &.syn-frame--industrial { border-color: CanvasText; }
       &.syn-frame--precision::before, &.syn-site-hero::before { display: none; }
       &.syn-surface--accent { box-shadow: none; border-block-start: 3px solid Highlight; background: Canvas; }

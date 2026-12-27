@@ -120,12 +120,21 @@
     }
     &.syn-dialog {
       margin: auto;
+      padding: var(--syn-page-gutter);
+      overflow-wrap: anywhere;
+      scroll-padding-block: var(--syn-spacing-12);
+      border-color: var(--syn-border-floating);
+      background: var(--syn-surface-floating);
+      box-shadow: var(--syn-shadow-overlay);
       max-block-size: calc(100vh - 2rem);
       max-block-size: calc(100dvh - 2rem);
       overflow-y: auto;
       overscroll-behavior: contain;
     }
-    &.syn-dialog::backdrop { background: rgb(0 0 0 / 70%); }
+    &.syn-dialog > :first-child { margin-block-start: 0; }
+    &.syn-dialog > :last-child { margin-block-end: 0; }
+    &.syn-dialog .syn-actions > * { min-inline-size: 0; }
+    &.syn-dialog::backdrop { background: rgb(0 0 0 / 55%); }
     &.syn-details { padding: 1rem 0; border-block-start: 1px solid var(--syn-frame); }
     &.syn-details summary {
       cursor: pointer;
