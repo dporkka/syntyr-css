@@ -55,7 +55,7 @@ class PaletteFrameContrast(unittest.TestCase):
             for ground in ("surface", "bg"):
                 with self.subTest(palette=name, ground=ground):
                     ratio = contrast(colors["frame"], colors[ground])
-                    self.assertGreaterEqual(round(ratio, 2), 3.0,
+                    self.assertGreaterEqual(ratio, 3.0,
                                             f"{name} frame {colors['frame']} on {ground} is {ratio:.2f}:1")
 
 
