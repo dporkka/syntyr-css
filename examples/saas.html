@@ -10,6 +10,10 @@
   <style>
     .skip-link { position:absolute; top:-10rem; left:1rem; z-index:10; } .skip-link:focus { top:1rem; }
     .demo-section { margin-block:1.5rem; } .demo-section > h2 { margin-block:0 var(--syn-spacing-12, .75rem); }
+    .syn-kpi-grid > article { container-type: inline-size; }
+    @container (max-width: 9rem) {
+      .syn-stat-value { font-size: clamp(1.25rem, 21cqi, 1.7rem); overflow-wrap: anywhere; }
+    }
     #projects, #activity { --syn-dashboard-span-medium: 24; }
     #projects { --syn-dashboard-span-expanded: 15; }
     #activity { --syn-dashboard-span-expanded: 9; }
