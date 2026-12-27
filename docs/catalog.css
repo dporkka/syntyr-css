@@ -54,7 +54,7 @@
     flex: 1 1 9rem; inline-size: auto; max-inline-size: 100%; min-inline-size: 0;
     min-block-size: 2.75rem; font-weight: 400;
   }
-  .catalog-preview { min-width: 0; padding: 1rem; border: 1px solid var(--syn-border-subtle, var(--syn-frame)); background: var(--syn-surface-recessed, var(--syn-bg)); overflow: auto; }
+  .catalog-preview { min-width: 0; color: var(--syn-text); padding: 1rem; border: 1px solid var(--syn-border-subtle, var(--syn-frame)); background: var(--syn-surface-recessed, var(--syn-bg)); overflow: auto; }
   .catalog-grid[data-catalog-preview="compact"] .catalog-preview { inline-size: min(100%, 23rem); box-sizing: border-box; justify-self: start; }
   .catalog-preview :where(.syn-panel, .syn-price-card, .syn-stat) { margin: 0; }
   .catalog-preview .syn-pricing { max-width: 100%; }

@@ -51,6 +51,8 @@
       &.syn-button { border-color: ButtonText; }
       /* Forced colors suppress shadows. Keep the outside focus ring independent. */
       &.syn-button:where([aria-pressed="true"], [data-syn-state="active"]) {
+        /* A patterned edge also marks SVG-only toggles without resizing them. */
+        border-style: dashed;
         text-decoration: underline double;
         text-underline-offset: .15em;
       }

@@ -1095,6 +1095,8 @@
       &.syn-button { border-color: ButtonText; }
       /* Forced colors suppress shadows. Keep the outside focus ring independent. */
       &.syn-button:where([aria-pressed="true"], [data-syn-state="active"]) {
+        /* A patterned edge also marks SVG-only toggles without resizing them. */
+        border-style: dashed;
         text-decoration: underline double;
         text-underline-offset: .15em;
       }
@@ -1530,7 +1532,7 @@
     &.syn-table th, &.syn-table td { padding: var(--syn-row-padding-block) var(--syn-spacing-12); border-block-end: 1px solid var(--syn-border-subtle); overflow-wrap: anywhere; }
     &.syn-table caption { text-align: start; padding-block-end: var(--syn-spacing-8); }
     &.syn-table thead th { background: var(--syn-surface-recessed); }
-    &.syn-table thead th:is([aria-sort="ascending"], [aria-sort="descending"]) { color: var(--syn-text); }
+    &.syn-table thead th:where([aria-sort="ascending"], [aria-sort="descending"]) { color: var(--syn-text); }
     /* Keep identifiers and quantities on one line only when explicitly requested. */
     &.syn-table .syn-cell--nowrap { white-space: nowrap; }
     /* Allow descriptive cells to wrap without changing compact identifier/numeric cells. */
@@ -1563,7 +1565,7 @@
     &.syn-table:is([role="grid"], [role="treegrid"]) tr[aria-selected="true"] > :first-child,
     &.syn-table tr[data-syn-state="selected"] > :first-child { border-inline-start: 3px solid var(--syn-accent); }
     &.syn-table tr:focus-within { outline: 2px solid var(--syn-focus-ring); outline-offset: -2px; }
-    &.syn-table tbody th[scope="row"] { color: var(--syn-text); font-weight: 600; }
+    &.syn-table tbody th:where([scope="row"]) { color: var(--syn-text); font-weight: 600; }
     &.syn-table th { text-align: start; color: var(--syn-text-subtle); font-weight: 550; }
     /* No implicit last-column accent: table columns may contain any kind of data. */
     &.syn-table .syn-table-emphasis { color: var(--syn-accent); font-weight: 650; }

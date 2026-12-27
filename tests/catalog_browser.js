@@ -30,6 +30,19 @@ const engines = {chromium, firefox, webkit};
         assert.equal(await page.locator('.catalog-card:not([hidden])').count(), await page.locator('.catalog-card[data-catalog-alpha4="true"]').count());
         assert.equal(await page.locator('.catalog-card[aria-labelledby="catalog-viz-bars-title"]:not([hidden])').count(), 0);
         assert.ok((await page.locator('#catalog-framework-stylesheet').getAttribute('href')).includes('site-releases/0.3.0-alpha.4/'));
+        const definition = page.locator('.catalog-card[aria-labelledby="catalog-definition-list-title"]');
+        const localTheme = definition.locator('.catalog-sample-theme select');
+        await localTheme.selectOption('noir');
+        const previewText = await definition.locator('.catalog-preview').evaluate(el => {
+          const ref = document.createElement('span');
+          ref.style.color = 'var(--syn-text)';
+          el.append(ref);
+          const expected = getComputedStyle(ref).color;
+          ref.remove();
+          return [getComputedStyle(el).color, expected];
+        });
+        assert.equal(previewText[0], previewText[1]);
+        await localTheme.selectOption('');
         const minimalist = {paper: '#3d3932', graphite: '#c7d0db', sage: '#315e46'};
         for (const theme of Object.keys(minimalist)) {
           assert.equal(await page.locator(`#catalog-theme option[value="${theme}"]`).isDisabled(), true);

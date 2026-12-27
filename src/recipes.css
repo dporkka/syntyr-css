@@ -538,7 +538,8 @@
     &.syn-command-row {
       display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-spacing-8);
       min-block-size: 2.75rem; overflow-wrap: anywhere;
-      min-width: 0; padding: var(--syn-spacing-12) var(--syn-spacing-12); border: 1px solid transparent;
+      min-width: 0; padding: var(--syn-spacing-12); border: 1px solid transparent;
+      border-inline-start-width: 3px;
       border-radius: var(--syn-radius); text-decoration: none;
       background: transparent; color: var(--syn-text);
       transition: background-color var(--syn-duration-fast) var(--syn-ease),
@@ -547,7 +548,7 @@
     &.syn-command-row > :first-child { min-width: 0; flex: 1 1 12rem; }
     &.syn-command-row:where([aria-current="true"], [aria-current="page"], [aria-selected="true"]) {
       background: var(--syn-surface-pressed); border-color: var(--syn-border-hover);
-      border-inline-start: 3px solid var(--syn-accent);
+      border-inline-start-color: var(--syn-accent);
     }
     &.syn-command-row:focus-visible {
       background: var(--syn-surface-raised);

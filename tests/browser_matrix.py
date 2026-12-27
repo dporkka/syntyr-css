@@ -431,7 +431,7 @@ def assert_page(browser, name: str, viewport: int) -> None:
         assert page.locator(".syn-terminal-error").count() == 1
         assert page.locator(".syn-terminal-warning").count() == 1
         numeric = page.locator(".syn-cell--numeric").first
-        assert numeric.evaluate("e => getComputedStyle(e).textAlign") == "right"
+        assert numeric.evaluate("e => getComputedStyle(e).textAlign") == "end"
         if viewport == 1280:
             panel_group = page.locator("#geometry .syn-grid")
             panel_group.evaluate("e => e.style.setProperty('--syn-frame-fill', '#225533')")
