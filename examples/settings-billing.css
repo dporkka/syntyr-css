@@ -162,3 +162,52 @@
   .settings-cycle label:has(:checked), .settings-local-nav a[aria-current="location"],
   .settings-showcase .syn-app-nav a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
+
+/* Usage reference: native disclosure, no truncation or new public API. */
+.settings-usage-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .6rem;
+  margin-block: 1rem;
+}
+.settings-usage-metrics > div {
+  min-inline-size: 0;
+  padding: .65rem;
+  border: 1px solid var(--settings-line);
+  border-radius: .65rem;
+  overflow-wrap: anywhere;
+}
+.settings-usage-metrics dt { color: var(--syn-muted); }
+.settings-usage-metrics dd { margin-inline-start: 0; font-variant-numeric: tabular-nums; }
+.settings-usage-metrics dd:first-of-type { font-weight: 650; font-size: 1.25rem; }
+.settings-usage-resources { display: grid; gap: .45rem; min-inline-size: 0; }
+.settings-usage-resources details {
+  min-inline-size: 0; border: 1px solid var(--settings-line);
+  border-radius: .65rem; padding: .65rem; overflow-wrap: anywhere;
+}
+.settings-usage-resources summary { cursor: pointer; min-inline-size: 0; }
+.settings-usage-resources summary strong { margin-inline-start: .5rem; font-variant-numeric: tabular-nums; }
+.settings-usage-resources summary:focus-visible { outline: 2px solid var(--syn-focus-ring); outline-offset: 3px; }
+@media (forced-colors: active) {
+  .settings-usage-metrics > div, .settings-usage-resources details { border-color: CanvasText; }
+}
+
+/* Native date-window selection; both labelled datasets remain visible without :has. */
+.settings-daily { min-inline-size: 0; margin-block: 1rem; }
+.settings-chart-list { display: grid; gap: .3rem; padding: 0; list-style: none; }
+.settings-chart-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center; gap: .4rem; overflow-wrap: anywhere;
+}
+.settings-chart-list strong { text-align: end; font-variant-numeric: tabular-nums; }
+.settings-chart-track { block-size: .65rem; background: var(--syn-surface-recessed); border: 1px solid var(--settings-line); }
+.settings-chart-track > span { display: block; block-size: 100%; inline-size: var(--sample-share); background: var(--syn-accent); }
+@supports selector(:has(*)) {
+  .settings-daily:has(input[value="period"]:checked) [data-usage-window="recent"],
+  .settings-daily:has(input[value="recent"]:checked) [data-usage-window="period"] { display: none; }
+}
+@supports not selector(:has(*)) { .settings-usage-filter { display: none; } }
+@media (forced-colors: active) {
+  .settings-chart-track { border-color: CanvasText; }
+  .settings-chart-track > span { background: Highlight; forced-color-adjust: none; }
+}

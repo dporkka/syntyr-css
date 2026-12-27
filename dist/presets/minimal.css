@@ -808,7 +808,9 @@
     &.syn-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--syn-header-gap, 1rem); padding-block: var(--syn-header-padding-block, 2rem); }
     &.syn-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-nav-gap, 1rem); }
     &.syn-nav a { color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm) var(--syn-font-ui); }
-    &.syn-nav a:hover, &.syn-nav a[aria-current] { color: var(--syn-accent); }
+    /* aria-current="false" (and an empty value) explicitly means not current. */
+    &.syn-nav a:hover,
+    &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) { color: var(--syn-accent); }
     &.syn-stage {
       --syn-stage-pad: clamp(1.25rem, 4vw, 3rem);
       background: var(--syn-bg);
@@ -1575,6 +1577,9 @@
       display: grid; gap: var(--syn-feature-list-gap, .6rem);
       padding-inline-start: 1.5rem; margin: 0 0 var(--syn-space-3);
       color: var(--syn-text); line-height: var(--syn-leading-body);
+      /* Long unbreakable words must not expand the grid track past a narrow
+         viewport when text is enlarged; wrap instead of forcing page scroll. */
+      overflow-wrap: anywhere;
     }
     &.syn-feature-list li::marker { color: var(--syn-accent); }
       &.syn-breadcrumbs ol { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
