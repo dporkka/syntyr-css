@@ -17,12 +17,12 @@ class Links(HTMLParser):
 
 
 class CommercialFunnelTests(unittest.TestCase):
-    def test_homepage_exposes_console_kit_in_nav_hero_and_product_preview(self):
+    def test_homepage_exposes_console_kit_in_nav_and_product_preview(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         header = home.split("<header", 1)[1].split("</header>", 1)[0]
-        hero = home.split('<section class="site-hero"', 1)[1].split("</section>", 1)[0]
         self.assertGreaterEqual(header.count('href="docs/console-kit.html"'), 2)
-        self.assertIn('href="docs/console-kit.html"', hero)
+        preview = home.split('id="console-kit"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('href="docs/console-kit.html"', preview)
         self.assertIn('id="console-kit"', home)
         self.assertIn('src="docs/previews/studio-overview.webp"', home)
         self.assertIn("PRIVATE PROTOTYPE", home)

@@ -101,6 +101,7 @@ assert.equal(createHash("sha256").update(bundle).digest("hex"),
     await page.goto(pathToFileURL(path.join(root, "docs/catalog.html")).href);
     const catalogFormat = page.locator("#catalog-export-format");
     assert.equal(await catalogFormat.inputValue({timeout:5000}), "html");
+    await page.locator("#catalog-advanced summary").click();
     await catalogFormat.selectOption("datastar");
     // Force the documented manual-copy fallback, independent of clipboard permissions.
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {configurable:true,value:undefined}));

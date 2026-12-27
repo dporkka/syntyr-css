@@ -44,7 +44,7 @@ class BrandCohesionContract(unittest.TestCase):
         self.assertIn('class="syn-app-card site-mini-metric"', home)
         self.assertIn('aria-label="Illustrative', home)
         hero = home.split('<section class="site-hero"', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(hero.count('href="docs/#install"'), 1)
+        self.assertEqual(hero.count('href="#quickstart"'), 1)
         self.assertEqual(hero.count('href="docs/catalog.html"'), 1)
 
     def test_flagship_pages_have_real_markup_and_accessible_navigation(self):

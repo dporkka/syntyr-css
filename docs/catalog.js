@@ -20,6 +20,8 @@
   const results = document.getElementById('catalog-results');
   const feedback = document.getElementById("catalog-feedback");
   const empty = document.getElementById('catalog-empty');
+  const emptyMessage = document.getElementById('catalog-empty-message');
+  const previewMatchesButton = document.getElementById('catalog-preview-matches');
   const cards = [...document.querySelectorAll('.catalog-card')];
   if (!search || !category || !controls || !results || !feedback || !empty || !cards.length) return;
 
@@ -138,6 +140,7 @@
   function updateResults() {
     const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     let count = 0;
+    let previewMatches = 0;
     const feature = browserFilter?.value || 'all';
     const module = moduleFilter?.value || 'all';
     const useCase = useCaseFilter?.value || 'all';
@@ -147,16 +150,28 @@
         || (module === 'core-only'
           ? requiredModules.size === 1 && requiredModules.has('syntyr.core.css')
           : requiredModules.has(module));
-      const match = (!publishedOnly || publishedCssCovered)
-        && (category.value === 'all' || card.dataset.catalogCategory === category.value)
+      const matchesFilters = (category.value === 'all' || card.dataset.catalogCategory === category.value)
         && matchesModule
         && (useCase === 'all' || useCases.has(useCase))
         && (feature === 'all' || (feature === 'native-advanced' ? hasAdditionalNativeApi : !hasAdditionalNativeApi))
         && terms.every((term) => text.includes(term));
+      const match = matchesFilters && (!publishedOnly || publishedCssCovered);
+      if (publishedOnly && matchesFilters && !publishedCssCovered) previewMatches += 1;
       card.hidden = !match;
       if (match) count += 1;
     }
     empty.hidden = count !== 0;
+    if (emptyMessage && previewMatchesButton) {
+      emptyMessage.textContent = previewMatches
+        ? 'No matches in published alpha.4.'
+        : 'No components match the current search and filters.';
+      previewMatchesButton.hidden = count !== 0 || previewMatches === 0;
+      if (previewMatches) {
+        const label = previewMatches === 1 ? 'match' : 'matches';
+        previewMatchesButton.textContent = `View ${previewMatches} ${label} in the alpha.5 preview`;
+        if (count === 0) emptyMessage.textContent += ` ${previewMatches} ${label} in the alpha.5 preview.`;
+      }
+    }
     results.textContent = `Showing ${count} of ${cards.length} examples.`;
     scheduleIndexUpdate();
   }
@@ -200,7 +215,7 @@
         root.dataset.synTheme = theme.value;
       }
     }
-    for (const {card, publishedCssCovered} of searchable) {
+    for (const {card, publishedCssCovered, requiredModules} of searchable) {
       const label = card.querySelector('.catalog-release-label');
       if (!label) continue;
       const eligible = published && publishedCssCovered;
@@ -208,6 +223,11 @@
       label.title = eligible
         ? 'CSS modules and selectors are present in the immutable alpha.4 release; visual and browser behavior must still be verified.'
         : 'Preview from the unreleased alpha.5 source candidate';
+      const copyContext = card.querySelector('[data-catalog-copy-context]');
+      if (copyContext) {
+        const css = [...new Set(['syntyr.core.css', ...requiredModules])].join(', ');
+        copyContext.textContent = `${eligible ? 'Published alpha.4' : 'Unreleased alpha.5'} CSS: ${css}`;
+      }
     }
     if (releaseNote) {
       releaseNote.textContent = published
@@ -235,8 +255,12 @@
   moduleFilter?.addEventListener("change", updateResults);
   useCaseFilter?.addEventListener("change", updateResults);
   releaseFilter?.addEventListener('change', applyRelease);
-  applyRelease();
-  revealHashTarget();
+  if (previewMatchesButton) results.tabIndex = -1;
+  previewMatchesButton?.addEventListener('click', () => {
+    releaseFilter.value = 'source-alpha5';
+    applyRelease();
+    results.focus();
+  });
 
   // The native recipe selector links to an explicit source recipe, not a
   // purported conversion of the arbitrary HTML in each catalog card.
@@ -292,6 +316,12 @@
     if (!button || !pageButton || !code) continue;
     button.hidden = false;
     pageButton.hidden = false;
+    const copyContext = document.createElement('p');
+    copyContext.className = 'syn-caption';
+    copyContext.id = `${card.getAttribute('aria-labelledby')}-copy-context`;
+    copyContext.setAttribute('data-catalog-copy-context', '');
+    pageButton.before(copyContext);
+    pageButton.setAttribute('aria-describedby', copyContext.id);
     button.addEventListener('click', async () => {
       const value = code.textContent.trim();
       try {
@@ -343,4 +373,6 @@
       }
     });
   }
+  applyRelease();
+  revealHashTarget();
 })();

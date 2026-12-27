@@ -28,7 +28,7 @@ class SiteOnboardingTests(unittest.TestCase):
     def test_home_has_direct_first_screen_installation_and_catalog_paths(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         hero = home.split('<section class="site-hero"', 1)[1].split("</section>", 1)[0]
-        self.assertIn('href="docs/#install"', hero)
+        self.assertIn('href="#quickstart">Start with published CSS', hero)
         self.assertIn('href="docs/catalog.html"', hero)
         self.assertIn('href="#theme-comparison"', home)
         self.assertIn('class="site-theme-comparison"', home)

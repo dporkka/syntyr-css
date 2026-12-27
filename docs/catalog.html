@@ -195,12 +195,6 @@
           <option value="published-alpha4" selected>Published alpha.4 · CSS-checked examples</option>
           <option value="source-alpha5">Unreleased alpha.5 · all source examples</option>
         </select>
-        <label class="syn-label" for="catalog-export-format">Full-page export format</label>
-        <select id="catalog-export-format" class="syn-input" aria-describedby="catalog-export-note">
-          <option value="html" selected>HTML</option>
-          <option value="datastar">Datastar Core v1.0.5</option>
-        </select>
-        <p id="catalog-export-note" class="syn-caption">Datastar adds a self-hosted script reference to full-page exports only. It does not convert component behavior automatically.</p>
         <p id="catalog-release-note" class="syn-caption" role="status" aria-live="polite">Published alpha.4 selection checks CSS module and class coverage, not full visual or browser compatibility. For production, self-host the pinned CSS.</p>
         </div>
         <div class="syn-actions">
@@ -208,79 +202,6 @@
           <a class="syn-button syn-button--outline" href="distribution.html">Read release compatibility guidance</a>
         </div>
       </aside>
-      <section class="syn-panel" aria-labelledby="catalog-ssr-title">
-        <h2 class="syn-heading" id="catalog-ssr-title">Native SSR source recipes</h2>
-        <p class="syn-caption" id="catalog-ssr-note">MIT, unreleased alpha.5 source candidate only. These are native copy-owned starter recipes, not automatic translations of every catalog component. Install and validate in your own framework.</p>
-        <div id="catalog-ssr-selector" hidden>
-          <label class="syn-label" for="catalog-ssr-recipe">Framework and source recipe</label>
-          <select class="syn-input" id="catalog-ssr-recipe" aria-describedby="catalog-ssr-note">
-            <option value="livewire-form">Laravel Livewire / Blade form</option>
-            <option value="liveview-form">Phoenix LiveView / HEEx form</option>
-            <option value="laravel-blade-search">Laravel Blade project search</option>
-            <option value="rails-hotwire-search">Rails ERB / Hotwire search</option>
-            <option value="go-templ-search">Go templ search</option>
-            <option value="go-html-template-components">Go html/template components</option>
-            <option value="django-search">Django project search</option>
-          </select>
-          <a class="syn-button" id="catalog-ssr-source" href="../registry/r/livewire-form.json">Open selected source recipe JSON</a>
-        </div>
-        <p><a href="../registry/registry.json">Browse public registry</a> · <a href="framework-integrations.html">Host setup and qualification limits</a></p>
-      </section>
-      <p class="syn-caption">Load <code>syntyr.core.css</code> and place components within a <code>syn-root</code> scope. The examples below use the existing component API—no hydration or framework wrappers. Optional recipe, geometry and visualization examples require the named CSS module after core, or the all-in-one stylesheet.</p>
-      <p class="syn-caption">For larger tables and enterprise-style interfaces, compare the <a href="../examples/data-grid.html">read-only data grid example</a>, <a href="../examples/data-tables.html">accessible data tables</a> and <a href="data-grid.html">data grid integration guidance</a>. These examples do not implement application sorting, virtualization or persistence.</p>
-      <p class="syn-caption">For responsive layout patterns, see the <a href="composition-adoption.html">intrinsic layout cookbook</a>: fluid spacing, stacks, wrapping clusters, sidecars and grids, all with copyable HTML.</p>
-      <p class="syn-caption">For additional native patterns see <a href="../examples/native-elements.html">all HTML controls</a>, <a href="../examples/semantic-compositions.html">semantic compositions</a>, and <a href="../examples/native-apis.html">browser-native overlays</a>. Advanced page compositions are <a href="premium-compositions.html">documented separately</a>.</p>
-      <section id="catalog-browser-support" class="catalog-adoption syn-panel" aria-labelledby="catalog-browser-heading">
-        <p class="syn-eyebrow">USE IT IN YOUR APP / COMPATIBILITY</p>
-        <h2 class="syn-heading" id="catalog-browser-heading">Copy a working starting page, then adapt it.</h2>
-        <p>Each component offers its original HTML and an enhanced <strong>Copy full page</strong> action that includes the actual required stylesheets and a scoped <code>syn-root</code> body. Published alpha.4 copies use the version-pinned CSS URL for a quick trial (self-host it in production). Alpha.5 source copies require matching unreleased stylesheets under <code>/dist/</code> or adjusted paths. Replace demonstration destinations, field IDs and server handlers for production. Without JavaScript on this documentation page, every component's source remains readable and selectable.</p>
-        <p><strong>Browse complete copyable layouts:</strong> <a href="blocks.html#hero-product">Product hero</a> · <a href="blocks.html#pricing-trio">Pricing plans</a> · <a href="blocks.html#layout-dashboard">Dashboard shell</a> · <a href="framework-integrations.html">React, Vue, HTMX and server-rendered HTML guides</a>.</p>
-        <details class="catalog-browser-details">
-          <summary>Browser support and accessible fallbacks</summary>
-          <p>Support depends on the browser feature, not the Syntyr theme. These are implementation notes, not a compatibility certification or promise of identical behavior in every engine.</p>
-          <div class="syn-table-wrap" tabindex="0" role="region" aria-label="Browser compatibility table">
-          <table class="syn-table"><caption>Browser-dependent native interactions</caption>
-            <thead><tr><th scope="col">Feature</th><th scope="col">Older browsers and fallbacks</th><th scope="col">Reference</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">HTML Popover API</th><td>If an invoker cannot open the popover, critical content needs an ordinary link or a disclosure alternative.</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API">MDN Popover API</a></td></tr>
-              <tr><th scope="row">Invoker Commands</th><td><code>commandfor</code>/<code>show-modal</code> may not open a dialog; provide an accessible review page or host-owned fallback.</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API">MDN Invoker Commands</a></td></tr>
-              <tr><th scope="row"><code>details</code> name grouping</th><td>Individual disclosures still work where exclusive grouping is unsupported; several may remain open.</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details">MDN details</a></td></tr>
-              <tr><th scope="row">Responsive CSS</th><td>Intrinsic grid/flex wrapping remains usable; newer layout features should have conservative fallback styles.</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_size_and_style_queries">MDN container queries</a></td></tr>
-            </tbody>
-          </table>
-          </div>
-          <p>Check feature-specific compatibility and your own target-browser matrix before deploying. See <a href="native-browser-apis.html">Syntyr's browser-native API guide</a>.</p>
-        </details>
-      </section>
-      <section class="catalog-pathways" aria-labelledby="catalog-pathways-heading">
-        <p class="syn-eyebrow">DISCOVER / BUILD COMPLETE PAGES</p>
-        <h2 class="syn-heading" id="catalog-pathways-heading">From small components to full layouts</h2>
-        <p class="syn-muted">Free examples are MIT-licensed. Commercial kits are concepts and not available for purchase.</p>
-        <div class="syn-grid">
-          <article class="syn-panel">
-            <p class="syn-eyebrow">FREE / MIT</p>
-            <h3 class="syn-heading"><a href="blocks.html">Free sections &amp; layouts</a></h3>
-            <p>Copy complete hero, support, feature, account, and documentation sections.</p>
-          </article>
-          <article class="syn-panel">
-            <p class="syn-eyebrow">FREE / MIT</p>
-            <h3 class="syn-heading"><a href="premium-compositions.html">Premium-inspired compositions</a></h3>
-            <p>Polished page anatomy and storytelling recipes, still part of the free CSS library.</p>
-            <p><a href="../examples/premium-compositions.html">Open the working HTML demo</a></p>
-          </article>
-          <article class="syn-panel">
-            <p class="syn-eyebrow">PRIVATE PREVIEW / NOT FOR SALE</p>
-            <h3 class="syn-heading"><a href="console-kit.html">Console Kit layout previews</a></h3>
-            <p>Static screenshots of application layouts. The private kit is not available for purchase.</p>
-          </article>
-          <article class="syn-panel">
-            <p class="syn-eyebrow">PRODUCT RESEARCH</p>
-            <h3 class="syn-heading"><a href="products.html">Products and future Premium layouts</a></h3>
-            <p><a href="pro.html">Explore Pro application templates</a> · <a href="studio.html">Explore Studio website templates</a> (research only).</p>
-            <p>See proposed paid section and application packs. No Premium products are available for purchase.</p>
-          </article>
-        </div>
-      </section>
       <div id="catalog-controls" class="catalog-controls" hidden>
         <label class="syn-label" for="catalog-search">Find a component</label>
         <input id="catalog-search" class="syn-input" type="search" autocomplete="off" placeholder="Search buttons, tables, alerts…" aria-controls="catalog-items">
@@ -296,46 +217,48 @@
           <option value="interactive">Interactive</option>
           <option value="marketing">Marketing</option>
         </select>
-        <div class="catalog-discovery-controls">
-          <div>
-            <label class="syn-label" for="catalog-module-filter">CSS required</label>
-            <select id="catalog-module-filter" class="syn-input" aria-controls="catalog-items">
-              <option value="all">Any CSS module</option>
-              <option value="core-only">Core CSS only</option>
-              <option value="syntyr.recipes.css">Requires Recipes CSS</option>
-              <option value="syntyr.semantic.css">Requires Semantic CSS</option>
-              <option value="syntyr.geometry.css">Requires Geometry CSS</option>
-              <option value="syntyr.viz.css">Requires Visualization CSS</option>
-              <option value="syntyr.motion.css">Requires Motion CSS</option>
-              <option value="syntyr.native-recipes.css">Requires Native Recipes CSS</option>
-            </select>
+        <details id="catalog-advanced">
+          <summary>Additional filters and preview settings</summary>
+          <div class="catalog-discovery-controls">
+            <div>
+              <label class="syn-label" for="catalog-module-filter">CSS required</label>
+              <select id="catalog-module-filter" class="syn-input" aria-controls="catalog-items">
+                <option value="all">Any CSS module</option>
+                <option value="core-only">Core CSS only</option>
+                <option value="syntyr.recipes.css">Requires Recipes CSS</option>
+                <option value="syntyr.semantic.css">Requires Semantic CSS</option>
+                <option value="syntyr.geometry.css">Requires Geometry CSS</option>
+                <option value="syntyr.viz.css">Requires Visualization CSS</option>
+                <option value="syntyr.motion.css">Requires Motion CSS</option>
+                <option value="syntyr.native-recipes.css">Requires Native Recipes CSS</option>
+              </select>
+            </div>
+            <div>
+              <label class="syn-label" for="catalog-use-case-filter">Build a</label>
+              <select id="catalog-use-case-filter" class="syn-input" aria-controls="catalog-items">
+                <option value="all">Any use case</option>
+                <option value="marketing-site">Marketing website</option>
+                <option value="saas-dashboard">SaaS dashboard</option>
+                <option value="forms-workflow">Form or onboarding workflow</option>
+                <option value="content-docs">Documentation or content site</option>
+                <option value="navigation">Navigation experience</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label class="syn-label" for="catalog-use-case-filter">Build a</label>
-            <select id="catalog-use-case-filter" class="syn-input" aria-controls="catalog-items">
-              <option value="all">Any use case</option>
-              <option value="marketing-site">Marketing website</option>
-              <option value="saas-dashboard">SaaS dashboard</option>
-              <option value="forms-workflow">Form or onboarding workflow</option>
-              <option value="content-docs">Documentation or content site</option>
-              <option value="navigation">Navigation experience</option>
+          <p class="syn-caption">Use-case tags are curated suggestions, not suitability guarantees. The CSS filter checks only modules explicitly used by each example; load the required CSS files in order (Core, then optional modules), or use <code>syntyr.all.css</code> alone.</p>
+          <div class="catalog-browser-controls">
+            <label class="syn-label" for="catalog-browser-filter">Native browser features</label>
+            <select id="catalog-browser-filter" class="syn-input" aria-controls="catalog-items">
+              <option value="all">All examples</option>
+              <option value="without-advanced">No extra native interaction API in example</option>
+              <option value="native-advanced">Uses an additional native interaction API</option>
             </select>
+            <p class="syn-caption">This filters three documented HTML patterns (popover, invoker commands, named details). It does not certify compatibility with any particular browser. <a href="#catalog-browser-support">Check feature fallbacks</a>.</p>
           </div>
-        </div>
-        <p class="syn-caption">Use-case tags are curated suggestions, not suitability guarantees. The CSS filter checks only modules explicitly used by each example; load the required CSS files in order (Core, then optional modules), or use <code>syntyr.all.css</code> alone.</p>
-        <div class="catalog-browser-controls">
-          <label class="syn-label" for="catalog-browser-filter">Native browser features</label>
-          <select id="catalog-browser-filter" class="syn-input" aria-controls="catalog-items">
-            <option value="all">All examples</option>
-            <option value="without-advanced">No extra native interaction API in example</option>
-            <option value="native-advanced">Uses an additional native interaction API</option>
-          </select>
-          <p class="syn-caption">This filters three documented HTML patterns (popover, invoker commands, named details). It does not certify compatibility with any particular browser. <a href="#catalog-browser-support">Check feature fallbacks</a>.</p>
-        </div>
-        <div class="catalog-preview-controls">
-          <div>
-            <label class="syn-label" for="catalog-theme">Preview theme</label>
-            <select id="catalog-theme" class="syn-input">
+          <div class="catalog-preview-controls">
+            <div>
+              <label class="syn-label" for="catalog-theme">Preview theme</label>
+              <select id="catalog-theme" class="syn-input">
               <option value="studio" selected>Studio</option>
               <option value="grid">Grid</option>
               <option value="noir">Noir</option>
@@ -352,20 +275,30 @@
               <option value="obsidian">Obsidian</option>
               <option value="amethyst">Amethyst</option>
             </select>
+            </div>
+            <div>
+              <label class="syn-label" for="catalog-preview-size">Example width</label>
+              <select id="catalog-preview-size" class="syn-input">
+                <option value="fluid" selected>Fluid (container)</option>
+                <option value="compact">Compact (23rem)</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label class="syn-label" for="catalog-preview-size">Example width</label>
-            <select id="catalog-preview-size" class="syn-input">
-              <option value="fluid" selected>Fluid (container)</option>
-              <option value="compact">Compact (23rem)</option>
-            </select>
-          </div>
-        </div>
+          <label class="syn-label" for="catalog-export-format">Full-page export format</label>
+          <select id="catalog-export-format" class="syn-input" aria-describedby="catalog-export-note">
+            <option value="html" selected>HTML</option>
+            <option value="datastar">Datastar Core v1.0.5</option>
+          </select>
+          <p id="catalog-export-note" class="syn-caption">Datastar adds a self-hosted script reference to full-page exports only. It does not convert component behavior automatically.</p>
+        </details>
       </div>
       <p class="syn-caption">For editors and page builders, use the <a href="../metadata/component-gallery.v1.json">generated component and example JSON</a>. It includes curated use cases, required CSS modules and per-example native feature requirements with documented fallbacks, supporting static editors and AI-assisted component discovery. It describes an unreleased source candidate, not a browser-support certification.</p>
       <p id="catalog-results" class="syn-caption" role="status" aria-live="polite">65 examples available.</p>
       <p id="catalog-feedback" class="syn-caption" role="status" aria-live="polite" aria-atomic="true"></p>
-      <p id="catalog-empty" class="syn-alert" hidden>No components match your search. Try a different term.</p>
+      <div id="catalog-empty" class="syn-alert" hidden>
+        <p id="catalog-empty-message" role="status"></p>
+        <button type="button" class="syn-button syn-button--outline" id="catalog-preview-matches" hidden></button>
+      </div>
       <div id="catalog-items" class="catalog-grid">
         <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="forms" data-catalog-keywords="switch checkbox toggle preferences settings" aria-labelledby="catalog-switch-title" data-catalog-use-cases="forms-workflow saas-dashboard">
           <div class="catalog-card-top">
@@ -2731,6 +2664,81 @@
         </article>
       </div>
     </section>
+    <div class="docs-section">
+      <section class="syn-panel" aria-labelledby="catalog-ssr-title">
+        <h2 class="syn-heading" id="catalog-ssr-title">Native SSR source recipes</h2>
+        <p class="syn-caption" id="catalog-ssr-note">MIT, unreleased alpha.5 source candidate only. These are native copy-owned starter recipes, not automatic translations of every catalog component. Install and validate in your own framework.</p>
+        <div id="catalog-ssr-selector" hidden>
+          <label class="syn-label" for="catalog-ssr-recipe">Framework and source recipe</label>
+          <select class="syn-input" id="catalog-ssr-recipe" aria-describedby="catalog-ssr-note">
+            <option value="livewire-form">Laravel Livewire / Blade form</option>
+            <option value="liveview-form">Phoenix LiveView / HEEx form</option>
+            <option value="laravel-blade-search">Laravel Blade project search</option>
+            <option value="rails-hotwire-search">Rails ERB / Hotwire search</option>
+            <option value="go-templ-search">Go templ search</option>
+            <option value="go-html-template-components">Go html/template components</option>
+            <option value="django-search">Django project search</option>
+          </select>
+          <a class="syn-button" id="catalog-ssr-source" href="../registry/r/livewire-form.json">Open selected source recipe JSON</a>
+        </div>
+        <p><a href="../registry/registry.json">Browse public registry</a> · <a href="framework-integrations.html">Host setup and qualification limits</a></p>
+      </section>
+      <p class="syn-caption">Load <code>syntyr.core.css</code> and place components within a <code>syn-root</code> scope. The examples below use the existing component API—no hydration or framework wrappers. Optional recipe, geometry and visualization examples require the named CSS module after core, or the all-in-one stylesheet.</p>
+      <p class="syn-caption">For larger tables and enterprise-style interfaces, compare the <a href="../examples/data-grid.html">read-only data grid example</a>, <a href="../examples/data-tables.html">accessible data tables</a> and <a href="data-grid.html">data grid integration guidance</a>. These examples do not implement application sorting, virtualization or persistence.</p>
+      <p class="syn-caption">For responsive layout patterns, see the <a href="composition-adoption.html">intrinsic layout cookbook</a>: fluid spacing, stacks, wrapping clusters, sidecars and grids, all with copyable HTML.</p>
+      <p class="syn-caption">For additional native patterns see <a href="../examples/native-elements.html">all HTML controls</a>, <a href="../examples/semantic-compositions.html">semantic compositions</a>, and <a href="../examples/native-apis.html">browser-native overlays</a>. Advanced page compositions are <a href="premium-compositions.html">documented separately</a>.</p>
+      <section id="catalog-browser-support" class="catalog-adoption syn-panel" aria-labelledby="catalog-browser-heading">
+        <p class="syn-eyebrow">USE IT IN YOUR APP / COMPATIBILITY</p>
+        <h2 class="syn-heading" id="catalog-browser-heading">Copy a working starting page, then adapt it.</h2>
+        <p>Each component offers its original HTML and an enhanced <strong>Copy full page</strong> action that includes the actual required stylesheets and a scoped <code>syn-root</code> body. Published alpha.4 copies use the version-pinned CSS URL for a quick trial (self-host it in production). Alpha.5 source copies require matching unreleased stylesheets under <code>/dist/</code> or adjusted paths. Replace demonstration destinations, field IDs and server handlers for production. Without JavaScript on this documentation page, every component's source remains readable and selectable.</p>
+        <p><strong>Browse complete copyable layouts:</strong> <a href="blocks.html#hero-product">Product hero</a> · <a href="blocks.html#pricing-trio">Pricing plans</a> · <a href="blocks.html#layout-dashboard">Dashboard shell</a> · <a href="framework-integrations.html">React, Vue, HTMX and server-rendered HTML guides</a>.</p>
+        <details class="catalog-browser-details">
+          <summary>Browser support and accessible fallbacks</summary>
+          <p>Support depends on the browser feature, not the Syntyr theme. These are implementation notes, not a compatibility certification or promise of identical behavior in every engine.</p>
+          <div class="syn-table-wrap" tabindex="0" role="region" aria-label="Browser compatibility table">
+          <table class="syn-table"><caption>Browser-dependent native interactions</caption>
+            <thead><tr><th scope="col">Feature</th><th scope="col">Older browsers and fallbacks</th><th scope="col">Reference</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">HTML Popover API</th><td>If an invoker cannot open the popover, critical content needs an ordinary link or a disclosure alternative.</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API">MDN Popover API</a></td></tr>
+              <tr><th scope="row">Invoker Commands</th><td><code>commandfor</code>/<code>show-modal</code> may not open a dialog; provide an accessible review page or host-owned fallback.</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API">MDN Invoker Commands</a></td></tr>
+              <tr><th scope="row"><code>details</code> name grouping</th><td>Individual disclosures still work where exclusive grouping is unsupported; several may remain open.</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details">MDN details</a></td></tr>
+              <tr><th scope="row">Responsive CSS</th><td>Intrinsic grid/flex wrapping remains usable; newer layout features should have conservative fallback styles.</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_size_and_style_queries">MDN container queries</a></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p>Check feature-specific compatibility and your own target-browser matrix before deploying. See <a href="native-browser-apis.html">Syntyr's browser-native API guide</a>.</p>
+        </details>
+      </section>
+      <section class="catalog-pathways" aria-labelledby="catalog-pathways-heading">
+        <p class="syn-eyebrow">DISCOVER / BUILD COMPLETE PAGES</p>
+        <h2 class="syn-heading" id="catalog-pathways-heading">From small components to full layouts</h2>
+        <p class="syn-muted">Free examples are MIT-licensed. Commercial kits are concepts and not available for purchase.</p>
+        <div class="syn-grid">
+          <article class="syn-panel">
+            <p class="syn-eyebrow">FREE / MIT</p>
+            <h3 class="syn-heading"><a href="blocks.html">Free sections &amp; layouts</a></h3>
+            <p>Copy complete hero, support, feature, account, and documentation sections.</p>
+          </article>
+          <article class="syn-panel">
+            <p class="syn-eyebrow">FREE / MIT</p>
+            <h3 class="syn-heading"><a href="premium-compositions.html">Premium-inspired compositions</a></h3>
+            <p>Polished page anatomy and storytelling recipes, still part of the free CSS library.</p>
+            <p><a href="../examples/premium-compositions.html">Open the working HTML demo</a></p>
+          </article>
+          <article class="syn-panel">
+            <p class="syn-eyebrow">PRIVATE PREVIEW / NOT FOR SALE</p>
+            <h3 class="syn-heading"><a href="console-kit.html">Console Kit layout previews</a></h3>
+            <p>Static screenshots of application layouts. The private kit is not available for purchase.</p>
+          </article>
+          <article class="syn-panel">
+            <p class="syn-eyebrow">PRODUCT RESEARCH</p>
+            <h3 class="syn-heading"><a href="products.html">Products and future Premium layouts</a></h3>
+            <p><a href="pro.html">Explore Pro application templates</a> · <a href="studio.html">Explore Studio website templates</a> (research only).</p>
+            <p>See proposed paid section and application packs. No Premium products are available for purchase.</p>
+          </article>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>
