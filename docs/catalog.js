@@ -88,6 +88,18 @@
   window.addEventListener('resize', scheduleIndexUpdate);
   window.addEventListener('hashchange', scheduleIndexUpdate);
 
+  function clearFilters() {
+    search.value = '';
+    for (const filter of [category, browserFilter, moduleFilter, useCaseFilter]) {
+      if (filter) filter.value = 'all';
+    }
+  }
+  document.getElementById('catalog-clear')?.addEventListener('click', () => {
+    clearFilters();
+    updateResults();
+    search.focus();
+  });
+
   // A source-only deep link must not be hidden by the default published filter.
   // Resolve the fragment before scrolling; never query-select with raw URL text.
   function revealHashTarget() {
@@ -102,11 +114,7 @@
     const card = target?.closest('.catalog-card');
     if (!card) return;
     if (card.hidden) {
-      search.value = '';
-      category.value = 'all';
-      if (browserFilter) browserFilter.value = 'all';
-      if (moduleFilter) moduleFilter.value = 'all';
-      if (useCaseFilter) useCaseFilter.value = 'all';
+      clearFilters();
       if (releaseFilter && card.dataset.catalogAlpha4 !== 'true') {
         releaseFilter.value = 'source-alpha5';
       }
@@ -124,11 +132,7 @@
       link.addEventListener('click', () => {
         // Selecting a component outside the active filter must still reach it.
         if (!card.hidden) return;
-        search.value = '';
-        category.value = 'all';
-        if (browserFilter) browserFilter.value = 'all';
-        if (moduleFilter) moduleFilter.value = 'all';
-        if (useCaseFilter) useCaseFilter.value = 'all';
+        clearFilters();
         if (releaseFilter && card.dataset.catalogAlpha4 !== 'true') releaseFilter.value = 'source-alpha5';
         applyRelease();
       });
@@ -169,6 +173,37 @@
     ? '../site-releases/0.3.0-alpha.4/syntyr.all.css'
     : 'https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.all.css';
   const sourceStylesheet = '../dist/syntyr.all.css';
+  // Keep the controls outside the sample so preview forms, IDs and code stay intact.
+  const previews = new Map();
+  if (theme) {
+    document.getElementById('catalog-theme-help').hidden = false;
+    for (const card of cards) {
+      const preview = card.querySelector('.catalog-preview');
+      const picker = document.createElement('select');
+      picker.className = 'syn-input';
+      picker.setAttribute('aria-label', 'Example theme for ' + card.querySelector('h2').textContent);
+      const label = document.createElement('label');
+      label.className = 'catalog-sample-theme';
+      label.append('Example theme', picker);
+      const swatch = document.createElement('span');
+      swatch.setAttribute('aria-hidden', 'true');
+      label.prepend(swatch);
+      preview.before(label);
+      previews.set(card, {picker, preview, swatch});
+      picker.addEventListener('change', () => updatePreview(card));
+    }
+  }
+
+  function updatePreview(card) {
+    const {picker, preview, swatch} = previews.get(card);
+    const inherited = theme.selectedOptions[0];
+    picker.options[0].text = 'Catalog · ' + inherited.text;
+    const value = picker.value || inherited.value;
+    preview.dataset.synTheme = value;
+    swatch.dataset.synTheme = value;
+    card.querySelector('[data-catalog-page-fallback]')?.remove();
+  }
+
   function applyRelease() {
     const published = releaseFilter?.value === 'published-alpha4';
     if (releaseEyebrow) {
@@ -197,7 +232,14 @@
       }
       if (published && !['studio', 'grid', 'noir'].includes(theme.value)) {
         theme.value = 'studio';
-        root.dataset.synTheme = theme.value;
+      }
+      root.dataset.synTheme = theme.value;
+      for (const [card, {picker}] of previews) {
+        const previous = picker.value;
+        const available = [...theme.options].filter(option => !option.disabled);
+        picker.replaceChildren(new Option('', ''), ...available.map(option => new Option(option.text, option.value)));
+        if (available.some(option => option.value === previous)) picker.value = previous;
+        updatePreview(card);
       }
     }
     for (const {card, publishedCssCovered} of searchable) {
@@ -220,6 +262,7 @@
   if (theme && root) {
     theme.addEventListener("change", () => {
       root.dataset.synTheme = theme.value;
+      for (const card of previews.keys()) updatePreview(card);
     });
   }
   if (previewSize && grid) {
@@ -280,9 +323,11 @@
       : 'Self-host matching unreleased alpha.5 CSS under /dist/ or adjust these paths.';
     const links = [...required].map(name => `<link rel="stylesheet" href="${prefix}${name}">`).join('\n');
     const adapterHead = snippet ? snippet.formatHead(exportFormat?.value || 'html') : '';
+    const selectedTheme = previews.get(card)?.picker.value || theme?.value || 'studio';
+    const pageTheme = /^[a-z][a-z0-9-]*$/.test(selectedTheme) ? selectedTheme : 'studio';
     const heading = card.querySelector('h2')?.textContent || 'Syntyr example';
     const title = heading.replace(/[&<>"']/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[ch]));
-    return `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width,initial-scale=1">\n  <title>${title} — Syntyr CSS</title>\n  <!-- ${releaseComment} -->\n  ${links}${adapterHead ? "\n  " + adapterHead : ""}\n</head>\n<body class="syn-root" data-syn-theme="studio">\n${markup}\n</body>\n</html>`;
+    return `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width,initial-scale=1">\n  <title>${title} — Syntyr CSS</title>\n  <!-- ${releaseComment} -->\n  ${links}${adapterHead ? "\n  " + adapterHead : ""}\n</head>\n<body class="syn-root" data-syn-theme="${pageTheme}">\n${markup}\n</body>\n</html>`;
   }
 
   for (const card of cards) {

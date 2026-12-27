@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore 64 free HTML and CSS component patterns for SaaS dashboards and websites. Preview accessible native elements and copy framework-neutral markup.">
+  <meta name="description" content="Explore 65 free HTML and CSS component patterns for SaaS dashboards and websites. Preview accessible native elements and copy framework-neutral markup.">
   <title>Free HTML &amp; CSS Components for SaaS — Syntyr CSS</title>
   <link id="catalog-framework-stylesheet" rel="stylesheet" href="../dist/syntyr.all.css">
   <link rel="stylesheet" href="docs.css">
@@ -334,7 +334,7 @@
         </div>
         <div class="catalog-preview-controls">
           <div>
-            <label class="syn-label" for="catalog-theme">Preview theme</label>
+            <label class="syn-label" for="catalog-theme">Catalog theme</label>
             <select id="catalog-theme" class="syn-input">
               <option value="studio" selected>Studio</option>
               <option value="grid">Grid</option>
@@ -362,10 +362,11 @@
           </div>
         </div>
       </div>
+      <p class="syn-caption" id="catalog-theme-help" hidden>Change one example’s theme to compare it with the catalog. Copy full page includes that theme. Copy HTML keeps the original markup.</p>
       <p class="syn-caption">For editors and page builders, use the <a href="../metadata/component-gallery.v1.json">generated component and example JSON</a>. It includes curated use cases, required CSS modules and per-example native feature requirements with documented fallbacks, supporting static editors and AI-assisted component discovery. It describes an unreleased source candidate, not a browser-support certification.</p>
       <p id="catalog-results" class="syn-caption" role="status" aria-live="polite">65 examples available.</p>
       <p id="catalog-feedback" class="syn-caption" role="status" aria-live="polite" aria-atomic="true"></p>
-      <p id="catalog-empty" class="syn-alert" hidden>No components match your search. Try a different term.</p>
+      <p id="catalog-empty" class="syn-alert" hidden>No components match these filters. <button class="syn-button" type="button" id="catalog-clear">Clear filters</button></p>
       <div id="catalog-items" class="catalog-grid">
         <article class="catalog-card syn-panel" data-catalog-alpha4="false" data-catalog-category="forms" data-catalog-keywords="switch checkbox toggle preferences settings" aria-labelledby="catalog-switch-title" data-catalog-use-cases="forms-workflow saas-dashboard">
           <div class="catalog-card-top">

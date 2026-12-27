@@ -112,7 +112,9 @@
     --syn-text-caption: var(--syn-text-subtle);
     --syn-text-link: var(--syn-accent);
     --syn-border-default: var(--syn-frame);
-    --syn-border-hover: var(--syn-frame-strong);
+    /* Interactive edges need more contrast than decorative panel dividers. */
+    --syn-border-control: var(--syn-frame-strong);
+    --syn-border-hover: var(--syn-muted);
     --syn-border-focus: var(--syn-accent);
     --syn-focus-ring: var(--syn-accent);
     --syn-surface-interactive: var(--syn-surface-hi);

@@ -28,7 +28,7 @@ FOUNDATIONS = (
     "row-padding-block", "card-padding", "panel-padding-default",
 )
 SEMANTIC = (
-    "text-subtle", "border-default", "border-hover", "border-focus",
+    "text-subtle", "border-default", "border-control", "border-hover", "border-focus",
     "focus-ring", "surface-interactive", "primary-hover-bg",
 )
 

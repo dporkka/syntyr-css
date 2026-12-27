@@ -6822,6 +6822,22 @@
       ]
     },
     {
+      "name": "--syn-border-control",
+      "module": "tokens.css",
+      "description": "Border control design token from tokens.css; override in the appropriate Syntyr scope when needed.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
       "name": "--syn-border-default",
       "module": "tokens.css",
       "description": "Border default design token from tokens.css; override in the appropriate Syntyr scope when needed.",

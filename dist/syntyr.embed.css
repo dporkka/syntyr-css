@@ -109,7 +109,9 @@
     --syn-text-caption: var(--syn-text-subtle);
     --syn-text-link: var(--syn-accent);
     --syn-border-default: var(--syn-frame);
-    --syn-border-hover: var(--syn-frame-strong);
+    /* Interactive edges need more contrast than decorative panel dividers. */
+    --syn-border-control: var(--syn-frame-strong);
+    --syn-border-hover: var(--syn-muted);
     --syn-border-focus: var(--syn-accent);
     --syn-focus-ring: var(--syn-accent);
     --syn-surface-interactive: var(--syn-surface-hi);
@@ -1045,7 +1047,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
       min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) var(--syn-button-padding-inline, 1rem);
       min-width: 0; max-width: 100%; text-align: center; overflow-wrap: anywhere;
-      border: var(--syn-button-border-width, 1px) solid var(--syn-button-border-color, var(--syn-border-default)); border-radius: var(--syn-button-radius, var(--syn-radius));
+      border: var(--syn-button-border-width, 1px) solid var(--syn-button-border-color, var(--syn-border-control)); border-radius: var(--syn-button-radius, var(--syn-radius));
       background: var(--syn-button-bg, var(--syn-surface-interactive)); color: var(--syn-button-color, var(--syn-text));
       text-decoration: none; font: 600 var(--syn-type-sm)/1.2 var(--syn-font-ui); letter-spacing: -.005em;
       cursor: pointer; transition: background-color var(--syn-duration-fast) var(--syn-ease), border-color var(--syn-duration-fast) var(--syn-ease), color var(--syn-duration-fast) var(--syn-ease);
@@ -1075,18 +1077,24 @@
     }
     &.syn-button--ghost { background: var(--syn-button-bg, transparent); border-color: var(--syn-button-border-color, transparent); }
     &.syn-button--ghost:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-frame)); }
-      &.syn-button:where([aria-pressed="true"], [data-syn-state="active"]) {
+    &.syn-button:where([aria-pressed="true"], [data-syn-state="active"]) {
       border-color: var(--syn-accent);
       background: var(--syn-surface-pressed);
+      box-shadow: inset 0 0 0 2px currentColor;
       color: var(--syn-accent);
     }
     &.syn-button[aria-busy="true"] { cursor: progress; }
-      &.syn-button:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
+    &.syn-button:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
     @media (any-pointer: coarse) {
       &.syn-button--small { min-block-size: 2.75rem; }
     }
     @media (forced-colors: active) {
       &.syn-button { border-color: ButtonText; }
+      /* Forced colors suppress shadows. Keep the outside focus ring independent. */
+      &.syn-button:where([aria-pressed="true"], [data-syn-state="active"]) {
+        text-decoration: underline double;
+        text-underline-offset: .15em;
+      }
       &.syn-button--primary { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
       &.syn-button--danger, &.syn-button--outline { border-color: ButtonText; color: ButtonText; }
     }
@@ -1097,7 +1105,7 @@
     &.syn-label { display: grid; gap: var(--syn-spacing-4); font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
     &.syn-input, &.syn-select, &.syn-textarea {
       width: 100%; min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) var(--syn-spacing-12);
-      border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-default)); background: var(--syn-field-bg, var(--syn-bg));
+      border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-control)); background: var(--syn-field-bg, var(--syn-bg));
       border-radius: var(--syn-field-radius, var(--syn-radius)); color: var(--syn-field-color, var(--syn-text));
     }
     /* Enhanced native select only on engines with customizable select pickers.
@@ -1163,7 +1171,7 @@
     &.syn-input[type="file"] { padding: .25rem; max-inline-size: 100%; }
     &.syn-input[type="file"]::file-selector-button {
       min-block-size: 2.25rem; padding: var(--syn-spacing-4) var(--syn-spacing-12); margin-inline-end: var(--syn-spacing-12);
-      border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius);
+      border: 1px solid var(--syn-border-control); border-radius: var(--syn-radius);
       background: var(--syn-surface-raised); color: var(--syn-text);
       font: inherit; cursor: pointer;
     }
