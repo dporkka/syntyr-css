@@ -108,6 +108,26 @@ class BrowserTests(unittest.TestCase):
                 self.assertGreaterEqual(size['width'], 24)
                 self.assertGreaterEqual(size['height'], 24)
 
+    def test_nav_current_state_ignores_explicit_false(self):
+        """aria-current="false" is the explicit not-current state, not a current one."""
+        core = (ROOT / 'dist/syntyr.core.css').read_text(encoding='utf-8')
+        self.page.set_content(f"""<style>{core}</style>
+          <nav class="syn-root syn-nav" aria-label="Primary">
+            <a id="nav-plain" href="#">Plain</a>
+            <a id="nav-false" href="#" aria-current="false">Not current</a>
+            <a id="nav-empty" href="#" aria-current="">Empty</a>
+            <a id="nav-page" href="#" aria-current="page">Current</a>
+          </nav>""")
+        self.page.mouse.move(1000, 800)
+        colors = {
+            ident: self.page.locator('#' + ident).evaluate(
+                "e => getComputedStyle(e).color")
+            for ident in ('nav-plain', 'nav-false', 'nav-empty', 'nav-page')
+        }
+        self.assertEqual(colors['nav-false'], colors['nav-plain'])
+        self.assertEqual(colors['nav-empty'], colors['nav-plain'])
+        self.assertNotEqual(colors['nav-page'], colors['nav-plain'])
+
     def test_semantic_mode_is_scoped_and_styled(self):
         semantic_button = self.page.locator('#semantic .syn-semantic button')
         self.assertEqual(semantic_button.count(), 1)
@@ -607,6 +627,44 @@ class BrowserTests(unittest.TestCase):
         self.page.emulate_media(forced_colors='active')
         self.assertNotEqual(style('#row > :first-child', 'border-inline-start-color'),
                             'rgb(36, 88, 198)')
+
+    def test_feature_list_reflows_at_200_percent_text_without_horizontal_overflow(self):
+        """Regression: enlarged text must not push feature-list items off-screen.
+
+        The pricing feature list is a CSS grid. When its longest unbreakable
+        word exceeds the card's content box, the implicit track grows past the
+        320px viewport and forces horizontal page scrolling at 200% text
+        (WCAG 1.4.4 resize text / 1.4.10 reflow).
+        """
+        core = (ROOT / 'dist/syntyr.core.css').read_text(encoding='utf-8')
+        effects = (ROOT / 'dist/syntyr.effects.css').read_text(encoding='utf-8')
+        html = (ROOT / 'examples/pricing.html').read_text(encoding='utf-8')
+        html = html.replace('<link rel="stylesheet" href="../dist/syntyr.core.css">',
+                            '<style>' + core + '</style>')
+        html = html.replace('<link rel="stylesheet" href="../dist/syntyr.effects.css">',
+                            '<style>' + effects + '</style>')
+        context = self.browser.new_context(viewport={'width': 320, 'height': 850})
+        try:
+            page = context.new_page()
+            page.set_content(html, wait_until='load')
+            page.evaluate("() => { document.documentElement.style.fontSize = '32px' }")
+            dims = page.evaluate(
+                "() => ({scrollWidth: document.documentElement.scrollWidth,"
+                " clientWidth: document.documentElement.clientWidth})")
+            self.assertLessEqual(dims['scrollWidth'], dims['clientWidth'] + 1, dims)
+            overflow = page.evaluate("""() => {
+                const viewport = document.documentElement.clientWidth;
+                return [...document.querySelectorAll('.syn-feature-list li')]
+                    .map(li => Math.round(li.getBoundingClientRect().right - viewport))
+                    .filter(delta => delta > 1);
+            }""")
+            self.assertEqual(overflow, [],
+                             'feature-list items overflow the viewport by: %r' % (overflow,))
+            page.locator('.syn-feature-list li').first.evaluate("e => e.textContent = 'Internationalization'.repeat(5)")
+            stressed = page.evaluate("() => ({scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth})")
+            self.assertLessEqual(stressed['scrollWidth'], stressed['clientWidth'] + 1, stressed)
+        finally:
+            context.close()
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
