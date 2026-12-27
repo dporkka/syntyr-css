@@ -7,36 +7,58 @@
     --syn-type-base: 1rem;
     /* Type roles are independent from theme palettes and optional font loading. */
     --syn-type-body: var(--syn-type-base);
-    --syn-type-heading: clamp(1.15rem, 2.4vw, 1.55rem);
-    --syn-type-section: clamp(1.5rem, 1.25rem + 1.25vw, 2.125rem);
-    --syn-type-display: clamp(2rem, 5.5vw, 4rem);
-    --syn-type-page-title: clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem);
+    --syn-type-heading: 1.25rem;
+    --syn-type-section: 1.5rem;
+    --syn-type-display: 2.5rem;
+    --syn-type-page-title: 2rem;
     --syn-type-card-heading: 1.125rem;
     --syn-leading-body: 1.55;
     --syn-tracking-display: -.045em;
-    --syn-space-1: .375rem;
-    --syn-space-2: .75rem;
-    --syn-space-3: 1.125rem;
-    --syn-space-4: 1.75rem;
-    --syn-space-5: 2.5rem;
-    /* Opt-in fluid rhythm, with fixed fallbacks for engines without vi units.
-       Existing --syn-space-* tokens and component defaults are unchanged. */
+    /* One 4px spacing ramp at a 16px root. Use semantic roles for composition. */
+    --syn-spacing-4: .25rem;
+    --syn-spacing-8: .5rem;
+    --syn-spacing-12: .75rem;
+    --syn-spacing-16: 1rem;
+    --syn-spacing-20: 1.25rem;
+    --syn-spacing-24: 1.5rem;
+    --syn-spacing-28: 1.75rem;
+    --syn-spacing-32: 2rem;
+    --syn-spacing-36: 2.25rem;
+    --syn-spacing-40: 2.5rem;
+    --syn-spacing-44: 2.75rem;
+    --syn-spacing-48: 3rem;
+    --syn-spacing-52: 3.25rem;
+    --syn-spacing-56: 3.5rem;
+    --syn-spacing-60: 3.75rem;
+    --syn-spacing-64: 4rem;
+    --syn-spacing-72: 4.5rem;
+    --syn-spacing-80: 5rem;
+    --syn-spacing-96: 6rem;
+    --syn-spacing-112: 7rem;
+    --syn-spacing-128: 8rem;
+    --syn-spacing-160: 10rem;
+    --syn-space-1: var(--syn-spacing-4);
+    --syn-space-2: var(--syn-spacing-12);
+    --syn-space-3: var(--syn-spacing-16);
+    --syn-space-4: var(--syn-spacing-28);
+    --syn-space-5: var(--syn-spacing-40);
+    /* Compatibility names now select fixed steps at each layout breakpoint. */
     --syn-space-fluid-1: var(--syn-space-1);
     --syn-space-fluid-2: var(--syn-space-2);
     --syn-space-fluid-3: var(--syn-space-3);
     --syn-space-fluid-4: var(--syn-space-4);
-    /* Shared composition roles; independent of palette, effects and geometry. */
-    --syn-page-gutter: clamp(1rem, 3vw, 2rem);
+    --syn-page-gutter: var(--syn-spacing-16);
     --syn-content-max: 72rem;
-    --syn-section-space: clamp(2rem, 5vw, 5rem);
-    --syn-content-gap: var(--syn-space-3);
-    --syn-panel-padding-default: clamp(1rem, 2.8vw, 1.75rem);
+    --syn-section-space: var(--syn-spacing-32);
+    --syn-content-gap: var(--syn-spacing-16);
+    --syn-panel-inset: var(--syn-spacing-16);
+    --syn-panel-padding-default: var(--syn-panel-inset);
     --syn-cut: .9rem;
     --syn-radius: .25rem;
     --syn-line: 1.55;
     --syn-control-height: 2.75rem;
-    --syn-control-padding-block: .7rem;
-    --syn-row-padding-block: .7rem;
+    --syn-control-padding-block: var(--syn-spacing-12);
+    --syn-row-padding-block: var(--syn-spacing-12);
     --syn-card-padding: var(--syn-space-3);
     --syn-shadow-sm: 0 1px 3px rgb(0 0 0 / 8%);
     --syn-shadow-raised: 0 8px 24px rgb(0 0 0 / 12%);
@@ -46,14 +68,28 @@
     --syn-duration-fast: 150ms;
     --syn-duration-standard: 240ms;
   }
-  /* vi is the logical viewport inline axis; no JavaScript or media queries.
-     Feature-gating also preserves fixed spacing in older CSS engines. */
-  @supports (width: 1vi) {
+  @media (min-width: 37.5em) {
     :where(.syn-root) {
-      --syn-space-fluid-1: clamp(var(--syn-space-1), calc(.25rem + .65vi), var(--syn-space-2));
-      --syn-space-fluid-2: clamp(var(--syn-space-2), calc(.5rem + 1vi), var(--syn-space-3));
-      --syn-space-fluid-3: clamp(var(--syn-space-3), calc(.75rem + 1.5vi), var(--syn-space-4));
-      --syn-space-fluid-4: clamp(var(--syn-space-4), calc(1rem + 2vi), var(--syn-space-5));
+      --syn-page-gutter: var(--syn-spacing-24);
+      --syn-content-gap: var(--syn-spacing-24);
+      --syn-section-space: var(--syn-spacing-48);
+      --syn-panel-inset: var(--syn-spacing-20);
+      --syn-space-fluid-1: var(--syn-spacing-8);
+      --syn-space-fluid-2: var(--syn-spacing-16);
+      --syn-space-fluid-3: var(--syn-spacing-24);
+      --syn-space-fluid-4: var(--syn-spacing-32);
+    }
+  }
+  @media (min-width: 52.5em) {
+    :where(.syn-root) {
+      --syn-type-section: 1.75rem;
+      --syn-type-page-title: 2.5rem;
+      --syn-type-display: 4rem;
+      --syn-page-gutter: var(--syn-spacing-32);
+      --syn-section-space: var(--syn-spacing-64);
+      --syn-panel-inset: var(--syn-spacing-24);
+      --syn-space-fluid-3: var(--syn-spacing-28);
+      --syn-space-fluid-4: var(--syn-spacing-40);
     }
   }
   /* Derived surfaces recompute inside nested themes, not just on the parent. */
@@ -86,26 +122,32 @@
   /* Compact presentation is an opt-in layout control, never a font-size override. */
   :where(.syn-root[data-syn-density="compact"], .syn-root [data-syn-density="compact"]) {
     --syn-control-height: 2.25rem;
-    --syn-control-padding-block: .3rem;
-    --syn-row-padding-block: .4rem;
+    --syn-control-padding-block: var(--syn-spacing-4);
+    --syn-row-padding-block: var(--syn-spacing-8);
     --syn-card-padding: var(--syn-space-2);
     --syn-panel-padding-default: var(--syn-space-2);
   }
   /* Explicit default restores regular spacing inside a compact ancestor. */
   :where(.syn-root[data-syn-density="comfortable"], .syn-root [data-syn-density="comfortable"]) {
     --syn-control-height: 2.75rem;
-    --syn-control-padding-block: .7rem;
-    --syn-row-padding-block: .7rem;
+    --syn-control-padding-block: var(--syn-spacing-12);
+    --syn-row-padding-block: var(--syn-spacing-12);
     --syn-card-padding: var(--syn-space-3);
-    --syn-panel-padding-default: clamp(1rem, 2.8vw, 1.75rem);
+    --syn-panel-padding-default: var(--syn-panel-inset);
   }
   /* Spacious is for form-heavy or review contexts, without scaling typography. */
   :where(.syn-root[data-syn-density="spacious"], .syn-root [data-syn-density="spacious"]) {
     --syn-control-height: 3.25rem;
-    --syn-control-padding-block: .95rem;
-    --syn-row-padding-block: 1rem;
+    --syn-control-padding-block: var(--syn-spacing-16);
+    --syn-row-padding-block: var(--syn-spacing-16);
     --syn-card-padding: var(--syn-space-4);
     --syn-panel-padding-default: var(--syn-space-4);
+  }
+  /* Touch controls use a 44px minimum even in a compact region. */
+  @media (any-pointer: coarse) {
+    :where(.syn-root[data-syn-density="compact"], .syn-root [data-syn-density="compact"]) {
+      --syn-control-height: 2.75rem;
+    }
   }
   /* Visual richness is independent of palette, geometry and density.
      Explicit values on descendants reset the inherited presentation profile. */
@@ -798,14 +840,14 @@
 /* All component rules match the root itself or a descendant, never a host sibling. */
   :where(.syn-root, .syn-root *) {
     &.syn-shell { width: min(100% - var(--syn-shell-inline-inset, calc(var(--syn-page-gutter) + var(--syn-page-gutter))), var(--syn-shell-max, var(--syn-content-max))); margin-inline: auto; }
-    &.syn-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--syn-header-gap, 1rem); padding-block: var(--syn-header-padding-block, 2rem); }
-    &.syn-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-nav-gap, 1rem); }
-    &.syn-nav a { color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm) var(--syn-font-ui); }
+    &.syn-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--syn-header-gap, var(--syn-spacing-16)); padding-block: var(--syn-header-padding-block, var(--syn-spacing-32)); }
+    &.syn-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-nav-gap, var(--syn-spacing-16)); }
+    &.syn-nav a { display: inline-flex; align-items: center; min-block-size: var(--syn-control-height); color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm) var(--syn-font-ui); }
     /* aria-current="false" (and an empty value) explicitly means not current. */
     &.syn-nav a:hover,
     &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) { color: var(--syn-accent); }
     &.syn-stage {
-      --syn-stage-pad: clamp(1.25rem, 4vw, 3rem);
+      --syn-stage-pad: var(--syn-page-gutter);
       background: var(--syn-bg);
       color: var(--syn-text);
       border: 1px solid var(--syn-frame);
@@ -817,6 +859,23 @@
     &.syn-stage-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-block-end: 1.75rem; }
     /* Component-local variables customize intrinsic layouts without a utility compiler. */
     &.syn-grid { display: grid; gap: var(--syn-grid-gap, var(--syn-content-gap)); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--syn-grid-min, 17rem)), 1fr)); }
+    /* Aligned dashboard regions span a shared 24-column grid when space permits. */
+    &.syn-grid[data-syn-grid="dashboard"] {
+      container-type: inline-size;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      /* On small containers the full-width card spans the internal gaps. */
+      column-gap: min(var(--syn-grid-gap, var(--syn-content-gap)), calc(100% / 24));
+    }
+    &.syn-grid[data-syn-grid="dashboard"] > * {
+      grid-column: span 24;
+      min-inline-size: 0;
+    }
+    @container (min-width: 37.5rem) {
+      &.syn-grid[data-syn-grid="dashboard"] > * { grid-column: span var(--syn-dashboard-span-medium, 12); }
+    }
+    @container (min-width: 52.5rem) {
+      &.syn-grid[data-syn-grid="dashboard"] > * { grid-column: span var(--syn-dashboard-span-expanded, 8); }
+    }
     &.syn-layout { display: grid; gap: var(--syn-layout-gap, var(--syn-content-gap)); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--syn-layout-min, 21rem)), 1fr)); align-items: start; }
     &.syn-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--syn-stack-gap, var(--syn-space-3)); }
     /* A wrapping cluster for filters, actions, chips and navigation.
@@ -845,7 +904,7 @@
       overflow-wrap: anywhere;
     }
     &.syn-panel {
-      position: relative; padding: var(--syn-panel-padding, var(--syn-panel-padding-default, clamp(1rem, 2.8vw, 1.75rem))); overflow-wrap: anywhere;
+      position: relative; padding: var(--syn-panel-padding, var(--syn-panel-padding-default, var(--syn-spacing-16))); overflow-wrap: anywhere;
       color: var(--syn-panel-color, var(--syn-text)); border: var(--syn-panel-border-width, 1px) solid var(--syn-panel-border-color, var(--syn-border-subtle));
       border-radius: var(--syn-panel-radius, 0);
       background: var(--syn-panel-bg, var(--syn-surface));
@@ -897,7 +956,7 @@
     }
     &.syn-list > li {
       margin-block: var(--syn-list-item-gap, .35rem);
-      padding-inline-start: .125rem;
+      padding-inline-start: var(--syn-spacing-4);
       overflow-wrap: anywhere;
     }
     &.syn-list > li::marker { color: var(--syn-text-subtle); }
@@ -914,10 +973,10 @@
     &.syn-caption { overflow-wrap: anywhere; color: var(--syn-text-subtle); font: 500 var(--syn-type-xs)/1.5 var(--syn-font-ui); letter-spacing: .04em; }
     &.syn-metric { margin: .5rem 0 0; font: 650 clamp(2.2rem, 5vw, 3.3rem)/1.1 var(--syn-font-display); font-variant-numeric: tabular-nums; letter-spacing: -.06em; }
     &.syn-rule { border: 0; border-top: 1px solid var(--syn-frame); margin-block: 1.25rem; }
-    &.syn-badge { display: inline-flex; width: fit-content; max-width: 100%; overflow-wrap: anywhere; align-items: center; gap: .45rem; padding: .34rem .6rem; border: 1px solid var(--syn-border-subtle); background: var(--syn-surface-raised); color: var(--syn-text); font: 650 var(--syn-type-xs)/1.25 var(--syn-font-ui); letter-spacing: .04em; }
+    &.syn-badge { display: inline-flex; width: fit-content; max-width: 100%; overflow-wrap: anywhere; align-items: center; gap: var(--syn-spacing-8); padding: var(--syn-spacing-4) var(--syn-spacing-8); border: 1px solid var(--syn-border-subtle); background: var(--syn-surface-raised); color: var(--syn-text); font: 650 var(--syn-type-xs)/1.25 var(--syn-font-ui); letter-spacing: .04em; }
     /* Accented badge is explicit; status indicators belong to .syn-status. */
     &.syn-badge--accent { border-color: var(--syn-frame); background: var(--syn-accent-soft); color: var(--syn-accent); }
-    &.syn-alert { padding: .8rem 1rem; border-inline-start: 3px solid var(--syn-accent); background: var(--syn-surface); color: var(--syn-text); }
+    &.syn-alert { padding: var(--syn-spacing-12) 1rem; border-inline-start: 3px solid var(--syn-accent); background: var(--syn-surface); color: var(--syn-text); }
     &.syn-alert--danger { border-inline-start-color: var(--syn-danger); }
     &.syn-alert--success { border-inline-start-color: var(--syn-success); }
     &.syn-alert--warning { border-inline-start-color: var(--syn-warning); }
@@ -981,7 +1040,7 @@
   }
 /* All component rules match the root itself or a descendant, never a host sibling. */
   :where(.syn-root, .syn-root *) {
-    &.syn-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block-start: 1.5rem; }
+    &.syn-actions { display: flex; flex-wrap: wrap; gap: var(--syn-spacing-12); margin-block-start: 1.5rem; }
     &.syn-button {
       display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
       min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) var(--syn-button-padding-inline, 1rem);
@@ -999,7 +1058,7 @@
     &.syn-button--outline:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-accent))); }
     &.syn-button--danger { color: var(--syn-button-color, var(--syn-danger)); border-color: var(--syn-button-border-color, var(--syn-danger)); background: var(--syn-button-bg, transparent); }
     &.syn-button--danger:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, color-mix(in srgb, var(--syn-danger), transparent 88%)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-danger))); }
-    &.syn-button--small { min-height: 2.25rem; padding: .4rem .65rem; font-size: var(--syn-type-xs); }
+    &.syn-button--small { min-height: 2.25rem; padding: var(--syn-spacing-8) var(--syn-spacing-12); font-size: var(--syn-type-xs); }
     /* Decorative, caller-supplied icon; works with native buttons and links. */
     &.syn-action-icon {
       display: inline-flex; flex: none; align-items: center; justify-content: center;
@@ -1012,7 +1071,7 @@
     &.syn-button--icon {
       min-inline-size: max(2.75rem, var(--syn-control-height));
       inline-size: max(2.75rem, var(--syn-control-height));
-      padding-inline: .6rem;
+      padding-inline: var(--syn-spacing-8);
     }
     &.syn-button--ghost { background: var(--syn-button-bg, transparent); border-color: var(--syn-button-border-color, transparent); }
     &.syn-button--ghost:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-frame)); }
@@ -1023,6 +1082,9 @@
     }
     &.syn-button[aria-busy="true"] { cursor: progress; }
       &.syn-button:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
+    @media (any-pointer: coarse) {
+      &.syn-button--small { min-block-size: 2.75rem; }
+    }
     @media (forced-colors: active) {
       &.syn-button { border-color: ButtonText; }
       &.syn-button--primary { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
@@ -1032,9 +1094,9 @@
 /* All component rules match the root itself or a descendant, never a host sibling. */
   :where(.syn-root, .syn-root *) {
     &.syn-form { display: grid; gap: var(--syn-content-gap); }
-    &.syn-label { display: grid; gap: .35rem; font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
+    &.syn-label { display: grid; gap: var(--syn-spacing-4); font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
     &.syn-input, &.syn-select, &.syn-textarea {
-      width: 100%; min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) .8rem;
+      width: 100%; min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) var(--syn-spacing-12);
       border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-default)); background: var(--syn-field-bg, var(--syn-bg));
       border-radius: var(--syn-field-radius, var(--syn-radius)); color: var(--syn-field-color, var(--syn-text));
     }
@@ -1057,7 +1119,7 @@
       }
       &.syn-select.syn-select--enhanced option {
         min-block-size: 2.75rem;
-        padding: .65rem .75rem;
+        padding: var(--syn-spacing-12) .75rem;
       }
     }
     &.syn-input::placeholder, &.syn-textarea::placeholder { color: var(--syn-muted); opacity: 1; }
@@ -1080,8 +1142,8 @@
     &.syn-input:where(:user-invalid, [aria-invalid="true"]),
     &.syn-select:where(:user-invalid, [aria-invalid="true"]),
     &.syn-textarea:where(:user-invalid, [aria-invalid="true"]) { border-color: var(--syn-field-invalid-border-color, var(--syn-danger)); }
-    &.syn-help { color: var(--syn-muted); font-size: .8rem; }
-    &.syn-error { color: var(--syn-danger); font-size: .8rem; }
+    &.syn-help { color: var(--syn-muted); font-size: var(--syn-type-sm); }
+    &.syn-error { color: var(--syn-danger); font-size: var(--syn-type-sm); }
     &.syn-textarea { min-height: 6rem; resize: vertical; }
     /* `field-sizing` is ignored in older engines; the standard textarea still works. */
     &.syn-textarea.syn-textarea--autosize {
@@ -1100,7 +1162,7 @@
     &.syn-input[type="range"]:disabled { background: transparent; cursor: not-allowed; }
     &.syn-input[type="file"] { padding: .25rem; max-inline-size: 100%; }
     &.syn-input[type="file"]::file-selector-button {
-      min-block-size: 2.25rem; padding: .35rem .65rem; margin-inline-end: .65rem;
+      min-block-size: 2.25rem; padding: var(--syn-spacing-4) var(--syn-spacing-12); margin-inline-end: var(--syn-spacing-12);
       border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius);
       background: var(--syn-surface-raised); color: var(--syn-text);
       font: inherit; cursor: pointer;
@@ -1113,11 +1175,11 @@
       inline-size: 3.5rem; min-inline-size: 3.5rem; block-size: var(--syn-control-height);
       padding: .25rem; cursor: pointer;
     }
-    &.syn-select[multiple] { block-size: auto; min-block-size: 7rem; padding: .35rem; }
+    &.syn-select[multiple] { block-size: auto; min-block-size: 7rem; padding: var(--syn-spacing-4); }
     &.syn-input[type="checkbox"], &.syn-input[type="radio"] { width: max(1.5rem, 24px); min-width: max(1.5rem, 24px); min-height: max(1.5rem, 24px); height: max(1.5rem, 24px); padding: 0; accent-color: var(--syn-accent); vertical-align: middle; }
-    &.syn-check { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 2.75rem; color: var(--syn-text); cursor: pointer; }
+    &.syn-check { display: inline-flex; align-items: center; gap: var(--syn-spacing-8); min-block-size: 2.75rem; color: var(--syn-text); cursor: pointer; }
     &.syn-fieldset { border: 1px solid var(--syn-frame); padding: 1rem; min-width: 0; }
-    &.syn-fieldset legend { padding-inline: .45rem; font: 600 .78rem var(--syn-mono); }
+    &.syn-fieldset legend { padding-inline: var(--syn-spacing-8); font: 600 .78rem var(--syn-mono); }
     @media (forced-colors: active) {
       &.syn-input, &.syn-select, &.syn-textarea, &.syn-fieldset { border-color: CanvasText; }
       &.syn-input[type="file"]::file-selector-button {
@@ -1131,7 +1193,7 @@
   :where(.syn-root, .syn-root *) {
     &.syn-field {
       display: grid;
-      gap: .375rem;
+      gap: var(--syn-spacing-8);
       min-inline-size: 0;
     }
     &.syn-field > :where(.syn-help, .syn-error) { margin-block: 0; }
@@ -1276,7 +1338,7 @@
       max-block-size: min(70dvh, 24rem);
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: .35rem;
+      padding: var(--syn-spacing-4);
       border-color: var(--syn-border-floating);
       background: var(--syn-surface-floating);
     }
@@ -1307,10 +1369,10 @@
     &.syn-dropdown__item {
       display: flex;
       align-items: center;
-      gap: .65rem;
+      gap: var(--syn-spacing-12);
       inline-size: 100%;
       min-block-size: 2.75rem;
-      padding-block: .65rem;
+      padding-block: var(--syn-spacing-12);
       /* Cap horizontal padding when enlarged text consumes the narrow menu. */
       padding-inline: min(.75rem, 4vw);
       margin: 0;
@@ -1346,7 +1408,7 @@
       height: 0;
       border: 0;
       border-block-start: 1px solid var(--syn-border-subtle);
-      margin: .35rem .5rem;
+      margin: var(--syn-spacing-4) .5rem;
     }
     &.syn-dropdown__shortcut {
       margin-inline-start: auto;
@@ -1371,7 +1433,7 @@
       align-content: center;
     }
     &.syn-details[open] summary { color: var(--syn-accent); }
-    &.syn-details p { color: var(--syn-muted); margin: .6rem 0 0; }
+    &.syn-details p { color: var(--syn-muted); margin: var(--syn-spacing-8) 0 0; }
     @media (forced-colors: active) {
       &.syn-popover, &.syn-dialog, &.syn-details { border-color: CanvasText; }
       &.syn-dropdown__item:where(:hover, :focus-visible, [aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
@@ -1567,8 +1629,8 @@
     &.syn-breadcrumbs li + li::before { content: ""; height: .85em; border-inline-start: 1px solid var(--syn-frame-strong); transform: skew(-22deg); }
     &.syn-breadcrumbs a { color: var(--syn-muted); }
     &.syn-breadcrumbs [aria-current="page"] { color: var(--syn-text); font-weight: 650; }
-    &.syn-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; }
-    &.syn-page-link { display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: .4rem; border: 1px solid var(--syn-frame); color: var(--syn-text); text-decoration: none; border-radius: var(--syn-radius); }
+    &.syn-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: var(--syn-spacing-8); }
+    &.syn-page-link { display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: var(--syn-spacing-8); border: 1px solid var(--syn-frame); color: var(--syn-text); text-decoration: none; border-radius: var(--syn-radius); }
     &.syn-page-link:hover, &.syn-page-link[aria-current="page"] { border-color: var(--syn-accent); background: var(--syn-accent-soft); }
     &.syn-page-link[aria-current="page"] { font-weight: 700; }
       &.syn-skeleton { display: block; width: 100%; min-height: 1em; background: var(--syn-surface-hi); border: 1px solid var(--syn-frame); border-radius: var(--syn-radius); }
@@ -1655,7 +1717,7 @@
 
     &.syn-chip {
       display: inline-flex; align-items: center; justify-content: center;
-      gap: .35em; max-inline-size: 100%; padding: .3rem .7rem;
+      gap: .35em; max-inline-size: 100%; padding: var(--syn-spacing-4) var(--syn-spacing-12);
       border: 1px solid var(--syn-border-default);
       border-radius: 999px; background: var(--syn-surface-raised);
       color: var(--syn-text); font: 600 var(--syn-type-sm)/1.4 var(--syn-font-ui);
@@ -1672,7 +1734,7 @@
        The input remains a real, focusable form control and submits normally. */
     &.syn-filter-choices {
       display: flex; flex-wrap: wrap; align-items: stretch;
-      gap: .375rem; min-inline-size: 0;
+      gap: var(--syn-spacing-8); min-inline-size: 0;
     }
     &.syn-filter-choices > .syn-chip {
       position: relative; min-block-size: var(--syn-control-height); cursor: pointer;
@@ -1681,7 +1743,7 @@
        and selectable if the browser cannot style the parent via :has(). */
     &.syn-filter-choices > .syn-chip > input:is([type="radio"], [type="checkbox"]) {
       flex: none; inline-size: 1.5rem; block-size: 1.5rem;
-      margin: 0; margin-inline-end: .375rem; accent-color: var(--syn-accent);
+      margin: 0; margin-inline-end: var(--syn-spacing-8); accent-color: var(--syn-accent);
     }
     @supports selector(:has(*)) {
       /* Only hide the native control when the chip can display checked and
@@ -1712,9 +1774,9 @@
       color: var(--syn-text); cursor: pointer; overflow-wrap: anywhere;
     }
     &.syn-choice-card > .syn-input:is([type="radio"], [type="checkbox"]) {
-      margin: .1rem 0 0; flex: none;
+      margin: var(--syn-spacing-4) 0 0; flex: none;
     }
-    &.syn-choice-card > span { display: grid; min-inline-size: 0; gap: .15rem; }
+    &.syn-choice-card > span { display: grid; min-inline-size: 0; gap: var(--syn-spacing-4); }
     &.syn-choice-card > span > small { color: var(--syn-muted); font-size: var(--syn-type-sm); }
     &.syn-choice-card:has(> .syn-input:checked) {
       border-color: var(--syn-accent); background: var(--syn-accent-soft);
@@ -1741,7 +1803,7 @@
     }
     &.syn-nav-tabs :where(a) {
       display: inline-flex; align-items: center; min-block-size: var(--syn-control-height);
-      padding: .4rem .15rem; border-block-end: 2px solid transparent;
+      padding: var(--syn-spacing-8) var(--syn-spacing-4); border-block-end: 2px solid transparent;
       color: var(--syn-text-subtle); text-decoration: none; overflow-wrap: anywhere;
     }
     &.syn-nav-tabs :where(a:hover) { color: var(--syn-text); }
@@ -1773,13 +1835,13 @@
     &.syn-list-row:has(> .syn-list-row__body) { flex-wrap: wrap; }
     &.syn-list-row__media { flex: 0 0 auto; }
     &.syn-list-row__body {
-      display: grid; gap: .125rem; flex: 1 1 12rem;
+      display: grid; gap: var(--syn-spacing-4); flex: 1 1 12rem;
       min-inline-size: min(100%, 9rem); overflow-wrap: anywhere;
     }
     &.syn-list-row__body > small { color: var(--syn-muted); }
     &.syn-list-row__actions {
       display: inline-flex; flex: 0 1 auto; flex-wrap: wrap;
-      align-items: center; gap: .375rem; margin-inline-start: auto;
+      align-items: center; gap: var(--syn-spacing-8); margin-inline-start: auto;
     }
     &.syn-list-row__actions :is(a, button) {
       display: inline-flex; align-items: center; min-block-size: var(--syn-control-height);
@@ -1787,7 +1849,7 @@
 
     &.syn-button-group {
       display: inline-flex; flex-wrap: wrap; align-items: stretch;
-      gap: .375rem; max-inline-size: 100%;
+      gap: var(--syn-spacing-8); max-inline-size: 100%;
     }
     &.syn-button-group > :where(.syn-button, button) { flex: 0 1 auto; }
     &.syn-divider-label {
@@ -1815,7 +1877,7 @@
         justify-items: center;
         align-content: start;
         text-align: center;
-        gap: .6rem;
+        gap: var(--syn-spacing-8);
       }
       &.syn-steps:not(.syn-steps--vertical) > .syn-step:not(:last-child)::after {
         inset-inline-start: calc(50% + 1.375rem);

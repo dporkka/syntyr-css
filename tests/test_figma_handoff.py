@@ -14,13 +14,12 @@ class FigmaHandoffTests(unittest.TestCase):
         self.assertEqual(handoff["schema_version"], 1)
         self.assertEqual(handoff["root_font_px_assumption"], 16)
         tokens = {entry["css_variable"]: entry for entry in handoff["foundations"]}
-        self.assertEqual(tokens["--syn-space-1"]["figma_px"], 6)
+        self.assertEqual(tokens["--syn-space-1"]["figma_px"], 4)
         self.assertEqual(tokens["--syn-space-5"]["figma_px"], 40)
         self.assertEqual(tokens["--syn-control-height"]["figma_px"], 44)
         self.assertEqual(tokens["--syn-radius"]["figma_px"], 4)
         self.assertEqual(tokens["--syn-type-sm"]["figma_px"], 14)
-        self.assertIsNone(tokens["--syn-type-heading"]["figma_px"])
-        self.assertTrue(tokens["--syn-type-heading"]["requires_browser_validation"])
+        self.assertEqual(tokens["--syn-type-heading"]["figma_px"], 20)
 
     def test_css_comments_cannot_override_real_source_values(self):
         from scripts.export_figma_handoff import scoped_declarations

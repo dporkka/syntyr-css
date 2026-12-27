@@ -6,9 +6,9 @@ export const syntyrMobileTokens = {
   "source": "src/tokens.css",
   "webRemBaselinePx": 16,
   "spacing": {
-    "1": 6,
+    "1": 4,
     "2": 12,
-    "3": 18,
+    "3": 16,
     "4": 28,
     "5": 40
   },

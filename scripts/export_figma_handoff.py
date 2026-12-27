@@ -38,9 +38,22 @@ def scoped_declarations(source: str, selector: str) -> dict[str, str]:
     return dict(DECL.findall(source[start:end]))
 
 
-def foundation(name: str, value: str) -> dict:
-    rem = REM.fullmatch(value)
-    px = PX.fullmatch(value)
+def resolve_reference(value: str, declarations: dict[str, str]) -> str:
+    """Resolve simple CSS aliases within a static token scope."""
+    seen = set()
+    while alias := re.fullmatch(r"var\(\s*(--syn-[a-z0-9-]+)\s*\)", value):
+        name = alias.group(1)
+        if name in seen or name not in declarations:
+            break
+        seen.add(name)
+        value = declarations[name]
+    return value
+
+
+def foundation(name: str, value: str, declarations: dict[str, str]) -> dict:
+    resolved = resolve_reference(value, declarations)
+    rem = REM.fullmatch(resolved)
+    px = PX.fullmatch(resolved)
     figma_px = (round(float(rem.group(1)) * 16, 5) if rem
                 else round(float(px.group(1)), 5) if px else None)
     return {
@@ -61,7 +74,8 @@ def build_handoff() -> dict:
         selector = (f':where(.syn-root[data-syn-density="{mode}"], '
                     f'.syn-root [data-syn-density="{mode}"])')
         declarations = scoped_declarations(source, selector)
-        density[mode] = {key: foundation(key, val) for key, val in sorted(declarations.items())}
+        density[mode] = {key: foundation(key, val, root | declarations)
+                         for key, val in sorted(declarations.items())}
         if "--syn-control-height" not in density[mode]:
             raise ValueError(f"{mode}: missing control height")
     css_files = {
@@ -88,7 +102,7 @@ def build_handoff() -> dict:
         "source_version": (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
         "root_font_px_assumption": 16,
         "palette_tokens": [f"--syn-{token}" for token in COLORS],
-        "foundations": [foundation(name, value) for name, value in sorted(root.items())],
+        "foundations": [foundation(name, value, root) for name, value in sorted(root.items())],
         "density": density,
         "components": components,
         "figma_pilot": {

@@ -100,7 +100,7 @@ set of modifiers:
 </article>
 ```
 
-Defaults preserve the previous appearance: fluid panel padding, square
+Defaults preserve the previous appearance: responsive panel padding, square
 panel corners, and 1px borders; button inline padding defaults to 1rem.
 When `.syn-panel--cut` sits on a tinted or nested surface, set
 `--syn-panel-cut-fill` to the **background behind the panel** so its cut
@@ -383,7 +383,8 @@ toast lifecycles) belong to the host app, not a CSS runtime.
 | `--syn-frame`, `--syn-danger` | Borders and warning states |
 | `--syn-font`, `--syn-mono` | System typography |
 | `--syn-space-1` ... `--syn-space-5` | Stable fixed spacing scale |
-| `--syn-space-fluid-1` ... `--syn-space-fluid-4` | Optional fluid gaps and padding, bounded by adjacent fixed tokens (unreleased alpha.5) |
+| `--syn-spacing-*` | Fixed spacing steps on the shared 4px ramp |
+| `--syn-space-fluid-1` ... `--syn-space-fluid-4` | Responsive gaps and padding selected from the fixed 4px ramp (unreleased alpha.5) |
 | `--syn-cut`, `--syn-radius`, `--syn-line`, `--syn-control-height` | Shape and layout |
 
 Application CSS can override tokens:

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Reference Syntyr CSS components, class names, design tokens, scopes, and semantic HTML patterns for lightweight application interfaces.">
-  <meta name="syntyr-source-sha256" content="92189e28f016620379e705d8a2025fe2b3f91b4510f617158f9bfde3df0bc009">
+  <meta name="syntyr-source-sha256" content="3b918aa74838293fcdadd6698c9f3f38d64b5da0274a10d40d779e66f5507f59">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr CSS component and token contract — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/components">
@@ -186,7 +186,7 @@ set of modifiers:</p>
                  --syn-button-border-width:2px&quot;&gt;Open&lt;/button&gt;
 &lt;/article&gt;
 </code></pre>
-<p>Defaults preserve the previous appearance: fluid panel padding, square
+<p>Defaults preserve the previous appearance: responsive panel padding, square
 panel corners, and 1px borders; button inline padding defaults to 1rem.
 When <code>.syn-panel--cut</code> sits on a tinted or nested surface, set
 <code>--syn-panel-cut-fill</code> to the <strong>background behind the panel</strong> so its cut
@@ -565,8 +565,12 @@ toast lifecycles) belong to the host app, not a CSS runtime.</p>
 <td>Stable fixed spacing scale</td>
 </tr>
 <tr>
+<td><code>--syn-spacing-*</code></td>
+<td>Fixed spacing steps on the shared 4px ramp</td>
+</tr>
+<tr>
 <td><code>--syn-space-fluid-1</code> ... <code>--syn-space-fluid-4</code></td>
-<td>Optional fluid gaps and padding, bounded by adjacent fixed tokens (unreleased alpha.5)</td>
+<td>Responsive gaps and padding selected from the fixed 4px ramp (unreleased alpha.5)</td>
 </tr>
 <tr>
 <td><code>--syn-cut</code>, <code>--syn-radius</code>, <code>--syn-line</code>, <code>--syn-control-height</code></td>

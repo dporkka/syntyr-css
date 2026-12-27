@@ -1,23 +1,69 @@
 # Design principles and conformance contract
 
-Status: **unreleased alpha.5 source guidance**. Syntyr is a scoped, CSS-first
-presentation system, not a JavaScript widget library. This guide distills
-practices shared by mature design systems (Material, Fluent, Carbon, Spectrum,
-Atlassian, Apple HIG and USWDS) into **portable rules** rather than borrowing
-any brand's visual assets or platform-specific components.
+This guide defines the web UI standard for Syntyr and projects using it. The
+rules apply to the unreleased alpha.5 source and to application-owned styles
+that adopt the same scale.
 
-**Priority order:** semantic meaning and accessibility > readable hierarchy and
-feedback > predictable composition > optional aesthetics. When those conflict,
-an ornamental effect or familiar-looking mockup must give way.
+Use Apple HIG as the starting point. Keep information legible, interactions
+familiar, and layouts usable at larger text sizes and with assistive technology.
+When decisions conflict, prioritize task completion and accessibility, then
+hierarchy and feedback, then visual treatment. [Apple layout][apple-layout] ·
+[Apple typography][apple-type] · [Apple accessibility][apple-access]
+
+## Spacing, grid, and type
+
+| Foundation | Syntyr rule |
+| --- | --- |
+| Spacing | Use one 4 CSS px base, expressed in rem at a 16px root. Use the fixed `--syn-spacing-*` tokens in `src/tokens.css`. Use 4–8px for tight relationships, 12–20px inside components, 24–32px between groups, and 32–64px between major sections. |
+| Alignment | Align titles, primary content, and actions along a shared start edge. Use logical properties for directional spacing. Keep descriptive content to about 65–75 characters per line. |
+| Dashboard grid | Divide the available content width into 24 equal tracks. Useful spans are 24, 16/8, 12/12, 8/8/8, and 6/6/6/6. Use `.syn-grid[data-syn-grid="dashboard"]` for aligned regions and plain `.syn-grid` for intrinsic cards. |
+| Type hierarchy | Use system UI at 16px/1.55 for body, 14px for labels and dense data, and 12px for secondary captions. Card titles use 18–20px, section titles 24–28px, page titles 32–40px, and display 40–64px. Use proportional line heights and reserve monospace for code and technical data. |
+| Controls | Use a 44×44 CSS px target for primary and touch controls. A labeled checkbox may keep a smaller glyph within a larger clickable label. Keep compact desktop controls at least 36px where the design uses them and meet WCAG's 24px target-size rule or its defined exceptions. |
+
+The spacing principles come from Fluent's 4px token model, Atlassian's
+whitespace hierarchy, and Carbon's alignment and token discipline. Atlassian's
+8px rhythm is already represented by the larger steps on the 4px scale.
+Ant supplies the 24-column model. Syntyr uses its own shared breakpoints and
+gutters so a layout gets one consistent answer. [Fluent layout and spacing][fluent] ·
+[Fluent typography][fluent-type] · [Atlassian spacing][atlassian] ·
+[Carbon spacing][carbon-spacing] · [Carbon grid][carbon-grid] · [Ant grid][ant]
+
+## Responsive layout
+
+| Available width | Page gutter | Content gap | Section gap | Layout |
+| --- | ---: | ---: | ---: | --- |
+| Below 600px | 16px | 16px | 32px | One reading column. Dashboard regions span 24 tracks. |
+| 600–839px | 24px | 24px | 48px | Dashboard cards may use two 12-track spans where the container fits. |
+| 840px and above | 32px | 24px | 64px | Add supporting panels or a navigation rail where both regions remain usable. Dashboard cards default to three 8-track spans. |
+
+Measure the viewport for application-shell changes and the containing region
+for cards and embedded content. Preserve selection, input and focus when a
+layout changes. Keep supplementary content reachable after a pane moves or
+collapses. Wrap toolbars and navigation in reading order. Give genuinely
+two-dimensional content, such as tables, its own labeled scroll region.
+Respect native safe areas for full-bleed content and avoid sticky controls
+covering keyboard focus. [Material 3 window size classes][material-width] ·
+[Material 3 canonical layouts][material-layout] · [Apple layout][apple-layout]
+
+## Accessibility acceptance
+
+Target WCAG 2.2 AA. Require 4.5:1 contrast for normal text and 3:1 for large
+text and meaningful non-text boundaries. Check each theme and interactive
+state in the rendered page. Preserve visible keyboard focus, native labels
+and semantics, and a meaningful reading order. Verify 200% text resize,
+320 CSS px reflow, browser zoom, text spacing overrides, long labels,
+forced colors and reduced motion. Include manual keyboard and screen-reader
+checks for dialogs, selection controls, status messages and error recovery.
+[WCAG 2.2][wcag] · [Apple accessibility][apple-access]
 
 ## Universal defaults
 
 1. **Information hierarchy:** one clear page purpose, useful heading order,
    one primary action per decision area and subdued secondary actions. Use
    headings for structure, not to obtain a large font.
-2. **Consistent spacing:** begin with `--syn-space-1` through
-   `--syn-space-5`. Group related controls closely, separate different
-   content regions deliberately. There is no universally correct 8px grid.
+2. **Consistent spacing:** choose a fixed `--syn-spacing-*` step or an
+   existing semantic layout role. Use the same spacing for equivalent
+   components across pages.
 3. **Readable typography:** prefer `--syn-type-body`, `--syn-type-heading`,
    `--syn-type-section`, `--syn-type-display` and the shared body leading.
    Use legible text and avoid substituting tiny fonts for compact density.
@@ -219,3 +265,16 @@ high-contrast and manual color-contrast evidence. Inconclusive axe nodes stay
 unresolved until checked on their *effective painted backgrounds*. See the
 [alpha.5 review log](accessibility-alpha5-review.md). Do not claim WCAG
 conformance from this palette report.
+
+[apple-layout]: https://developer.apple.com/design/human-interface-guidelines/layout
+[apple-type]: https://developer.apple.com/design/human-interface-guidelines/typography
+[apple-access]: https://developer.apple.com/design/human-interface-guidelines/accessibility
+[fluent]: https://fluent2.microsoft.design/layout
+[fluent-type]: https://fluent2.microsoft.design/typography
+[atlassian]: https://atlassian.design/foundations/spacing
+[carbon-spacing]: https://carbondesignsystem.com/elements/spacing/overview/
+[carbon-grid]: https://carbondesignsystem.com/elements/2x-grid/overview/
+[ant]: https://ant.design/components/grid/
+[material-width]: https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes
+[material-layout]: https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts
+[wcag]: https://www.w3.org/TR/WCAG22/

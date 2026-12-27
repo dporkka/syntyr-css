@@ -21,14 +21,14 @@
     {
       "css_variable": "--syn-card-padding",
       "css_value": "var(--syn-space-3)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "figma_px": 16.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-content-gap",
-      "css_value": "var(--syn-space-3)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "css_value": "var(--syn-spacing-16)",
+      "figma_px": 16.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-content-max",
@@ -44,8 +44,8 @@
     },
     {
       "css_variable": "--syn-control-padding-block",
-      "css_value": ".7rem",
-      "figma_px": 11.2,
+      "css_value": "var(--syn-spacing-12)",
+      "figma_px": 12.0,
       "requires_browser_validation": false
     },
     {
@@ -104,15 +104,21 @@
     },
     {
       "css_variable": "--syn-page-gutter",
-      "css_value": "clamp(1rem, 3vw, 2rem)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "css_value": "var(--syn-spacing-16)",
+      "figma_px": 16.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-panel-inset",
+      "css_value": "var(--syn-spacing-16)",
+      "figma_px": 16.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-panel-padding-default",
-      "css_value": "clamp(1rem, 2.8vw, 1.75rem)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "css_value": "var(--syn-panel-inset)",
+      "figma_px": 16.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-radius",
@@ -122,15 +128,15 @@
     },
     {
       "css_variable": "--syn-row-padding-block",
-      "css_value": ".7rem",
-      "figma_px": 11.2,
+      "css_value": "var(--syn-spacing-12)",
+      "figma_px": 12.0,
       "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-section-space",
-      "css_value": "clamp(2rem, 5vw, 5rem)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "css_value": "var(--syn-spacing-32)",
+      "figma_px": 32.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-shadow-overlay",
@@ -152,57 +158,189 @@
     },
     {
       "css_variable": "--syn-space-1",
-      "css_value": ".375rem",
-      "figma_px": 6.0,
+      "css_value": "var(--syn-spacing-4)",
+      "figma_px": 4.0,
       "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-space-2",
-      "css_value": ".75rem",
+      "css_value": "var(--syn-spacing-12)",
       "figma_px": 12.0,
       "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-space-3",
-      "css_value": "1.125rem",
-      "figma_px": 18.0,
+      "css_value": "var(--syn-spacing-16)",
+      "figma_px": 16.0,
       "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-space-4",
-      "css_value": "1.75rem",
+      "css_value": "var(--syn-spacing-28)",
       "figma_px": 28.0,
       "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-space-5",
-      "css_value": "2.5rem",
+      "css_value": "var(--syn-spacing-40)",
       "figma_px": 40.0,
       "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-space-fluid-1",
       "css_value": "var(--syn-space-1)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "figma_px": 4.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-space-fluid-2",
       "css_value": "var(--syn-space-2)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "figma_px": 12.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-space-fluid-3",
       "css_value": "var(--syn-space-3)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "figma_px": 16.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-space-fluid-4",
       "css_value": "var(--syn-space-4)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "figma_px": 28.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-112",
+      "css_value": "7rem",
+      "figma_px": 112.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-12",
+      "css_value": ".75rem",
+      "figma_px": 12.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-128",
+      "css_value": "8rem",
+      "figma_px": 128.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-16",
+      "css_value": "1rem",
+      "figma_px": 16.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-160",
+      "css_value": "10rem",
+      "figma_px": 160.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-20",
+      "css_value": "1.25rem",
+      "figma_px": 20.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-24",
+      "css_value": "1.5rem",
+      "figma_px": 24.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-28",
+      "css_value": "1.75rem",
+      "figma_px": 28.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-32",
+      "css_value": "2rem",
+      "figma_px": 32.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-36",
+      "css_value": "2.25rem",
+      "figma_px": 36.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-4",
+      "css_value": ".25rem",
+      "figma_px": 4.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-40",
+      "css_value": "2.5rem",
+      "figma_px": 40.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-44",
+      "css_value": "2.75rem",
+      "figma_px": 44.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-48",
+      "css_value": "3rem",
+      "figma_px": 48.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-52",
+      "css_value": "3.25rem",
+      "figma_px": 52.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-56",
+      "css_value": "3.5rem",
+      "figma_px": 56.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-60",
+      "css_value": "3.75rem",
+      "figma_px": 60.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-64",
+      "css_value": "4rem",
+      "figma_px": 64.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-72",
+      "css_value": "4.5rem",
+      "figma_px": 72.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-8",
+      "css_value": ".5rem",
+      "figma_px": 8.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-80",
+      "css_value": "5rem",
+      "figma_px": 80.0,
+      "requires_browser_validation": false
+    },
+    {
+      "css_variable": "--syn-spacing-96",
+      "css_value": "6rem",
+      "figma_px": 96.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-tracking-display",
@@ -219,8 +357,8 @@
     {
       "css_variable": "--syn-type-body",
       "css_value": "var(--syn-type-base)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "figma_px": 16.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-type-card-heading",
@@ -230,27 +368,27 @@
     },
     {
       "css_variable": "--syn-type-display",
-      "css_value": "clamp(2rem, 5.5vw, 4rem)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "css_value": "2.5rem",
+      "figma_px": 40.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-type-heading",
-      "css_value": "clamp(1.15rem, 2.4vw, 1.55rem)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "css_value": "1.25rem",
+      "figma_px": 20.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-type-page-title",
-      "css_value": "clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "css_value": "2rem",
+      "figma_px": 32.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-type-section",
-      "css_value": "clamp(1.5rem, 1.25rem + 1.25vw, 2.125rem)",
-      "figma_px": null,
-      "requires_browser_validation": true
+      "css_value": "1.5rem",
+      "figma_px": 24.0,
+      "requires_browser_validation": false
     },
     {
       "css_variable": "--syn-type-sm",
@@ -270,8 +408,8 @@
       "--syn-card-padding": {
         "css_variable": "--syn-card-padding",
         "css_value": "var(--syn-space-2)",
-        "figma_px": null,
-        "requires_browser_validation": true
+        "figma_px": 12.0,
+        "requires_browser_validation": false
       },
       "--syn-control-height": {
         "css_variable": "--syn-control-height",
@@ -281,20 +419,20 @@
       },
       "--syn-control-padding-block": {
         "css_variable": "--syn-control-padding-block",
-        "css_value": ".3rem",
-        "figma_px": 4.8,
+        "css_value": "var(--syn-spacing-4)",
+        "figma_px": 4.0,
         "requires_browser_validation": false
       },
       "--syn-panel-padding-default": {
         "css_variable": "--syn-panel-padding-default",
         "css_value": "var(--syn-space-2)",
-        "figma_px": null,
-        "requires_browser_validation": true
+        "figma_px": 12.0,
+        "requires_browser_validation": false
       },
       "--syn-row-padding-block": {
         "css_variable": "--syn-row-padding-block",
-        "css_value": ".4rem",
-        "figma_px": 6.4,
+        "css_value": "var(--syn-spacing-8)",
+        "figma_px": 8.0,
         "requires_browser_validation": false
       }
     },
@@ -302,8 +440,8 @@
       "--syn-card-padding": {
         "css_variable": "--syn-card-padding",
         "css_value": "var(--syn-space-3)",
-        "figma_px": null,
-        "requires_browser_validation": true
+        "figma_px": 16.0,
+        "requires_browser_validation": false
       },
       "--syn-control-height": {
         "css_variable": "--syn-control-height",
@@ -313,20 +451,20 @@
       },
       "--syn-control-padding-block": {
         "css_variable": "--syn-control-padding-block",
-        "css_value": ".7rem",
-        "figma_px": 11.2,
+        "css_value": "var(--syn-spacing-12)",
+        "figma_px": 12.0,
         "requires_browser_validation": false
       },
       "--syn-panel-padding-default": {
         "css_variable": "--syn-panel-padding-default",
-        "css_value": "clamp(1rem, 2.8vw, 1.75rem)",
-        "figma_px": null,
-        "requires_browser_validation": true
+        "css_value": "var(--syn-panel-inset)",
+        "figma_px": 16.0,
+        "requires_browser_validation": false
       },
       "--syn-row-padding-block": {
         "css_variable": "--syn-row-padding-block",
-        "css_value": ".7rem",
-        "figma_px": 11.2,
+        "css_value": "var(--syn-spacing-12)",
+        "figma_px": 12.0,
         "requires_browser_validation": false
       }
     },
@@ -334,8 +472,8 @@
       "--syn-card-padding": {
         "css_variable": "--syn-card-padding",
         "css_value": "var(--syn-space-4)",
-        "figma_px": null,
-        "requires_browser_validation": true
+        "figma_px": 28.0,
+        "requires_browser_validation": false
       },
       "--syn-control-height": {
         "css_variable": "--syn-control-height",
@@ -345,19 +483,19 @@
       },
       "--syn-control-padding-block": {
         "css_variable": "--syn-control-padding-block",
-        "css_value": ".95rem",
-        "figma_px": 15.2,
+        "css_value": "var(--syn-spacing-16)",
+        "figma_px": 16.0,
         "requires_browser_validation": false
       },
       "--syn-panel-padding-default": {
         "css_variable": "--syn-panel-padding-default",
         "css_value": "var(--syn-space-4)",
-        "figma_px": null,
-        "requires_browser_validation": true
+        "figma_px": 28.0,
+        "requires_browser_validation": false
       },
       "--syn-row-padding-block": {
         "css_variable": "--syn-row-padding-block",
-        "css_value": "1rem",
+        "css_value": "var(--syn-spacing-16)",
         "figma_px": 16.0,
         "requires_browser_validation": false
       }

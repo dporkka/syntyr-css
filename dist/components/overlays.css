@@ -41,7 +41,7 @@
       max-block-size: min(70dvh, 24rem);
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: .35rem;
+      padding: var(--syn-spacing-4);
       border-color: var(--syn-border-floating);
       background: var(--syn-surface-floating);
     }
@@ -72,10 +72,10 @@
     &.syn-dropdown__item {
       display: flex;
       align-items: center;
-      gap: .65rem;
+      gap: var(--syn-spacing-12);
       inline-size: 100%;
       min-block-size: 2.75rem;
-      padding-block: .65rem;
+      padding-block: var(--syn-spacing-12);
       /* Cap horizontal padding when enlarged text consumes the narrow menu. */
       padding-inline: min(.75rem, 4vw);
       margin: 0;
@@ -111,7 +111,7 @@
       height: 0;
       border: 0;
       border-block-start: 1px solid var(--syn-border-subtle);
-      margin: .35rem .5rem;
+      margin: var(--syn-spacing-4) .5rem;
     }
     &.syn-dropdown__shortcut {
       margin-inline-start: auto;
@@ -136,7 +136,7 @@
       align-content: center;
     }
     &.syn-details[open] summary { color: var(--syn-accent); }
-    &.syn-details p { color: var(--syn-muted); margin: .6rem 0 0; }
+    &.syn-details p { color: var(--syn-muted); margin: var(--syn-spacing-8) 0 0; }
     @media (forced-colors: active) {
       &.syn-popover, &.syn-dialog, &.syn-details { border-color: CanvasText; }
       &.syn-dropdown__item:where(:hover, :focus-visible, [aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {

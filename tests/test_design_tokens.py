@@ -42,6 +42,14 @@ class DesignTokenTests(unittest.TestCase):
                             category, name = value[1:-1].split(".")
                             target = tokens[category][name]
                             self.assertEqual(token["$type"], target["$type"])
+                            visited = {value}
+                            while isinstance(target["$value"], str):
+                                value = target["$value"]
+                                self.assertNotIn(value, visited)
+                                visited.add(value)
+                                category, name = value[1:-1].split(".")
+                                target = tokens[category][name]
+                                self.assertEqual(token["$type"], target["$type"])
                             self.assertIsInstance(target["$value"], dict)
 
     def test_cli_writes_json_and_rejects_unknown_mode(self):
