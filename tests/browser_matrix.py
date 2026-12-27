@@ -182,34 +182,44 @@ def assert_page(browser, name: str, viewport: int) -> None:
         assert page.locator('body').get_attribute('data-syn-theme') == 'studio'
         assert page.get_by_role('heading', level=1).count() == 1
         assert page.locator('.site-showcase-card').count() == 3
-        assert page.locator('.site-theme-swatch').count() == 7
-        preview = page.get_by_role('img', name='Illustrative Grid-themed SaaS dashboard with navigation, key metrics and a chart. No live data.')
-        assert preview.count() == 1
-        assert preview.evaluate('e => getComputedStyle(e).colorScheme') == 'dark'
-        palette_nav = page.get_by_role('navigation', name='Explore published themes')
-        assert palette_nav.count() == 1
-        for theme, expected_scheme in (('studio', 'light'), ('grid', 'dark'), ('noir', 'dark')):
-            link = palette_nav.locator(f'.site-palette-link[data-syn-theme="{theme}"]')
-            assert link.get_attribute('href') == '#theme-comparison'
-            assert link.evaluate('e => getComputedStyle(e).colorScheme') == expected_scheme
-            assert link.is_visible()
+        assert page.locator('.site-theme-swatch').count() == 15
+        page.keyboard.press('Tab')
+        assert page.evaluate("document.activeElement.classList.contains('site-skip')"), 'skip link first in tab order'
+        assert page.locator('.site-skip').bounding_box()['y'] >= 0, 'skip link must become visible'
+        picker = page.get_by_role('radiogroup', name='Preview a theme')
+        current = picker.get_by_role('radio', name='Grid')
+        assert current.is_checked()
+        page.locator('.site-preview-source summary').click()
+        current.focus()
+        for theme, scheme in (('noir', 'dark'), ('studio', 'light'), ('grid', 'dark')):
+            page.keyboard.press('ArrowRight')
+            radio = picker.get_by_role('radio', name=theme.title())
+            assert radio.is_checked()
+            board = page.locator('.site-preview-board:visible')
+            assert board.count() == 1
+            assert board.get_attribute('data-syn-theme') == theme
+            assert board.evaluate('e => getComputedStyle(e).colorScheme') == scheme
+            assert f'data-syn-theme="{theme}"' in page.locator('.site-preview-code').inner_text()
+        page.locator('.site-preview-source summary').click()
         assert page.locator('#grid').evaluate('e => getComputedStyle(e).colorScheme') == 'dark'
         assert page.locator('#business').evaluate('e => getComputedStyle(e).colorScheme') == 'light'
         for path in ('examples/saas-workflows.html', 'examples/business.html',
                      'examples/console.html', 'examples/landing.html'):
             assert page.locator(f'a[href="{path}"]').count() >= 1, (name, path)
         cards = [page.locator('.site-showcase-card').nth(i).bounding_box() for i in range(3)]
-        if viewport < 700:
+        # Three 19rem columns with 1rem gutters collapse to two on tablets.
+        width = page.locator('.site-showcase-grid').bounding_box()['width']
+        if width < 624:
             assert cards[0]['y'] < cards[1]['y'] < cards[2]['y'], cards
+        elif width < 944:
+            assert cards[0]['x'] < cards[1]['x'] and cards[0]['x'] == cards[2]['x'], cards
+            assert cards[0]['y'] == cards[1]['y'] < cards[2]['y'], cards
         else:
             assert cards[0]['x'] < cards[1]['x'] < cards[2]['x'], cards
         code_styles = page.locator('.site-code code').evaluate_all(
             'elements => elements.map(e => getComputedStyle(e).whiteSpace)'
         )
         assert code_styles and all(style == 'pre-wrap' for style in code_styles), code_styles
-        page.keyboard.press('Tab')
-        assert page.evaluate("document.activeElement.classList.contains('site-skip')"), 'skip link first in tab order'
-        assert page.locator('.site-skip').bounding_box()['y'] >= 0, 'skip link must become visible'
         if viewport == 1280:
             trigger = page.get_by_role('button', name='Try native popover')
             trigger.click()

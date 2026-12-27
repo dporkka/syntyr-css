@@ -68,11 +68,13 @@ class HomeShowcaseContract(unittest.TestCase):
     def test_hero_shows_real_published_palette_choices_without_runtime_javascript(self):
         hero = self.html.split('<section class="site-hero"', 1)[1].split('</section>', 1)[0]
         self.assertIn('class="site-hero-gallery"', hero)
-        self.assertIn('class="site-hero-palette-nav" aria-label="Explore published themes"', hero)
-        self.assertIn('class="site-preview-board" data-syn-theme="grid"', hero)
+        self.assertIn('class="site-hero-palette-nav" role="radiogroup" aria-labelledby="preview-label"', hero)
+        self.assertIn('name="preview" id="preview-grid" value="grid" checked', hero)
         for theme in ("studio", "grid", "noir"):
             with self.subTest(theme=theme):
                 self.assertIn(f'class="site-palette-link" data-syn-theme="{theme}"', hero)
+                self.assertIn(f'class="site-preview-board sample-{theme}" data-syn-theme="{theme}"', hero)
+                self.assertIn(f'<span class="sample-{theme}">{theme}</span>', hero)
         self.assertIn('href="#theme-comparison"', hero)
         self.assertIn("No live data", hero)
         self.assertIn('data-syn-theme="studio" id="top"', self.html)

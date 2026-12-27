@@ -115,8 +115,13 @@ def add_public_library_navigation(files):
             links.append(f'<a href="{escape(href, quote=True)}"{current}>{escape(label)}</a>')
         nav = ('<nav class="syn-cluster" aria-label="Browse public library" data-public-library-nav>'
                + " ".join(links) + '</nav>')
-        html, count = re.subn(r"<main\b[^>]*>", lambda match: match.group() + "\n" + nav,
-                              html, count=1)
+        marker = "<!-- public-library-nav -->"
+        if marker in html:
+            count = html.count(marker)
+            html = html.replace(marker, nav)
+        else:
+            html, count = re.subn(r"<main\b[^>]*>", lambda match: match.group() + "\n" + nav,
+                                  html, count=1)
         if count != 1:
             raise ValueError("Missing public library navigation mount: " + path)
         files[path] = html.encode("utf-8")
