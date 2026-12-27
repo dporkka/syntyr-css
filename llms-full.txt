@@ -182,14 +182,20 @@ gutters so a layout gets one consistent answer. [Fluent layout and spacing][flue
 
 ## Responsive layout
 
-| Available width | Page gutter | Content gap | Section gap | Layout |
-| --- | ---: | ---: | ---: | --- |
-| Below 600px | 16px | 16px | 32px | One reading column. Dashboard regions span 24 tracks. |
-| 600–839px | 24px | 24px | 48px | Dashboard cards may use two 12-track spans where the container fits. |
-| 840px and above | 32px | 24px | 64px | Add supporting panels or a navigation rail where both regions remain usable. Dashboard cards default to three 8-track spans. |
+| Viewport width | Page gutter | Content gap | Section gap |
+| --- | ---: | ---: | ---: |
+| Below 600px | 16px | 16px | 32px |
+| 600–839px | 24px | 24px | 48px |
+| 840px and above | 32px | 24px | 64px |
 
-Measure the viewport for application-shell changes and the containing region
-for cards and embedded content. Preserve selection, input and focus when a
+Dashboard cards use the width **inside the dashboard container**. Below
+37.5rem (600px at the default root), each card spans 24 tracks. From 37.5rem,
+the default span is 12 tracks. From 52.5rem (840px), the default is 8 tracks.
+A page with wide viewport gutters or a navigation rail may reach those
+container thresholds later.
+
+Add a navigation rail or supporting pane where both regions remain usable.
+Preserve selection, input and focus when a
 layout changes. Keep supplementary content reachable after a pane moves or
 collapses. Wrap toolbars and navigation in reading order. Give genuinely
 two-dimensional content, such as tables, its own labeled scroll region.

@@ -28,6 +28,7 @@ class DesignTokenTests(unittest.TestCase):
         self.assertEqual(tokens["semantic"]["border-focus"]["$type"], "color")
         self.assertNotIn("type-heading", tokens["foundation"])
         self.assertNotIn("space-fluid-1", tokens["foundation"])
+        self.assertNotIn("content-gap", tokens["foundation"])
         self.assertNotIn("surface-raised", tokens["semantic"])
 
     def test_every_alias_resolves_to_same_typed_token_for_every_mode(self):

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Learn shared UI design principles, accessible component states, semantic HTML compositions, and static palette contrast checks in Syntyr CSS.">
-  <meta name="syntyr-source-sha256" content="fdb5e6e203bb5d09998872a85a5c656c50d19736c3cb0c1641a674d9afdecee5">
+  <meta name="syntyr-source-sha256" content="6d880a2f02b2d1fc09fa56a50387817bb046434ac176d39a7576f30d3804da40">
   <meta name="theme-color" content="#f5f7fb">
   <title>Design principles and conformance contract — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/design-principles">
@@ -85,11 +85,10 @@ gutters so a layout gets one consistent answer. <a href="https://fluent2.microso
 <table tabindex="0">
 <thead>
 <tr>
-<th>Available width</th>
+<th>Viewport width</th>
 <th style="text-align:right">Page gutter</th>
 <th style="text-align:right">Content gap</th>
 <th style="text-align:right">Section gap</th>
-<th>Layout</th>
 </tr>
 </thead>
 <tbody>
@@ -98,26 +97,28 @@ gutters so a layout gets one consistent answer. <a href="https://fluent2.microso
 <td style="text-align:right">16px</td>
 <td style="text-align:right">16px</td>
 <td style="text-align:right">32px</td>
-<td>One reading column. Dashboard regions span 24 tracks.</td>
 </tr>
 <tr>
 <td>600–839px</td>
 <td style="text-align:right">24px</td>
 <td style="text-align:right">24px</td>
 <td style="text-align:right">48px</td>
-<td>Dashboard cards may use two 12-track spans where the container fits.</td>
 </tr>
 <tr>
 <td>840px and above</td>
 <td style="text-align:right">32px</td>
 <td style="text-align:right">24px</td>
 <td style="text-align:right">64px</td>
-<td>Add supporting panels or a navigation rail where both regions remain usable. Dashboard cards default to three 8-track spans.</td>
 </tr>
 </tbody>
 </table>
-<p>Measure the viewport for application-shell changes and the containing region
-for cards and embedded content. Preserve selection, input and focus when a
+<p>Dashboard cards use the width <strong>inside the dashboard container</strong>. Below
+37.5rem (600px at the default root), each card spans 24 tracks. From 37.5rem,
+the default span is 12 tracks. From 52.5rem (840px), the default is 8 tracks.
+A page with wide viewport gutters or a navigation rail may reach those
+container thresholds later.</p>
+<p>Add a navigation rail or supporting pane where both regions remain usable.
+Preserve selection, input and focus when a
 layout changes. Keep supplementary content reachable after a pane moves or
 collapses. Wrap toolbars and navigation in reading order. Give genuinely
 two-dimensional content, such as tables, its own labeled scroll region.

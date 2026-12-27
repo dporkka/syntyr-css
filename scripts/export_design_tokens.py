@@ -24,7 +24,7 @@ ALIAS = re.compile(r"var\(--syn-([a-z0-9-]+)\)")
 FOUNDATIONS = (
     "type-xs", "type-sm", "type-base", "type-body",
     "space-1", "space-2", "space-3", "space-4", "space-5",
-    "content-max", "content-gap", "control-height", "control-padding-block",
+    "content-max", "control-height", "control-padding-block",
     "row-padding-block", "card-padding", "panel-padding-default",
 )
 SEMANTIC = (
