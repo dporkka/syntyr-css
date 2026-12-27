@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../dist/syntyr.recipes.css">
   <style>
     .skip-link { position:absolute; top:-10rem; left:1rem; z-index:10; } .skip-link:focus { top:1rem; }
-    .demo-section { margin-block:1.5rem; } .demo-section > h2 { margin-block:0 var(--syn-spacing-12); }
+    .demo-section { margin-block:1.5rem; } .demo-section > h2 { margin-block:0 var(--syn-spacing-12, .75rem); }
     #projects, #activity { --syn-dashboard-span-medium: 24; }
     #projects { --syn-dashboard-span-expanded: 15; }
     #activity { --syn-dashboard-span-expanded: 9; }
@@ -56,7 +56,7 @@
         <section id="projects" class="syn-app-card" aria-labelledby="projects-heading">
           <div class="syn-app-card-header"><h2 id="projects-heading" class="syn-heading">Projects</h2><span class="syn-caption">DEMO DATA</span></div>
           <div class="syn-table-wrap" role="region" aria-labelledby="projects-heading" tabindex="0">
-            <table class="syn-table syn-table--striped">
+            <table class="syn-table">
               <caption class="syn-caption" style="text-align:start">Illustrative project status</caption>
               <thead><tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th></tr></thead>
               <tbody>
