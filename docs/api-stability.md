@@ -15,7 +15,8 @@ reviewed consistently before `1.0.0`. It is not a new compatibility guarantee.
 | Documented `--syn-*` design-token names | Public prerelease API | Stable names, not fixed default values |
 | New documented component-local layout variables | Experimental alpha.5 opt-in API | Evaluate for stability after responsive review |
 | `.syn-list`, `.syn-list--compact`, `.syn-list--accent` and list-local gap/padding properties | Experimental alpha.5 core additions; semantic mode keeps native markers | Evaluate accessibility, nested rhythm and RTL before v1 |
-| `--syn-space-fluid-1` through `--syn-space-fluid-4` | Experimental alpha.5 opt-in tokens; bounded fluid spacing with fixed-unit fallback; no default layout changes | Evaluate browser behavior and typography/zoom interaction before v1 |
+| `--syn-space-fluid-1` through `--syn-space-fluid-4` | Experimental alpha.5 tokens that select fixed steps from the shared spacing ramp at 600px and 840px | Evaluate browser behavior and typography/zoom interaction before v1 |
+| `--syn-space-1` through `--syn-space-5` | Alpha.5 maps these existing names to 4px, 12px, 16px, 28px and 40px at the default root size | Review layouts that depended on the previous 6px and 18px values |
 | `data-syn-color-space="oklch"` | Experimental alpha.5 presentation opt-in | Evaluate perceptual color/contrast before v1 |
 | `data-syn-theme` and documented `data-syn-*` state hooks | Public prerelease API | Stable names and meanings |
 | `syntyr.semantic.css` and `.syn-semantic` | Opt-in prerelease API | Stable scoped semantics after audit |

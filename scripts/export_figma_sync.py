@@ -30,8 +30,15 @@ def build_plan():
                     v['scopes']=['TEXT_FILL'] if role=='text-subtle' else ['STROKE_COLOR'] if role.startswith('border-') or role=='focus-ring' else ['FRAME_FILL','SHAPE_FILL','TEXT_FILL','STROKE_COLOR']
                 else:
                     v['scopes']=['CORNER_RADIUS'] if role=='radius' else [] if role=='cut' else ['FONT_SIZE'] if role.startswith('type-') else ['WIDTH_HEIGHT'] if role in ('content-max','control-height') else ['GAP']
-                if isinstance(value,str):
-                    v['alias']=identifiers[value[1:-1]]
+                if isinstance(value, str):
+                    target = value[1:-1]
+                    while True:
+                        category, target_role = target.split(".", 1)
+                        target_value = groups[category][target_role]["$value"]
+                        if not isinstance(target_value, str):
+                            break
+                        target = target_value[1:-1]
+                    v['alias'] = identifiers[target]
                 elif kind=='color':
                     v['value']=dict(zip(('r','g','b'),value['components']),a=value.get('alpha',1))
                 else:

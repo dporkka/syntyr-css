@@ -24,7 +24,7 @@
     &.syn-email-item { min-inline-size: 0; border-block-end: 1px solid var(--syn-border-subtle); }
     &.syn-email-item:last-child { border-block-end: 0; }
     &.syn-email-item > a {
-      display: grid; gap: .3rem; padding: var(--syn-space-2);
+      display: grid; gap: var(--syn-spacing-4); padding: var(--syn-space-2);
       min-block-size: var(--syn-control-height); min-inline-size: 0;
       color: var(--syn-text); text-decoration: none; overflow-wrap: anywhere;
     }
@@ -38,7 +38,7 @@
     &.syn-email-item[data-syn-unread="true"] > a { font-weight: 650; }
     &.syn-email-item[data-syn-unread="true"] .syn-email-subject::before {
       content: ""; display: inline-block; vertical-align: middle;
-      inline-size: .5rem; block-size: .5rem; margin-inline-end: .45rem;
+      inline-size: .5rem; block-size: .5rem; margin-inline-end: var(--syn-spacing-8);
       border-radius: 50%; background: var(--syn-accent);
     }
     &.syn-email-meta { display: flex; flex-wrap: wrap; align-items: baseline;
@@ -53,7 +53,7 @@
     /* Message view is for trusted UI data; hosts must sanitize rich content. */
     &.syn-email-message {
       display: grid; align-content: start; gap: var(--syn-space-3);
-      min-inline-size: 0; padding: clamp(.75rem, 2vw, 1.5rem);
+      min-inline-size: 0; padding: var(--syn-panel-padding-default);
       border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius);
       background: var(--syn-surface); color: var(--syn-text);
     }
@@ -67,7 +67,7 @@
     &.syn-email-compose { display: grid; gap: var(--syn-space-3); min-inline-size: 0; }
     &.syn-email-recipient-list {
       display: flex; flex-wrap: wrap; align-items: center;
-      gap: .4rem; min-inline-size: 0; padding: 0; margin: 0; list-style: none;
+      gap: var(--syn-spacing-8); min-inline-size: 0; padding: 0; margin: 0; list-style: none;
     }
     &.syn-email-recipient-list > li { min-inline-size: 0; overflow-wrap: anywhere; }
     &.syn-email-compose .syn-textarea { min-block-size: 12rem; }

@@ -43,8 +43,8 @@
     container-type: inline-size;
   }
   :where(.syn-root.syn-field--floating, .syn-root .syn-field--floating) > :where(.syn-input, .syn-textarea) {
-    padding-block-start: 1.35rem;
-    padding-block-end: .4rem;
+    padding-block-start: var(--syn-spacing-20);
+    padding-block-end: var(--syn-spacing-8);
     min-block-size: 3.3rem;
   }
   :where(.syn-root.syn-field--floating, .syn-root .syn-field--floating) > .syn-floating-label {
@@ -97,7 +97,7 @@
       color: var(--syn-text);
       font-size: var(--syn-type-sm);
       line-height: 1.4;
-      margin-block-end: .35rem;
+      margin-block-end: var(--syn-spacing-4);
     }
   }
 
@@ -109,7 +109,7 @@
   }
   :where(.syn-root.syn-timeline, .syn-root .syn-timeline) > li {
     position: relative;
-    margin-inline-start: .35rem;
+    margin-inline-start: var(--syn-spacing-4);
     padding-block: 0 var(--syn-space-3);
     padding-inline-start: var(--syn-space-3);
     border-inline-start: 2px solid var(--syn-frame);
@@ -198,7 +198,7 @@
   :where(.syn-root.syn-resource-outline, .syn-root .syn-resource-outline) :is(summary, a) {
     box-sizing: border-box;
     min-block-size: 2.75rem;
-    padding: .55rem .7rem;
+    padding: var(--syn-spacing-8) var(--syn-spacing-12);
     border-radius: var(--syn-radius);
     color: inherit;
     line-height: 1.5;

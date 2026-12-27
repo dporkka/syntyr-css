@@ -28,6 +28,7 @@ class DesignTokenTests(unittest.TestCase):
         self.assertEqual(tokens["semantic"]["border-focus"]["$type"], "color")
         self.assertNotIn("type-heading", tokens["foundation"])
         self.assertNotIn("space-fluid-1", tokens["foundation"])
+        self.assertNotIn("content-gap", tokens["foundation"])
         self.assertNotIn("surface-raised", tokens["semantic"])
 
     def test_every_alias_resolves_to_same_typed_token_for_every_mode(self):
@@ -42,6 +43,14 @@ class DesignTokenTests(unittest.TestCase):
                             category, name = value[1:-1].split(".")
                             target = tokens[category][name]
                             self.assertEqual(token["$type"], target["$type"])
+                            visited = {value}
+                            while isinstance(target["$value"], str):
+                                value = target["$value"]
+                                self.assertNotIn(value, visited)
+                                visited.add(value)
+                                category, name = value[1:-1].split(".")
+                                target = tokens[category][name]
+                                self.assertEqual(token["$type"], target["$type"])
                             self.assertIsInstance(target["$value"], dict)
 
     def test_cli_writes_json_and_rejects_unknown_mode(self):

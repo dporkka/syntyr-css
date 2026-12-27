@@ -20,11 +20,11 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 DENSITIES = ("compact", "comfortable", "spacious")
 ALIAS = re.compile(r"var\(--syn-([a-z0-9-]+)\)")
-# Fluid tokens can change under @supports; a fallback is not their portable value.
+# Viewport-dependent tokens are omitted from the portable snapshot.
 FOUNDATIONS = (
     "type-xs", "type-sm", "type-base", "type-body",
     "space-1", "space-2", "space-3", "space-4", "space-5",
-    "content-max", "content-gap", "control-height", "control-padding-block",
+    "content-max", "control-height", "control-padding-block",
     "row-padding-block", "card-padding", "panel-padding-default",
 )
 SEMANTIC = (
@@ -60,23 +60,28 @@ def export_tokens(theme: str, density: str = "comfortable") -> dict:
         if token is None:
             raise ValueError(f"Unsupported palette dimension: {name}")
         result["palette"][name] = token
-    # First collect literals; aliases can only point to existing typed literals.
-    for name in FOUNDATIONS:
+    spacing = tuple(name.removeprefix("--syn-") for name in base
+                    if re.fullmatch(r"--syn-spacing-[0-9]+", name))
+    foundations = (*spacing, *FOUNDATIONS)
+    # Store typed values before aliases so references can preserve their CSS names.
+    for name in foundations:
         value = base[f"--syn-{name}"]
         token = dimension(value)
         if token is not None:
             result["foundation"][name] = token
     for group, names, declarations in (
-        ("foundation", FOUNDATIONS, base), ("semantic", SEMANTIC, semantic)
+        ("foundation", foundations, base), ("semantic", SEMANTIC, semantic)
     ):
         for name in names:
             match = ALIAS.fullmatch(declarations[f"--syn-{name}"])
             if not match:
                 continue
             target_name = match.group(1)
+            if target_name == "panel-inset":
+                continue
             for target_group in ("palette", "foundation"):
                 target = result[target_group].get(target_name)
-                if target is not None and isinstance(target["$value"], dict):
+                if target is not None:
                     result[group][name] = {
                         "$type": target["$type"],
                         "$value": "{" + target_group + "." + target_name + "}",

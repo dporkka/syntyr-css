@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Status: experimental 0.3.0-alpha.5 candidate; no v1 stability promise. This document names the intended public contracts so that changes can be reviewed…">
-  <meta name="syntyr-source-sha256" content="35077bf675d85e00562ba457cbe2556aba1b09604e00d68f31d45746e989b382">
+  <meta name="syntyr-source-sha256" content="13262a4f5af69ca1cfba62882cbe7e820bceb3938869375acd5a658de3ae994b">
   <meta name="theme-color" content="#f5f7fb">
   <title>SYNTYR CSS public API and prerelease stability — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/api-stability">
@@ -85,8 +85,13 @@ reviewed consistently before <code>1.0.0</code>. It is not a new compatibility g
 </tr>
 <tr>
 <td><code>--syn-space-fluid-1</code> through <code>--syn-space-fluid-4</code></td>
-<td>Experimental alpha.5 opt-in tokens; bounded fluid spacing with fixed-unit fallback; no default layout changes</td>
+<td>Experimental alpha.5 tokens that select fixed steps from the shared spacing ramp at 600px and 840px</td>
 <td>Evaluate browser behavior and typography/zoom interaction before v1</td>
+</tr>
+<tr>
+<td><code>--syn-space-1</code> through <code>--syn-space-5</code></td>
+<td>Alpha.5 maps these existing names to 4px, 12px, 16px, 28px and 40px at the default root size</td>
+<td>Review layouts that depended on the previous 6px and 18px values</td>
 </tr>
 <tr>
 <td><code>data-syn-color-space=&quot;oklch&quot;</code></td>

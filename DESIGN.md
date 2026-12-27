@@ -23,9 +23,9 @@ typography:
     fontWeight: 400
     lineHeight: 1.55
 spacing:
-  xs: "0.375rem"
+  xs: "0.25rem"
   sm: "0.75rem"
-  md: "1.125rem"
+  md: "1rem"
   lg: "1.75rem"
   xl: "2.5rem"
 rounded:

@@ -1,7 +1,7 @@
 @layer syn.components {
   /* All component rules match the root itself or a descendant, never a host sibling. */
   :where(.syn-root, .syn-root *) {
-    &.syn-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block-start: 1.5rem; }
+    &.syn-actions { display: flex; flex-wrap: wrap; gap: var(--syn-spacing-12); margin-block-start: 1.5rem; }
     &.syn-button {
       display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
       min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) var(--syn-button-padding-inline, 1rem);
@@ -19,7 +19,7 @@
     &.syn-button--outline:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-accent))); }
     &.syn-button--danger { color: var(--syn-button-color, var(--syn-danger)); border-color: var(--syn-button-border-color, var(--syn-danger)); background: var(--syn-button-bg, transparent); }
     &.syn-button--danger:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, color-mix(in srgb, var(--syn-danger), transparent 88%)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-danger))); }
-    &.syn-button--small { min-height: 2.25rem; padding: .4rem .65rem; font-size: var(--syn-type-xs); }
+    &.syn-button--small { min-height: 2.25rem; padding: var(--syn-spacing-8) var(--syn-spacing-12); font-size: var(--syn-type-xs); }
     /* Decorative, caller-supplied icon; works with native buttons and links. */
     &.syn-action-icon {
       display: inline-flex; flex: none; align-items: center; justify-content: center;
@@ -32,7 +32,7 @@
     &.syn-button--icon {
       min-inline-size: max(2.75rem, var(--syn-control-height));
       inline-size: max(2.75rem, var(--syn-control-height));
-      padding-inline: .6rem;
+      padding-inline: var(--syn-spacing-8);
     }
     &.syn-button--ghost { background: var(--syn-button-bg, transparent); border-color: var(--syn-button-border-color, transparent); }
     &.syn-button--ghost:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-frame)); }
@@ -43,6 +43,9 @@
     }
     &.syn-button[aria-busy="true"] { cursor: progress; }
       &.syn-button:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
+    @media (any-pointer: coarse) {
+      &.syn-button--small { min-block-size: 2.75rem; }
+    }
     @media (forced-colors: active) {
       &.syn-button { border-color: ButtonText; }
       &.syn-button--primary { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
