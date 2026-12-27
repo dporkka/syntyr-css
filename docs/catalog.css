@@ -40,6 +40,7 @@
   .catalog-release-label { align-self: center; color: var(--syn-muted); font: 700 .72rem/1.4 var(--syn-font-ui, var(--syn-font)); text-transform: uppercase; max-inline-size: 100%; overflow-wrap: anywhere; }
 
   .catalog-card > .syn-muted { margin: 0; }
+  #catalog-clear { margin: var(--syn-spacing-8, .5rem); }
   .catalog-sample-theme {
     display: flex; align-items: center; flex-wrap: wrap; min-inline-size: 0;
     gap: var(--syn-spacing-8, .5rem); font-size: var(--syn-type-sm, .875rem); font-weight: 600;
@@ -50,7 +51,7 @@
     background: linear-gradient(135deg, var(--syn-accent) 50%, var(--syn-bg) 50%);
   }
   .catalog-sample-theme select {
-    margin-inline-start: auto; inline-size: auto; max-inline-size: 100%; min-inline-size: 0;
+    flex: 1 1 9rem; inline-size: auto; max-inline-size: 100%; min-inline-size: 0;
     min-block-size: 2.75rem; font-weight: 400;
   }
   .catalog-preview { min-width: 0; padding: 1rem; border: 1px solid var(--syn-border-subtle, var(--syn-frame)); background: var(--syn-surface-recessed, var(--syn-bg)); overflow: auto; }

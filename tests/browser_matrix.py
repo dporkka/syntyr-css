@@ -39,7 +39,8 @@ def assert_page(browser, name: str, viewport: int) -> None:
     if name == "docs/catalog.html":
         # Existing catalog script remains isolated from consumer CSS.
         assert page.locator('script[src="catalog.js"]').count() == 1
-        assert page.locator("script").count() == 1
+        assert page.locator('script[src="playground-snippet.js"]').count() == 1
+        assert page.locator("script").count() == 2
     elif name == "docs/blocks.html":
         # New Blocks gallery script is documentation-only as well.
         assert page.locator('script[src="blocks.js"]').count() == 1
