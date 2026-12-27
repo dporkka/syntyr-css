@@ -2,6 +2,8 @@
 
 > MIT-licensed CSS-first interface system for accessible SaaS, business, and futuristic interfaces. No required JavaScript, build tool, or runtime dependencies. Read release boundaries before generating markup.
 
+Syntyr is part of the Adavaro developer infrastructure family. [Adavaro entry point](https://ui.adavaro.com/) is an additional website; existing documentation and immutable release URLs remain supported. The `syn-*` public API is unchanged.
+
 The **published immutable release** is v0.3.0-alpha.4 (Grid, Noir, Studio). The main branch currently represents an **unreleased v0.3.0-alpha.5 candidate** with additional themes and modules. Documentation follows current source unless it explicitly refers to the published tag; verify availability against the version you actually install.
 
 ## Choose the right representation
