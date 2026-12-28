@@ -253,7 +253,7 @@
     }
     &.syn-switch-control > input[type="checkbox"][role="switch"] {
       appearance: none; flex: none; inline-size: 2.75rem; block-size: 1.5rem;
-      margin: 0; border: 2px solid var(--syn-border-default);
+      margin: 0; border: 2px solid var(--syn-border-control);
       border-radius: 999px; background: var(--syn-surface-recessed);
       color: var(--syn-text); position: relative; cursor: pointer;
     }

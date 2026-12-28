@@ -53,7 +53,7 @@ def assert_page(browser, name: str, viewport: int) -> None:
     if name == "examples/minimalist-patterns.html":
         assert "light-dark(" in css, (name, css)
     else:
-        assert css in ("#76e7f7", "#f1b574", "#2458c6", "#ffb36b", "#65e8a0", "#155ac8", "#313a45"), (name, css)
+        assert css in ("#76e7f7", "#f1b574", "#304ffe", "#ffb36b", "#65e8a0", "#155ac8", "#313a45"), (name, css)
     if name == "examples/native-elements.html" and viewport == 320:
         # A native file input must not force a semantic fieldset grid track
         # wider than the viewport. Check the offending region, not only body.
@@ -189,11 +189,11 @@ def assert_page(browser, name: str, viewport: int) -> None:
         assert page.evaluate("document.activeElement.classList.contains('site-skip')"), 'skip link first in tab order'
         assert page.locator('.site-skip').bounding_box()['y'] >= 0, 'skip link must become visible'
         picker = page.get_by_role('radiogroup', name='Preview a theme')
-        current = picker.get_by_role('radio', name='Grid')
+        current = picker.get_by_role('radio', name='Studio')
         assert current.is_checked()
         page.locator('.site-preview-source summary').click()
         current.focus()
-        for theme, scheme in (('noir', 'dark'), ('studio', 'light'), ('grid', 'dark')):
+        for theme, scheme in (('graphite', 'dark'), ('grid', 'dark'), ('noir', 'dark'), ('studio', 'light')):
             page.keyboard.press('ArrowRight')
             radio = picker.get_by_role('radio', name=theme.title())
             assert radio.is_checked()
@@ -328,13 +328,13 @@ def assert_page(browser, name: str, viewport: int) -> None:
         expected = {
             "grid": ("#76e7f7", "dark"),
             "noir": ("#f1b574", "dark"),
-            "studio": ("#2458c6", "light"),
+            "studio": ("#304ffe", "light"),
             "industrial": ("#ffb36b", "dark"),
             "terminal": ("#65e8a0", "dark"),
             "corporate": ("#155ac8", "light"),
             "minimal": ("#313a45", "light"),
             "paper": ("#3d3932", "light"),
-            "graphite": ("#c7d0db", "dark"),
+            "graphite": ("#91a4ff", "dark"),
             "sage": ("#315e46", "light"),
             "carbon": ("#83B6FF", "dark"),
             "midnight": ("#89B4FF", "dark"),

@@ -8066,7 +8066,7 @@
     {
       "name": "--syn-panel-radius",
       "module": "components/layout.css",
-      "description": "Per-panel border radius; defaults to square corners.",
+      "description": "Per-panel border radius. Defaults to 1.5 times the active theme radius.",
       "stylesheets": [
         "components/layout.css",
         "presets/cinematic.css",

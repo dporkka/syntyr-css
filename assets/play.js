@@ -3,11 +3,11 @@ const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const bind = (s,f) => $(s).addEventListener('click', f);
 function theme(dark) {
- document.body.classList.toggle('dark',dark);
+ document.body.dataset.synTheme=dark?'graphite':'studio';
  $('.mode').setAttribute('aria-pressed',dark);
  $('.mode use').setAttribute('href', dark ? '#sun' : '#moon');
 }
-bind('.mode',()=>theme(!document.body.classList.contains('dark')));
+bind('.mode',()=>theme(document.body.dataset.synTheme!=='graphite'));
 bind('#invite',()=>$('#add').showModal());
 $('#member').onsubmit=e=>{
  e.preventDefault();

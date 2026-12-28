@@ -13,8 +13,8 @@
     --syn-type-heading: 1.25rem;
     --syn-type-section: 1.5rem;
     --syn-type-display: 2.5rem;
-    --syn-type-page-title: 2rem;
-    --syn-type-card-heading: 1.125rem;
+    --syn-type-page-title: 1.75rem;
+    --syn-type-card-heading: 1rem;
     --syn-leading-body: 1.55;
     --syn-tracking-display: -.045em;
     /* One 4px spacing ramp at a 16px root. Use semantic roles for composition. */
@@ -57,15 +57,15 @@
     --syn-panel-inset: var(--syn-spacing-16);
     --syn-panel-padding-default: var(--syn-panel-inset);
     --syn-cut: .9rem;
-    --syn-radius: .25rem;
+    --syn-radius: .5rem;
     --syn-line: 1.55;
     --syn-control-height: 2.75rem;
     --syn-control-padding-block: var(--syn-spacing-12);
     --syn-row-padding-block: var(--syn-spacing-12);
     --syn-card-padding: var(--syn-space-3);
-    --syn-shadow-sm: 0 1px 3px rgb(0 0 0 / 8%);
-    --syn-shadow-raised: 0 8px 24px rgb(0 0 0 / 12%);
-    --syn-shadow-overlay: 0 20px 70px rgb(0 0 0 / 45%);
+    --syn-shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
+    --syn-shadow-raised: 0 1px 3px rgb(0 0 0 / 5%), 0 4px 12px rgb(0 0 0 / 6%);
+    --syn-shadow-overlay: 0 4px 12px rgb(0 0 0 / 8%), 0 20px 56px rgb(0 0 0 / 18%);
     --syn-ease: cubic-bezier(.2, .8, .2, 1);
     --syn-ease-enter: cubic-bezier(.16, 1, .3, 1);
     --syn-duration-fast: 150ms;
@@ -85,8 +85,8 @@
   }
   @media (min-width: 52.5em) {
     :where(.syn-root) {
-      --syn-type-section: 1.75rem;
-      --syn-type-page-title: 2.5rem;
+      --syn-type-section: 1.5rem;
+      --syn-type-page-title: 2rem;
       --syn-type-display: 4rem;
       --syn-page-gutter: var(--syn-spacing-32);
       --syn-section-space: var(--syn-spacing-64);
@@ -183,21 +183,21 @@
   /* Neutral default; named palettes override it independently. */
   :where(.syn-root, .syn-root[data-syn-theme="studio"], .syn-root [data-syn-theme="studio"]) {
     color-scheme: light;
-    --syn-bg: #f5f7fb;
+    --syn-bg: #f8f9fa;
     --syn-surface: #ffffff;
-    --syn-surface-hi: #eaf0f8;
-    --syn-text: #15233a;
-    --syn-muted: #4b5d76;
-    --syn-accent: #2458c6;
+    --syn-surface-hi: #f1f2f4;
+    --syn-text: #171717;
+    --syn-muted: #52525b;
+    --syn-accent: #304ffe;
     --syn-accent-2: #176b80;
     --syn-on-accent: #ffffff;
-    --syn-frame: #b8c6d8;
-    --syn-frame-strong: #6685b2;
+    --syn-frame: #d7d9de;
+    --syn-frame-strong: #777b86;
     --syn-danger: #ad2637;
     --syn-success: #17694b;
     --syn-warning: #92500a;
     --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
-    --syn-radius: .25rem;
+    --syn-radius: .5rem;
     --syn-cut: .9rem;
   }
   :where(.syn-root[data-syn-theme="grid"], .syn-root [data-syn-theme="grid"]) {
@@ -337,16 +337,16 @@
   }
   :where(.syn-root[data-syn-theme="graphite"], .syn-root [data-syn-theme="graphite"]) {
     color-scheme: dark;
-    --syn-bg: #141516;
-    --syn-surface: #1c1e20;
-    --syn-surface-hi: #272a2d;
-    --syn-text: #f0f1f2;
-    --syn-muted: #b6bac0;
-    --syn-accent: #c7d0db;
+    --syn-bg: #0a0a0b;
+    --syn-surface: #111214;
+    --syn-surface-hi: #1c1d21;
+    --syn-text: #f5f5f5;
+    --syn-muted: #a1a1aa;
+    --syn-accent: #91a4ff;
     --syn-accent-2: #9fb4cc;
-    --syn-on-accent: #181a1c;
-    --syn-frame: #6b7179;
-    --syn-frame-strong: #949ca5;
+    --syn-on-accent: #0a0a0b;
+    --syn-frame: #36373e;
+    --syn-frame-strong: #858895;
     --syn-danger: #ffa9a9;
     --syn-success: #9ce0b7;
     --syn-warning: #f2cb86;
@@ -475,41 +475,41 @@
   @supports (color: light-dark(white, black)) {
     :where(.syn-root[data-syn-theme="auto"], .syn-root [data-syn-theme="auto"]) {
       color-scheme: light dark;
-      --syn-bg: light-dark(#f5f7fb, #080f19);
+      --syn-bg: light-dark(#f8f9fa, #080f19);
       --syn-surface: light-dark(#ffffff, #111f2c);
-      --syn-surface-hi: light-dark(#eaf0f8, #172a3b);
-      --syn-text: light-dark(#15233a, #edf9ff);
-      --syn-muted: light-dark(#4b5d76, #adbfca);
-      --syn-accent: light-dark(#2458c6, #76e7f7);
+      --syn-surface-hi: light-dark(#f1f2f4, #172a3b);
+      --syn-text: light-dark(#171717, #edf9ff);
+      --syn-muted: light-dark(#52525b, #adbfca);
+      --syn-accent: light-dark(#304ffe, #76e7f7);
       --syn-accent-2: light-dark(#176b80, #f7b06c);
       --syn-on-accent: light-dark(#ffffff, #07121a);
-      --syn-frame: light-dark(#b8c6d8, #345569);
-      --syn-frame-strong: light-dark(#6685b2, #5086a0);
+      --syn-frame: light-dark(#d7d9de, #345569);
+      --syn-frame-strong: light-dark(#777b86, #5086a0);
       --syn-danger: light-dark(#ad2637, #ffaaa4);
       --syn-success: light-dark(#17694b, #8ce6bb);
       --syn-warning: light-dark(#92500a, #ffd08b);
       --syn-accent-soft: light-dark(color-mix(in srgb, var(--syn-accent) 9%, transparent), color-mix(in srgb, var(--syn-accent) 11%, transparent));
-      --syn-radius: .25rem;
+      --syn-radius: .5rem;
       --syn-cut: .9rem;
     }
     :where(.syn-root[data-syn-theme="auto"][data-syn-auto-dark="neutral"],
            .syn-root [data-syn-theme="auto"][data-syn-auto-dark="neutral"]) {
       color-scheme: light dark;
-      --syn-bg: light-dark(#f5f7fb, #141516);
-      --syn-surface: light-dark(#ffffff, #1c1e20);
-      --syn-surface-hi: light-dark(#eaf0f8, #272a2d);
-      --syn-text: light-dark(#15233a, #f0f1f2);
-      --syn-muted: light-dark(#4b5d76, #b6bac0);
-      --syn-accent: light-dark(#2458c6, #c7d0db);
+      --syn-bg: light-dark(#f8f9fa, #0a0a0b);
+      --syn-surface: light-dark(#ffffff, #111214);
+      --syn-surface-hi: light-dark(#f1f2f4, #1c1d21);
+      --syn-text: light-dark(#171717, #f5f5f5);
+      --syn-muted: light-dark(#52525b, #a1a1aa);
+      --syn-accent: light-dark(#304ffe, #91a4ff);
       --syn-accent-2: light-dark(#176b80, #9fb4cc);
-      --syn-on-accent: light-dark(#ffffff, #181a1c);
-      --syn-frame: light-dark(#b8c6d8, #6b7179);
-      --syn-frame-strong: light-dark(#6685b2, #949ca5);
+      --syn-on-accent: light-dark(#ffffff, #0a0a0b);
+      --syn-frame: light-dark(#d7d9de, #36373e);
+      --syn-frame-strong: light-dark(#777b86, #858895);
       --syn-danger: light-dark(#ad2637, #ffa9a9);
       --syn-success: light-dark(#17694b, #9ce0b7);
       --syn-warning: light-dark(#92500a, #f2cb86);
       --syn-accent-soft: light-dark(color-mix(in srgb, var(--syn-accent) 9%, transparent), color-mix(in srgb, var(--syn-accent) 9%, transparent));
-      --syn-radius: .25rem;
+      --syn-radius: .5rem;
       --syn-cut: .9rem;
     }
   }
@@ -918,7 +918,7 @@
     &.syn-panel {
       position: relative; padding: var(--syn-panel-padding, var(--syn-panel-padding-default, var(--syn-spacing-16))); overflow-wrap: anywhere;
       color: var(--syn-panel-color, var(--syn-text)); border: var(--syn-panel-border-width, 1px) solid var(--syn-panel-border-color, var(--syn-border-subtle));
-      border-radius: var(--syn-panel-radius, 0);
+      border-radius: var(--syn-panel-radius, calc(var(--syn-radius) * 1.5));
       background: var(--syn-panel-bg, var(--syn-surface));
       min-width: 0;
     }
@@ -985,12 +985,12 @@
     &.syn-muted { color: var(--syn-text-subtle); }
     &.syn-mono { font-family: var(--syn-mono); font-variant-numeric: tabular-nums; }
     &.syn-caption { overflow-wrap: anywhere; color: var(--syn-text-subtle); font: 500 var(--syn-type-xs)/1.5 var(--syn-font-ui); letter-spacing: .04em; }
-    &.syn-metric { margin: .5rem 0 0; font: 650 clamp(2.2rem, 5vw, 3.3rem)/1.1 var(--syn-font-display); font-variant-numeric: tabular-nums; letter-spacing: -.06em; }
+    &.syn-metric { margin: .5rem 0 0; font: 650 clamp(2.2rem, 5vw, 3.3rem)/1.1 var(--syn-font-display); font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
     &.syn-rule { border: 0; border-top: 1px solid var(--syn-frame); margin-block: 1.25rem; }
-    &.syn-badge { display: inline-flex; width: fit-content; max-width: 100%; overflow-wrap: anywhere; align-items: center; gap: var(--syn-spacing-8); padding: var(--syn-spacing-4) var(--syn-spacing-8); border: 1px solid var(--syn-border-subtle); background: var(--syn-surface-raised); color: var(--syn-text); font: 650 var(--syn-type-xs)/1.25 var(--syn-font-ui); letter-spacing: .04em; }
+    &.syn-badge { display: inline-flex; width: fit-content; max-width: 100%; overflow-wrap: anywhere; align-items: center; gap: var(--syn-spacing-8); padding: var(--syn-spacing-4) var(--syn-spacing-8); border: 1px solid var(--syn-border-subtle); background: var(--syn-surface-raised); color: var(--syn-text); font: 650 var(--syn-type-xs)/1.25 var(--syn-font-ui); letter-spacing: .01em; border-radius: var(--syn-radius); }
     /* Accented badge is explicit; status indicators belong to .syn-status. */
     &.syn-badge--accent { border-color: var(--syn-frame); background: var(--syn-accent-soft); color: var(--syn-accent); }
-    &.syn-alert { padding: var(--syn-spacing-12) 1rem; border-inline-start: 3px solid var(--syn-accent); background: var(--syn-surface); color: var(--syn-text); }
+    &.syn-alert { border-radius: var(--syn-radius); padding: var(--syn-spacing-12) 1rem; border-inline-start: 3px solid var(--syn-accent); background: var(--syn-surface); color: var(--syn-text); }
     &.syn-alert--danger { border-inline-start-color: var(--syn-danger); }
     &.syn-alert--success { border-inline-start-color: var(--syn-success); }
     &.syn-alert--warning { border-inline-start-color: var(--syn-warning); }
@@ -1063,13 +1063,14 @@
       min-width: 0; max-width: 100%; text-align: center; overflow-wrap: anywhere;
       border: var(--syn-button-border-width, 1px) solid var(--syn-button-border-color, var(--syn-border-control)); border-radius: var(--syn-button-radius, var(--syn-radius));
       background: var(--syn-button-bg, var(--syn-surface-interactive)); color: var(--syn-button-color, var(--syn-text));
-      text-decoration: none; font: 600 var(--syn-type-sm)/1.2 var(--syn-font-ui); letter-spacing: -.005em;
+      text-decoration: none; font: 600 var(--syn-type-sm)/1.2 var(--syn-font-ui); letter-spacing: -.01em;
       cursor: pointer; transition: background-color var(--syn-duration-fast) var(--syn-ease), border-color var(--syn-duration-fast) var(--syn-ease), color var(--syn-duration-fast) var(--syn-ease);
     }
     &.syn-button:where(:not(:disabled):not([aria-disabled="true"]):hover) { border-color: var(--syn-button-hover-border-color, var(--syn-border-hover)); background: var(--syn-button-hover-bg, var(--syn-surface-hover)); }
     &.syn-button:where(:not(:disabled):not([aria-disabled="true"]):active) { box-shadow: inset 0 2px 3px rgb(0 0 0 / 14%); }
     &.syn-button--primary { background: var(--syn-button-bg, var(--syn-accent)); border-color: var(--syn-button-border-color, var(--syn-accent)); color: var(--syn-button-color, var(--syn-on-accent)); }
     &.syn-button--primary:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-primary-hover-bg)); border-color: var(--syn-button-hover-border-color, var(--syn-on-accent)); color: var(--syn-button-hover-color, var(--syn-on-accent)); }
+    &.syn-button--primary:where(:not(:disabled):not([aria-disabled="true"]):hover:not(:active)) { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--syn-on-accent) 30%, transparent); }
     &.syn-button--outline { background: var(--syn-button-bg, transparent); border-color: var(--syn-button-border-color, var(--syn-accent)); color: var(--syn-button-color, var(--syn-accent)); }
     &.syn-button--outline:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-accent))); }
     &.syn-button--danger { color: var(--syn-button-color, var(--syn-danger)); border-color: var(--syn-button-border-color, var(--syn-danger)); background: var(--syn-button-bg, transparent); }
@@ -1097,7 +1098,7 @@
       box-shadow: inset 0 0 0 2px currentColor;
       color: var(--syn-accent);
     }
-    &.syn-button[aria-busy="true"] { cursor: progress; }
+    &.syn-button[aria-busy="true"] { cursor: progress; border-style: dashed; }
     &.syn-button:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
     @media (any-pointer: coarse) {
       &.syn-button--small { min-block-size: 2.75rem; }
@@ -1120,10 +1121,10 @@
   /* All component rules match the root itself or a descendant, never a host sibling. */
   :where(.syn-root, .syn-root *) {
     &.syn-form { display: grid; gap: var(--syn-content-gap); }
-    &.syn-label { display: grid; gap: var(--syn-spacing-4); font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
+    &.syn-label { display: grid; gap: var(--syn-spacing-8); font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
     &.syn-input, &.syn-select, &.syn-textarea {
       width: 100%; min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) var(--syn-spacing-12);
-      border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-control)); background: var(--syn-field-bg, var(--syn-bg));
+      border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-control)); background: var(--syn-field-bg, var(--syn-surface));
       border-radius: var(--syn-field-radius, var(--syn-radius)); color: var(--syn-field-color, var(--syn-text));
     }
     /* Enhanced native select only on engines with customizable select pickers.
@@ -1441,12 +1442,16 @@
     }
     &.syn-dropdown__shortcut {
       margin-inline-start: auto;
+      padding-inline: var(--syn-spacing-4);
+      border-radius: var(--syn-radius);
+      background: var(--syn-surface-recessed);
       color: var(--syn-text-subtle);
       font: 450 var(--syn-type-xs)/1.3 var(--syn-mono);
     }
     &.syn-dialog {
       margin: auto;
-      padding: var(--syn-page-gutter);
+      border-radius: calc(var(--syn-radius) * 2);
+      padding: var(--syn-panel-inset);
       overflow-wrap: anywhere;
       scroll-padding-block: var(--syn-spacing-12);
       border-color: var(--syn-border-floating);
@@ -1546,10 +1551,10 @@
     }
     /* Bounded, keyboard-scrollable overflow for large native tables. */
     &.syn-table-wrap--scroll { max-block-size: var(--syn-table-scroll-height, 24rem); overflow: auto; }
-    &.syn-table { width: 100%; border-collapse: collapse; text-align: start; font: var(--syn-type-sm)/1.55 var(--syn-font-ui); }
+    &.syn-table { width: 100%; border-collapse: collapse; text-align: start; font: var(--syn-type-sm)/1.55 var(--syn-font-ui); font-variant-numeric: tabular-nums; }
     &.syn-table th, &.syn-table td { padding: var(--syn-row-padding-block) var(--syn-spacing-12); border-block-end: 1px solid var(--syn-border-subtle); overflow-wrap: anywhere; }
     &.syn-table caption { text-align: start; padding-block-end: var(--syn-spacing-8); }
-    &.syn-table thead th { background: var(--syn-surface-recessed); }
+    &.syn-table thead th { font-weight: 600; background: var(--syn-surface-hi); }
     &.syn-table thead th:where([aria-sort="ascending"], [aria-sort="descending"]) { color: var(--syn-text); }
     /* Keep identifiers and quantities on one line only when explicitly requested. */
     &.syn-table .syn-cell--nowrap { white-space: nowrap; }
@@ -1652,7 +1657,7 @@
     &.syn-stat-label { color: var(--syn-muted); font: 650 .8125rem/1.4 var(--syn-mono); letter-spacing: .05em; }
     &.syn-stat-value { margin: .5rem 0 0; color: var(--syn-text); font: 650 clamp(1.7rem, 4vw, 2.4rem)/1.1 var(--syn-mono); font-variant-numeric: tabular-nums; }
     &.syn-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--syn-space-2); }
-    &.syn-empty { display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--syn-space-2); min-height: 12rem; padding: var(--syn-space-4); border: 1px dashed var(--syn-frame); background: var(--syn-surface); }
+    &.syn-empty { border-radius: calc(var(--syn-radius) * 1.5); display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--syn-space-2); min-height: 12rem; padding: var(--syn-space-4); border: 1px dashed var(--syn-frame); background: var(--syn-surface); }
     &.syn-empty > :where(h2, h3, p) { margin-block: 0; }
     &.syn-pricing { display: grid; gap: var(--syn-space-2); grid-template-columns: minmax(0, 1fr); }
     &.syn-price-card { display: flex; flex-direction: column; gap: var(--syn-space-3); min-width: 0; border: 1px solid var(--syn-frame); padding: var(--syn-space-4); background: var(--syn-surface); }
@@ -2414,7 +2419,7 @@
     &.syn-app-nav a:where(:hover, [aria-current="page"]) {
       color: var(--syn-accent); background: var(--syn-accent-soft);
     }
-    &.syn-app-nav a[aria-current="page"] { box-shadow: inset 3px 0 var(--syn-accent); }
+    &.syn-app-nav a[aria-current="page"] { font-weight: 700; box-shadow: inset 3px 0 var(--syn-accent); }
     &.syn-app-nav a[aria-current="page"]:dir(rtl) { box-shadow: inset -3px 0 var(--syn-accent); }
     &.syn-workspace { width: 100%; min-width: 0; overflow-wrap: anywhere; padding: var(--syn-page-gutter); }
     /* Optional resizable split workspace. CSS owns only layout and state
@@ -2495,7 +2500,7 @@
     &.syn-kpi-grid .syn-stat-value { font-variant-numeric: tabular-nums; }
     &.syn-app-card {
       min-width: 0; overflow-wrap: anywhere; padding: var(--syn-card-padding);
-      border: 1px solid var(--syn-border-subtle); border-radius: var(--syn-radius);
+      border: 1px solid var(--syn-border-subtle); border-radius: calc(var(--syn-radius) * 1.5);
       background: var(--syn-surface); color: var(--syn-text);
       box-shadow: var(--syn-shadow-sm);
     }
@@ -2882,7 +2887,7 @@
       width: min(100%, var(--syn-command-width, 36rem));
       min-inline-size: 0; overflow-wrap: anywhere;
       overflow: hidden; border: 1px solid var(--syn-border-floating);
-      border-radius: var(--syn-radius); background: var(--syn-surface-floating);
+      border-radius: calc(var(--syn-radius) * 2); background: var(--syn-surface-floating);
       color: var(--syn-text); box-shadow: var(--syn-shadow-overlay);
     }
     /* Reuse visual command styles in an opt-in native dialog. No default JS. */
@@ -2928,6 +2933,7 @@
       display: block; color: var(--syn-muted); font-size: var(--syn-type-xs);
     }
     &.syn-command-key {
+      box-shadow: 0 1px 0 var(--syn-border-default);
       display: inline-block; font: 500 var(--syn-type-xs)/1.3 var(--syn-mono);
       color: var(--syn-muted); padding: .25rem var(--syn-spacing-8);
       border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius);

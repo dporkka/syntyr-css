@@ -17,7 +17,7 @@ class FigmaHandoffTests(unittest.TestCase):
         self.assertEqual(tokens["--syn-space-1"]["figma_px"], 4)
         self.assertEqual(tokens["--syn-space-5"]["figma_px"], 40)
         self.assertEqual(tokens["--syn-control-height"]["figma_px"], 44)
-        self.assertEqual(tokens["--syn-radius"]["figma_px"], 4)
+        self.assertEqual(tokens["--syn-radius"]["figma_px"], 8)
         self.assertEqual(tokens["--syn-type-sm"]["figma_px"], 14)
         self.assertEqual(tokens["--syn-type-heading"]["figma_px"], 20)
         self.assertFalse(tokens["--syn-spacing-16"]["requires_browser_validation"])

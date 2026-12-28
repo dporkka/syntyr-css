@@ -20,7 +20,7 @@ class DesignMarkdownContract(unittest.TestCase):
         frontmatter = sections[1]
         for key in ("version: alpha", "name: Syntyr Studio", "colors:", "typography:", "spacing:", "rounded:", "components:"):
             self.assertIn(key, frontmatter)
-        self.assertIn('primary: "#2458c6"', frontmatter)
+        self.assertIn('primary: "#304ffe"', frontmatter)
         self.assertIn('textColor: "{colors.on-primary}"', frontmatter)
         self.assertNotIn("borderColor:", frontmatter, "Google DESIGN.md component schema has no borderColor key")
 
@@ -37,8 +37,8 @@ class DesignMarkdownContract(unittest.TestCase):
         spec.loader.exec_module(module)
         css = TOKENS.read_text(encoding="utf-8")
         original = module.build_frontmatter(css)
-        modified = module.build_frontmatter(css.replace("--syn-accent: #2458c6;", "--syn-accent: #3458c6;", 1))
-        self.assertIn('primary: "#2458c6"', original)
+        modified = module.build_frontmatter(css.replace("--syn-accent: #304ffe;", "--syn-accent: #3458c6;", 1))
+        self.assertIn('primary: "#304ffe"', original)
         self.assertIn('primary: "#3458c6"', modified)
         self.assertNotEqual(original, modified)
 

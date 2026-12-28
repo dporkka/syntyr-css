@@ -80,3 +80,12 @@
   .playground-comparison-card h3, .playground-comparison-card p { margin: 0; }
   .playground-comparison-card iframe { display: block; height: 24rem; border: 0; max-width: none; }
 }
+
+@layer docs {
+  #playground-title { max-inline-size:28ch; font-size:var(--syn-type-page-title); letter-spacing:-.03em; }
+  .playground-layout { gap:var(--syn-content-gap); }
+  .playground-editor, .playground-view { box-shadow:var(--syn-shadow-sm); }
+  .playground-layout h2 { font:600 var(--syn-type-heading)/1.3 var(--syn-font-ui); margin:0; letter-spacing:-.02em; }
+  .playground-controls { padding-block-end:var(--syn-spacing-16); border-block-end:1px solid var(--syn-border-subtle); }
+  .playground-code { font-size:var(--syn-type-sm); line-height:1.6; }
+}

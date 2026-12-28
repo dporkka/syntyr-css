@@ -15,7 +15,7 @@ class DesignTokenTests(unittest.TestCase):
         studio = export_tokens("studio", "compact")
         grid = export_tokens("grid", "compact")
         comfortable = export_tokens("studio", "comfortable")
-        self.assertEqual(studio["palette"]["accent"]["$value"]["hex"], "#2458C6")
+        self.assertEqual(studio["palette"]["accent"]["$value"]["hex"], "#304FFE")
         self.assertNotEqual(studio["palette"]["accent"], grid["palette"]["accent"])
         self.assertEqual(studio["foundation"]["control-height"]["$value"], {"value": 2.25, "unit": "rem"})
         self.assertEqual(comfortable["foundation"]["control-height"]["$value"], {"value": 2.75, "unit": "rem"})

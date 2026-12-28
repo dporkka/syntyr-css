@@ -2,10 +2,10 @@
   /* All component rules match the root itself or a descendant, never a host sibling. */
   :where(.syn-root, .syn-root *) {
     &.syn-form { display: grid; gap: var(--syn-content-gap); }
-    &.syn-label { display: grid; gap: var(--syn-spacing-4); font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
+    &.syn-label { display: grid; gap: var(--syn-spacing-8); font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
     &.syn-input, &.syn-select, &.syn-textarea {
       width: 100%; min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) var(--syn-spacing-12);
-      border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-control)); background: var(--syn-field-bg, var(--syn-bg));
+      border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-control)); background: var(--syn-field-bg, var(--syn-surface));
       border-radius: var(--syn-field-radius, var(--syn-radius)); color: var(--syn-field-color, var(--syn-text));
     }
     /* Enhanced native select only on engines with customizable select pickers.

@@ -3,16 +3,16 @@ version: alpha
 name: Syntyr Studio
 description: "Framework-neutral, CSS-first Syntyr design contract; Studio reference palette."
 colors:
-  primary: "#2458c6"
+  primary: "#304ffe"
   secondary: "#176b80"
-  background: "#f5f7fb"
+  background: "#f8f9fa"
   surface: "#ffffff"
-  surface-raised: "#eaf0f8"
-  text: "#15233a"
-  muted: "#4b5d76"
+  surface-raised: "#f1f2f4"
+  text: "#171717"
+  muted: "#52525b"
   on-primary: "#ffffff"
-  border: "#b8c6d8"
-  border-strong: "#6685b2"
+  border: "#d7d9de"
+  border-strong: "#777b86"
   danger: "#ad2637"
   success: "#17694b"
   warning: "#92500a"
@@ -29,7 +29,7 @@ spacing:
   lg: "1.75rem"
   xl: "2.5rem"
 rounded:
-  default: "0.25rem"
+  default: "0.5rem"
 components:
   application:
     backgroundColor: "{colors.background}"
@@ -167,3 +167,20 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
 See [theme customization](docs/theme-customization.md), [accessibility guidance](docs/accessibility.md), [component documentation](docs/components.md), [component authoring](docs/component-authoring.md), [architecture](ARCHITECTURE.md), and [AI integration](docs/agent-integration.md). The contents of those living files and the actual CSS API take precedence over examples from other companies.
+
+## Application and site review
+
+Use Studio for a light workspace and Graphite for its dark counterpart in the source candidate. For a system preference use `data-syn-theme="auto" data-syn-auto-dark="neutral"`. Grid and Noir stay available for explicit selection. Keep example palettes scoped to their own containers. Use the named palette on the root so that native controls, foregrounds and boundaries change together.
+
+| Decision | Default at 16px root | Review |
+| --- | --- | --- |
+| Hierarchy | 28–32px page, 24px section, 16px card, 14px UI | Keep headings short. Keep display type and decorative artwork in marketing sections. |
+| Composition | 4px steps, 8px between related controls, 16px between groups | Increase panel padding from 16 to 20 to 24px as space permits. Retain the density setting for compact workspaces. |
+| Geometry | 8px controls, 12px panels, 16px dialogs in Studio and Graphite | Use a quiet border for grouping and a stronger edge for fields. Use an overlay shadow only for floating content. |
+| Navigation | 44px targets, an edge marker and weight for the current route | Keep the current item visible when the navigation collapses. Return focus to the opener on Escape. |
+| Data | Tabular figures, end alignment for quantities, units in the heading | Preserve sort direction, accessible column names and the selected row during keyboard navigation. |
+| Feedback | Use text plus a visual cue for validation, selection and progress | Exercise idle, hover, focus, pressed, disabled, busy, error, empty and success states where applicable. |
+
+Use the same dashboard data at every breakpoint. Start with a single column, expand related summaries to halves or thirds, and use the 24-column layout for asymmetric dashboard groups. Let the available container width determine when labels and values fit. Keep charts paired with a readable value and time range.
+
+Run `python3 tests/precision_browser.py` after building the site. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to a local Chromium binary if needed. Set `SYNTYR_REVIEW_DIR` to save desktop and mobile views in both modes. Compare the homepage, catalog and playground with the actual rendered components before accepting a change.
