@@ -616,7 +616,7 @@ class BrowserTests(unittest.TestCase):
             "e => getComputedStyle(e, '::before').content"), 'none')
         self.assertEqual(style('#wrap', 'white-space'), 'normal')
         self.assertEqual(style('#numeric', 'white-space'), 'nowrap')
-        self.assertEqual(style('#numeric', 'text-align'), 'right')
+        self.assertEqual(style('#numeric', 'text-align'), 'end')
         self.assertEqual(style('#row > :first-child', 'border-inline-start-width'), '3px')
         self.assertEqual(style('#row > :first-child', 'border-inline-start-color'),
                          'rgb(36, 88, 198)')

@@ -214,6 +214,29 @@ forced colors and reduced motion. Include manual keyboard and screen-reader
 checks for dialogs, selection controls, status messages and error recovery.
 [WCAG 2.2][wcag] · [Apple accessibility][apple-access]
 
+## Theme and component decisions
+
+- Use `--syn-border-control` for the edges of fields and neutral buttons.
+  It resolves to each theme’s strong frame. Keep `--syn-border-default`
+  for lower-emphasis structure. Check contrast against the canvas, panel
+  and raised surface when customizing a palette.
+- Show a persistent pressed state independently of keyboard focus. A toggle
+  uses an inset edge, with a double underline in forced colors. Keep
+  `aria-pressed` synchronized with application state.
+- Keep a preview override local. In the [catalog](catalog.html), choose
+  **Example theme** to inspect one component. Choose **Catalog** to follow
+  the page again. **Copy full page** includes the effective theme and the
+  release-specific CSS links. **Copy HTML** preserves the original fragment.
+
+[Geist](https://vercel.com/geist/introduction) and
+[Radix Themes](https://www.radix-ui.com/themes/docs/theme/color) inform
+the separation of interactive and decorative colors.
+[Stripe](https://docs.stripe.com/stripe-apps/design) and
+[Raycast](https://www.raycast.com/) inform the placement of actions near
+their content and keyboard access to search recovery.
+[Resend](https://resend.com/design) illustrates consistent brand typography.
+Keep the system font stack and the same spacing tokens across themes.
+
 ## Universal defaults
 
 1. **Information hierarchy:** one clear page purpose, useful heading order,

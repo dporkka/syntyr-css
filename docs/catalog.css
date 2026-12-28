@@ -39,16 +39,32 @@
      viewport. */
   .catalog-release-label { align-self: center; color: var(--syn-muted); font: 700 .72rem/1.4 var(--syn-font-ui, var(--syn-font)); text-transform: uppercase; max-inline-size: 100%; overflow-wrap: anywhere; }
 
-  .catalog-preview { min-width: 0; padding: 1rem; border: 1px solid var(--syn-border-subtle, var(--syn-frame)); background: var(--syn-surface-recessed, var(--syn-bg)); overflow: auto; }
+  .catalog-card > .syn-muted { margin: 0; }
+  #catalog-clear { margin: var(--syn-spacing-8, .5rem); }
+  .catalog-sample-theme {
+    display: flex; align-items: center; flex-wrap: wrap; min-inline-size: 0;
+    gap: var(--syn-spacing-8, .5rem); font-size: var(--syn-type-sm, .875rem); font-weight: 600;
+  }
+  .catalog-sample-theme > span {
+    inline-size: 1.25rem; block-size: 1.25rem; flex: none; border-radius: 50%;
+    border: 1px solid var(--syn-frame-strong, var(--syn-frame));
+    background: linear-gradient(135deg, var(--syn-accent) 50%, var(--syn-bg) 50%);
+  }
+  .catalog-sample-theme select {
+    flex: 1 1 9rem; inline-size: auto; max-inline-size: 100%; min-inline-size: 0;
+    min-block-size: 2.75rem; font-weight: 400;
+  }
+  .catalog-preview { min-width: 0; color: var(--syn-text); padding: 1rem; border: 1px solid var(--syn-border-subtle, var(--syn-frame)); background: var(--syn-surface-recessed, var(--syn-bg)); overflow: auto; }
   .catalog-grid[data-catalog-preview="compact"] .catalog-preview { inline-size: min(100%, 23rem); box-sizing: border-box; justify-self: start; }
   .catalog-preview :where(.syn-panel, .syn-price-card, .syn-stat) { margin: 0; }
   .catalog-preview .syn-pricing { max-width: 100%; }
   .catalog-preview img { max-width: 100%; height: auto; }
   .catalog-preview pre { max-width: 100%; overflow-x: auto; }
   .catalog-code-details { min-width: 0; }
-  .catalog-code-details summary { cursor: pointer; font-weight: 650; }
+  .catalog-code-details summary { cursor: pointer; font-weight: 650; min-block-size: 2.75rem; align-content: center; }
+  .catalog-code-details[open] summary { color: var(--syn-accent); }
   .catalog-source { max-width: 100%; margin-block: .75rem 0; padding: var(--syn-spacing-16, 1rem); border: 1px solid var(--syn-border-subtle, var(--syn-frame)); color: var(--syn-text); background: var(--syn-bg); overflow: auto; font: .82rem/1.55 var(--syn-mono); }
-  .catalog-source code { white-space: pre; }
+  .catalog-source code { white-space: pre-wrap; overflow-wrap: anywhere; }
   .catalog-copy { justify-self: start; }
   .catalog-copy-page { margin-block-start: var(--syn-spacing-12, .75rem); }
   @media (forced-colors: active) { .catalog-preview, .catalog-source { border-color: CanvasText; } }

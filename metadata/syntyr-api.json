@@ -2724,6 +2724,11 @@
       "description": "Theme background color for the scoped Syntyr root."
     },
     {
+      "name": "--syn-border-control",
+      "module": "tokens.css",
+      "description": "Border control design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
       "name": "--syn-border-default",
       "module": "tokens.css",
       "description": "Border default design token from tokens.css; override in the appropriate Syntyr scope when needed."

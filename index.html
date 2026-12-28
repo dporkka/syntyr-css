@@ -25,10 +25,10 @@
     .site-skip { position: absolute; inset-block-start: -10rem; inset-inline-start: 1rem; z-index: 20; }
     .site-skip:focus-visible { inset-block-start: 1rem; }
     .site-header { position: relative; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: .75rem; border-block-end: 1px solid var(--syn-border-subtle); }
-    .site-brand { display: inline-flex; align-items: center; min-block-size: 2rem; font: 750 1.15rem/1 var(--syn-font); letter-spacing: -.055em; }
+    .site-brand { gap: .5rem; color: var(--syn-text); text-decoration: none; display: inline-flex; align-items: center; min-block-size: 2.75rem; font: 750 1.15rem/1 var(--syn-font); letter-spacing: -.055em; }
     .site-brand span { color: var(--syn-muted); font-weight: 500; font-size: .8em; letter-spacing: 0; }
     .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
-    .site-nav a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm)/1.4 var(--syn-font-ui); }
+    .site-nav a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm)/1.4 var(--syn-font-ui); }
     .site-nav a:hover, .site-nav a:focus-visible { color: var(--syn-text); }
     .site-nav > a:last-child { color: var(--syn-accent); }
     .site-nav-group > summary { cursor: pointer; min-block-size: 44px; align-content: center; font: 600 var(--syn-type-sm)/1.4 var(--syn-font-ui); }
@@ -41,7 +41,7 @@
     .site-nav-panel a { min-block-size: 44px; padding-inline: .65rem; overflow-wrap: anywhere; }
     .site-nav-label { margin: .65rem .75rem .1rem; color: var(--syn-muted); font-weight: 650; font-size: var(--syn-type-xs); }
     @media (forced-colors: active) { .site-nav-panel { border-color: CanvasText; } }
-    .site-tertiary-link { display: inline-flex; align-items: center; min-block-size: 2rem; align-self: center; color: var(--syn-muted); text-underline-offset: .2em; font-size: .9rem; }
+    .site-tertiary-link { display: inline-flex; align-items: center; min-block-size: 2.75rem; align-self: center; color: var(--syn-muted); text-underline-offset: .2em; font-size: .9rem; }
     .site-mobile-menu { display: none; position: relative; margin-inline-start: auto; }
     .site-mobile-menu summary { cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 5rem; padding: .55rem .85rem; border: 1px solid var(--syn-border-subtle); border-radius: .4rem; background: var(--syn-surface); list-style: none; color: var(--syn-text); font-weight: 650; }
     .site-mobile-menu summary::-webkit-details-marker { display: none; }
@@ -50,48 +50,57 @@
     .site-mobile-menu nav { position: absolute; inset-block-start: calc(100% + .45rem); inset-inline-end: 0; z-index: 10; min-width: min(17rem, 84vw); display: grid; gap: .15rem; padding: .55rem; border: 1px solid var(--syn-border-subtle); border-radius: .55rem; background: var(--syn-surface); box-shadow: 0 20px 50px rgb(0 0 0 / 16%); }
     .site-mobile-menu nav a { display: flex; align-items: center; min-height: 44px; padding: .55rem .75rem; border-radius: .25rem; text-decoration: none; color: var(--syn-text); }
     .site-mobile-menu nav a:hover, .site-mobile-menu nav a:focus-visible { background: var(--syn-surface-hi); }
+    main > nav.syn-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; border-block-start: 1px solid var(--syn-frame); padding-block: .75rem; }
+    main > nav.syn-cluster a { display: inline-flex; align-items: center; min-block-size: 2.75rem; font: 600 var(--syn-type-sm)/1.5 var(--syn-font-ui); text-underline-offset: .25em; }
+    main > nav.syn-cluster a:first-child { margin-inline-end: auto; }
     .site-hero { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); }
-    .site-kicker { display: inline-flex; flex-wrap: wrap; max-inline-size: 100%; overflow-wrap: anywhere; align-items: center; gap: .65rem; color: var(--syn-accent); font: 700 .78rem/1.5 var(--syn-font-ui); letter-spacing: .11em; text-transform: uppercase; }
+    .site-kicker { display: inline-flex; flex-wrap: wrap; max-inline-size: 100%; overflow-wrap: anywhere; align-items: center; gap: .75rem; color: var(--syn-accent); font: 700 .78rem/1.5 var(--syn-font-ui); letter-spacing: .11em; text-transform: uppercase; }
     .site-kicker::before { content: ""; display: inline-block; inline-size: 1.25rem; block-size: 2px; background: currentColor; }
-    .site-hero h1 { margin-block: .7rem .9rem; max-inline-size: 14ch; font: 690 clamp(2.65rem, 4.5vw + .6rem, 5rem)/1.03 var(--syn-font-display); letter-spacing: -.075em; overflow-wrap: anywhere; }
+    .site-hero h1 { margin-block: .75rem 1rem; max-inline-size: 16ch; text-wrap: balance; font: 690 clamp(2.5rem, 4vw + .5rem, 4.5rem)/1.03 var(--syn-font-display); letter-spacing: -.055em; overflow-wrap: anywhere; }
     .site-hero h1 em { color: var(--syn-accent); font-style: normal; }
     .site-lede { max-inline-size: 52ch; color: var(--syn-muted); font-size: clamp(1rem, 1rem + .2vw, 1.15rem); line-height: 1.5; }
-    .site-hero .syn-actions { margin-block: 1rem .7rem; }
-    .site-hero-resources { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; margin: 0 0 .65rem; font: 600 .85rem/1.5 var(--syn-font-ui); }
-    .site-hero-resources a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--syn-accent); text-underline-offset: .2em; }
-    .site-trust { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; padding: 0; list-style: none; color: var(--syn-muted); font-size: .85rem; }
-    .site-trust li { display: flex; align-items: center; gap: .4rem; }
-    .site-trust li::before { content: ""; inline-size: .4rem; block-size: .4rem; border-radius: 100%; background: var(--syn-success); }
-    .site-preview-source { border: 1px solid var(--syn-border-subtle); border-radius: .6rem; background: var(--syn-surface); padding: .7rem 1rem 1rem; }
-    .site-preview-source summary { cursor: pointer; font: 650 .85rem/1.5 var(--syn-font-ui); color: var(--syn-text); min-height: 2.3rem; padding-block: .4rem; }
+    .site-hero .syn-actions { margin-block: 1.5rem .5rem; }
+    .site-hero-resources { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; margin: 0; font: 600 .85rem/1.5 var(--syn-font-ui); }
+    .site-hero-resources a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--syn-accent); text-underline-offset: .2em; }
+    .site-preview-source { border: 1px solid var(--syn-border-subtle); border-radius: .6rem; background: var(--syn-surface); padding: .25rem 1rem; }
+    .site-preview-source summary { cursor: pointer; font: 650 .85rem/1.5 var(--syn-font-ui); color: var(--syn-text); min-height: 2.75rem; padding-block: .75rem; }
     .site-preview-source summary:hover, .site-preview-source summary:focus-visible { color: var(--syn-accent); }
-    .site-preview-source pre { margin-block: .7rem; font-size: .75rem; line-height: 1.6; }
+    .site-preview-source pre { margin-block: .75rem; font-size: .75rem; line-height: 1.6; }
     .site-preview-code { padding: 1rem; background: var(--syn-surface-recessed); color: var(--syn-text); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--syn-border-subtle); font-family: var(--syn-mono); }
-    .site-preview-source .syn-caption { margin: 0; }
-    .site-hero-gallery { min-width: 0; display: grid; gap: .75rem; }
-    .site-hero-palette-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
-    .site-palette-link { min-width: 0; display: flex; align-items: center; gap: .55rem; padding: .65rem .75rem; border: 1px solid var(--syn-frame); border-radius: .45rem; background: var(--syn-surface); color: var(--syn-text); text-decoration: none; font: 650 .8rem/1.3 var(--syn-font-ui); }
-    .site-palette-link::before { content: ""; flex: none; inline-size: .65rem; block-size: .65rem; border-radius: .15rem; background: var(--syn-accent); box-shadow: 0 0 0 2px var(--syn-bg); }
-    .site-palette-link:hover { border-color: var(--syn-accent); }
-    .site-palette-link:focus-visible { outline-color: var(--syn-accent); }
-    .site-preview-board { min-width: 0; border: 1px solid var(--syn-frame); border-radius: .9rem; background: var(--syn-surface); box-shadow: 0 18px 60px rgb(15 35 60 / 9%); overflow: hidden; }
-    .site-window-top { padding: .85rem 1rem; border-block-end: 1px solid var(--syn-border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .8rem; color: var(--syn-muted); }
-    .site-window-dots { display: flex; gap: .4rem; }
-    .site-window-dots span { inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: var(--syn-frame); }
-    .site-window-dots span:first-child { background: var(--syn-accent); }
-    .site-preview-body { display: grid; grid-template-columns: 6rem minmax(0, 1fr); min-height: 20rem; }
-    .site-preview-rail { padding: 1rem .6rem; border-inline-end: 1px solid var(--syn-border-subtle); background: var(--syn-surface-recessed); }
-    .site-preview-rail span { display: block; block-size: .45rem; margin: .85rem .2rem 1.35rem; background: var(--syn-frame); opacity: .6; border-radius: 1rem; }
-    .site-preview-rail span:nth-child(2) { background: var(--syn-accent); opacity: 1; }
-    .site-preview-main { min-width: 0; padding: clamp(.85rem, 3vw, 1.5rem); }
-    .site-preview-main > p { margin-block-end: .75rem; }
-    .site-preview-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
-    .site-mini-metric { border: 1px solid var(--syn-border-subtle); border-radius: .45rem; padding: .9rem; min-width: 0; }
-    .site-mini-metric strong { display: block; font: 680 clamp(1.1rem, 2.7vw, 1.75rem)/1.2 var(--syn-font-ui); letter-spacing: -.03em; }
+    .site-preview-source .syn-caption { margin: 0 0 .75rem; }
+    .site-hero-gallery { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    .site-picker-head, .site-window-top, .site-chart-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+    .site-picker-head { font-size: var(--syn-type-sm); }
+    .site-picker-head a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+    .site-hero-palette-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); gap: .5rem; }
+    .site-palette-link { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .5rem .25rem; min-block-size: 2.75rem; cursor: pointer; border: 1px solid var(--syn-frame); border-radius: .5rem; background: var(--syn-surface); color: var(--syn-text); font: 650 var(--syn-type-sm)/1.4 var(--syn-font-ui); }
+    .site-palette-link input { margin: 0; inline-size: 1rem; block-size: 1rem; accent-color: var(--syn-accent); cursor: pointer; }
+    .site-palette-link:has(:checked) { box-shadow: inset 0 0 0 2px var(--syn-accent); }
+    .site-palette-link:has(:focus-visible) { outline: 3px solid var(--syn-text); outline-offset: 3px; }
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+      .site-palette-link { transition: transform var(--syn-duration-fast) var(--syn-ease); }
+      .site-palette-link:hover { transform: translateY(-2px); }
+    }
+    @supports not selector(:has(*)) {
+      .site-hero-palette-nav, #preview-label, .sample-studio, .sample-noir { display: none; }
+    }
+    /* The same selection controls the sample and the copyable attribute. */
+    .site-hero-gallery:not(:has(#preview-studio:checked)) .sample-studio,
+    .site-hero-gallery:not(:has(#preview-grid:checked)) .sample-grid,
+    .site-hero-gallery:not(:has(#preview-noir:checked)) .sample-noir { display: none; }
+    .site-preview-board { min-inline-size: 0; border: 1px solid var(--syn-frame); border-radius: .75rem; background: var(--syn-bg); color: var(--syn-text); box-shadow: 0 12px 32px rgb(15 35 60 / 10%); }
+    .site-window-top { padding: .75rem 1rem; border-block-end: 1px solid var(--syn-frame); font-size: var(--syn-type-sm); }
+    .site-window-top span, .site-chart-title span { color: var(--syn-muted); }
+    .site-preview-main { padding: 1rem; }
+    .site-preview-metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .75rem; }
+    .site-mini-metric { padding: .75rem; min-width: 0; }
+    .site-mini-metric strong { display: block; font: 680 clamp(1.25rem, 2vw, 1.75rem)/1.3 var(--syn-font-ui); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
     .site-mini-metric small { color: var(--syn-muted); }
-    .site-chart { margin-block-start: 1rem; display: flex; gap: .45rem; align-items: end; block-size: 6.3rem; border-block-end: 1px solid var(--syn-border-subtle); padding: .5rem .25rem 0; }
-    .site-chart span { flex: 1; block-size: var(--bar); background: color-mix(in srgb, var(--syn-accent) 45%, var(--syn-surface-hi)); border-radius: .2rem .2rem 0 0; }
-    .site-chart span:last-child { background: var(--syn-accent); }
+    .site-chart-title { margin-block: 1rem .75rem; font-size: var(--syn-type-sm); }
+    .site-chart { display: flex; flex-wrap: wrap; gap: .5rem; background: repeating-linear-gradient(to top, var(--syn-frame) 0 1px, transparent 1px 25%) top / 100% 6rem no-repeat; }
+    .site-chart span { flex: 1 0 3ch; text-align: center; color: var(--syn-muted); font: 500 var(--syn-type-xs)/1.5 var(--syn-font-ui); }
+    .site-chart span::before { content: ""; display: block; margin: calc(6rem - var(--bar)) auto .5rem; block-size: var(--bar); max-inline-size: 3rem; background: color-mix(in srgb, var(--syn-accent) 60%, var(--syn-surface)); border-radius: .25rem .25rem 0 0; }
+    .site-chart span:last-child::before { background: var(--syn-accent); }
     .site-section { padding-block: clamp(2.5rem, 6vw, 5rem); border-block-start: 1px solid var(--syn-border-subtle); scroll-margin-block-start: 1.5rem; }
     .site-section-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; margin-block-end: 2rem; }
     .site-section-head > div { min-inline-size: 0; max-inline-size: 100%; }
@@ -111,7 +120,7 @@
     .site-showcase-card h3 { margin: 0; font: 650 1.3rem/1.22 var(--syn-font-display); letter-spacing: -.025em; }
     .site-showcase-card p { margin: 0; color: var(--syn-muted); }
     .site-showcase-card > .syn-button { align-self: flex-start; margin-block-start: auto; }
-    .site-showcase-card > .site-secondary-link { display: inline-flex; align-items: center; min-block-size: 2rem; align-self: flex-start; color: var(--syn-accent); font: 600 .83rem/1.5 var(--syn-font-ui); text-underline-offset: .2em; }
+    .site-showcase-card > .site-secondary-link { display: inline-flex; align-items: center; min-block-size: 2.75rem; align-self: flex-start; color: var(--syn-accent); font: 600 .83rem/1.5 var(--syn-font-ui); text-underline-offset: .2em; }
     .site-section-links { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.2rem; }
     .site-section-links a { min-inline-size: 0; overflow-wrap: anywhere; }
     .site-preview { margin-block: .5rem 1rem; border: 1px solid var(--syn-border-subtle); border-radius: .45rem; min-width: 0; min-height: 10rem; padding: 1.1rem; background: var(--syn-bg); display: grid; align-content: center; gap: .6rem; overflow: hidden; }
@@ -156,7 +165,7 @@
     .site-native .syn-details { flex-basis: 100%; }
     .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 2rem 3rem; border-block-start: 1px solid var(--syn-border-subtle); }
     .site-footer nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
-    .site-footer a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--syn-muted); font-size: var(--syn-type-sm); }
+    .site-footer a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--syn-muted); font-size: var(--syn-type-sm); }
     @media (max-width: 70rem) {
       .site-header { flex-wrap: wrap; }
       .site-nav { display: none; }
@@ -179,7 +188,6 @@
     @media (max-width: 53rem) {
       .site-hero, .site-try, .site-quickstart { grid-template-columns: minmax(0, 1fr); }
       .site-hero { gap: clamp(1rem, 3vw, 1.5rem); }
-      .site-preview-board { max-inline-size: 38rem; }
     }
     @media (max-width: 32rem) {
       /* Enlarged text can make the brand and menu wider than a phone.
@@ -188,19 +196,16 @@
       .site-hero { padding-block: 1.5rem 2rem; }
       .site-hero h1 { font-size: clamp(2.25rem, 10vw, 3.4rem); }
       .site-lede { font-size: 1rem; line-height: 1.5; }
-      .site-preview-body { grid-template-columns: 3.3rem minmax(0, 1fr); }
-      .site-preview-rail { padding-inline: .35rem; }
-      .site-mini-metric { padding: .6rem; }
-      .site-trust { gap: .4rem .85rem; font-size: .8rem; }
-      .site-palette-link { justify-content: center; padding: .55rem .35rem; gap: .35rem; font-size: .75rem; }
+      .site-preview-main { padding: .75rem; }
+      .site-chart { gap: .25rem; }
     }
     @media (prefers-reduced-motion: reduce) { .site-skip { scroll-behavior: auto; } }
     @media (forced-colors: active) {
-      .site-kicker::before, .site-trust li::before, .site-preview-rule { background: CanvasText; }
+      .site-kicker::before, .site-preview-rule { background: CanvasText; }
       .site-palette-link { border-color: CanvasText; }
-      .site-palette-link::before { background: Highlight; box-shadow: none; }
+      .site-palette-link:has(:focus-visible) { outline-color: Highlight; }
       .site-preview-board, .site-showcase-card, .site-preview, .site-mini-metric, .site-theme-swatch, .site-compare-card, .site-compare-main, .site-try, .site-code, .site-mobile-menu nav { border-color: CanvasText; }
-      .site-chart span, .site-preview-bars span, .site-compare-bars i, .site-theme-swatch::before { background: Highlight; }
+      .site-chart span::before, .site-preview-bars span, .site-compare-bars i, .site-theme-swatch::before { background: Highlight; }
     }
   </style>
 </head>
@@ -208,7 +213,7 @@
   <a href="#main" class="syn-button site-skip">Skip to main content</a>
   <div class="syn-shell">
     <header class="site-header">
-      <a class="site-brand" href="#top" aria-label="Syntyr CSS home">SYNTYR <span>/ CSS</span></a>
+      <a class="site-brand" href="#top" aria-label="Syntyr CSS home"><img src="assets/syntyr-mark.svg" width="32" height="32" alt="">SYNTYR <span>/ CSS</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <details class="site-nav-group" name="site-category">
           <summary>Explore</summary>
@@ -277,59 +282,78 @@
     <main id="main">
       <section class="site-hero" aria-labelledby="hero-title">
         <div>
-          <span class="site-kicker">Native HTML. Intentional design.</span>
+          <span class="site-kicker">Syntyr CSS · MIT licensed</span>
           <h1 id="hero-title">Build expressive interfaces. <em>Own the markup.</em></h1>
-          <p class="site-lede">Discover reusable components, website blocks, motion and design tools. Build accessible SaaS dashboards and websites with native HTML, lightweight CSS and any framework—or none.</p>
-          <p class="syn-caption">Published now: <a href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css">v0.3.0-alpha.4 core CSS</a>. The alpha.5 playground and additional blocks are unreleased source previews.</p>
+          <p class="site-lede">Build dashboards and websites with native HTML and lightweight CSS. Use any framework. No JavaScript required.</p>
+          <p class="syn-caption"><a href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download published alpha.4 CSS</a> or try the <a href="docs/playground.html">unreleased alpha.5 playground</a>.</p>
           <div class="syn-actions">
             <a class="syn-button syn-button--primary" href="docs/catalog.html">Explore the library</a>
             <a class="syn-button syn-button--outline" href="#quickstart">Get started</a>
-            <a class="syn-button" href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download published alpha.4 CSS</a>
           </div>
           <p class="site-hero-resources">
             <a href="docs/#install">Installation guide</a>
-            <a href="docs/playground.html">Explore the alpha.5 playground</a>
             <a href="docs/console-kit.html">Console Kit concept</a>
-            <a href="docs/products.html">Products and roadmap</a>
+            <a href="docs/tailwind-alternative.html">Compare with Tailwind</a>
           </p>
-          <p class="syn-caption">Considering a switch? <a href="docs/tailwind-alternative.html">Compare Syntyr, Tailwind and plain CSS</a> before choosing.</p>
-          <ul class="site-trust" aria-label="Library characteristics">
-            <li>MIT-licensed core</li>
-            <li>Zero required runtime JavaScript</li>
-            <li>No external fonts or assets</li>
-          </ul>
         </div>
 
         <div class="site-hero-gallery">
-          <nav class="site-hero-palette-nav" aria-label="Explore published themes">
-            <a class="site-palette-link" data-syn-theme="studio" href="#theme-comparison">Studio</a>
-            <a class="site-palette-link" data-syn-theme="grid" href="#theme-comparison">Grid</a>
-            <a class="site-palette-link" data-syn-theme="noir" href="#theme-comparison">Noir</a>
-          </nav>
-          <div class="site-preview-board" data-syn-theme="grid" role="img" aria-label="Illustrative Grid-themed SaaS dashboard with navigation, key metrics and a chart. No live data.">
-          <div class="site-window-top"><span class="site-window-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>GRID / SAMPLE INTERFACE</span></div>
-          <div class="site-preview-body" aria-hidden="true">
-            <div class="site-preview-rail"><span></span><span></span><span></span><span></span></div>
+          <div class="site-picker-head">
+            <strong id="preview-label">Preview a theme</strong>
+            <a href="#theme-comparison">Compare themes</a>
+          </div>
+          <div class="site-hero-palette-nav" role="radiogroup" aria-labelledby="preview-label">
+            <label class="site-palette-link" data-syn-theme="studio"><input type="radio" name="preview" id="preview-studio" value="studio">Studio</label>
+            <label class="site-palette-link" data-syn-theme="grid"><input type="radio" name="preview" id="preview-grid" value="grid" checked>Grid</label>
+            <label class="site-palette-link" data-syn-theme="noir"><input type="radio" name="preview" id="preview-noir" value="noir">Noir</label>
+          </div>
+          <div class="site-preview-board sample-studio" data-syn-theme="studio" role="img" aria-label="Illustrative Studio dashboard. June revenue $24,680 from 18 active projects. Revenue rose 12% since May. No live data.">
+            <div class="site-window-top"><strong>Studio / Overview</strong><span>Sample data · June</span></div>
             <div class="site-preview-main">
-              <p class="syn-heading">Overview</p>
               <div class="syn-kpi-grid site-preview-metrics">
                 <article class="syn-app-card site-mini-metric"><small>Revenue</small><strong>$24,680</strong></article>
                 <article class="syn-app-card site-mini-metric"><small>Active projects</small><strong>18</strong></article>
               </div>
+              <div class="site-chart-title"><strong>Monthly revenue</strong><span>+12% since May</span></div>
               <div class="site-chart">
-                <span style="--bar:40%"></span><span style="--bar:58%"></span><span style="--bar:48%"></span>
-                <span style="--bar:75%"></span><span style="--bar:62%"></span><span style="--bar:91%"></span>
+                <span style="--bar:2.5rem">Jan</span><span style="--bar:3.5rem">Feb</span><span style="--bar:3rem">Mar</span>
+                <span style="--bar:4.5rem">Apr</span><span style="--bar:5rem">May</span><span style="--bar:5.6rem">Jun</span>
               </div>
-              <progress class="syn-meter" value="82" max="100">82%</progress>
-              <p class="syn-caption">ILLUSTRATIVE SAMPLE · NO LIVE DATA</p>
             </div>
           </div>
+          <div class="site-preview-board sample-grid" data-syn-theme="grid" role="img" aria-label="Illustrative Grid dashboard. June revenue $24,680 from 18 active projects. Revenue rose 12% since May. No live data.">
+            <div class="site-window-top"><strong>Grid / Overview</strong><span>Sample data · June</span></div>
+            <div class="site-preview-main">
+              <div class="syn-kpi-grid site-preview-metrics">
+                <article class="syn-app-card site-mini-metric"><small>Revenue</small><strong>$24,680</strong></article>
+                <article class="syn-app-card site-mini-metric"><small>Active projects</small><strong>18</strong></article>
+              </div>
+              <div class="site-chart-title"><strong>Monthly revenue</strong><span>+12% since May</span></div>
+              <div class="site-chart">
+                <span style="--bar:2.5rem">Jan</span><span style="--bar:3.5rem">Feb</span><span style="--bar:3rem">Mar</span>
+                <span style="--bar:4.5rem">Apr</span><span style="--bar:5rem">May</span><span style="--bar:5.6rem">Jun</span>
+              </div>
+            </div>
           </div>
-          <details class="site-preview-source" data-syn-theme="grid">
+          <div class="site-preview-board sample-noir" data-syn-theme="noir" role="img" aria-label="Illustrative Noir dashboard. June revenue $24,680 from 18 active projects. Revenue rose 12% since May. No live data.">
+            <div class="site-window-top"><strong>Noir / Overview</strong><span>Sample data · June</span></div>
+            <div class="site-preview-main">
+              <div class="syn-kpi-grid site-preview-metrics">
+                <article class="syn-app-card site-mini-metric"><small>Revenue</small><strong>$24,680</strong></article>
+                <article class="syn-app-card site-mini-metric"><small>Active projects</small><strong>18</strong></article>
+              </div>
+              <div class="site-chart-title"><strong>Monthly revenue</strong><span>+12% since May</span></div>
+              <div class="site-chart">
+                <span style="--bar:2.5rem">Jan</span><span style="--bar:3.5rem">Feb</span><span style="--bar:3rem">Mar</span>
+                <span style="--bar:4.5rem">Apr</span><span style="--bar:5rem">May</span><span style="--bar:5.6rem">Jun</span>
+              </div>
+            </div>
+          </div>
+          <details class="site-preview-source">
             <summary>View the HTML for these cards</summary>
             <pre class="site-preview-code"><code>&lt;link rel="stylesheet" href="syntyr.core.css"&gt;
 &lt;link rel="stylesheet" href="syntyr.recipes.css"&gt;
-&lt;section class="syn-root" data-syn-theme="grid"&gt;
+&lt;section class="syn-root" data-syn-theme="<span class="sample-studio">studio</span><span class="sample-grid">grid</span><span class="sample-noir">noir</span>"&gt;
   &lt;div class="syn-kpi-grid"&gt;
     &lt;article class="syn-app-card"&gt;
       &lt;small&gt;Revenue&lt;/small&gt;
@@ -345,6 +369,8 @@
           </details>
         </div>
       </section>
+
+      <!-- public-library-nav -->
 
       <section class="site-section site-quickstart" id="quickstart" aria-labelledby="quickstart-title">
         <div class="site-quickstart-copy">
@@ -510,6 +536,7 @@
           <div class="site-native">
             <button class="syn-button" type="button" commandfor="grid-dialog" command="show-modal">Try native dialog</button>
             <button class="syn-button syn-button--outline" type="button" popovertarget="grid-popover">Try native popover</button>
+            <label>Sample upload · 82% <progress class="syn-meter" value="82" max="100">82%</progress></label>
             <details class="syn-details"><summary>What works without JavaScript?</summary><p>Native disclosures, links, buttons, HTML form submission, and supported popover/dialog commands. Advanced application widgets remain the application's responsibility.</p></details>
             <p class="syn-caption">Dialog invoker commands require supporting browsers. The <a href="docs/guides.html#progressive-enhancement">progressive-enhancement guide</a> describes fallbacks.</p>
             <dialog id="grid-dialog" class="syn-dialog" aria-labelledby="dialog-title">

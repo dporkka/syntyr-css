@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Learn shared UI design principles, accessible component states, semantic HTML compositions, and static palette contrast checks in Syntyr CSS.">
-  <meta name="syntyr-source-sha256" content="6d880a2f02b2d1fc09fa56a50387817bb046434ac176d39a7576f30d3804da40">
+  <meta name="syntyr-source-sha256" content="81ed7daa1c77d23fb692d1ad63d7aaa646f1ee8754da82f82ce99ebbea42364c">
   <meta name="theme-color" content="#f5f7fb">
   <title>Design principles and conformance contract — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/design-principles">
@@ -134,6 +134,28 @@ and semantics, and a meaningful reading order. Verify 200% text resize,
 forced colors and reduced motion. Include manual keyboard and screen-reader
 checks for dialogs, selection controls, status messages and error recovery.
 <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> · <a href="https://developer.apple.com/design/human-interface-guidelines/accessibility">Apple accessibility</a></p>
+<h2 id="theme-and-component-decisions">Theme and component decisions</h2>
+<ul>
+<li>Use <code>--syn-border-control</code> for the edges of fields and neutral buttons.
+It resolves to each theme’s strong frame. Keep <code>--syn-border-default</code>
+for lower-emphasis structure. Check contrast against the canvas, panel
+and raised surface when customizing a palette.</li>
+<li>Show a persistent pressed state independently of keyboard focus. A toggle
+uses an inset edge, with a double underline in forced colors. Keep
+<code>aria-pressed</code> synchronized with application state.</li>
+<li>Keep a preview override local. In the <a href="catalog.html">catalog</a>, choose
+<strong>Example theme</strong> to inspect one component. Choose <strong>Catalog</strong> to follow
+the page again. <strong>Copy full page</strong> includes the effective theme and the
+release-specific CSS links. <strong>Copy HTML</strong> preserves the original fragment.</li>
+</ul>
+<p><a href="https://vercel.com/geist/introduction">Geist</a> and
+<a href="https://www.radix-ui.com/themes/docs/theme/color">Radix Themes</a> inform
+the separation of interactive and decorative colors.
+<a href="https://docs.stripe.com/stripe-apps/design">Stripe</a> and
+<a href="https://www.raycast.com/">Raycast</a> inform the placement of actions near
+their content and keyboard access to search recovery.
+<a href="https://resend.com/design">Resend</a> illustrates consistent brand typography.
+Keep the system font stack and the same spacing tokens across themes.</p>
 <h2 id="universal-defaults">Universal defaults</h2>
 <ol>
 <li><strong>Information hierarchy:</strong> one clear page purpose, useful heading order,
@@ -362,6 +384,7 @@ conformance from this palette report.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#spacing-grid-and-type">Spacing, grid, and type</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#responsive-layout">Responsive layout</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#accessibility-acceptance">Accessibility acceptance</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#theme-and-component-decisions">Theme and component decisions</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#universal-defaults">Universal defaults</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#component-state-contract">Component state contract</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#composition-examples">Composition examples</a>
@@ -378,6 +401,7 @@ conformance from this palette report.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#spacing-grid-and-type">Spacing, grid, and type</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#responsive-layout">Responsive layout</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#accessibility-acceptance">Accessibility acceptance</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#theme-and-component-decisions">Theme and component decisions</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#universal-defaults">Universal defaults</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#component-state-contract">Component state contract</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#composition-examples">Composition examples</a>
