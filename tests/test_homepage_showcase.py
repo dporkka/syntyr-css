@@ -65,8 +65,8 @@ class HomeShowcaseContract(unittest.TestCase):
         self.assertIn("MIT", self.html)
         self.assertNotIn("no dependencies, ever", self.html.lower())
 
-    def test_hero_shows_real_published_palette_choices_without_runtime_javascript(self):
-        hero = self.html.split('<section class="site-hero"', 1)[1].split('</section>', 1)[0]
+    def test_themes_section_shows_real_published_palette_choices_without_runtime_javascript(self):
+        hero = self.html.split('id="themes"', 1)[1].split('</section>', 1)[0]
         self.assertIn('class="site-hero-gallery"', hero)
         self.assertIn('class="site-hero-palette-nav" role="radiogroup" aria-labelledby="preview-label"', hero)
         self.assertIn('name="preview" id="preview-grid" value="grid" checked', hero)

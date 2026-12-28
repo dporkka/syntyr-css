@@ -208,12 +208,14 @@
       .site-chart span::before, .site-preview-bars span, .site-compare-bars i, .site-theme-swatch::before { background: Highlight; }
     }
   </style>
+  <link rel="stylesheet" href="assets/play.css">
 </head>
 <body class="syn-root syn-page" data-syn-theme="studio" id="top">
   <a href="#main" class="syn-button site-skip">Skip to main content</a>
   <div class="syn-shell">
     <header class="site-header">
       <a class="site-brand" href="#top" aria-label="Syntyr CSS home"><img src="assets/syntyr-mark.svg" width="32" height="32" alt="">SYNTYR <span>/ CSS</span></a>
+      <button hidden class="mode" aria-label="Dark mode" aria-pressed="false"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><use href="#moon"/></svg></button>
       <!-- public-library-nav -->
       <nav class="site-nav" aria-label="Main navigation">
         <details class="site-nav-group" name="site-category">
@@ -281,12 +283,14 @@
     </header>
 
     <main id="main">
+      <svg hidden style="display:none" aria-hidden="true"><defs><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></symbol><symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol><symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol><symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7m5 10a3 3 0 0 0 4 0"/></symbol><symbol id="box" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7Zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></defs></svg>
       <section class="site-hero" aria-labelledby="hero-title">
         <div>
-          <span class="site-kicker">MIT licensed · No required JavaScript</span>
-          <h1 id="hero-title">Build expressive interfaces. <em>Own the markup.</em></h1>
-          <p class="site-lede">Accessible components, responsive layouts and themes for dashboards and websites. Native HTML and lightweight CSS, with any framework.</p>
-          <p class="syn-caption"><a href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download published alpha.4 CSS</a> or try the <a href="docs/playground.html">unreleased alpha.5 playground</a>.</p>
+
+          <p class="syn-caption"><a href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download published alpha.4 CSS</a> · <a href="docs/playground.html">unreleased alpha.5 playground</a></p>
+          <h1 id="hero-title">Beautiful UI.<br><em>Native HTML.</em></h1>
+          <p class="site-lede">Accessible components and responsive layouts in lightweight CSS. Use any framework, or none at all.</p>
+
           <div class="syn-actions">
             <a class="syn-button syn-button--primary" href="#quickstart">Get started</a>
             <a class="syn-button syn-button--outline" href="docs/catalog.html">Explore the library</a>
@@ -297,6 +301,82 @@
           </p>
         </div>
 
+        <div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i><img src="assets/stack.webp" alt="" width="1280" height="1080"></div>
+      </section>
+      <div class="atelier"><section id="play" hidden><div class="wrap">
+<div class="heading"><h2>Component playground</h2><div class="view" role="group" aria-label="View">
+<button aria-pressed="true" id="preview"><svg><use href="#eye"/></svg>Preview</button><button aria-pressed="false" id="source"><svg><use href="#code"/></svg>Code</button>
+</div></div>
+<div class="examples">
+<article class="syn-panel sales">
+<div class="row"><h3>Revenue</h3><select aria-label="Revenue period" id="period"><option>Last 30 days</option><option>Last 7 days</option></select></div>
+<div class="figure" aria-live="polite"><strong>$48,295</strong><span>↗ 18.6%</span></div>
+<svg class="chart" viewBox="0 0 320 112" preserveAspectRatio="none" role="img" aria-label="Sample revenue trend">
+<defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".18"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+<path stroke="var(--line)" stroke-dasharray="3 4" d="M0 12H320M0 44H320M0 76H320M0 108H320"/>
+<path id="area" fill="url(#fade)" stroke="none"/><path id="trend" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="axis"></div></article>
+<article class="syn-panel access">
+<div class="row"><h3>Team access</h3><button class="syn-button small" id="invite"><svg><use href="#plus"/></svg>Add member</button></div>
+<ul>
+<li><span class="avatar">AR</span><div>Alex Rivera<small>alex@example.com</small></div><span class="owner">Owner</span></li>
+<li><span class="avatar">MK</span><div>Mina Kim<small>mina@example.com</small></div><select aria-label="Mina Kim’s role"><option>Editor</option><option>Viewer</option></select></li>
+<li><span class="avatar">JT</span><div>Jules Tan<small>jules@example.com</small></div><select aria-label="Jules Tan’s role"><option>Viewer</option><option>Editor</option></select></li>
+</ul></article>
+<article class="syn-panel alerts"><div class="row"><h3>Notifications</h3></div>
+<label><svg><use href="#mail"/></svg><span>Email updates<small>Weekly activity summary</small></span><input type="checkbox" role="switch" checked></label>
+<label><svg><use href="#bell"/></svg><span>Push notifications<small>Mentions and replies</small></span><input type="checkbox" role="switch"></label>
+<label><svg><use href="#box"/></svg><span>Product news<small>New features and releases</small></span><input type="checkbox" role="switch" checked></label>
+</article></div>
+<div class="code" hidden><div class="row"><select id="example" aria-label="Component code"><option>Revenue</option><option>Team access</option><option>Notifications</option></select><button class="syn-button small copy">Copy HTML</button></div><pre tabindex="0"><code></code></pre><p>Static HTML. Apply both stylesheets and add <code>syn-root atelier</code> to the body.</p><a href="dist/syntyr.core.css" download>Download Syntyr core ↓</a><a href="assets/play.css" download>Download preview styles ↓</a></div>
+<div class="row end"><span>Sample data · Changes stay in this preview</span><a href="docs/catalog.html">All components <svg><use href="#arrow"/></svg></a></div>
+</div></section><dialog id="add" aria-labelledby="add-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="add-title">Add member</h2><p>Try this interaction locally. No email will be sent.</p><form id="member"><label>Name<input class="syn-input" required maxlength="30" autocomplete="off" name="name" autofocus pattern=".*\S.*"></label><label>Email<input class="syn-input" required type="email" autocomplete="off" name="email" maxlength="65"></label><button class="syn-button syn-button--primary">Add member</button></form></dialog>
+</div>
+
+      <section class="site-section site-quickstart" id="quickstart" aria-labelledby="quickstart-title">
+        <div class="site-quickstart-copy">
+          <span class="site-kicker">Install in two steps</span>
+          <h2 class="site-section-title" id="quickstart-title">From plain HTML to polished UI.</h2>
+          <p class="site-section-intro">Download the published, version-pinned core CSS, then add the stylesheet and Syntyr classes to your page. No build tool or component runtime required.</p>
+          <p class="site-release-note"><strong>Release status:</strong> alpha.4 is the published download. This website also previews the unreleased alpha.5 source candidate, so not every showcased style is in alpha.4. Self-host the pinned CSS in production.</p>
+          <p class="site-section-intro">Using a site builder? <a href="docs/site-builders.html">Use Syntyr with WordPress, Shopify, and more.</a></p>
+          <div class="syn-actions">
+            <a class="syn-button syn-button--primary" href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download alpha.4 CSS</a>
+            <a class="syn-button syn-button--outline" href="docs/#install">Full installation guide</a>
+          </div>
+        </div>
+        <div class="site-quickstart-example" role="group" aria-label="Minimal Syntyr installation example">
+          <p class="site-quickstart-label"><strong>01</strong> Download the pinned stylesheet</p>
+          <pre class="site-code"><code>curl -fsSLo syntyr.core.css https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css</code></pre>
+          <p class="site-quickstart-label"><strong>02</strong> Include it alongside your HTML</p>
+          <pre class="site-code"><code>&lt;link rel="stylesheet" href="./syntyr.core.css"&gt;
+&lt;main class="syn-root" data-syn-theme="studio"&gt;
+  &lt;button class="syn-button syn-button--primary"&gt;
+    Continue
+  &lt;/button&gt;
+&lt;/main&gt;</code></pre>
+          <p class="syn-caption">Example assumes the HTML file and downloaded CSS file share a directory. See the guide for other hosting layouts.</p>
+        </div>
+      </section>
+
+      <section class="site-section" aria-labelledby="featured-title">
+        <span class="site-kicker">Component library</span>
+        <h2 class="site-section-title" id="featured-title">Start with a component.</h2>
+        <div class="featured-patterns">
+          <a href="docs/catalog.html#catalog-buttons-title"><strong>Buttons</strong><span>Compare sizes and action styles</span></a>
+          <a href="docs/catalog.html#catalog-tables-title"><strong>Data tables</strong><span>Structure rows and column headers</span></a>
+          <a href="docs/catalog.html#catalog-alerts-title"><strong>Alerts</strong><span>Show feedback and recovery steps</span></a>
+        </div>
+        <a class="site-tertiary-link" href="docs/catalog.html">Browse all components and copy HTML</a>
+      </section>
+
+      <section class="site-section" id="themes" aria-labelledby="themes-title">
+        <div class="site-section-head">
+          <div><span class="site-kicker">Customizable appearance</span><h2 class="site-section-title" id="themes-title">Fifteen palettes. One HTML contract.</h2>
+          <p class="site-section-intro">Studio, Grid and Noir are in the published alpha.4 release. All fifteen palettes shown below belong to the unreleased alpha.5 source candidate. Select themes explicitly for different sections.</p></div>
+          <div class="site-section-links"><a href="#theme-comparison">Compare three themes</a><a href="examples/themes.html">Explore the theme gallery</a></div>
+        </div>
         <div class="site-hero-gallery">
           <div class="site-picker-head">
             <strong id="preview-label">Preview a theme</strong>
@@ -372,53 +452,6 @@
 &lt;/section&gt;</code></pre>
             <p class="syn-caption">Uses the actual Syntyr card and grid recipes, with example-specific preview styling. Copy the HTML, then bind your own data.</p>
           </details>
-        </div>
-      </section>
-
-
-
-      <section class="site-section site-quickstart" id="quickstart" aria-labelledby="quickstart-title">
-        <div class="site-quickstart-copy">
-          <span class="site-kicker">Install in two steps</span>
-          <h2 class="site-section-title" id="quickstart-title">From plain HTML to polished UI.</h2>
-          <p class="site-section-intro">Download the published, version-pinned core CSS, then add the stylesheet and Syntyr classes to your page. No build tool or component runtime required.</p>
-          <p class="site-release-note"><strong>Release status:</strong> alpha.4 is the published download. This website also previews the unreleased alpha.5 source candidate, so not every showcased style is in alpha.4. Self-host the pinned CSS in production.</p>
-          <p class="site-section-intro">Using a site builder? <a href="docs/site-builders.html">Use Syntyr with WordPress, Shopify, and more.</a></p>
-          <div class="syn-actions">
-            <a class="syn-button syn-button--primary" href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download alpha.4 CSS</a>
-            <a class="syn-button syn-button--outline" href="docs/#install">Full installation guide</a>
-          </div>
-        </div>
-        <div class="site-quickstart-example" role="group" aria-label="Minimal Syntyr installation example">
-          <p class="site-quickstart-label"><strong>01</strong> Download the pinned stylesheet</p>
-          <pre class="site-code"><code>curl -fsSLo syntyr.core.css https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css</code></pre>
-          <p class="site-quickstart-label"><strong>02</strong> Include it alongside your HTML</p>
-          <pre class="site-code"><code>&lt;link rel="stylesheet" href="./syntyr.core.css"&gt;
-&lt;main class="syn-root" data-syn-theme="studio"&gt;
-  &lt;button class="syn-button syn-button--primary"&gt;
-    Continue
-  &lt;/button&gt;
-&lt;/main&gt;</code></pre>
-          <p class="syn-caption">Example assumes the HTML file and downloaded CSS file share a directory. See the guide for other hosting layouts.</p>
-        </div>
-      </section>
-
-      <section class="site-section" aria-labelledby="featured-title">
-        <span class="site-kicker">Component library</span>
-        <h2 class="site-section-title" id="featured-title">Start with a component.</h2>
-        <div class="featured-patterns">
-          <a href="docs/catalog.html#catalog-buttons-title"><strong>Buttons</strong><span>Compare sizes and action styles</span></a>
-          <a href="docs/catalog.html#catalog-tables-title"><strong>Data tables</strong><span>Structure rows and column headers</span></a>
-          <a href="docs/catalog.html#catalog-alerts-title"><strong>Alerts</strong><span>Show feedback and recovery steps</span></a>
-        </div>
-        <a class="site-tertiary-link" href="docs/catalog.html">Browse all components and copy HTML</a>
-      </section>
-
-      <section class="site-section" id="themes" aria-labelledby="themes-title">
-        <div class="site-section-head">
-          <div><span class="site-kicker">Customizable appearance</span><h2 class="site-section-title" id="themes-title">Fifteen palettes. One HTML contract.</h2>
-          <p class="site-section-intro">Studio, Grid and Noir are in the published alpha.4 release. All fifteen palettes shown below belong to the unreleased alpha.5 source candidate. Select themes explicitly for different sections.</p></div>
-          <div class="site-section-links"><a href="#theme-comparison">Compare three themes</a><a href="examples/themes.html">Explore the theme gallery</a></div>
         </div>
         <div id="theme-comparison" class="site-theme-comparison" role="group" aria-label="The same sample dashboard in three themes">
           <article class="site-compare-card" data-syn-theme="studio">
