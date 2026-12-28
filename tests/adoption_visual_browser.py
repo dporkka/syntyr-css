@@ -87,7 +87,7 @@ class SyntyrAdoptionVisual(unittest.TestCase):
                 self.assertEqual(page.locator("#host").evaluate(
                     "e => getComputedStyle(e).getPropertyValue('--primary').trim()"), "")
                 self.assertEqual(page.locator(".syn-shadcn").evaluate(
-                    "e => getComputedStyle(e).getPropertyValue('--primary').trim()"), "#2458c6")
+                    "e => getComputedStyle(e).getPropertyValue('--primary').trim()"), "#304ffe")
                 self.assertEqual(page.locator("[data-syn-theme=noir]").evaluate(
                     "e => getComputedStyle(e).getPropertyValue('--primary').trim()"), "#f1b574")
                 self.assertEqual(page.locator(".bg-primary").first.evaluate(
@@ -99,7 +99,7 @@ class SyntyrAdoptionVisual(unittest.TestCase):
                 self.assertEqual(page.locator(".syn-button--primary").count(), 1)
             if name == "syntyr-shadcn-react":
                 self.assertEqual(page.locator(".syn-shadcn").evaluate(
-                    "e => getComputedStyle(e).getPropertyValue('--primary').trim()"), "#2458c6")
+                    "e => getComputedStyle(e).getPropertyValue('--primary').trim()"), "#304ffe")
                 self.assertEqual(page.locator("[data-syn-theme=noir]").evaluate(
                     "e => getComputedStyle(e).getPropertyValue('--primary').trim()"), "#f1b574")
                 self.assertEqual(page.locator("#react-action").evaluate(

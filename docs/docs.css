@@ -1,12 +1,12 @@
 /* Documentation-only presentation. Not part of the distributed library. */
 @layer docs {
-  .docs-title { font-size: clamp(3.1rem, 10vw, 7.75rem); letter-spacing: -.075em; line-height: .92; margin-block: 1.25rem; max-width: 11ch; }
+  .docs-title { font-size: clamp(2rem, 6vw, 4rem); letter-spacing: -.04em; line-height: 1.08; margin-block: 1.25rem; max-width: 11ch; }
   .docs-title { overflow-wrap: anywhere; }
-  .docs-title em { font-style: normal; color: var(--syn-accent); text-shadow: 0 0 42px var(--syn-accent-soft); }
+  .docs-title em { font-style: normal; color: var(--syn-accent); }
   .docs-hero { padding-block: var(--syn-section-space) 2rem; }
   .docs-hero-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; border-block: 1px solid var(--syn-frame); padding-block: .75rem; }
   .docs-hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: var(--syn-content-gap); }
-  .docs-hero-preview { min-width: 0; padding: var(--syn-spacing-20, 1.25rem); border: 1px solid var(--syn-border-subtle, var(--syn-frame)); border-radius: .85rem; background: var(--syn-bg); color: var(--syn-text); }
+  .docs-hero-preview { min-width: 0; padding: var(--syn-spacing-20, 1.25rem); border: 1px solid var(--syn-border-subtle, var(--syn-frame)); border-radius: .75rem; background: var(--syn-bg); color: var(--syn-text); }
   .docs-proof-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-block-end: 1rem; }
   .docs-proof-main { background: var(--syn-surface); border: 1px solid var(--syn-border-subtle, var(--syn-frame)); border-radius: .5rem; padding: var(--syn-spacing-16, 1rem); }
   .docs-proof-main h2 { margin-block: 0 1rem; }
@@ -33,7 +33,7 @@
   .docs-vertical { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .docs-small { font-size: .875rem; }
   .docs-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem; align-items: center; }
-  .docs-code { padding: 1rem; border: 1px solid var(--syn-frame); background: #050a10; color: #dbf1e8; font: .8rem/1.8 var(--syn-mono); overflow-x: auto; }
+  .docs-code { padding: 1rem; border: 1px solid var(--syn-frame); background: #050a10; color: #dbf1e8; border-radius: var(--syn-radius); font: .875rem/1.6 var(--syn-mono); overflow-x: auto; }
   .docs-code code { white-space: pre; }
   /* Inline filenames may be wider than a 320px viewport at 200% text sizing. */
   .docs-section p code { overflow-wrap: anywhere; }
@@ -58,7 +58,7 @@
   .site-mobile-menu nav a { min-height: 44px; display: flex; align-items: center; padding: var(--syn-spacing-8, .5rem) .75rem; text-decoration: none; color: var(--syn-text); border-radius: .25rem; }
   .site-mobile-menu nav a:hover, .site-mobile-menu nav a:focus-visible { background: var(--syn-surface-hi); }
   footer.syn-header a { display: inline-flex; align-items: center; min-block-size: 2rem; }
-  .docs-title { font-size: clamp(2.75rem, 7vw, 5.3rem); letter-spacing: -.06em; max-width: 14ch; overflow-wrap: anywhere; }
+  .docs-title { font-size: clamp(2rem, 6vw, 4rem); letter-spacing: -.04em; max-width: 14ch; overflow-wrap: anywhere; }
   .docs-hero { padding-block: var(--syn-section-space) 2rem; }
   .docs-hero .syn-lede { max-width: 62ch; }
   .docs-hero .syn-actions { flex-wrap: wrap; }

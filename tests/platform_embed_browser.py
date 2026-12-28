@@ -56,7 +56,7 @@ class PlatformEmbedBrowserTests(unittest.TestCase):
                     self.assertEqual(
                         page.locator(".syn-root").evaluate(
                             "(e) => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"),
-                        "#2458c6")
+                        "#304ffe")
                     self.assertEqual(
                         page.locator("#cms-more").evaluate("(e) => e.tagName"),
                         "DETAILS")

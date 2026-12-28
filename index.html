@@ -54,7 +54,7 @@
     main > nav.syn-cluster a { display: inline-flex; align-items: center; min-block-size: 2.75rem; font: 600 var(--syn-type-sm)/1.5 var(--syn-font-ui); text-underline-offset: .25em; }
     main > nav.syn-cluster a:first-child { margin-inline-end: auto; }
     .site-hero { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); }
-    .site-kicker { display: inline-flex; flex-wrap: wrap; max-inline-size: 100%; overflow-wrap: anywhere; align-items: center; gap: .75rem; color: var(--syn-accent); font: 700 .78rem/1.5 var(--syn-font-ui); letter-spacing: .11em; text-transform: uppercase; }
+    .site-kicker { display: inline-flex; flex-wrap: wrap; max-inline-size: 100%; overflow-wrap: anywhere; align-items: center; gap: .75rem; color: var(--syn-accent); font: 600 var(--syn-type-sm)/1.5 var(--syn-font-ui); }
     .site-kicker::before { content: ""; display: inline-block; inline-size: 1.25rem; block-size: 2px; background: currentColor; }
     .site-hero h1 { margin-block: .75rem 1rem; max-inline-size: 16ch; text-wrap: balance; font: 690 clamp(2.5rem, 4vw + .5rem, 4.5rem)/1.03 var(--syn-font-display); letter-spacing: -.055em; overflow-wrap: anywhere; }
     .site-hero h1 em { color: var(--syn-accent); font-style: normal; }
@@ -101,10 +101,10 @@
     .site-chart span { flex: 1 0 3ch; text-align: center; color: var(--syn-muted); font: 500 var(--syn-type-xs)/1.5 var(--syn-font-ui); }
     .site-chart span::before { content: ""; display: block; margin: calc(6rem - var(--bar)) auto .5rem; block-size: var(--bar); max-inline-size: 3rem; background: color-mix(in srgb, var(--syn-accent) 60%, var(--syn-surface)); border-radius: .25rem .25rem 0 0; }
     .site-chart span:last-child::before { background: var(--syn-accent); }
-    .site-section { padding-block: clamp(2.5rem, 6vw, 5rem); border-block-start: 1px solid var(--syn-border-subtle); scroll-margin-block-start: 1.5rem; }
+    .site-section { padding-block: var(--syn-section-space); border-block-start: 1px solid var(--syn-border-subtle); scroll-margin-block-start: 1.5rem; }
     .site-section-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; margin-block-end: 2rem; }
     .site-section-head > div { min-inline-size: 0; max-inline-size: 100%; }
-    .site-section-title { margin: .5rem 0 0; font: 660 clamp(1.9rem, 1.35rem + 2.5vw, 3rem)/1.14 var(--syn-font-display); letter-spacing: -.055em; }
+    .site-section-title { margin: .5rem 0 0; font: 600 clamp(1.5rem, 1rem + 2vw, 2.25rem)/1.2 var(--syn-font-display); letter-spacing: -.035em; }
     .site-section-intro { margin: .65rem 0 0; max-inline-size: 55ch; color: var(--syn-muted); }
     .site-kit-grid { display:grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items:center; gap: clamp(1.4rem, 4vw, 3.5rem); }
     .site-kit-figure { margin:0; min-width:0; border:1px solid var(--syn-frame); border-radius:.75rem; background:var(--syn-surface); overflow:hidden; }
@@ -208,6 +208,7 @@
       .site-chart span::before, .site-preview-bars span, .site-compare-bars i, .site-theme-swatch::before { background: Highlight; }
     }
   </style>
+  <link rel="stylesheet" href="dist/syntyr.native-recipes.css">
   <link rel="stylesheet" href="assets/play.css">
 </head>
 <body class="syn-root syn-page" data-syn-theme="studio" id="top">
@@ -309,7 +310,7 @@
 </div></div>
 <div class="examples">
 <article class="syn-panel sales">
-<div class="row"><h3>Revenue</h3><select aria-label="Revenue period" id="period"><option>Last 30 days</option><option>Last 7 days</option></select></div>
+<div class="row"><h3 class="syn-card-heading">Revenue</h3><select aria-label="Revenue period" id="period"><option>Last 30 days</option><option>Last 7 days</option></select></div>
 <div class="figure" aria-live="polite"><strong>$48,295</strong><span>↗ 18.6%</span></div>
 <svg class="chart" viewBox="0 0 320 112" preserveAspectRatio="none" role="img" aria-label="Sample revenue trend">
 <defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".18"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
@@ -318,20 +319,20 @@
 </svg>
 <div class="axis"></div></article>
 <article class="syn-panel access">
-<div class="row"><h3>Team access</h3><button class="syn-button small" id="invite"><svg><use href="#plus"/></svg>Add member</button></div>
+<div class="row"><h3 class="syn-card-heading">Team access</h3><button class="syn-button syn-button--small" id="invite"><svg><use href="#plus"/></svg>Add member</button></div>
 <ul>
 <li><span class="avatar">AR</span><div>Alex Rivera<small>alex@example.com</small></div><span class="owner">Owner</span></li>
 <li><span class="avatar">MK</span><div>Mina Kim<small>mina@example.com</small></div><select aria-label="Mina Kim’s role"><option>Editor</option><option>Viewer</option></select></li>
 <li><span class="avatar">JT</span><div>Jules Tan<small>jules@example.com</small></div><select aria-label="Jules Tan’s role"><option>Viewer</option><option>Editor</option></select></li>
 </ul></article>
-<article class="syn-panel alerts"><div class="row"><h3>Notifications</h3></div>
-<label><svg><use href="#mail"/></svg><span>Email updates<small>Weekly activity summary</small></span><input type="checkbox" role="switch" checked></label>
-<label><svg><use href="#bell"/></svg><span>Push notifications<small>Mentions and replies</small></span><input type="checkbox" role="switch"></label>
-<label><svg><use href="#box"/></svg><span>Product news<small>New features and releases</small></span><input type="checkbox" role="switch" checked></label>
+<article class="syn-panel alerts"><div class="row"><h3 class="syn-card-heading">Notifications</h3></div>
+<label class="syn-switch-control"><svg><use href="#mail"/></svg><span>Email updates<small>Weekly activity summary</small></span><input type="checkbox" role="switch" checked></label>
+<label class="syn-switch-control"><svg><use href="#bell"/></svg><span>Push notifications<small>Mentions and replies</small></span><input type="checkbox" role="switch"></label>
+<label class="syn-switch-control"><svg><use href="#box"/></svg><span>Product news<small>New features and releases</small></span><input type="checkbox" role="switch" checked></label>
 </article></div>
-<div class="code" hidden><div class="row"><select id="example" aria-label="Component code"><option>Revenue</option><option>Team access</option><option>Notifications</option></select><button class="syn-button small copy">Copy HTML</button></div><pre tabindex="0"><code></code></pre><p>Static HTML. Apply both stylesheets and add <code>syn-root atelier</code> to the body.</p><a href="dist/syntyr.core.css" download>Download Syntyr core ↓</a><a href="assets/play.css" download>Download preview styles ↓</a></div>
+<div class="code syn-panel" hidden><div class="row"><select id="example" aria-label="Component code"><option>Revenue</option><option>Team access</option><option>Notifications</option></select><button class="syn-button syn-button--small copy">Copy HTML</button></div><pre tabindex="0"><code></code></pre><p>Static HTML. Apply the core and example styles, add native recipes for switches and add <code>syn-root atelier</code> to the body.</p><a href="dist/syntyr.core.css" download>Download Syntyr core ↓</a><a href="dist/syntyr.native-recipes.css" download>Download native recipes ↓</a><a href="assets/play.css" download>Download preview styles ↓</a></div>
 <div class="row end"><span>Sample data · Changes stay in this preview</span><a href="docs/catalog.html">All components <svg><use href="#arrow"/></svg></a></div>
-</div></section><dialog id="add" aria-labelledby="add-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="add-title">Add member</h2><p>Try this interaction locally. No email will be sent.</p><form id="member"><label>Name<input class="syn-input" required maxlength="30" autocomplete="off" name="name" autofocus pattern=".*\S.*"></label><label>Email<input class="syn-input" required type="email" autocomplete="off" name="email" maxlength="65"></label><button class="syn-button syn-button--primary">Add member</button></form></dialog>
+</div></section><dialog class="syn-dialog" id="add" aria-labelledby="add-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="add-title">Add member</h2><p>Try this interaction locally. No email will be sent.</p><form id="member"><label>Name<input class="syn-input" required maxlength="30" autocomplete="off" name="name" autofocus pattern=".*\S.*"></label><label>Email<input class="syn-input" required type="email" autocomplete="off" name="email" maxlength="65"></label><button class="syn-button syn-button--primary">Add member</button></form></dialog>
 </div>
 
       <section class="site-section site-quickstart" id="quickstart" aria-labelledby="quickstart-title">

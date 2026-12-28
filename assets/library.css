@@ -105,3 +105,9 @@ header:has(> .library-bar), .site-header:has(.library-search) { flex-wrap:wrap; 
 }
 .library-search kbd { margin-inline-start:.5rem; font:500 .75rem system-ui; }
 @media(max-width:64rem) { .library-search kbd { display:none; } }
+
+.library-dialog { background:var(--syn-surface,Canvas); color:var(--syn-text,CanvasText); box-shadow:var(--syn-shadow-overlay); }
+.library-dialog li a { padding-inline:.75rem; border-radius:.5rem; font-weight:500; }
+.library-dialog li a:is(:focus-visible,:hover) { background:var(--syn-surface-hi,ButtonFace); color:var(--syn-text,ButtonText); }
+.library-dialog small { color:var(--syn-muted,CanvasText); font:500 .8125rem/1.5 var(--syn-mono,monospace); }
+.library-header .library-search { background:var(--syn-surface,Canvas); color:var(--syn-text,CanvasText); }

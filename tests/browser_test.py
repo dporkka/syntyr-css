@@ -434,7 +434,7 @@ class BrowserTests(unittest.TestCase):
         studio = self.page.locator('#themes [data-syn-theme="studio"]')
         self.assertEqual(studio.count(), 1)
         self.assertEqual(studio.evaluate(
-            "e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#2458c6')
+            "e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#304ffe')
         self.assertEqual(studio.evaluate("e => getComputedStyle(e).colorScheme"), 'light')
         self.assertEqual(self.page.locator('body').evaluate(
             "e => getComputedStyle(e).colorScheme"), 'dark')

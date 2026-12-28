@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const bind = (s,f) => $(s).addEventListener('click', f);
 function theme(dark) {
- document.body.classList.toggle('dark',dark);
+ document.body.dataset.synTheme=dark?'graphite':'studio';
  $('.mode').setAttribute('aria-pressed',dark);
  $('.mode use').setAttribute('href', dark ? '#sun' : '#moon');
 }

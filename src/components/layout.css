@@ -71,7 +71,7 @@
     &.syn-panel {
       position: relative; padding: var(--syn-panel-padding, var(--syn-panel-padding-default, var(--syn-spacing-16))); overflow-wrap: anywhere;
       color: var(--syn-panel-color, var(--syn-text)); border: var(--syn-panel-border-width, 1px) solid var(--syn-panel-border-color, var(--syn-border-subtle));
-      border-radius: var(--syn-panel-radius, 0);
+      border-radius: var(--syn-panel-radius, calc(var(--syn-radius) * 1.5));
       background: var(--syn-panel-bg, var(--syn-surface));
       min-width: 0;
     }
