@@ -189,11 +189,11 @@ def assert_page(browser, name: str, viewport: int) -> None:
         assert page.evaluate("document.activeElement.classList.contains('site-skip')"), 'skip link first in tab order'
         assert page.locator('.site-skip').bounding_box()['y'] >= 0, 'skip link must become visible'
         picker = page.get_by_role('radiogroup', name='Preview a theme')
-        current = picker.get_by_role('radio', name='Grid')
+        current = picker.get_by_role('radio', name='Studio')
         assert current.is_checked()
         page.locator('.site-preview-source summary').click()
         current.focus()
-        for theme, scheme in (('noir', 'dark'), ('studio', 'light'), ('grid', 'dark')):
+        for theme, scheme in (('graphite', 'dark'), ('grid', 'dark'), ('noir', 'dark'), ('studio', 'light')):
             page.keyboard.press('ArrowRight')
             radio = picker.get_by_role('radio', name=theme.title())
             assert radio.is_checked()
