@@ -174,7 +174,7 @@ Use Studio for a light workspace and Graphite for its dark counterpart in the so
 
 | Decision | Default at 16px root | Review |
 | --- | --- | --- |
-| Hierarchy | 32px page, 24px section, 16px card, 14px UI | Keep headings short. Keep display type and decorative artwork in marketing sections. |
+| Hierarchy | 28–32px page, 24px section, 16px card, 14px UI | Keep headings short. Keep display type and decorative artwork in marketing sections. |
 | Composition | 4px steps, 8px between related controls, 16px between groups | Increase panel padding from 16 to 20 to 24px as space permits. Retain the density setting for compact workspaces. |
 | Geometry | 8px controls, 12px panels, 16px dialogs in Studio and Graphite | Use a quiet border for grouping and a stronger edge for fields. Use an overlay shadow only for floating content. |
 | Navigation | 44px targets, an edge marker and weight for the current route | Keep the current item visible when the navigation collapses. Return focus to the opener on Escape. |

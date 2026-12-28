@@ -158,3 +158,9 @@
   @media (max-width: 39rem) { .docs-reference-grid { grid-template-columns: 1fr; } }
   @media (forced-colors: active) { .docs-prose pre { background: Canvas; color: CanvasText; border-color: CanvasText; } }
 }
+@layer docs {
+  .docs-hero .syn-actions + .syn-caption, .docs-hero-layout + p { margin-block-start:var(--syn-spacing-16,1rem); }
+  .docs-hero .syn-eyebrow { font:600 .8125rem/1.5 var(--syn-font); letter-spacing:.04em; color:var(--syn-muted); }
+  .docs-hero .docs-title { max-inline-size:18ch; text-wrap:balance; }
+  .docs-hero .docs-title em { color:var(--syn-muted); }
+}

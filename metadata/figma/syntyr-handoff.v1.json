@@ -380,9 +380,9 @@
     },
     {
       "css_variable": "--syn-type-page-title",
-      "css_value": "2rem",
-      "figma_px": 32.0,
-      "requires_browser_validation": false
+      "css_value": "1.75rem",
+      "figma_px": 28.0,
+      "requires_browser_validation": true
     },
     {
       "css_variable": "--syn-type-section",

@@ -159,11 +159,11 @@
 
 @layer docs {
   .catalog-card { background:var(--syn-surface); box-shadow:var(--syn-shadow-sm); }
-  .catalog-card-top h2 { font:600 var(--syn-type-heading)/1.3 var(--syn-font-ui); letter-spacing:-.02em; }
+  .catalog-card-top h2 { font:600 var(--syn-type-heading, 1.25rem)/1.3 var(--syn-font-ui, var(--syn-font)); letter-spacing:-.02em; }
   .catalog-preview, .catalog-source { border-radius:var(--syn-radius); }
-  .catalog-index-link, .catalog-outline a { font-size:var(--syn-type-sm); border-radius:var(--syn-radius); }
+  .catalog-index-link, .catalog-outline a { font-size:var(--syn-type-sm, .875rem); border-radius:var(--syn-radius); }
   :is(.catalog-index-link, .catalog-outline a):is(:hover,:focus-visible,[aria-current]) {
     background:var(--syn-accent-soft); color:var(--syn-text); text-decoration:underline; text-underline-offset:.2em;
   }
-  .catalog-content .syn-title { font-size:var(--syn-type-page-title); letter-spacing:-.03em; max-width:32ch; }
+  .catalog-content .syn-title { font-size:var(--syn-type-page-title, 2rem); letter-spacing:-.03em; max-width:32ch; }
 }
