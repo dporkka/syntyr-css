@@ -26,6 +26,19 @@ PAGES = ("index.html", "docs/index.html", "docs/catalog.html", "docs/blocks.html
          "examples/semantic-starter.html", "examples/workflow-steps.html", "examples/enterprise-compositions.html", "examples/premium-compositions.html", "examples/operation-revisions.html",
 )
 
+def assert_search_landmark(page, accessible_name: str) -> None:
+    """Assert one named <search> landmark and the searchbox inside it.
+
+    Playwright's role table does not map the <search> element, so
+    get_by_role("search") reports zero even though the browser exposes the
+    landmark: browsers that implement HTMLSearchElement publish role=search
+    (verified through the Chromium accessibility tree). Assert the element,
+    its accessible name and its contained searchbox instead.
+    """
+    landmark = page.locator(f'search[aria-label="{accessible_name}"]')
+    assert landmark.count() == 1, accessible_name
+    assert landmark.get_by_role("searchbox").count() == 1, accessible_name
+
 def assert_page(browser, name: str, viewport: int) -> None:
     context = browser.new_context(viewport={"width": viewport, "height": 820},
                                   reduced_motion="reduce")
@@ -405,7 +418,9 @@ def assert_page(browser, name: str, viewport: int) -> None:
             assert nested["align"] == "center", nested
     if name == "examples/operations-console.html":
         assert page.get_by_role("heading", name="An operations console built on HTML.").count() == 1
-        assert page.locator(".syn-kpi-grid article").count() == 4
+        # The metric row uses the dashboard grid composition; the syn-kpi-grid
+        # recipe stays demonstrated by the Vertigo and SaaS examples.
+        assert page.locator("section.syn-grid[data-syn-grid='dashboard'] > .ops-metric").count() == 4
         assert page.get_by_role("table").count() == 1
         assert page.locator("progress").count() == 4
         assert page.locator(".syn-terminal").count() == 1
@@ -489,7 +504,7 @@ def assert_page(browser, name: str, viewport: int) -> None:
             assert selected.evaluate("e => getComputedStyle(e).outlineStyle") != "none"
     if name == "examples/symbols.html":
         icons = page.locator(".syn-icon")
-        assert icons.count() == 2
+        assert icons.count() == 16, "the symbol gallery renders every curated icon"
         for icon in icons.all():
             values = icon.evaluate("""e => ({
                 width: e.getBoundingClientRect().width,
@@ -557,7 +572,7 @@ def assert_page(browser, name: str, viewport: int) -> None:
             assert result['outsideSymbol']['display'] == 'inline', result
             assert result['insideSymbol']['display'] == 'inline-block', result
     if name == "examples/saas-workflows.html":
-        assert page.get_by_role("search").count() == 1, name
+        assert_search_landmark(page, "Filter records")
         assert page.get_by_role("table").count() == 1, name
         assert page.get_by_role("navigation", name="Breadcrumb").count() == 1, name
         assert page.get_by_role("navigation", name="Pagination example").get_by_role("link").count() == 3
@@ -585,7 +600,7 @@ def assert_page(browser, name: str, viewport: int) -> None:
             assert searchbox.input_value() == "Atlas"
 
     if name == "examples/vertigo-resource-workflow.html":
-        assert page.get_by_role("search", name="Search task resources").count() == 1
+        assert_search_landmark(page, "Search task resources")
         assert page.get_by_role("table").count() == 1
         assert page.locator("#resource-detail").count() == 1
         assert page.locator("#resource-editor fieldset").get_attribute("disabled") is not None
@@ -730,18 +745,27 @@ def main() -> int:
                 print(f"BLOCKED {name}: {str(exc).splitlines()[0]}", flush=True)
                 continue
             try:
+                failures = []
                 for path in PAGES:
                     for width in (320, 390, 1280):
                         try:
                             assert_page(browser, path, width)
                         except Exception as exc:
-                            raise AssertionError(f"{path} viewport {width}: {exc}") from exc
-                assert_visual_refinement(browser)
-                print(f"PASS {name}: {len(PAGES)} pages × 3 viewports + keyboard/popover and design-refinement checks",
-                      flush=True)
-            except Exception as exc:
-                failed += 1
-                print(f"FAIL {name}: {type(exc).__name__} {exc}", flush=True)
+                            failures.append(f"{path} viewport {width}: {exc}")
+                # Keep verifying every page: an early abort hides the remaining
+                # keyboard, popover and reflow checks.
+                try:
+                    assert_visual_refinement(browser)
+                except Exception as exc:
+                    failures.append(f"design-refinement: {exc}")
+                if failures:
+                    failed += 1
+                    print(f"FAIL {name}: {len(failures)} check(s)", flush=True)
+                    for failure in failures:
+                        print(f"  - {failure}", flush=True)
+                else:
+                    print(f"PASS {name}: {len(PAGES)} pages × 3 viewports + keyboard/popover and design-refinement checks",
+                          flush=True)
             finally:
                 browser.close()
     return 1 if failed else 0
