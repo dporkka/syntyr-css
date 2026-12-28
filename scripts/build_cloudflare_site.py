@@ -109,22 +109,50 @@ def add_public_library_navigation(files):
                     and re.search(rb"<main\b", files[p], re.I)})
     for path in paths:
         html = files[path].decode()
-        links = []
-        for label, href in PUBLIC_LIBRARY_NAV:
-            current = ' aria-current="page"' if href == "/" + path else ""
-            links.append(f'<a href="{escape(href, quote=True)}"{current}>{escape(label)}</a>')
-        nav = ('<nav class="syn-cluster" aria-label="Browse public library" data-public-library-nav>'
-               + " ".join(links) + '</nav>')
-        marker = "<!-- public-library-nav -->"
-        if marker in html:
-            count = html.count(marker)
-            html = html.replace(marker, nav)
+        # Never add a grid child to catalog, article or tool layouts.
+        shortcut = 'data-global-search' in html
+        if shortcut:
+            html = re.sub(r'<p><a [^>]*data-global-search[^>]*>.*?</a></p>', '', html, count=1)
+        key = ' data-global-search aria-keyshortcuts="Control+k Meta+k"' if shortcut else ''
+        search = f'<a class="library-search" href="/search/#site-search-input"{key}>Search</a>'
+        if path == 'index.html':
+            html = html.replace('<!-- public-library-nav -->', search.replace('<a ', '<a data-public-library-nav '))
         else:
-            html, count = re.subn(r"<main\b[^>]*>", lambda match: match.group() + "\n" + nav,
-                                  html, count=1)
-        if count != 1:
+            links = []
+            for label, href in (("Docs", "/docs/"), *PUBLIC_LIBRARY_NAV[1:], ("Themes", "/#themes")):
+                current = ' aria-current="page"' if href == "/" + path.removesuffix("index.html") else ""
+                if path == "docs/index.html" and href == "/tools/":
+                    href = "../tools/"
+                links.append(f'<a href="{href}"{current}>{escape(label)}</a>')
+            standard = path in ("docs/catalog.html", "docs/blocks.html", "docs/index.html") or (
+                path.startswith("docs/") and '<main id="doc-main" class="docs-article-page">' in html)
+            if standard:
+                links.extend(['<a href="index.html#install">Get started</a>', '<a href="guides.html">Guides</a>',
+                              '<a href="reference.html">All docs</a>', '<a href="../blog/">Blog</a>',
+                              '<a href="../examples/resource-outline.html">Resource outline</a>',
+                              '<a href="components.html">API reference</a>', '<a href="theme-editor.html">Theme editor</a>',
+                              '<a href="how-to.html">How-to guides</a>', '<a href="https://github.com/dporkka/syntyr-css">GitHub</a>'])
+            menu = ('<details class="library-menu"><summary>Library</summary>'
+                    '<nav aria-label="Browse public library">' + ''.join(links) + '</nav></details>')
+            bar = f'<div class="library-bar" data-public-library-nav>{search}{menu}</div>'
+            # Use one header for the canonical library entry points.
+            if standard:
+                header = ('<header class="library-header"><a class="library-brand" href="/"><img src="/assets/syntyr-mark.svg" alt="" width="32" height="32"> SYNTYR</a>'
+                          '<nav aria-label="Main navigation">' + ''.join(links[:3]) + '</nav>' + bar + '</header>')
+                html = re.sub(r'<header\b.*?</header>', lambda _: header, html, count=1, flags=re.S)
+                if path == "docs/catalog.html":
+                    # Use the site's own immutable copy under the self-only style CSP.
+                    html = html.replace('id="catalog-framework-stylesheet"',
+                                        'id="catalog-framework-stylesheet" data-published-url="/v/0.3.0-alpha.4/syntyr.all.css"', 1)
+                    html = html.replace('<header class="library-header">', '<a class="library-skip" href="#library-main">Skip to main content</a><header class="library-header">', 1)
+                    html = html.replace('<main ', '<main id="library-main" tabindex="-1" ', 1)
+            elif '</header>' in html.split('<main', 1)[0]:
+                html = html.replace('</header>', bar + '</header>', 1)
+            else:
+                html = html.replace('<main', bar + '\n<main', 1)
+        if html.count('data-public-library-nav') != 1:
             raise ValueError("Missing public library navigation mount: " + path)
-        files[path] = html.encode("utf-8")
+        files[path] = html.replace('</head>', '<link rel="stylesheet" href="/assets/library.css">\n</head>', 1).encode()
 
 
 def add_seo_metadata(files: dict[str, bytes], site_url: str = SITE_URL, *, portable: bool = False) -> None:
@@ -422,6 +450,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         ROOT / "assets/syntyr-mark.svg",
         ROOT / "assets/localized-search.js",
         ROOT / "assets/search-shortcut.js",
+        ROOT / "assets/library.css",
         ROOT / "assets/catalog-locale.js",
         ROOT / "assets/og-syntyr.png",
         ROOT / "assets/readme/operations-console.png",

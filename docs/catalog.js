@@ -171,8 +171,8 @@
   const root = document.querySelector('.syn-root');
   const publishedStylesheet = window.location.protocol === 'file:'
     ? '../site-releases/0.3.0-alpha.4/syntyr.all.css'
-    : 'https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.all.css';
-  const sourceStylesheet = '../dist/syntyr.all.css';
+    : frameworkStylesheet?.dataset.publishedUrl || 'https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.all.css';
+  const sourceStylesheet = frameworkStylesheet?.getAttribute('href') || '../dist/syntyr.all.css';
   // Keep the controls outside the sample so preview forms, IDs and code stay intact.
   const previews = new Map();
   if (theme) {

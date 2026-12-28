@@ -6,6 +6,8 @@ Syntyr is part of the Adavaro developer infrastructure family. [Adavaro entry po
 
 The **published immutable release** is v0.3.0-alpha.4 (Grid, Noir, Studio). The main branch currently represents an **unreleased v0.3.0-alpha.5 candidate** with additional themes and modules. Documentation follows current source unless it explicitly refers to the published tag; verify availability against the version you actually install.
 
+[Search the public library](https://syntyr-css.pages.dev/search/) for components, blocks, CSS classes and tokens. The optional Ctrl+K or Command+K menu is a documentation feature.
+
 ## Choose the right representation
 
 For browser readers, use the [human-readable HTML documentation directory](https://syntyr-css.pages.dev/docs/reference.html) and [practical HTML guides](https://syntyr-css.pages.dev/docs/guides.html). The directory includes optional local title, description and heading search, labeled with the current source version; all guides remain browsable without JavaScript. For retrieval by coding agents, most technical-guide links below point to public Markdown sources with the same guide content. The design resources directory is a standalone HTML page. All are served directly without user-agent spoofing or a JavaScript requirement.
