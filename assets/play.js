@@ -7,7 +7,7 @@ function theme(dark) {
  $('.mode').setAttribute('aria-pressed',dark);
  $('.mode use').setAttribute('href', dark ? '#sun' : '#moon');
 }
-bind('.mode',()=>theme(!document.body.classList.contains('dark')));
+bind('.mode',()=>theme(document.body.dataset.synTheme!=='graphite'));
 bind('#invite',()=>$('#add').showModal());
 $('#member').onsubmit=e=>{
  e.preventDefault();
