@@ -145,7 +145,7 @@
   .catalog-outline { display:none; }
   @media (min-width:90rem) {
     .catalog-layout.syn-shell {
-      max-inline-size:96rem;
+      inline-size:min(100% - 4rem,96rem);
       grid-template-columns:15rem minmax(0,1fr) 12rem;
     }
     .catalog-outline {

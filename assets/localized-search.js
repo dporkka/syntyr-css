@@ -20,7 +20,7 @@
     if (!groups.has(list)) groups.set(list, []);
     groups.get(list).push(item);
   }
-  if (typeof location !== "undefined") input.value = new URLSearchParams(location.search).get("q") || "";
+  if (typeof location !== "undefined") input.value = new URLSearchParams(location.hash.split("?")[1]).get("q") || "";
   function update() {
     const query = normalize(input.value).trim();
     const words = query.split(/\s+/).filter(Boolean);
@@ -61,5 +61,5 @@
   input.addEventListener("search", update);
   update();
   controls.hidden = false;
-  if (typeof location !== "undefined" && location.hash === "#site-search-input") input.focus();
+  if (typeof location !== "undefined" && location.hash.split("?")[0] === "#site-search-input") input.focus();
 })();

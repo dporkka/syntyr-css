@@ -64,6 +64,8 @@
     ["Components", "/docs/catalog.html", "Library"], ["Blocks", "/docs/blocks.html", "Library"],
     ["Installation", "/docs/#install", "Guide"], ["Themes", "/#themes", "Guide"],
   ];
+  // Several tokens and classes point to the same documentation URL.
+  const identity = (title, href, kind) => JSON.stringify([title, href, kind]);
   const historyKey = "syntyr.recent-library-links";
   let entries, recent = [], opener, failed = false;
   try {
@@ -71,10 +73,11 @@
     if (Array.isArray(saved)) recent = saved.slice(0, 3);
   } catch {}
   function render() {
+    const focused = document.activeElement?.dataset?.libraryEntry;
     const query = normalize(input.value.trim());
     const words = query.split(/\s+/);
     const rows = [];
-    directory.href = query ? "/search/?q=" + encodeURIComponent(input.value.trim()) + "#site-search-input" : link.href;
+    directory.href = query ? "/search/#site-search-input?q=" + encodeURIComponent(input.value.trim()) : link.href;
     if (query && !entries) {
       list.replaceChildren();
       status.textContent = failed ? "Quick search unavailable. Open full search to browse the library." : "Searching…";
@@ -89,9 +92,9 @@
       rows.sort((a,b) => a.score - b.score || Number(b.kind === "component") - Number(a.kind === "component") ||
         a.title.length - b.title.length);
     } else {
-      for (const url of recent) {
-        const item = entries?.find(row => row[1] === url);
-        if (item) rows.push({title:item[0], href:url, kind:"Recent"});
+      for (const key of recent) {
+        const item = entries?.find(row => identity(...row) === key);
+        if (item) rows.push({title:item[0], href:item[1], kind:item[2], recent:true});
       }
       for (const [title, href, kind] of suggestions) rows.push({title, href, kind});
     }
@@ -101,18 +104,23 @@
       rows.length > 10 ? `Top 10 of ${rows.length} matches` : `Matches: ${rows.length}`;
     const top = rows.slice(0, 10);
     const kinds = [...new Set(top.map(item => item.kind))];
-    top.sort((a,b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind));
-    for (const {title, href, kind} of top) {
+    if (query) top.sort((a,b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind));
+    for (const {title, href, kind, recent:previous} of top) {
       const li = create("li");
       const a = create("a", title, {href});
-      a.append(create("small", kind));
+      const key = identity(title, href, kind);
+      a.dataset.libraryEntry = key;
+      a.append(create("small", previous ? "Recent" : kind));
       a.addEventListener("click", () => {
-        recent = [href, ...recent.filter(url => url !== href)].slice(0,3);
-        try { sessionStorage.setItem(historyKey, JSON.stringify(recent)); } catch {}
+        if (kind !== "Library" && kind !== "Guide") {
+          recent = [key, ...recent.filter(id => id !== key)].slice(0,3);
+          try { sessionStorage.setItem(historyKey, JSON.stringify(recent)); } catch {}
+        }
         dialog.close();
       });
       li.append(a);
       list.append(li);
+      if (focused === key) a.focus();
     }
   }
   close.addEventListener("click", () => dialog.close());
@@ -146,7 +154,7 @@
       const response = await fetch("/assets/library-index.json");
       if (!response.ok) throw Error();
       entries = (await response.json()).map(([title, href, kind]) => [title, href, kind, normalize(title)]);
-      if (dialog.open && document.activeElement === input) render();
+      if (dialog.open) render();
     } catch {
       failed = true;
       status.textContent = "Quick search unavailable. Open full search to browse the library.";
