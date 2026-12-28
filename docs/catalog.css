@@ -118,3 +118,41 @@
     .catalog-index-link { white-space: normal; overflow-wrap: anywhere; }
   }
 }
+
+@layer docs {
+  .catalog-layout > .catalog-content { min-inline-size:0; padding-block:1rem 4rem; overflow-wrap:anywhere; }
+  .catalog-content > section > h1 { font-size:clamp(2rem,4vw,3rem); line-height:1.125; max-inline-size:28ch; }
+  .catalog-content > section > .syn-lede { max-inline-size:68ch; font-size:1rem; line-height:1.5; }
+  .catalog-controls { max-width:none; }
+  .catalog-controls :is(select,input), .catalog-index-link, .catalog-guidance { min-block-size:2.75rem; }
+  .catalog-index-link, .catalog-guidance { display:flex; align-items:center; }
+  .catalog-index-link { font-size:.875rem; }
+  .catalog-release-scope { padding:1rem; gap:.5rem; }
+  .catalog-content > section > .catalog-release-scope :is(p, h2) { max-inline-size:70ch; }
+  .catalog-content > section > .catalog-release-scope h2 { font-size:1.125rem; }
+  @media (min-width:48rem) {
+    .catalog-controls { grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:1rem; }
+    .catalog-controls > label[for="catalog-category"] { grid-column:2; grid-row:1; }
+    .catalog-options > .catalog-preview-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+}
+@layer docs {
+  .catalog-options { grid-column:1/-1; min-inline-size:0; }
+  .catalog-options > summary { min-block-size:2.75rem; align-content:center; cursor:pointer; font-weight:600; }
+  .catalog-content :is(#catalog-language,#catalog-release-filter,#catalog-export-format) { min-block-size:2.75rem; max-inline-size:100%; }
+}
+@layer docs {
+  .catalog-outline { display:none; }
+  @media (min-width:90rem) {
+    .catalog-layout.syn-shell {
+      inline-size:min(100% - 4rem,96rem);
+      grid-template-columns:15rem minmax(0,1fr) 12rem;
+    }
+    .catalog-outline {
+      display:grid; position:sticky; inset-block-start:1rem; padding-block:1rem;
+      max-block-size:calc(100dvh - 2rem); overflow:auto; font-size:.875rem;
+    }
+    .catalog-outline a { display:flex; align-items:center; min-block-size:2.75rem; padding-inline:.25rem; }
+    .catalog-outline a:focus-visible { outline-offset:-2px; }
+  }
+}
