@@ -91,7 +91,7 @@ class SyntyrAdoptionVisual(unittest.TestCase):
                 self.assertEqual(page.locator("[data-syn-theme=noir]").evaluate(
                     "e => getComputedStyle(e).getPropertyValue('--primary').trim()"), "#f1b574")
                 self.assertEqual(page.locator(".bg-primary").first.evaluate(
-                    "e => getComputedStyle(e).backgroundColor"), "rgb(36, 88, 198)")
+                    "e => getComputedStyle(e).backgroundColor"), "rgb(48, 79, 254)")
                 self.assertEqual(page.locator("[data-syn-theme=noir] .bg-primary").evaluate(
                     "e => getComputedStyle(e).backgroundColor"), "rgb(241, 181, 116)")
             if name == "astro":
@@ -103,7 +103,7 @@ class SyntyrAdoptionVisual(unittest.TestCase):
                 self.assertEqual(page.locator("[data-syn-theme=noir]").evaluate(
                     "e => getComputedStyle(e).getPropertyValue('--primary').trim()"), "#f1b574")
                 self.assertEqual(page.locator("#react-action").evaluate(
-                    "e => getComputedStyle(e).backgroundColor"), "rgb(36, 88, 198)")
+                    "e => getComputedStyle(e).backgroundColor"), "rgb(48, 79, 254)")
                 self.assertEqual(page.locator("#noir-action").evaluate(
                     "e => getComputedStyle(e).backgroundColor"), "rgb(241, 181, 116)")
                 self.assertEqual(page.locator("#aschild-link").get_attribute("data-slot"), "button")

@@ -165,7 +165,8 @@
   .docs-hero .docs-title em { color:var(--syn-muted); }
 }
 @layer docs {
-  #docs-main article.syn-panel > a:not(.syn-button) {
+  #docs-main article.syn-panel > a:not(.syn-button),
+  #docs-main article.syn-panel > p > a:not(.syn-button) {
     display:inline-flex; align-items:center; min-block-size:2.75rem;
     max-inline-size:100%; overflow-wrap:anywhere; margin-inline-end:var(--syn-spacing-8, .5rem);
   }

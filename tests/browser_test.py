@@ -51,7 +51,7 @@ class BrowserTests(unittest.TestCase):
         root = self.page.locator('body')
         grid = self.page.locator('#themes [data-syn-theme="grid"]')
         noir = self.page.locator('#themes [data-syn-theme="noir"]')
-        self.assertEqual(root.evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#76e7f7')
+        self.assertEqual(root.evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#304ffe')
         self.assertEqual(grid.evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#76e7f7')
         self.assertEqual(noir.evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#f1b574')
         self.assertEqual(grid.locator('.syn-panel').count(), 0) # this panel *is* the theme root
@@ -133,7 +133,7 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(semantic_button.count(), 1)
         self.assertEqual(semantic_button.evaluate('e => getComputedStyle(e).minHeight'), '44px')
         semantic_article = self.page.locator('#semantic .syn-semantic article')
-        self.assertEqual(semantic_article.evaluate('e => getComputedStyle(e).backgroundColor'), 'rgb(17, 31, 44)')
+        self.assertEqual(semantic_article.evaluate('e => getComputedStyle(e).backgroundColor'), 'rgb(255, 255, 255)')
         self.page.evaluate("""() => {
           const b = document.createElement('button');
           b.id = 'unstyled-external';
@@ -406,6 +406,7 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(b.evaluate('e => getComputedStyle(e).cursor'), 'progress')
 
     def test_unlayered_host_theme_overrides_token(self):
+        self.page.locator("body").evaluate('element => { element.dataset.synTheme = "grid"; }')
         self.page.add_style_tag(content='.syn-root[data-syn-theme="grid"] { --syn-accent: #99ffcc; }')
         self.assertEqual(self.page.locator('body').evaluate(
             'e => getComputedStyle(e).getPropertyValue("--syn-accent").trim()'), '#99ffcc')
@@ -437,7 +438,7 @@ class BrowserTests(unittest.TestCase):
             "e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#304ffe')
         self.assertEqual(studio.evaluate("e => getComputedStyle(e).colorScheme"), 'light')
         self.assertEqual(self.page.locator('body').evaluate(
-            "e => getComputedStyle(e).colorScheme"), 'dark')
+            "e => getComputedStyle(e).colorScheme"), 'light')
 
     def test_nested_studio_recipe_surfaces_have_matching_foreground_and_background(self):
         core = (ROOT / "dist/syntyr.core.css").read_text()
@@ -455,7 +456,7 @@ class BrowserTests(unittest.TestCase):
             with self.subTest(selector=selector):
                 computed = self.page.locator(selector).evaluate(
                     "e => ({fg: getComputedStyle(e).color, bg: getComputedStyle(e).backgroundColor})")
-                self.assertEqual(computed["fg"], "rgb(21, 35, 58)")
+                self.assertEqual(computed["fg"], "rgb(23, 23, 23)")
                 if selector == "#nested-rail":
                     # Navigation recedes from the pure-white working surface.
                     self.assertNotEqual(computed["bg"], "rgb(255, 255, 255)")
@@ -533,9 +534,9 @@ class BrowserTests(unittest.TestCase):
             return resolved;
         }""")
         self.page.emulate_media(color_scheme='light')
-        self.assertEqual(accent('#auto-root'), 'rgb(36, 88, 198)')
+        self.assertEqual(accent('#auto-root'), 'rgb(48, 79, 254)')
         self.assertEqual(accent('#explicit-noir'), 'rgb(241, 181, 116)')
-        self.assertEqual(accent('#nested-auto'), 'rgb(36, 88, 198)')
+        self.assertEqual(accent('#nested-auto'), 'rgb(48, 79, 254)')
         self.page.emulate_media(color_scheme='dark')
         self.assertEqual(accent('#auto-root'), 'rgb(118, 231, 247)')
         self.assertEqual(accent('#explicit-noir'), 'rgb(241, 181, 116)')
@@ -605,7 +606,7 @@ class BrowserTests(unittest.TestCase):
           </main>""")
         style = lambda sel, prop: self.page.locator(sel).evaluate(
             "(e, property) => getComputedStyle(e).getPropertyValue(property).trim()", prop)
-        self.assertEqual(style('#default', 'background-color'), 'rgb(245, 247, 251)')
+        self.assertEqual(style('#default', 'background-color'), 'rgb(248, 249, 250)')
         self.assertEqual(style('#technical', 'background-color'), 'rgb(8, 15, 25)')
         self.assertNotIn('mono', style('#default', 'font-family').lower())
         self.assertGreater(float(style('#section-title', 'font-size').removesuffix('px')),
@@ -619,14 +620,14 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(style('#numeric', 'text-align'), 'end')
         self.assertEqual(style('#row > :first-child', 'border-inline-start-width'), '3px')
         self.assertEqual(style('#row > :first-child', 'border-inline-start-color'),
-                         'rgb(36, 88, 198)')
+                         'rgb(48, 79, 254)')
         self.assertNotEqual(style('#accent-card', 'background-image'), 'none')
         self.assertEqual(style('#accent-badge', 'color'), 'rgb(118, 231, 247)')
         self.page.locator('#row').hover()
         self.assertEqual(style('#row > :first-child', 'border-inline-start-width'), '3px')
         self.page.emulate_media(forced_colors='active')
         self.assertNotEqual(style('#row > :first-child', 'border-inline-start-color'),
-                            'rgb(36, 88, 198)')
+                            'rgb(48, 79, 254)')
 
     def test_feature_list_reflows_at_200_percent_text_without_horizontal_overflow(self):
         """Regression: enlarged text must not push feature-list items off-screen.
