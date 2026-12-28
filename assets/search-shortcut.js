@@ -18,6 +18,14 @@
   }
   if (!link) return;
   document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
+    const menu = event.target?.closest?.("details.library-menu[open], details.site-nav-group[open], details.site-mobile-menu[open]");
+    if (!menu) return;
+    event.preventDefault();
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  });
+  document.addEventListener("keydown", event => {
     if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.shiftKey ||
         !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k" ||
         event.target?.closest?.("input,textarea,select,[contenteditable]:not([contenteditable=false]),[role=textbox],dialog[open]")) return;

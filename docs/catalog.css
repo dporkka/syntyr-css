@@ -141,3 +141,18 @@
   .catalog-options > summary { min-block-size:2.75rem; align-content:center; cursor:pointer; font-weight:600; }
   .catalog-content :is(#catalog-language,#catalog-release-filter,#catalog-export-format) { min-block-size:2.75rem; max-inline-size:100%; }
 }
+@layer docs {
+  .catalog-outline { display:none; }
+  @media (min-width:90rem) {
+    .catalog-layout.syn-shell {
+      max-inline-size:96rem;
+      grid-template-columns:15rem minmax(0,1fr) 12rem;
+    }
+    .catalog-outline {
+      display:grid; position:sticky; inset-block-start:1rem; padding-block:1rem;
+      max-block-size:calc(100dvh - 2rem); overflow:auto; font-size:.875rem;
+    }
+    .catalog-outline a { display:flex; align-items:center; min-block-size:2.75rem; padding-inline:.25rem; }
+    .catalog-outline a:focus-visible { outline-offset:-2px; }
+  }
+}
