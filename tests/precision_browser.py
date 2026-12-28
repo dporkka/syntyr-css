@@ -22,6 +22,10 @@ def review(browser, url):
                     if page.locator("body").get_attribute("data-syn-theme") != mode:
                         page.locator(".mode").click()
                     page.locator("#play").wait_for()
+                    assert page.locator("body").evaluate("e => getComputedStyle(e).colorScheme") == (
+                        "dark" if mode == "graphite" else "light")
+                    card = page.locator("#play .sales")
+                    assert card.evaluate("e => getComputedStyle(e).borderRadius") == "12px"
                     switch = page.get_by_role("switch").first
                     switch.focus()
                     before = switch.is_checked()
@@ -34,6 +38,10 @@ def review(browser, url):
                     assert page.locator("#invite:focus").count()
                     page.evaluate("window.scrollTo(0,0)")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (route, width, mode)
+                if route == "docs/":
+                    for link in page.locator("#docs-main article.syn-panel > a:not(.syn-button)").all():
+                        if link.is_visible():
+                            assert link.bounding_box()["height"] >= 44, link.inner_text()
                 if output:
                     name = route.strip("/").replace("/", "-") or "home"
                     page.screenshot(path=Path(output) / f"{name}-{mode}-{width}.png")
