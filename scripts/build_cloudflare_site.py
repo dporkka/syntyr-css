@@ -116,6 +116,7 @@ def add_public_library_navigation(files):
         key = ' data-global-search aria-keyshortcuts="Control+k Meta+k"' if shortcut else ''
         search = f'<a class="library-search" href="/search/#site-search-input"{key}>Search</a>'
         if path == 'index.html':
+            html = html.replace('</body>', '<script defer src="/assets/play.js"></script></body>')
             html = html.replace('<!-- public-library-nav -->', search.replace('<a ', '<a data-public-library-nav '))
         else:
             links = []
@@ -451,6 +452,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         ROOT / "assets/localized-search.js",
         ROOT / "assets/search-shortcut.js",
         ROOT / "assets/library.css",
+        ROOT / "assets/play.css", ROOT / "assets/play.js", ROOT / "assets/stack.webp",
         ROOT / "assets/catalog-locale.js",
         ROOT / "assets/og-syntyr.png",
         ROOT / "assets/readme/operations-console.png",

@@ -49,7 +49,7 @@ class PublicAssetDiscovery(unittest.TestCase):
         catalog = self.site['docs/catalog.html'].decode()
         self.assertLess(catalog.index('data-public-library-nav'), catalog.index('catalog-layout'))
         self.assertLess(catalog.index('id="catalog-controls"'), catalog.index('id="catalog-ssr-title"'))
-        self.assertIn('Build expressive interfaces.', home)
+        self.assertIn('Beautiful UI.<br><em>Native HTML.</em>', home)
         self.assertIn('Explore the library', home)
         self.assertIn('Download published alpha.4 CSS', home)
 
