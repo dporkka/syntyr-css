@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Status: experimental 0.3.0-alpha.5 candidate; no v1 stability promise. This document names the intended public contracts so that changes can be reviewed…">
-  <meta name="syntyr-source-sha256" content="e73dc9493b6773d91e30eae4120599d7267db46fd027e67ed57fa71d57673e00">
+  <meta name="syntyr-source-sha256" content="892f50a057d16a4235e225cc395a3ca10b54583a463a8dcd139477a9db5cb2a8">
   <meta name="theme-color" content="#f5f7fb">
   <title>SYNTYR CSS public API and prerelease stability — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/api-stability">
@@ -371,7 +371,7 @@ without adding JavaScript or changing the base table styles.</p>
 <h3 id="studio-and-graphite-visual-update">Studio and Graphite visual update</h3>
 <p>The alpha.5 source candidate revises Studio and Graphite colors, control and panel radii, application heading sizes, and overlay shadows. Existing theme names, opt-in density settings and module boundaries remain valid. Check custom colors paired with the new accents, hand-sized headings and tightly cropped panels. The published alpha.4 assets retain their original values.</p>
 <h3 id="hover-styling-on-touch-devices">Hover styling on touch devices</h3>
-<p>Alpha.5 component hover rules apply only when the primary pointer can hover (<code>@media (hover: hover)</code>), so a tapped control no longer keeps its hover colors. Pressed, <code>:focus-visible</code>, <code>aria-current</code>, <code>aria-pressed</code> and selected states are unchanged. No class, token or attribute names change. Host CSS that relied on a tap leaving Syntyr hover styling in place should use one of those states instead. <code>data-syn-animation-trigger=&quot;hover&quot;</code> still plays on tap because touch has no other way to start it.</p>
+<p>Alpha.5 component hover rules apply only when the primary pointer can hover (<code>@media (hover: hover)</code>), so a tapped control no longer keeps its hover colors on touch-only devices. Hybrid devices whose primary pointer can hover, such as touchscreen laptops, may still keep them after a tap. Pressed, <code>:focus-visible</code>, <code>aria-current</code>, <code>aria-pressed</code> and selected states are unchanged. No class, token or attribute names change. Host CSS that relied on a tap leaving Syntyr hover styling in place should use one of those states instead. <code>data-syn-animation-trigger=&quot;hover&quot;</code> still plays on tap because touch has no other way to start it.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>

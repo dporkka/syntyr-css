@@ -6,6 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 # Accept only conditions that require a hovering primary pointer.
 HOVER_QUERY = re.compile(r"@media\s+\(hover: hover\)(?:\s+and\s+\([^()]*\))*")
+COMMENT_OR_STRING = re.compile(r"""/\*.*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'""", re.S)
 # Deliberate exceptions: module, enclosing condition, selector ending, whole body.
 ALLOWED = (
     # Touch has no other way to start a hover-triggered decorative animation.
@@ -17,9 +18,15 @@ ALLOWED = (
 )
 
 
+def hide_delimiters(match):
+    """Blank a comment, or the rule delimiters in a string, keeping offsets."""
+    text = match.group()
+    return re.sub(r"[^\n]" if text.startswith("/*") else r"[{};]", " ", text)
+
+
 def ungated_hover_rules(css):
     """Return (line, enclosing at-rules, selector, body) outside a hover query."""
-    css = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group()), css, flags=re.S)
+    css = COMMENT_OR_STRING.sub(hide_delimiters, css)
     stack, start, found = [], 0, []
     for index, char in enumerate(css):
         if char == "{":
@@ -57,6 +64,12 @@ class HoverCapabilityTests(unittest.TestCase):
         self.assertEqual(len(ungated_hover_rules(".a:hover { color: red; }")), 1)
         self.assertEqual(ungated_hover_rules("@media (hover: hover) { .a { &:hover { color: red; } } }"), [])
         self.assertEqual(ungated_hover_rules("/* .a:hover { } */ .a { color: red; }"), [])
+
+    def test_quoted_delimiters_do_not_hide_a_rule(self):
+        for value in ('"color: red;"', "'color: red;'", '"{"', '"}"', r'"\";"', '"/*"'):
+            with self.subTest(value=value):
+                css = f".a:hover[style*={value}] {{ color: red; }} .b:hover {{ color: red; }}"
+                self.assertEqual(len(ungated_hover_rules(css)), 2)
 
     def test_conditions_that_can_match_touch_are_not_gates(self):
         for query in ("not all and (hover: hover)", "(hover: hover), (pointer: coarse)", "(any-hover: hover)"):

@@ -3632,7 +3632,7 @@ The alpha.5 source candidate revises Studio and Graphite colors, control and pan
 
 ### Hover styling on touch devices
 
-Alpha.5 component hover rules apply only when the primary pointer can hover (`@media (hover: hover)`), so a tapped control no longer keeps its hover colors. Pressed, `:focus-visible`, `aria-current`, `aria-pressed` and selected states are unchanged. No class, token or attribute names change. Host CSS that relied on a tap leaving Syntyr hover styling in place should use one of those states instead. `data-syn-animation-trigger="hover"` still plays on tap because touch has no other way to start it.
+Alpha.5 component hover rules apply only when the primary pointer can hover (`@media (hover: hover)`), so a tapped control no longer keeps its hover colors on touch-only devices. Hybrid devices whose primary pointer can hover, such as touchscreen laptops, may still keep them after a tap. Pressed, `:focus-visible`, `aria-current`, `aria-pressed` and selected states are unchanged. No class, token or attribute names change. Host CSS that relied on a tap leaving Syntyr hover styling in place should use one of those states instead. `data-syn-animation-trigger="hover"` still plays on tap because touch has no other way to start it.
 
 ---
 
