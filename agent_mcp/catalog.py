@@ -365,12 +365,16 @@ class SyntyrCatalog:
             attributes = source_contract["attributes"]
         contract = {"classes": classes, "attributes": attributes,
                     "stylesheets": sorted(info["files"])}
+        if release != PUBLISHED:
+            contract["components"] = source_contract["components"]
         self._contract_cache[release] = (signature, contract)
         return contract
 
     def validate_markup(self, html: str, release: str = PUBLISHED,
-                        stylesheets: list[str] | None = None):
+                        stylesheets: list[str] | None = None, contracts: bool = False):
         base = self._release(release)
+        if contracts and release != CANDIDATE:
+            raise CatalogError("Component contracts require the explicit source candidate release")
         if not isinstance(html, str) or len(html) > MAX_HTML_CHARS:
             raise CatalogError(f"HTML is too long or invalid (limit {MAX_HTML_CHARS} characters)")
         info = self._catalog(release)
@@ -386,7 +390,8 @@ class SyntyrCatalog:
         provided = sorted(set(stylesheets) if stylesheets is not None else extractor.linked_stylesheets)
         contract = self._validation_contract(release)
         diagnostics = validate_html(html, contract,
-                                    stylesheets=set(provided) if stylesheets is not None else None)
+                                    stylesheets=set(provided) if stylesheets is not None else None,
+                                    contracts=contracts)
         found = sorted(extractor.names)
         known = [c for c in found if c in info["classes"]]
         missing = [c for c in found if c not in info["classes"]]

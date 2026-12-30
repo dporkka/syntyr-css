@@ -7622,6 +7622,36 @@ theme and token settings. The overflow report measures horizontal document
 overflow when each frame loads; nested overflow, interactions, keyboard
 navigation and accessibility still need separate application tests.
 
+### Check component contracts
+
+Each component in `metadata/components.json` has a `contract` with one rule for
+every class it lists. Add `--contracts` to check literal HTML against them:
+
+```sh
+python3 scripts/syntyr_check.py --contracts index.html
+```
+
+| Rule field | Meaning | Diagnostic |
+| --- | --- | --- |
+| `kind` | `root`, `modifier` or `part` | none |
+| `elements` | Tags the class may be used on | `contract-element` |
+| `named` | Needs visible text or an accessible name | `missing-accessible-name` |
+| `base` | Class required on the same element | `missing-variant-base` |
+| `group` | Choose at most one modifier per base and group | `conflicting-variants` |
+| `within` | Needs one of these classes on an ancestor | `misplaced-part` |
+| `attributes` | Attributes the pattern relies on | `contract-attribute` (warning) |
+
+An omitted field means the class is unrestricted in that respect. Elements with
+template expressions in `class`, custom elements and JSX components are not
+judged, and `misplaced-part` is reported only for complete documents, because a
+fragment's host may supply the ancestor. Accessible names are found by static
+inspection: `aria-labelledby` targets are not resolved here (use `--semantic`),
+and CSS-generated or script-inserted text is not seen. The pass covers curated
+classes only and does not replace accessibility testing.
+
+The Python checker is canonical; the optional native shadow and worker comparisons do not run with this option.
+`scripts/export_api_metadata.py` rejects missing, contradictory or unknown rules.
+
 ### Inspect stylesheet loading with CSS Doctor
 
 Use the same validator with `--doctor` to inspect literal stylesheet links:

@@ -1,5 +1,7 @@
 ## Unreleased — v0.3.0-alpha.5 candidate
 
+- Add per-class contracts to all 27 curated components and an opt-in `syntyr check --contracts` pass (also `contracts=true` in the MCP `validate_markup` tool) covering allowed elements, accessible names, base classes, conflicting variants and misplaced parts. Default checks and published alpha.4 are unchanged.
+
 - Keep classless native file inputs within 320px semantic fieldsets by using a shrinkable CSS Grid track and wrapping the native file-picker button; add cross-browser and enlarged-text reflow regression coverage.
 
 - Make the PR progressive-enhancement browser gate independent of PyPI access by
