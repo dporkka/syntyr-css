@@ -28,7 +28,9 @@
       min-block-size: var(--syn-control-height); min-inline-size: 0;
       color: var(--syn-text); text-decoration: none; overflow-wrap: anywhere;
     }
-    &.syn-email-item > a:hover { background: var(--syn-surface-hover); }
+    @media (hover: hover) {
+      &.syn-email-item > a:hover { background: var(--syn-surface-hover); }
+    }
     &.syn-email-item > a:focus-visible {
       outline: 2px solid var(--syn-focus-ring); outline-offset: -2px;
     }

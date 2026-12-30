@@ -345,6 +345,251 @@ class _SemanticParser(HTMLParser):
         return result
 
 
+_HTML_TAGS = _VOID_TAGS | frozenset("""
+    a abbr address article aside audio b bdi bdo blockquote body button canvas
+    caption cite code colgroup data datalist dd del details dfn dialog div dl dt
+    em fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header
+    hgroup html i iframe ins kbd label legend li main map mark math menu meter
+    nav noscript object ol optgroup option output p picture pre progress q rp rt
+    ruby s samp script search section select slot small span strong style sub
+    summary sup svg table tbody td template textarea tfoot th thead time title
+    tr u ul var video""".split())
+
+
+def _implied_end_tags():
+    """Map a start tag to (tags it closes, tags that stop the search) pairs."""
+    # HTML "special" elements; address, div and p do not protect an open item.
+    special = frozenset("""
+        article aside blockquote body button caption center dd details dir dl dt
+        fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header
+        hgroup html iframe li main menu nav noscript object ol pre script search
+        section select style summary table tbody td template textarea tfoot th
+        thead title tr ul""".split())
+    button_scope = frozenset(
+        "html table caption td th button object template select svg math".split())
+    table = frozenset(("html", "table", "template"))
+    choices = frozenset(("html", "select", "datalist", "template"))
+    cells = ("td", "th")
+    rows = ("caption", "colgroup", "tr", *cells)
+    items = {"li": ("li",), "dt": ("dt", "dd"), "dd": ("dt", "dd")}
+    rules = {tag: [(frozenset(closes), special - set(closes))] for tag, closes in items.items()}
+    for tag in """address article aside blockquote center details dialog dir div dl dd dt
+            fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup
+            hr li main menu nav ol p pre search section summary table ul""".split():
+        rules.setdefault(tag, []).append((frozenset(("p",)), button_scope))
+    for tag, closes in {
+        "td": cells, "th": cells, "tr": rows,
+        **dict.fromkeys(("tbody", "thead", "tfoot"), (*rows, "tbody", "thead", "tfoot")),
+    }.items():
+        rules[tag] = [(frozenset(closes), table)]
+    rules["option"] = [(frozenset(("option",)), choices | {"optgroup"})]
+    rules["optgroup"] = [(frozenset(("option", "optgroup")), choices)]
+    return rules
+
+
+_IMPLIED_END_TAGS = _implied_end_tags()
+
+
+class _ContractParser(HTMLParser):
+    """Opt-in checks of curated per-class contracts against literal HTML.
+
+    Only facts visible in the source are reported. Elements with a dynamic
+    class are skipped, and a part's required ancestor is checked only in a
+    complete document whose ancestors are all literal.
+    """
+
+    _SELF_NAMED_INPUTS = frozenset(("submit", "reset"))
+    _NAME_ATTRIBUTES = ("aria-label", "aria-labelledby", "title")
+    _LABELABLE = frozenset(("button", "input", "meter", "output", "progress", "select", "textarea"))
+
+    def __init__(self, rules: dict[str, dict], *, design_bases=()):
+        super().__init__(convert_charrefs=True)
+        self.rules = rules
+        self.design_bases = design_bases  # already reported by --design
+        self.complete_document = False
+        self.stack = []
+        self.misplaced = []
+        self.labels = []
+        self.unnamed = []
+        self.diagnostics = []
+
+    def _is_component_tag(self, tag):
+        """Custom elements and JSX components render an unknown element."""
+        written = (self.get_starttag_text() or "")[1:len(tag) + 1]
+        return "-" in tag or "." in tag or (
+            written[:1].isupper() and not (written.isupper() and tag in _HTML_TAGS))
+
+    def _close_implied(self, tag):
+        """Close elements whose optional end tag this start tag implies."""
+        for closes, barriers in _IMPLIED_END_TAGS.get(tag, ()):
+            first = None
+            for index in range(len(self.stack) - 1, -1, -1):
+                open_node = self.stack[index]
+                if open_node["component"] or open_node["tag"] in barriers:
+                    break
+                if open_node["tag"] in closes:
+                    first = index
+            if first is not None:
+                for node in self.stack[first:]:
+                    self._finish(node)
+                del self.stack[first:]
+
+    def _report(self, node, code, message, severity="error", **details):
+        self.diagnostics.append({"line": node["line"], "column": node["column"],
+                                 "severity": severity, "code": code,
+                                 "message": message, **details})
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
+        data = dict(attrs)
+        self.complete_document |= tag == "html"
+        value = " ".join(data.get(key) or "" for key in ("class", "classname"))
+        dynamic = _is_dynamic(value)
+        component = self._is_component_tag(tag)
+        if not component:
+            self._close_implied(tag)
+        parent = self.stack[-1] if self.stack else None
+        node = {
+            "tag": tag, "attrs": data, "dynamic": dynamic or component,
+            "classes": frozenset() if dynamic else frozenset(value.split()),
+            "line": self.getpos()[0], "column": self.getpos()[1] + 1,
+            "inert": tag == "template" or bool(parent and parent["inert"]),
+            # Content that cannot contribute to an ancestor's accessible name.
+            "silent": tag in ("script", "style", "template") or "hidden" in data
+                      or (data.get("aria-hidden") or "").lower() == "true"
+                      or bool(parent and parent["silent"]),
+            "named": False, "component": component, "label": None,
+        }
+        if not node["inert"]:
+            if tag == "label":
+                node["for"] = data.get("for", data.get("htmlfor"))
+                self.labels.append(node)
+            elif tag in self._LABELABLE and (data.get("type") or "").lower() != "hidden":
+                # A label without "for" names only its first control.
+                label = next((n for n in reversed(self.stack) if n["tag"] == "label"), None)
+                if label and label["for"] is None and not label.get("used"):
+                    label["used"] = True
+                    node["label"] = label
+        if not node["silent"] and (
+                any((data.get(key) or "").strip() for key in self._NAME_ATTRIBUTES)
+                or ((tag == "img" or (tag == "input" and self._input_type(data) == "image"))
+                    and (data.get("alt") or "").strip())
+                or tag == "slot" or component):  # projected content is unknowable
+            self._mark_named(node)
+            self._mark_named(*self.stack)
+        if not node["inert"] and not component:
+            self._check(node)
+        if tag in _VOID_TAGS:
+            self._finish(node)
+        else:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index]["tag"] == tag.lower():
+                for node in self.stack[index:]:
+                    self._finish(node)
+                del self.stack[index:]
+                break
+
+    def handle_data(self, data):
+        if data.strip() and self.stack and not self.stack[-1]["silent"]:
+            self._mark_named(*self.stack)
+
+    def close(self):
+        super().close()
+        for node in self.stack:
+            self._finish(node)
+        self.stack = []
+        targets = {label["for"] for label in self.labels if label["for"] and label["named"]}
+        for node, name in self.unnamed:
+            labelled = node["tag"] in self._LABELABLE and (
+                node["attrs"].get("id") in targets or (node["label"] and node["label"]["named"]))
+            if not labelled:
+                self._report(node, "missing-accessible-name",
+                             f"'{name}' has no accessible name; add visible text or aria-label.",
+                             class_name=name)
+        if self.complete_document:
+            self.diagnostics.extend(self.misplaced)
+
+    @staticmethod
+    def _input_type(attrs):
+        return (attrs.get("type") or "text").strip().lower()
+
+    @staticmethod
+    def _mark_named(*nodes):
+        for node in nodes:
+            node["named"] = True
+
+    def _check(self, node):
+        groups = {}
+        for name in sorted(node["classes"] & self.rules.keys()):
+            rule = self.rules[name]
+            elements = rule.get("elements")
+            if elements and node["tag"] not in elements:
+                self._report(node, "contract-element",
+                             f"'{name}' belongs on {_alternatives(elements)}, not <{node['tag']}>.",
+                             class_name=name, allowed_elements=list(elements))
+            base = rule.get("base")
+            if base and base not in node["classes"] and name not in self.design_bases:
+                self._report(node, "missing-variant-base",
+                             f"'{name}' needs '{base}' on the same element.",
+                             class_name=name, required_base=base)
+            if "group" in rule:
+                groups.setdefault((base, rule["group"]), []).append(name)
+            for attribute in rule.get("attributes", ()):
+                if attribute not in node["attrs"]:
+                    self._report(node, "contract-attribute",
+                                 f"'{name}' should set {attribute}.", "warning",
+                                 class_name=name, required_attribute=attribute)
+            within = rule.get("within")
+            if within and not any(frame["dynamic"] or frame["classes"].intersection(within)
+                                  for frame in self.stack):
+                self.misplaced.append({
+                    "line": node["line"], "column": node["column"], "severity": "error",
+                    "code": "misplaced-part", "class_name": name, "required_ancestors": list(within),
+                    "message": f"'{name}' must be inside {' or '.join(within)}."})
+        for (_, group), names in groups.items():
+            # --design already reports the frame-shape group.
+            if len(names) > 1 and not (self.design_bases and group == "shape"):
+                self._report(node, "conflicting-variants",
+                             f"Choose one {group}: {', '.join(names)}.",
+                             conflicting_classes=names)
+
+    def _finish(self, node):
+        if node["component"] or node["inert"] or node["silent"] or node["named"]:
+            return
+        required = sorted(name for name in node["classes"] & self.rules.keys()
+                          if self.rules[name].get("named"))
+        if not required:
+            return
+        if node["tag"] == "input":
+            input_type = self._input_type(node["attrs"])
+            # A value is visible text only on a push button.
+            if (input_type in self._SELF_NAMED_INPUTS or input_type == "hidden"
+                    or _is_dynamic(input_type)
+                    or (input_type == "button" and (node["attrs"].get("value") or "").strip())):
+                return
+        # A label may follow its control, so decide once everything is parsed.
+        self.unnamed.append((node, required[0]))
+
+
+def _alternatives(elements) -> str:
+    return " or ".join(f"<{element}>" for element in elements)
+
+
+def _contract_rules(contract: dict) -> dict[str, dict]:
+    components = contract.get("components") or []
+    if not components or any("contract" not in component for component in components):
+        raise ValueError("Contracts mode requires component contracts from a matching current Syntyr contract.")
+    return {name: rule for component in components
+            for name, rule in component["contract"].items()}
+
+
 def _doctor_findings(parser: _SyntyrParser, contract: dict) -> list[dict]:
     """Detect duplicate CSS sources and explicit mixed release pins in linked HTML.
 
@@ -411,7 +656,8 @@ def _token_findings(parser, contract, loaded, explicit_stylesheets):
 
 
 def validate_html(html: str, contract: dict, *, stylesheets: set[str] | None = None,
-                  semantic: bool = False, design: bool = False, doctor: bool = False, tokens: bool = False) -> list[dict]:
+                  semantic: bool = False, design: bool = False, doctor: bool = False, tokens: bool = False,
+                  contracts: bool = False) -> list[dict]:
     """Return deterministic diagnostics for literal HTML.
 
     When no Syntyr stylesheet is linked and none is explicitly provided,
@@ -450,6 +696,11 @@ def validate_html(html: str, contract: dict, *, stylesheets: set[str] | None = N
         if not isinstance(sources, dict) or set(sources) != set(contract["stylesheets"]):
             raise ValueError("Doctor mode requires distribution_sources from a matching current Syntyr contract.")
         parser.diagnostics.extend(_doctor_findings(parser, contract))
+    if contracts:
+        checker = _ContractParser(_contract_rules(contract), design_bases=parser.variant_bases)
+        checker.feed(html)
+        checker.close()
+        parser.diagnostics.extend(checker.diagnostics)
     if semantic:
         inspector = _SemanticParser()
         inspector.feed(html)
@@ -468,6 +719,8 @@ def main(argv=None) -> int:
                    help="Additionally lint literal native HTML semantics (conservative; templates need rendered checks).")
     p.add_argument("--design", action="store_true",
                    help="Additionally check curated modifier base classes and known conflicting frame shapes.")
+    p.add_argument("--contracts", action="store_true",
+                   help="Additionally check curated component contracts: elements, names, bases, exclusive variants and part placement.")
     p.add_argument("--tokens", action="store_true", help="Lint literal inline Syntyr token references.")
     p.add_argument("--doctor", action="store_true",
                    help="Report overlapping CSS bundles, repeated links and explicit mixed release pins.")
@@ -490,7 +743,7 @@ def main(argv=None) -> int:
                     if found is None:
                         p.error(f"Unrecognized Syntyr stylesheet: {item}")
                     configured.add(found)
-        if args.native_worker and configured is None and not (args.doctor or args.tokens):
+        if args.native_worker and configured is None and not (args.doctor or args.tokens or args.contracts):
             import os
             try:
                 from scripts.native_validator_worker import NativeWorker
@@ -501,8 +754,9 @@ def main(argv=None) -> int:
         results = []
         for file in args.files:
             source = sys.stdin.read() if str(file) == "-" else file.read_text(encoding="utf-8")
-            diagnostics = validate_html(source, contract, stylesheets=configured, semantic=args.semantic, design=args.design, doctor=args.doctor, tokens=args.tokens)
-            if args.native_shadow and configured is None and not (args.doctor or args.tokens):
+            diagnostics = validate_html(source, contract, stylesheets=configured, semantic=args.semantic, design=args.design, doctor=args.doctor, tokens=args.tokens,
+                                        contracts=args.contracts)
+            if args.native_shadow and configured is None and not (args.doctor or args.tokens or args.contracts):
                 import os
                 try:
                     from scripts.native_validator_shadow import verify_native

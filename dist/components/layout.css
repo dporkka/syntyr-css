@@ -6,7 +6,9 @@
     &.syn-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-nav-gap, var(--syn-spacing-16)); }
     &.syn-nav a { min-inline-size: 0; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-block-size: var(--syn-control-height); color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm) var(--syn-font-ui); }
     /* aria-current="false" (and an empty value) explicitly means not current. */
-    &.syn-nav a:hover,
+    @media (hover: hover) {
+      &.syn-nav a:hover { color: var(--syn-accent); }
+    }
     &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) { color: var(--syn-accent); }
     &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) {
       text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em;

@@ -29,10 +29,15 @@ def css():
     return (ROOT / "src/tokens.css").read_text(encoding="utf-8")
 
 
+CONTROL = re.compile(r'--syn-border-control:\s*([^;]+);')
+ALIAS = re.compile(r'var\(--syn-([\w-]+)\)')
+
+
 def control_border_role():
-    """The palette role that --syn-border-control resolves to, e.g. frame-strong."""
-    match = re.search(r'--syn-border-control:\s*var\(--syn-([\w-]+)\)\s*;', css())
-    return match.group(1) if match else None
+    """The palette role that the shared --syn-border-control points at, e.g. frame-strong."""
+    match = CONTROL.search(css())
+    alias = ALIAS.fullmatch(match.group(1).strip()) if match else None
+    return alias.group(1) if alias else None
 
 
 def resolve(value):
@@ -45,15 +50,27 @@ def resolve(value):
     return None
 
 
-def palettes(role):
+def palettes(shared_role):
+    """Each palette's bg, surface and actual control-border color, keyed "control".
+
+    A palette may override --syn-border-control with its own alias or color;
+    otherwise the shared alias applies.
+    """
     found = {}
     for selector, name, body in THEME_BLOCK.findall(css()):
         variant = re.search(r'data-syn-auto-dark="(\w+)"', selector)
         if variant:
             name = f"{name}-{variant.group(1)}"
-        values = dict(re.findall(rf'--syn-(bg|surface|{re.escape(role)}):\s*([^;]+);', body))
-        if not {"bg", "surface", role} <= values.keys():
+        local = CONTROL.search(body)
+        alias = ALIAS.fullmatch(local.group(1).strip()) if local else None
+        role = alias.group(1) if alias else (None if local else shared_role)
+        values = dict(re.findall(r'--syn-([\w-]+):\s*([^;]+);', body))
+        values = {"bg": values.get("bg"), "surface": values.get("surface"),
+                  "control": local.group(1) if local and not alias else values.get(role)}
+        if values["bg"] is None or values["surface"] is None:
             continue
+        if values["control"] is None:
+            raise AssertionError(f"{name}: --syn-border-control resolves to --syn-{role}, which this palette does not define")
         resolved = {key: resolve(value) for key, value in values.items()}
         if not all(resolved.values()):
             continue
@@ -81,13 +98,12 @@ class PaletteControlBorderContrast(unittest.TestCase):
         self.assertGreaterEqual(len(names), 17)
 
     def test_control_border_meets_three_to_one_on_surface_and_background(self):
-        role = control_border_role()
-        for name, colors in palettes(role).items():
+        for name, colors in palettes(control_border_role()).items():
             for ground in ("surface", "bg"):
                 with self.subTest(palette=name, ground=ground):
-                    ratio = contrast(colors[role], colors[ground])
+                    ratio = contrast(colors["control"], colors[ground])
                     self.assertGreaterEqual(ratio, 3.0,
-                                            f"{name} {role} {colors[role]} on {ground} is {ratio:.2f}:1")
+                                            f"{name} control border {colors['control']} on {ground} is {ratio:.2f}:1")
 
 
 if __name__ == "__main__":
