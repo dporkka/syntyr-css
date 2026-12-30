@@ -58,6 +58,19 @@ def run():
             assert page.locator(".syn-surface--floating").evaluate("e => getComputedStyle(e).boxShadow !== 'none'")
             assert page.locator("tbody th").evaluate_all(
                 "cells => new Set(cells.map(e => getComputedStyle(e).borderInlineStartColor)).size === 4")
+        busy = page.get_by_role("region", name="Gateway health")
+        assert busy.get_attribute("aria-busy") == "true"
+        assert busy.evaluate("e => getComputedStyle(e, '::after').pointerEvents") == "none"
+        bounds = busy.bounding_box()
+        busy.evaluate("e => e.removeAttribute('aria-busy')")
+        assert busy.evaluate("e => getComputedStyle(e, '::after').content") == "none"
+        assert busy.bounding_box() == bounds
+        stat = busy.locator(".syn-stat-delta")
+        assert stat.inner_text() == "12% faster"
+        positive_color = stat.evaluate("e => getComputedStyle(e).color")
+        stat.evaluate("e => e.dataset.synTone = 'negative'")
+        assert stat.evaluate("e => getComputedStyle(e).color") != positive_color
+        assert page.get_by_role("rowheader", name="Services tracked").locator("xpath=..").inner_text().endswith("4")
         browser.close()
 
 

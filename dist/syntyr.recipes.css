@@ -256,6 +256,26 @@
     }
     &.syn-upload-field :where(input[type="file"]) { max-inline-size: 100%; min-inline-size: 0; }
     &.syn-upload-field :where(ul) { margin: 0; padding-inline-start: min(1.25rem, 3vw); }
+    /* Optional panel anatomy. Preserve document order as actions wrap. */
+    &.syn-panel-header, &.syn-panel-footer {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: var(--syn-space-2);
+    }
+    &.syn-panel-body { min-inline-size: 0; }
+    &.syn-panel-footer {
+      border-block-start: 1px solid var(--syn-border-subtle);
+      padding-block-start: var(--syn-space-2);
+    }
+
+    /* Parents retain their size and controls while the host refreshes data. */
+    &.syn-busy { position: relative; }
+    &.syn-busy[aria-busy="true"]::after {
+      content: ""; position: absolute; pointer-events: none;
+      inset: 0; border: 2px solid var(--syn-accent); border-radius: inherit;
+    }
+    @media (forced-colors: active) {
+      &.syn-busy[aria-busy="true"]::after { border-color: Highlight; }
+    }
     /* Group short fields by available space, even inside an embedded form. */
     &.syn-form-grid {
       display: grid; min-inline-size: 0; align-items: start;

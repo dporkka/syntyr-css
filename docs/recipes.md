@@ -620,3 +620,29 @@ The grid fits as many fields as its own width allows. Set `--syn-form-field-min`
 can shrink below that width. For a label beside one control, reuse
 `syn-field-row` inside `syn-region` as in the demo. It stacks below 42rem.
 Use native legends, labels and descriptions. Submission belongs to the host.
+
+## Application panels and refresh states
+
+The [deployment review](../examples/foundations.html) also demonstrates these
+unreleased alpha.5 application patterns.
+
+- Combine `syn-panel` and `syn-stack` with optional `syn-panel-header`,
+  `syn-panel-body` and `syn-panel-footer` from the recipes stylesheet.
+  Header and footer content wrap as room runs out. Keep headings, content
+  and actions in that order in the markup.
+- When refreshing a region, keep the last useful data on screen. Set
+  `aria-busy="true"` on the `syn-busy` region to show a static outline.
+  Put a visible status message outside that region so it can announce
+  progress immediately. Clear the attribute when the host completes the
+  update. Initial loads can use existing skeletons instead. The host owns
+  requests and any disabled controls.
+- Add `syn-stat-unit`, `syn-stat-delta` and `syn-stat-context` to an
+  existing metric. `data-syn-tone="positive"` and
+  `data-syn-tone="negative"` describe business meaning. For example, a
+  drop in latency can be positive. Use text such as “12% faster” so the
+  meaning survives without color. Omit the tone for neutral changes.
+- Use a native `tfoot` for totals in a `syn-table`. Use
+  `syn-cell--numeric` on numeric headings and values. For a long scrollable
+  table, combine the existing `syn-table-wrap--scroll` and
+  `syn-table--sticky` styles. Keep the table semantics when the comparison
+  depends on retaining columns.

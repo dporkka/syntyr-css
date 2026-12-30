@@ -182,6 +182,10 @@
           "description": "Bulk actions presentation in the recipes.css module; use semantic HTML and consult its component example."
         },
         {
+          "name": "syn-busy",
+          "description": "Mark a refreshing region when the host sets aria-busy."
+        },
+        {
           "name": "syn-button",
           "description": "Native button or link styling; use semantic HTML."
         },
@@ -1374,6 +1378,18 @@
           "description": "Raised-surface visual variant of a panel."
         },
         {
+          "name": "syn-panel-body",
+          "description": "Allow content inside a panel to shrink within its layout."
+        },
+        {
+          "name": "syn-panel-footer",
+          "description": "Group panel actions below a separator."
+        },
+        {
+          "name": "syn-panel-header",
+          "description": "Arrange a panel title and supporting actions in a wrapping row."
+        },
+        {
           "name": "syn-pipeline",
           "description": "Keyboard-focusable scrollable CRM stage layout; host manages state."
         },
@@ -1598,8 +1614,20 @@
           "description": "Single metric with value and explanatory label."
         },
         {
+          "name": "syn-stat-context",
+          "description": "Explain the metric comparison period."
+        },
+        {
+          "name": "syn-stat-delta",
+          "description": "Present change and its host-defined business meaning."
+        },
+        {
           "name": "syn-stat-label",
           "description": "Stat label presentation in the components/patterns.css module; use semantic HTML and consult its component example."
+        },
+        {
+          "name": "syn-stat-unit",
+          "description": "Present a unit alongside the metric value."
         },
         {
           "name": "syn-stat-value",

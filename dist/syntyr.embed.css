@@ -1540,6 +1540,10 @@
     &.syn-table-wrap--scroll { max-block-size: var(--syn-table-scroll-height, 24rem); overflow: auto; }
     &.syn-table { width: 100%; border-collapse: collapse; text-align: start; font: var(--syn-type-sm)/1.55 var(--syn-font-ui); font-variant-numeric: tabular-nums; }
     &.syn-table th, &.syn-table td { padding: var(--syn-row-padding-block) var(--syn-spacing-12); border-block-end: 1px solid var(--syn-border-subtle); overflow-wrap: anywhere; }
+    &.syn-table tfoot > tr:first-child > :is(th, td) {
+      border-block-start: 2px solid var(--syn-border-default);
+    }
+    &.syn-table tfoot > tr > :is(th, td) { font-weight: 650; }
     &.syn-table caption { text-align: start; padding-block-end: var(--syn-spacing-8); }
     &.syn-table thead th { font-weight: 600; background: var(--syn-surface-hi); }
     &.syn-table thead th:where([aria-sort="ascending"], [aria-sort="descending"]) { color: var(--syn-text); }
@@ -1642,6 +1646,14 @@
     &.syn-stat-label { color: var(--syn-muted); font: 650 .8125rem/1.4 var(--syn-mono); letter-spacing: .05em; }
     &.syn-stat-value { margin: .5rem 0 0; color: var(--syn-text); font: 650 clamp(1.7rem, 4vw, 2.4rem)/1.1 var(--syn-mono); font-variant-numeric: tabular-nums; }
     &.syn-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--syn-space-2); }
+    &.syn-stat-unit { font-size: .55em; margin-inline-start: .2em; }
+    &.syn-stat-delta, &.syn-stat-context {
+      color: var(--syn-muted); font: var(--syn-type-sm)/1.5 var(--syn-font-ui);
+      overflow-wrap: anywhere;
+    }
+    &.syn-stat-delta { font-weight: 650; }
+    &.syn-stat-delta[data-syn-tone="positive"] { color: var(--syn-success); }
+    &.syn-stat-delta[data-syn-tone="negative"] { color: var(--syn-danger); }
     &.syn-empty { border-radius: calc(var(--syn-radius) * 1.5); display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--syn-space-2); min-height: 12rem; padding: var(--syn-space-4); border: 1px dashed var(--syn-frame); background: var(--syn-surface); }
     &.syn-empty > :where(h2, h3, p) { margin-block: 0; }
     &.syn-pricing { display: grid; gap: var(--syn-space-2); grid-template-columns: minmax(0, 1fr); }

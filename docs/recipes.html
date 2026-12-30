@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Build MIT-licensed interface compositions with Syntyr CSS, including forms, layout flows, responsive sections, and SaaS presentation patterns.">
-  <meta name="syntyr-source-sha256" content="027a3979691e27e6fbb6e41c74096cbe455c1767eae72e2a1fe8698dd036c982">
+  <meta name="syntyr-source-sha256" content="54e63b23ef0dcf30889a1ede7ee7620a2cfdc082bdf735f40a0126d90390a10e">
   <meta name="theme-color" content="#f5f7fb">
   <title>MIT-licensed composition recipes — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/recipes">
@@ -566,6 +566,31 @@ colors, with reduced motion, and while a descendant shows keyboard focus.</p>
 can shrink below that width. For a label beside one control, reuse
 <code>syn-field-row</code> inside <code>syn-region</code> as in the demo. It stacks below 42rem.
 Use native legends, labels and descriptions. Submission belongs to the host.</p>
+<h2 id="application-panels-and-refresh-states">Application panels and refresh states</h2>
+<p>The <a href="../examples/foundations.html">deployment review</a> also demonstrates these
+unreleased alpha.5 application patterns.</p>
+<ul>
+<li>Combine <code>syn-panel</code> and <code>syn-stack</code> with optional <code>syn-panel-header</code>,
+<code>syn-panel-body</code> and <code>syn-panel-footer</code> from the recipes stylesheet.
+Header and footer content wrap as room runs out. Keep headings, content
+and actions in that order in the markup.</li>
+<li>When refreshing a region, keep the last useful data on screen. Set
+<code>aria-busy=&quot;true&quot;</code> on the <code>syn-busy</code> region to show a static outline.
+Put a visible status message outside that region so it can announce
+progress immediately. Clear the attribute when the host completes the
+update. Initial loads can use existing skeletons instead. The host owns
+requests and any disabled controls.</li>
+<li>Add <code>syn-stat-unit</code>, <code>syn-stat-delta</code> and <code>syn-stat-context</code> to an
+existing metric. <code>data-syn-tone=&quot;positive&quot;</code> and
+<code>data-syn-tone=&quot;negative&quot;</code> describe business meaning. For example, a
+drop in latency can be positive. Use text such as “12% faster” so the
+meaning survives without color. Omit the tone for neutral changes.</li>
+<li>Use a native <code>tfoot</code> for totals in a <code>syn-table</code>. Use
+<code>syn-cell--numeric</code> on numeric headings and values. For a long scrollable
+table, combine the existing <code>syn-table-wrap--scroll</code> and
+<code>syn-table--sticky</code> styles. Keep the table semantics when the comparison
+depends on retaining columns.</li>
+</ul>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -596,6 +621,7 @@ Use native legends, labels and descriptions. Submission belongs to the host.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#label-categories">Label categories</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#native-scrolling">Native scrolling</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#group-form-fields">Group form fields</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#application-panels-and-refresh-states">Application panels and refresh states</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -627,6 +653,7 @@ Use native legends, labels and descriptions. Submission belongs to the host.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#label-categories">Label categories</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#native-scrolling">Native scrolling</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#group-form-fields">Group form fields</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#application-panels-and-refresh-states">Application panels and refresh states</a>
             </nav>
           </details>
         </aside>

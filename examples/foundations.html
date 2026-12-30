@@ -16,6 +16,23 @@
       <h1 class="syn-heading">Deployment review</h1>
       <p>Sample data. Edit the draft locally or reset the fields.</p>
     </header>
+    <section class="syn-panel syn-stack syn-surface--sheet" aria-labelledby="health">
+      <header class="syn-panel-header">
+        <h2 id="health" class="syn-section-heading">Gateway health</h2>
+        <span class="syn-muted">Past 7 days</span>
+      </header>
+      <div class="syn-panel-body syn-busy" aria-busy="true" aria-labelledby="health" role="region">
+        <div class="syn-stat">
+          <span class="syn-stat-label">Median response time</span>
+          <p class="syn-stat-value">84<span class="syn-stat-unit">ms</span></p>
+          <span class="syn-stat-delta" data-syn-tone="positive">12% faster</span>
+          <span class="syn-stat-context">than the previous 7 days</span>
+        </div>
+      </div>
+      <footer class="syn-panel-footer">
+        <span class="syn-muted" role="status">Sample refresh in progress. Showing the last available reading.</span>
+      </footer>
+    </section>
     <section class="syn-panel syn-surface--sheet" aria-labelledby="services">
       <h2 class="syn-section-heading" id="services">Services by team</h2>
       <div class="syn-scroll syn-scroll--inline" role="region" tabindex="0" aria-labelledby="services">
@@ -28,6 +45,7 @@
             <tr><th scope="row" style="border-inline-start: .3rem solid var(--syn-category-teal)">Data</th><td>Reports</td><td>3.6.2</td><td>Helsinki</td></tr>
             <tr><th scope="row" style="border-inline-start: .3rem solid var(--syn-category-orange)">Identity</th><td>Accounts</td><td>1.8.0</td><td>Dublin</td></tr>
           </tbody>
+          <tfoot><tr><th scope="row" colspan="3">Services tracked</th><td class="syn-cell--numeric">4</td></tr></tfoot>
         </table>
       </div>
     </section>

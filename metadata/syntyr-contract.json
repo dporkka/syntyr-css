@@ -775,6 +775,17 @@
       ]
     },
     {
+      "name": "syn-busy",
+      "module": "recipes.css",
+      "description": "Mark a refreshing region when the host sets aria-busy.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
       "name": "syn-button",
       "module": "components/buttons.css",
       "description": "Native button or link styling; use semantic HTML.",
@@ -4161,6 +4172,39 @@
       ]
     },
     {
+      "name": "syn-panel-body",
+      "module": "recipes.css",
+      "description": "Allow content inside a panel to shrink within its layout.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
+      "name": "syn-panel-footer",
+      "module": "recipes.css",
+      "description": "Group panel actions below a separator.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
+      "name": "syn-panel-header",
+      "module": "recipes.css",
+      "description": "Arrange a panel title and supporting actions in a wrapping row.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
       "name": "syn-pipeline",
       "module": "recipes.css",
       "description": "Keyboard-focusable scrollable CRM stage layout; host manages state.",
@@ -4875,9 +4919,57 @@
       ]
     },
     {
+      "name": "syn-stat-context",
+      "module": "components/patterns.css",
+      "description": "Explain the metric comparison period.",
+      "stylesheets": [
+        "components/patterns.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-stat-delta",
+      "module": "components/patterns.css",
+      "description": "Present change and its host-defined business meaning.",
+      "stylesheets": [
+        "components/patterns.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
       "name": "syn-stat-label",
       "module": "components/patterns.css",
       "description": "Stat label presentation in the components/patterns.css module; use semantic HTML and consult its component example.",
+      "stylesheets": [
+        "components/patterns.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "syn-stat-unit",
+      "module": "components/patterns.css",
+      "description": "Present a unit alongside the metric value.",
       "stylesheets": [
         "components/patterns.css",
         "presets/cinematic.css",
