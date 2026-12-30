@@ -50,6 +50,10 @@ def _catalog_command(options) -> int:
         print(f"CLASSES: {', '.join(item['classes'])}")
         print(f"STYLESHEETS: {', '.join(item['stylesheets'])}")
         print(f"NOTES: {item['notes']}")
+        if "choose" in item:
+            print(f"USE TO: {item['choose']['when']}")
+            for option in item["choose"]["instead"]:
+                print(f"INSTEAD: {option['use']} — {option['need']}")
     else:
         item = report["entry"]
         print(f"NAME: {item['name']} ({item['kind']})")

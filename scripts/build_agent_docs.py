@@ -13,6 +13,7 @@ OUTPUT = ROOT / "llms-full.txt"
 SOURCES = (
     "docs/ai-quickstart.md",
     "docs/design-principles.md",
+    "docs/choosing-components.md",
     "docs/components.md",
     "docs/data-grid.md",
     "docs/recipes.md",

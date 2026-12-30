@@ -19,6 +19,23 @@
         "syn-button--ghost"
       ],
       "notes": "Use button for actions and a for navigation. ARIA states describe real application state.",
+      "choose": {
+        "when": "Trigger an action, such as saving or deleting",
+        "instead": [
+          {
+            "need": "Go to another page or section",
+            "use": "<a>"
+          },
+          {
+            "need": "Turn a setting on or off",
+            "use": "Native switch"
+          },
+          {
+            "need": "Pick one of a few visible options",
+            "use": "Segmented choice"
+          }
+        ]
+      },
       "contract": {
         "syn-button": {
           "kind": "root",
@@ -66,6 +83,23 @@
         "syn-panel--cut"
       ],
       "notes": "Choose native headings and accessible labels.",
+      "choose": {
+        "when": "Group related content on one visible surface",
+        "instead": [
+          {
+            "need": "Make clipped or bracketed edges a deliberate feature",
+            "use": "Advanced geometry frames"
+          },
+          {
+            "need": "Group form controls under one question",
+            "use": "<fieldset>"
+          },
+          {
+            "need": "Separate content with spacing alone",
+            "use": "syn-stack"
+          }
+        ]
+      },
       "contract": {
         "syn-panel": {
           "kind": "root"
@@ -89,6 +123,23 @@
         "syn-list--accent"
       ],
       "notes": "Native list markers and order preserved. Use in core-only scopes; semantic mode handles unclassed lists.",
+      "choose": {
+        "when": "List short items as running content",
+        "instead": [
+          {
+            "need": "Show rows with a title, details and actions",
+            "use": "syn-list-row"
+          },
+          {
+            "need": "Compare the same fields across many items",
+            "use": "Tables"
+          },
+          {
+            "need": "Pair each term with its value",
+            "use": "<dl>"
+          }
+        ]
+      },
       "contract": {
         "syn-list": {
           "kind": "root",
@@ -123,6 +174,23 @@
         "syn-error"
       ],
       "notes": "Real handlers and field validation belong to the application.",
+      "choose": {
+        "when": "Ask for one value per labelled row",
+        "instead": [
+          {
+            "need": "Add help text, icons, units or a horizontal layout",
+            "use": "Form compositions"
+          },
+          {
+            "need": "Ask for a verification code",
+            "use": "One-time code"
+          },
+          {
+            "need": "Ask for a start and an end date",
+            "use": "Date range"
+          }
+        ]
+      },
       "contract": {
         "syn-form": {
           "kind": "root"
@@ -167,6 +235,19 @@
         "syn-input-addon"
       ],
       "notes": "Unreleased alpha.5 candidate only. Native form behavior, associated labels, server validation; use syn-region for container-responsive rows. The Radix adapter is separately optional.",
+      "choose": {
+        "when": "Add help text, an attached unit or button, or side-by-side rows to a field",
+        "instead": [
+          {
+            "need": "Ask for one plain labelled value",
+            "use": "Form fields"
+          },
+          {
+            "need": "Filter a list of records",
+            "use": "CRM compositions"
+          }
+        ]
+      },
       "contract": {
         "syn-field": {
           "kind": "root"
@@ -204,6 +285,23 @@
         "syn-cell--numeric"
       ],
       "notes": "Use proper headers, captions and scroll containers.",
+      "choose": {
+        "when": "Compare the same fields across many records",
+        "instead": [
+          {
+            "need": "Edit or navigate cell by cell like a spreadsheet",
+            "use": "syn-data-grid"
+          },
+          {
+            "need": "Show the details of one record",
+            "use": "CRM compositions"
+          },
+          {
+            "need": "Show a trend rather than exact values",
+            "use": "Charts"
+          }
+        ]
+      },
       "contract": {
         "syn-table-wrap": {
           "kind": "root"
@@ -235,6 +333,23 @@
         "syn-stat-value"
       ],
       "notes": "Named container must be an ancestor of responsive children.",
+      "choose": {
+        "when": "Show a few headline numbers",
+        "instead": [
+          {
+            "need": "Show how a number changes over time",
+            "use": "Charts"
+          },
+          {
+            "need": "Compare many numbers across records",
+            "use": "Tables"
+          },
+          {
+            "need": "Show a measurement within a known range",
+            "use": "<meter>"
+          }
+        ]
+      },
       "contract": {
         "syn-region": {
           "kind": "root"
@@ -268,6 +383,23 @@
         "syn-page-link"
       ],
       "notes": "Real links and aria-current only for the actual current page.",
+      "choose": {
+        "when": "Show where a page sits, or move between pages of results",
+        "instead": [
+          {
+            "need": "Move between the main areas of an application",
+            "use": "Application shell"
+          },
+          {
+            "need": "Switch between sibling views of one page",
+            "use": "syn-nav-tabs"
+          },
+          {
+            "need": "Show progress through a fixed sequence",
+            "use": "syn-steps"
+          }
+        ]
+      },
       "contract": {
         "syn-breadcrumbs": {
           "kind": "root",
@@ -307,6 +439,19 @@
         "syn-workspace"
       ],
       "notes": "Load optional recipes CSS after core.",
+      "choose": {
+        "when": "Frame a signed-in application with persistent navigation",
+        "instead": [
+          {
+            "need": "Lay out a public landing page",
+            "use": "Marketing hero"
+          },
+          {
+            "need": "Offer the same navigation on a small screen",
+            "use": "Native navigation drawer and bottom sheet"
+          }
+        ]
+      },
       "contract": {
         "syn-app-shell": {
           "kind": "root"
@@ -340,6 +485,19 @@
         "syn-site-heading"
       ],
       "notes": "Load optional recipes CSS after core.",
+      "choose": {
+        "when": "Open a public page with one main message",
+        "instead": [
+          {
+            "need": "Title a page inside an application",
+            "use": "syn-page-header"
+          },
+          {
+            "need": "Prompt for one action further down the page",
+            "use": "syn-cta-band"
+          }
+        ]
+      },
       "contract": {
         "syn-site-hero": {
           "kind": "root"
@@ -369,6 +527,23 @@
         "syn-chart-title"
       ],
       "notes": "Only styling hooks. Generate chart values and SVG geometry yourself.",
+      "choose": {
+        "when": "Show a trend, distribution or comparison visually",
+        "instead": [
+          {
+            "need": "Let people read or copy exact values",
+            "use": "Tables"
+          },
+          {
+            "need": "Show one headline number",
+            "use": "Stats"
+          },
+          {
+            "need": "Show intensity across two dimensions",
+            "use": "Heatmap"
+          }
+        ]
+      },
       "contract": {
         "syn-chart": {
           "kind": "root",
@@ -399,6 +574,19 @@
         "syn-viz-cell"
       ],
       "notes": "Supply textual cell labels, data-syn-level and real data.",
+      "choose": {
+        "when": "Show intensity across two dimensions, such as day and hour",
+        "instead": [
+          {
+            "need": "Show change over time for one series",
+            "use": "Charts"
+          },
+          {
+            "need": "Let people read or copy exact values",
+            "use": "Tables"
+          }
+        ]
+      },
       "contract": {
         "syn-viz-heatmap": {
           "kind": "root"
@@ -442,6 +630,19 @@
         "syn-geo-data-list"
       ],
       "notes": "Optional renderer-neutral CSS; load core then geo. The host renderer owns projection, attribution, marker positions, zooming, clustering and screen-reader data alternatives. See docs/geo.md.",
+      "choose": {
+        "when": "Present a map where location drives the task",
+        "instead": [
+          {
+            "need": "List places without needing a map",
+            "use": "syn-list-group"
+          },
+          {
+            "need": "Compare regions by value alone",
+            "use": "Tables"
+          }
+        ]
+      },
       "contract": {
         "syn-geo-shell": {
           "kind": "root"
@@ -538,6 +739,19 @@
         "syn-frame--accent"
       ],
       "notes": "Load optional geometry CSS. One shape per frame; accent emphasis is additive. Refer to visual-intensity.md for pseudo-element ownership and backgrounds.",
+      "choose": {
+        "when": "Give one surface a deliberate, decorative edge",
+        "instead": [
+          {
+            "need": "Group ordinary content",
+            "use": "Panel"
+          },
+          {
+            "need": "Add light or texture without changing the shape",
+            "use": "Decorative effects"
+          }
+        ]
+      },
       "contract": {
         "syn-frame": {
           "kind": "root"
@@ -577,6 +791,19 @@
         "syn-gradient-wash"
       ],
       "notes": "Optional CSS only. data-syn-intensity on .syn-root or nested regions selects quiet, standard or cinematic effects without changing semantic state.",
+      "choose": {
+        "when": "Add atmosphere that carries no meaning",
+        "instead": [
+          {
+            "need": "Show success, warning or error",
+            "use": "syn-status"
+          },
+          {
+            "need": "Change the shape of a surface",
+            "use": "Advanced geometry frames"
+          }
+        ]
+      },
       "contract": {
         "syn-glow": {
           "kind": "root"
@@ -613,6 +840,23 @@
         "syn-record-fields"
       ],
       "notes": "Unreleased alpha.5, CSS-only optional layouts. Use a GET form, labelled stages, focusable board overflow and definition-list details; application implements filtering and pipeline state.",
+      "choose": {
+        "when": "Filter records, show stages, or list one record's fields",
+        "instead": [
+          {
+            "need": "Compare many records field by field",
+            "use": "Tables"
+          },
+          {
+            "need": "Show what changed on a record",
+            "use": "Record change pair"
+          },
+          {
+            "need": "Choose between a few filter options",
+            "use": "Segmented choice"
+          }
+        ]
+      },
       "contract": {
         "syn-filter-bar": {
           "kind": "root",
@@ -683,6 +927,23 @@
         "syn-operation-feedback"
       ],
       "notes": "Experimental alpha.5 static presentation only. Host must set true pending, saved, failed, conflict or unsaved state, manage requests, announcements, retry and authorization.",
+      "choose": {
+        "when": "Report the state of one operation next to where it happened",
+        "instead": [
+          {
+            "need": "Show a message about the whole page",
+            "use": "syn-alert"
+          },
+          {
+            "need": "Show progress for several uploads",
+            "use": "File lifecycle"
+          },
+          {
+            "need": "Fill a page or region that has no content yet",
+            "use": "syn-empty"
+          }
+        ]
+      },
       "contract": {
         "syn-operation-feedback": {
           "kind": "root"
@@ -708,6 +969,19 @@
         "syn-change-after"
       ],
       "notes": "Experimental alpha.5 semantic before/after styling nested in existing record fields. Text labels and native del/ins convey changes; backend supplies true revision values and conflict policy.",
+      "choose": {
+        "when": "Show one field's value before and after a change",
+        "instead": [
+          {
+            "need": "Show current values only",
+            "use": "CRM compositions"
+          },
+          {
+            "need": "Show a sequence of events",
+            "use": "syn-activity-timeline"
+          }
+        ]
+      },
       "contract": {
         "syn-record-fields": {
           "kind": "root",
@@ -755,6 +1029,19 @@
         "syn-file-item-header"
       ],
       "notes": "Unreleased alpha.5 CSS-only queue snapshots. Native input lives in core; host owns upload progress, failure and completion truth, validation, retry, status announcements and storage.",
+      "choose": {
+        "when": "Show the state of each file in an upload queue",
+        "instead": [
+          {
+            "need": "Let people choose the files",
+            "use": "syn-upload-field"
+          },
+          {
+            "need": "Report the state of a single operation",
+            "use": "Operation feedback"
+          }
+        ]
+      },
       "contract": {
         "syn-file-queue": {
           "kind": "root",
@@ -808,6 +1095,23 @@
         "syn-select--enhanced"
       ],
       "notes": "Scriptless action panels use Tab/Escape. Optional @syntyr/css/menu.mjs adds ARIA menu keyboard behavior only when explicitly initialized; see docs/dropdowns.md.",
+      "choose": {
+        "when": "Offer a short set of actions or links from one trigger",
+        "instead": [
+          {
+            "need": "Submit one choice from a list with a form",
+            "use": "<select>"
+          },
+          {
+            "need": "Show two to five options at once",
+            "use": "Segmented choice"
+          },
+          {
+            "need": "Ask for confirmation or a longer task",
+            "use": "syn-dialog"
+          }
+        ]
+      },
       "contract": {
         "syn-popover": {
           "kind": "root"
@@ -916,6 +1220,23 @@
         "syn-bottom-sheet"
       ],
       "notes": "Compose with core syn-dialog. Native show-modal command support varies; provide a normal navigation disclosure or link as fallback. Host owns opening and application state. Unreleased alpha.5.",
+      "choose": {
+        "when": "Open navigation or a short task from the edge of a small screen",
+        "instead": [
+          {
+            "need": "Ask for a decision before continuing",
+            "use": "syn-dialog"
+          },
+          {
+            "need": "Offer a short set of actions beside their trigger",
+            "use": "Native dropdowns and menus"
+          },
+          {
+            "need": "Keep navigation visible on a wide screen",
+            "use": "Application shell"
+          }
+        ]
+      },
       "contract": {
         "syn-drawer": {
           "kind": "modifier",
@@ -946,6 +1267,19 @@
         "syn-scroll-rail"
       ],
       "notes": "Experimental alpha.5. Use a named, keyboard-focusable overflow region. Cards are direct children; native snap without mandatory JS. Configure --syn-scroll-rail-card-width locally.",
+      "choose": {
+        "when": "Let people browse optional cards in one row",
+        "instead": [
+          {
+            "need": "Show every card without scrolling sideways",
+            "use": "syn-feature-grid"
+          },
+          {
+            "need": "Compare the same fields across items",
+            "use": "Tables"
+          }
+        ]
+      },
       "contract": {
         "syn-scroll-rail": {
           "kind": "root",
@@ -967,6 +1301,23 @@
         "syn-bento-card--wide"
       ],
       "notes": "Experimental alpha.5. Container-aware wide card spans; use meaningful article headings and syn-feature-card for surfaces.",
+      "choose": {
+        "when": "Present a few features where some deserve more space",
+        "instead": [
+          {
+            "need": "Give every feature equal weight",
+            "use": "syn-feature-grid"
+          },
+          {
+            "need": "Let people browse a long set in one row",
+            "use": "Scrollable card rail"
+          },
+          {
+            "need": "Show headline numbers",
+            "use": "Stats"
+          }
+        ]
+      },
       "contract": {
         "syn-bento-grid": {
           "kind": "root"
@@ -991,6 +1342,23 @@
         "syn-switch-control"
       ],
       "notes": "Real checkbox with role switch; browser owns checked state and form submission.",
+      "choose": {
+        "when": "Turn one setting on or off",
+        "instead": [
+          {
+            "need": "Agree to terms or select items in a list",
+            "use": "<input type=\"checkbox\">"
+          },
+          {
+            "need": "Pick one of several options",
+            "use": "Segmented choice"
+          },
+          {
+            "need": "Run an action once",
+            "use": "Button"
+          }
+        ]
+      },
       "contract": {
         "syn-switch-control": {
           "kind": "root"
@@ -1011,6 +1379,23 @@
         "syn-chip"
       ],
       "notes": "Use same-name radio controls; browser owns selection. For action buttons, host owns aria-pressed.",
+      "choose": {
+        "when": "Pick one of two to five short options that are all visible",
+        "instead": [
+          {
+            "need": "Pick from a longer list",
+            "use": "<select>"
+          },
+          {
+            "need": "Explain each option",
+            "use": "syn-choice-card"
+          },
+          {
+            "need": "Turn one setting on or off",
+            "use": "Native switch"
+          }
+        ]
+      },
       "contract": {
         "syn-filter-choices": {
           "kind": "root"
@@ -1031,6 +1416,19 @@
         "syn-otp-input"
       ],
       "notes": "Single text input with numeric inputmode and one-time-code autocomplete; host verifies code. Requires core.",
+      "choose": {
+        "when": "Ask for a short code sent to the person",
+        "instead": [
+          {
+            "need": "Ask for a password",
+            "use": "Form fields"
+          },
+          {
+            "need": "Ask for a quantity",
+            "use": "<input type=\"number\">"
+          }
+        ]
+      },
       "contract": {
         "syn-otp-input": {
           "kind": "root",
@@ -1056,6 +1454,19 @@
         "syn-date-range"
       ],
       "notes": "Two labeled native date fields; host validates chronological order and timezone. Requires core.",
+      "choose": {
+        "when": "Ask for a start and an end date",
+        "instead": [
+          {
+            "need": "Ask for one date",
+            "use": "<input type=\"date\">"
+          },
+          {
+            "need": "Offer presets such as the last 7 days",
+            "use": "Segmented choice"
+          }
+        ]
+      },
       "contract": {
         "syn-date-range": {
           "kind": "root"
