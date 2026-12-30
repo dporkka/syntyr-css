@@ -43,7 +43,7 @@ def generate_glyph(release: str, format: str = "json", family: str = "braille",
 
 @server.tool(annotations=READ_ONLY, structured_output=True)
 def search_assets(kind: str, query: str = "", release: str = PUBLISHED, offset: int = 0) -> dict[str, Any]:
-    """Discover public source-candidate component examples, animations, icons and block templates."""
+    """Discover component examples for the selected release, or alpha.5 candidate animations, icons and blocks."""
     return checked(catalog.search_assets, kind, query, release, offset)
 
 
@@ -73,7 +73,7 @@ def search_components(query: str = "", release: str = PUBLISHED) -> dict[str, An
 
 @server.tool(annotations=READ_ONLY, structured_output=True)
 def get_component(name: str, release: str = PUBLISHED, format: str = "html") -> dict[str, Any]:
-    """Retrieve native HTML or opt-in typed static React TSX for an exact public candidate catalog ID."""
+    """Retrieve HTML and CSS URLs for a public catalog ID and release, or opt into alpha.5 React TSX."""
     return checked(catalog.get_component, name, release, format)
 
 

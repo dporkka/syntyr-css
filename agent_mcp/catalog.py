@@ -212,7 +212,8 @@ class SyntyrCatalog:
 
     def get_component(self, name: str, release: str = PUBLISHED, format: str = "html"):
         base = self._release(release)
-        if format not in ("html", "tsx") or (format == "tsx" and not name.startswith("catalog-")):
+        if format not in ("html", "tsx") or (format == "tsx" and (
+                release != CANDIDATE or not name.startswith("catalog-"))):
             raise CatalogError("Choose html, or tsx for an exact public candidate catalog ID")
         if name.startswith("catalog-"):
             from .assets import get_gallery_example
@@ -225,7 +226,7 @@ class SyntyrCatalog:
                     raise CatalogError("Canonical TSX export refused") from error
                 del component["html"]
             return {**base, "component": component,
-                    "note": "Public source candidate snippet; application behavior remains host-owned."}
+                    "note": "Use the returned stylesheets in order. Review browser support and replace demo actions with host routes."}
         component = next((entry for entry in self.component_data["components"]
                           if entry["name"].casefold() == name.strip().casefold()), None)
         if component is None:

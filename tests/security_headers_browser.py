@@ -173,6 +173,43 @@ def verify_homepage_demos(browser, origin):
         context.close()
 
 
+def verify_layout_gallery(browser, origin):
+    for width in (320, 768, 1280):
+        context = browser.new_context(
+            ignore_https_errors=True, java_script_enabled=False,
+            viewport={"width": width, "height": 840},
+        )
+        try:
+            page = context.new_page()
+            page.goto(origin, wait_until="load")
+            browse = page.get_by_role("link", name="Browse layouts")
+            if browse.is_visible():
+                browse.click()
+            else:
+                menu = page.locator(".site-mobile-menu")
+                menu.locator("summary").click()
+                menu.get_by_role("link", name="Layouts", exact=True).click()
+            assert page.url.endswith("#showcase")
+
+            gallery = page.locator("#showcase")
+            cards = gallery.locator("article")
+            assert cards.count() == 3
+            assert gallery.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+            for index, route in enumerate(("flagship-studio", "pricing", "operations-console")):
+                card = cards.nth(index)
+                image = card.locator("img")
+                image.scroll_into_view_if_needed()
+                page.wait_for_function("image => image.complete && image.naturalWidth > 0",
+                                       arg=image.element_handle())
+                bounds = image.bounding_box()
+                assert 1.55 < bounds["width"] / bounds["height"] < 1.65, bounds
+                assert card.locator(f'a[href="examples/{route}.html"]').count() == 1
+                assert page.request.get(origin + f"/examples/{route}.html").ok
+            assert gallery.locator('a[href="#theme-comparison"]').count() == 1
+        finally:
+            context.close()
+
+
 def main():
     parser = ArgumentParser()
     parser.add_argument("--browsers", nargs="+", choices=("chromium", "firefox", "webkit"), default=["chromium"])
@@ -187,6 +224,7 @@ def main():
             browser = getattr(playwright, name).launch(**options)
             try:
                 verify(browser, origin)
+                verify_layout_gallery(browser, origin)
                 # Playwright's clipboard permission names are Chromium-specific.
                 if name == "chromium":
                     verify_homepage_demos(browser, origin)

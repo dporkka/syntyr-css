@@ -14,7 +14,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.build_component_gallery import build_manifest
 PINNED = "0.3.0-alpha.4"
 SOURCE = "0.3.0-alpha.5"
 FROZEN_DIR = ROOT / "site-releases" / PINNED
@@ -39,15 +38,18 @@ def frozen_stylesheet_classes() -> dict[str, set[str]]:
     return actual
 
 
-def build_release_matrix() -> dict:
+def build_release_matrix(examples: list[dict] | None = None) -> dict:
     published = frozen_stylesheet_classes()
-    examples = []
-    for item in build_manifest()["examples"]:
+    if examples is None:
+        from scripts.build_component_gallery import build_manifest
+        examples = build_manifest()["examples"]
+    compatibility = []
+    for item in examples:
         missing_stylesheets = sorted(set(item["required_stylesheets"]) - published.keys())
         covered_classes = set().union(*(published[name] for name in item["required_stylesheets"] if name in published))
         missing_classes = sorted(set(item["classes"]) - covered_classes)
         eligible = not (missing_stylesheets or missing_classes)
-        examples.append({
+        compatibility.append({
             "id": item["id"],
             "published_css_covered": eligible,
             "missing_stylesheets": missing_stylesheets,
@@ -58,7 +60,7 @@ def build_release_matrix() -> dict:
         "published_release": PINNED,
         "source_candidate": SOURCE,
         "method": "Conservative frozen alpha.4 stylesheet and CSS class-selector coverage; not visual or behavioral certification.",
-        "examples": examples,
+        "examples": compatibility,
     }
 
 

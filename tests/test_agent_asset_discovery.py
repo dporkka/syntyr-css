@@ -63,6 +63,26 @@ class AssetDiscoveryTests(unittest.TestCase):
         with self.assertRaises(CatalogError):
             self.catalog.search_assets('animation','braille orbit',PUBLISHED)
 
+    def test_published_component_discovery_and_lookup_keep_release_css_together(self):
+        ident = "catalog-interaction-card-2"
+        result = self.catalog.search_assets("component", "confirmation")
+        self.assertEqual(result["release"], PUBLISHED)
+        self.assertEqual(result["release_status"], "published")
+        self.assertIn(ident, [item["id"] for item in result["items"]])
+        entry = self.catalog.get_component(ident)["component"]
+        self.assertIn('command="show-modal"', entry["html"])
+        self.assertEqual(entry["native_feature_requirements"], ["invoker-commands"])
+        self.assertEqual(entry["stylesheet_urls"], [
+            f"https://syntyr-css.pages.dev/v/{PUBLISHED}/syntyr.core.css",
+        ])
+        candidate = self.catalog.get_component(ident, CANDIDATE)["component"]
+        self.assertEqual(candidate["html"], entry["html"])
+        self.assertEqual(candidate["stylesheet_urls"], [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css",
+        ])
+        results = self.catalog.search_assets("component", "shimmer", PUBLISHED)
+        self.assertNotIn("catalog-button-motion-title", [item["id"] for item in results["items"]])
+
     def test_bounded_glyph_generation_and_export(self):
         import shutil
         if not shutil.which('node'):

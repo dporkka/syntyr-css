@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "source_version": "0.3.0-alpha.5",
+  "published_release": "0.3.0-alpha.4",
   "completeness": "curated-examples",
   "source_of_truth": {
     "components": "metadata/components.json",
@@ -40,7 +41,7 @@
     "stylesheet_rule": "Load required_stylesheets in their listed order; syntyr.all.css replaces, never accompanies, individual modules.",
     "html_rule": "Place example HTML inside a stable .syn-root; copy IDs only once per document and replace demo links and form actions.",
     "browser_rule": "Consult native_feature_requirements and native_browser_features fallbacks; an empty list does not guarantee compatibility.",
-    "release_rule": "Unreleased 0.3.0-alpha.5 source candidate; do not assume published alpha.4 includes these examples."
+    "release_rule": "Select an explicit key in each example's releases and load its stylesheet_urls in order. A missing key means the example is unavailable for that release."
   },
   "native_browser_features": {
     "details-name": {
@@ -59,7 +60,7 @@
       "fallback": "Provide important content through a normal link or disclosure when popovers are unsupported."
     }
   },
-  "note": "Unreleased source-tree candidate, not a guarantee of published alpha.4 availability. Host applications own behavior, data and validation.",
+  "note": "Examples follow the source tree. Published entries have frozen CSS selector coverage, not a browser or behavior certification. Host applications own behavior, data and validation.",
   "components": [
     {
       "name": "Button",
@@ -775,7 +776,16 @@
         "syn-switch-control"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-switch-control\">\n  <input id=\"catalog-notifications-switch\" type=\"checkbox\" role=\"switch\" name=\"notifications\" value=\"on\" checked>\n  <label for=\"catalog-notifications-switch\">Email notifications</label>\n</div>"
+      "html": "<div class=\"syn-switch-control\">\n  <input id=\"catalog-notifications-switch\" type=\"checkbox\" role=\"switch\" name=\"notifications\" value=\"on\" checked>\n  <label for=\"catalog-notifications-switch\">Email notifications</label>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css",
+            "https://syntyr-css.pages.dev/dist/syntyr.native-recipes.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-otp-title",
@@ -812,7 +822,16 @@
         "syn-otp-input"
       ],
       "native_feature_requirements": [],
-      "html": "<label class=\"syn-label\" for=\"catalog-code-field\">Example six-digit code</label>\n<input class=\"syn-input syn-otp-input\" id=\"catalog-code-field\" type=\"text\" name=\"code\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" pattern=\"[0-9]{6}\" dir=\"ltr\">"
+      "html": "<label class=\"syn-label\" for=\"catalog-code-field\">Example six-digit code</label>\n<input class=\"syn-input syn-otp-input\" id=\"catalog-code-field\" type=\"text\" name=\"code\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" pattern=\"[0-9]{6}\" dir=\"ltr\">",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css",
+            "https://syntyr-css.pages.dev/dist/syntyr.native-recipes.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-date-range-title",
@@ -852,7 +871,16 @@
         "syn-label"
       ],
       "native_feature_requirements": [],
-      "html": "<fieldset class=\"syn-fieldset\"><legend>Schedule</legend>\n  <div class=\"syn-date-range\">\n    <label class=\"syn-label\">Start date<input class=\"syn-input\" type=\"date\" name=\"start\"></label>\n    <label class=\"syn-label\">End date<input class=\"syn-input\" type=\"date\" name=\"end\"></label>\n  </div>\n</fieldset>"
+      "html": "<fieldset class=\"syn-fieldset\"><legend>Schedule</legend>\n  <div class=\"syn-date-range\">\n    <label class=\"syn-label\">Start date<input class=\"syn-input\" type=\"date\" name=\"start\"></label>\n    <label class=\"syn-label\">End date<input class=\"syn-input\" type=\"date\" name=\"end\"></label>\n  </div>\n</fieldset>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css",
+            "https://syntyr-css.pages.dev/dist/syntyr.native-recipes.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-button-motion-title",
@@ -917,7 +945,16 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-stack\">\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--primary syn-button--shimmer\">Shimmer</button>\n    <button type=\"button\" class=\"syn-button syn-button--ripple\">Press effect</button>\n    <button type=\"button\" class=\"syn-button syn-button--gradient-border\">Gradient border</button>\n    <button type=\"button\" class=\"syn-button syn-button--arrow\">Continue <span aria-hidden=\"true\">→</span></button>\n    <button type=\"button\" class=\"syn-button syn-button--primary syn-button--lift\"><span class=\"syn-action-content\">Get started</span> <span class=\"syn-action-icon\" data-syn-icon-motion=\"end\" aria-hidden=\"true\">→</span></button>\n    <button type=\"button\" class=\"syn-button syn-button--outline syn-button--scale\"><span class=\"syn-action-icon\" data-syn-icon-motion=\"rotate\" aria-hidden=\"true\">+</span> <span class=\"syn-action-content\">Add item</span></button>\n    <button type=\"button\" class=\"syn-button syn-button--press\"><span class=\"syn-action-content\">Press to confirm</span></button>\n    <button type=\"button\" class=\"syn-button\"><span class=\"syn-action-icon\" data-syn-icon-motion=\"start\" aria-hidden=\"true\">←</span> Back</button>\n    <a class=\"syn-link--underline\" href=\"#catalog-button-motion-title\">Read more <span class=\"syn-action-icon\" data-syn-icon-motion=\"end\" aria-hidden=\"true\">→</span></a>\n  </div>\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--primary\" aria-busy=\"true\" disabled><span class=\"syn-loader syn-loader--ring\" style=\"--syn-loader-size:1em\" aria-hidden=\"true\"></span>Saving…</button>\n    <span role=\"status\">Request pending (example)</span>\n  </div>\n</div>"
+      "html": "<div class=\"syn-stack\">\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--primary syn-button--shimmer\">Shimmer</button>\n    <button type=\"button\" class=\"syn-button syn-button--ripple\">Press effect</button>\n    <button type=\"button\" class=\"syn-button syn-button--gradient-border\">Gradient border</button>\n    <button type=\"button\" class=\"syn-button syn-button--arrow\">Continue <span aria-hidden=\"true\">→</span></button>\n    <button type=\"button\" class=\"syn-button syn-button--primary syn-button--lift\"><span class=\"syn-action-content\">Get started</span> <span class=\"syn-action-icon\" data-syn-icon-motion=\"end\" aria-hidden=\"true\">→</span></button>\n    <button type=\"button\" class=\"syn-button syn-button--outline syn-button--scale\"><span class=\"syn-action-icon\" data-syn-icon-motion=\"rotate\" aria-hidden=\"true\">+</span> <span class=\"syn-action-content\">Add item</span></button>\n    <button type=\"button\" class=\"syn-button syn-button--press\"><span class=\"syn-action-content\">Press to confirm</span></button>\n    <button type=\"button\" class=\"syn-button\"><span class=\"syn-action-icon\" data-syn-icon-motion=\"start\" aria-hidden=\"true\">←</span> Back</button>\n    <a class=\"syn-link--underline\" href=\"#catalog-button-motion-title\">Read more <span class=\"syn-action-icon\" data-syn-icon-motion=\"end\" aria-hidden=\"true\">→</span></a>\n  </div>\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--primary\" aria-busy=\"true\" disabled><span class=\"syn-loader syn-loader--ring\" style=\"--syn-loader-size:1em\" aria-hidden=\"true\"></span>Saving…</button>\n    <span role=\"status\">Request pending (example)</span>\n  </div>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css",
+            "https://syntyr-css.pages.dev/dist/syntyr.motion.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-image-bento-title",
@@ -961,7 +998,16 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-bento-grid\">\n  <article class=\"syn-panel syn-bento-card--wide\" style=\"display:grid;grid-template-columns:minmax(0,1fr);--syn-panel-padding:0;overflow:hidden\">\n    <img src=\"../assets/gallery-architecture.svg\" alt=\"\" width=\"480\" height=\"270\" style=\"grid-area:1/1;width:100%;height:100%;min-height:12rem;object-fit:cover\">\n    <div class=\"syn-stack\" style=\"grid-area:1/1;align-self:end;z-index:1;padding:1rem;background:var(--syn-surface);color:var(--syn-text)\">\n      <h3>Featured workspace</h3><p>Explore the layout and design.</p>\n      <button type=\"button\" class=\"syn-button syn-button--outline\">View project</button>\n    </div>\n  </article>\n  <article class=\"syn-panel syn-stack\"><h3>Built for teams</h3><p>Flexible composition across different screen widths.</p></article>\n</div>"
+      "html": "<div class=\"syn-bento-grid\">\n  <article class=\"syn-panel syn-bento-card--wide\" style=\"display:grid;grid-template-columns:minmax(0,1fr);--syn-panel-padding:0;overflow:hidden\">\n    <img src=\"../assets/gallery-architecture.svg\" alt=\"\" width=\"480\" height=\"270\" style=\"grid-area:1/1;width:100%;height:100%;min-height:12rem;object-fit:cover\">\n    <div class=\"syn-stack\" style=\"grid-area:1/1;align-self:end;z-index:1;padding:1rem;background:var(--syn-surface);color:var(--syn-text)\">\n      <h3>Featured workspace</h3><p>Explore the layout and design.</p>\n      <button type=\"button\" class=\"syn-button syn-button--outline\">View project</button>\n    </div>\n  </article>\n  <article class=\"syn-panel syn-stack\"><h3>Built for teams</h3><p>Flexible composition across different screen widths.</p></article>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css",
+            "https://syntyr-css.pages.dev/dist/syntyr.recipes.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-business-cards-title",
@@ -1010,7 +1056,15 @@
         "syn-status--warning"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:14rem\">\n  <article class=\"syn-panel syn-stack\"><h3>Calendar integration</h3><p class=\"syn-status syn-status--success\">Connected</p><p class=\"syn-muted\">Last synced 5 minutes ago.</p><button type=\"button\" class=\"syn-button syn-button--outline\">Manage connection</button></article>\n  <article class=\"syn-panel syn-stack\"><h3>New notification</h3><p class=\"syn-status syn-status--warning\">Unread</p><p>Review the latest account activity.</p><button type=\"button\" class=\"syn-button syn-button--ghost\">Mark as read</button></article>\n  <article class=\"syn-panel syn-stack\"><div class=\"syn-inline\"><span class=\"syn-avatar\" aria-hidden=\"true\">AM</span><h3>Alex Morgan</h3></div><p class=\"syn-muted\">Account administrator</p><button type=\"button\" class=\"syn-button\">View profile</button></article>\n  <article class=\"syn-panel syn-stack\"><h3>Inventory item</h3><p class=\"syn-stat-value\">24</p><p class=\"syn-status syn-status--success\">In stock</p><button type=\"button\" class=\"syn-button syn-button--outline\">View details</button></article>\n</div>"
+      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:14rem\">\n  <article class=\"syn-panel syn-stack\"><h3>Calendar integration</h3><p class=\"syn-status syn-status--success\">Connected</p><p class=\"syn-muted\">Last synced 5 minutes ago.</p><button type=\"button\" class=\"syn-button syn-button--outline\">Manage connection</button></article>\n  <article class=\"syn-panel syn-stack\"><h3>New notification</h3><p class=\"syn-status syn-status--warning\">Unread</p><p>Review the latest account activity.</p><button type=\"button\" class=\"syn-button syn-button--ghost\">Mark as read</button></article>\n  <article class=\"syn-panel syn-stack\"><div class=\"syn-inline\"><span class=\"syn-avatar\" aria-hidden=\"true\">AM</span><h3>Alex Morgan</h3></div><p class=\"syn-muted\">Account administrator</p><button type=\"button\" class=\"syn-button\">View profile</button></article>\n  <article class=\"syn-panel syn-stack\"><h3>Inventory item</h3><p class=\"syn-stat-value\">24</p><p class=\"syn-status syn-status--success\">In stock</p><button type=\"button\" class=\"syn-button syn-button--outline\">View details</button></article>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-segmented-controls-title",
@@ -1057,7 +1111,15 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-stack\">\n  <form class=\"syn-stack\">\n    <fieldset class=\"syn-fieldset\"><legend>Display density</legend><div class=\"syn-filter-choices\">\n      <label class=\"syn-chip\"><input type=\"radio\" name=\"density\" value=\"comfortable\" checked>Comfortable</label>\n      <label class=\"syn-chip\"><input type=\"radio\" name=\"density\" value=\"compact\">Compact</label>\n    </div></fieldset>\n    <fieldset class=\"syn-fieldset\"><legend>Preferences</legend><div class=\"syn-filter-choices\"><label class=\"syn-chip\"><input type=\"checkbox\" name=\"include-archived\">Include archived</label></div></fieldset>\n  </form>\n  <div class=\"syn-inline\"><button type=\"button\" class=\"syn-button syn-button--primary\" aria-busy=\"true\" disabled>Saving…</button><span role=\"status\">Request pending (example)</span></div>\n</div>"
+      "html": "<div class=\"syn-stack\">\n  <form class=\"syn-stack\">\n    <fieldset class=\"syn-fieldset\"><legend>Display density</legend><div class=\"syn-filter-choices\">\n      <label class=\"syn-chip\"><input type=\"radio\" name=\"density\" value=\"comfortable\" checked>Comfortable</label>\n      <label class=\"syn-chip\"><input type=\"radio\" name=\"density\" value=\"compact\">Compact</label>\n    </div></fieldset>\n    <fieldset class=\"syn-fieldset\"><legend>Preferences</legend><div class=\"syn-filter-choices\"><label class=\"syn-chip\"><input type=\"checkbox\" name=\"include-archived\">Include archived</label></div></fieldset>\n  </form>\n  <div class=\"syn-inline\"><button type=\"button\" class=\"syn-button syn-button--primary\" aria-busy=\"true\" disabled>Saving…</button><span role=\"status\">Request pending (example)</span></div>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-expandable-card-title",
@@ -1097,7 +1159,15 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<article class=\"syn-panel syn-stack\">\n  <h3>Account activity</h3>\n  <p>Recent changes are ready to review.</p>\n  <details><summary>View activity details</summary><ul class=\"syn-list\"><li>Account preferences updated</li><li>Weekly report generated</li></ul></details>\n</article>"
+      "html": "<article class=\"syn-panel syn-stack\">\n  <h3>Account activity</h3>\n  <p>Recent changes are ready to review.</p>\n  <details><summary>View activity details</summary><ul class=\"syn-list\"><li>Account preferences updated</li><li>Weekly report generated</li></ul></details>\n</article>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-expressive-surfaces-title",
@@ -1136,7 +1206,21 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:color-mix(in srgb,var(--syn-surface) 92%,transparent); --syn-panel-radius:1rem; backdrop-filter:blur(8px)\"><h3>Frosted</h3><p>Subtle translucent surface.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-border-width:3px; --syn-panel-border-color:var(--syn-text); box-shadow:4px 4px 0 var(--syn-text)\"><h3>Brutalist</h3><p>Strong graphic outline.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:radial-gradient(circle at top left,var(--syn-accent-soft),transparent 75%) var(--syn-surface); --syn-panel-radius:.75rem\"><h3>Spotlight</h3><p>Soft thematic emphasis.</p></article>\n</div>"
+      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:color-mix(in srgb,var(--syn-surface) 92%,transparent); --syn-panel-radius:1rem; backdrop-filter:blur(8px)\"><h3>Frosted</h3><p>Subtle translucent surface.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-border-width:3px; --syn-panel-border-color:var(--syn-text); box-shadow:4px 4px 0 var(--syn-text)\"><h3>Brutalist</h3><p>Strong graphic outline.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:radial-gradient(circle at top left,var(--syn-accent-soft),transparent 75%) var(--syn-surface); --syn-panel-radius:.75rem\"><h3>Spotlight</h3><p>Soft thematic emphasis.</p></article>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-editorial-cards-title",
@@ -1178,7 +1262,21 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:14rem\">\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem; --syn-panel-bg:var(--syn-surface-hi)\"><h3>Featured project</h3><p>Explore the design system behind a new workspace.</p><button type=\"button\" class=\"syn-button syn-button--outline\">View project</button></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem\"><h3>Example testimonial</h3><blockquote>“The consistent interface made onboarding simpler.”</blockquote><p class=\"syn-caption\">Illustrative quote, not customer evidence.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem\"><h3>Built for teams</h3><p>Reusable layouts and straightforward theme controls.</p></article>\n</div>"
+      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:14rem\">\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem; --syn-panel-bg:var(--syn-surface-hi)\"><h3>Featured project</h3><p>Explore the design system behind a new workspace.</p><button type=\"button\" class=\"syn-button syn-button--outline\">View project</button></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem\"><h3>Example testimonial</h3><blockquote>“The consistent interface made onboarding simpler.”</blockquote><p class=\"syn-caption\">Illustrative quote, not customer evidence.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem\"><h3>Built for teams</h3><p>Reusable layouts and straightforward theme controls.</p></article>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-selectable-cards-title",
@@ -1223,7 +1321,15 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<form class=\"syn-stack\">\n  <fieldset class=\"syn-fieldset\">\n    <legend>Choose a plan</legend>\n    <div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"starter\" checked><span><strong>Starter</strong><small>For small teams</small></span></label>\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"growth\"><span><strong>Growth</strong><small>For larger teams</small></span></label>\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"enterprise\" disabled><span><strong>Enterprise</strong><small>Not available</small></span></label>\n    </div>\n  </fieldset>\n  <fieldset class=\"syn-fieldset\">\n    <legend>Optional features</legend>\n    <div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"checkbox\" name=\"catalog-features\" value=\"reports\"><span><strong>Reports</strong><small>Weekly summaries</small></span></label>\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"checkbox\" name=\"catalog-features\" value=\"alerts\"><span><strong>Alerts</strong><small>Activity updates</small></span></label>\n    </div>\n  </fieldset>\n</form>"
+      "html": "<form class=\"syn-stack\">\n  <fieldset class=\"syn-fieldset\">\n    <legend>Choose a plan</legend>\n    <div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"starter\" checked><span><strong>Starter</strong><small>For small teams</small></span></label>\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"growth\"><span><strong>Growth</strong><small>For larger teams</small></span></label>\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"radio\" name=\"catalog-plan\" value=\"enterprise\" disabled><span><strong>Enterprise</strong><small>Not available</small></span></label>\n    </div>\n  </fieldset>\n  <fieldset class=\"syn-fieldset\">\n    <legend>Optional features</legend>\n    <div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"checkbox\" name=\"catalog-features\" value=\"reports\"><span><strong>Reports</strong><small>Weekly summaries</small></span></label>\n      <label class=\"syn-choice-card\"><input class=\"syn-input\" type=\"checkbox\" name=\"catalog-features\" value=\"alerts\"><span><strong>Alerts</strong><small>Activity updates</small></span></label>\n    </div>\n  </fieldset>\n</form>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-split-actions-title",
@@ -1266,7 +1372,15 @@
       "native_feature_requirements": [
         "popover"
       ],
-      "html": "<div class=\"syn-button-group\" role=\"group\" aria-label=\"Export actions\">\n  <button class=\"syn-button syn-button--primary\" type=\"button\">Export CSV</button>\n  <button class=\"syn-button syn-button--icon\" type=\"button\" popovertarget=\"catalog-split-options\" aria-label=\"More export options\"><span aria-hidden=\"true\">▾</span></button>\n  <div id=\"catalog-split-options\" popover class=\"syn-popover\">\n    <div class=\"syn-stack\">\n      <button class=\"syn-button\" type=\"button\">Export JSON</button>\n      <button class=\"syn-button\" type=\"button\">Export PDF</button>\n      <button class=\"syn-button syn-button--ghost\" type=\"button\" popovertarget=\"catalog-split-options\" popovertargetaction=\"hide\">Close options</button>\n    </div>\n  </div>\n</div>"
+      "html": "<div class=\"syn-button-group\" role=\"group\" aria-label=\"Export actions\">\n  <button class=\"syn-button syn-button--primary\" type=\"button\">Export CSV</button>\n  <button class=\"syn-button syn-button--icon\" type=\"button\" popovertarget=\"catalog-split-options\" aria-label=\"More export options\"><span aria-hidden=\"true\">▾</span></button>\n  <div id=\"catalog-split-options\" popover class=\"syn-popover\">\n    <div class=\"syn-stack\">\n      <button class=\"syn-button\" type=\"button\">Export JSON</button>\n      <button class=\"syn-button\" type=\"button\">Export PDF</button>\n      <button class=\"syn-button syn-button--ghost\" type=\"button\" popovertarget=\"catalog-split-options\" popovertargetaction=\"hide\">Close options</button>\n    </div>\n  </div>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-button-styles-title",
@@ -1315,7 +1429,15 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-stack\">\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--primary\" style=\"--syn-button-radius:999px\">Pill</button>\n    <button type=\"button\" class=\"syn-button\" style=\"--syn-button-radius:.75rem; --syn-button-border-width:2px\">Bold border</button>\n    <button type=\"button\" class=\"syn-button\" style=\"--syn-button-bg:var(--syn-accent-soft); --syn-button-hover-bg:var(--syn-surface-hover)\">Soft tint</button>\n    <button type=\"button\" class=\"syn-button syn-button--ghost\">Ghost</button>\n    <button type=\"button\" class=\"syn-button syn-button--danger\">Remove</button>\n  </div>\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--small\">Compact</button>\n    <button type=\"button\" class=\"syn-button\" style=\"--syn-button-padding-inline:1.75rem; min-block-size:3.25rem\">Large</button>\n    <button type=\"button\" class=\"syn-button syn-button--icon\" aria-label=\"Add item\"><span aria-hidden=\"true\">+</span></button>\n    <button type=\"button\" class=\"syn-button syn-button--primary\" disabled>Unavailable</button>\n  </div>\n  <div class=\"syn-button-group\" role=\"group\" aria-label=\"Example actions\">\n    <button type=\"button\" class=\"syn-button syn-button--primary\">Save</button>\n    <button type=\"button\" class=\"syn-button syn-button--outline\">Preview</button>\n  </div>\n</div>"
+      "html": "<div class=\"syn-stack\">\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--primary\" style=\"--syn-button-radius:999px\">Pill</button>\n    <button type=\"button\" class=\"syn-button\" style=\"--syn-button-radius:.75rem; --syn-button-border-width:2px\">Bold border</button>\n    <button type=\"button\" class=\"syn-button\" style=\"--syn-button-bg:var(--syn-accent-soft); --syn-button-hover-bg:var(--syn-surface-hover)\">Soft tint</button>\n    <button type=\"button\" class=\"syn-button syn-button--ghost\">Ghost</button>\n    <button type=\"button\" class=\"syn-button syn-button--danger\">Remove</button>\n  </div>\n  <div class=\"syn-inline\">\n    <button type=\"button\" class=\"syn-button syn-button--small\">Compact</button>\n    <button type=\"button\" class=\"syn-button\" style=\"--syn-button-padding-inline:1.75rem; min-block-size:3.25rem\">Large</button>\n    <button type=\"button\" class=\"syn-button syn-button--icon\" aria-label=\"Add item\"><span aria-hidden=\"true\">+</span></button>\n    <button type=\"button\" class=\"syn-button syn-button--primary\" disabled>Unavailable</button>\n  </div>\n  <div class=\"syn-button-group\" role=\"group\" aria-label=\"Example actions\">\n    <button type=\"button\" class=\"syn-button syn-button--primary\">Save</button>\n    <button type=\"button\" class=\"syn-button syn-button--outline\">Preview</button>\n  </div>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-card-styles-title",
@@ -1359,7 +1481,15 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n  <article class=\"syn-panel syn-stack\"><h3>Flat</h3><p>Neutral content surface.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem\"><h3>Rounded</h3><p>Soft editorial surface.</p></article>\n  <article class=\"syn-panel syn-panel--raised syn-stack\" style=\"--syn-panel-radius:.75rem\"><h3>Elevated</h3><p>Emphasized content.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-border-width:2px; --syn-panel-border-color:var(--syn-accent)\"><h3>Outlined</h3><p>Strong visual boundary.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:var(--syn-surface-recessed)\"><h3>Recessed</h3><p>Secondary information.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:var(--syn-surface-hi); --syn-panel-radius:.5rem\"><h3>Tinted</h3><p>Theme-relative color.</p></article>\n</div>"
+      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:12rem\">\n  <article class=\"syn-panel syn-stack\"><h3>Flat</h3><p>Neutral content surface.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:1rem\"><h3>Rounded</h3><p>Soft editorial surface.</p></article>\n  <article class=\"syn-panel syn-panel--raised syn-stack\" style=\"--syn-panel-radius:.75rem\"><h3>Elevated</h3><p>Emphasized content.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-border-width:2px; --syn-panel-border-color:var(--syn-accent)\"><h3>Outlined</h3><p>Strong visual boundary.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:var(--syn-surface-recessed)\"><h3>Recessed</h3><p>Secondary information.</p></article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-bg:var(--syn-surface-hi); --syn-panel-radius:.5rem\"><h3>Tinted</h3><p>Theme-relative color.</p></article>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-application-cards-title",
@@ -1414,7 +1544,21 @@
         "syn-status--warning"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:14rem\">\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:.75rem\">\n    <h3 class=\"syn-stat-label\">Active projects</h3>\n    <p class=\"syn-stat-value\">24</p>\n    <p class=\"syn-status syn-status--success\">4 more this month</p>\n  </article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:.75rem\">\n    <h3>Team workspace</h3>\n    <p class=\"syn-muted\">Organize projects and collaborate.</p>\n    <p class=\"syn-stat-value\">$19</p>\n    <p class=\"syn-caption\">Per month, example plan</p>\n    <button type=\"button\" class=\"syn-button syn-button--primary\">Choose plan</button>\n  </article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:.75rem\">\n    <p class=\"syn-status syn-status--warning\">Needs review</p>\n    <h3>Quarterly report</h3>\n    <p class=\"syn-muted\">Review the draft before sharing.</p>\n    <div class=\"syn-inline\">\n      <button type=\"button\" class=\"syn-button syn-button--outline\">Review</button>\n      <button type=\"button\" class=\"syn-button syn-button--ghost\">Defer</button>\n    </div>\n  </article>\n</div>"
+      "html": "<div class=\"syn-grid\" style=\"--syn-grid-min:14rem\">\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:.75rem\">\n    <h3 class=\"syn-stat-label\">Active projects</h3>\n    <p class=\"syn-stat-value\">24</p>\n    <p class=\"syn-status syn-status--success\">4 more this month</p>\n  </article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:.75rem\">\n    <h3>Team workspace</h3>\n    <p class=\"syn-muted\">Organize projects and collaborate.</p>\n    <p class=\"syn-stat-value\">$19</p>\n    <p class=\"syn-caption\">Per month, example plan</p>\n    <button type=\"button\" class=\"syn-button syn-button--primary\">Choose plan</button>\n  </article>\n  <article class=\"syn-panel syn-stack\" style=\"--syn-panel-radius:.75rem\">\n    <p class=\"syn-status syn-status--warning\">Needs review</p>\n    <h3>Quarterly report</h3>\n    <p class=\"syn-muted\">Review the draft before sharing.</p>\n    <div class=\"syn-inline\">\n      <button type=\"button\" class=\"syn-button syn-button--outline\">Review</button>\n      <button type=\"button\" class=\"syn-button syn-button--ghost\">Defer</button>\n    </div>\n  </article>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-buttons-title",
@@ -1450,7 +1594,21 @@
         "syn-inline"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-inline\">\n  <button type=\"button\" class=\"syn-button syn-button--primary\">Save changes</button>\n  <button type=\"button\" class=\"syn-button syn-button--outline\">Preview</button>\n  <button type=\"button\" class=\"syn-button syn-button--danger\">Remove draft</button>\n  <button type=\"button\" class=\"syn-button syn-button--ghost\">Cancel</button>\n  <button type=\"button\" class=\"syn-button\" disabled>Disabled</button>\n</div>"
+      "html": "<div class=\"syn-inline\">\n  <button type=\"button\" class=\"syn-button syn-button--primary\">Save changes</button>\n  <button type=\"button\" class=\"syn-button syn-button--outline\">Preview</button>\n  <button type=\"button\" class=\"syn-button syn-button--danger\">Remove draft</button>\n  <button type=\"button\" class=\"syn-button syn-button--ghost\">Cancel</button>\n  <button type=\"button\" class=\"syn-button\" disabled>Disabled</button>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-forms-title",
@@ -1486,7 +1644,21 @@
         "syn-label"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-form\">\n  <label class=\"syn-label\" for=\"catalog-email\">Email address</label>\n  <input class=\"syn-input\" id=\"catalog-email\" type=\"email\" placeholder=\"you@example.com\" required>\n  <p class=\"syn-help\">Use your work email.</p>\n</div>"
+      "html": "<div class=\"syn-form\">\n  <label class=\"syn-label\" for=\"catalog-email\">Email address</label>\n  <input class=\"syn-input\" id=\"catalog-email\" type=\"email\" placeholder=\"you@example.com\" required>\n  <p class=\"syn-help\">Use your work email.</p>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-native-controls-title",
@@ -1523,7 +1695,21 @@
         "syn-label"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-form\" id=\"catalog-native-controls\">\n  <label class=\"syn-label\" for=\"catalog-range\">Threshold</label>\n  <input id=\"catalog-range\" type=\"range\" class=\"syn-input\" min=\"0\" max=\"100\" value=\"60\">\n  <label class=\"syn-label\" for=\"catalog-file\">Attach artwork</label>\n  <input id=\"catalog-file\" type=\"file\" class=\"syn-input\">\n  <label class=\"syn-label\" for=\"catalog-color\">Accent color</label>\n  <input id=\"catalog-color\" type=\"color\" class=\"syn-input\" value=\"#3355aa\">\n</div>"
+      "html": "<div class=\"syn-form\" id=\"catalog-native-controls\">\n  <label class=\"syn-label\" for=\"catalog-range\">Threshold</label>\n  <input id=\"catalog-range\" type=\"range\" class=\"syn-input\" min=\"0\" max=\"100\" value=\"60\">\n  <label class=\"syn-label\" for=\"catalog-file\">Attach artwork</label>\n  <input id=\"catalog-file\" type=\"file\" class=\"syn-input\">\n  <label class=\"syn-label\" for=\"catalog-color\">Accent color</label>\n  <input id=\"catalog-color\" type=\"color\" class=\"syn-input\" value=\"#3355aa\">\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-interaction-card-0",
@@ -1562,7 +1748,21 @@
       "native_feature_requirements": [
         "details-name"
       ],
-      "html": "<section aria-labelledby=\"catalog-faq-heading\">\n  <h3 id=\"catalog-faq-heading\">Common questions</h3>\n  <details class=\"syn-details\" name=\"catalog-interaction-faq\" open>\n    <summary>Can I use standard HTML?</summary>\n    <p>Yes, Syntyr styles browser-native elements.</p>\n  </details>\n  <details class=\"syn-details\" name=\"catalog-interaction-faq\">\n    <summary>Do I need a JavaScript runtime?</summary>\n    <p>No. Native disclosures handle their own open state.</p>\n  </details>\n</section>"
+      "html": "<section aria-labelledby=\"catalog-faq-heading\">\n  <h3 id=\"catalog-faq-heading\">Common questions</h3>\n  <details class=\"syn-details\" name=\"catalog-interaction-faq\" open>\n    <summary>Can I use standard HTML?</summary>\n    <p>Yes, Syntyr styles browser-native elements.</p>\n  </details>\n  <details class=\"syn-details\" name=\"catalog-interaction-faq\">\n    <summary>Do I need a JavaScript runtime?</summary>\n    <p>No. Native disclosures handle their own open state.</p>\n  </details>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-interaction-card-1",
@@ -1603,7 +1803,21 @@
         "syn-label"
       ],
       "native_feature_requirements": [],
-      "html": "<search aria-label=\"Search example inventory\">\n  <form class=\"syn-form\" action=\"../examples/native-interactions.html\" method=\"get\">\n    <label class=\"syn-label\" for=\"catalog-inventory-query\">Inventory search</label>\n    <input class=\"syn-input\" id=\"catalog-inventory-query\" type=\"search\"\n           name=\"q\" required placeholder=\"Enter a keyword\">\n    <button class=\"syn-button syn-button--primary\" type=\"submit\">Search</button>\n  </form>\n</search>"
+      "html": "<search aria-label=\"Search example inventory\">\n  <form class=\"syn-form\" action=\"../examples/native-interactions.html\" method=\"get\">\n    <label class=\"syn-label\" for=\"catalog-inventory-query\">Inventory search</label>\n    <input class=\"syn-input\" id=\"catalog-inventory-query\" type=\"search\"\n           name=\"q\" required placeholder=\"Enter a keyword\">\n    <button class=\"syn-button syn-button--primary\" type=\"submit\">Search</button>\n  </form>\n</search>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-interaction-card-2",
@@ -1647,7 +1861,21 @@
       "native_feature_requirements": [
         "invoker-commands"
       ],
-      "html": "<div class=\"syn-inline\">\n  <button type=\"button\" class=\"syn-button\" commandfor=\"catalog-interaction-dialog\"\n          command=\"show-modal\">Open confirmation</button>\n  <dialog class=\"syn-dialog\" id=\"catalog-interaction-dialog\"\n          aria-labelledby=\"catalog-interaction-dialog-title\">\n    <h3 id=\"catalog-interaction-dialog-title\">Confirm preview?</h3>\n    <p>This static example changes no data.</p>\n    <form method=\"dialog\" class=\"syn-inline\">\n      <button class=\"syn-button syn-button--outline\" type=\"submit\"\n              value=\"cancel\" autofocus>Cancel</button>\n      <button class=\"syn-button syn-button--primary\" type=\"submit\"\n              value=\"confirm\">Confirm preview</button>\n    </form>\n  </dialog>\n</div>"
+      "html": "<div class=\"syn-inline\">\n  <button type=\"button\" class=\"syn-button\" commandfor=\"catalog-interaction-dialog\"\n          command=\"show-modal\">Open confirmation</button>\n  <dialog class=\"syn-dialog\" id=\"catalog-interaction-dialog\"\n          aria-labelledby=\"catalog-interaction-dialog-title\">\n    <h3 id=\"catalog-interaction-dialog-title\">Confirm preview?</h3>\n    <p>This static example changes no data.</p>\n    <form method=\"dialog\" class=\"syn-inline\">\n      <button class=\"syn-button syn-button--outline\" type=\"submit\"\n              value=\"cancel\" autofocus>Cancel</button>\n      <button class=\"syn-button syn-button--primary\" type=\"submit\"\n              value=\"confirm\">Confirm preview</button>\n    </form>\n  </dialog>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-interaction-card-3",
@@ -1684,7 +1912,21 @@
         "syn-label"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-form\">\n  <label class=\"syn-label\" for=\"catalog-suggested-city\">City</label>\n  <input class=\"syn-input\" id=\"catalog-suggested-city\" name=\"city\"\n         list=\"catalog-city-options\" placeholder=\"Start typing a city\">\n  <datalist id=\"catalog-city-options\">\n    <option value=\"Brasília\"></option>\n    <option value=\"Chicago\"></option>\n    <option value=\"New York\"></option>\n  </datalist>\n</div>"
+      "html": "<div class=\"syn-form\">\n  <label class=\"syn-label\" for=\"catalog-suggested-city\">City</label>\n  <input class=\"syn-input\" id=\"catalog-suggested-city\" name=\"city\"\n         list=\"catalog-city-options\" placeholder=\"Start typing a city\">\n  <datalist id=\"catalog-city-options\">\n    <option value=\"Brasília\"></option>\n    <option value=\"Chicago\"></option>\n    <option value=\"New York\"></option>\n  </datalist>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-interaction-card-4",
@@ -1721,7 +1963,23 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-semantic syn-stack\">\n  <label for=\"catalog-capacity-meter\">Utilization</label>\n  <meter id=\"catalog-capacity-meter\" min=\"0\" max=\"100\" low=\"20\"\n         high=\"85\" optimum=\"40\" value=\"68\">68%</meter>\n  <label for=\"catalog-inventory-output\">Matching inventory</label>\n  <output id=\"catalog-inventory-output\" name=\"results\">42 available locations</output>\n</div>"
+      "html": "<div class=\"syn-semantic syn-stack\">\n  <label for=\"catalog-capacity-meter\">Utilization</label>\n  <meter id=\"catalog-capacity-meter\" min=\"0\" max=\"100\" low=\"20\"\n         high=\"85\" optimum=\"40\" value=\"68\">68%</meter>\n  <label for=\"catalog-inventory-output\">Matching inventory</label>\n  <output id=\"catalog-inventory-output\" name=\"results\">42 available locations</output>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css",
+            "https://syntyr-css.pages.dev/dist/syntyr.semantic.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css",
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.semantic.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-panels-title",
@@ -1758,7 +2016,21 @@
         "syn-panel--cut"
       ],
       "native_feature_requirements": [],
-      "html": "<article class=\"syn-panel syn-panel--cut\" style=\"--syn-surface: var(--syn-surface-hi)\">\n  <h3 class=\"syn-heading\">Workspace settings</h3>\n  <p>Use scoped CSS properties to customize an individual panel.</p>\n</article>"
+      "html": "<article class=\"syn-panel syn-panel--cut\" style=\"--syn-surface: var(--syn-surface-hi)\">\n  <h3 class=\"syn-heading\">Workspace settings</h3>\n  <p>Use scoped CSS properties to customize an individual panel.</p>\n</article>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-metrics-title",
@@ -1798,7 +2070,21 @@
         "syn-stats"
       ],
       "native_feature_requirements": [],
-      "html": "<section class=\"syn-region\" aria-label=\"Service metrics\">\n  <div class=\"syn-stats\">\n    <article class=\"syn-stat\"><span class=\"syn-stat-label\">UPTIME</span><strong class=\"syn-stat-value\">99.9%</strong></article>\n    <article class=\"syn-stat\"><span class=\"syn-stat-label\">USERS</span><strong class=\"syn-stat-value\">2,840</strong></article>\n  </div>\n</section>"
+      "html": "<section class=\"syn-region\" aria-label=\"Service metrics\">\n  <div class=\"syn-stats\">\n    <article class=\"syn-stat\"><span class=\"syn-stat-label\">UPTIME</span><strong class=\"syn-stat-value\">99.9%</strong></article>\n    <article class=\"syn-stat\"><span class=\"syn-stat-label\">USERS</span><strong class=\"syn-stat-value\">2,840</strong></article>\n  </div>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-tables-title",
@@ -1837,7 +2123,21 @@
         "syn-table-wrap"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-table-wrap\">\n  <table class=\"syn-table\">\n    <caption>Recent deployments</caption>\n    <thead><tr><th scope=\"col\">Build</th><th scope=\"col\">Status</th></tr></thead>\n    <tbody><tr><td>v1.2</td><td>Passed</td></tr><tr><td>v1.1</td><td>Passed</td></tr></tbody>\n  </table>\n</div>"
+      "html": "<div class=\"syn-table-wrap\">\n  <table class=\"syn-table\">\n    <caption>Recent deployments</caption>\n    <thead><tr><th scope=\"col\">Build</th><th scope=\"col\">Status</th></tr></thead>\n    <tbody><tr><td>v1.2</td><td>Passed</td></tr><tr><td>v1.1</td><td>Passed</td></tr></tbody>\n  </table>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-alerts-title",
@@ -1870,7 +2170,21 @@
         "syn-alert--danger"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-alert\">Your changes have been saved.</div>\n<div class=\"syn-alert syn-alert--danger\">Could not connect. Try again.</div>"
+      "html": "<div class=\"syn-alert\">Your changes have been saved.</div>\n<div class=\"syn-alert syn-alert--danger\">Could not connect. Try again.</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-disclosures-title",
@@ -1903,7 +2217,21 @@
         "syn-details"
       ],
       "native_feature_requirements": [],
-      "html": "<details class=\"syn-details\">\n  <summary>What does Syntyr require?</summary>\n  <p>Just CSS and semantic HTML. JavaScript is optional.</p>\n</details>"
+      "html": "<details class=\"syn-details\">\n  <summary>What does Syntyr require?</summary>\n  <p>Just CSS and semantic HTML. JavaScript is optional.</p>\n</details>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-breadcrumbs-title",
@@ -1939,7 +2267,15 @@
         "syn-breadcrumbs"
       ],
       "native_feature_requirements": [],
-      "html": "<nav class=\"syn-breadcrumbs\" aria-label=\"Breadcrumb\">\n  <ol>\n    <li><a href=\"/\">Home</a></li>\n    <li><span aria-current=\"page\">Settings</span></li>\n  </ol>\n</nav>"
+      "html": "<nav class=\"syn-breadcrumbs\" aria-label=\"Breadcrumb\">\n  <ol>\n    <li><a href=\"/\">Home</a></li>\n    <li><span aria-current=\"page\">Settings</span></li>\n  </ol>\n</nav>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-progress-title",
@@ -1971,7 +2307,21 @@
         "syn-meter"
       ],
       "native_feature_requirements": [],
-      "html": "<label class=\"syn-label\" for=\"catalog-progress\">Uploading files</label>\n<progress id=\"catalog-progress\" class=\"syn-meter\" value=\"65\" max=\"100\">65%</progress>"
+      "html": "<label class=\"syn-label\" for=\"catalog-progress\">Uploading files</label>\n<progress id=\"catalog-progress\" class=\"syn-meter\" value=\"65\" max=\"100\">65%</progress>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-pricing-title",
@@ -2011,7 +2361,21 @@
         "syn-region"
       ],
       "native_feature_requirements": [],
-      "html": "<section class=\"syn-region\" aria-label=\"Example plans\">\n  <div class=\"syn-pricing\">\n    <article class=\"syn-price-card\"><h3>Starter</h3><p class=\"syn-price-value\">$19</p><a href=\"#catalog-top\" class=\"syn-button\">Explore</a></article>\n    <article class=\"syn-price-card\" data-syn-featured><h3>Pro</h3><p class=\"syn-price-value\">$49</p><a href=\"#catalog-top\" class=\"syn-button syn-button--primary\">Explore</a></article>\n  </div>\n</section>"
+      "html": "<section class=\"syn-region\" aria-label=\"Example plans\">\n  <div class=\"syn-pricing\">\n    <article class=\"syn-price-card\"><h3>Starter</h3><p class=\"syn-price-value\">$19</p><a href=\"#catalog-top\" class=\"syn-button\">Explore</a></article>\n    <article class=\"syn-price-card\" data-syn-featured><h3>Pro</h3><p class=\"syn-price-value\">$49</p><a href=\"#catalog-top\" class=\"syn-button syn-button--primary\">Explore</a></article>\n  </div>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-typography-and-inline-text-title",
@@ -2050,7 +2414,21 @@
         "syn-heading"
       ],
       "native_feature_requirements": [],
-      "html": "<section aria-label=\"Typography sample\">\n  <h2 class=\"syn-heading\">Design with native text</h2>\n  <p>Combine <strong>importance</strong>, <em>emphasis</em>, and <mark>relevance</mark>.</p>\n  <p><small>Small print belongs in meaningful supporting text.</small></p>\n</section>"
+      "html": "<section aria-label=\"Typography sample\">\n  <h2 class=\"syn-heading\">Design with native text</h2>\n  <p>Combine <strong>importance</strong>, <em>emphasis</em>, and <mark>relevance</mark>.</p>\n  <p><small>Small print belongs in meaningful supporting text.</small></p>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-code-and-keyboard-input-title",
@@ -2084,7 +2462,21 @@
       ],
       "classes": [],
       "native_feature_requirements": [],
-      "html": "<section aria-label=\"Code sample\">\n  <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search.</p>\n  <pre tabindex=\"0\"><code>&lt;button type=\"button\"&gt;Save&lt;/button&gt;</code></pre>\n</section>"
+      "html": "<section aria-label=\"Code sample\">\n  <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search.</p>\n  <pre tabindex=\"0\"><code>&lt;button type=\"button\"&gt;Save&lt;/button&gt;</code></pre>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-ordered-and-unordered-lists-title",
@@ -2122,7 +2514,15 @@
         "syn-list--compact"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-grid\">\n  <ul class=\"syn-list syn-list--accent\"><li>Accessible markup</li><li>Scoped styling</li></ul>\n  <ol class=\"syn-list syn-list--compact\"><li>Add the stylesheet</li><li>Choose a theme</li></ol>\n</div>"
+      "html": "<div class=\"syn-grid\">\n  <ul class=\"syn-list syn-list--accent\"><li>Accessible markup</li><li>Scoped styling</li></ul>\n  <ol class=\"syn-list syn-list--compact\"><li>Add the stylesheet</li><li>Choose a theme</li></ol>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-definition-list-title",
@@ -2155,7 +2555,21 @@
       ],
       "classes": [],
       "native_feature_requirements": [],
-      "html": "<dl>\n  <dt>Deployment</dt><dd>Production</dd>\n  <dt>Region</dt><dd>Americas</dd>\n</dl>"
+      "html": "<dl>\n  <dt>Deployment</dt><dd>Production</dd>\n  <dt>Region</dt><dd>Americas</dd>\n</dl>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-article-with-header-and-footer-title",
@@ -2192,7 +2606,21 @@
         "syn-panel"
       ],
       "native_feature_requirements": [],
-      "html": "<article class=\"syn-panel\">\n  <header><h3>Release notes</h3></header>\n  <p>Native-first components reduce upkeep.</p>\n  <footer><small>Updated November 2026</small></footer>\n</article>"
+      "html": "<article class=\"syn-panel\">\n  <header><h3>Release notes</h3></header>\n  <p>Native-first components reduce upkeep.</p>\n  <footer><small>Updated November 2026</small></footer>\n</article>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-fieldset-and-choice-inputs-title",
@@ -2229,7 +2657,21 @@
         "syn-button"
       ],
       "native_feature_requirements": [],
-      "html": "<form action=\"#catalog-top\" method=\"get\">\n  <fieldset>\n    <legend>Notification frequency</legend>\n    <label><input type=\"radio\" name=\"catalog-frequency\" value=\"daily\" checked> Daily</label>\n    <label><input type=\"radio\" name=\"catalog-frequency\" value=\"weekly\"> Weekly</label>\n  </fieldset>\n  <label><input type=\"checkbox\" name=\"catalog-updates\" checked> Product updates</label>\n  <button type=\"submit\" class=\"syn-button\">Apply</button>\n</form>"
+      "html": "<form action=\"#catalog-top\" method=\"get\">\n  <fieldset>\n    <legend>Notification frequency</legend>\n    <label><input type=\"radio\" name=\"catalog-frequency\" value=\"daily\" checked> Daily</label>\n    <label><input type=\"radio\" name=\"catalog-frequency\" value=\"weekly\"> Weekly</label>\n  </fieldset>\n  <label><input type=\"checkbox\" name=\"catalog-updates\" checked> Product updates</label>\n  <button type=\"submit\" class=\"syn-button\">Apply</button>\n</form>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-select-and-textarea-title",
@@ -2267,7 +2709,21 @@
         "syn-label"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-form\">\n  <label class=\"syn-label\" for=\"catalog-role\">Role</label>\n  <select class=\"syn-input\" id=\"catalog-role\">\n    <option>Designer</option><option>Developer</option>\n  </select>\n  <label class=\"syn-label\" for=\"catalog-note\">Notes</label>\n  <textarea class=\"syn-input\" id=\"catalog-note\" rows=\"2\" placeholder=\"Optional details\"></textarea>\n</div>"
+      "html": "<div class=\"syn-form\">\n  <label class=\"syn-label\" for=\"catalog-role\">Role</label>\n  <select class=\"syn-input\" id=\"catalog-role\">\n    <option>Designer</option><option>Developer</option>\n  </select>\n  <label class=\"syn-label\" for=\"catalog-note\">Notes</label>\n  <textarea class=\"syn-input\" id=\"catalog-note\" rows=\"2\" placeholder=\"Optional details\"></textarea>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-dates-and-structured-values-title",
@@ -2302,7 +2758,21 @@
       ],
       "classes": [],
       "native_feature_requirements": [],
-      "html": "<dl>\n  <dt>Launch</dt><dd><time datetime=\"2026-11-16\">November 16, 2026</time></dd>\n  <dt>Seats</dt><dd><data value=\"12\">12 active seats</data></dd>\n</dl>"
+      "html": "<dl>\n  <dt>Launch</dt><dd><time datetime=\"2026-11-16\">November 16, 2026</time></dd>\n  <dt>Seats</dt><dd><data value=\"12\">12 active seats</data></dd>\n</dl>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-responsive-image-with-caption-title",
@@ -2339,7 +2809,21 @@
       ],
       "classes": [],
       "native_feature_requirements": [],
-      "html": "<figure>\n  <picture>\n    <source media=\"(min-width: 50rem)\" srcset=\"../assets/og-syntyr.png\">\n    <img src=\"../assets/syntyr-mark.svg\" alt=\"Syntyr design system mark\" width=\"240\" height=\"120\" loading=\"lazy\">\n  </picture>\n  <figcaption>Replace these local demo assets with your own images.</figcaption>\n</figure>"
+      "html": "<figure>\n  <picture>\n    <source media=\"(min-width: 50rem)\" srcset=\"../assets/og-syntyr.png\">\n    <img src=\"../assets/syntyr-mark.svg\" alt=\"Syntyr design system mark\" width=\"240\" height=\"120\" loading=\"lazy\">\n  </picture>\n  <figcaption>Replace these local demo assets with your own images.</figcaption>\n</figure>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-quotation-and-source-title",
@@ -2374,7 +2858,21 @@
       ],
       "classes": [],
       "native_feature_requirements": [],
-      "html": "<figure>\n  <blockquote><p>Prefer the native browser platform.</p></blockquote>\n  <figcaption>From <cite>Interface Design Notes</cite></figcaption>\n</figure>"
+      "html": "<figure>\n  <blockquote><p>Prefer the native browser platform.</p></blockquote>\n  <figcaption>From <cite>Interface Design Notes</cite></figcaption>\n</figure>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-native-popover-title",
@@ -2412,7 +2910,21 @@
       "native_feature_requirements": [
         "popover"
       ],
-      "html": "<button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-help-popover\">More information</button>\n<div id=\"catalog-help-popover\" popover class=\"syn-popover\">\n  <p>Browser-native popover; no JavaScript component required.</p>\n  <button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-help-popover\" popovertargetaction=\"hide\">Close</button>\n</div>"
+      "html": "<button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-help-popover\">More information</button>\n<div id=\"catalog-help-popover\" popover class=\"syn-popover\">\n  <p>Browser-native popover; no JavaScript component required.</p>\n  <button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-help-popover\" popovertargetaction=\"hide\">Close</button>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-dropdown-variants-title",
@@ -2467,7 +2979,15 @@
       "native_feature_requirements": [
         "popover"
       ],
-      "html": "<div class=\"syn-stack\">\n  <button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-workspace-menu\">Workspace</button>\n  <div id=\"catalog-workspace-menu\" popover class=\"syn-popover syn-dropdown syn-dropdown--wide syn-dropdown--comfortable syn-dropdown--align-start\">\n    <p class=\"syn-dropdown__group-label\">Workspace</p>\n    <a class=\"syn-dropdown__item\" href=\"../examples/dropdowns.html\">\n      <span class=\"syn-dropdown__icon\" aria-hidden=\"true\">W</span>\n      <span class=\"syn-dropdown__content\">Browse workspace example<span class=\"syn-dropdown__description\">Native links and actions</span></span>\n    </a>\n    <button type=\"button\" class=\"syn-dropdown__item\" popovertarget=\"catalog-workspace-menu\" popovertargetaction=\"hide\">Close</button>\n  </div>\n  <button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-compact-menu\">Account actions</button>\n  <div id=\"catalog-compact-menu\" popover class=\"syn-popover syn-dropdown syn-dropdown--compact syn-dropdown--align-end\">\n    <a class=\"syn-dropdown__item\" href=\"../examples/dropdowns.html\">Account example</a>\n    <button type=\"button\" class=\"syn-dropdown__item\" popovertarget=\"catalog-compact-menu\" popovertargetaction=\"hide\">Close</button>\n  </div>\n  <a href=\"../examples/dropdowns.html\">Native navigation example and fallback</a>\n</div>"
+      "html": "<div class=\"syn-stack\">\n  <button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-workspace-menu\">Workspace</button>\n  <div id=\"catalog-workspace-menu\" popover class=\"syn-popover syn-dropdown syn-dropdown--wide syn-dropdown--comfortable syn-dropdown--align-start\">\n    <p class=\"syn-dropdown__group-label\">Workspace</p>\n    <a class=\"syn-dropdown__item\" href=\"../examples/dropdowns.html\">\n      <span class=\"syn-dropdown__icon\" aria-hidden=\"true\">W</span>\n      <span class=\"syn-dropdown__content\">Browse workspace example<span class=\"syn-dropdown__description\">Native links and actions</span></span>\n    </a>\n    <button type=\"button\" class=\"syn-dropdown__item\" popovertarget=\"catalog-workspace-menu\" popovertargetaction=\"hide\">Close</button>\n  </div>\n  <button type=\"button\" class=\"syn-button\" popovertarget=\"catalog-compact-menu\">Account actions</button>\n  <div id=\"catalog-compact-menu\" popover class=\"syn-popover syn-dropdown syn-dropdown--compact syn-dropdown--align-end\">\n    <a class=\"syn-dropdown__item\" href=\"../examples/dropdowns.html\">Account example</a>\n    <button type=\"button\" class=\"syn-dropdown__item\" popovertarget=\"catalog-compact-menu\" popovertargetaction=\"hide\">Close</button>\n  </div>\n  <a href=\"../examples/dropdowns.html\">Native navigation example and fallback</a>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-input-group-title",
@@ -2507,7 +3027,15 @@
         "syn-label"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-field\">\n  <label class=\"syn-label\" for=\"catalog-website\">Website URL</label>\n  <div class=\"syn-input-group\">\n    <span class=\"syn-input-addon\" aria-hidden=\"true\">https://</span>\n    <input class=\"syn-input\" id=\"catalog-website\" name=\"website\" type=\"text\" inputmode=\"url\" placeholder=\"example.com\">\n  </div>\n  <p class=\"syn-help\">Enter the host name; validate the full URL in your app.</p>\n</div>"
+      "html": "<div class=\"syn-field\">\n  <label class=\"syn-label\" for=\"catalog-website\">Website URL</label>\n  <div class=\"syn-input-group\">\n    <span class=\"syn-input-addon\" aria-hidden=\"true\">https://</span>\n    <input class=\"syn-input\" id=\"catalog-website\" name=\"website\" type=\"text\" inputmode=\"url\" placeholder=\"example.com\">\n  </div>\n  <p class=\"syn-help\">Enter the host name; validate the full URL in your app.</p>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-crm-filters-title",
@@ -2555,7 +3083,16 @@
         "syn-select"
       ],
       "native_feature_requirements": [],
-      "html": "<form class=\"syn-filter-bar\" action=\"../examples/crm.html#pipeline\" method=\"get\">\n  <label class=\"syn-label syn-filter-field syn-filter-field--query\" for=\"catalog-account-query\">Account\n    <input class=\"syn-input\" id=\"catalog-account-query\" name=\"query\" type=\"search\" placeholder=\"Search accounts\">\n  </label>\n  <label class=\"syn-label syn-filter-field\" for=\"catalog-stage\">Stage\n    <select class=\"syn-select\" id=\"catalog-stage\" name=\"status\">\n      <option value=\"\">All stages</option>\n      <option value=\"qualified\">Qualified</option>\n    </select>\n  </label>\n  <div class=\"syn-filter-actions\"><button class=\"syn-button syn-button--primary\" type=\"submit\">Apply</button></div>\n</form>"
+      "html": "<form class=\"syn-filter-bar\" action=\"../examples/crm.html#pipeline\" method=\"get\">\n  <label class=\"syn-label syn-filter-field syn-filter-field--query\" for=\"catalog-account-query\">Account\n    <input class=\"syn-input\" id=\"catalog-account-query\" name=\"query\" type=\"search\" placeholder=\"Search accounts\">\n  </label>\n  <label class=\"syn-label syn-filter-field\" for=\"catalog-stage\">Stage\n    <select class=\"syn-select\" id=\"catalog-stage\" name=\"status\">\n      <option value=\"\">All stages</option>\n      <option value=\"qualified\">Qualified</option>\n    </select>\n  </label>\n  <div class=\"syn-filter-actions\"><button class=\"syn-button syn-button--primary\" type=\"submit\">Apply</button></div>\n</form>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css",
+            "https://syntyr-css.pages.dev/dist/syntyr.recipes.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-recovery-state-title",
@@ -2594,7 +3131,16 @@
         "syn-result-state"
       ],
       "native_feature_requirements": [],
-      "html": "<section class=\"syn-result-state\" aria-labelledby=\"catalog-recovery-title\">\n  <h3 id=\"catalog-recovery-title\">No matching records</h3>\n  <p>Try a broader search or review the documentation.</p>\n  <a class=\"syn-button syn-button--outline\" href=\"https://syntyr-css.pages.dev/docs/guides.html\">Browse guides</a>\n</section>"
+      "html": "<section class=\"syn-result-state\" aria-labelledby=\"catalog-recovery-title\">\n  <h3 id=\"catalog-recovery-title\">No matching records</h3>\n  <p>Try a broader search or review the documentation.</p>\n  <a class=\"syn-button syn-button--outline\" href=\"https://syntyr-css.pages.dev/docs/guides.html\">Browse guides</a>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css",
+            "https://syntyr-css.pages.dev/dist/syntyr.recipes.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-geometry-frame-title",
@@ -2636,7 +3182,16 @@
         "syn-panel"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-grid\">\n<article class=\"syn-panel syn-frame syn-frame--bracket\" aria-labelledby=\"catalog-frame-title\">\n  <h3 class=\"syn-heading\" id=\"catalog-frame-title\">Connection established</h3>\n  <p>Geometry changes presentation, not meaning.</p>\n</article>\n<article class=\"syn-panel syn-frame syn-frame--bevel\">\n  <h3 class=\"syn-heading\">Beveled surface</h3>\n  <p>Optional corner treatment.</p>\n</article>\n<article class=\"syn-panel syn-frame syn-frame--notch\">\n  <h3 class=\"syn-heading\">Notched surface</h3>\n  <p>Optional corner treatment.</p>\n</article>\n<article class=\"syn-panel syn-frame syn-frame--bracket syn-frame--accent\">\n  <h3 class=\"syn-heading\">Accent emphasis</h3>\n  <p>One shape with additive emphasis.</p>\n</article>\n</div>"
+      "html": "<div class=\"syn-grid\">\n<article class=\"syn-panel syn-frame syn-frame--bracket\" aria-labelledby=\"catalog-frame-title\">\n  <h3 class=\"syn-heading\" id=\"catalog-frame-title\">Connection established</h3>\n  <p>Geometry changes presentation, not meaning.</p>\n</article>\n<article class=\"syn-panel syn-frame syn-frame--bevel\">\n  <h3 class=\"syn-heading\">Beveled surface</h3>\n  <p>Optional corner treatment.</p>\n</article>\n<article class=\"syn-panel syn-frame syn-frame--notch\">\n  <h3 class=\"syn-heading\">Notched surface</h3>\n  <p>Optional corner treatment.</p>\n</article>\n<article class=\"syn-panel syn-frame syn-frame--bracket syn-frame--accent\">\n  <h3 class=\"syn-heading\">Accent emphasis</h3>\n  <p>One shape with additive emphasis.</p>\n</article>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css",
+            "https://syntyr-css.pages.dev/dist/syntyr.geometry.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-viz-bars-title",
@@ -2677,7 +3232,16 @@
         "syn-viz-bars"
       ],
       "native_feature_requirements": [],
-      "html": "<ol class=\"syn-viz-bars\" aria-label=\"Illustrative channel share\">\n  <li class=\"syn-viz-bar\">\n    <div class=\"syn-viz-bar-label\"><span>Direct</span><data value=\"54\">54%</data></div>\n    <div class=\"syn-viz-bar-track\" aria-hidden=\"true\"><span class=\"syn-viz-bar-fill\" style=\"--syn-viz-value: 54\"></span></div>\n  </li>\n  <li class=\"syn-viz-bar\">\n    <div class=\"syn-viz-bar-label\"><span>Agency</span><data value=\"31\">31%</data></div>\n    <div class=\"syn-viz-bar-track\" aria-hidden=\"true\"><span class=\"syn-viz-bar-fill\" style=\"--syn-viz-value: 31\"></span></div>\n  </li>\n</ol>"
+      "html": "<ol class=\"syn-viz-bars\" aria-label=\"Illustrative channel share\">\n  <li class=\"syn-viz-bar\">\n    <div class=\"syn-viz-bar-label\"><span>Direct</span><data value=\"54\">54%</data></div>\n    <div class=\"syn-viz-bar-track\" aria-hidden=\"true\"><span class=\"syn-viz-bar-fill\" style=\"--syn-viz-value: 54\"></span></div>\n  </li>\n  <li class=\"syn-viz-bar\">\n    <div class=\"syn-viz-bar-label\"><span>Agency</span><data value=\"31\">31%</data></div>\n    <div class=\"syn-viz-bar-track\" aria-hidden=\"true\"><span class=\"syn-viz-bar-fill\" style=\"--syn-viz-value: 31\"></span></div>\n  </li>\n</ol>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css",
+            "https://syntyr-css.pages.dev/dist/syntyr.viz.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-primary-nav-title",
@@ -2714,7 +3278,21 @@
         "syn-inline"
       ],
       "native_feature_requirements": [],
-      "html": "<nav aria-label=\"Primary navigation\">\n  <ul class=\"syn-inline\">\n    <li><a href=\"index.html\">Overview</a></li>\n    <li><a href=\"catalog.html\" aria-current=\"page\">Components</a></li>\n    <li><a href=\"guides.html\">Guides</a></li>\n  </ul>\n</nav>"
+      "html": "<nav aria-label=\"Primary navigation\">\n  <ul class=\"syn-inline\">\n    <li><a href=\"index.html\">Overview</a></li>\n    <li><a href=\"catalog.html\" aria-current=\"page\">Components</a></li>\n    <li><a href=\"guides.html\">Guides</a></li>\n  </ul>\n</nav>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-table-of-contents-title",
@@ -2754,7 +3332,21 @@
       ],
       "classes": [],
       "native_feature_requirements": [],
-      "html": "<nav aria-label=\"In-page example sections\">\n  <ul>\n    <li><a href=\"#catalog-toc-overview\">Overview</a></li>\n    <li><a href=\"#catalog-toc-notes\">Notes</a></li>\n  </ul>\n</nav>\n<section aria-labelledby=\"catalog-toc-overview\">\n  <h3 id=\"catalog-toc-overview\">Overview</h3>\n  <p>Each section has an addressable heading.</p>\n</section>\n<section aria-labelledby=\"catalog-toc-notes\">\n  <h3 id=\"catalog-toc-notes\">Notes</h3>\n  <p>Native anchors work without JavaScript.</p>\n</section>"
+      "html": "<nav aria-label=\"In-page example sections\">\n  <ul>\n    <li><a href=\"#catalog-toc-overview\">Overview</a></li>\n    <li><a href=\"#catalog-toc-notes\">Notes</a></li>\n  </ul>\n</nav>\n<section aria-labelledby=\"catalog-toc-overview\">\n  <h3 id=\"catalog-toc-overview\">Overview</h3>\n  <p>Each section has an addressable heading.</p>\n</section>\n<section aria-labelledby=\"catalog-toc-notes\">\n  <h3 id=\"catalog-toc-notes\">Notes</h3>\n  <p>Native anchors work without JavaScript.</p>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-footer-nav-title",
@@ -2794,7 +3386,21 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<section aria-labelledby=\"catalog-footer-example-title\">\n  <h3 id=\"catalog-footer-example-title\">Documentation</h3>\n  <footer>\n    <nav aria-label=\"Footer resources\">\n      <ul class=\"syn-stack\">\n        <li><a href=\"guides.html\">Guides</a></li>\n        <li><a href=\"faq.html\">FAQ</a></li>\n        <li><a href=\"distribution.html\">Installation</a></li>\n      </ul>\n    </nav>\n    <small>Example footer — update links for your own site.</small>\n  </footer>\n</section>"
+      "html": "<section aria-labelledby=\"catalog-footer-example-title\">\n  <h3 id=\"catalog-footer-example-title\">Documentation</h3>\n  <footer>\n    <nav aria-label=\"Footer resources\">\n      <ul class=\"syn-stack\">\n        <li><a href=\"guides.html\">Guides</a></li>\n        <li><a href=\"faq.html\">FAQ</a></li>\n        <li><a href=\"distribution.html\">Installation</a></li>\n      </ul>\n    </nav>\n    <small>Example footer — update links for your own site.</small>\n  </footer>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-pagination-title",
@@ -2831,7 +3437,15 @@
         "syn-pagination"
       ],
       "native_feature_requirements": [],
-      "html": "<nav class=\"syn-pagination\" aria-label=\"Example result pages\">\n  <a class=\"syn-page-link\" href=\"catalog.html?page=1\" rel=\"prev\">Previous</a>\n  <a class=\"syn-page-link\" href=\"catalog.html?page=1\">1</a>\n  <span class=\"syn-page-link\" aria-current=\"page\">2</span>\n  <a class=\"syn-page-link\" href=\"catalog.html?page=3\">3</a>\n  <a class=\"syn-page-link\" href=\"catalog.html?page=3\" rel=\"next\">Next</a>\n</nav>"
+      "html": "<nav class=\"syn-pagination\" aria-label=\"Example result pages\">\n  <a class=\"syn-page-link\" href=\"catalog.html?page=1\" rel=\"prev\">Previous</a>\n  <a class=\"syn-page-link\" href=\"catalog.html?page=1\">1</a>\n  <span class=\"syn-page-link\" aria-current=\"page\">2</span>\n  <a class=\"syn-page-link\" href=\"catalog.html?page=3\">3</a>\n  <a class=\"syn-page-link\" href=\"catalog.html?page=3\" rel=\"next\">Next</a>\n</nav>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-contact-title",
@@ -2868,7 +3482,21 @@
       ],
       "classes": [],
       "native_feature_requirements": [],
-      "html": "<section aria-labelledby=\"catalog-contact-heading\">\n  <h3 id=\"catalog-contact-heading\">Customer support</h3>\n  <address>\n    <a href=\"mailto:support@example.com\">support@example.com</a>\n    <span aria-hidden=\"true\"> · </span>\n    <a href=\"tel:+12025550123\">+1 (202) 555-0123</a>\n  </address>\n  <p><small>Replace example.com and the example telephone number.</small></p>\n</section>"
+      "html": "<section aria-labelledby=\"catalog-contact-heading\">\n  <h3 id=\"catalog-contact-heading\">Customer support</h3>\n  <address>\n    <a href=\"mailto:support@example.com\">support@example.com</a>\n    <span aria-hidden=\"true\"> · </span>\n    <a href=\"tel:+12025550123\">+1 (202) 555-0123</a>\n  </address>\n  <p><small>Replace example.com and the example telephone number.</small></p>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-aside-title",
@@ -2908,7 +3536,15 @@
         "syn-sidecar"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-sidecar\">\n  <section aria-labelledby=\"catalog-aside-main-heading\">\n    <h3 id=\"catalog-aside-main-heading\">Project overview</h3>\n    <p>Core project content belongs in a named section.</p>\n  </section>\n  <aside aria-labelledby=\"catalog-aside-related-heading\">\n    <h3 id=\"catalog-aside-related-heading\">Related resources</h3>\n    <ul><li><a href=\"guides.html\">Read the guides</a></li></ul>\n  </aside>\n</div>"
+      "html": "<div class=\"syn-sidecar\">\n  <section aria-labelledby=\"catalog-aside-main-heading\">\n    <h3 id=\"catalog-aside-main-heading\">Project overview</h3>\n    <p>Core project content belongs in a named section.</p>\n  </section>\n  <aside aria-labelledby=\"catalog-aside-related-heading\">\n    <h3 id=\"catalog-aside-related-heading\">Related resources</h3>\n    <ul><li><a href=\"guides.html\">Read the guides</a></li></ul>\n  </aside>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-heading-group-title",
@@ -2943,7 +3579,21 @@
         "syn-lede"
       ],
       "native_feature_requirements": [],
-      "html": "<section aria-labelledby=\"catalog-hgroup-heading\">\n  <hgroup>\n    <h3 id=\"catalog-hgroup-heading\">Product updates</h3>\n    <p class=\"syn-lede\">New releases, written for people.</p>\n  </hgroup>\n  <p>Follow the updates that matter to your team.</p>\n</section>"
+      "html": "<section aria-labelledby=\"catalog-hgroup-heading\">\n  <hgroup>\n    <h3 id=\"catalog-hgroup-heading\">Product updates</h3>\n    <p class=\"syn-lede\">New releases, written for people.</p>\n  </hgroup>\n  <p>Follow the updates that matter to your team.</p>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-event-agenda-title",
@@ -2980,7 +3630,21 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<section aria-labelledby=\"catalog-agenda-heading\">\n  <h3 id=\"catalog-agenda-heading\">Workshop schedule</h3>\n  <ol class=\"syn-stack\">\n    <li><time datetime=\"2026-12-03T09:00:00-03:00\">09:00 BRT</time> — Welcome</li>\n    <li><time datetime=\"2026-12-03T10:30:00-03:00\">10:30 BRT</time> — Hands-on session</li>\n    <li><time datetime=\"2026-12-03T12:00:00-03:00\">12:00 BRT</time> — Questions</li>\n  </ol>\n</section>"
+      "html": "<section aria-labelledby=\"catalog-agenda-heading\">\n  <h3 id=\"catalog-agenda-heading\">Workshop schedule</h3>\n  <ol class=\"syn-stack\">\n    <li><time datetime=\"2026-12-03T09:00:00-03:00\">09:00 BRT</time> — Welcome</li>\n    <li><time datetime=\"2026-12-03T10:30:00-03:00\">10:30 BRT</time> — Hands-on session</li>\n    <li><time datetime=\"2026-12-03T12:00:00-03:00\">12:00 BRT</time> — Questions</li>\n  </ol>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-table-totals-title",
@@ -3022,7 +3686,21 @@
         "syn-table-wrap"
       ],
       "native_feature_requirements": [],
-      "html": "<div class=\"syn-table-wrap\">\n  <table class=\"syn-table\">\n    <caption>Illustrative monthly orders</caption>\n    <thead><tr><th scope=\"col\">Month</th><th scope=\"col\">Orders</th></tr></thead>\n    <tbody>\n      <tr><th scope=\"row\">January</th><td>12</td></tr>\n      <tr><th scope=\"row\">February</th><td>18</td></tr>\n    </tbody>\n    <tfoot><tr><th scope=\"row\">Total</th><td>30</td></tr></tfoot>\n  </table>\n</div>"
+      "html": "<div class=\"syn-table-wrap\">\n  <table class=\"syn-table\">\n    <caption>Illustrative monthly orders</caption>\n    <thead><tr><th scope=\"col\">Month</th><th scope=\"col\">Orders</th></tr></thead>\n    <tbody>\n      <tr><th scope=\"row\">January</th><td>12</td></tr>\n      <tr><th scope=\"row\">February</th><td>18</td></tr>\n    </tbody>\n    <tfoot><tr><th scope=\"row\">Total</th><td>30</td></tr></tfoot>\n  </table>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-revisions-title",
@@ -3061,7 +3739,21 @@
       ],
       "classes": [],
       "native_feature_requirements": [],
-      "html": "<section aria-labelledby=\"catalog-revisions-heading\">\n  <h3 id=\"catalog-revisions-heading\">Release terminology</h3>\n  <p><abbr title=\"Application programming interface\">API</abbr> is the public contract.</p>\n  <p><dfn>Progressive enhancement</dfn> keeps core content usable without scripts.</p>\n  <p>Plan: <del datetime=\"2026-11-20\">Ship a prototype</del>\n     <ins datetime=\"2026-11-22\">Ship a tested component</ins>.</p>\n</section>"
+      "html": "<section aria-labelledby=\"catalog-revisions-heading\">\n  <h3 id=\"catalog-revisions-heading\">Release terminology</h3>\n  <p><abbr title=\"Application programming interface\">API</abbr> is the public contract.</p>\n  <p><dfn>Progressive enhancement</dfn> keeps core content usable without scripts.</p>\n  <p>Plan: <del datetime=\"2026-11-20\">Ship a prototype</del>\n     <ins datetime=\"2026-11-22\">Ship a tested component</ins>.</p>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-form-help-title",
@@ -3103,7 +3795,21 @@
         "syn-label"
       ],
       "native_feature_requirements": [],
-      "html": "<form class=\"syn-form\" action=\"catalog.html\" method=\"get\">\n  <label class=\"syn-label\" for=\"catalog-results-limit\">Maximum results</label>\n  <input class=\"syn-input\" id=\"catalog-results-limit\" name=\"limit\"\n         type=\"number\" min=\"1\" max=\"50\" value=\"10\" required\n         aria-describedby=\"catalog-validation-help\">\n  <p class=\"syn-help\" id=\"catalog-validation-help\">Choose a number from 1 to 50.</p>\n  <button class=\"syn-button syn-button--primary\" type=\"submit\">Apply limit</button>\n</form>"
+      "html": "<form class=\"syn-form\" action=\"catalog.html\" method=\"get\">\n  <label class=\"syn-label\" for=\"catalog-results-limit\">Maximum results</label>\n  <input class=\"syn-input\" id=\"catalog-results-limit\" name=\"limit\"\n         type=\"number\" min=\"1\" max=\"50\" value=\"10\" required\n         aria-describedby=\"catalog-validation-help\">\n  <p class=\"syn-help\" id=\"catalog-validation-help\">Choose a number from 1 to 50.</p>\n  <button class=\"syn-button syn-button--primary\" type=\"submit\">Apply limit</button>\n</form>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-skip-link-title",
@@ -3139,7 +3845,21 @@
         "syn-button"
       ],
       "native_feature_requirements": [],
-      "html": "<div>\n  <a class=\"syn-button\" href=\"#catalog-skip-destination\">Skip to example content</a>\n  <nav aria-label=\"Example introductory links\"><a href=\"guides.html\">Browse guides</a></nav>\n  <section id=\"catalog-skip-destination\" tabindex=\"-1\" aria-labelledby=\"catalog-skip-heading\">\n    <h3 id=\"catalog-skip-heading\">Example main content</h3>\n    <p>Use a matching target ID in your application.</p>\n  </section>\n</div>"
+      "html": "<div>\n  <a class=\"syn-button\" href=\"#catalog-skip-destination\">Skip to example content</a>\n  <nav aria-label=\"Example introductory links\"><a href=\"guides.html\">Browse guides</a></nav>\n  <section id=\"catalog-skip-destination\" tabindex=\"-1\" aria-labelledby=\"catalog-skip-heading\">\n    <h3 id=\"catalog-skip-heading\">Example main content</h3>\n    <p>Use a matching target ID in your application.</p>\n  </section>\n</div>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-status-list-title",
@@ -3175,7 +3895,21 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<section aria-labelledby=\"catalog-status-heading\">\n  <h3 id=\"catalog-status-heading\">Workflow status</h3>\n  <ul class=\"syn-stack\">\n    <li><span class=\"syn-badge\">Ready</span> · Draft reviewed</li>\n    <li><span class=\"syn-badge\">Pending</span> · Awaiting approval</li>\n    <li><span class=\"syn-badge\">Needs attention</span> · Missing document</li>\n  </ul>\n</section>"
+      "html": "<section aria-labelledby=\"catalog-status-heading\">\n  <h3 id=\"catalog-status-heading\">Workflow status</h3>\n  <ul class=\"syn-stack\">\n    <li><span class=\"syn-badge\">Ready</span> · Draft reviewed</li>\n    <li><span class=\"syn-badge\">Pending</span> · Awaiting approval</li>\n    <li><span class=\"syn-badge\">Needs attention</span> · Missing document</li>\n  </ul>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-activity-entry-title",
@@ -3210,7 +3944,21 @@
         "syn-stack"
       ],
       "native_feature_requirements": [],
-      "html": "<section aria-labelledby=\"catalog-activity-heading\">\n  <h3 id=\"catalog-activity-heading\">Recent activity</h3>\n  <ol class=\"syn-stack\">\n    <li><time datetime=\"2026-11-22T10:00:00Z\">Nov 22, 10:00 UTC</time> — Draft updated</li>\n    <li><time datetime=\"2026-11-21T15:30:00Z\">Nov 21, 15:30 UTC</time> — Review requested</li>\n  </ol>\n</section>"
+      "html": "<section aria-labelledby=\"catalog-activity-heading\">\n  <h3 id=\"catalog-activity-heading\">Recent activity</h3>\n  <ol class=\"syn-stack\">\n    <li><time datetime=\"2026-11-22T10:00:00Z\">Nov 22, 10:00 UTC</time> — Draft updated</li>\n    <li><time datetime=\"2026-11-21T15:30:00Z\">Nov 21, 15:30 UTC</time> — Review requested</li>\n  </ol>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-property-list-title",
@@ -3245,7 +3993,21 @@
       ],
       "classes": [],
       "native_feature_requirements": [],
-      "html": "<section aria-labelledby=\"catalog-property-heading\">\n  <h3 id=\"catalog-property-heading\">Record details</h3>\n  <dl>\n    <dt>Status</dt><dd>Active</dd>\n    <dt>Plan</dt><dd>Starter</dd>\n    <dt>Updated</dt><dd><time datetime=\"2026-11-22\">November 22, 2026</time></dd>\n  </dl>\n</section>"
+      "html": "<section aria-labelledby=\"catalog-property-heading\">\n  <h3 id=\"catalog-property-heading\">Record details</h3>\n  <dl>\n    <dt>Status</dt><dd>Active</dd>\n    <dt>Plan</dt><dd>Starter</dd>\n    <dt>Updated</dt><dd><time datetime=\"2026-11-22\">November 22, 2026</time></dd>\n  </dl>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-link-card-title",
@@ -3281,7 +4043,21 @@
         "syn-panel"
       ],
       "native_feature_requirements": [],
-      "html": "<article class=\"syn-panel\">\n  <p class=\"syn-eyebrow\">DOCUMENTATION</p>\n  <h3 class=\"syn-heading\"><a href=\"guides.html\">Getting started guides</a></h3>\n  <p>Find practical examples for integrating native HTML and Syntyr CSS.</p>\n</article>"
+      "html": "<article class=\"syn-panel\">\n  <p class=\"syn-eyebrow\">DOCUMENTATION</p>\n  <h3 class=\"syn-heading\"><a href=\"guides.html\">Getting started guides</a></h3>\n  <p>Find practical examples for integrating native HTML and Syntyr CSS.</p>\n</article>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     },
     {
       "id": "catalog-section-actions-title",
@@ -3318,7 +4094,21 @@
         "syn-inline"
       ],
       "native_feature_requirements": [],
-      "html": "<section aria-labelledby=\"catalog-action-section-heading\">\n  <header class=\"syn-inline\">\n    <h3 id=\"catalog-action-section-heading\">Workspace overview</h3>\n    <a class=\"syn-button syn-button--outline\" href=\"guides.html\">View guides</a>\n  </header>\n  <p>Place supporting content after the section heading.</p>\n</section>"
+      "html": "<section aria-labelledby=\"catalog-action-section-heading\">\n  <header class=\"syn-inline\">\n    <h3 id=\"catalog-action-section-heading\">Workspace overview</h3>\n    <a class=\"syn-button syn-button--outline\" href=\"guides.html\">View guides</a>\n  </header>\n  <p>Place supporting content after the section heading.</p>\n</section>",
+      "releases": {
+        "0.3.0-alpha.5": {
+          "status": "unreleased_candidate",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/dist/syntyr.core.css"
+          ]
+        },
+        "0.3.0-alpha.4": {
+          "status": "published",
+          "stylesheet_urls": [
+            "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css"
+          ]
+        }
+      }
     }
   ]
 }

@@ -7172,6 +7172,12 @@ Suggested prompt for an existing application:
 
 > Use Syntyr CSS to build a responsive, accessible account dashboard. My app uses the published v0.3.0-alpha.4 core and recipes CSS, with Studio as the theme. Read the Syntyr AI quickstart and relevant component docs. Generate semantic HTML compatible with my framework. Use only classes present in those stylesheets; if a needed component is unavailable, compose native HTML with application CSS instead. Keep data, auth and actions in the host app. Return the necessary markup, CSS links and a list of any custom styles.
 
+## Retrieve examples for a specific release
+
+In the [component gallery manifest](../metadata/component-gallery.v1.json), find the example by ID or use case. Read its `html` and load `releases[version].stylesheet_urls` in order. A missing version means the example is unavailable for that release. The published `0.3.0-alpha.4` entries link to immutable CSS. The `0.3.0-alpha.5` source preview links to the current candidate distribution.
+
+If you already run the optional local Syntyr MCP server, use `search_assets(kind="component", query="confirmation", release="0.3.0-alpha.4")`, then call `get_component` with the returned ID and the same release. The result includes the HTML, ordered stylesheet URLs and native feature requirements. Published coverage checks CSS selectors. Review browser support and supply host routes, data and behavior as needed.
+
 ## Project-level integration
 
 A consumer may copy [`agents/syntyr/SKILL.md`](../agents/syntyr/SKILL.md) as an optional local skill in agent tooling that supports Skills. It is a portable instruction document, **not a published package, automatic installation, or guaranteed discovery mechanism**.

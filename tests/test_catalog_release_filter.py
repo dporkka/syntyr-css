@@ -49,7 +49,7 @@ class PublishedReleaseCatalogTests(unittest.TestCase):
 
     def test_static_cloudflare_build_checks_and_publishes_the_matrix(self):
         build = (ROOT / "scripts/build_cloudflare_site.py").read_text(encoding="utf-8")
-        self.assertIn("build_release_matrix()", build)
+        self.assertIn('build_release_matrix(gallery["examples"])', build)
         self.assertIn("verify_catalog_annotations(release_matrix)", build)
         self.assertIn('ROOT / "metadata/catalog-release-compatibility.v1.json"', build)
 

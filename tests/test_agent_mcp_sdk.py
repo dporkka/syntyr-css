@@ -51,6 +51,19 @@ class AgentMcpSdkTests(unittest.TestCase):
                 })
                 self.assertFalse(components.is_error)
                 self.assertIn("catalog-button-motion-title", [i["id"] for i in components.structured_content["items"]])
+                published = await client.call_tool("search_assets", {
+                    "kind": "component", "query": "confirmation",
+                })
+                self.assertFalse(published.is_error)
+                self.assertEqual(published.structured_content["release_status"], "published")
+                self.assertIn("catalog-interaction-card-2",
+                              [item["id"] for item in published.structured_content["items"]])
+                dialog = await client.call_tool("get_component", {"name": "catalog-interaction-card-2"})
+                self.assertFalse(dialog.is_error)
+                self.assertIn('command="show-modal"', dialog.structured_content["component"]["html"])
+                self.assertEqual(dialog.structured_content["component"]["stylesheet_urls"], [
+                    "https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css",
+                ])
                 for ident, module in (("catalog-button-motion-title", "syntyr.motion.css"),
                                       ("catalog-image-bento-title", "syntyr.recipes.css")):
                     example = await client.call_tool("get_component", {"name": ident, "release": "0.3.0-alpha.5"})

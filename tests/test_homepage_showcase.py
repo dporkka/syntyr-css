@@ -89,6 +89,19 @@ class HomeShowcaseContract(unittest.TestCase):
         self.assertIn("prefers-reduced-motion", self.html)
         self.assertIn("forced-colors", self.html)
 
+    def test_task_gallery_links_existing_examples_and_has_real_thumbnails(self):
+        gallery = self.html.split('id="showcase"', 1)[1].split("</section>", 1)[0]
+        parser = HomeParser()
+        parser.feed(gallery)
+        for example in ("flagship-studio", "pricing", "operations-console"):
+            self.assertIn(f"examples/{example}.html", parser.links)
+        self.assertIn("#theme-comparison", parser.links)
+        images = [attrs for tag, attrs in parser.tags if tag == "img"]
+        self.assertEqual(len(images), 3)
+        for image in images:
+            self.assertTrue((ROOT / image["src"]).is_file())
+            self.assertEqual(image["alt"], "")
+
 
 if __name__ == "__main__":
     unittest.main()

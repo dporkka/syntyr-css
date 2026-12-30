@@ -58,6 +58,29 @@ class GalleryManifestTests(unittest.TestCase):
         self.assertEqual(meter["required_stylesheets"],
                          ["syntyr.core.css", "syntyr.semantic.css"])
 
+    def test_release_stylesheets_follow_frozen_coverage_and_module_order(self):
+        gallery = json.loads((ROOT / "metadata/component-gallery.v1.json").read_text())
+        matrix = json.loads((ROOT / "metadata/catalog-release-compatibility.v1.json").read_text())
+        published = gallery["published_release"]
+        candidate = gallery["source_version"]
+        self.assertEqual(published, matrix["published_release"])
+        covered = {row["id"] for row in matrix["examples"] if row["published_css_covered"]}
+        for example in gallery["examples"]:
+            with self.subTest(example=example["id"]):
+                releases = example["releases"]
+                self.assertEqual(published in releases, example["id"] in covered)
+                self.assertEqual(releases[candidate]["status"], "unreleased_candidate")
+                self.assertEqual(releases[candidate]["stylesheet_urls"], [
+                    f"https://syntyr-css.pages.dev/dist/{name}"
+                    for name in example["required_stylesheets"]
+                ])
+                if published in releases:
+                    self.assertEqual(releases[published]["status"], "published")
+                    self.assertEqual(releases[published]["stylesheet_urls"], [
+                        f"https://syntyr-css.pages.dev/v/{published}/{name}"
+                        for name in example["required_stylesheets"]
+                    ])
+
     def test_declared_geometry_module_validates_geometry_only_classes(self):
         from scripts.build_component_gallery import build_manifest
         from unittest.mock import patch

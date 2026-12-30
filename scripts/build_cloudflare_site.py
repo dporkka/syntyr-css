@@ -442,7 +442,11 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     if (ROOT / "metadata/section-composer.v1.json").read_bytes() != section_catalog():
         raise ValueError("Stale section composer library: run scripts/build_section_composer.py")
     # Published-release copy targets must be backed by the frozen CSS snapshot.
-    release_matrix = build_release_matrix()
+    gallery = component_gallery()
+    if (ROOT / "metadata/component-gallery.v1.json").read_text(encoding="utf-8") != (
+            json.dumps(gallery, ensure_ascii=False, indent=2) + "\n"):
+        raise ValueError("Stale component gallery: run scripts/build_component_gallery.py")
+    release_matrix = build_release_matrix(gallery["examples"])
     if ((ROOT / "metadata/catalog-release-compatibility.v1.json").read_text(encoding="utf-8")
             != render_release_matrix(release_matrix)
             or not verify_catalog_annotations(release_matrix)):
@@ -463,6 +467,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         ROOT / "assets/catalog-locale.js",
         ROOT / "assets/og-syntyr.png",
         ROOT / "assets/readme/operations-console.png",
+        ROOT / "assets/readme/pricing.webp",
         ROOT / "assets/readme/flagship-studio.png",
         ROOT / "assets/readme/flagship-noir.png",
         ROOT / "assets/gallery-horizon.svg",
@@ -631,7 +636,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     # Cloudflare Pages redirects *.html -> clean paths, so only list final 200 URLs.
     from xml.sax.saxutils import escape as escape_xml
     files["index.html"] = render_homepage_demos(
-        homepage, component_gallery()["examples"], release_matrix,
+        homepage, gallery["examples"], release_matrix,
     ).encode("utf-8")
     add_localized_landings(files, site_url)
     add_discovery(files, site_url, NOINDEX_HTML, json.loads((ROOT / "metadata/syntyr-api.json").read_text(encoding="utf-8")),

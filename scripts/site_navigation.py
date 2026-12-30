@@ -7,6 +7,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = (
     ("Explore", (("Components", "docs/catalog.html"), ("Blocks", "docs/blocks.html"),
+                 ("Layouts", "#showcase"),
                  ("Themes", "#themes"), ("Animations", "examples/animation-gallery.html"),
                  ("Icons & badges", "docs/trust-assets.html"), ("Playground", "docs/playground.html"))),
     ("Products", (("Products and roadmap", "docs/products.html"), ("Console Kit", "docs/console-kit.html"))),

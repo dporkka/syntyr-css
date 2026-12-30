@@ -123,7 +123,7 @@
     .site-kit-copy .site-section-title { margin:.25rem 0; }
     .site-kit-meta { color:var(--syn-muted); font:600 .8rem/1.5 var(--syn-font-ui); }
     @media (max-width: 50rem) { .site-kit-grid { grid-template-columns:minmax(0,1fr); } }
-    .site-showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; align-items: stretch; }
+    .site-showcase-grid, .site-demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; align-items: stretch; }
     .site-showcase-card { display: flex; flex-direction: column; gap: .75rem; min-width: 0; border-radius: .65rem; padding: 1.25rem; }
     .site-showcase-card h3 { margin: 0; font: 650 1.3rem/1.22 var(--syn-font-display); letter-spacing: -.025em; }
     .site-showcase-card p { margin: 0; color: var(--syn-muted); }
@@ -131,16 +131,7 @@
     .site-showcase-card > .site-secondary-link { display: inline-flex; align-items: center; min-block-size: 2.75rem; align-self: flex-start; color: var(--syn-accent); font: 600 .83rem/1.5 var(--syn-font-ui); text-underline-offset: .2em; }
     .site-section-links { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.2rem; }
     .site-section-links a { min-inline-size: 0; overflow-wrap: anywhere; }
-    .site-preview { margin-block: .5rem 1rem; border: 1px solid var(--syn-border-subtle); border-radius: .45rem; min-width: 0; min-height: 10rem; padding: 1.1rem; background: var(--syn-bg); display: grid; align-content: center; gap: .6rem; overflow: hidden; }
-    .site-preview-title { font-size: .8rem; color: var(--syn-muted); }
-    .site-preview-number { font: 680 2.3rem/1.1 var(--syn-font-display); letter-spacing: -.06em; }
-    .site-preview-bars { display: flex; gap: .35rem; align-items: end; block-size: 2.6rem; }
-    .site-preview-bars span { inline-size: 12%; block-size: var(--bar); background: var(--syn-accent); opacity: .65; border-radius: .2rem .2rem 0 0; }
-    .site-preview-bars span:last-child { opacity: 1; }
-    .site-business-headline { font: 500 clamp(1.4rem, 2.5vw, 2rem)/1.1 ui-serif, Georgia, serif; letter-spacing: -.045em; max-inline-size: 15ch; }
-    .site-preview-rule { inline-size: 2.8rem; block-size: 3px; background: var(--syn-accent); }
-    .site-console-line { min-inline-size: 0; font: .78rem/1.8 var(--syn-mono); white-space: normal; overflow-wrap: anywhere; }
-    .site-console-line strong { color: var(--syn-accent); font-weight: 700; }
+    .site-preview { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; border: 1px solid var(--syn-border-subtle); border-radius: .45rem; background: var(--syn-bg); }
     .site-theme-comparison { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--syn-spacing-16); margin-block: var(--syn-spacing-28) var(--syn-spacing-20); }
     .site-compare-card { min-width: 0; padding: 1rem; border: 1px solid var(--syn-frame); border-radius: .7rem; background: var(--syn-bg); color: var(--syn-text); }
     .site-compare-card h3 { font: 650 1rem/1.25 var(--syn-font-ui); margin: 0; }
@@ -209,11 +200,11 @@
     }
     @media (prefers-reduced-motion: reduce) { .site-skip { scroll-behavior: auto; } }
     @media (forced-colors: active) {
-      .site-kicker::before, .site-preview-rule { background: CanvasText; }
+      .site-kicker::before { background: CanvasText; }
       .site-palette-link { border-color: CanvasText; }
       .site-palette-link:has(:focus-visible) { outline-color: Highlight; }
       .site-preview-board, .site-showcase-card, .site-preview, .site-mini-metric, .site-theme-swatch, .site-compare-card, .site-compare-main, .site-try, .site-code, .site-mobile-menu nav { border-color: CanvasText; }
-      .site-chart span::before, .site-preview-bars span, .site-compare-bars i, .site-theme-swatch::before { background: Highlight; }
+      .site-chart span::before, .site-compare-bars i, .site-theme-swatch::before { background: Highlight; }
     }
   </style>
   <link rel="stylesheet" href="dist/syntyr.native-recipes.css">
@@ -232,6 +223,7 @@
           <div class="site-nav-panel">
             <a href="docs/catalog.html">Components</a>
             <a href="docs/blocks.html">Blocks</a>
+            <a href="#showcase">Layouts</a>
             <a href="#themes">Themes</a>
             <a href="examples/animation-gallery.html">Animations</a>
             <a href="docs/trust-assets.html">Icons &amp; badges</a>
@@ -270,6 +262,7 @@
           <p class="site-nav-label">Explore</p>
           <a href="docs/catalog.html">Components</a>
           <a href="docs/blocks.html">Blocks</a>
+          <a href="#showcase">Layouts</a>
           <a href="#themes">Themes</a>
           <a href="examples/animation-gallery.html">Animations</a>
           <a href="docs/trust-assets.html">Icons &amp; badges</a>
@@ -307,6 +300,7 @@
           <p class="site-hero-resources">
             <a href="docs/#install">Installation guide</a>
             <a href="docs/catalog.html">Component catalog</a>
+            <a href="#showcase">Browse layouts</a>
             <a href="docs/console-kit.html">Console Kit concept</a>
           </p>
         </div>
@@ -321,7 +315,7 @@
           </div>
           <a href="docs/catalog.html">Explore the library</a>
         </div>
-        <div class="site-showcase-grid">
+        <div class="site-demo-grid">
           <!-- published-homepage-demos -->
         </div>
       </section>
@@ -385,50 +379,40 @@
 
       <section class="site-section" id="showcase" aria-labelledby="showcase-title">
         <div class="site-section-head">
-          <div><h2 class="site-section-title" id="showcase-title">Complete interface examples</h2>
-          <p class="site-section-intro">Explore a dashboard, a business site and a console built with the same HTML components. <a href="docs/how-to.html">Follow practical How-To guides</a> to build your own.</p></div>
-          <a href="docs/catalog.html">Search and copy components</a>
+          <div><h2 class="site-section-title" id="showcase-title">Start with a complete layout</h2>
+          <p class="site-section-intro">Explore working layouts from the alpha.5 source preview and find reusable HTML for your project.</p></div>
+          <a href="docs/how-to.html">Browse all build guides</a>
         </div>
         <div class="site-showcase-grid">
           <article class="site-showcase-card syn-panel" id="studio" data-syn-theme="studio" aria-labelledby="studio-title">
-
-            <h3 id="studio-title">SaaS dashboard</h3>
-            <p>Professional dashboards, records, filters and density-aware workspaces.</p>
-            <div class="site-preview" aria-hidden="true">
-              <span class="site-preview-title">Monthly activity</span>
-              <span class="site-preview-number">24,680</span>
-              <div class="site-preview-bars"><span style="--bar:45%"></span><span style="--bar:75%"></span><span style="--bar:55%"></span><span style="--bar:92%"></span><span style="--bar:68%"></span><span style="--bar:100%"></span></div>
-            </div>
-            <a class="syn-button syn-button--primary" href="examples/flagship-studio.html">Open Studio showcase</a>
+            <h3 id="studio-title">Build a SaaS dashboard</h3>
+            <p>Lay out metrics, records and filters in a Studio workspace.</p>
+            <img class="site-preview" src="assets/readme/flagship-studio.png" alt="" width="1280" height="800" loading="lazy" decoding="async">
+            <a class="syn-button syn-button--primary" href="examples/flagship-studio.html">Open dashboard example</a>
             <a class="site-secondary-link" href="examples/saas-workflows.html">See workflow example</a>
+            <a class="site-secondary-link" href="#theme-comparison">Compare dashboard themes</a>
           </article>
           <article class="site-showcase-card syn-panel" id="business" data-syn-theme="minimal" aria-labelledby="business-title">
-
-            <h3 id="business-title">Business website</h3>
-            <p>Readable marketing pages with strong typography and restrained surfaces.</p>
-            <div class="site-preview" aria-hidden="true">
-              <span class="site-preview-title">NORTHSTAR / SYSTEMS</span>
-              <span class="site-business-headline">Good software, thoughtfully made.</span>
-              <span class="site-preview-rule"></span>
-            </div>
-            <a class="syn-button syn-button--primary" href="examples/business.html">View business website</a>
-            <a class="site-secondary-link" href="examples/flagship-noir.html">Explore Noir editorial showcase</a>
-            <a class="site-secondary-link" href="examples/industry-sites/index.html">Browse industry website starters</a>
+            <h3 id="business-title">Make a pricing page</h3>
+            <p>Present three plans with clear billing terms and a highlighted option in Noir.</p>
+            <img class="site-preview" src="assets/readme/pricing.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
+            <a class="syn-button syn-button--primary" href="examples/pricing.html">Open pricing example</a>
+            <a class="site-secondary-link" href="docs/how-to.html#howto-pricing-trio">Build and edit the pricing block</a>
+            <a class="site-secondary-link" href="examples/business.html">Business website example</a>
           </article>
           <article class="site-showcase-card syn-panel" id="grid" data-syn-theme="grid" aria-labelledby="grid-title">
-
-            <h3 id="grid-title">Operations console</h3>
-            <p>Bold command surfaces and cinematic cyberpunk treatments, always opt-in.</p>
-            <div class="site-preview syn-horizon" aria-hidden="true">
-              <span class="site-console-line"><strong>SYS://</strong> NETWORK STATUS</span>
-              <span class="site-console-line"><strong>98.7%</strong> / INTEGRITY</span>
-              <span class="site-console-line">UPLINK <strong>ACTIVE</strong></span>
-              <span class="site-console-line">LATENCY 12MS</span>
-            </div>
-            <a class="syn-button syn-button--primary" href="examples/flagship-grid.html">Open Grid showcase</a>
+            <h3 id="grid-title">Set up an operations console</h3>
+            <p>Bring system status, controls and sample data into a compact Grid layout.</p>
+            <img class="site-preview" src="assets/readme/operations-console.png" alt="" width="1280" height="800" loading="lazy" decoding="async">
+            <a class="syn-button syn-button--primary" href="examples/operations-console.html">Open operations console</a>
             <a class="site-secondary-link" href="examples/console.html">See original console</a>
+            <a class="site-secondary-link" href="examples/flagship-grid.html">Explore Grid showcase</a>
           </article>
         </div>
+        <p class="site-section-links">
+          <a href="examples/flagship-noir.html">Explore Noir editorial showcase</a>
+          <a href="examples/industry-sites/index.html">Browse industry website starters</a>
+        </p>
       </section>
 
       <section class="site-section" id="themes" aria-labelledby="themes-title">

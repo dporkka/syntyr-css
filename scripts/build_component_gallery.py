@@ -13,6 +13,11 @@ from pathlib import Path
 import re
 import sys
 
+if __package__:
+    from .build_catalog_release import PINNED, build_release_matrix
+else:
+    from build_catalog_release import PINNED, build_release_matrix
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "metadata/component-gallery.v1.json"
 OPEN_CARD = re.compile(r'<article class="catalog-card syn-panel"(?P<attrs>[^>]*)>', re.I)
@@ -200,9 +205,27 @@ def build_manifest() -> dict:
             "native_feature_requirements": sorted(parser.native_features),
             "html": raw_html,
         })
+    origin = "https://syntyr-css.pages.dev"
+    covered = {item["id"] for item in build_release_matrix(examples)["examples"]
+               if item["published_css_covered"]}
+    for example in examples:
+        stylesheets = example["required_stylesheets"]
+        releases = {
+            version: {
+                "status": "unreleased_candidate",
+                "stylesheet_urls": [f"{origin}/dist/{name}" for name in stylesheets],
+            },
+        }
+        if example["id"] in covered:
+            releases[PINNED] = {
+                "status": "published",
+                "stylesheet_urls": [f"{origin}/v/{PINNED}/{name}" for name in stylesheets],
+            }
+        example["releases"] = releases
     return {
         "schema_version": 1,
         "source_version": version,
+        "published_release": PINNED,
         "completeness": "curated-examples",
         "source_of_truth": {
             "components": "metadata/components.json",
@@ -218,10 +241,10 @@ def build_manifest() -> dict:
             "stylesheet_rule": "Load required_stylesheets in their listed order; syntyr.all.css replaces, never accompanies, individual modules.",
             "html_rule": "Place example HTML inside a stable .syn-root; copy IDs only once per document and replace demo links and form actions.",
             "browser_rule": "Consult native_feature_requirements and native_browser_features fallbacks; an empty list does not guarantee compatibility.",
-            "release_rule": "Unreleased 0.3.0-alpha.5 source candidate; do not assume published alpha.4 includes these examples.",
+            "release_rule": "Select an explicit key in each example's releases and load its stylesheet_urls in order. A missing key means the example is unavailable for that release.",
         },
         "native_browser_features": NATIVE_BROWSER_FEATURES,
-        "note": "Unreleased source-tree candidate, not a guarantee of published alpha.4 availability. Host applications own behavior, data and validation.",
+        "note": "Examples follow the source tree. Published entries have frozen CSS selector coverage, not a browser or behavior certification. Host applications own behavior, data and validation.",
         "components": curated["components"],
         "recipes": curated["recipes"],
         "themes": api["themes"],
