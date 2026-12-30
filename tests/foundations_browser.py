@@ -58,7 +58,7 @@ def run():
             assert page.locator(".syn-surface--floating").evaluate("e => getComputedStyle(e).boxShadow !== 'none'")
             assert page.locator("tbody th").evaluate_all(
                 "cells => new Set(cells.map(e => getComputedStyle(e).borderInlineStartColor)).size === 4")
-        busy = page.get_by_role("region", name="Gateway health")
+        busy = page.get_by_role("region", name="Gateway health").locator(".syn-busy")
         assert busy.get_attribute("aria-busy") == "true"
         assert busy.evaluate("e => getComputedStyle(e, '::after').pointerEvents") == "none"
         bounds = busy.bounding_box()
