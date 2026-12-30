@@ -139,10 +139,10 @@ def add_public_library_navigation(files):
             menu = ('<details class="library-menu"><summary>Library</summary>'
                     '<nav aria-label="Browse public library">' + ''.join(links) + '</nav></details>')
             bar = f'<div class="library-bar" data-public-library-nav>{search}{menu}</div>'
-            # Use one header for the canonical library entry points.
+            # Use one header for every library page that has its own header.
+            header = ('<header class="library-header"><a class="library-brand" href="/"><img src="/assets/syntyr-mark.svg" alt="" width="32" height="32"> SYNTYR</a>'
+                      '<nav aria-label="Main navigation">' + ''.join(links[:3]) + '</nav>' + bar + '</header>')
             if standard:
-                header = ('<header class="library-header"><a class="library-brand" href="/"><img src="/assets/syntyr-mark.svg" alt="" width="32" height="32"> SYNTYR</a>'
-                          '<nav aria-label="Main navigation">' + ''.join(links[:3]) + '</nav>' + bar + '</header>')
                 html = re.sub(r'<header\b.*?</header>', lambda _: header, html, count=1, flags=re.S)
                 if path == "docs/catalog.html":
                     # Use the site's own immutable copy under the self-only style CSP.
@@ -151,7 +151,19 @@ def add_public_library_navigation(files):
                     html = html.replace('<header class="library-header">', '<a class="library-skip" href="#library-main">Skip to main content</a><header class="library-header">', 1)
                     html = html.replace('<main ', '<main id="library-main" tabindex="-1" ', 1)
             elif '</header>' in html.split('<main', 1)[0]:
-                html = html.replace('</header>', bar + '</header>', 1)
+                # Keep the page's own links as a section navigation below the
+                # shared header, so no destination is lost.
+                def shared_header(match):
+                    section = re.search(r'<nav\b([^>]*)>(.*?)</nav>', match.group(), re.S)
+                    if not section:
+                        return header
+                    label = re.search(r'aria-label="([^"]*)"', section.group(1))
+                    label = label.group(1) if label else "Section navigation"
+                    if label.casefold() in {"main navigation", "site navigation", "page navigation"}:
+                        label = "Section navigation"
+                    return (header + f'\n<nav class="library-section-nav" aria-label="{label}">'
+                            + section.group(2).strip() + '</nav>')
+                html = re.sub(r'<header\b.*?</header>', shared_header, html, count=1, flags=re.S)
             else:
                 html = html.replace('<main', bar + '\n<main', 1)
         if html.count('data-public-library-nav') != 1:
