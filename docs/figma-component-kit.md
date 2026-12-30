@@ -5,6 +5,18 @@
 This is **an editable design pilot**, not a Figma Community publication, a
 complete accessible component library, or a pixel-perfect mirror of CSS.
 
+## Updating an existing palette
+
+The current offline export contains 23 variables per theme. The pilot counts
+below describe the earlier Figma file. The add-only plugin stops when a
+same-named variable points to a different alias. Before importing into an
+existing kit, work in a duplicate and check each theme’s
+`semantic/border-hover`. If it still points to `color/frame-strong`, review the
+change with the collection owner and retarget it to `color/muted` in the same
+collection. Keep the existing variable ID. Run the import again to add
+`semantic/border-control` and verify it points to `color/frame-strong`.
+Review custom overrides separately before applying changes to the shared file.
+
 ## Created in Figma
 
 - Fifteen independent **single-mode** theme collections: Studio, Grid, Noir,
@@ -57,7 +69,7 @@ This is not full responsive or component parity.
 
 Studio references from `src/tokens.css`: background #F5F7FB, surface
 #FFFFFF, text #15233A, accent #2458C6, accent foreground #FFFFFF,
-frame #7D8EA6 and success #17694B. Default button min-height 44px,
+frame #B8C6D8 and success #17694B. Default button min-height 44px,
 14px semibold text, 16px horizontal padding, 4px radius at 16px root.
 
 The design uses Inter as a practical font substitute for CSS's system stack;

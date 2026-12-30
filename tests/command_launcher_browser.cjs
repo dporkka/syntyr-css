@@ -51,6 +51,10 @@ const server = createServer(async (req, res) => {
         await page.keyboard.press('ArrowUp');
         await page.locator('[data-command-query]').fill('not-a-destination');
         assert.equal(await page.locator('[data-command-empty]').isVisible(), true);
+        await page.locator('[data-command-reset]').click();
+        assert.equal(await page.locator('[data-command-item]:visible').count(), 3);
+        assert.ok(await page.locator('[data-command-query]').evaluate(el => el === document.activeElement));
+        await page.locator('[data-command-query]').fill('not-a-destination');
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('[data-command-dialog]').isVisible(), false);
         assert.equal(await trigger.evaluate((el) => el === document.activeElement), true);

@@ -10,53 +10,89 @@
     --syn-type-base: 1rem;
     /* Type roles are independent from theme palettes and optional font loading. */
     --syn-type-body: var(--syn-type-base);
-    --syn-type-heading: clamp(1.15rem, 2.4vw, 1.55rem);
-    --syn-type-section: clamp(1.5rem, 1.25rem + 1.25vw, 2.125rem);
-    --syn-type-display: clamp(2rem, 5.5vw, 4rem);
-    --syn-type-page-title: clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem);
-    --syn-type-card-heading: 1.125rem;
+    --syn-type-heading: 1.25rem;
+    --syn-type-section: 1.5rem;
+    --syn-type-display: 2.5rem;
+    --syn-type-page-title: 1.75rem;
+    --syn-type-card-heading: 1rem;
     --syn-leading-body: 1.55;
     --syn-tracking-display: -.045em;
-    --syn-space-1: .375rem;
-    --syn-space-2: .75rem;
-    --syn-space-3: 1.125rem;
-    --syn-space-4: 1.75rem;
-    --syn-space-5: 2.5rem;
-    /* Opt-in fluid rhythm, with fixed fallbacks for engines without vi units.
-       Existing --syn-space-* tokens and component defaults are unchanged. */
+    /* One 4px spacing ramp at a 16px root. Use semantic roles for composition. */
+    --syn-spacing-4: .25rem;
+    --syn-spacing-8: .5rem;
+    --syn-spacing-12: .75rem;
+    --syn-spacing-16: 1rem;
+    --syn-spacing-20: 1.25rem;
+    --syn-spacing-24: 1.5rem;
+    --syn-spacing-28: 1.75rem;
+    --syn-spacing-32: 2rem;
+    --syn-spacing-36: 2.25rem;
+    --syn-spacing-40: 2.5rem;
+    --syn-spacing-44: 2.75rem;
+    --syn-spacing-48: 3rem;
+    --syn-spacing-52: 3.25rem;
+    --syn-spacing-56: 3.5rem;
+    --syn-spacing-60: 3.75rem;
+    --syn-spacing-64: 4rem;
+    --syn-spacing-72: 4.5rem;
+    --syn-spacing-80: 5rem;
+    --syn-spacing-96: 6rem;
+    --syn-spacing-112: 7rem;
+    --syn-spacing-128: 8rem;
+    --syn-spacing-160: 10rem;
+    --syn-space-1: var(--syn-spacing-4);
+    --syn-space-2: var(--syn-spacing-12);
+    --syn-space-3: var(--syn-spacing-16);
+    --syn-space-4: var(--syn-spacing-28);
+    --syn-space-5: var(--syn-spacing-40);
+    /* Compatibility names now select fixed steps at each layout breakpoint. */
     --syn-space-fluid-1: var(--syn-space-1);
     --syn-space-fluid-2: var(--syn-space-2);
     --syn-space-fluid-3: var(--syn-space-3);
     --syn-space-fluid-4: var(--syn-space-4);
-    /* Shared composition roles; independent of palette, effects and geometry. */
-    --syn-page-gutter: clamp(1rem, 3vw, 2rem);
+    --syn-page-gutter: var(--syn-spacing-16);
     --syn-content-max: 72rem;
-    --syn-section-space: clamp(2rem, 5vw, 5rem);
-    --syn-content-gap: var(--syn-space-3);
-    --syn-panel-padding-default: clamp(1rem, 2.8vw, 1.75rem);
+    --syn-section-space: var(--syn-spacing-32);
+    --syn-content-gap: var(--syn-spacing-16);
+    --syn-panel-inset: var(--syn-spacing-16);
+    --syn-panel-padding-default: var(--syn-panel-inset);
     --syn-cut: .9rem;
-    --syn-radius: .25rem;
+    --syn-radius: .5rem;
     --syn-line: 1.55;
     --syn-control-height: 2.75rem;
-    --syn-control-padding-block: .7rem;
-    --syn-row-padding-block: .7rem;
+    --syn-control-padding-block: var(--syn-spacing-12);
+    --syn-row-padding-block: var(--syn-spacing-12);
     --syn-card-padding: var(--syn-space-3);
-    --syn-shadow-sm: 0 1px 3px rgb(0 0 0 / 8%);
-    --syn-shadow-raised: 0 8px 24px rgb(0 0 0 / 12%);
-    --syn-shadow-overlay: 0 20px 70px rgb(0 0 0 / 45%);
+    --syn-shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
+    --syn-shadow-raised: 0 1px 3px rgb(0 0 0 / 5%), 0 4px 12px rgb(0 0 0 / 6%);
+    --syn-shadow-overlay: 0 4px 12px rgb(0 0 0 / 8%), 0 20px 56px rgb(0 0 0 / 18%);
     --syn-ease: cubic-bezier(.2, .8, .2, 1);
     --syn-ease-enter: cubic-bezier(.16, 1, .3, 1);
     --syn-duration-fast: 150ms;
     --syn-duration-standard: 240ms;
   }
-  /* vi is the logical viewport inline axis; no JavaScript or media queries.
-     Feature-gating also preserves fixed spacing in older CSS engines. */
-  @supports (width: 1vi) {
+  @media (min-width: 37.5em) {
     :where(.syn-root) {
-      --syn-space-fluid-1: clamp(var(--syn-space-1), calc(.25rem + .65vi), var(--syn-space-2));
-      --syn-space-fluid-2: clamp(var(--syn-space-2), calc(.5rem + 1vi), var(--syn-space-3));
-      --syn-space-fluid-3: clamp(var(--syn-space-3), calc(.75rem + 1.5vi), var(--syn-space-4));
-      --syn-space-fluid-4: clamp(var(--syn-space-4), calc(1rem + 2vi), var(--syn-space-5));
+      --syn-page-gutter: var(--syn-spacing-24);
+      --syn-content-gap: var(--syn-spacing-24);
+      --syn-section-space: var(--syn-spacing-48);
+      --syn-panel-inset: var(--syn-spacing-20);
+      --syn-space-fluid-1: var(--syn-spacing-8);
+      --syn-space-fluid-2: var(--syn-spacing-16);
+      --syn-space-fluid-3: var(--syn-spacing-24);
+      --syn-space-fluid-4: var(--syn-spacing-32);
+    }
+  }
+  @media (min-width: 52.5em) {
+    :where(.syn-root) {
+      --syn-type-section: 1.5rem;
+      --syn-type-page-title: 2rem;
+      --syn-type-display: 4rem;
+      --syn-page-gutter: var(--syn-spacing-32);
+      --syn-section-space: var(--syn-spacing-64);
+      --syn-panel-inset: var(--syn-spacing-24);
+      --syn-space-fluid-3: var(--syn-spacing-28);
+      --syn-space-fluid-4: var(--syn-spacing-40);
     }
   }
   /* Derived surfaces recompute inside nested themes, not just on the parent. */
@@ -76,7 +112,9 @@
     --syn-text-caption: var(--syn-text-subtle);
     --syn-text-link: var(--syn-accent);
     --syn-border-default: var(--syn-frame);
-    --syn-border-hover: var(--syn-frame-strong);
+    /* Interactive edges need more contrast than decorative panel dividers. */
+    --syn-border-control: var(--syn-frame-strong);
+    --syn-border-hover: var(--syn-muted);
     --syn-border-focus: var(--syn-accent);
     --syn-focus-ring: var(--syn-accent);
     --syn-surface-interactive: var(--syn-surface-hi);
@@ -89,26 +127,32 @@
   /* Compact presentation is an opt-in layout control, never a font-size override. */
   :where(.syn-root[data-syn-density="compact"], .syn-root [data-syn-density="compact"]) {
     --syn-control-height: 2.25rem;
-    --syn-control-padding-block: .3rem;
-    --syn-row-padding-block: .4rem;
+    --syn-control-padding-block: var(--syn-spacing-4);
+    --syn-row-padding-block: var(--syn-spacing-8);
     --syn-card-padding: var(--syn-space-2);
     --syn-panel-padding-default: var(--syn-space-2);
   }
   /* Explicit default restores regular spacing inside a compact ancestor. */
   :where(.syn-root[data-syn-density="comfortable"], .syn-root [data-syn-density="comfortable"]) {
     --syn-control-height: 2.75rem;
-    --syn-control-padding-block: .7rem;
-    --syn-row-padding-block: .7rem;
+    --syn-control-padding-block: var(--syn-spacing-12);
+    --syn-row-padding-block: var(--syn-spacing-12);
     --syn-card-padding: var(--syn-space-3);
-    --syn-panel-padding-default: clamp(1rem, 2.8vw, 1.75rem);
+    --syn-panel-padding-default: var(--syn-panel-inset);
   }
   /* Spacious is for form-heavy or review contexts, without scaling typography. */
   :where(.syn-root[data-syn-density="spacious"], .syn-root [data-syn-density="spacious"]) {
     --syn-control-height: 3.25rem;
-    --syn-control-padding-block: .95rem;
-    --syn-row-padding-block: 1rem;
+    --syn-control-padding-block: var(--syn-spacing-16);
+    --syn-row-padding-block: var(--syn-spacing-16);
     --syn-card-padding: var(--syn-space-4);
     --syn-panel-padding-default: var(--syn-space-4);
+  }
+  /* Touch controls use a 44px minimum even in a compact region. */
+  @media (any-pointer: coarse) {
+    :where(.syn-root[data-syn-density="compact"], .syn-root [data-syn-density="compact"]) {
+      --syn-control-height: 2.75rem;
+    }
   }
   /* Visual richness is independent of palette, geometry and density.
      Explicit values on descendants reset the inherited presentation profile. */
@@ -139,21 +183,21 @@
   /* Neutral default; named palettes override it independently. */
   :where(.syn-root, .syn-root[data-syn-theme="studio"], .syn-root [data-syn-theme="studio"]) {
     color-scheme: light;
-    --syn-bg: #f5f7fb;
+    --syn-bg: #f8f9fa;
     --syn-surface: #ffffff;
-    --syn-surface-hi: #eaf0f8;
-    --syn-text: #15233a;
-    --syn-muted: #4b5d76;
-    --syn-accent: #2458c6;
+    --syn-surface-hi: #f1f2f4;
+    --syn-text: #171717;
+    --syn-muted: #52525b;
+    --syn-accent: #304ffe;
     --syn-accent-2: #176b80;
     --syn-on-accent: #ffffff;
-    --syn-frame: #7d8ea6;
-    --syn-frame-strong: #6685b2;
+    --syn-frame: #d7d9de;
+    --syn-frame-strong: #777b86;
     --syn-danger: #ad2637;
     --syn-success: #17694b;
     --syn-warning: #92500a;
     --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
-    --syn-radius: .25rem;
+    --syn-radius: .5rem;
     --syn-cut: .9rem;
   }
   :where(.syn-root[data-syn-theme="grid"], .syn-root [data-syn-theme="grid"]) {
@@ -166,7 +210,7 @@
     --syn-accent: #76e7f7;
     --syn-accent-2: #f7b06c;
     --syn-on-accent: #07121a;
-    --syn-frame: #4f768c;
+    --syn-frame: #345569;
     --syn-frame-strong: #5086a0;
     --syn-danger: #ffaaa4;
     --syn-success: #8ce6bb;
@@ -185,7 +229,7 @@
     --syn-accent: #f1b574;
     --syn-accent-2: #9acfd5;
     --syn-on-accent: #1c100b;
-    --syn-frame: #806a5e;
+    --syn-frame: #625048;
     --syn-frame-strong: #9a7557;
     --syn-danger: #ffc1ac;
     --syn-success: #a5e4bc;
@@ -293,16 +337,16 @@
   }
   :where(.syn-root[data-syn-theme="graphite"], .syn-root [data-syn-theme="graphite"]) {
     color-scheme: dark;
-    --syn-bg: #141516;
-    --syn-surface: #1c1e20;
-    --syn-surface-hi: #272a2d;
-    --syn-text: #f0f1f2;
-    --syn-muted: #b6bac0;
-    --syn-accent: #c7d0db;
+    --syn-bg: #0a0a0b;
+    --syn-surface: #111214;
+    --syn-surface-hi: #1c1d21;
+    --syn-text: #f5f5f5;
+    --syn-muted: #a1a1aa;
+    --syn-accent: #91a4ff;
     --syn-accent-2: #9fb4cc;
-    --syn-on-accent: #181a1c;
-    --syn-frame: #6b7179;
-    --syn-frame-strong: #949ca5;
+    --syn-on-accent: #0a0a0b;
+    --syn-frame: #36373e;
+    --syn-frame-strong: #858895;
     --syn-danger: #ffa9a9;
     --syn-success: #9ce0b7;
     --syn-warning: #f2cb86;
@@ -416,7 +460,7 @@
     --syn-accent: #C4A4FF;
     --syn-accent-2: #89DBCF;
     --syn-on-accent: #20112E;
-    --syn-frame: #7F72A0;
+    --syn-frame: #675B84;
     --syn-frame-strong: #A99BCD;
     --syn-danger: #FFB2C2;
     --syn-success: #98E8BD;
@@ -431,41 +475,41 @@
   @supports (color: light-dark(white, black)) {
     :where(.syn-root[data-syn-theme="auto"], .syn-root [data-syn-theme="auto"]) {
       color-scheme: light dark;
-      --syn-bg: light-dark(#f5f7fb, #080f19);
+      --syn-bg: light-dark(#f8f9fa, #080f19);
       --syn-surface: light-dark(#ffffff, #111f2c);
-      --syn-surface-hi: light-dark(#eaf0f8, #172a3b);
-      --syn-text: light-dark(#15233a, #edf9ff);
-      --syn-muted: light-dark(#4b5d76, #adbfca);
-      --syn-accent: light-dark(#2458c6, #76e7f7);
+      --syn-surface-hi: light-dark(#f1f2f4, #172a3b);
+      --syn-text: light-dark(#171717, #edf9ff);
+      --syn-muted: light-dark(#52525b, #adbfca);
+      --syn-accent: light-dark(#304ffe, #76e7f7);
       --syn-accent-2: light-dark(#176b80, #f7b06c);
       --syn-on-accent: light-dark(#ffffff, #07121a);
-      --syn-frame: light-dark(#7d8ea6, #4f768c);
-      --syn-frame-strong: light-dark(#6685b2, #5086a0);
+      --syn-frame: light-dark(#d7d9de, #345569);
+      --syn-frame-strong: light-dark(#777b86, #5086a0);
       --syn-danger: light-dark(#ad2637, #ffaaa4);
       --syn-success: light-dark(#17694b, #8ce6bb);
       --syn-warning: light-dark(#92500a, #ffd08b);
       --syn-accent-soft: light-dark(color-mix(in srgb, var(--syn-accent) 9%, transparent), color-mix(in srgb, var(--syn-accent) 11%, transparent));
-      --syn-radius: .25rem;
+      --syn-radius: .5rem;
       --syn-cut: .9rem;
     }
     :where(.syn-root[data-syn-theme="auto"][data-syn-auto-dark="neutral"],
            .syn-root [data-syn-theme="auto"][data-syn-auto-dark="neutral"]) {
       color-scheme: light dark;
-      --syn-bg: light-dark(#f5f7fb, #141516);
-      --syn-surface: light-dark(#ffffff, #1c1e20);
-      --syn-surface-hi: light-dark(#eaf0f8, #272a2d);
-      --syn-text: light-dark(#15233a, #f0f1f2);
-      --syn-muted: light-dark(#4b5d76, #b6bac0);
-      --syn-accent: light-dark(#2458c6, #c7d0db);
+      --syn-bg: light-dark(#f8f9fa, #0a0a0b);
+      --syn-surface: light-dark(#ffffff, #111214);
+      --syn-surface-hi: light-dark(#f1f2f4, #1c1d21);
+      --syn-text: light-dark(#171717, #f5f5f5);
+      --syn-muted: light-dark(#52525b, #a1a1aa);
+      --syn-accent: light-dark(#304ffe, #91a4ff);
       --syn-accent-2: light-dark(#176b80, #9fb4cc);
-      --syn-on-accent: light-dark(#ffffff, #181a1c);
-      --syn-frame: light-dark(#7d8ea6, #6b7179);
-      --syn-frame-strong: light-dark(#6685b2, #949ca5);
+      --syn-on-accent: light-dark(#ffffff, #0a0a0b);
+      --syn-frame: light-dark(#d7d9de, #36373e);
+      --syn-frame-strong: light-dark(#777b86, #858895);
       --syn-danger: light-dark(#ad2637, #ffa9a9);
       --syn-success: light-dark(#17694b, #9ce0b7);
       --syn-warning: light-dark(#92500a, #f2cb86);
       --syn-accent-soft: light-dark(color-mix(in srgb, var(--syn-accent) 9%, transparent), color-mix(in srgb, var(--syn-accent) 9%, transparent));
-      --syn-radius: .25rem;
+      --syn-radius: .5rem;
       --syn-cut: .9rem;
     }
   }

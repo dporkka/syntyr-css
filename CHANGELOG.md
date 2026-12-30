@@ -1,7 +1,6 @@
 ## Unreleased — v0.3.0-alpha.5 candidate
 
-- Raise `--syn-frame` to at least 3:1 against `--syn-surface` and `--syn-bg` (WCAG 1.4.11 non-text contrast) in Studio (`#7d8ea6`), Grid (`#4f768c`), Noir (`#806a5e`) and Amethyst (`#7F72A0`), including both `auto` palettes. Input, select, textarea, default button and fieldset borders were as low as 1.62:1. Dividers and `--syn-border-subtle`, which derive from the frame, become stronger in those palettes too. Add a palette regression test that checks every palette.
-- Style the build-injected "Browse public library" navigation with the core `.syn-nav` primitive (muted, non-underlined links with accent hover and `aria-current`). It used an undefined `.syn-cluster` class and rendered as bare links on the home, tools, blog and docs pages. "Free tools" is now marked current on `/tools/`.
+- Add a regression test that keeps `--syn-border-control` (input, select, textarea and default button borders) at 3:1 or more against `--syn-surface` and `--syn-bg` in every palette, including both schemes of both `auto` palettes.
 
 - Keep classless native file inputs within 320px semantic fieldsets by using a shrinkable CSS Grid track and wrapping the native file-picker button; add cross-browser and enlarged-text reflow regression coverage.
 

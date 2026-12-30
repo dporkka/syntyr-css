@@ -155,7 +155,14 @@ def check(browser, engine):
                 matches = page.locator(selector)
                 assert matches.count(), f"{engine}: missing tested target {selector} on {path}"
                 for idx in range(matches.count()):
-                    height = matches.nth(idx).bounding_box()['height']
+                    target = matches.nth(idx)
+                    # Named details are mutually exclusive. Measure each link
+                    # with its own menu open, as a keyboard user encounters it.
+                    closed = target.locator("xpath=ancestor::details[not(@open)]/summary")
+                    if closed.count():
+                        closed.press("Enter")
+                    target.wait_for(state="visible", timeout=3000)
+                    height = target.bounding_box()['height']
                     assert height >= 24, f"{engine}: undersized {path} {selector} [{idx}]: {height}px"
         finally:
             page.close()

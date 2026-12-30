@@ -106,24 +106,3 @@ consistency and release checks without modifying the frozen alpha.4 snapshot:
 
 No new immutable alpha.5 assets or GitHub release were published by
 this stability branch.
-
-## Release preparation (December 26, 2026)
-
-Branch `fix/design-system-top3-20261226` fixes two findings from the
-December 26 design system review before alpha.5 is frozen: control borders
-below 3:1 in four palettes, and the unstyled shared library navigation.
-It also re-ran the technical release preflight on that branch:
-
-| Check | Result |
-| --- | --- |
-| `python3 scripts/build.py --check` and the generated-artifact `--check` scripts in `AGENTS.md` | Pass |
-| `python3 scripts/build_cloudflare_site.py --check` | Pass, 1,259 allowlisted files |
-| `python3 scripts/freeze_site_release.py --check` | READY to freeze 25 CSS files for 0.3.0-alpha.5 (read-only preflight) |
-| `python3 scripts/package_release.py` | Candidate ZIP builds (375 files); not published |
-| `python3 -m unittest discover -s tests` | See the pull request for the exact-head result |
-
-Nothing was frozen, tagged or published. The manual gates under
-"Release gates still open" and the approval record described in
-`docs/release-freeze.md` are still required before
-`freeze_site_release.py --apply`, the `v0.3.0-alpha.5` tag and the GitHub
-prerelease ZIP.
