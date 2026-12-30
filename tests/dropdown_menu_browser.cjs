@@ -489,6 +489,29 @@ async function run(engine, name, url) {
       console.log(name+": 48 anchored collision states, anchor support="+supported);
     } finally { await collision.close(); }
 
+    const zoom = await browser.newPage({ viewport: { width: 320, height: 800 } });
+    try {
+      await zoom.goto(url + "/examples/dropdowns.html");
+      const viewportFit = await zoom.evaluate(() =>
+        CSS.supports("position-area", "block-end") &&
+        CSS.supports("position-try-fallbacks", "--syn-dropdown-viewport-fit"));
+      if (viewportFit) {
+        await zoom.locator("html").evaluate(el => { el.style.fontSize = "32px"; });
+        await zoom.locator("#actions-trigger").click();
+        const panel = zoom.locator("#actions-panel");
+        const box = await panel.boundingBox();
+        assert.ok(box.y >= -1 && box.y + box.height <= 801,
+          "200% text: anchored dropdown must stay inside the viewport " + JSON.stringify(box));
+        const last = panel.locator(".syn-dropdown__item").last();
+        await last.scrollIntoViewIfNeeded();
+        assert.equal(await last.isVisible(), true, "200% text: final action remains reachable");
+        await zoom.keyboard.press("Escape");
+        assert.equal(await panel.evaluate(el => el.matches(":popover-open")), false);
+      } else {
+        console.log(name + ": viewport-fit fallback unsupported; enlarged-text check skipped");
+      }
+    } finally { await zoom.close(); }
+
     assert.deepEqual(errors, []);
     await page.close();
     console.log(name + ": optional menu adapter passed");

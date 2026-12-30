@@ -42,6 +42,13 @@ class DropdownContract(unittest.TestCase):
         self.assertIn(".syn-popover.syn-popover--anchored", css)
         self.assertIn(".syn-dialog", css)
 
+    def test_anchored_dropdowns_pin_inside_the_viewport_when_flips_do_not_fit(self):
+        overlays = (ROOT / "src/components/overlays.css").read_text()
+        base = (ROOT / "src/base.css").read_text()
+        self.assertIn("--syn-dropdown-viewport-fit", overlays)
+        self.assertIn("@position-try --syn-dropdown-viewport-fit", base)
+        self.assertIn("position-area: none;", base)
+
     def test_curated_navigation_variants_have_copyable_catalog_examples(self):
         from scripts.build_component_gallery import build_manifest
         manifest = build_manifest()
