@@ -27,6 +27,12 @@ TOKEN = re.compile(r"(?<![\w-])(--syn-[a-zA-Z0-9_-]+)\s*:")
 THEME = re.compile(r'data-syn-theme="([^"]+)"')
 
 CLASS_DOCS = {
+    "syn-surface--base": "Paint a theme canvas behind a group of panels.",
+    "syn-surface--sheet": "Give a section a bordered, flat theme surface.",
+    "syn-scroll": "Bound a named, keyboard-focusable native scrolling region.",
+    "syn-scroll--inline": "Allow a wide scrolling region to grow to its content height.",
+    "syn-form-grid": "Arrange short fields in as many columns as fit.",
+    "syn-form-section": "Space related fields inside a labeled form section.",
     "syn-root": "Required style scope for Syntyr components and themes.",
     "syn-media-rail--controls": "Opt-in native CSS carousel previous/next buttons; Scroll Snap remains usable without CSS Overflow 5 support.",
     "syn-media-rail--markers": "Opt-in native CSS position markers; label each direct child with data-syn-scroll-label.",

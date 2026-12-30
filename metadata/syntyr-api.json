@@ -1002,6 +1002,16 @@
       "description": "Buttons part of the form actions component; see recipes.css for markup."
     },
     {
+      "name": "syn-form-grid",
+      "module": "recipes.css",
+      "description": "Arrange short fields in as many columns as fit."
+    },
+    {
+      "name": "syn-form-section",
+      "module": "recipes.css",
+      "description": "Space related fields inside a labeled form section."
+    },
+    {
       "name": "syn-frame",
       "module": "geometry.css",
       "description": "Frame presentation in the geometry.css module; use semantic HTML and consult its component example."
@@ -1827,6 +1837,16 @@
       "description": "Scanlines presentation in the effects.css module; use semantic HTML and consult its component example."
     },
     {
+      "name": "syn-scroll",
+      "module": "recipes.css",
+      "description": "Bound a named, keyboard-focusable native scrolling region."
+    },
+    {
+      "name": "syn-scroll--inline",
+      "module": "recipes.css",
+      "description": "Allow a wide scrolling region to grow to its content height."
+    },
+    {
       "name": "syn-scroll-rail",
       "module": "recipes.css",
       "description": "Optional, keyboard-scrollable card rail with native scroll snapping; host owns any arrow controls or filtering."
@@ -2037,6 +2057,11 @@
       "description": "Accent appearance variant of the surface component; see recipes.css for styles."
     },
     {
+      "name": "syn-surface--base",
+      "module": "recipes.css",
+      "description": "Paint a theme canvas behind a group of panels."
+    },
+    {
       "name": "syn-surface--floating",
       "module": "recipes.css",
       "description": "Floating appearance variant of the surface component; see recipes.css for styles."
@@ -2055,6 +2080,11 @@
       "name": "syn-surface--recessed",
       "module": "recipes.css",
       "description": "Recessed appearance variant of the surface component; see recipes.css for styles."
+    },
+    {
+      "name": "syn-surface--sheet",
+      "module": "recipes.css",
+      "description": "Give a section a bordered, flat theme surface."
     },
     {
       "name": "syn-switch-control",
@@ -2774,6 +2804,26 @@
       "description": "Card padding design token from tokens.css; override in the appropriate Syntyr scope when needed."
     },
     {
+      "name": "--syn-category-blue",
+      "module": "tokens.css",
+      "description": "Category blue design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-category-orange",
+      "module": "tokens.css",
+      "description": "Category orange design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-category-teal",
+      "module": "tokens.css",
+      "description": "Category teal design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-category-violet",
+      "module": "tokens.css",
+      "description": "Category violet design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
       "name": "--syn-chart-1",
       "module": "viz.css",
       "description": "Chart presentation design token chart 1; provide non-color chart labels."
@@ -3252,6 +3302,11 @@
       "name": "--syn-scanline-alpha",
       "module": "tokens.css",
       "description": "Scanline overlay opacity percentage."
+    },
+    {
+      "name": "--syn-scroll-direction",
+      "module": "motion.css",
+      "description": "Scroll direction design token from motion.css; override in the appropriate Syntyr scope when needed."
     },
     {
       "name": "--syn-section-space",

@@ -2592,6 +2592,28 @@
       ]
     },
     {
+      "name": "syn-form-grid",
+      "module": "recipes.css",
+      "description": "Arrange short fields in as many columns as fit.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
+      "name": "syn-form-section",
+      "module": "recipes.css",
+      "description": "Space related fields inside a labeled form section.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
       "name": "syn-frame",
       "module": "geometry.css",
       "description": "Frame presentation in the geometry.css module; use semantic HTML and consult its component example.",
@@ -4454,6 +4476,28 @@
       ]
     },
     {
+      "name": "syn-scroll",
+      "module": "recipes.css",
+      "description": "Bound a named, keyboard-focusable native scrolling region.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
+      "name": "syn-scroll--inline",
+      "module": "recipes.css",
+      "description": "Allow a wide scrolling region to grow to its content height.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
       "name": "syn-scroll-rail",
       "module": "recipes.css",
       "description": "Optional, keyboard-scrollable card rail with native scroll snapping; host owns any arrow controls or filtering.",
@@ -5034,6 +5078,17 @@
       ]
     },
     {
+      "name": "syn-surface--base",
+      "module": "recipes.css",
+      "description": "Paint a theme canvas behind a group of panels.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
       "name": "syn-surface--floating",
       "module": "recipes.css",
       "description": "Floating appearance variant of the surface component; see recipes.css for styles.",
@@ -5070,6 +5125,17 @@
       "name": "syn-surface--recessed",
       "module": "recipes.css",
       "description": "Recessed appearance variant of the surface component; see recipes.css for styles.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.recipes.css"
+      ]
+    },
+    {
+      "name": "syn-surface--sheet",
+      "module": "recipes.css",
+      "description": "Give a section a bordered, flat theme surface.",
       "stylesheets": [
         "presets/cinematic.css",
         "presets/saas.css",
@@ -6976,6 +7042,70 @@
       ]
     },
     {
+      "name": "--syn-category-blue",
+      "module": "tokens.css",
+      "description": "Category blue design token from tokens.css; override in the appropriate Syntyr scope when needed.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "--syn-category-orange",
+      "module": "tokens.css",
+      "description": "Category orange design token from tokens.css; override in the appropriate Syntyr scope when needed.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "--syn-category-teal",
+      "module": "tokens.css",
+      "description": "Category teal design token from tokens.css; override in the appropriate Syntyr scope when needed.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "--syn-category-violet",
+      "module": "tokens.css",
+      "description": "Category violet design token from tokens.css; override in the appropriate Syntyr scope when needed.",
+      "stylesheets": [
+        "components/tokens.css",
+        "presets/cinematic.css",
+        "presets/minimal.css",
+        "presets/saas.css",
+        "syntyr.all.css",
+        "syntyr.core.css",
+        "syntyr.css",
+        "syntyr.embed.css",
+        "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
       "name": "--syn-chart-1",
       "module": "viz.css",
       "description": "Chart presentation design token chart 1; provide non-color chart labels.",
@@ -8152,6 +8282,16 @@
         "syntyr.css",
         "syntyr.embed.css",
         "syntyr.semantic-bundle.css"
+      ]
+    },
+    {
+      "name": "--syn-scroll-direction",
+      "module": "motion.css",
+      "description": "Scroll direction design token from motion.css; override in the appropriate Syntyr scope when needed.",
+      "stylesheets": [
+        "presets/cinematic.css",
+        "syntyr.all.css",
+        "syntyr.motion.css"
       ]
     },
     {

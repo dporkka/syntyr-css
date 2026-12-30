@@ -97,6 +97,11 @@
   }
   /* Derived surfaces recompute inside nested themes, not just on the parent. */
   :where(.syn-root, .syn-root [data-syn-theme]) {
+    /* Nominal data markers adapt to local ink independently of status colors. */
+    --syn-category-blue: color-mix(in srgb, #2874ed 65%, var(--syn-text));
+    --syn-category-violet: color-mix(in srgb, #9953eb 65%, var(--syn-text));
+    --syn-category-teal: color-mix(in srgb, #009688 65%, var(--syn-text));
+    --syn-category-orange: color-mix(in srgb, #e56a13 65%, var(--syn-text));
     --syn-surface-recessed: color-mix(in srgb, var(--syn-bg) 88%, var(--syn-surface));
     --syn-surface-raised: color-mix(in srgb, var(--syn-surface) 72%, var(--syn-surface-hi));
     /* Nested-theme-aware overlay roles; no hardcoded light/dark surface colors. */
@@ -2631,6 +2636,19 @@
     }
     &.syn-upload-field :where(input[type="file"]) { max-inline-size: 100%; min-inline-size: 0; }
     &.syn-upload-field :where(ul) { margin: 0; padding-inline-start: min(1.25rem, 3vw); }
+    /* Group short fields by available space, even inside an embedded form. */
+    &.syn-form-grid {
+      display: grid; min-inline-size: 0; align-items: start;
+      gap: var(--syn-content-gap);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--syn-form-field-min, 16rem)), 1fr));
+    }
+    &.syn-form-grid > * { min-inline-size: 0; }
+    &.syn-form-section {
+      display: grid; min-inline-size: 0; margin: 0;
+      gap: var(--syn-content-gap); overflow-wrap: anywhere;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    &.syn-form-section > legend { max-inline-size: 100%; }
     &.syn-form-actions {
       display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: var(--syn-space-2);
@@ -2840,6 +2858,13 @@
     &.syn-surface--lift:focus-within { border-color: var(--syn-accent); }
 
     /* Layered materials stay optional. Themes supply all colors and geometry. */
+    &.syn-surface--base {
+      background: var(--syn-bg); color: var(--syn-text);
+    }
+    &.syn-surface--sheet {
+      background: var(--syn-surface); color: var(--syn-text);
+      border: 1px solid var(--syn-border-default);
+    }
     &.syn-surface--recessed {
       background: var(--syn-surface-recessed); color: var(--syn-text);
       border: 1px solid var(--syn-border-subtle);
@@ -2965,6 +2990,19 @@
       display: block; color: var(--syn-muted); font-size: var(--syn-type-sm);
     }
 
+    /* Keep overflow native. Optional motion adds directional edge cues. */
+    &.syn-scroll {
+      min-inline-size: 0; max-inline-size: 100%;
+      max-block-size: var(--syn-scroll-max, 20rem);
+      overflow: auto; scroll-padding: var(--syn-space-2);
+    }
+    &.syn-scroll--inline { max-block-size: none; }
+    &.syn-scroll:focus-visible {
+      outline: 3px solid var(--syn-focus-ring); outline-offset: 2px;
+    }
+    @media (forced-colors: active) {
+      &.syn-scroll:focus-visible { outline-color: Highlight; }
+    }
     /* Generic card collection: a reusable CSS-only counterpart to syn-media-rail.
        The rail is focusable and named in the copy-owned HTML; no autoplay or JS. */
     &.syn-scroll-rail {

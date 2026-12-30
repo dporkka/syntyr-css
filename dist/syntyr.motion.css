@@ -1,5 +1,27 @@
 /* Deliberately separate from static effects; no selectors activate without opt-in classes. */
 @layer syn.effects {
+  /* An inactive scroll timeline leaves a fitting region completely unmasked. */
+  @keyframes syn-scroll-fade {
+    from { mask-image: linear-gradient(var(--syn-scroll-direction), black calc(100% - .9rem), transparent); }
+    .01% { mask-image: linear-gradient(var(--syn-scroll-direction), transparent, black .9rem, black calc(100% - .9rem), transparent); }
+    to { mask-image: linear-gradient(var(--syn-scroll-direction), transparent, black .9rem); }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    @supports (animation-timeline: scroll(self y)) and (mask-image: linear-gradient(black, transparent)) {
+      :where(.syn-root, .syn-root *) {
+        &.syn-scroll:not(:has(:focus-visible)) {
+          --syn-scroll-direction: to bottom;
+          animation: syn-scroll-fade auto steps(1, end) both;
+          animation-timeline: scroll(self y);
+          &.syn-scroll--inline {
+            --syn-scroll-direction: to right;
+            animation-timeline: scroll(self x);
+            &:dir(rtl) { --syn-scroll-direction: to left; }
+          }
+        }
+      }
+    }
+  }
   @keyframes syn-reading-progress {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }

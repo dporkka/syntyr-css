@@ -4,6 +4,8 @@
 This document names the intended public contracts so that changes can be
 reviewed consistently before `1.0.0`. It is not a new compatibility guarantee.
 
+Alpha.5 adds [workspace foundations](recipes.md#foundations-for-embedded-workspaces) as opt-in recipes, optional motion and four core category tokens. Existing surface, form, scroll rail and chart APIs remain unchanged.
+
 ## Public surface and intended v1 boundaries
 
 | Surface | Current policy | Intent for v1 |

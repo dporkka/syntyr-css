@@ -38,6 +38,7 @@ FILES = (
     "docs/chat-components.md",
     "examples/chat.html",
     "examples/saas.html",  # Offline-openable, no external assets or scripts.
+    "examples/foundations.html",
     "examples/form-state-contracts.html",  # Native server-supplied form states.
     "examples/preset-preview.html",
     "examples/resource-outline.html",  # Script-free native navigation demo.
