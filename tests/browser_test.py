@@ -51,7 +51,7 @@ class BrowserTests(unittest.TestCase):
         root = self.page.locator('body')
         grid = self.page.locator('#themes [data-syn-theme="grid"]')
         noir = self.page.locator('#themes [data-syn-theme="noir"]')
-        self.assertEqual(root.evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#76e7f7')
+        self.assertEqual(root.evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#304ffe')
         self.assertEqual(grid.evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#76e7f7')
         self.assertEqual(noir.evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#f1b574')
         self.assertEqual(grid.locator('.syn-panel').count(), 0) # this panel *is* the theme root
@@ -108,12 +108,32 @@ class BrowserTests(unittest.TestCase):
                 self.assertGreaterEqual(size['width'], 24)
                 self.assertGreaterEqual(size['height'], 24)
 
+    def test_nav_current_state_ignores_explicit_false(self):
+        """aria-current="false" is the explicit not-current state, not a current one."""
+        core = (ROOT / 'dist/syntyr.core.css').read_text(encoding='utf-8')
+        self.page.set_content(f"""<style>{core}</style>
+          <nav class="syn-root syn-nav" aria-label="Primary">
+            <a id="nav-plain" href="#">Plain</a>
+            <a id="nav-false" href="#" aria-current="false">Not current</a>
+            <a id="nav-empty" href="#" aria-current="">Empty</a>
+            <a id="nav-page" href="#" aria-current="page">Current</a>
+          </nav>""")
+        self.page.mouse.move(1000, 800)
+        colors = {
+            ident: self.page.locator('#' + ident).evaluate(
+                "e => getComputedStyle(e).color")
+            for ident in ('nav-plain', 'nav-false', 'nav-empty', 'nav-page')
+        }
+        self.assertEqual(colors['nav-false'], colors['nav-plain'])
+        self.assertEqual(colors['nav-empty'], colors['nav-plain'])
+        self.assertNotEqual(colors['nav-page'], colors['nav-plain'])
+
     def test_semantic_mode_is_scoped_and_styled(self):
         semantic_button = self.page.locator('#semantic .syn-semantic button')
         self.assertEqual(semantic_button.count(), 1)
         self.assertEqual(semantic_button.evaluate('e => getComputedStyle(e).minHeight'), '44px')
         semantic_article = self.page.locator('#semantic .syn-semantic article')
-        self.assertEqual(semantic_article.evaluate('e => getComputedStyle(e).backgroundColor'), 'rgb(17, 31, 44)')
+        self.assertEqual(semantic_article.evaluate('e => getComputedStyle(e).backgroundColor'), 'rgb(255, 255, 255)')
         self.page.evaluate("""() => {
           const b = document.createElement('button');
           b.id = 'unstyled-external';
@@ -386,6 +406,7 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(b.evaluate('e => getComputedStyle(e).cursor'), 'progress')
 
     def test_unlayered_host_theme_overrides_token(self):
+        self.page.locator("body").evaluate('element => { element.dataset.synTheme = "grid"; }')
         self.page.add_style_tag(content='.syn-root[data-syn-theme="grid"] { --syn-accent: #99ffcc; }')
         self.assertEqual(self.page.locator('body').evaluate(
             'e => getComputedStyle(e).getPropertyValue("--syn-accent").trim()'), '#99ffcc')
@@ -414,10 +435,10 @@ class BrowserTests(unittest.TestCase):
         studio = self.page.locator('#themes [data-syn-theme="studio"]')
         self.assertEqual(studio.count(), 1)
         self.assertEqual(studio.evaluate(
-            "e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#2458c6')
+            "e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#304ffe')
         self.assertEqual(studio.evaluate("e => getComputedStyle(e).colorScheme"), 'light')
         self.assertEqual(self.page.locator('body').evaluate(
-            "e => getComputedStyle(e).colorScheme"), 'dark')
+            "e => getComputedStyle(e).colorScheme"), 'light')
 
     def test_nested_studio_recipe_surfaces_have_matching_foreground_and_background(self):
         core = (ROOT / "dist/syntyr.core.css").read_text()
@@ -435,7 +456,7 @@ class BrowserTests(unittest.TestCase):
             with self.subTest(selector=selector):
                 computed = self.page.locator(selector).evaluate(
                     "e => ({fg: getComputedStyle(e).color, bg: getComputedStyle(e).backgroundColor})")
-                self.assertEqual(computed["fg"], "rgb(21, 35, 58)")
+                self.assertEqual(computed["fg"], "rgb(23, 23, 23)")
                 if selector == "#nested-rail":
                     # Navigation recedes from the pure-white working surface.
                     self.assertNotEqual(computed["bg"], "rgb(255, 255, 255)")
@@ -513,9 +534,9 @@ class BrowserTests(unittest.TestCase):
             return resolved;
         }""")
         self.page.emulate_media(color_scheme='light')
-        self.assertEqual(accent('#auto-root'), 'rgb(36, 88, 198)')
+        self.assertEqual(accent('#auto-root'), 'rgb(48, 79, 254)')
         self.assertEqual(accent('#explicit-noir'), 'rgb(241, 181, 116)')
-        self.assertEqual(accent('#nested-auto'), 'rgb(36, 88, 198)')
+        self.assertEqual(accent('#nested-auto'), 'rgb(48, 79, 254)')
         self.page.emulate_media(color_scheme='dark')
         self.assertEqual(accent('#auto-root'), 'rgb(118, 231, 247)')
         self.assertEqual(accent('#explicit-noir'), 'rgb(241, 181, 116)')
@@ -585,7 +606,7 @@ class BrowserTests(unittest.TestCase):
           </main>""")
         style = lambda sel, prop: self.page.locator(sel).evaluate(
             "(e, property) => getComputedStyle(e).getPropertyValue(property).trim()", prop)
-        self.assertEqual(style('#default', 'background-color'), 'rgb(245, 247, 251)')
+        self.assertEqual(style('#default', 'background-color'), 'rgb(248, 249, 250)')
         self.assertEqual(style('#technical', 'background-color'), 'rgb(8, 15, 25)')
         self.assertNotIn('mono', style('#default', 'font-family').lower())
         self.assertGreater(float(style('#section-title', 'font-size').removesuffix('px')),
@@ -596,17 +617,55 @@ class BrowserTests(unittest.TestCase):
             "e => getComputedStyle(e, '::before').content"), 'none')
         self.assertEqual(style('#wrap', 'white-space'), 'normal')
         self.assertEqual(style('#numeric', 'white-space'), 'nowrap')
-        self.assertEqual(style('#numeric', 'text-align'), 'right')
+        self.assertEqual(style('#numeric', 'text-align'), 'end')
         self.assertEqual(style('#row > :first-child', 'border-inline-start-width'), '3px')
         self.assertEqual(style('#row > :first-child', 'border-inline-start-color'),
-                         'rgb(36, 88, 198)')
+                         'rgb(48, 79, 254)')
         self.assertNotEqual(style('#accent-card', 'background-image'), 'none')
         self.assertEqual(style('#accent-badge', 'color'), 'rgb(118, 231, 247)')
         self.page.locator('#row').hover()
         self.assertEqual(style('#row > :first-child', 'border-inline-start-width'), '3px')
         self.page.emulate_media(forced_colors='active')
         self.assertNotEqual(style('#row > :first-child', 'border-inline-start-color'),
-                            'rgb(36, 88, 198)')
+                            'rgb(48, 79, 254)')
+
+    def test_feature_list_reflows_at_200_percent_text_without_horizontal_overflow(self):
+        """Regression: enlarged text must not push feature-list items off-screen.
+
+        The pricing feature list is a CSS grid. When its longest unbreakable
+        word exceeds the card's content box, the implicit track grows past the
+        320px viewport and forces horizontal page scrolling at 200% text
+        (WCAG 1.4.4 resize text / 1.4.10 reflow).
+        """
+        core = (ROOT / 'dist/syntyr.core.css').read_text(encoding='utf-8')
+        effects = (ROOT / 'dist/syntyr.effects.css').read_text(encoding='utf-8')
+        html = (ROOT / 'examples/pricing.html').read_text(encoding='utf-8')
+        html = html.replace('<link rel="stylesheet" href="../dist/syntyr.core.css">',
+                            '<style>' + core + '</style>')
+        html = html.replace('<link rel="stylesheet" href="../dist/syntyr.effects.css">',
+                            '<style>' + effects + '</style>')
+        context = self.browser.new_context(viewport={'width': 320, 'height': 850})
+        try:
+            page = context.new_page()
+            page.set_content(html, wait_until='load')
+            page.evaluate("() => { document.documentElement.style.fontSize = '32px' }")
+            dims = page.evaluate(
+                "() => ({scrollWidth: document.documentElement.scrollWidth,"
+                " clientWidth: document.documentElement.clientWidth})")
+            self.assertLessEqual(dims['scrollWidth'], dims['clientWidth'] + 1, dims)
+            overflow = page.evaluate("""() => {
+                const viewport = document.documentElement.clientWidth;
+                return [...document.querySelectorAll('.syn-feature-list li')]
+                    .map(li => Math.round(li.getBoundingClientRect().right - viewport))
+                    .filter(delta => delta > 1);
+            }""")
+            self.assertEqual(overflow, [],
+                             'feature-list items overflow the viewport by: %r' % (overflow,))
+            page.locator('.syn-feature-list li').first.evaluate("e => e.textContent = 'Internationalization'.repeat(5)")
+            stressed = page.evaluate("() => ({scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth})")
+            self.assertLessEqual(stressed['scrollWidth'], stressed['clientWidth'] + 1, stressed)
+        finally:
+            context.close()
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

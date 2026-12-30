@@ -45,7 +45,11 @@ class PublicAssetDiscovery(unittest.TestCase):
             self.assertEqual(page.count('data-public-library-nav'), 1, path)
             self.assertIn('href="/search/#site-search-input"', page)
         home = self.site['index.html'].decode()
-        self.assertIn('Build expressive interfaces.', home)
+        self.assertLess(home.index('data-public-library-nav'), home.index('id="hero-title"'))
+        catalog = self.site['docs/catalog.html'].decode()
+        self.assertLess(catalog.index('data-public-library-nav'), catalog.index('catalog-layout'))
+        self.assertLess(catalog.index('id="catalog-controls"'), catalog.index('id="catalog-ssr-title"'))
+        self.assertIn('Beautiful UI.<br><em>Native HTML.</em>', home)
         self.assertIn('Explore the library', home)
         self.assertIn('Download published alpha.4 CSS', home)
 

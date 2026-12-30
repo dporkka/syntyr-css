@@ -13,7 +13,7 @@ class FilterChoiceFallback(unittest.TestCase):
         self.assertIn("opacity: 0", block)
         self.assertIn("pointer-events: none", block)
         self.assertIn("accent-color: var(--syn-accent)", block)
-        self.assertIn("margin-inline-end: .375rem", block)
+        self.assertIn("margin-inline-end: var(--syn-spacing-8)", block)
         before = block.split("@supports selector(:has(",1)[0]
         self.assertNotIn("opacity: 0", before)
         self.assertNotIn("pointer-events: none", before)

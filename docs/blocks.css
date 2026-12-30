@@ -1,28 +1,28 @@
 /* Documentation-only layouts: not part of Syntyr's CSS distribution. */
 .syn-root .blocks-skip {position:absolute;inset-block-start:-10rem;inset-inline-start:1rem;z-index:30}
 .syn-root .blocks-skip:focus-visible {inset-block-start:1rem}
-.syn-root .blocks-controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.9rem;margin-block:1.5rem}
+.syn-root .blocks-controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--syn-spacing-16, 1rem);margin-block:1.5rem}
 .syn-root .blocks-controls>div {min-width:0}
 /* Category jumping works without JS; filtering is an optional enhancement. */
-.syn-root .blocks-category-nav {display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .75rem;margin-block:1.25rem 1.5rem;min-width:0}
+.syn-root .blocks-category-nav {display:flex;align-items:center;flex-wrap:wrap;gap:var(--syn-spacing-8, .5rem) .75rem;margin-block:1.25rem 1.5rem;min-width:0}
 .syn-root .blocks-category-nav .syn-caption {margin:0 .25rem 0 0}
-.syn-root .blocks-category-nav a {display:inline-flex;gap:.3rem;align-items:center;min-height:2.25rem;padding:.4rem .65rem;border:1px solid var(--syn-frame);border-radius:var(--syn-radius);background:var(--syn-surface);font-size:.85rem;text-decoration:none}
+.syn-root .blocks-category-nav a {display:inline-flex;gap:var(--syn-spacing-4, .25rem);align-items:center;min-height:2.25rem;padding:var(--syn-spacing-8, .5rem) var(--syn-spacing-12, .75rem);border:1px solid var(--syn-frame);border-radius:var(--syn-radius);background:var(--syn-surface);font-size:.85rem;text-decoration:none}
 .syn-root .blocks-category-nav a:hover,.syn-root .blocks-category-nav a:focus-visible {border-color:var(--syn-accent);text-decoration:underline}
 .syn-root .blocks-category-nav a span {color:var(--syn-muted)}
 .syn-root .blocks-card-heading h2 {scroll-margin-block-start:1.25rem}
 .syn-root .blocks-preview-actions {margin-block:.25rem .75rem}
 .syn-root .blocks-preview-disclosure {min-width:0}
-.syn-root .blocks-preview-disclosure > summary {display:flex;align-items:center;min-height:44px;padding:.65rem .8rem;cursor:pointer;border:1px solid var(--syn-frame);border-radius:var(--syn-radius);background:var(--syn-surface-recessed);font-weight:650}
+.syn-root .blocks-preview-disclosure > summary {display:flex;align-items:center;min-height:44px;padding:var(--syn-spacing-12, .75rem) var(--syn-spacing-12, .75rem);cursor:pointer;border:1px solid var(--syn-frame);border-radius:var(--syn-radius);background:var(--syn-surface-recessed);font-weight:650}
 /* Native batches keep every block/icon in the document with no fetching or JS. */
-.syn-root .blocks-pages,.syn-root .blocks-icons-pages {display:grid;gap:1.15rem;min-inline-size:0}
+.syn-root .blocks-pages,.syn-root .blocks-icons-pages {display:grid;gap:var(--syn-spacing-20, 1.25rem);min-inline-size:0}
 .syn-root .blocks-batch,.syn-root .blocks-icons-batch {min-inline-size:0}
 .syn-root .blocks-batch[hidden],.syn-root .blocks-icons-batch[hidden] {display:none}
-.syn-root .blocks-batch > summary,.syn-root .blocks-icons-batch > summary {cursor:pointer;min-block-size:44px;padding:.8rem 1rem;border:1px solid var(--syn-frame);border-radius:var(--syn-radius);background:var(--syn-surface);font-weight:650;overflow-wrap:anywhere}
+.syn-root .blocks-batch > summary,.syn-root .blocks-icons-batch > summary {cursor:pointer;min-block-size:44px;padding:var(--syn-spacing-12, .75rem) 1rem;border:1px solid var(--syn-frame);border-radius:var(--syn-radius);background:var(--syn-surface);font-weight:650;overflow-wrap:anywhere}
 .syn-root .blocks-batch > summary span,.syn-root .blocks-icons-batch > summary span {margin-inline-start:.5rem;color:var(--syn-muted);font-weight:400;font-size:.85em}
-.syn-root .blocks-batch[open] > summary,.syn-root .blocks-icons-batch[open] > summary {margin-block-end:1.15rem}
+.syn-root .blocks-batch[open] > summary,.syn-root .blocks-icons-batch[open] > summary {margin-block-end:var(--syn-spacing-20, 1.25rem)}
 .syn-root .blocks-batch > summary:is(:focus-visible,:hover),.syn-root .blocks-icons-batch > summary:is(:focus-visible,:hover) {border-color:var(--syn-accent)}
 .syn-root .blocks-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:1.25rem;align-items:start}
-.syn-root .blocks-card {display:grid;gap:.9rem;min-width:0;align-content:start}
+.syn-root .blocks-card {display:grid;gap:var(--syn-spacing-16, 1rem);min-width:0;align-content:start}
 .syn-root .blocks-card[hidden],.syn-root #blocks-empty[hidden],.syn-root #blocks-controls[hidden],.syn-root .blocks-copy[hidden] {display:none}
 .syn-root .blocks-card-heading {display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:.75rem}
 .syn-root .blocks-card-heading h2 {margin:0}
@@ -32,29 +32,29 @@
 .syn-root .blocks-preview-disabled {border:0;min-inline-size:0;margin:0;padding:0}
 .syn-root .syn-form>.blocks-preview-disabled {display:grid;grid-template-columns:inherit;gap:inherit;align-items:inherit}
 .syn-root .syn-filter-bar>.blocks-preview-disabled {display:flex;flex-wrap:wrap;gap:inherit;align-items:inherit;flex-grow:1}
-.syn-root .blocks-preview>.syn-root {padding:clamp(.85rem,3vw,1.65rem);min-width:0;min-height:12rem;font-size:.9rem}
+.syn-root .blocks-preview>.syn-root {padding:var(--syn-panel-padding-default, 1rem);min-width:0;min-height:12rem;font-size:.9rem}
 .syn-root .blocks-preview .syn-site-heading {font-size:clamp(1.7rem,3.5vw,3rem)}
-.syn-root .blocks-preview .syn-site-hero {padding:clamp(1.1rem,3vw,2rem)}
-.syn-root .blocks-preview .syn-pricing {gap:.6rem}
-.syn-root .blocks-preview .syn-price-card {padding:.9rem}
+.syn-root .blocks-preview .syn-site-hero {padding:var(--syn-page-gutter, 1rem)}
+.syn-root .blocks-preview .syn-pricing {gap:var(--syn-spacing-8, .5rem)}
+.syn-root .blocks-preview .syn-price-card {padding:var(--syn-spacing-16, 1rem)}
 .syn-root .blocks-preview .syn-price-value {font-size:clamp(1.3rem,2.6vw,2rem)}
-.syn-root .blocks-preview .syn-feature-grid {gap:.6rem}
-.syn-root .blocks-preview .syn-feature-card {padding:.85rem}
+.syn-root .blocks-preview .syn-feature-grid {gap:var(--syn-spacing-8, .5rem)}
+.syn-root .blocks-preview .syn-feature-card {padding:var(--syn-spacing-12, .75rem)}
 .syn-root .blocks-preview .syn-stat-value {font-size:clamp(1.5rem,2.5vw,2rem)}
 .syn-root .blocks-details summary {cursor:pointer;font-weight:650;min-height:2.5rem;align-content:center}
-.syn-root .blocks-source {margin:.65rem 0 0;padding:1rem;border:1px solid var(--syn-border-subtle);border-radius:.3rem;max-width:100%;max-height:22rem;overflow:auto;background:var(--syn-surface-recessed);color:var(--syn-text);font:.78rem/1.55 var(--syn-mono);white-space:pre}
+.syn-root .blocks-source {margin:var(--syn-spacing-12, .75rem) 0 0;padding:1rem;border:1px solid var(--syn-border-subtle);border-radius:.3rem;max-width:100%;max-height:22rem;overflow:auto;background:var(--syn-surface-recessed);color:var(--syn-text);font:.78rem/1.55 var(--syn-mono);white-space:pre}
 .syn-root .blocks-copy {justify-self:start}
-.syn-root .blocks-assets-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.85rem;margin-block:1.4rem}
-.syn-root .blocks-icons-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.75rem;margin-block:1.4rem}
+.syn-root .blocks-assets-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--syn-spacing-12, .75rem);margin-block:var(--syn-spacing-24, 1.5rem)}
+.syn-root .blocks-icons-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.75rem;margin-block:var(--syn-spacing-24, 1.5rem)}
 .syn-root .blocks-icon-card {min-width:0;padding:1rem;border:1px solid var(--syn-frame);border-radius:var(--syn-radius);background:var(--syn-surface)}
-.syn-root .blocks-icon-preview {display:flex;align-items:center;gap:.7rem;min-height:3rem}
+.syn-root .blocks-icon-preview {display:flex;align-items:center;gap:var(--syn-spacing-12, .75rem);min-height:3rem}
 .syn-root .blocks-icon-preview .syn-icon {flex-shrink:0;color:var(--syn-accent);--syn-icon-size:1.5rem}
 .syn-root .blocks-icon-preview strong {min-width:0;overflow-wrap:anywhere}
-.syn-root .blocks-icon-card details {margin-block-start:.7rem}
+.syn-root .blocks-icon-card details {margin-block-start:var(--syn-spacing-12, .75rem)}
 .syn-root .blocks-icon-card summary {cursor:pointer;min-height:2rem;font-size:.8rem}
 .syn-root .blocks-icon-card pre {font:.72rem/1.5 var(--syn-mono);padding:.5rem;overflow:auto;max-height:10rem;background:var(--syn-surface-recessed)}
-.syn-root .blocks-type-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.85rem;margin-block:1.4rem}
-.syn-root .blocks-type {display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem;padding:1.25rem;min-width:0;overflow-wrap:anywhere;border:1px solid var(--syn-frame);background:var(--syn-surface);border-radius:var(--syn-radius)}
+.syn-root .blocks-type-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--syn-spacing-12, .75rem);margin-block:var(--syn-spacing-24, 1.5rem)}
+.syn-root .blocks-type {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--syn-spacing-8, .5rem);padding:1.25rem;min-width:0;overflow-wrap:anywhere;border:1px solid var(--syn-frame);background:var(--syn-surface);border-radius:var(--syn-radius)}
 .syn-root .blocks-type strong {font-size:1.25rem;line-height:1.25;letter-spacing:-.03em;overflow-wrap:anywhere}
 .syn-root .blocks-type small {color:var(--syn-muted)}
 .syn-root .blocks-type--studio {font-family:system-ui,sans-serif}
@@ -65,9 +65,9 @@
 .syn-root .blocks-type--compact {font-family:system-ui,sans-serif;font-stretch:condensed;letter-spacing:-.035em}
 .syn-root .blocks-footer {display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:2rem 4rem}
 @media (max-width:40rem) {
- .syn-root .blocks-preview-disclosure[open] > summary {margin-block-end:.65rem}
+ .syn-root .blocks-preview-disclosure[open] > summary {margin-block-end:var(--syn-spacing-12, .75rem)}
  /* Scroll snap lets category links be swiped without replacing native anchors. */
- .syn-root .blocks-category-nav {flex-wrap:nowrap;gap:.5rem;overflow-x:auto;scroll-snap-type:inline proximity;scroll-padding-inline:.75rem;overscroll-behavior-inline:contain;scrollbar-width:thin;padding-block:.25rem .8rem}
+ .syn-root .blocks-category-nav {flex-wrap:nowrap;gap:.5rem;overflow-x:auto;scroll-snap-type:inline proximity;scroll-padding-inline:.75rem;overscroll-behavior-inline:contain;scrollbar-width:thin;padding-block:.25rem var(--syn-spacing-12, .75rem)}
  .syn-root .blocks-category-nav > a {flex:0 0 auto;scroll-snap-align:start;white-space:nowrap}
  .syn-root .blocks-category-nav .syn-caption {flex:0 0 auto;white-space:nowrap}
 }
@@ -86,7 +86,7 @@
 /* Browse the SVG gallery without hiding icons for no-JS visitors. */
 .syn-root .blocks-icon-controls {max-width:26rem;margin-block:1rem}
 .syn-root .blocks-icon-controls[hidden] {display:none}
-.syn-root .blocks-icon-controls .syn-label {display:block;margin-block-end:.4rem}
+.syn-root .blocks-icon-controls .syn-label {display:block;margin-block-end:var(--syn-spacing-8, .5rem)}
 .syn-root .blocks-motion-examples {margin-block:1rem 2rem}
 .syn-root .blocks-motion-example {gap:.5rem}
 

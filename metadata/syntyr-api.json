@@ -2724,6 +2724,11 @@
       "description": "Theme background color for the scoped Syntyr root."
     },
     {
+      "name": "--syn-border-control",
+      "module": "tokens.css",
+      "description": "Border control design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
       "name": "--syn-border-default",
       "module": "tokens.css",
       "description": "Border default design token from tokens.css; override in the appropriate Syntyr scope when needed."
@@ -3204,6 +3209,11 @@
       "description": "Per-panel border width; defaults to 1px."
     },
     {
+      "name": "--syn-panel-inset",
+      "module": "tokens.css",
+      "description": "Panel inset design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
       "name": "--syn-panel-padding",
       "module": "components/layout.css",
       "description": "Per-panel padding; defaults to the existing fluid panel padding."
@@ -3216,7 +3226,7 @@
     {
       "name": "--syn-panel-radius",
       "module": "components/layout.css",
-      "description": "Per-panel border radius; defaults to square corners."
+      "description": "Per-panel border radius. Defaults to 1.5 times the active theme radius."
     },
     {
       "name": "--syn-primary-hover-bg",
@@ -3312,6 +3322,116 @@
       "name": "--syn-space-fluid-4",
       "module": "tokens.css",
       "description": "Spacing scale token fluid-4; use for consistent layout spacing."
+    },
+    {
+      "name": "--syn-spacing-112",
+      "module": "tokens.css",
+      "description": "Spacing 112 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-12",
+      "module": "tokens.css",
+      "description": "Spacing 12 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-128",
+      "module": "tokens.css",
+      "description": "Spacing 128 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-16",
+      "module": "tokens.css",
+      "description": "Spacing 16 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-160",
+      "module": "tokens.css",
+      "description": "Spacing 160 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-20",
+      "module": "tokens.css",
+      "description": "Spacing 20 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-24",
+      "module": "tokens.css",
+      "description": "Spacing 24 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-28",
+      "module": "tokens.css",
+      "description": "Spacing 28 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-32",
+      "module": "tokens.css",
+      "description": "Spacing 32 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-36",
+      "module": "tokens.css",
+      "description": "Spacing 36 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-4",
+      "module": "tokens.css",
+      "description": "Spacing 4 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-40",
+      "module": "tokens.css",
+      "description": "Spacing 40 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-44",
+      "module": "tokens.css",
+      "description": "Spacing 44 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-48",
+      "module": "tokens.css",
+      "description": "Spacing 48 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-52",
+      "module": "tokens.css",
+      "description": "Spacing 52 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-56",
+      "module": "tokens.css",
+      "description": "Spacing 56 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-60",
+      "module": "tokens.css",
+      "description": "Spacing 60 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-64",
+      "module": "tokens.css",
+      "description": "Spacing 64 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-72",
+      "module": "tokens.css",
+      "description": "Spacing 72 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-8",
+      "module": "tokens.css",
+      "description": "Spacing 8 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-80",
+      "module": "tokens.css",
+      "description": "Spacing 80 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-96",
+      "module": "tokens.css",
+      "description": "Spacing 96 design token from tokens.css; override in the appropriate Syntyr scope when needed."
     },
     {
       "name": "--syn-stack-gap",

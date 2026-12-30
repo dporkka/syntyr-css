@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Status: experimental 0.3.0-alpha.5 candidate; no v1 stability promise. This document names the intended public contracts so that changes can be reviewed…">
-  <meta name="syntyr-source-sha256" content="35077bf675d85e00562ba457cbe2556aba1b09604e00d68f31d45746e989b382">
+  <meta name="syntyr-source-sha256" content="1526c375c55f999bcf49ce8162d718e3acc2a8015c15f301c9f5b9264f6fdddc">
   <meta name="theme-color" content="#f5f7fb">
   <title>SYNTYR CSS public API and prerelease stability — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/api-stability">
@@ -85,8 +85,13 @@ reviewed consistently before <code>1.0.0</code>. It is not a new compatibility g
 </tr>
 <tr>
 <td><code>--syn-space-fluid-1</code> through <code>--syn-space-fluid-4</code></td>
-<td>Experimental alpha.5 opt-in tokens; bounded fluid spacing with fixed-unit fallback; no default layout changes</td>
+<td>Experimental alpha.5 tokens that select fixed steps from the shared spacing ramp at 600px and 840px</td>
 <td>Evaluate browser behavior and typography/zoom interaction before v1</td>
+</tr>
+<tr>
+<td><code>--syn-space-1</code> through <code>--syn-space-5</code></td>
+<td>Alpha.5 maps these existing names to 4px, 12px, 16px, 28px and 40px at the default root size</td>
+<td>Review layouts that depended on the previous 6px and 18px values</td>
 </tr>
 <tr>
 <td><code>data-syn-color-space=&quot;oklch&quot;</code></td>
@@ -363,6 +368,8 @@ and <code>syn-showcase</code> remain unchanged. No runtime scripting, event hand
 authentication or persistence are introduced by these selectors.</p>
 <p>The optional <code>syn-table--readable</code> recipe provides table min-width
 without adding JavaScript or changing the base table styles.</p>
+<h3 id="studio-and-graphite-visual-update">Studio and Graphite visual update</h3>
+<p>The alpha.5 source candidate revises Studio and Graphite colors, control and panel radii, application heading sizes, and overlay shadows. Existing theme names, opt-in density settings and module boundaries remain valid. Check custom colors paired with the new accents, hand-sized headings and tightly cropped panels. The published alpha.4 assets retain their original values.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -380,6 +387,7 @@ without adding JavaScript or changing the base table styles.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#pre-10-release-checklist">Pre-1.0 release checklist</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#enterprise-presentation-recipes-unreleased-alpha5">Enterprise presentation recipes (unreleased alpha.5)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#experimental-alpha5-copy-owned-composition-additions">Experimental alpha.5 copy-owned composition additions</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#studio-and-graphite-visual-update">Studio and Graphite visual update</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -398,6 +406,7 @@ without adding JavaScript or changing the base table styles.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#pre-10-release-checklist">Pre-1.0 release checklist</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#enterprise-presentation-recipes-unreleased-alpha5">Enterprise presentation recipes (unreleased alpha.5)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#experimental-alpha5-copy-owned-composition-additions">Experimental alpha.5 copy-owned composition additions</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#studio-and-graphite-visual-update">Studio and Graphite visual update</a>
             </nav>
           </details>
         </aside>

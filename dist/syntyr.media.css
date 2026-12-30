@@ -4,12 +4,12 @@
 @layer syn.recipes {
   :where(.syn-root).syn-media-shell,
   :where(.syn-root) .syn-media-shell {
-    --syn-media-gap: clamp(.75rem, 1.8vw, 1.25rem);
+    --syn-media-gap: var(--syn-space-fluid-2);
     --syn-media-card-ratio: 2 / 3;
     --syn-media-rail-item-size: clamp(10rem, 18vw, 14.5rem);
     min-inline-size: 0;
-    padding-inline: clamp(1rem, 4vw, 3rem);
-    padding-block-end: clamp(3rem, 7vw, 6rem);
+    padding-inline: var(--syn-page-gutter);
+    padding-block-end: var(--syn-section-space);
     color: var(--syn-text);
     background: var(--syn-bg);
   }
@@ -18,7 +18,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--syn-space-3, 1.125rem);
+    gap: var(--syn-space-3, 1rem);
     min-block-size: 4.5rem;
     padding-block: .75rem;
   }
@@ -39,10 +39,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .35rem;
+    gap: var(--syn-spacing-4);
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
-    padding: .65rem .8rem;
+    padding: var(--syn-spacing-12) var(--syn-spacing-12);
     border-radius: var(--syn-radius);
     color: var(--syn-muted);
     text-decoration: none;
@@ -85,10 +85,10 @@
   }
   :where(.syn-root) .syn-media-hero__content {
     inline-size: min(100%, 45rem);
-    padding: clamp(1.5rem, 5vw, 4rem);
+    padding: var(--syn-panel-padding-default);
   }
   :where(.syn-root) .syn-media-hero__title {
-    margin-block: .6rem 1rem;
+    margin-block: var(--syn-spacing-8) 1rem;
     font: 800 clamp(2rem, 5.6vw, 4.5rem)/1.04 var(--syn-font-display, system-ui);
     letter-spacing: -.055em;
     overflow-wrap: anywhere;
@@ -119,7 +119,7 @@
 
   :where(.syn-root) .syn-media-section {
     min-inline-size: 0;
-    margin-block-start: clamp(2rem, 4vw, 3.5rem);
+    margin-block-start: var(--syn-section-space);
   }
   :where(.syn-root) .syn-media-section__heading {
     display: flex;
@@ -138,7 +138,7 @@
   :where(.syn-root) .syn-media-rail {
     display: flex;
     min-inline-size: 0;
-    gap: var(--syn-media-gap, clamp(.75rem, 1.8vw, 1.25rem));
+    gap: var(--syn-media-gap, var(--syn-space-fluid-2, .75rem));
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-inline: contain;
@@ -227,7 +227,7 @@
       inline-size: max-content;
       max-inline-size: min(100%, anchor-size(self-inline, 100%), 30rem);
       gap: .5rem;
-      padding: .375rem;
+      padding: var(--syn-spacing-8);
       overflow-x: auto;
       overflow-y: hidden;
       overscroll-behavior-inline: contain;
@@ -309,7 +309,7 @@
     background: rgb(5 7 14 / 85%);
   }
   :where(.syn-root) .syn-media-card__title {
-    margin: .15rem 0 .2rem;
+    margin: var(--syn-spacing-4) 0 var(--syn-spacing-4);
     font: 700 var(--syn-type-base, 1rem)/1.35 var(--syn-font-ui, system-ui);
     overflow-wrap: anywhere;
   }
@@ -348,7 +348,7 @@
   :where(.syn-root) .syn-media-search input[type="search"] {
     min-inline-size: 0;
     min-block-size: 2.75rem;
-    padding: .65rem 1rem;
+    padding: var(--syn-spacing-12) 1rem;
     border: 1px solid var(--syn-border-default);
     border-radius: var(--syn-radius);
     color: var(--syn-text);
@@ -381,14 +381,14 @@
       inset-block-end: 0;
       display: flex;
       justify-content: space-around;
-      gap: .15rem;
+      gap: var(--syn-spacing-4);
       padding: .5rem max(.5rem, env(safe-area-inset-left, 0px)) calc(.5rem + env(safe-area-inset-bottom, 0px));
       border-block-start: 1px solid var(--syn-border-default);
       background: var(--syn-surface);
     }
     :where(.syn-root) .syn-media-navigation__mobile .syn-media-navigation__link {
       flex: 1 1 0;
-      padding-inline: .2rem;
+      padding-inline: var(--syn-spacing-4);
       font-size: .78rem;
       text-align: center;
     }
