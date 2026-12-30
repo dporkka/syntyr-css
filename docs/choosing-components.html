@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Go from the job to the right Syntyr CSS component, and see when a neighbouring component or a native HTML element is the better choice.">
+  <meta name="syntyr-source-sha256" content="d8d27fb022fe5c3d802eac2747059da9c0587330dd6a979d6288259dec59a3f1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Choosing a component — Syntyr CSS docs</title>
+  <link rel="canonical" href="https://syntyr-css.pages.dev/docs/choosing-components">
+  <link rel="alternate" type="text/markdown" href="choosing-components.md" title="Markdown source">
+  <link rel="icon" href="../assets/syntyr-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../dist/syntyr.core.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body class="syn-root syn-page" data-syn-theme="studio">
+  <a class="syn-button docs-skip" href="#doc-main">Skip to guide</a>
+  <div class="syn-shell">
+    <header class="syn-header docs-header">
+      <a class="syn-logo" href="../index.html">SYNTYR / CSS</a>
+      <nav class="syn-nav" aria-label="Documentation navigation">
+        <a href="index.html">Overview</a><a href="catalog.html">Components</a><a href="guides.html">Guides</a><a href="reference.html">All docs</a>
+      </nav>
+      <details class="site-mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">
+        <a href="index.html">Overview</a><a href="catalog.html">Components</a><a href="guides.html">Guides</a><a href="reference.html">All docs</a>
+      </nav></details>
+    </header>
+    <main id="doc-main" class="docs-article-page">
+      <nav class="syn-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="reference.html">Documentation</a></li><li aria-current="page">Choosing a component</li></ol></nav>
+      <header class="docs-article-heading">
+        <p class="syn-eyebrow">SYNTYR / DOCUMENTATION</p>
+        <p class="syn-muted">Current source documentation may describe unreleased alpha.5 features. <a href="distribution.html">Check released version compatibility.</a></p>
+        <p class="syn-caption">Prefer a machine-readable version? <a href="choosing-components.md">Markdown source</a> · <a href="../llms.txt">LLM index</a></p>
+      </header>
+      <div class="docs-article-layout">
+        <article class="docs-prose" aria-label="Choosing a component">
+<h1 id="choosing-a-component">Choosing a component</h1>
+<p>Start from the job, not the class name. The first table goes from what you want to do to a component. The sections after it name a better fit when that component is close but wrong.</p>
+<p>Native HTML comes first. If an element such as <code>&lt;a&gt;</code>, <code>&lt;select&gt;</code> or <code>&lt;details&gt;</code> already does the job, use it and add Syntyr classes only for appearance.</p>
+<p>This guide covers the curated components in the unreleased alpha.5 source candidate, not every class. See the <a href="components.html">component reference</a> for markup, and the <a href="editor-integration.html">checker guide</a> for <code>--contracts</code>, which reports a component used on the wrong element.</p>
+<h2 id="start-from-the-job">Start from the job</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>You want to…</th>
+<th>Use</th>
+<th>Main classes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trigger an action, such as saving or deleting</td>
+<td>Button</td>
+<td><code>syn-button</code></td>
+</tr>
+<tr>
+<td>Group related content on one visible surface</td>
+<td>Panel</td>
+<td><code>syn-panel</code></td>
+</tr>
+<tr>
+<td>List short items as running content</td>
+<td>Content list</td>
+<td><code>syn-list</code></td>
+</tr>
+<tr>
+<td>Ask for one value per labelled row</td>
+<td>Form fields</td>
+<td><code>syn-form</code>, <code>syn-label</code>, <code>syn-input</code></td>
+</tr>
+<tr>
+<td>Add help text, an attached unit or button, or side-by-side rows to a field</td>
+<td>Form compositions</td>
+<td><code>syn-field</code>, <code>syn-field-row</code>, <code>syn-field-body</code></td>
+</tr>
+<tr>
+<td>Compare the same fields across many records</td>
+<td>Tables</td>
+<td><code>syn-table-wrap</code>, <code>syn-table</code></td>
+</tr>
+<tr>
+<td>Show a few headline numbers</td>
+<td>Stats</td>
+<td><code>syn-region</code>, <code>syn-stats</code>, <code>syn-stat</code></td>
+</tr>
+<tr>
+<td>Show where a page sits, or move between pages of results</td>
+<td>Navigation</td>
+<td><code>syn-breadcrumbs</code>, <code>syn-pagination</code>, <code>syn-page-link</code></td>
+</tr>
+<tr>
+<td>Frame a signed-in application with persistent navigation</td>
+<td>Application shell</td>
+<td><code>syn-app-shell</code>, <code>syn-app-rail</code>, <code>syn-app-nav</code></td>
+</tr>
+<tr>
+<td>Open a public page with one main message</td>
+<td>Marketing hero</td>
+<td><code>syn-site-hero</code>, <code>syn-site-heading</code></td>
+</tr>
+<tr>
+<td>Show a trend, distribution or comparison visually</td>
+<td>Charts</td>
+<td><code>syn-chart</code>, <code>syn-chart-title</code></td>
+</tr>
+<tr>
+<td>Show intensity across two dimensions, such as day and hour</td>
+<td>Heatmap</td>
+<td><code>syn-viz-heatmap</code>, <code>syn-viz-cell</code></td>
+</tr>
+<tr>
+<td>Present a map where location drives the task</td>
+<td>Geospatial workspace</td>
+<td><code>syn-geo-shell</code>, <code>syn-geo-workspace</code>, <code>syn-geo-sidebar</code></td>
+</tr>
+<tr>
+<td>Give one surface a deliberate, decorative edge</td>
+<td>Advanced geometry frames</td>
+<td><code>syn-frame</code></td>
+</tr>
+<tr>
+<td>Add atmosphere that carries no meaning</td>
+<td>Decorative effects</td>
+<td><code>syn-glow</code>, <code>syn-grid-effect</code>, <code>syn-gradient-wash</code></td>
+</tr>
+<tr>
+<td>Filter records, show stages, or list one record's fields</td>
+<td>CRM compositions</td>
+<td><code>syn-filter-bar</code>, <code>syn-filter-field</code>, <code>syn-filter-actions</code></td>
+</tr>
+<tr>
+<td>Report the state of one operation next to where it happened</td>
+<td>Operation feedback</td>
+<td><code>syn-operation-feedback</code></td>
+</tr>
+<tr>
+<td>Show one field's value before and after a change</td>
+<td>Record change pair</td>
+<td><code>syn-record-fields</code>, <code>syn-change-pair</code>, <code>syn-change-before</code></td>
+</tr>
+<tr>
+<td>Show the state of each file in an upload queue</td>
+<td>File lifecycle</td>
+<td><code>syn-file-queue</code>, <code>syn-file-item</code>, <code>syn-file-item-header</code></td>
+</tr>
+<tr>
+<td>Offer a short set of actions or links from one trigger</td>
+<td>Native dropdowns and menus</td>
+<td><code>syn-popover</code>, <code>syn-dropdown</code></td>
+</tr>
+<tr>
+<td>Open navigation or a short task from the edge of a small screen</td>
+<td>Native navigation drawer and bottom sheet</td>
+<td><code>syn-drawer</code>, <code>syn-bottom-sheet</code></td>
+</tr>
+<tr>
+<td>Let people browse optional cards in one row</td>
+<td>Scrollable card rail</td>
+<td><code>syn-scroll-rail</code></td>
+</tr>
+<tr>
+<td>Present a few features where some deserve more space</td>
+<td>Bento feature grid</td>
+<td><code>syn-bento-grid</code></td>
+</tr>
+<tr>
+<td>Turn one setting on or off</td>
+<td>Native switch</td>
+<td><code>syn-switch-control</code></td>
+</tr>
+<tr>
+<td>Pick one of two to five short options that are all visible</td>
+<td>Segmented choice</td>
+<td><code>syn-filter-choices</code>, <code>syn-chip</code></td>
+</tr>
+<tr>
+<td>Ask for a short code sent to the person</td>
+<td>One-time code</td>
+<td><code>syn-otp-input</code></td>
+</tr>
+<tr>
+<td>Ask for a start and an end date</td>
+<td>Date range</td>
+<td><code>syn-date-range</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-for-a-better-fit">Check for a better fit</h2>
+<h3 id="button">Button</h3>
+<p>Use it to: trigger an action, such as saving or deleting.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Go to another page or section</td>
+<td><code>&lt;a&gt;</code></td>
+</tr>
+<tr>
+<td>Turn a setting on or off</td>
+<td>Native switch</td>
+</tr>
+<tr>
+<td>Pick one of a few visible options</td>
+<td>Segmented choice</td>
+</tr>
+</tbody>
+</table>
+<h3 id="panel">Panel</h3>
+<p>Use it to: group related content on one visible surface.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Make clipped or bracketed edges a deliberate feature</td>
+<td>Advanced geometry frames</td>
+</tr>
+<tr>
+<td>Group form controls under one question</td>
+<td><code>&lt;fieldset&gt;</code></td>
+</tr>
+<tr>
+<td>Separate content with spacing alone</td>
+<td><code>syn-stack</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="content-list">Content list</h3>
+<p>Use it to: list short items as running content.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show rows with a title, details and actions</td>
+<td><code>syn-list-row</code></td>
+</tr>
+<tr>
+<td>Compare the same fields across many items</td>
+<td>Tables</td>
+</tr>
+<tr>
+<td>Pair each term with its value</td>
+<td><code>&lt;dl&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="form-fields">Form fields</h3>
+<p>Use it to: ask for one value per labelled row.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add help text, icons, units or a horizontal layout</td>
+<td>Form compositions</td>
+</tr>
+<tr>
+<td>Ask for a verification code</td>
+<td>One-time code</td>
+</tr>
+<tr>
+<td>Ask for a start and an end date</td>
+<td>Date range</td>
+</tr>
+</tbody>
+</table>
+<h3 id="form-compositions">Form compositions</h3>
+<p>Use it to: add help text, an attached unit or button, or side-by-side rows to a field.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask for one plain labelled value</td>
+<td>Form fields</td>
+</tr>
+<tr>
+<td>Filter a list of records</td>
+<td>CRM compositions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tables">Tables</h3>
+<p>Use it to: compare the same fields across many records.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edit or navigate cell by cell like a spreadsheet</td>
+<td><code>syn-data-grid</code></td>
+</tr>
+<tr>
+<td>Show the details of one record</td>
+<td>CRM compositions</td>
+</tr>
+<tr>
+<td>Show a trend rather than exact values</td>
+<td>Charts</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stats">Stats</h3>
+<p>Use it to: show a few headline numbers.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show how a number changes over time</td>
+<td>Charts</td>
+</tr>
+<tr>
+<td>Compare many numbers across records</td>
+<td>Tables</td>
+</tr>
+<tr>
+<td>Show a measurement within a known range</td>
+<td><code>&lt;meter&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="navigation">Navigation</h3>
+<p>Use it to: show where a page sits, or move between pages of results.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Move between the main areas of an application</td>
+<td>Application shell</td>
+</tr>
+<tr>
+<td>Switch between sibling views of one page</td>
+<td><code>syn-nav-tabs</code></td>
+</tr>
+<tr>
+<td>Show progress through a fixed sequence</td>
+<td><code>syn-steps</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="application-shell">Application shell</h3>
+<p>Use it to: frame a signed-in application with persistent navigation.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lay out a public landing page</td>
+<td>Marketing hero</td>
+</tr>
+<tr>
+<td>Offer the same navigation on a small screen</td>
+<td>Native navigation drawer and bottom sheet</td>
+</tr>
+</tbody>
+</table>
+<h3 id="marketing-hero">Marketing hero</h3>
+<p>Use it to: open a public page with one main message.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title a page inside an application</td>
+<td><code>syn-page-header</code></td>
+</tr>
+<tr>
+<td>Prompt for one action further down the page</td>
+<td><code>syn-cta-band</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="charts">Charts</h3>
+<p>Use it to: show a trend, distribution or comparison visually.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Let people read or copy exact values</td>
+<td>Tables</td>
+</tr>
+<tr>
+<td>Show one headline number</td>
+<td>Stats</td>
+</tr>
+<tr>
+<td>Show intensity across two dimensions</td>
+<td>Heatmap</td>
+</tr>
+</tbody>
+</table>
+<h3 id="heatmap">Heatmap</h3>
+<p>Use it to: show intensity across two dimensions, such as day and hour.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show change over time for one series</td>
+<td>Charts</td>
+</tr>
+<tr>
+<td>Let people read or copy exact values</td>
+<td>Tables</td>
+</tr>
+</tbody>
+</table>
+<h3 id="geospatial-workspace">Geospatial workspace</h3>
+<p>Use it to: present a map where location drives the task.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List places without needing a map</td>
+<td><code>syn-list-group</code></td>
+</tr>
+<tr>
+<td>Compare regions by value alone</td>
+<td>Tables</td>
+</tr>
+</tbody>
+</table>
+<h3 id="advanced-geometry-frames">Advanced geometry frames</h3>
+<p>Use it to: give one surface a deliberate, decorative edge.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group ordinary content</td>
+<td>Panel</td>
+</tr>
+<tr>
+<td>Add light or texture without changing the shape</td>
+<td>Decorative effects</td>
+</tr>
+</tbody>
+</table>
+<h3 id="decorative-effects">Decorative effects</h3>
+<p>Use it to: add atmosphere that carries no meaning.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show success, warning or error</td>
+<td><code>syn-status</code></td>
+</tr>
+<tr>
+<td>Change the shape of a surface</td>
+<td>Advanced geometry frames</td>
+</tr>
+</tbody>
+</table>
+<h3 id="crm-compositions">CRM compositions</h3>
+<p>Use it to: filter records, show stages, or list one record's fields.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compare many records field by field</td>
+<td>Tables</td>
+</tr>
+<tr>
+<td>Show what changed on a record</td>
+<td>Record change pair</td>
+</tr>
+<tr>
+<td>Choose between a few filter options</td>
+<td>Segmented choice</td>
+</tr>
+</tbody>
+</table>
+<h3 id="operation-feedback">Operation feedback</h3>
+<p>Use it to: report the state of one operation next to where it happened.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show a message about the whole page</td>
+<td><code>syn-alert</code></td>
+</tr>
+<tr>
+<td>Show progress for several uploads</td>
+<td>File lifecycle</td>
+</tr>
+<tr>
+<td>Fill a page or region that has no content yet</td>
+<td><code>syn-empty</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="record-change-pair">Record change pair</h3>
+<p>Use it to: show one field's value before and after a change.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show current values only</td>
+<td>CRM compositions</td>
+</tr>
+<tr>
+<td>Show a sequence of events</td>
+<td><code>syn-activity-timeline</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="file-lifecycle">File lifecycle</h3>
+<p>Use it to: show the state of each file in an upload queue.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Let people choose the files</td>
+<td><code>syn-upload-field</code></td>
+</tr>
+<tr>
+<td>Report the state of a single operation</td>
+<td>Operation feedback</td>
+</tr>
+</tbody>
+</table>
+<h3 id="native-dropdowns-and-menus">Native dropdowns and menus</h3>
+<p>Use it to: offer a short set of actions or links from one trigger.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Submit one choice from a list with a form</td>
+<td><code>&lt;select&gt;</code></td>
+</tr>
+<tr>
+<td>Show two to five options at once</td>
+<td>Segmented choice</td>
+</tr>
+<tr>
+<td>Ask for confirmation or a longer task</td>
+<td><code>syn-dialog</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="native-navigation-drawer-and-bottom-sheet">Native navigation drawer and bottom sheet</h3>
+<p>Use it to: open navigation or a short task from the edge of a small screen.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask for a decision before continuing</td>
+<td><code>syn-dialog</code></td>
+</tr>
+<tr>
+<td>Offer a short set of actions beside their trigger</td>
+<td>Native dropdowns and menus</td>
+</tr>
+<tr>
+<td>Keep navigation visible on a wide screen</td>
+<td>Application shell</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scrollable-card-rail">Scrollable card rail</h3>
+<p>Use it to: let people browse optional cards in one row.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show every card without scrolling sideways</td>
+<td><code>syn-feature-grid</code></td>
+</tr>
+<tr>
+<td>Compare the same fields across items</td>
+<td>Tables</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bento-feature-grid">Bento feature grid</h3>
+<p>Use it to: present a few features where some deserve more space.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Give every feature equal weight</td>
+<td><code>syn-feature-grid</code></td>
+</tr>
+<tr>
+<td>Let people browse a long set in one row</td>
+<td>Scrollable card rail</td>
+</tr>
+<tr>
+<td>Show headline numbers</td>
+<td>Stats</td>
+</tr>
+</tbody>
+</table>
+<h3 id="native-switch">Native switch</h3>
+<p>Use it to: turn one setting on or off.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agree to terms or select items in a list</td>
+<td><code>&lt;input type=&quot;checkbox&quot;&gt;</code></td>
+</tr>
+<tr>
+<td>Pick one of several options</td>
+<td>Segmented choice</td>
+</tr>
+<tr>
+<td>Run an action once</td>
+<td>Button</td>
+</tr>
+</tbody>
+</table>
+<h3 id="segmented-choice">Segmented choice</h3>
+<p>Use it to: pick one of two to five short options that are all visible.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pick from a longer list</td>
+<td><code>&lt;select&gt;</code></td>
+</tr>
+<tr>
+<td>Explain each option</td>
+<td><code>syn-choice-card</code></td>
+</tr>
+<tr>
+<td>Turn one setting on or off</td>
+<td>Native switch</td>
+</tr>
+</tbody>
+</table>
+<h3 id="one-time-code">One-time code</h3>
+<p>Use it to: ask for a short code sent to the person.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask for a password</td>
+<td>Form fields</td>
+</tr>
+<tr>
+<td>Ask for a quantity</td>
+<td><code>&lt;input type=&quot;number&quot;&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="date-range">Date range</h3>
+<p>Use it to: ask for a start and an end date.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask for one date</td>
+<td><code>&lt;input type=&quot;date&quot;&gt;</code></td>
+</tr>
+<tr>
+<td>Offer presets such as the last 7 days</td>
+<td>Segmented choice</td>
+</tr>
+</tbody>
+</table>
+<h2 id="for-agents-and-scripts">For agents and scripts</h2>
+<p>The same guidance is in <code>metadata/syntyr-contract.json</code>, as <code>choose</code> on each entry in <code>components</code>. The MCP <code>search_components</code> and <code>get_component</code> tools return it for the alpha.5 candidate, and the CLI prints it for a component name.</p>
+        </article>
+        <aside class="docs-article-sidebar">
+          <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
+<a class="docs-article-toc-link docs-article-toc-2" href="#start-from-the-job">Start from the job</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#check-for-a-better-fit">Check for a better fit</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#button">Button</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#panel">Panel</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#content-list">Content list</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#form-fields">Form fields</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#form-compositions">Form compositions</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#tables">Tables</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#stats">Stats</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#navigation">Navigation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#application-shell">Application shell</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#marketing-hero">Marketing hero</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#charts">Charts</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#heatmap">Heatmap</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#geospatial-workspace">Geospatial workspace</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#advanced-geometry-frames">Advanced geometry frames</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#decorative-effects">Decorative effects</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#crm-compositions">CRM compositions</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#operation-feedback">Operation feedback</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#record-change-pair">Record change pair</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#file-lifecycle">File lifecycle</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-dropdowns-and-menus">Native dropdowns and menus</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-navigation-drawer-and-bottom-sheet">Native navigation drawer and bottom sheet</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#scrollable-card-rail">Scrollable card rail</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#bento-feature-grid">Bento feature grid</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-switch">Native switch</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#segmented-choice">Segmented choice</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#one-time-code">One-time code</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#date-range">Date range</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#for-agents-and-scripts">For agents and scripts</a>
+          </nav>
+          <details class="docs-article-toc-mobile">
+            <summary>On this page <span>Jump to section</span></summary>
+            <nav aria-label="On this page (mobile)">
+<a class="docs-article-toc-link docs-article-toc-2" href="#start-from-the-job">Start from the job</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#check-for-a-better-fit">Check for a better fit</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#button">Button</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#panel">Panel</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#content-list">Content list</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#form-fields">Form fields</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#form-compositions">Form compositions</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#tables">Tables</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#stats">Stats</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#navigation">Navigation</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#application-shell">Application shell</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#marketing-hero">Marketing hero</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#charts">Charts</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#heatmap">Heatmap</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#geospatial-workspace">Geospatial workspace</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#advanced-geometry-frames">Advanced geometry frames</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#decorative-effects">Decorative effects</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#crm-compositions">CRM compositions</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#operation-feedback">Operation feedback</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#record-change-pair">Record change pair</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#file-lifecycle">File lifecycle</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-dropdowns-and-menus">Native dropdowns and menus</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-navigation-drawer-and-bottom-sheet">Native navigation drawer and bottom sheet</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#scrollable-card-rail">Scrollable card rail</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#bento-feature-grid">Bento feature grid</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-switch">Native switch</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#segmented-choice">Segmented choice</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#one-time-code">One-time code</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#date-range">Date range</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#for-agents-and-scripts">For agents and scripts</a>
+            </nav>
+          </details>
+        </aside>
+      </div>
+      <nav class="docs-guide-links" aria-label="More documentation"><a href="reference.html">All documentation</a><a href="guides.html">Practical guides</a><a href="choosing-components.md">Markdown source</a></nav>
+    </main>
+    <footer class="syn-header"><span class="syn-caption">SYNTYR CSS · MIT CORE · EXPERIMENTAL</span><a href="../index.html">Home</a></footer>
+  </div>
+</body>
+</html>

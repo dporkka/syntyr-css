@@ -196,6 +196,7 @@ class SyntyrCatalog:
                     for cls in component["classes"]
                 }),
                 "notes": component["notes"],
+                **({"choose": component["choose"]} if release == CANDIDATE else {}),
             })
         return {**base, "components": matches[:MAX_RESULTS],
                 "note": "Curated examples only, not a complete class inventory."}
@@ -234,8 +235,11 @@ class SyntyrCatalog:
         missing = [cls for cls in component["classes"] if cls not in info["classes"]]
         if missing:
             raise CatalogError(f"Component {name!r} is unavailable in {release}: {', '.join(missing)}")
+        # Alternatives can name candidate-only components, so the published release omits them.
+        details = {key: value for key, value in component.items()
+                   if key != "choose" or release == CANDIDATE}
         return {**base, "component": {
-            **component, "stylesheets": sorted({
+            **details, "stylesheets": sorted({
                 self._stylesheet(cls, "class", release) for cls in component["classes"]
             }),
         }, "note": "Syntyr styles native HTML; it does not implement app behavior."}

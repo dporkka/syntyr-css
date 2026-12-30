@@ -513,6 +513,64 @@ def validate_component_contracts(components, known_classes):
                 raise ValueError(f"{label} contradicts another rule for {name}")
 
 
+NATIVE_CHOICE = re.compile(r'<[a-z][a-z0-9]*(?: type="[a-z]+")?>')
+CHOOSING_GUIDE = ROOT / "docs/choosing-components.md"
+CHOOSING_START = "## Start from the job\n"
+CHOOSING_END = "## For agents and scripts\n"
+
+
+def validate_component_choices(components, known_classes):
+    """Require guidance whose every alternative is real and not the component itself."""
+    names = {component["name"] for component in components}
+    for component in components:
+        label = f"Curated {component['name']} choose"
+        choose = component.get("choose")
+        if not isinstance(choose, dict) or set(choose) != {"when", "instead"}:
+            raise ValueError(f"{label} needs exactly when and instead")
+        if not isinstance(choose["instead"], list) or not choose["instead"]:
+            raise ValueError(f"{label} needs a nonempty instead list")
+        texts = [choose["when"]]
+        for option in choose["instead"]:
+            if not isinstance(option, dict) or set(option) != {"need", "use"}:
+                raise ValueError(f"{label} has an invalid alternative: {option}")
+            texts.extend((option["need"], option["use"]))
+        if any(not isinstance(text, str) or not text.strip() or "|" in text or "\n" in text for text in texts):
+            raise ValueError(f"{label} needs nonempty single-line text without pipes")
+        for option in choose["instead"]:
+            use = option["use"]
+            if use in component["classes"] or use == component["name"]:
+                raise ValueError(f"{label} recommends itself: {use}")
+            if use not in names and use not in known_classes and not NATIVE_CHOICE.fullmatch(use):
+                raise ValueError(f"{label} recommends something unknown: {use}")
+
+
+def choosing_tables(components):
+    names = {component["name"] for component in components}
+    lines = [CHOOSING_START, "| You want to… | Use | Main classes |", "| --- | --- | --- |"]
+    for component in components:
+        bases = [name for name in component["classes"] if "--" not in name and "__" not in name][:3]
+        lines.append(f"| {component['choose']['when']} | {component['name']} | "
+                     + ", ".join(f"`{name}`" for name in bases) + " |")
+    lines += ["", "## Check for a better fit", ""]
+    for component in components:
+        lines += [f"### {component['name']}", "", f"Use it to: {component['choose']['when'][0].lower()}{component['choose']['when'][1:]}.",
+                  "", "| If you want to… | Use instead |", "| --- | --- |"]
+        lines += [f"| {option['need']} | {option['use'] if option['use'] in names else '`' + option['use'] + '`'} |"
+                  for option in component["choose"]["instead"]]
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def choosing_guide(components):
+    """Replace only the sections between the two headings, leaving hand-written text alone."""
+    text = CHOOSING_GUIDE.read_text(encoding="utf-8")
+    if text.count(CHOOSING_START) != 1 or text.count(CHOOSING_END) != 1:
+        raise ValueError("Choosing guide needs each boundary heading exactly once")
+    before, rest = text.split(CHOOSING_START)
+    after = rest.split(CHOOSING_END)[1]
+    return f"{before}{choosing_tables(components)}\n{CHOOSING_END}{after}"
+
+
 def component_contract(api, html_data):
     """Full source-discovered inventory plus curated semantic component recipes.
 
@@ -531,6 +589,7 @@ def component_contract(api, html_data):
         if component["module"] not in distributions_by_name:
             raise ValueError(f"Unknown component distribution: {component['module']}")
     validate_component_contracts(curated["components"], known_classes)
+    validate_component_choices(curated["components"], known_classes)
 
     def with_stylesheets(items):
         return [
@@ -615,8 +674,10 @@ def outputs():
         "syntyr.css-custom-data.json": css,
         "syntyr.code-snippets": snippets,
     }
-    return {OUTPUT / file: json.dumps(data, ensure_ascii=False, indent=2) + "\n"
-            for file, data in payloads.items()}
+    results = {OUTPUT / file: json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+               for file, data in payloads.items()}
+    results[CHOOSING_GUIDE] = choosing_guide(payloads["syntyr-contract.json"]["components"])
+    return results
 
 
 def main(argv=None):

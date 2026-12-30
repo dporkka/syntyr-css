@@ -31,6 +31,7 @@ FILES = (
     "docs/agent-integration.md",
     "docs/components.md",
     "docs/recipes.md",
+    "docs/choosing-components.md",
     "docs/component-recipes.md",
     "docs/component-recipes.html",  # Offline integration guide for packaged form-state example.
     "docs/email-components.md",
