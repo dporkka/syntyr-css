@@ -853,7 +853,9 @@
     &.syn-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-nav-gap, var(--syn-spacing-16)); }
     &.syn-nav a { min-inline-size: 0; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-block-size: var(--syn-control-height); color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm) var(--syn-font-ui); }
     /* aria-current="false" (and an empty value) explicitly means not current. */
-    &.syn-nav a:hover,
+    @media (hover: hover) {
+      &.syn-nav a:hover { color: var(--syn-accent); }
+    }
     &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) { color: var(--syn-accent); }
     &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) {
       text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em;
@@ -1066,15 +1068,23 @@
       text-decoration: none; font: 600 var(--syn-type-sm)/1.2 var(--syn-font-ui); letter-spacing: -.01em;
       cursor: pointer; transition: background-color var(--syn-duration-fast) var(--syn-ease), border-color var(--syn-duration-fast) var(--syn-ease), color var(--syn-duration-fast) var(--syn-ease);
     }
-    &.syn-button:where(:not(:disabled):not([aria-disabled="true"]):hover) { border-color: var(--syn-button-hover-border-color, var(--syn-border-hover)); background: var(--syn-button-hover-bg, var(--syn-surface-hover)); }
+    @media (hover: hover) {
+      &.syn-button:where(:not(:disabled):not([aria-disabled="true"]):hover) { border-color: var(--syn-button-hover-border-color, var(--syn-border-hover)); background: var(--syn-button-hover-bg, var(--syn-surface-hover)); }
+    }
     &.syn-button:where(:not(:disabled):not([aria-disabled="true"]):active) { box-shadow: inset 0 2px 3px rgb(0 0 0 / 14%); }
     &.syn-button--primary { background: var(--syn-button-bg, var(--syn-accent)); border-color: var(--syn-button-border-color, var(--syn-accent)); color: var(--syn-button-color, var(--syn-on-accent)); }
-    &.syn-button--primary:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-primary-hover-bg)); border-color: var(--syn-button-hover-border-color, var(--syn-on-accent)); color: var(--syn-button-hover-color, var(--syn-on-accent)); }
-    &.syn-button--primary:where(:not(:disabled):not([aria-disabled="true"]):hover:not(:active)) { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--syn-on-accent) 30%, transparent); }
+    @media (hover: hover) {
+      &.syn-button--primary:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-primary-hover-bg)); border-color: var(--syn-button-hover-border-color, var(--syn-on-accent)); color: var(--syn-button-hover-color, var(--syn-on-accent)); }
+      &.syn-button--primary:where(:not(:disabled):not([aria-disabled="true"]):hover:not(:active)) { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--syn-on-accent) 30%, transparent); }
+    }
     &.syn-button--outline { background: var(--syn-button-bg, transparent); border-color: var(--syn-button-border-color, var(--syn-accent)); color: var(--syn-button-color, var(--syn-accent)); }
-    &.syn-button--outline:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-accent))); }
+    @media (hover: hover) {
+      &.syn-button--outline:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-accent))); }
+    }
     &.syn-button--danger { color: var(--syn-button-color, var(--syn-danger)); border-color: var(--syn-button-border-color, var(--syn-danger)); background: var(--syn-button-bg, transparent); }
-    &.syn-button--danger:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, color-mix(in srgb, var(--syn-danger), transparent 88%)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-danger))); }
+    @media (hover: hover) {
+      &.syn-button--danger:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, color-mix(in srgb, var(--syn-danger), transparent 88%)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-danger))); }
+    }
     &.syn-button--small { min-height: 2.25rem; padding: var(--syn-spacing-8) var(--syn-spacing-12); font-size: var(--syn-type-xs); }
     /* Decorative, caller-supplied icon; works with native buttons and links. */
     &.syn-action-icon {
@@ -1091,7 +1101,9 @@
       padding-inline: var(--syn-spacing-8);
     }
     &.syn-button--ghost { background: var(--syn-button-bg, transparent); border-color: var(--syn-button-border-color, transparent); }
-    &.syn-button--ghost:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-frame)); }
+    @media (hover: hover) {
+      &.syn-button--ghost:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-frame)); }
+    }
     &.syn-button:where([aria-pressed="true"], [data-syn-state="active"]) {
       border-color: var(--syn-accent);
       background: var(--syn-surface-pressed);
@@ -1150,8 +1162,10 @@
       }
     }
     &.syn-input::placeholder, &.syn-textarea::placeholder { color: var(--syn-muted); opacity: 1; }
-    &.syn-input:where(:not(:disabled):hover), &.syn-select:where(:not(:disabled):hover),
-    &.syn-textarea:where(:not(:disabled):hover) { border-color: var(--syn-field-hover-border-color, var(--syn-border-hover)); }
+    @media (hover: hover) {
+      &.syn-input:where(:not(:disabled):hover), &.syn-select:where(:not(:disabled):hover),
+      &.syn-textarea:where(:not(:disabled):hover) { border-color: var(--syn-field-hover-border-color, var(--syn-border-hover)); }
+    }
     &.syn-input:where(:focus), &.syn-select:where(:focus), &.syn-textarea:where(:focus) { border-color: var(--syn-field-focus-border-color, var(--syn-border-focus)); }
     &.syn-input:disabled, &.syn-select:disabled, &.syn-textarea:disabled { background: var(--syn-field-disabled-bg, var(--syn-surface-recessed)); }
     /* Native readonly text remains focusable, selectable and included in FormData.
@@ -1195,8 +1209,10 @@
       font: inherit; cursor: pointer;
     }
     &.syn-input[type="file"]:disabled::file-selector-button { cursor: not-allowed; }
-    &.syn-input[type="file"]:not(:disabled):hover::file-selector-button {
-      border-color: var(--syn-border-hover);
+    @media (hover: hover) {
+      &.syn-input[type="file"]:not(:disabled):hover::file-selector-button {
+        border-color: var(--syn-border-hover);
+      }
     }
     &.syn-input[type="color"] {
       inline-size: 3.5rem; min-inline-size: 3.5rem; block-size: var(--syn-control-height);
@@ -1416,9 +1432,15 @@
       overflow-wrap: anywhere;
       cursor: pointer;
     }
-    &.syn-dropdown__item:where(:not(:disabled):not([aria-disabled="true"]):hover, :focus-visible) {
+    &.syn-dropdown__item:where(:focus-visible) {
       background: var(--syn-surface-hover);
       border-color: var(--syn-border-hover);
+    }
+    @media (hover: hover) {
+      &.syn-dropdown__item:where(:not(:disabled):not([aria-disabled="true"]):hover) {
+        background: var(--syn-surface-hover);
+        border-color: var(--syn-border-hover);
+      }
     }
     &.syn-dropdown__item:where([aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
       background: var(--syn-surface-pressed);
@@ -1479,10 +1501,17 @@
     &.syn-details p { color: var(--syn-muted); margin: var(--syn-spacing-8) 0 0; }
     @media (forced-colors: active) {
       &.syn-popover, &.syn-dialog, &.syn-details { border-color: CanvasText; }
-      &.syn-dropdown__item:where(:hover, :focus-visible, [aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
+      &.syn-dropdown__item:where(:focus-visible, [aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
         border-color: Highlight;
         color: HighlightText;
         background: Highlight;
+      }
+      @media (hover: hover) {
+        &.syn-dropdown__item:where(:hover) {
+          border-color: Highlight;
+          color: HighlightText;
+          background: Highlight;
+        }
       }
       &.syn-dropdown__separator { border-color: CanvasText; }
     }
@@ -1564,7 +1593,9 @@
        only affects styling on an actual grid/treegrid, where the host owns
        keyboard navigation and selection behavior. */
     &.syn-table--striped tbody tr:nth-child(even):not([data-syn-state="selected"]):not(:is([role="grid"] tr[aria-selected="true"], [role="treegrid"] tr[aria-selected="true"])) { background: var(--syn-surface-recessed); }
-    &.syn-table tbody tr:not([data-syn-state="selected"]):not(:is([role="grid"] tr[aria-selected="true"], [role="treegrid"] tr[aria-selected="true"])):hover { background: var(--syn-surface-raised); }
+    @media (hover: hover) {
+      &.syn-table tbody tr:not([data-syn-state="selected"]):not(:is([role="grid"] tr[aria-selected="true"], [role="treegrid"] tr[aria-selected="true"])):hover { background: var(--syn-surface-raised); }
+    }
     &.syn-table--sticky thead th {
       position: sticky;
       inset-block-start: var(--syn-table-sticky-offset, 0px);
@@ -1682,7 +1713,10 @@
     &.syn-breadcrumbs [aria-current="page"] { color: var(--syn-text); font-weight: 650; }
     &.syn-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: var(--syn-spacing-8); }
     &.syn-page-link { display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: var(--syn-spacing-8); border: 1px solid var(--syn-frame); color: var(--syn-text); text-decoration: none; border-radius: var(--syn-radius); }
-    &.syn-page-link:hover, &.syn-page-link[aria-current="page"] { border-color: var(--syn-accent); background: var(--syn-accent-soft); }
+    &.syn-page-link[aria-current="page"] { border-color: var(--syn-accent); background: var(--syn-accent-soft); }
+    @media (hover: hover) {
+      &.syn-page-link:hover { border-color: var(--syn-accent); background: var(--syn-accent-soft); }
+    }
     &.syn-page-link[aria-current="page"] { font-weight: 700; }
       &.syn-skeleton { display: block; width: 100%; min-height: 1em; background: var(--syn-surface-hi); border: 1px solid var(--syn-frame); border-radius: var(--syn-radius); }
     &.syn-skeleton--short { max-width: 55%; }
@@ -1779,7 +1813,10 @@
       background: var(--syn-accent-soft);
     }
     &.syn-chip:is(a, button) { min-block-size: var(--syn-control-height); }
-    &.syn-chip:is(a, button):where(:hover, :focus-visible) { border-color: var(--syn-border-hover); }
+    &.syn-chip:is(a, button):where(:focus-visible) { border-color: var(--syn-border-hover); }
+    @media (hover: hover) {
+      &.syn-chip:is(a, button):where(:hover) { border-color: var(--syn-border-hover); }
+    }
 
     /* Native radio/checkbox filters: scoped to the explicit composition.
        The input remains a real, focusable form control and submits normally. */
@@ -1857,7 +1894,9 @@
       padding: var(--syn-spacing-8) var(--syn-spacing-4); border-block-end: 2px solid transparent;
       color: var(--syn-text-subtle); text-decoration: none; overflow-wrap: anywhere;
     }
-    &.syn-nav-tabs :where(a:hover) { color: var(--syn-text); }
+    @media (hover: hover) {
+      &.syn-nav-tabs :where(a:hover) { color: var(--syn-text); }
+    }
     &.syn-nav-tabs [aria-current="page"] {
       color: var(--syn-text); border-block-end-color: var(--syn-accent); font-weight: 650;
     }
@@ -1880,7 +1919,9 @@
       border-inline-start: 3px solid var(--syn-accent);
       background: var(--syn-accent-soft); font-weight: 650;
     }
-    &.syn-list-row:where(a, button):hover { background: var(--syn-surface-hover); }
+    @media (hover: hover) {
+      &.syn-list-row:where(a, button):hover { background: var(--syn-surface-hover); }
+    }
     /* A row can be a single link OR a noninteractive li with multiple links.
        Never nest links or buttons inside a linked row. */
     &.syn-list-row:has(> .syn-list-row__body) { flex-wrap: wrap; }
@@ -1994,14 +2035,18 @@
     cursor: pointer; font: 600 var(--syn-type-sm)/1.2 var(--syn-font-ui);
     max-inline-size: 100%; overflow-wrap: anywhere; white-space: normal;
   }
-  :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(button:not([class]), button[data-syn-semantic]), :is(input[type="submit"]:not([class]), input[type="submit"][data-syn-semantic]), :is(input[type="button"]:not([class]), input[type="button"][data-syn-semantic]), :is(input[type="reset"]:not([class]), input[type="reset"][data-syn-semantic])):where(:not(:disabled):not([aria-disabled="true"]):hover) { border-color: var(--syn-border-hover); background: var(--syn-surface-hover); }
+  @media (hover: hover) {
+    :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(button:not([class]), button[data-syn-semantic]), :is(input[type="submit"]:not([class]), input[type="submit"][data-syn-semantic]), :is(input[type="button"]:not([class]), input[type="button"][data-syn-semantic]), :is(input[type="reset"]:not([class]), input[type="reset"][data-syn-semantic])):where(:not(:disabled):not([aria-disabled="true"]):hover) { border-color: var(--syn-border-hover); background: var(--syn-surface-hover); }
+  }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(button:not([class]), button[data-syn-semantic]), :is(input[type="submit"]:not([class]), input[type="submit"][data-syn-semantic]), :is(input[type="button"]:not([class]), input[type="button"][data-syn-semantic]), :is(input[type="reset"]:not([class]), input[type="reset"][data-syn-semantic])):where(:not(:disabled):not([aria-disabled="true"]):active) { box-shadow: inset 0 2px 3px rgb(0 0 0 / 14%); }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(button:not([class]), button[data-syn-semantic]), :is(input[type="submit"]:not([class]), input[type="submit"][data-syn-semantic]), :is(input[type="button"]:not([class]), input[type="button"][data-syn-semantic]), :is(input[type="reset"]:not([class]), input[type="reset"][data-syn-semantic]))[aria-busy="true"] { cursor: progress; }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(input:not([class]), input[data-syn-semantic]):is(:not([type]), [type="text"], [type="email"], [type="search"], [type="password"], [type="url"], [type="tel"], [type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), :is(select:not([class]), select[data-syn-semantic]), :is(textarea:not([class]), textarea[data-syn-semantic])) {
     width: 100%; min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) .8rem;
     border: 1px solid var(--syn-border-control); background: var(--syn-bg); border-radius: var(--syn-radius); color: var(--syn-text);
   }
-  :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(input:not([class]), input[data-syn-semantic]):is(:not([type]), [type="text"], [type="email"], [type="search"], [type="password"], [type="url"], [type="tel"], [type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), :is(select:not([class]), select[data-syn-semantic]), :is(textarea:not([class]), textarea[data-syn-semantic])):where(:not(:disabled):hover) { border-color: var(--syn-border-hover); }
+  @media (hover: hover) {
+    :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(input:not([class]), input[data-syn-semantic]):is(:not([type]), [type="text"], [type="email"], [type="search"], [type="password"], [type="url"], [type="tel"], [type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), :is(select:not([class]), select[data-syn-semantic]), :is(textarea:not([class]), textarea[data-syn-semantic])):where(:not(:disabled):hover) { border-color: var(--syn-border-hover); }
+  }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(input:not([class]), input[data-syn-semantic]):is(:not([type]), [type="text"], [type="email"], [type="search"], [type="password"], [type="url"], [type="tel"], [type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), :is(select:not([class]), select[data-syn-semantic]), :is(textarea:not([class]), textarea[data-syn-semantic])):where(:focus) { border-color: var(--syn-border-focus); }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(input:not([class]), input[data-syn-semantic]):is(:not([type]), [type="text"], [type="email"], [type="search"], [type="password"], [type="url"], [type="tel"], [type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), :is(select:not([class]), select[data-syn-semantic]), :is(textarea:not([class]), textarea[data-syn-semantic])):disabled { background: var(--syn-surface-recessed); }
   /* Only real [readonly] attributes; :read-only also matches noneditable
