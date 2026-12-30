@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Connect Claude Code, Cursor, Codex and other coding agents to the Syntyr registry, then add HTML and CSS blocks to your project by name.">
-  <meta name="syntyr-source-sha256" content="60e0b5bfbff1d14673ac647becceba12ae2876bf315a709ebf7e888f1d60f514">
+  <meta name="syntyr-source-sha256" content="9af4b2a0a79a132daaa181874a56e830afb56dfa3922f63e9a0e59998ac53d95">
   <meta name="theme-color" content="#f5f7fb">
   <title>Set up your coding agent for Syntyr — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/agent-setup">
@@ -60,7 +60,7 @@ args = [&quot;shadcn@latest&quot;, &quot;mcp&quot;]
 </blockquote>
 <p>The agent copies files into a <code>syntyr/</code> folder: HTML in <code>syntyr/blocks/</code>, stylesheets in <code>syntyr/css/</code>, and the MIT license. Nothing else in your project changes until the agent uses them.</p>
 <h2 id="without-any-setup">Without any setup</h2>
-<p>Every <a href="catalog.html">component</a> and <a href="blocks.html">block</a> has its own page with a preview, an install step and a <strong>Copy prompt</strong> button. Choose <strong>Install and prompt</strong> on a card, then paste the prompt into your agent.</p>
+<p>Every <a href="catalog.html">component</a> and <a href="blocks.html">block</a> has its own page with a preview, an install step and a <strong>Copy prompt</strong> button. Choose <strong>Install and prompt</strong> on a card, then paste the prompt into your agent. The prompt lists the files an install writes and tells the agent to wait for your approval first.</p>
 <p>One block also installs without the registry, even in an empty folder:</p>
 <pre tabindex="0"><code class="language-sh">npx shadcn@latest add https://syntyr-css.pages.dev/registry/r/pricing-trio.json
 </code></pre>

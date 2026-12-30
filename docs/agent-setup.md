@@ -44,7 +44,7 @@ The agent copies files into a `syntyr/` folder: HTML in `syntyr/blocks/`, styles
 
 ## Without any setup
 
-Every [component](catalog.html) and [block](blocks.html) has its own page with a preview, an install step and a **Copy prompt** button. Choose **Install and prompt** on a card, then paste the prompt into your agent.
+Every [component](catalog.html) and [block](blocks.html) has its own page with a preview, an install step and a **Copy prompt** button. Choose **Install and prompt** on a card, then paste the prompt into your agent. The prompt lists the files an install writes and tells the agent to wait for your approval first.
 
 One block also installs without the registry, even in an empty folder:
 

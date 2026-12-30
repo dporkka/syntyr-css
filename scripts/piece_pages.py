@@ -63,11 +63,17 @@ def related(items: list[dict], index: int) -> list[dict]:
     return [item for item in order if item["category"] == items[index]["category"]][:RELATED_LIMIT]
 
 
+def registry_writes(files: dict, names: list[str]) -> list[str]:
+    """Every file the registry items write, once each, read from the published payloads."""
+    return list(dict.fromkeys(
+        file["target"].removeprefix("~/")
+        for name in names for file in json.loads(files[f"registry/r/{name}.json"])["files"]))
+
+
 def install(files: dict, kind: str, item: dict, published: str | None) -> dict:
     """Describe the exact install step; every referenced asset must be published."""
     sheets = item["required_stylesheets"]
     if kind == "block":
-        payload = json.loads(files[f"registry/r/{item['id']}.json"])
         return {
             "code": f"npx shadcn@latest add {DEFAULT_REGISTRY_URL}/{item['id']}.json",
             "language": "sh",
@@ -75,8 +81,7 @@ def install(files: dict, kind: str, item: dict, published: str | None) -> dict:
             "note": ("Copies the HTML, its stylesheets and the MIT license into your project. "
                      "Then load the stylesheets once in your app, in the order listed. "
                      "The command needs Node.js to run, and adds no package to your app."),
-            "writes": [file["target"].removeprefix("~/") for file in payload["files"]]
-                      + [f"syntyr/css/{name}" for name in sheets],
+            "writes": registry_writes(files, [item["id"], *(MODULE_OF[name] for name in sheets)]),
         }
     if published:
         for name in sheets:
@@ -100,7 +105,7 @@ def install(files: dict, kind: str, item: dict, published: str | None) -> dict:
         "note": ("Then load the stylesheets once in your app, in the order listed. "
                  f"{WRAP_NOTE} The command needs Node.js to run, "
                  "and adds no package to your app."),
-        "writes": [f"syntyr/css/{name}" for name in sheets],
+        "writes": registry_writes(files, [MODULE_OF[name] for name in sheets]),
     }
 
 
@@ -108,13 +113,18 @@ def prompt(kind: str, item: dict, setup: dict, guide_url: str, version: str, rel
            published: str | None) -> str:
     sheets = ", ".join(item["required_stylesheets"])
     steps = [f"Read the guide with the full HTML: {guide_url}"]
-    if kind == "block":
-        steps.append(f"Run: {setup['code']}\n   It writes: {', '.join(setup['writes'])}")
-    elif published:
+    if published:
         steps.append(f"Load the published Syntyr {published} CSS if the project does not already:\n   "
                      + setup["code"].replace("\n", "\n   "))
     else:
-        steps.append(f"Run: {setup['code']}\n   It writes: {', '.join(setup['writes'])}")
+        items = [item["id"]] * (kind == "block") + [MODULE_OF[name] for name in item["required_stylesheets"]]
+        view = "npx shadcn@latest view " + " ".join(f"{DEFAULT_REGISTRY_URL}/{name}.json" for name in items)
+        steps += [
+            f"The install writes these files: {', '.join(setup['writes'])}\n"
+            "   Tell me which already exist, then wait for my approval before you install.\n"
+            f"   To read their content first, run: {view}",
+            f"After I approve, run: {setup['code']}\n   Do not add --overwrite.",
+        ]
     steps += [
         f"Load these stylesheets once, in this order: {sheets}. Skip any that are already loaded, "
         "and do not add them next to syntyr.all.css.",

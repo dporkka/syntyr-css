@@ -58,6 +58,26 @@ class PiecePageTests(unittest.TestCase):
                 self.assertEqual("npx shadcn@latest add" in install, not published)
                 self.assertEqual("unreleased 0.3.0-alpha.5" in code(page, "piece-prompt"), not published)
 
+    def test_prompts_ask_for_approval_of_the_exact_files_before_installing(self):
+        for row in self.rows:
+            with self.subTest(row["detail_href"]):
+                ask = code(self.page(row), "piece-prompt")
+                if row["availability"] == "published-css-coverage-only":
+                    self.assertNotIn("npx", ask)
+                    continue
+                self.assertLess(ask.index("wait for my approval"), ask.index("npx shadcn@latest add"))
+                names, pending = set(), re.findall(r"registry/r/([\w-]+)\.json", ask)
+                while pending:
+                    name = pending.pop()
+                    if name not in names:
+                        names.add(name)
+                        payload = json.loads(self.site[f"registry/r/{name}.json"])
+                        pending += re.findall(r"registry/r/([\w-]+)\.json", " ".join(payload.get("registryDependencies", [])))
+                expected = {f["target"].removeprefix("~/") for name in names
+                            for f in json.loads(self.site[f"registry/r/{name}.json"])["files"]}
+                listed = re.search(r"writes these files: (.*)", ask)[1].split(", ")
+                self.assertEqual(sorted(listed), sorted(expected))
+
     def test_install_notes_cover_loading_css_and_the_root_element(self):
         for row in self.rows:
             guide = self.site[row["guide_href"].lstrip("/")].decode().partition("## HTML")[0]
