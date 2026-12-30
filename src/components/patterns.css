@@ -74,7 +74,10 @@
     &.syn-breadcrumbs [aria-current="page"] { color: var(--syn-text); font-weight: 650; }
     &.syn-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: var(--syn-spacing-8); }
     &.syn-page-link { display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: var(--syn-spacing-8); border: 1px solid var(--syn-frame); color: var(--syn-text); text-decoration: none; border-radius: var(--syn-radius); }
-    &.syn-page-link:hover, &.syn-page-link[aria-current="page"] { border-color: var(--syn-accent); background: var(--syn-accent-soft); }
+    &.syn-page-link[aria-current="page"] { border-color: var(--syn-accent); background: var(--syn-accent-soft); }
+    @media (hover: hover) {
+      &.syn-page-link:hover { border-color: var(--syn-accent); background: var(--syn-accent-soft); }
+    }
     &.syn-page-link[aria-current="page"] { font-weight: 700; }
       &.syn-skeleton { display: block; width: 100%; min-height: 1em; background: var(--syn-surface-hi); border: 1px solid var(--syn-frame); border-radius: var(--syn-radius); }
     &.syn-skeleton--short { max-width: 55%; }
@@ -171,7 +174,10 @@
       background: var(--syn-accent-soft);
     }
     &.syn-chip:is(a, button) { min-block-size: var(--syn-control-height); }
-    &.syn-chip:is(a, button):where(:hover, :focus-visible) { border-color: var(--syn-border-hover); }
+    &.syn-chip:is(a, button):where(:focus-visible) { border-color: var(--syn-border-hover); }
+    @media (hover: hover) {
+      &.syn-chip:is(a, button):where(:hover) { border-color: var(--syn-border-hover); }
+    }
 
     /* Native radio/checkbox filters: scoped to the explicit composition.
        The input remains a real, focusable form control and submits normally. */
@@ -249,7 +255,9 @@
       padding: var(--syn-spacing-8) var(--syn-spacing-4); border-block-end: 2px solid transparent;
       color: var(--syn-text-subtle); text-decoration: none; overflow-wrap: anywhere;
     }
-    &.syn-nav-tabs :where(a:hover) { color: var(--syn-text); }
+    @media (hover: hover) {
+      &.syn-nav-tabs :where(a:hover) { color: var(--syn-text); }
+    }
     &.syn-nav-tabs [aria-current="page"] {
       color: var(--syn-text); border-block-end-color: var(--syn-accent); font-weight: 650;
     }
@@ -272,7 +280,9 @@
       border-inline-start: 3px solid var(--syn-accent);
       background: var(--syn-accent-soft); font-weight: 650;
     }
-    &.syn-list-row:where(a, button):hover { background: var(--syn-surface-hover); }
+    @media (hover: hover) {
+      &.syn-list-row:where(a, button):hover { background: var(--syn-surface-hover); }
+    }
     /* A row can be a single link OR a noninteractive li with multiple links.
        Never nest links or buttons inside a linked row. */
     &.syn-list-row:has(> .syn-list-row__body) { flex-wrap: wrap; }

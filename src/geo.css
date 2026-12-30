@@ -101,9 +101,15 @@
     text-decoration: none;
     cursor: pointer;
   }
-  .syn-root .syn-geo-control:where(:hover, [aria-pressed="true"]) {
+  .syn-root .syn-geo-control:where([aria-pressed="true"]) {
     border-color: var(--syn-border-hover);
     background: var(--syn-surface-hover);
+  }
+  @media (hover: hover) {
+    .syn-root .syn-geo-control:where(:hover) {
+      border-color: var(--syn-border-hover);
+      background: var(--syn-surface-hover);
+    }
   }
   .syn-root .syn-geo-control:disabled {
     opacity: .6;

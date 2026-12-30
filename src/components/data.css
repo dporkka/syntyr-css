@@ -31,7 +31,9 @@
        only affects styling on an actual grid/treegrid, where the host owns
        keyboard navigation and selection behavior. */
     &.syn-table--striped tbody tr:nth-child(even):not([data-syn-state="selected"]):not(:is([role="grid"] tr[aria-selected="true"], [role="treegrid"] tr[aria-selected="true"])) { background: var(--syn-surface-recessed); }
-    &.syn-table tbody tr:not([data-syn-state="selected"]):not(:is([role="grid"] tr[aria-selected="true"], [role="treegrid"] tr[aria-selected="true"])):hover { background: var(--syn-surface-raised); }
+    @media (hover: hover) {
+      &.syn-table tbody tr:not([data-syn-state="selected"]):not(:is([role="grid"] tr[aria-selected="true"], [role="treegrid"] tr[aria-selected="true"])):hover { background: var(--syn-surface-raised); }
+    }
     &.syn-table--sticky thead th {
       position: sticky;
       inset-block-start: var(--syn-table-sticky-offset, 0px);

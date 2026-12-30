@@ -31,8 +31,10 @@
       }
     }
     &.syn-input::placeholder, &.syn-textarea::placeholder { color: var(--syn-muted); opacity: 1; }
-    &.syn-input:where(:not(:disabled):hover), &.syn-select:where(:not(:disabled):hover),
-    &.syn-textarea:where(:not(:disabled):hover) { border-color: var(--syn-field-hover-border-color, var(--syn-border-hover)); }
+    @media (hover: hover) {
+      &.syn-input:where(:not(:disabled):hover), &.syn-select:where(:not(:disabled):hover),
+      &.syn-textarea:where(:not(:disabled):hover) { border-color: var(--syn-field-hover-border-color, var(--syn-border-hover)); }
+    }
     &.syn-input:where(:focus), &.syn-select:where(:focus), &.syn-textarea:where(:focus) { border-color: var(--syn-field-focus-border-color, var(--syn-border-focus)); }
     &.syn-input:disabled, &.syn-select:disabled, &.syn-textarea:disabled { background: var(--syn-field-disabled-bg, var(--syn-surface-recessed)); }
     /* Native readonly text remains focusable, selectable and included in FormData.
@@ -76,8 +78,10 @@
       font: inherit; cursor: pointer;
     }
     &.syn-input[type="file"]:disabled::file-selector-button { cursor: not-allowed; }
-    &.syn-input[type="file"]:not(:disabled):hover::file-selector-button {
-      border-color: var(--syn-border-hover);
+    @media (hover: hover) {
+      &.syn-input[type="file"]:not(:disabled):hover::file-selector-button {
+        border-color: var(--syn-border-hover);
+      }
     }
     &.syn-input[type="color"] {
       inline-size: 3.5rem; min-inline-size: 3.5rem; block-size: var(--syn-control-height);
