@@ -44,7 +44,7 @@ function makeCard(entry) {
     for(const target of targets) target.dataset.synAnimate=target.dataset.galleryMotion;
   });
   const copy=node('button','Copy embed','syn-button');
-  copy.type='button';copy.setAttribute('aria-label','Copy '+entry.id+' embed');
+  copy.type='button';copy.setAttribute('aria-label','Copy embed for '+entry.id);
   const edit=node('a','Customize','syn-button');edit.href=entry.editor;
   edit.setAttribute('aria-label','Customize '+entry.id);
   const details=node('details');

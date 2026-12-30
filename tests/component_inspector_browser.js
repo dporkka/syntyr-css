@@ -21,7 +21,7 @@ const {chromium} = require('playwright');
       const value = await target.locator('option').filter({hasText: 'syn-button--primary'}).first().getAttribute('value');
       await target.selectOption(value);
       assert.match(await page.locator('#playground-inspector-values').innerText(), /display:/);
-      assert.match(await page.locator('#playground-inspector-values').innerText(), /--syn-accent: #2458c6/i);
+      assert.match(await page.locator('#playground-inspector-values').innerText(), /--syn-accent: #304ffe/i);
       await inspector.locator('summary').filter({hasText: 'Token dependencies'}).click();
       const token = page.locator('#playground-inspector-token');
       await token.selectOption('--syn-focus-ring', {timeout: 3000});

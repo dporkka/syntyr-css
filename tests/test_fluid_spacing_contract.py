@@ -1,4 +1,4 @@
-"""Opt-in fluid spacing must not change Syntyr's stable fixed spacing scale."""
+"""Responsive spacing must use the shared 4px scale."""
 from pathlib import Path
 import unittest
 
@@ -8,12 +8,13 @@ ROOT = Path(__file__).resolve().parents[1]
 class FluidSpacingContract(unittest.TestCase):
     def test_fluid_tokens_ship_in_core_without_overriding_fixed_spacing(self):
         source = (ROOT / "src/tokens.css").read_text(encoding="utf-8")
+        for index, size in enumerate((4, 12, 16, 28, 40), 1):
+            self.assertIn(f"--syn-space-{index}: var(--syn-spacing-{size});", source)
         for index in range(1, 5):
-            self.assertIn(f"--syn-space-fluid-{index}: clamp(", source)
-        for index, rem in enumerate((".375", ".75", "1.125", "1.75", "2.5"), 1):
-            self.assertIn(f"--syn-space-{index}: {rem}rem;", source)
-        self.assertIn("@supports (width: 1vi)", source)
-        self.assertIn("--syn-space-fluid-1: var(--syn-space-1);", source)
+            self.assertIn(f"--syn-space-fluid-{index}: var(--syn-space-{index});", source)
+            self.assertRegex(source, rf"--syn-space-fluid-{index}: var\(--syn-spacing-[0-9]+\);")
+        self.assertIn("@media (min-width: 37.5em)", source)
+        self.assertIn("@media (min-width: 52.5em)", source)
         self.assertNotIn("@import", source)
 
     def test_fluid_tokens_are_in_generated_core_stylesheet(self):

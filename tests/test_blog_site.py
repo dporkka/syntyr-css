@@ -60,7 +60,7 @@ class BlogSiteTests(unittest.TestCase):
             self.assertIn("syn-root", doc.classes, name)
             self.assertIn("syn-button", doc.classes, name)
             self.assertIn("syn-breadcrumbs", doc.classes, name)
-            self.assertEqual(html.count('rel="stylesheet" href="/_assets/css/'), 3, name)
+            self.assertEqual(html.count('rel="stylesheet" href="/_assets/css/'), 4, name)
             self.assertNotIn("<script src=", html, name)
             self.assertIn("../docs/blocks.html", doc.links, name)
             self.assertIn('href="rss.xml"', html, name)

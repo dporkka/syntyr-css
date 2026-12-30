@@ -51,16 +51,16 @@
       ]
     },
     "studio": {
-      "background": "#f5f7fb",
-      "foreground": "#15233a",
-      "accent": "#2458c6",
-      "cursor": "#2458c6",
+      "background": "#f8f9fa",
+      "foreground": "#171717",
+      "accent": "#304ffe",
+      "cursor": "#304ffe",
       "ansi": [
-        "#15233a",
+        "#171717",
         "#ad2637",
         "#17694b",
         "#92500a",
-        "#2458c6",
+        "#304ffe",
         "#7452ad",
         "#176b80",
         "#eaf0f8",

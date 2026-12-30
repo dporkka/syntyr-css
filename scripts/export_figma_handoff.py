@@ -23,45 +23,76 @@ REM = re.compile(r"^(-?(?:\d+(?:\.\d*)?|\.\d+))rem$")
 PX = re.compile(r"^(-?(?:\d+(?:\.\d*)?|\.\d+))px$")
 
 
-def scoped_declarations(source: str, selector: str) -> dict[str, str]:
+def declaration_scopes(source: str, selector: str) -> list[dict[str, str]]:
     marker = selector + " {"
-    # CSS comments are non-executable: never let a draft declaration replace
-    # a real value in the generated design handoff.
     source = CSS_COMMENT.sub("", source)
-    start = source.find(marker)
-    if start < 0:
+    scopes = source.split(marker)[1:]
+    if not scopes:
         raise ValueError(f"Missing CSS source scope: {selector}")
-    start += len(marker)
-    end = source.find("}", start)
-    if end < 0:
-        raise ValueError(f"Unclosed CSS scope: {selector}")
-    return dict(DECL.findall(source[start:end]))
+    result = []
+    for scope in scopes:
+        block, end, _ = scope.partition("}")
+        if not end:
+            raise ValueError(f"Unclosed CSS scope: {selector}")
+        result.append(dict(DECL.findall(block)))
+    return result
 
 
-def foundation(name: str, value: str) -> dict:
-    rem = REM.fullmatch(value)
-    px = PX.fullmatch(value)
+def scoped_declarations(source: str, selector: str) -> dict[str, str]:
+    return declaration_scopes(source, selector)[0]
+
+
+def responsive_tokens(scopes: list[dict[str, str]]) -> set[str]:
+    return {name for scope in scopes[1:] for name, value in scope.items()
+            if scopes[0].get(name) != value}
+
+
+def resolve_reference(value: str, declarations: dict[str, str],
+                      references: set[str] | None = None) -> str:
+    """Resolve simple CSS aliases and optionally record their dependencies."""
+    seen = set() if references is None else references
+    while alias := re.fullmatch(r"var\(\s*(--syn-[a-z0-9-]+)\s*\)", value):
+        name = alias.group(1)
+        if name in seen or name not in declarations:
+            break
+        seen.add(name)
+        value = declarations[name]
+    return value
+
+
+def foundation(name: str, value: str, declarations: dict[str, str],
+               responsive: set[str]) -> dict:
+    references = set()
+    resolved = resolve_reference(value, declarations, references)
+    rem = REM.fullmatch(resolved)
+    px = PX.fullmatch(resolved)
     figma_px = (round(float(rem.group(1)) * 16, 5) if rem
                 else round(float(px.group(1)), 5) if px else None)
     return {
         "css_variable": name,
         "css_value": value,
         "figma_px": figma_px,
-        "requires_browser_validation": figma_px is None,
+        "requires_browser_validation": (figma_px is None or name in responsive
+                                         or not references.isdisjoint(responsive)),
     }
 
 
 def build_handoff() -> dict:
     source = (ROOT / "src/tokens.css").read_text(encoding="utf-8")
-    root = scoped_declarations(source, ":where(.syn-root)")
+    root_scopes = declaration_scopes(source, ":where(.syn-root)")
+    root = root_scopes[0]
+    root_responsive = responsive_tokens(root_scopes)
     if not {"--syn-space-1", "--syn-control-height", "--syn-type-heading"} <= root.keys():
         raise ValueError("Syntyr base typography/layout contract changed")
     density = {}
     for mode in ("compact", "comfortable", "spacious"):
         selector = (f':where(.syn-root[data-syn-density="{mode}"], '
                     f'.syn-root [data-syn-density="{mode}"])')
-        declarations = scoped_declarations(source, selector)
-        density[mode] = {key: foundation(key, val) for key, val in sorted(declarations.items())}
+        scopes = declaration_scopes(source, selector)
+        declarations = scopes[0]
+        responsive = (root_responsive - declarations.keys()) | responsive_tokens(scopes)
+        density[mode] = {key: foundation(key, val, root | declarations, responsive)
+                         for key, val in sorted(declarations.items())}
         if "--syn-control-height" not in density[mode]:
             raise ValueError(f"{mode}: missing control height")
     css_files = {
@@ -88,7 +119,8 @@ def build_handoff() -> dict:
         "source_version": (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
         "root_font_px_assumption": 16,
         "palette_tokens": [f"--syn-{token}" for token in COLORS],
-        "foundations": [foundation(name, value) for name, value in sorted(root.items())],
+        "foundations": [foundation(name, value, root, root_responsive)
+                        for name, value in sorted(root.items())],
         "density": density,
         "components": components,
         "figma_pilot": {

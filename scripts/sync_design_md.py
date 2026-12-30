@@ -97,7 +97,7 @@ def build_frontmatter(css: str) -> str:
         "spacing:",
     ))
     for index, role in enumerate(SPACE_ROLES, start=1):
-        lines.append(f"  {role}: {json.dumps(_dimension(_required(base, f'space-{index}')))}")
+        lines.append(f"  {role}: {json.dumps(_resolved_dimension(base, f'space-{index}'))}")
     lines.extend((
         "rounded:",
         f"  default: {json.dumps(_dimension(_required(studio, 'radius')))}",

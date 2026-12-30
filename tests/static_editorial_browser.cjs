@@ -10,7 +10,7 @@ assert.ok(['chromium', 'firefox', 'webkit'].includes(engine), 'Unknown browser e
 assert.ok(['studio', 'noir'].includes(theme), 'Unknown expected fixture theme');
 const browserType = playwright[engine];
 const scheme = theme === 'noir' ? 'dark' : 'light';
-const expectedText = theme === 'noir' ? '#f8eee5' : '#15233a';
+const expectedText = theme === 'noir' ? '#f8eee5' : '#171717';
 
 function luminance(color) {
   const rgb = color.match(/^rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(?:,\s*1)?\s*\)$/);

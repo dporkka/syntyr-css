@@ -19,7 +19,7 @@ def verify(browser, viewport):
     frame.locator(".syn-stat").first.wait_for()
     assert frame.locator(".syn-stat").count() == 3
     accent = frame.locator("body").evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()")
-    assert accent == "#2458c6", ("initial studio stylesheet did not load", accent)
+    assert accent == "#304ffe", ("initial studio stylesheet did not load", accent)
     page.locator("#playground-theme").select_option("grid")
     frame.locator("body[data-syn-theme='grid']").wait_for()
     accent = frame.locator("body").evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()")

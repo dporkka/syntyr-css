@@ -52,7 +52,7 @@
   .syn-root .syn-chart-legend-item {
     display: inline-flex;
     align-items: center;
-    gap: .4rem;
+    gap: var(--syn-spacing-8);
     min-inline-size: 0;
   }
   .syn-root .syn-chart-key {
@@ -66,7 +66,7 @@
   }
   .syn-root .syn-chart-tooltip {
     max-inline-size: min(22rem, 100%);
-    padding: .65rem .85rem;
+    padding: var(--syn-spacing-12) var(--syn-spacing-12);
     border: 1px solid var(--syn-frame-strong);
     border-radius: var(--syn-radius);
     background: var(--syn-chart-tooltip-bg);
@@ -111,8 +111,8 @@
     justify-content: space-between;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: .25rem .7rem;
-    margin-block-end: .35rem;
+    gap: .25rem var(--syn-spacing-12);
+    margin-block-end: var(--syn-spacing-4);
     color: var(--syn-text);
     font-size: var(--syn-type-xs);
   }
@@ -137,7 +137,7 @@
   /* Discrete status history; accessible state text belongs in the DOM. */
   :where(.syn-root .syn-viz-tracker, .syn-root.syn-viz-tracker) {
     display: flex;
-    gap: .2rem;
+    gap: var(--syn-spacing-4);
     min-inline-size: 0;
     margin: 0;
     padding: 0;
