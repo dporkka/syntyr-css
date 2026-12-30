@@ -349,9 +349,11 @@ Each `registry/r/<block-id>.json` contains the source HTML at
 the required stylesheets at `~/syntyr/css/`. Each registry item also installs
 the original MIT `LICENSE` at `~/syntyr/LICENSE`. Install in an existing project
 only after reviewing the exact files, license and project configuration. For
-example, **after publishing the reviewed candidate site**, a shadcn CLI may
-consume `https://syntyr-css.pages.dev/registry/r/faq.json`. This is a
-candidate endpoint, not a claim that it is currently deployed. The independent
+example, `npx shadcn@latest add https://syntyr-css.pages.dev/registry/r/faq.json`
+installs one block. The same index is published at `registry/r/registry.json`,
+so the CLI and its MCP server can list and search the registry as `@syntyr`;
+see [agent setup](agent-setup.md). Every gallery card links to a page with that
+block's preview, install command, agent prompt and Markdown guide. The independent
 local-mirror smoke verifies that CLI 4.23.0 can install both core-only and
 core-plus-recipes blocks without a consumer package.json or runtime dependencies.
 

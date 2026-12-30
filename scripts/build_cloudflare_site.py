@@ -275,6 +275,10 @@ HEADERS = """/*
   X-Robots-Tag: noindex
   Content-Type: text/markdown; charset=utf-8
 
+/library/*.md
+  X-Robots-Tag: noindex
+  Content-Type: text/markdown; charset=utf-8
+
 /README.md
   X-Robots-Tag: noindex
   Content-Type: text/markdown; charset=utf-8
@@ -385,7 +389,7 @@ def immutable_site_css(files: dict[str, bytes]) -> None:
 
 
 PUBLIC_DOCS = (
-    "ai-quickstart.md", "agent-integration.md", "design-principles.md", "app-screens.md",
+    "agent-setup.md", "ai-quickstart.md", "agent-integration.md", "design-principles.md", "app-screens.md",
     "media-entertainment.md",
     "accessibility.md", "accessibility-alpha5-review.md", "api-stability.md", "cloudflare-hosting.md", "nulang-cloud-hosting.md",
     "release-freeze.md", "launch-status.md", "component-authoring.md", "components.md", "data-tables.md", "data-grid.md",
@@ -455,6 +459,7 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
         ROOT / "assets/localized-search.js",
         ROOT / "assets/search-shortcut.js",
         ROOT / "assets/library.css",
+        ROOT / "assets/piece.css", ROOT / "assets/piece.js",
         ROOT / "assets/play.css", ROOT / "assets/play.js", ROOT / "assets/stack.webp",
         ROOT / "assets/catalog-locale.js",
         ROOT / "assets/og-syntyr.png",

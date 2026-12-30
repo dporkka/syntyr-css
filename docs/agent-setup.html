@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Connect Claude Code, Cursor, Codex and other coding agents to the Syntyr registry, then add HTML and CSS blocks to your project by name.">
+  <meta name="syntyr-source-sha256" content="9af4b2a0a79a132daaa181874a56e830afb56dfa3922f63e9a0e59998ac53d95">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Set up your coding agent for Syntyr — Syntyr CSS docs</title>
+  <link rel="canonical" href="https://syntyr-css.pages.dev/docs/agent-setup">
+  <link rel="alternate" type="text/markdown" href="agent-setup.md" title="Markdown source">
+  <link rel="icon" href="../assets/syntyr-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../dist/syntyr.core.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body class="syn-root syn-page" data-syn-theme="studio">
+  <a class="syn-button docs-skip" href="#doc-main">Skip to guide</a>
+  <div class="syn-shell">
+    <header class="syn-header docs-header">
+      <a class="syn-logo" href="../index.html">SYNTYR / CSS</a>
+      <nav class="syn-nav" aria-label="Documentation navigation">
+        <a href="index.html">Overview</a><a href="catalog.html">Components</a><a href="guides.html">Guides</a><a href="reference.html">All docs</a>
+      </nav>
+      <details class="site-mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">
+        <a href="index.html">Overview</a><a href="catalog.html">Components</a><a href="guides.html">Guides</a><a href="reference.html">All docs</a>
+      </nav></details>
+    </header>
+    <main id="doc-main" class="docs-article-page">
+      <nav class="syn-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="reference.html">Documentation</a></li><li aria-current="page">Set up your coding agent for Syntyr</li></ol></nav>
+      <header class="docs-article-heading">
+        <p class="syn-eyebrow">SYNTYR / DOCUMENTATION</p>
+        <p class="syn-muted">Current source documentation may describe unreleased alpha.5 features. <a href="distribution.html">Check released version compatibility.</a></p>
+        <p class="syn-caption">Prefer a machine-readable version? <a href="agent-setup.md">Markdown source</a> · <a href="../llms.txt">LLM index</a></p>
+      </header>
+      <div class="docs-article-layout">
+        <article class="docs-prose" aria-label="Set up your coding agent for Syntyr">
+<h1 id="set-up-your-coding-agent-for-syntyr">Set up your coding agent for Syntyr</h1>
+<p>Do this once per project. Your agent can then find Syntyr blocks by name, copy the HTML and CSS into your project, and adapt them.</p>
+<p>You need Node.js. The setup uses the third-party <a href="https://ui.shadcn.com/docs/cli">shadcn CLI</a> as a downloader. Your app does not need React, Tailwind or shadcn components, and Syntyr adds no runtime JavaScript.</p>
+<p>The registry serves the <strong>unreleased 0.3.0-alpha.5 source candidate</strong>. Do not mix its files with the published 0.3.0-alpha.4 CSS.</p>
+<h2 id="1-add-the-syntyr-registry">1. Add the Syntyr registry</h2>
+<p>Run this in a folder that has a <code>package.json</code> or <code>components.json</code>:</p>
+<pre tabindex="0"><code class="language-sh">npx shadcn@latest registry add @syntyr=https://syntyr-css.pages.dev/registry/r/{name}.json
+</code></pre>
+<p>Check that it works:</p>
+<pre tabindex="0"><code class="language-sh">npx shadcn@latest search @syntyr -q pricing
+</code></pre>
+<h2 id="2-connect-your-agent">2. Connect your agent</h2>
+<pre tabindex="0"><code class="language-sh">npx shadcn@latest mcp init --client claude
+</code></pre>
+<p>For another agent, replace <code>claude</code> with <code>cursor</code>, <code>vscode</code> or <code>opencode</code>. This command writes the agent's MCP configuration and adds <code>shadcn</code> to your development dependencies. Restart the agent afterwards.</p>
+<p>For Codex, add this to <code>~/.codex/config.toml</code> yourself, then restart Codex:</p>
+<pre tabindex="0"><code class="language-toml">[mcp_servers.shadcn]
+command = &quot;npx&quot;
+args = [&quot;shadcn@latest&quot;, &quot;mcp&quot;]
+</code></pre>
+<h2 id="3-ask-for-a-block-by-name">3. Ask for a block by name</h2>
+<blockquote>
+<p>Add the Syntyr pricing-trio block to our pricing page. Use our real plans.</p>
+</blockquote>
+<p>The agent copies files into a <code>syntyr/</code> folder: HTML in <code>syntyr/blocks/</code>, stylesheets in <code>syntyr/css/</code>, and the MIT license. Nothing else in your project changes until the agent uses them.</p>
+<h2 id="without-any-setup">Without any setup</h2>
+<p>Every <a href="catalog.html">component</a> and <a href="blocks.html">block</a> has its own page with a preview, an install step and a <strong>Copy prompt</strong> button. Choose <strong>Install and prompt</strong> on a card, then paste the prompt into your agent. The prompt lists the files an install writes and tells the agent to wait for your approval first.</p>
+<p>One block also installs without the registry, even in an empty folder:</p>
+<pre tabindex="0"><code class="language-sh">npx shadcn@latest add https://syntyr-css.pages.dev/registry/r/pricing-trio.json
+</code></pre>
+<h2 id="what-agents-can-read">What agents can read</h2>
+<ul>
+<li><strong>Text guides.</strong> Add <code>guide.md</code> to the end of any component or block page address for the install step, the full HTML and related pieces in Markdown.</li>
+<li><strong><a href="../metadata/public-asset-index.v1.json">Asset index</a>.</strong> Every public piece with its page and guide addresses.</li>
+<li><strong><a href="../llms.txt">llms.txt</a>.</strong> The documentation index.</li>
+</ul>
+<h2 id="what-to-know-first">What to know first</h2>
+<ul>
+<li>The registry has all blocks and the stylesheets. Components are short HTML examples, so their pages give you the stylesheet step and the HTML to paste.</li>
+<li>Syntyr is styling only. Data, validation, permissions and saving stay in your app.</li>
+<li>To pin the published release or work offline, use the <a href="agent-integration.html#offline-first-run-agent-setup-source-checkout">agent integration guide</a>.</li>
+</ul>
+        </article>
+        <aside class="docs-article-sidebar">
+          <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
+<a class="docs-article-toc-link docs-article-toc-2" href="#1-add-the-syntyr-registry">1. Add the Syntyr registry</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#2-connect-your-agent">2. Connect your agent</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#3-ask-for-a-block-by-name">3. Ask for a block by name</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#without-any-setup">Without any setup</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#what-agents-can-read">What agents can read</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#what-to-know-first">What to know first</a>
+          </nav>
+          <details class="docs-article-toc-mobile">
+            <summary>On this page <span>Jump to section</span></summary>
+            <nav aria-label="On this page (mobile)">
+<a class="docs-article-toc-link docs-article-toc-2" href="#1-add-the-syntyr-registry">1. Add the Syntyr registry</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#2-connect-your-agent">2. Connect your agent</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#3-ask-for-a-block-by-name">3. Ask for a block by name</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#without-any-setup">Without any setup</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#what-agents-can-read">What agents can read</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#what-to-know-first">What to know first</a>
+            </nav>
+          </details>
+        </aside>
+      </div>
+      <nav class="docs-guide-links" aria-label="More documentation"><a href="reference.html">All documentation</a><a href="guides.html">Practical guides</a><a href="agent-setup.md">Markdown source</a></nav>
+    </main>
+    <footer class="syn-header"><span class="syn-caption">SYNTYR CSS · MIT CORE · EXPERIMENTAL</span><a href="../index.html">Home</a></footer>
+  </div>
+</body>
+</html>

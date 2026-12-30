@@ -204,6 +204,46 @@
       ]
     },
     {
+      "name": "semantic",
+      "type": "registry:item",
+      "title": "Syntyr semantic CSS",
+      "description": "MIT Syntyr semantic stylesheet. No runtime JavaScript.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "dist/syntyr.semantic.css",
+          "type": "registry:file",
+          "target": "~/syntyr/css/syntyr.semantic.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/syntyr/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "native-recipes",
+      "type": "registry:item",
+      "title": "Syntyr native-recipes CSS",
+      "description": "MIT Syntyr native-recipes stylesheet. No runtime JavaScript.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "dist/syntyr.native-recipes.css",
+          "type": "registry:file",
+          "target": "~/syntyr/css/syntyr.native-recipes.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/syntyr/LICENSE"
+        }
+      ]
+    },
+    {
       "name": "hero-product",
       "type": "registry:item",
       "title": "Product launch hero",

@@ -149,7 +149,7 @@ def add_discovery(files, site_url, noindex, api, revisions):
         entries.append((path, language, unescape(title.group(1)).strip(),
                         unescape(desc.group(1)).strip() if desc else ""))
 
-    asset_index = publish_asset_index(files, api)
+    asset_index = publish_asset_index(files, api, site_url)
     # Compact titles and links for the on-demand English command menu.
     commands = [[item["title"], item["href"], item["kind"]] for item in asset_index]
     commands.extend([title, path_href(path), "page"] for path, lang, title, _ in entries if lang == "en")

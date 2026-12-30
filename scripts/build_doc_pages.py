@@ -28,7 +28,7 @@ GUIDES = tuple(name for name in PUBLIC_DOCS if name.endswith(".md"))
 SECTIONS = (
     ("FAQ and comparisons", ("faq", "compare", "compare-tailwind", "compare-bootstrap",
                              "compare-shadcn", "compare-daisyui", "compare-pico", "compare-native-css")),
-    ("Start here", ("ai-quickstart", "launch-status", "distribution", "package-managers", "from-pico",
+    ("Start here", ("agent-setup", "ai-quickstart", "launch-status", "distribution", "package-managers", "from-pico",
                     "adoption-starters", "components", "data-tables", "data-grid",
                     "recipes", "app-screens", "native-patterns", "native-workflows", "semantic-components", "composition-adoption", "component-recipes",
                     "email-components", "chat-components")),
@@ -94,6 +94,7 @@ DESCRIPTION_OVERRIDES = {
     "compare-pico.md": "Syntyr CSS vs Pico CSS: compare scoped semantic HTML styling, classless defaults, theme tokens, SaaS layouts and a safe incremental migration path.",
     "compare-native-css.md": "Syntyr CSS vs plain CSS: decide when a reusable design system pays off versus native browser CSS, custom properties and a smaller dependency surface.",
     "design-principles.md": "Learn shared UI design principles, accessible component states, semantic HTML compositions, and static palette contrast checks in Syntyr CSS.",
+    "agent-setup.md": "Connect Claude Code, Cursor, Codex and other coding agents to the Syntyr registry, then add HTML and CSS blocks to your project by name.",
     "ai-quickstart.md": "Install Syntyr CSS with AI coding agents using semantic HTML, real component classes, and version-aware, framework-neutral examples.",
     "semantic-components.md": "Copy HTML patterns for native suggestions, glossaries, highlights, ordered timelines, MathML, resources, disclosures, search, forms and responsive images.",
     "components.md": "Reference Syntyr CSS components, class names, design tokens, scopes, and semantic HTML patterns for lightweight application interfaces.",

@@ -43,7 +43,7 @@
 .syn-root .blocks-preview .syn-stat-value {font-size:clamp(1.5rem,2.5vw,2rem)}
 .syn-root .blocks-details summary {cursor:pointer;font-weight:650;min-height:2.5rem;align-content:center}
 .syn-root .blocks-source {margin:var(--syn-spacing-12, .75rem) 0 0;padding:1rem;border:1px solid var(--syn-border-subtle);border-radius:.3rem;max-width:100%;max-height:22rem;overflow:auto;background:var(--syn-surface-recessed);color:var(--syn-text);font:.78rem/1.55 var(--syn-mono);white-space:pre}
-.syn-root .blocks-copy {justify-self:start}
+.syn-root .blocks-copy,.syn-root .blocks-card > a.syn-button {justify-self:start}
 .syn-root .blocks-assets-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--syn-spacing-12, .75rem);margin-block:var(--syn-spacing-24, 1.5rem)}
 .syn-root .blocks-icons-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.75rem;margin-block:var(--syn-spacing-24, 1.5rem)}
 .syn-root .blocks-icon-card {min-width:0;padding:1rem;border:1px solid var(--syn-frame);border-radius:var(--syn-radius);background:var(--syn-surface)}

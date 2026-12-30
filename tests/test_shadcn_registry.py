@@ -12,7 +12,8 @@ MANIFEST = json.loads((ROOT / "blocks/manifest.json").read_text(encoding="utf-8"
 MODULES = {"core": "syntyr.core.css", "server": "syntyr.server.css", "recipes": "syntyr.recipes.css",
            "geometry": "syntyr.geometry.css", "symbols": "syntyr.symbols.css",
            "viz": "syntyr.viz.css", "geo": "syntyr.geo.css", "motion": "syntyr.motion.css",
-           "effects": "syntyr.effects.css", "utilities": "syntyr.utilities.css"}
+           "effects": "syntyr.effects.css", "utilities": "syntyr.utilities.css",
+           "semantic": "syntyr.semantic.css", "native-recipes": "syntyr.native-recipes.css"}
 
 
 class UniversalRegistryTests(unittest.TestCase):
@@ -60,6 +61,8 @@ class UniversalRegistryTests(unittest.TestCase):
         from scripts.build_cloudflare_site import source_files
         files = source_files()
         self.assertIn("registry/registry.json", files)
+        # shadcn lists @syntyr by requesting {name}.json with the name "registry".
+        self.assertEqual(files["registry/r/registry.json"], files["registry/registry.json"])
         for item in MANIFEST["blocks"]:
             self.assertIn("registry/r/" + item["id"] + ".json", files)
         self.assertNotIn("blocks/manifest.json", files)

@@ -121,6 +121,8 @@ class CloudflareSiteTests(unittest.TestCase):
                     approved_scripts += ('<script src="/assets/search-shortcut.js" defer></script>',)
                 if name in {prefix + "search/index.html" for prefix, _ in LOCALES.values()}:
                     approved_scripts += ('<script src="/assets/localized-search.js" defer></script>', '<script src="/assets/search-shortcut.js" defer></script>')
+                if name.startswith(("library/component/", "library/block/")):
+                    approved_scripts += ('<script src="/assets/piece.js" defer></script>',)
                 for approved in approved_scripts:
                     self.assertEqual(html.count(approved), 1, name)
                     html = html.replace(approved, "", 1)
