@@ -345,6 +345,51 @@ class _SemanticParser(HTMLParser):
         return result
 
 
+_HTML_TAGS = _VOID_TAGS | frozenset("""
+    a abbr address article aside audio b bdi bdo blockquote body button canvas
+    caption cite code colgroup data datalist dd del details dfn dialog div dl dt
+    em fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header
+    hgroup html i iframe ins kbd label legend li main map mark math menu meter
+    nav noscript object ol optgroup option output p picture pre progress q rp rt
+    ruby s samp script search section select slot small span strong style sub
+    summary sup svg table tbody td template textarea tfoot th thead time title
+    tr u ul var video""".split())
+
+
+def _implied_end_tags():
+    """Map a start tag to (tags it closes, tags that stop the search) pairs."""
+    # HTML "special" elements; address, div and p do not protect an open item.
+    special = frozenset("""
+        article aside blockquote body button caption center dd details dir dl dt
+        fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header
+        hgroup html iframe li main menu nav noscript object ol pre script search
+        section select style summary table tbody td template textarea tfoot th
+        thead title tr ul""".split())
+    button_scope = frozenset(
+        "html table caption td th button object template select svg math".split())
+    table = frozenset(("html", "table", "template"))
+    choices = frozenset(("html", "select", "datalist", "template"))
+    cells = ("td", "th")
+    rows = ("caption", "colgroup", "tr", *cells)
+    items = {"li": ("li",), "dt": ("dt", "dd"), "dd": ("dt", "dd")}
+    rules = {tag: [(frozenset(closes), special - set(closes))] for tag, closes in items.items()}
+    for tag in """address article aside blockquote center details dialog dir div dl dd dt
+            fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup
+            hr li main menu nav ol p pre search section summary table ul""".split():
+        rules.setdefault(tag, []).append((frozenset(("p",)), button_scope))
+    for tag, closes in {
+        "td": cells, "th": cells, "tr": rows,
+        **dict.fromkeys(("tbody", "thead", "tfoot"), (*rows, "tbody", "thead", "tfoot")),
+    }.items():
+        rules[tag] = [(frozenset(closes), table)]
+    rules["option"] = [(frozenset(("option",)), choices | {"optgroup"})]
+    rules["optgroup"] = [(frozenset(("option", "optgroup")), choices)]
+    return rules
+
+
+_IMPLIED_END_TAGS = _implied_end_tags()
+
+
 class _ContractParser(HTMLParser):
     """Opt-in checks of curated per-class contracts against literal HTML.
 
@@ -371,7 +416,23 @@ class _ContractParser(HTMLParser):
     def _is_component_tag(self, tag):
         """Custom elements and JSX components render an unknown element."""
         written = (self.get_starttag_text() or "")[1:len(tag) + 1]
-        return "-" in tag or "." in tag or (written[:1].isupper() and not written.isupper())
+        return "-" in tag or "." in tag or (
+            written[:1].isupper() and not (written.isupper() and tag in _HTML_TAGS))
+
+    def _close_implied(self, tag):
+        """Close elements whose optional end tag this start tag implies."""
+        for closes, barriers in _IMPLIED_END_TAGS.get(tag, ()):
+            first = None
+            for index in range(len(self.stack) - 1, -1, -1):
+                open_node = self.stack[index]
+                if open_node["component"] or open_node["tag"] in barriers:
+                    break
+                if open_node["tag"] in closes:
+                    first = index
+            if first is not None:
+                for node in self.stack[first:]:
+                    self._finish(node)
+                del self.stack[first:]
 
     def _report(self, node, code, message, severity="error", **details):
         self.diagnostics.append({"line": node["line"], "column": node["column"],
@@ -385,6 +446,8 @@ class _ContractParser(HTMLParser):
         value = " ".join(data.get(key) or "" for key in ("class", "classname"))
         dynamic = _is_dynamic(value)
         component = self._is_component_tag(tag)
+        if not component:
+            self._close_implied(tag)
         parent = self.stack[-1] if self.stack else None
         node = {
             "tag": tag, "attrs": data, "dynamic": dynamic or component,
@@ -409,7 +472,8 @@ class _ContractParser(HTMLParser):
                     node["label"] = label
         if not node["silent"] and (
                 any((data.get(key) or "").strip() for key in self._NAME_ATTRIBUTES)
-                or (tag in ("img", "input") and (data.get("alt") or "").strip())
+                or ((tag == "img" or (tag == "input" and self._input_type(data) == "image"))
+                    and (data.get("alt") or "").strip())
                 or tag == "slot" or component):  # projected content is unknowable
             self._mark_named(node)
             self._mark_named(*self.stack)
@@ -451,6 +515,10 @@ class _ContractParser(HTMLParser):
                              class_name=name)
         if self.complete_document:
             self.diagnostics.extend(self.misplaced)
+
+    @staticmethod
+    def _input_type(attrs):
+        return (attrs.get("type") or "text").strip().lower()
 
     @staticmethod
     def _mark_named(*nodes):
@@ -499,10 +567,13 @@ class _ContractParser(HTMLParser):
                           if self.rules[name].get("named"))
         if not required:
             return
-        if node["tag"] == "input" and (
-                (node["attrs"].get("type") or "").lower() in self._SELF_NAMED_INPUTS
-                or (node["attrs"].get("value") or "").strip()):
-            return
+        if node["tag"] == "input":
+            input_type = self._input_type(node["attrs"])
+            # A value is visible text only on a push button.
+            if (input_type in self._SELF_NAMED_INPUTS or input_type == "hidden"
+                    or _is_dynamic(input_type)
+                    or (input_type == "button" and (node["attrs"].get("value") or "").strip())):
+                return
         # A label may follow its control, so decide once everything is parsed.
         self.unnamed.append((node, required[0]))
 

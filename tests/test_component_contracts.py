@@ -39,6 +39,14 @@ class MetadataTests(unittest.TestCase):
     def test_exporter_rejects_unusable_rules(self):
         self.reject("exactly its classes", lambda c: c["Button"].pop("syn-button--ghost"))
         self.reject("invalid rule", lambda c: c["Button"]["syn-button"].update(elment=["a"]))
+        for key, value in (("elements", 7), ("elements", []), ("elements", "button"), ("elements", [7]),
+                           ("named", "yes"), ("kind", ["root"])):
+            with self.subTest(key=key, value=value):
+                self.reject("invalid value", lambda c: c["Button"]["syn-button"].update({key: value}))
+        self.reject("invalid value", lambda c: c["Button"].update({"syn-button": "root"}))
+        for key in ("base", "group"):
+            with self.subTest(key=key):
+                self.reject("invalid value", lambda c: c["Panel"]["syn-panel--cut"].update({key: ["x"]}))
         self.reject("needs a base", lambda c: c["Panel"]["syn-panel--cut"].pop("base"))
         self.reject("unknown classes", lambda c: c["Panel"]["syn-panel--cut"].update(base="syn-pannel"))
         self.reject("contradicts", lambda c: c["Record change pair"]["syn-record-fields"].pop("elements"))
@@ -50,9 +58,52 @@ class CheckerTests(unittest.TestCase):
                      '<Toggle.Root className="syn-button--primary syn-button--danger" />',
                      '<my-button class="syn-button syn-button--primary syn-button--danger"></my-button>',
                      '<OtpField className="syn-otp-input" />',
+                     '<CTA className="syn-button">Save</CTA>',
                      document('<my-addon class="syn-input-addon">$</my-addon>')):
             with self.subTest(html=html):
                 self.assertEqual(codes(html), [])
+
+    def test_uppercase_native_tags_are_still_checked(self):
+        self.assertEqual(codes('<DIV CLASS="syn-button">Save</DIV>'), ["contract-element"])
+        self.assertEqual(codes('<BUTTON CLASS="syn-button">Save</BUTTON>'), [])
+
+    def test_optional_end_tags_match_explicit_ones(self):
+        def header_misplaced(body):
+            return any(d["code"] == "misplaced-part" and d["class_name"] == "syn-file-item-header"
+                       for d in validate_html(document(body), CONTRACT, contracts=True))
+        item, header = '<li class="syn-file-item">', '<div class="syn-file-item-header">New</div>'
+        misplaced = (
+            f'<ol class="syn-file-queue">{item}Old%s<li>{header}</ol>',
+            f'<ol>{item}<div><p>Old%s<li>{header}</ol>',
+            f'<dl><dt class="syn-file-item">Old%s<dd>{header}</dl>',
+            f'<p class="syn-file-item">Old%s{header}',
+            f'<table><tr><td class="syn-file-item">Old%s<td>{header}</table>',
+            f'<table><tr class="syn-file-item"><td>Old%s<tr><td>{header}</table>',
+            f'<table><tbody class="syn-file-item"><tr><td>Old%s<tbody><tr><td>{header}</table>',
+        )
+        ends = ("</li>", "</p></div></li>", "</dt>", "</p>", "</td>", "</td></tr>", "</td></tr></tbody>")
+        for html, end in zip(misplaced, ends, strict=True):
+            for body in (html % "", html % end):
+                with self.subTest(body=body):
+                    self.assertTrue(header_misplaced(body))
+        for body in (f'<ul>{item}Outer<ul><li>{header}</ul></ul>',
+                     f'<ul>{item}<section><ul><li>One<li>{header}</ul></section></ul>',
+                     f'<ul>{item}<Menu><li>{header}</li></Menu></ul>',
+                     f'<table><tr class="syn-file-item"><td><table><tr><td>{header}</table></table>',
+                     f'<table><tr class="syn-file-item"><td>One<td>{header}</table>'):
+            with self.subTest(body=body):
+                self.assertFalse(header_misplaced(body))
+
+    def test_only_push_buttons_are_named_by_their_value(self):
+        for attributes in ('type="image" src="x" value="save"', 'type="checkbox" value="x"',
+                           'value="x"', 'type="button"', 'type="button" alt="Save"'):
+            with self.subTest(attributes=attributes):
+                self.assertEqual(codes(f'<input class="syn-button" {attributes}>'), ["missing-accessible-name"])
+        for attributes in ('type="image" src="x" alt="Save"', 'type="button" value="Save"', 'type="submit"',
+                           'type="reset"', 'type="hidden" value="x"', 'type="{{ kind }}" value="x"',
+                           'type="checkbox" aria-label="Save"'):
+            with self.subTest(attributes=attributes):
+                self.assertEqual(codes(f'<input class="syn-button" {attributes}>'), [])
 
     def test_native_labels_name_a_control(self):
         button = '<button id="save" class="syn-button"></button>'

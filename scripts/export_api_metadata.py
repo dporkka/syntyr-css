@@ -478,6 +478,16 @@ CONTRACT_KEYS = {
 }
 
 
+def _valid_contract_value(key, value):
+    """Rule values reach the checker unguarded, so their types must be exact."""
+    if key == "named":
+        return isinstance(value, bool)
+    if key in ("kind", "base", "group"):
+        return isinstance(value, str) and bool(value)
+    return (isinstance(value, list) and bool(value)
+            and all(isinstance(item, str) and item for item in value))
+
+
 def validate_component_contracts(components, known_classes):
     """Require one well-formed, non-contradictory rule for every curated class."""
     rules = {}
@@ -488,6 +498,9 @@ def validate_component_contracts(components, known_classes):
             raise ValueError(f"{label} must describe exactly its classes: "
                              f"{sorted(set(contract) ^ set(component['classes']))}")
         for name, rule in contract.items():
+            if not isinstance(rule, dict) or not all(
+                    _valid_contract_value(key, value) for key, value in rule.items()):
+                raise ValueError(f"{label} has an invalid value in the rule for {name}: {rule}")
             allowed = CONTRACT_KEYS.get(rule.get("kind"))
             if allowed is None or set(rule) - allowed:
                 raise ValueError(f"{label} has an invalid rule for {name}: {rule}")
