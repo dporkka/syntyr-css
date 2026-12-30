@@ -45,6 +45,29 @@ class MetadataTests(unittest.TestCase):
 
 
 class CheckerTests(unittest.TestCase):
+    def test_components_with_unknown_markup_are_skipped(self):
+        for html in ('<Button className="syn-button--primary">Save</Button>',
+                     '<Toggle.Root className="syn-button--primary syn-button--danger" />',
+                     '<my-button class="syn-button syn-button--primary syn-button--danger"></my-button>',
+                     '<OtpField className="syn-otp-input" />',
+                     document('<my-addon class="syn-input-addon">$</my-addon>')):
+            with self.subTest(html=html):
+                self.assertEqual(codes(html), [])
+
+    def test_native_labels_name_a_control(self):
+        button = '<button id="save" class="syn-button"></button>'
+        for html in (f'<label for="save">Save</label>{button}', f'{button}<label for="save">Save</label>',
+                     f'{button}<label htmlFor="save">Save</label>',
+                     f'<label>Save {button}</label>', f'<label>{button} Save</label>'):
+            with self.subTest(html=html):
+                self.assertEqual(codes(html), [])
+        for html in (f'<label for="other">Save</label>{button}', f'<label for="save"></label>{button}',
+                     f'<label for="other">Save {button}</label>', f'<label>Save <input>{button}</label>',
+                     f'<template><label for="save">Save</label></template>{button}',
+                     '<label for="save">Save</label><a id="save" href="/" class="syn-button"></a>'):
+            with self.subTest(html=html):
+                self.assertEqual(codes(html), ["missing-accessible-name"])
+
     def test_reports_each_contract_violation(self):
         cases = {
             '<div class="syn-button">Save</div>': "contract-element",

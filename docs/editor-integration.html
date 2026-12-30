@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr&#x27;s editor integration is optional . Applications still consume ordinary prebuilt CSS, HTML, and custom properties without Node, JavaScript, or a…">
-  <meta name="syntyr-source-sha256" content="379b9ade5c2a12e0ebb092618a6bd2f5a085b39d3851c5780627df30413c45ff">
+  <meta name="syntyr-source-sha256" content="74e193776507f2a850a31e8ea21bf98ad13a172433b463c8241ea24cbe2122ca">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr editor autocomplete and metadata — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/editor-integration">
@@ -297,7 +297,7 @@ every class it lists. Add <code>--contracts</code> to check literal HTML against
 template expressions in <code>class</code>, custom elements and JSX components are not
 judged, and <code>misplaced-part</code> is reported only for complete documents, because a
 fragment's host may supply the ancestor. Accessible names are found by static
-inspection: <code>aria-labelledby</code> targets are not resolved here (use <code>--semantic</code>),
+inspection, including native <code>&lt;label&gt;</code> associations: <code>aria-labelledby</code> targets are not resolved here (use <code>--semantic</code>),
 and CSS-generated or script-inserted text is not seen. The pass covers curated
 classes only and does not replace accessibility testing.</p>
 <p>The Python checker is canonical; the optional native shadow and worker comparisons do not run with this option.

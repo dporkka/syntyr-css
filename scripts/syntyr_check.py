@@ -355,6 +355,7 @@ class _ContractParser(HTMLParser):
 
     _SELF_NAMED_INPUTS = frozenset(("submit", "reset"))
     _NAME_ATTRIBUTES = ("aria-label", "aria-labelledby", "title")
+    _LABELABLE = frozenset(("button", "input", "meter", "output", "progress", "select", "textarea"))
 
     def __init__(self, rules: dict[str, dict], *, design_bases=()):
         super().__init__(convert_charrefs=True)
@@ -363,6 +364,8 @@ class _ContractParser(HTMLParser):
         self.complete_document = False
         self.stack = []
         self.misplaced = []
+        self.labels = []
+        self.unnamed = []
         self.diagnostics = []
 
     def _is_component_tag(self, tag):
@@ -392,16 +395,26 @@ class _ContractParser(HTMLParser):
             "silent": tag in ("script", "style", "template") or "hidden" in data
                       or (data.get("aria-hidden") or "").lower() == "true"
                       or bool(parent and parent["silent"]),
-            "named": False,
+            "named": False, "component": component, "label": None,
         }
+        if not node["inert"]:
+            if tag == "label":
+                node["for"] = data.get("for", data.get("htmlfor"))
+                self.labels.append(node)
+            elif tag in self._LABELABLE and (data.get("type") or "").lower() != "hidden":
+                # A label without "for" names only its first control.
+                label = next((n for n in reversed(self.stack) if n["tag"] == "label"), None)
+                if label and label["for"] is None and not label.get("used"):
+                    label["used"] = True
+                    node["label"] = label
         if not node["silent"] and (
                 any((data.get(key) or "").strip() for key in self._NAME_ATTRIBUTES)
                 or (tag in ("img", "input") and (data.get("alt") or "").strip())
                 or tag == "slot" or component):  # projected content is unknowable
             self._mark_named(node)
             self._mark_named(*self.stack)
-        if not node["inert"]:
-            self._check(node, component)
+        if not node["inert"] and not component:
+            self._check(node)
         if tag in _VOID_TAGS:
             self._finish(node)
         else:
@@ -428,6 +441,14 @@ class _ContractParser(HTMLParser):
         for node in self.stack:
             self._finish(node)
         self.stack = []
+        targets = {label["for"] for label in self.labels if label["for"] and label["named"]}
+        for node, name in self.unnamed:
+            labelled = node["tag"] in self._LABELABLE and (
+                node["attrs"].get("id") in targets or (node["label"] and node["label"]["named"]))
+            if not labelled:
+                self._report(node, "missing-accessible-name",
+                             f"'{name}' has no accessible name; add visible text or aria-label.",
+                             class_name=name)
         if self.complete_document:
             self.diagnostics.extend(self.misplaced)
 
@@ -436,12 +457,12 @@ class _ContractParser(HTMLParser):
         for node in nodes:
             node["named"] = True
 
-    def _check(self, node, component):
+    def _check(self, node):
         groups = {}
         for name in sorted(node["classes"] & self.rules.keys()):
             rule = self.rules[name]
             elements = rule.get("elements")
-            if elements and not component and node["tag"] not in elements:
+            if elements and node["tag"] not in elements:
                 self._report(node, "contract-element",
                              f"'{name}' belongs on {_alternatives(elements)}, not <{node['tag']}>.",
                              class_name=name, allowed_elements=list(elements))
@@ -472,7 +493,7 @@ class _ContractParser(HTMLParser):
                              conflicting_classes=names)
 
     def _finish(self, node):
-        if node["inert"] or node["silent"] or node["named"]:
+        if node["component"] or node["inert"] or node["silent"] or node["named"]:
             return
         required = sorted(name for name in node["classes"] & self.rules.keys()
                           if self.rules[name].get("named"))
@@ -482,9 +503,8 @@ class _ContractParser(HTMLParser):
                 (node["attrs"].get("type") or "").lower() in self._SELF_NAMED_INPUTS
                 or (node["attrs"].get("value") or "").strip()):
             return
-        self._report(node, "missing-accessible-name",
-                     f"'{required[0]}' has no accessible name; add visible text or aria-label.",
-                     class_name=required[0])
+        # A label may follow its control, so decide once everything is parsed.
+        self.unnamed.append((node, required[0]))
 
 
 def _alternatives(elements) -> str:

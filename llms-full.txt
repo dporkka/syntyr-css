@@ -7645,7 +7645,7 @@ An omitted field means the class is unrestricted in that respect. Elements with
 template expressions in `class`, custom elements and JSX components are not
 judged, and `misplaced-part` is reported only for complete documents, because a
 fragment's host may supply the ancestor. Accessible names are found by static
-inspection: `aria-labelledby` targets are not resolved here (use `--semantic`),
+inspection, including native `<label>` associations: `aria-labelledby` targets are not resolved here (use `--semantic`),
 and CSS-generated or script-inserted text is not seen. The pass covers curated
 classes only and does not replace accessibility testing.
 
