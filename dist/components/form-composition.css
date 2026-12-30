@@ -4,7 +4,7 @@
   :where(.syn-root, .syn-root *) {
     &.syn-field {
       display: grid;
-      gap: .375rem;
+      gap: var(--syn-spacing-8);
       min-inline-size: 0;
     }
     &.syn-field > :where(.syn-help, .syn-error) { margin-block: 0; }

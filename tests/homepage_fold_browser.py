@@ -36,7 +36,7 @@ class HomepageFoldTests(unittest.TestCase):
             html = (ROOT / "index.html").read_text(encoding="utf-8")
             # Keep the browser test entirely local: the site has no runtime CSS CDN.
             for asset in ("dist/syntyr.core.css", "dist/syntyr.recipes.css",
-                          "dist/syntyr.effects.css"):
+                          "dist/syntyr.effects.css", "assets/play.css"):
                 link = f'<link rel="stylesheet" href="{asset}">'
                 css = (ROOT / asset).read_text(encoding="utf-8")
                 self.assertIn(link, html)

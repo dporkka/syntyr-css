@@ -6,9 +6,9 @@ export const syntyrMobileTokens = {
   "source": "src/tokens.css",
   "webRemBaselinePx": 16,
   "spacing": {
-    "1": 6,
+    "1": 4,
     "2": 12,
-    "3": 18,
+    "3": 16,
     "4": 28,
     "5": 40
   },
@@ -21,21 +21,21 @@ export const syntyrMobileTokens = {
   "themes": {
     "studio": {
       "colors": {
-        "bg": "#f5f7fb",
+        "bg": "#f8f9fa",
         "surface": "#ffffff",
-        "surface-hi": "#eaf0f8",
-        "text": "#15233a",
-        "muted": "#4b5d76",
-        "accent": "#2458c6",
+        "surface-hi": "#f1f2f4",
+        "text": "#171717",
+        "muted": "#52525b",
+        "accent": "#304ffe",
         "accent-2": "#176b80",
         "on-accent": "#ffffff",
-        "frame": "#b8c6d8",
-        "frame-strong": "#6685b2",
+        "frame": "#d7d9de",
+        "frame-strong": "#777b86",
         "danger": "#ad2637",
         "success": "#17694b",
         "warning": "#92500a"
       },
-      "radius": 4,
+      "radius": 8,
       "cut": 14.4
     },
     "grid": {
@@ -173,16 +173,16 @@ export const syntyrMobileTokens = {
     },
     "graphite": {
       "colors": {
-        "bg": "#141516",
-        "surface": "#1c1e20",
-        "surface-hi": "#272a2d",
-        "text": "#f0f1f2",
-        "muted": "#b6bac0",
-        "accent": "#c7d0db",
+        "bg": "#0a0a0b",
+        "surface": "#111214",
+        "surface-hi": "#1c1d21",
+        "text": "#f5f5f5",
+        "muted": "#a1a1aa",
+        "accent": "#91a4ff",
         "accent-2": "#9fb4cc",
-        "on-accent": "#181a1c",
-        "frame": "#6b7179",
-        "frame-strong": "#949ca5",
+        "on-accent": "#0a0a0b",
+        "frame": "#36373e",
+        "frame-strong": "#858895",
         "danger": "#ffa9a9",
         "success": "#9ce0b7",
         "warning": "#f2cb86"

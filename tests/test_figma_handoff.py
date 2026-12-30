@@ -14,13 +14,16 @@ class FigmaHandoffTests(unittest.TestCase):
         self.assertEqual(handoff["schema_version"], 1)
         self.assertEqual(handoff["root_font_px_assumption"], 16)
         tokens = {entry["css_variable"]: entry for entry in handoff["foundations"]}
-        self.assertEqual(tokens["--syn-space-1"]["figma_px"], 6)
+        self.assertEqual(tokens["--syn-space-1"]["figma_px"], 4)
         self.assertEqual(tokens["--syn-space-5"]["figma_px"], 40)
         self.assertEqual(tokens["--syn-control-height"]["figma_px"], 44)
-        self.assertEqual(tokens["--syn-radius"]["figma_px"], 4)
+        self.assertEqual(tokens["--syn-radius"]["figma_px"], 8)
         self.assertEqual(tokens["--syn-type-sm"]["figma_px"], 14)
-        self.assertIsNone(tokens["--syn-type-heading"]["figma_px"])
-        self.assertTrue(tokens["--syn-type-heading"]["requires_browser_validation"])
+        self.assertEqual(tokens["--syn-type-heading"]["figma_px"], 20)
+        self.assertFalse(tokens["--syn-spacing-16"]["requires_browser_validation"])
+        for role in ("page-gutter", "content-gap", "section-space", "panel-padding-default",
+                     "space-fluid-3", "type-page-title"):
+            self.assertTrue(tokens[f"--syn-{role}"]["requires_browser_validation"], role)
 
     def test_css_comments_cannot_override_real_source_values(self):
         from scripts.export_figma_handoff import scoped_declarations
@@ -41,6 +44,10 @@ class FigmaHandoffTests(unittest.TestCase):
         for name, height in (("compact", 36), ("comfortable", 44), ("spacious", 52)):
             self.assertEqual(densities[name]["--syn-control-height"]["figma_px"], height)
         self.assertNotIn("--syn-type-sm", densities["compact"])
+        self.assertTrue(densities["compact"]["--syn-control-height"]["requires_browser_validation"])
+        self.assertFalse(densities["comfortable"]["--syn-control-height"]["requires_browser_validation"])
+        self.assertTrue(densities["comfortable"]["--syn-panel-padding-default"]["requires_browser_validation"])
+        self.assertFalse(densities["spacious"]["--syn-panel-padding-default"]["requires_browser_validation"])
 
     def test_handoff_flags_incomplete_figma_kit_and_real_component_selectors(self):
         handoff = build_handoff()

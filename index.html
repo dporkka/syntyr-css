@@ -25,10 +25,10 @@
     .site-skip { position: absolute; inset-block-start: -10rem; inset-inline-start: 1rem; z-index: 20; }
     .site-skip:focus-visible { inset-block-start: 1rem; }
     .site-header { position: relative; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: .75rem; border-block-end: 1px solid var(--syn-border-subtle); }
-    .site-brand { display: inline-flex; align-items: center; min-block-size: 2rem; font: 750 1.15rem/1 var(--syn-font); letter-spacing: -.055em; }
+    .site-brand { gap: .5rem; color: var(--syn-text); text-decoration: none; display: inline-flex; align-items: center; min-block-size: 2.75rem; font: 750 1.15rem/1 var(--syn-font); letter-spacing: -.055em; }
     .site-brand span { color: var(--syn-muted); font-weight: 500; font-size: .8em; letter-spacing: 0; }
     .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
-    .site-nav a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm)/1.4 var(--syn-font-ui); }
+    .site-nav a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm)/1.4 var(--syn-font-ui); }
     .site-nav a:hover, .site-nav a:focus-visible { color: var(--syn-text); }
     .site-nav > a:last-child { color: var(--syn-accent); }
     .site-nav-group > summary { cursor: pointer; min-block-size: 44px; align-content: center; font: 600 var(--syn-type-sm)/1.4 var(--syn-font-ui); }
@@ -41,7 +41,7 @@
     .site-nav-panel a { min-block-size: 44px; padding-inline: .65rem; overflow-wrap: anywhere; }
     .site-nav-label { margin: .65rem .75rem .1rem; color: var(--syn-muted); font-weight: 650; font-size: var(--syn-type-xs); }
     @media (forced-colors: active) { .site-nav-panel { border-color: CanvasText; } }
-    .site-tertiary-link { display: inline-flex; align-items: center; min-block-size: 2rem; align-self: center; color: var(--syn-muted); text-underline-offset: .2em; font-size: .9rem; }
+    .site-tertiary-link { display: inline-flex; align-items: center; min-block-size: 2.75rem; align-self: center; color: var(--syn-muted); text-underline-offset: .2em; font-size: .9rem; }
     .site-mobile-menu { display: none; position: relative; margin-inline-start: auto; }
     .site-mobile-menu summary { cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 5rem; padding: .55rem .85rem; border: 1px solid var(--syn-border-subtle); border-radius: .4rem; background: var(--syn-surface); list-style: none; color: var(--syn-text); font-weight: 650; }
     .site-mobile-menu summary::-webkit-details-marker { display: none; }
@@ -50,52 +50,63 @@
     .site-mobile-menu nav { position: absolute; inset-block-start: calc(100% + .45rem); inset-inline-end: 0; z-index: 10; min-width: min(17rem, 84vw); display: grid; gap: .15rem; padding: .55rem; border: 1px solid var(--syn-border-subtle); border-radius: .55rem; background: var(--syn-surface); box-shadow: 0 20px 50px rgb(0 0 0 / 16%); }
     .site-mobile-menu nav a { display: flex; align-items: center; min-height: 44px; padding: .55rem .75rem; border-radius: .25rem; text-decoration: none; color: var(--syn-text); }
     .site-mobile-menu nav a:hover, .site-mobile-menu nav a:focus-visible { background: var(--syn-surface-hi); }
+    main > nav.syn-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; border-block-start: 1px solid var(--syn-frame); padding-block: .75rem; }
+    main > nav.syn-cluster a { display: inline-flex; align-items: center; min-block-size: 2.75rem; font: 600 var(--syn-type-sm)/1.5 var(--syn-font-ui); text-underline-offset: .25em; }
+    main > nav.syn-cluster a:first-child { margin-inline-end: auto; }
     .site-hero { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); }
-    .site-kicker { display: inline-flex; flex-wrap: wrap; max-inline-size: 100%; overflow-wrap: anywhere; align-items: center; gap: .65rem; color: var(--syn-accent); font: 700 .78rem/1.5 var(--syn-font-ui); letter-spacing: .11em; text-transform: uppercase; }
+    .site-kicker { display: inline-flex; flex-wrap: wrap; max-inline-size: 100%; overflow-wrap: anywhere; align-items: center; gap: .75rem; color: var(--syn-accent); font: 600 var(--syn-type-sm)/1.5 var(--syn-font-ui); }
     .site-kicker::before { content: ""; display: inline-block; inline-size: 1.25rem; block-size: 2px; background: currentColor; }
-    .site-hero h1 { margin-block: .7rem .9rem; max-inline-size: 14ch; font: 690 clamp(2.65rem, 4.5vw + .6rem, 5rem)/1.03 var(--syn-font-display); letter-spacing: -.075em; overflow-wrap: anywhere; }
+    .site-hero h1 { margin-block: .75rem 1rem; max-inline-size: 16ch; text-wrap: balance; font: 690 clamp(2.5rem, 4vw + .5rem, 4.5rem)/1.03 var(--syn-font-display); letter-spacing: -.055em; overflow-wrap: anywhere; }
     .site-hero h1 em { color: var(--syn-accent); font-style: normal; }
     .site-lede { max-inline-size: 52ch; color: var(--syn-muted); font-size: clamp(1rem, 1rem + .2vw, 1.15rem); line-height: 1.5; }
-    .site-hero .syn-actions { margin-block: 1rem .7rem; }
-    .site-hero-resources { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; margin: 0 0 .65rem; font: 600 .85rem/1.5 var(--syn-font-ui); }
-    .site-hero-resources a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--syn-accent); text-underline-offset: .2em; }
-    .site-trust { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; padding: 0; list-style: none; color: var(--syn-muted); font-size: .85rem; }
-    .site-trust li { display: flex; align-items: center; gap: .4rem; }
-    .site-trust li::before { content: ""; inline-size: .4rem; block-size: .4rem; border-radius: 100%; background: var(--syn-success); }
-    .site-preview-source { border: 1px solid var(--syn-border-subtle); border-radius: .6rem; background: var(--syn-surface); padding: .7rem 1rem 1rem; }
-    .site-preview-source summary { cursor: pointer; font: 650 .85rem/1.5 var(--syn-font-ui); color: var(--syn-text); min-height: 2.3rem; padding-block: .4rem; }
+    .site-hero .syn-actions { margin-block: 1.5rem .5rem; }
+    .site-hero-resources { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; margin: 0; font: 600 .85rem/1.5 var(--syn-font-ui); }
+    .site-hero-resources a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--syn-accent); text-underline-offset: .2em; }
+    .site-preview-source { border: 1px solid var(--syn-border-subtle); border-radius: .6rem; background: var(--syn-surface); padding: .25rem 1rem; }
+    .site-preview-source summary { cursor: pointer; font: 650 .85rem/1.5 var(--syn-font-ui); color: var(--syn-text); min-height: 2.75rem; padding-block: .75rem; }
     .site-preview-source summary:hover, .site-preview-source summary:focus-visible { color: var(--syn-accent); }
-    .site-preview-source pre { margin-block: .7rem; font-size: .75rem; line-height: 1.6; }
+    .site-preview-source pre { margin-block: .75rem; font-size: .75rem; line-height: 1.6; }
     .site-preview-code { padding: 1rem; background: var(--syn-surface-recessed); color: var(--syn-text); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--syn-border-subtle); font-family: var(--syn-mono); }
-    .site-preview-source .syn-caption { margin: 0; }
-    .site-hero-gallery { min-width: 0; display: grid; gap: .75rem; }
-    .site-hero-palette-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
-    .site-palette-link { min-width: 0; display: flex; align-items: center; gap: .55rem; padding: .65rem .75rem; border: 1px solid var(--syn-frame); border-radius: .45rem; background: var(--syn-surface); color: var(--syn-text); text-decoration: none; font: 650 .8rem/1.3 var(--syn-font-ui); }
-    .site-palette-link::before { content: ""; flex: none; inline-size: .65rem; block-size: .65rem; border-radius: .15rem; background: var(--syn-accent); box-shadow: 0 0 0 2px var(--syn-bg); }
-    .site-palette-link:hover { border-color: var(--syn-accent); }
-    .site-palette-link:focus-visible { outline-color: var(--syn-accent); }
-    .site-preview-board { min-width: 0; border: 1px solid var(--syn-frame); border-radius: .9rem; background: var(--syn-surface); box-shadow: 0 18px 60px rgb(15 35 60 / 9%); overflow: hidden; }
-    .site-window-top { padding: .85rem 1rem; border-block-end: 1px solid var(--syn-border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .8rem; color: var(--syn-muted); }
-    .site-window-dots { display: flex; gap: .4rem; }
-    .site-window-dots span { inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: var(--syn-frame); }
-    .site-window-dots span:first-child { background: var(--syn-accent); }
-    .site-preview-body { display: grid; grid-template-columns: 6rem minmax(0, 1fr); min-height: 20rem; }
-    .site-preview-rail { padding: 1rem .6rem; border-inline-end: 1px solid var(--syn-border-subtle); background: var(--syn-surface-recessed); }
-    .site-preview-rail span { display: block; block-size: .45rem; margin: .85rem .2rem 1.35rem; background: var(--syn-frame); opacity: .6; border-radius: 1rem; }
-    .site-preview-rail span:nth-child(2) { background: var(--syn-accent); opacity: 1; }
-    .site-preview-main { min-width: 0; padding: clamp(.85rem, 3vw, 1.5rem); }
-    .site-preview-main > p { margin-block-end: .75rem; }
-    .site-preview-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
-    .site-mini-metric { border: 1px solid var(--syn-border-subtle); border-radius: .45rem; padding: .9rem; min-width: 0; }
-    .site-mini-metric strong { display: block; font: 680 clamp(1.1rem, 2.7vw, 1.75rem)/1.2 var(--syn-font-ui); letter-spacing: -.03em; }
+    .site-preview-source .syn-caption { margin: 0 0 .75rem; }
+    .site-hero-gallery { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    .site-picker-head, .site-window-top, .site-chart-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+    .site-picker-head { font-size: var(--syn-type-sm); }
+    .site-picker-head a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+    .site-hero-palette-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); gap: .5rem; }
+    .site-palette-link { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .5rem .25rem; min-block-size: 2.75rem; cursor: pointer; border: 1px solid var(--syn-frame); border-radius: .5rem; background: var(--syn-surface); color: var(--syn-text); font: 650 var(--syn-type-sm)/1.4 var(--syn-font-ui); }
+    .site-palette-link input { margin: 0; inline-size: 1rem; block-size: 1rem; accent-color: var(--syn-accent); cursor: pointer; }
+    .site-palette-link:has(:checked) { box-shadow: inset 0 0 0 2px var(--syn-accent); }
+    .site-palette-link:has(:focus-visible) { outline: 3px solid var(--syn-text); outline-offset: 3px; }
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+      .site-palette-link { transition: transform var(--syn-duration-fast) var(--syn-ease); }
+      .site-palette-link:hover { transform: translateY(-2px); }
+    }
+    @supports not selector(:has(*)) {
+      .site-hero-palette-nav, #preview-label, .sample-graphite, .sample-grid, .sample-noir { display: none; }
+    }
+    /* The same selection controls the sample and the copyable attribute. */
+    .site-hero-gallery:not(:has(#preview-studio:checked)) .sample-studio,
+    .site-hero-gallery:not(:has(#preview-graphite:checked)) .sample-graphite,
+    .site-hero-gallery:not(:has(#preview-grid:checked)) .sample-grid,
+    .site-hero-gallery:not(:has(#preview-noir:checked)) .sample-noir { display: none; }
+    .site-preview-board { min-inline-size: 0; border: 1px solid var(--syn-frame); border-radius: .75rem; background: var(--syn-bg); color: var(--syn-text); box-shadow: 0 12px 32px rgb(15 35 60 / 10%); }
+    .site-theme-inventory > summary { min-block-size: 2.75rem; align-content: center; cursor: pointer; font-weight: 600; }
+    .site-window-top { padding: .75rem 1rem; border-block-end: 1px solid var(--syn-frame); font-size: var(--syn-type-sm); }
+    .site-window-top span, .site-chart-title span { color: var(--syn-muted); }
+    .site-preview-main { padding: 1rem; }
+    .site-preview-metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .75rem; }
+    .site-mini-metric { padding: .75rem; min-width: 0; }
+    .site-mini-metric strong { display: block; font: 680 clamp(1.25rem, 2vw, 1.75rem)/1.3 var(--syn-font-ui); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
     .site-mini-metric small { color: var(--syn-muted); }
-    .site-chart { margin-block-start: 1rem; display: flex; gap: .45rem; align-items: end; block-size: 6.3rem; border-block-end: 1px solid var(--syn-border-subtle); padding: .5rem .25rem 0; }
-    .site-chart span { flex: 1; block-size: var(--bar); background: color-mix(in srgb, var(--syn-accent) 45%, var(--syn-surface-hi)); border-radius: .2rem .2rem 0 0; }
-    .site-chart span:last-child { background: var(--syn-accent); }
-    .site-section { padding-block: clamp(2.5rem, 6vw, 5rem); border-block-start: 1px solid var(--syn-border-subtle); scroll-margin-block-start: 1.5rem; }
+    .site-chart-title { margin-block: 1rem .75rem; font-size: var(--syn-type-sm); }
+    .site-chart { display: flex; flex-wrap: wrap; gap: .5rem; background: repeating-linear-gradient(to top, var(--syn-frame) 0 1px, transparent 1px 25%) top / 100% 6rem no-repeat; }
+    .site-chart span { flex: 1 0 3ch; text-align: center; color: var(--syn-muted); font: 500 var(--syn-type-xs)/1.5 var(--syn-font-ui); }
+    .site-chart span::before { content: ""; display: block; margin: calc(6rem - var(--bar)) auto .5rem; block-size: var(--bar); max-inline-size: 3rem; background: color-mix(in srgb, var(--syn-accent) 60%, var(--syn-surface)); border-radius: .25rem .25rem 0 0; }
+    .site-chart span:last-child::before { background: var(--syn-accent); }
+    .site-section { padding-block: var(--syn-section-space); border-block-start: 1px solid var(--syn-border-subtle); scroll-margin-block-start: 1.5rem; }
     .site-section-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; margin-block-end: 2rem; }
     .site-section-head > div { min-inline-size: 0; max-inline-size: 100%; }
-    .site-section-title { margin: .5rem 0 0; font: 660 clamp(1.9rem, 1.35rem + 2.5vw, 3rem)/1.14 var(--syn-font-display); letter-spacing: -.055em; }
+    .site-section-title { margin: .5rem 0 0; font: 600 clamp(1.5rem, 1rem + 2vw, 2.25rem)/1.2 var(--syn-font-display); letter-spacing: -.035em; }
     .site-section-intro { margin: .65rem 0 0; max-inline-size: 55ch; color: var(--syn-muted); }
     .site-kit-grid { display:grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items:center; gap: clamp(1.4rem, 4vw, 3.5rem); }
     .site-kit-figure { margin:0; min-width:0; border:1px solid var(--syn-frame); border-radius:.75rem; background:var(--syn-surface); overflow:hidden; }
@@ -111,7 +122,7 @@
     .site-showcase-card h3 { margin: 0; font: 650 1.3rem/1.22 var(--syn-font-display); letter-spacing: -.025em; }
     .site-showcase-card p { margin: 0; color: var(--syn-muted); }
     .site-showcase-card > .syn-button { align-self: flex-start; margin-block-start: auto; }
-    .site-showcase-card > .site-secondary-link { display: inline-flex; align-items: center; min-block-size: 2rem; align-self: flex-start; color: var(--syn-accent); font: 600 .83rem/1.5 var(--syn-font-ui); text-underline-offset: .2em; }
+    .site-showcase-card > .site-secondary-link { display: inline-flex; align-items: center; min-block-size: 2.75rem; align-self: flex-start; color: var(--syn-accent); font: 600 .83rem/1.5 var(--syn-font-ui); text-underline-offset: .2em; }
     .site-section-links { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.2rem; }
     .site-section-links a { min-inline-size: 0; overflow-wrap: anywhere; }
     .site-preview { margin-block: .5rem 1rem; border: 1px solid var(--syn-border-subtle); border-radius: .45rem; min-width: 0; min-height: 10rem; padding: 1.1rem; background: var(--syn-bg); display: grid; align-content: center; gap: .6rem; overflow: hidden; }
@@ -124,7 +135,7 @@
     .site-preview-rule { inline-size: 2.8rem; block-size: 3px; background: var(--syn-accent); }
     .site-console-line { min-inline-size: 0; font: .78rem/1.8 var(--syn-mono); white-space: normal; overflow-wrap: anywhere; }
     .site-console-line strong { color: var(--syn-accent); font-weight: 700; }
-    .site-theme-comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 1.7rem 1.25rem; }
+    .site-theme-comparison { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--syn-spacing-16); margin-block: var(--syn-spacing-28) var(--syn-spacing-20); }
     .site-compare-card { min-width: 0; padding: 1rem; border: 1px solid var(--syn-frame); border-radius: .7rem; background: var(--syn-bg); color: var(--syn-text); }
     .site-compare-card h3 { font: 650 1rem/1.25 var(--syn-font-ui); margin: 0; }
     .site-compare-card header { display: flex; justify-content: space-between; gap: .5rem; align-items: center; margin-block-end: .85rem; }
@@ -156,7 +167,7 @@
     .site-native .syn-details { flex-basis: 100%; }
     .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 2rem 3rem; border-block-start: 1px solid var(--syn-border-subtle); }
     .site-footer nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
-    .site-footer a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--syn-muted); font-size: var(--syn-type-sm); }
+    .site-footer a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--syn-muted); font-size: var(--syn-type-sm); }
     @media (max-width: 70rem) {
       .site-header { flex-wrap: wrap; }
       .site-nav { display: none; }
@@ -179,7 +190,6 @@
     @media (max-width: 53rem) {
       .site-hero, .site-try, .site-quickstart { grid-template-columns: minmax(0, 1fr); }
       .site-hero { gap: clamp(1rem, 3vw, 1.5rem); }
-      .site-preview-board { max-inline-size: 38rem; }
     }
     @media (max-width: 32rem) {
       /* Enlarged text can make the brand and menu wider than a phone.
@@ -188,27 +198,28 @@
       .site-hero { padding-block: 1.5rem 2rem; }
       .site-hero h1 { font-size: clamp(2.25rem, 10vw, 3.4rem); }
       .site-lede { font-size: 1rem; line-height: 1.5; }
-      .site-preview-body { grid-template-columns: 3.3rem minmax(0, 1fr); }
-      .site-preview-rail { padding-inline: .35rem; }
-      .site-mini-metric { padding: .6rem; }
-      .site-trust { gap: .4rem .85rem; font-size: .8rem; }
-      .site-palette-link { justify-content: center; padding: .55rem .35rem; gap: .35rem; font-size: .75rem; }
+      .site-preview-main { padding: .75rem; }
+      .site-chart { gap: .25rem; }
     }
     @media (prefers-reduced-motion: reduce) { .site-skip { scroll-behavior: auto; } }
     @media (forced-colors: active) {
-      .site-kicker::before, .site-trust li::before, .site-preview-rule { background: CanvasText; }
+      .site-kicker::before, .site-preview-rule { background: CanvasText; }
       .site-palette-link { border-color: CanvasText; }
-      .site-palette-link::before { background: Highlight; box-shadow: none; }
+      .site-palette-link:has(:focus-visible) { outline-color: Highlight; }
       .site-preview-board, .site-showcase-card, .site-preview, .site-mini-metric, .site-theme-swatch, .site-compare-card, .site-compare-main, .site-try, .site-code, .site-mobile-menu nav { border-color: CanvasText; }
-      .site-chart span, .site-preview-bars span, .site-compare-bars i, .site-theme-swatch::before { background: Highlight; }
+      .site-chart span::before, .site-preview-bars span, .site-compare-bars i, .site-theme-swatch::before { background: Highlight; }
     }
   </style>
+  <link rel="stylesheet" href="dist/syntyr.native-recipes.css">
+  <link rel="stylesheet" href="assets/play.css">
 </head>
 <body class="syn-root syn-page" data-syn-theme="studio" id="top">
   <a href="#main" class="syn-button site-skip">Skip to main content</a>
   <div class="syn-shell">
     <header class="site-header">
-      <a class="site-brand" href="#top" aria-label="Syntyr CSS home">SYNTYR <span>/ CSS</span></a>
+      <a class="site-brand" href="#top" aria-label="Syntyr CSS home"><img src="assets/syntyr-mark.svg" width="32" height="32" alt="">SYNTYR <span>/ CSS</span></a>
+      <button hidden class="mode" aria-label="Dark mode" aria-pressed="false"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><use href="#moon"/></svg></button>
+      <!-- public-library-nav -->
       <nav class="site-nav" aria-label="Main navigation">
         <details class="site-nav-group" name="site-category">
           <summary>Explore</summary>
@@ -275,76 +286,56 @@
     </header>
 
     <main id="main">
+      <svg hidden style="display:none" aria-hidden="true"><defs><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></symbol><symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol><symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol><symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7m5 10a3 3 0 0 0 4 0"/></symbol><symbol id="box" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7Zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></defs></svg>
       <section class="site-hero" aria-labelledby="hero-title">
         <div>
-          <span class="site-kicker">Native HTML. Intentional design.</span>
-          <h1 id="hero-title">Build expressive interfaces. <em>Own the markup.</em></h1>
-          <p class="site-lede">Discover reusable components, website blocks, motion and design tools. Build accessible SaaS dashboards and websites with native HTML, lightweight CSS and any framework—or none.</p>
-          <p class="syn-caption">Published now: <a href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css">v0.3.0-alpha.4 core CSS</a>. The alpha.5 playground and additional blocks are unreleased source previews.</p>
+
+          <p class="syn-caption"><a href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download published alpha.4 CSS</a> · <a href="docs/playground.html">unreleased alpha.5 playground</a></p>
+          <h1 id="hero-title">Beautiful UI.<br><em>Native HTML.</em></h1>
+          <p class="site-lede">Accessible components and responsive layouts in lightweight CSS. Use any framework, or none at all.</p>
+
           <div class="syn-actions">
-            <a class="syn-button syn-button--primary" href="docs/catalog.html">Explore the library</a>
-            <a class="syn-button syn-button--outline" href="#quickstart">Get started</a>
-            <a class="syn-button" href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download published alpha.4 CSS</a>
+            <a class="syn-button syn-button--primary" href="#quickstart">Get started</a>
+            <a class="syn-button syn-button--outline" href="docs/catalog.html">Explore the library</a>
           </div>
           <p class="site-hero-resources">
             <a href="docs/#install">Installation guide</a>
-            <a href="docs/playground.html">Explore the alpha.5 playground</a>
             <a href="docs/console-kit.html">Console Kit concept</a>
-            <a href="docs/products.html">Products and roadmap</a>
           </p>
-          <p class="syn-caption">Considering a switch? <a href="docs/tailwind-alternative.html">Compare Syntyr, Tailwind and plain CSS</a> before choosing.</p>
-          <ul class="site-trust" aria-label="Library characteristics">
-            <li>MIT-licensed core</li>
-            <li>Zero required runtime JavaScript</li>
-            <li>No external fonts or assets</li>
-          </ul>
         </div>
 
-        <div class="site-hero-gallery">
-          <nav class="site-hero-palette-nav" aria-label="Explore published themes">
-            <a class="site-palette-link" data-syn-theme="studio" href="#theme-comparison">Studio</a>
-            <a class="site-palette-link" data-syn-theme="grid" href="#theme-comparison">Grid</a>
-            <a class="site-palette-link" data-syn-theme="noir" href="#theme-comparison">Noir</a>
-          </nav>
-          <div class="site-preview-board" data-syn-theme="grid" role="img" aria-label="Illustrative Grid-themed SaaS dashboard with navigation, key metrics and a chart. No live data.">
-          <div class="site-window-top"><span class="site-window-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>GRID / SAMPLE INTERFACE</span></div>
-          <div class="site-preview-body" aria-hidden="true">
-            <div class="site-preview-rail"><span></span><span></span><span></span><span></span></div>
-            <div class="site-preview-main">
-              <p class="syn-heading">Overview</p>
-              <div class="syn-kpi-grid site-preview-metrics">
-                <article class="syn-app-card site-mini-metric"><small>Revenue</small><strong>$24,680</strong></article>
-                <article class="syn-app-card site-mini-metric"><small>Active projects</small><strong>18</strong></article>
-              </div>
-              <div class="site-chart">
-                <span style="--bar:40%"></span><span style="--bar:58%"></span><span style="--bar:48%"></span>
-                <span style="--bar:75%"></span><span style="--bar:62%"></span><span style="--bar:91%"></span>
-              </div>
-              <progress class="syn-meter" value="82" max="100">82%</progress>
-              <p class="syn-caption">ILLUSTRATIVE SAMPLE · NO LIVE DATA</p>
-            </div>
-          </div>
-          </div>
-          <details class="site-preview-source" data-syn-theme="grid">
-            <summary>View the HTML for these cards</summary>
-            <pre class="site-preview-code"><code>&lt;link rel="stylesheet" href="syntyr.core.css"&gt;
-&lt;link rel="stylesheet" href="syntyr.recipes.css"&gt;
-&lt;section class="syn-root" data-syn-theme="grid"&gt;
-  &lt;div class="syn-kpi-grid"&gt;
-    &lt;article class="syn-app-card"&gt;
-      &lt;small&gt;Revenue&lt;/small&gt;
-      &lt;strong&gt;$24,680&lt;/strong&gt;
-    &lt;/article&gt;
-    &lt;article class="syn-app-card"&gt;
-      &lt;small&gt;Active projects&lt;/small&gt;
-      &lt;strong&gt;18&lt;/strong&gt;
-    &lt;/article&gt;
-  &lt;/div&gt;
-&lt;/section&gt;</code></pre>
-            <p class="syn-caption">Uses the actual Syntyr card and grid recipes, with example-specific preview styling. Copy the HTML, then bind your own data.</p>
-          </details>
-        </div>
+        <div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i><img src="assets/stack.webp" alt="" width="1280" height="1080"></div>
       </section>
+      <div class="atelier"><section id="play" hidden><div class="wrap">
+<div class="heading"><h2>Component playground</h2><div class="view" role="group" aria-label="View">
+<button aria-pressed="true" id="preview"><svg><use href="#eye"/></svg>Preview</button><button aria-pressed="false" id="source"><svg><use href="#code"/></svg>Code</button>
+</div></div>
+<div class="examples">
+<article class="syn-panel sales">
+<div class="row"><h3 class="syn-card-heading">Revenue</h3><select aria-label="Revenue period" id="period"><option>Last 30 days</option><option>Last 7 days</option></select></div>
+<div class="figure" aria-live="polite"><strong>$48,295</strong><span>↗ 18.6%</span></div>
+<svg class="chart" viewBox="0 0 320 112" preserveAspectRatio="none" role="img" aria-label="Sample revenue trend">
+<defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".18"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+<path stroke="var(--line)" stroke-dasharray="3 4" d="M0 12H320M0 44H320M0 76H320M0 108H320"/>
+<path id="area" fill="url(#fade)" stroke="none"/><path id="trend" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="axis"></div></article>
+<article class="syn-panel access">
+<div class="row"><h3 class="syn-card-heading">Team access</h3><button class="syn-button syn-button--small" id="invite"><svg><use href="#plus"/></svg>Add member</button></div>
+<ul>
+<li><span class="avatar">AR</span><div>Alex Rivera<small>alex@example.com</small></div><span class="owner">Owner</span></li>
+<li><span class="avatar">MK</span><div>Mina Kim<small>mina@example.com</small></div><select aria-label="Mina Kim’s role"><option>Editor</option><option>Viewer</option></select></li>
+<li><span class="avatar">JT</span><div>Jules Tan<small>jules@example.com</small></div><select aria-label="Jules Tan’s role"><option>Viewer</option><option>Editor</option></select></li>
+</ul></article>
+<article class="syn-panel alerts"><div class="row"><h3 class="syn-card-heading">Notifications</h3></div>
+<label class="syn-switch-control"><svg><use href="#mail"/></svg><span>Email updates<small>Weekly activity summary</small></span><input type="checkbox" role="switch" checked></label>
+<label class="syn-switch-control"><svg><use href="#bell"/></svg><span>Push notifications<small>Mentions and replies</small></span><input type="checkbox" role="switch"></label>
+<label class="syn-switch-control"><svg><use href="#box"/></svg><span>Product news<small>New features and releases</small></span><input type="checkbox" role="switch" checked></label>
+</article></div>
+<div class="code syn-panel" hidden><div class="row"><select id="example" aria-label="Component code"><option>Revenue</option><option>Team access</option><option>Notifications</option></select><button class="syn-button syn-button--small copy">Copy HTML</button></div><pre tabindex="0"><code></code></pre><p>Static HTML. Apply the core and example styles, add native recipes for switches and add <code>syn-root atelier</code> to the body.</p><a href="dist/syntyr.core.css" download>Download Syntyr core ↓</a><a href="dist/syntyr.native-recipes.css" download>Download native recipes ↓</a><a href="assets/play.css" download>Download preview styles ↓</a></div>
+<div class="row end"><span>Sample data · Changes stay in this preview</span><a href="docs/catalog.html">All components <svg><use href="#arrow"/></svg></a></div>
+</div></section><dialog class="syn-dialog" id="add" aria-labelledby="add-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="add-title">Add member</h2><p>Try this interaction locally. No email will be sent.</p><form id="member"><label>Name<input class="syn-input" required maxlength="30" autocomplete="off" name="name" autofocus pattern=".*\S.*"></label><label>Email<input class="syn-input" required type="email" autocomplete="off" name="email" maxlength="65"></label><button class="syn-button syn-button--primary">Add member</button></form></dialog>
+</div>
 
       <section class="site-section site-quickstart" id="quickstart" aria-labelledby="quickstart-title">
         <div class="site-quickstart-copy">
@@ -372,37 +363,26 @@
         </div>
       </section>
 
-      <section class="site-section" id="console-kit" aria-labelledby="console-kit-title">
-        <div class="site-kit-grid">
-          <figure class="site-kit-figure">
-            <a href="docs/console-kit.html" aria-label="See original Syntyr Console Kit prototype previews">
-              <img src="docs/previews/studio-overview.webp" loading="lazy" decoding="async" width="1120" height="700" alt="Studio dashboard prototype screenshot with fictional operational metrics and navigation">
-            </a>
-            <figcaption>Studio dashboard / genuine screenshot / fictional data</figcaption>
-          </figure>
-          <div class="site-kit-copy">
-            <span class="site-kicker">Separate commercial product research</span>
-            <h2 class="site-section-title" id="console-kit-title">A complete console, not just components.</h2>
-            <p class="site-section-intro">Syntyr Console Kit is a PRIVATE PROTOTYPE: 12 current static SaaS screen types across Studio, Grid and Noir, with eight approved public screenshots. Built for developers integrating server-rendered HTML, Go templates, HTMX, Astro or other backends.</p>
-            <p class="site-kit-meta">NOT FOR SALE · $59 introductory price hypothesis · no checkout or preorder</p>
-            <a class="syn-button syn-button--primary" href="docs/console-kit.html">See the Console Kit concept</a>
-            <a class="site-tertiary-link" href="docs/products.html#which-premium">Which is right for me? Pro vs Studio</a>
-            <a class="site-tertiary-link" href="docs/integration-services.html">Need custom integration? Discuss a scoped project</a>
-            <p class="syn-caption">All current Syntyr CSS, free themes, components and examples remain MIT licensed. The proposed kit is separately authored and not available for purchase.</p>
-          </div>
+      <section class="site-section" aria-labelledby="featured-title">
+        <h2 class="site-section-title" id="featured-title">Start with a component.</h2>
+        <div class="featured-patterns">
+          <a href="docs/catalog.html#catalog-buttons-title"><strong>Buttons</strong><span>Compare sizes and action styles</span></a>
+          <a href="docs/catalog.html#catalog-tables-title"><strong>Data tables</strong><span>Structure rows and column headers</span></a>
+          <a href="docs/catalog.html#catalog-alerts-title"><strong>Alerts</strong><span>Show feedback and recovery steps</span></a>
         </div>
+        <a class="site-tertiary-link" href="docs/catalog.html">Browse all components and copy HTML</a>
       </section>
 
       <section class="site-section" id="showcase" aria-labelledby="showcase-title">
         <div class="site-section-head">
-          <div><span class="site-kicker">Use cases</span><h2 class="site-section-title" id="showcase-title">One foundation. Three directions.</h2>
-          <p class="site-section-intro">Each demo uses the same semantic HTML and CSS building blocks. The visual identity is a theme choice, not a framework rewrite. <a href="docs/how-to.html">Follow practical How-To guides</a> to build your own.</p></div>
+          <div><h2 class="site-section-title" id="showcase-title">Complete interface examples</h2>
+          <p class="site-section-intro">Explore a dashboard, a business site and a console built with the same HTML components. <a href="docs/how-to.html">Follow practical How-To guides</a> to build your own.</p></div>
           <a href="docs/catalog.html">Search and copy components</a>
         </div>
         <div class="site-showcase-grid">
           <article class="site-showcase-card syn-panel" id="studio" data-syn-theme="studio" aria-labelledby="studio-title">
-            <span class="syn-eyebrow">01 / Studio · SaaS</span>
-            <h3 id="studio-title">Operational clarity</h3>
+
+            <h3 id="studio-title">SaaS dashboard</h3>
             <p>Professional dashboards, records, filters and density-aware workspaces.</p>
             <div class="site-preview" aria-hidden="true">
               <span class="site-preview-title">Monthly activity</span>
@@ -413,8 +393,8 @@
             <a class="site-secondary-link" href="examples/saas-workflows.html">See workflow example</a>
           </article>
           <article class="site-showcase-card syn-panel" id="business" data-syn-theme="minimal" aria-labelledby="business-title">
-            <span class="syn-eyebrow">02 / Minimal · Business</span>
-            <h3 id="business-title">Quiet confidence</h3>
+
+            <h3 id="business-title">Business website</h3>
             <p>Readable marketing pages with strong typography and restrained surfaces.</p>
             <div class="site-preview" aria-hidden="true">
               <span class="site-preview-title">NORTHSTAR / SYSTEMS</span>
@@ -426,8 +406,8 @@
             <a class="site-secondary-link" href="examples/industry-sites/index.html">Browse industry website starters</a>
           </article>
           <article class="site-showcase-card syn-panel" id="grid" data-syn-theme="grid" aria-labelledby="grid-title">
-            <span class="syn-eyebrow">03 / Grid · Futuristic</span>
-            <h3 id="grid-title">Technical character</h3>
+
+            <h3 id="grid-title">Operations console</h3>
             <p>Bold command surfaces and cinematic cyberpunk treatments, always opt-in.</p>
             <div class="site-preview syn-horizon" aria-hidden="true">
               <span class="site-console-line"><strong>SYS://</strong> NETWORK STATUS</span>
@@ -443,42 +423,162 @@
 
       <section class="site-section" id="themes" aria-labelledby="themes-title">
         <div class="site-section-head">
-          <div><span class="site-kicker">Customizable appearance</span><h2 class="site-section-title" id="themes-title">Fifteen palettes. One HTML contract.</h2>
-          <p class="site-section-intro">Studio, Grid and Noir are in the published alpha.4 release. All fifteen palettes shown below belong to the unreleased alpha.5 source candidate. Select themes explicitly for different sections.</p></div>
-          <div class="site-section-links"><a href="#theme-comparison">Compare three themes</a><a href="examples/themes.html">Explore the theme gallery</a></div>
+          <div><h2 class="site-section-title" id="themes-title">Light and dark themes</h2>
+          <p class="site-section-intro">Preview the same dashboard in Studio light and Graphite dark. The published alpha.4 release includes Studio, Grid and Noir. The unreleased alpha.5 preview includes all fifteen palettes.</p></div>
+          <div class="site-section-links"><a href="#theme-comparison">Compare themes</a><a href="examples/themes.html">Explore the theme gallery</a></div>
         </div>
-        <div id="theme-comparison" class="site-theme-comparison" role="group" aria-label="The same sample dashboard in three themes">
+        <div class="site-hero-gallery">
+          <div class="site-picker-head">
+            <strong id="preview-label">Preview a theme</strong>
+            <a href="#theme-comparison">Compare themes</a>
+          </div>
+          <div class="site-hero-palette-nav" role="radiogroup" aria-labelledby="preview-label">
+            <label class="site-palette-link" data-syn-theme="studio"><input type="radio" name="preview" id="preview-studio" value="studio" checked>Studio</label>
+            <label class="site-palette-link" data-syn-theme="graphite"><input type="radio" name="preview" id="preview-graphite" value="graphite">Graphite</label>
+            <label class="site-palette-link" data-syn-theme="grid"><input type="radio" name="preview" id="preview-grid" value="grid">Grid</label>
+            <label class="site-palette-link" data-syn-theme="noir"><input type="radio" name="preview" id="preview-noir" value="noir">Noir</label>
+          </div>
+          <div class="site-preview-board sample-studio" data-syn-theme="studio" role="img" aria-label="Illustrative Studio dashboard. June revenue $24,680 from 18 active projects. Revenue rose 12% since May. No live data.">
+            <div class="site-window-top"><strong>Studio / Overview</strong><span>Sample data · June</span></div>
+            <div class="site-preview-main">
+              <div class="syn-kpi-grid site-preview-metrics">
+                <article class="syn-app-card site-mini-metric"><small>Revenue</small><strong>$24,680</strong></article>
+                <article class="syn-app-card site-mini-metric"><small>Active projects</small><strong>18</strong></article>
+              </div>
+              <div class="site-chart-title"><strong>Monthly revenue</strong><span>+12% since May</span></div>
+              <div class="site-chart">
+                <span style="--bar:2.5rem">Jan</span><span style="--bar:3.5rem">Feb</span><span style="--bar:3rem">Mar</span>
+                <span style="--bar:4.5rem">Apr</span><span style="--bar:5rem">May</span><span style="--bar:5.6rem">Jun</span>
+              </div>
+            </div>
+          </div>
+          <div class="site-preview-board sample-graphite" data-syn-theme="graphite" role="img" aria-label="Illustrative Graphite dashboard. June revenue $24,680 from 18 active projects. Revenue rose 12% since May. No live data.">
+            <div class="site-window-top"><strong>Graphite / Overview</strong><span>Sample data · June</span></div>
+            <div class="site-preview-main">
+              <div class="syn-kpi-grid site-preview-metrics">
+                <article class="syn-app-card site-mini-metric"><small>Revenue</small><strong>$24,680</strong></article>
+                <article class="syn-app-card site-mini-metric"><small>Active projects</small><strong>18</strong></article>
+              </div>
+              <div class="site-chart-title"><strong>Monthly revenue</strong><span>+12% since May</span></div>
+              <div class="site-chart">
+                <span style="--bar:2.5rem">Jan</span><span style="--bar:3.5rem">Feb</span><span style="--bar:3rem">Mar</span>
+                <span style="--bar:4.5rem">Apr</span><span style="--bar:5rem">May</span><span style="--bar:5.6rem">Jun</span>
+              </div>
+            </div>
+          </div>
+          <div class="site-preview-board sample-grid" data-syn-theme="grid" role="img" aria-label="Illustrative Grid dashboard. June revenue $24,680 from 18 active projects. Revenue rose 12% since May. No live data.">
+            <div class="site-window-top"><strong>Grid / Overview</strong><span>Sample data · June</span></div>
+            <div class="site-preview-main">
+              <div class="syn-kpi-grid site-preview-metrics">
+                <article class="syn-app-card site-mini-metric"><small>Revenue</small><strong>$24,680</strong></article>
+                <article class="syn-app-card site-mini-metric"><small>Active projects</small><strong>18</strong></article>
+              </div>
+              <div class="site-chart-title"><strong>Monthly revenue</strong><span>+12% since May</span></div>
+              <div class="site-chart">
+                <span style="--bar:2.5rem">Jan</span><span style="--bar:3.5rem">Feb</span><span style="--bar:3rem">Mar</span>
+                <span style="--bar:4.5rem">Apr</span><span style="--bar:5rem">May</span><span style="--bar:5.6rem">Jun</span>
+              </div>
+            </div>
+          </div>
+          <div class="site-preview-board sample-noir" data-syn-theme="noir" role="img" aria-label="Illustrative Noir dashboard. June revenue $24,680 from 18 active projects. Revenue rose 12% since May. No live data.">
+            <div class="site-window-top"><strong>Noir / Overview</strong><span>Sample data · June</span></div>
+            <div class="site-preview-main">
+              <div class="syn-kpi-grid site-preview-metrics">
+                <article class="syn-app-card site-mini-metric"><small>Revenue</small><strong>$24,680</strong></article>
+                <article class="syn-app-card site-mini-metric"><small>Active projects</small><strong>18</strong></article>
+              </div>
+              <div class="site-chart-title"><strong>Monthly revenue</strong><span>+12% since May</span></div>
+              <div class="site-chart">
+                <span style="--bar:2.5rem">Jan</span><span style="--bar:3.5rem">Feb</span><span style="--bar:3rem">Mar</span>
+                <span style="--bar:4.5rem">Apr</span><span style="--bar:5rem">May</span><span style="--bar:5.6rem">Jun</span>
+              </div>
+            </div>
+          </div>
+          <div class="preview-tools" hidden>
+            <button type="button" aria-pressed="false" class="preview-width">Mobile width</button>
+            <button type="button" class="preview-copy">Copy theme</button>
+            <span role="status"></span>
+          </div>
+          <details class="site-preview-source">
+            <summary>View the HTML for these cards</summary>
+            <pre class="site-preview-code"><code>&lt;link rel="stylesheet" href="syntyr.core.css"&gt;
+&lt;link rel="stylesheet" href="syntyr.recipes.css"&gt;
+&lt;section class="syn-root" data-syn-theme="<span class="sample-studio">studio</span><span class="sample-graphite">graphite</span><span class="sample-grid">grid</span><span class="sample-noir">noir</span>"&gt;
+  &lt;div class="syn-kpi-grid"&gt;
+    &lt;article class="syn-app-card"&gt;
+      &lt;small&gt;Revenue&lt;/small&gt;
+      &lt;strong&gt;$24,680&lt;/strong&gt;
+    &lt;/article&gt;
+    &lt;article class="syn-app-card"&gt;
+      &lt;small&gt;Active projects&lt;/small&gt;
+      &lt;strong&gt;18&lt;/strong&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            <p class="syn-caption">Uses the actual Syntyr card and grid recipes, with example-specific preview styling. Copy the HTML, then bind your own data.</p>
+          </details>
+        </div>
+        <div id="theme-comparison" class="site-theme-comparison" role="group" aria-label="The same sample dashboard in four themes">
           <article class="site-compare-card" data-syn-theme="studio">
-            <header><h3>Studio</h3><span class="syn-badge">Professional</span></header>
+            <header><h3>Studio</h3></header>
+            <div class="site-compare-main"><small>Monthly revenue · Sample</small><strong>$24,680</strong><div class="site-compare-bars" aria-hidden="true"><i style="--bar:45%"></i><i style="--bar:70%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:100%"></i></div></div>
+          </article>
+          <article class="site-compare-card" data-syn-theme="graphite">
+            <header><h3>Graphite</h3></header>
             <div class="site-compare-main"><small>Monthly revenue · Sample</small><strong>$24,680</strong><div class="site-compare-bars" aria-hidden="true"><i style="--bar:45%"></i><i style="--bar:70%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:100%"></i></div></div>
           </article>
           <article class="site-compare-card" data-syn-theme="grid">
-            <header><h3>Grid</h3><span class="syn-badge">Futuristic</span></header>
+            <header><h3>Grid</h3></header>
             <div class="site-compare-main"><small>Monthly revenue · Sample</small><strong>$24,680</strong><div class="site-compare-bars" aria-hidden="true"><i style="--bar:45%"></i><i style="--bar:70%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:100%"></i></div></div>
           </article>
           <article class="site-compare-card" data-syn-theme="noir">
-            <header><h3>Noir</h3><span class="syn-badge">Cinematic</span></header>
+            <header><h3>Noir</h3></header>
             <div class="site-compare-main"><small>Monthly revenue · Sample</small><strong>$24,680</strong><div class="site-compare-bars" aria-hidden="true"><i style="--bar:45%"></i><i style="--bar:70%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:100%"></i></div></div>
           </article>
         </div>
-        <div class="site-theme-grid" role="group" aria-label="Fifteen visual palettes">
-          <div class="site-theme-swatch" data-syn-theme="studio">Studio</div>
-          <div class="site-theme-swatch" data-syn-theme="minimal">Minimal</div>
-          <div class="site-theme-swatch" data-syn-theme="paper">Paper</div>
-          <div class="site-theme-swatch" data-syn-theme="graphite">Graphite</div>
-          <div class="site-theme-swatch" data-syn-theme="sage">Sage</div>
-          <div class="site-theme-swatch" data-syn-theme="carbon">Carbon</div>
-          <div class="site-theme-swatch" data-syn-theme="midnight">Midnight</div>
-          <div class="site-theme-swatch" data-syn-theme="dim">Dim</div>
-          <div class="site-theme-swatch" data-syn-theme="obsidian">Obsidian</div>
-          <div class="site-theme-swatch" data-syn-theme="amethyst">Amethyst</div>
-          <div class="site-theme-swatch" data-syn-theme="corporate">Corporate</div>
-          <div class="site-theme-swatch" data-syn-theme="grid">Grid</div>
-          <div class="site-theme-swatch" data-syn-theme="noir" id="noir">Noir</div>
-          <div class="site-theme-swatch" data-syn-theme="industrial">Industrial</div>
-          <div class="site-theme-swatch" data-syn-theme="terminal">Terminal</div>
+        <details class="site-theme-inventory">
+          <summary>Browse all fifteen palettes</summary>
+          <div class="site-theme-grid" role="group" aria-label="Fifteen visual palettes">
+            <div class="site-theme-swatch" data-syn-theme="studio">Studio</div>
+            <div class="site-theme-swatch" data-syn-theme="minimal">Minimal</div>
+            <div class="site-theme-swatch" data-syn-theme="paper">Paper</div>
+            <div class="site-theme-swatch" data-syn-theme="graphite">Graphite</div>
+            <div class="site-theme-swatch" data-syn-theme="sage">Sage</div>
+            <div class="site-theme-swatch" data-syn-theme="carbon">Carbon</div>
+            <div class="site-theme-swatch" data-syn-theme="midnight">Midnight</div>
+            <div class="site-theme-swatch" data-syn-theme="dim">Dim</div>
+            <div class="site-theme-swatch" data-syn-theme="obsidian">Obsidian</div>
+            <div class="site-theme-swatch" data-syn-theme="amethyst">Amethyst</div>
+            <div class="site-theme-swatch" data-syn-theme="corporate">Corporate</div>
+            <div class="site-theme-swatch" data-syn-theme="grid">Grid</div>
+            <div class="site-theme-swatch" data-syn-theme="noir" id="noir">Noir</div>
+            <div class="site-theme-swatch" data-syn-theme="industrial">Industrial</div>
+            <div class="site-theme-swatch" data-syn-theme="terminal">Terminal</div>
+          </div>
+          <p class="site-section-intro">Prefer warm cinematic styling? <a href="examples/landing.html">Explore the Noir landing page</a>. For real command-line applications, use the separate ANSI palette tokens; CSS cannot style terminal emulators.</p>
+        </details>
+      </section>
+
+      <section class="site-section" id="console-kit" aria-labelledby="console-kit-title">
+        <div class="site-kit-grid">
+          <figure class="site-kit-figure">
+            <a href="docs/console-kit.html" aria-label="See original Syntyr Console Kit prototype previews">
+              <img src="docs/previews/studio-overview.webp" loading="lazy" decoding="async" width="1120" height="700" alt="Studio dashboard prototype screenshot with fictional operational metrics and navigation">
+            </a>
+            <figcaption>Studio dashboard / genuine screenshot / fictional data</figcaption>
+          </figure>
+          <div class="site-kit-copy">
+
+            <h2 class="site-section-title" id="console-kit-title">Console Kit</h2>
+            <p class="site-section-intro">Syntyr Console Kit is a PRIVATE PROTOTYPE. The public gallery shows sample dashboard, billing and settings screens.</p>
+            <p class="site-kit-meta">NOT FOR SALE · pricing research is on the concept page</p>
+            <a class="syn-button syn-button--primary" href="docs/console-kit.html">See the Console Kit concept</a>
+            <a class="site-tertiary-link" href="docs/studio.html">Explore the Syntyr Studio website concept</a>
+            <a class="site-tertiary-link" href="docs/products.html#which-premium">Which is right for me? Pro vs Studio</a>
+            <a class="site-tertiary-link" href="docs/integration-services.html">Need custom integration? Discuss a scoped project</a>
+            <p class="syn-caption">All current Syntyr CSS, free themes, components and examples remain MIT licensed. The proposed kit is separately authored and not available for purchase.</p>
+          </div>
         </div>
-        <p class="site-section-intro">Prefer warm cinematic styling? <a href="examples/landing.html">Explore the Noir landing page</a>. For real command-line applications, use the separate ANSI palette tokens; CSS cannot style terminal emulators.</p>
       </section>
 
       <section class="site-section" id="components" aria-labelledby="components-title">
@@ -492,6 +592,7 @@
           <div><span class="syn-eyebrow">03 / Interaction</span><h3>Keep native behavior</h3><p>Dialogs, disclosures and popovers use browser features. Provide progressive fallbacks for newer invoker commands. <a href="docs/htmx-components.html">Explore 12 HTMX patterns</a> or <a href="docs/htmx-playground.html">try the live server-backed demo</a> for optional server-driven updates.</p></div>
         </div>
         <p class="site-section-links">
+          <a href="docs/tailwind-alternative.html">Compare with Tailwind</a>
           <a href="docs/semantic-components.html">Explore semantic HTML recipes</a>
           <a href="examples/semantic-compositions.html">Browse the semantic HTML gallery</a>
         </p>
@@ -510,6 +611,7 @@
           <div class="site-native">
             <button class="syn-button" type="button" commandfor="grid-dialog" command="show-modal">Try native dialog</button>
             <button class="syn-button syn-button--outline" type="button" popovertarget="grid-popover">Try native popover</button>
+            <label>Sample upload · 82% <progress class="syn-meter" value="82" max="100">82%</progress></label>
             <details class="syn-details"><summary>What works without JavaScript?</summary><p>Native disclosures, links, buttons, HTML form submission, and supported popover/dialog commands. Advanced application widgets remain the application's responsibility.</p></details>
             <p class="syn-caption">Dialog invoker commands require supporting browsers. The <a href="docs/guides.html#progressive-enhancement">progressive-enhancement guide</a> describes fallbacks.</p>
             <dialog id="grid-dialog" class="syn-dialog" aria-labelledby="dialog-title">

@@ -13,7 +13,7 @@ const origin = 'https://example.com';
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css',
   '.js': 'application/javascript', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.wasm': 'application/wasm', '.xml': 'application/xml', '.pf_index': 'application/octet-stream' };
-const expected = { light: ['#f5f7fb', '#15233a', '#2458c6'], dark: ['#0e0e12', '#f8eee5', '#f1b574'] };
+const expected = { light: ['#f8f9fa', '#171717', '#304ffe'], dark: ['#0e0e12', '#f8eee5', '#f1b574'] };
 function luminance(color) {
   const rgb = color.match(/^rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)$/);
   assert.ok(rgb, 'Expected opaque RGB: ' + color);
