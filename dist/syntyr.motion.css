@@ -583,7 +583,7 @@
 
   :where(.syn-root.syn-logo-marquee, .syn-root .syn-logo-marquee) {
     display: grid;
-    gap: var(--syn-logo-row-gap, clamp(.75rem, 2vw, 1.5rem));
+    gap: var(--syn-logo-row-gap, var(--syn-space-fluid-2));
     inline-size: 100%;
     min-inline-size: 0;
   }
@@ -602,11 +602,11 @@
     align-items: center;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--syn-logo-gap, clamp(1rem, 3vw, 3rem));
+    gap: var(--syn-logo-gap, var(--syn-page-gutter));
     box-sizing: border-box;
     inline-size: 100%;
     margin: 0;
-    padding: 0 calc(var(--syn-logo-gap, clamp(1rem, 3vw, 3rem)) / 2);
+    padding: 0 calc(var(--syn-logo-gap, var(--syn-page-gutter)) / 2);
     list-style: none;
   }
   :where(.syn-root.syn-logo-marquee, .syn-root .syn-logo-marquee) .syn-logo-marquee__group > li {

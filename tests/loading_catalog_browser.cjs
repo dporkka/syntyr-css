@@ -28,7 +28,7 @@ const server=http.createServer((req,res)=>{
     await page.locator('#loading-size').selectOption('2em');
     await page.locator('#loading-speed').selectOption('2.5s');
     assert.equal(await ring.locator('.syn-loader').evaluate(n=>getComputedStyle(n).animationDuration),'2.5s');
-    await ring.getByRole('button',{name:'Copy Ring spinner HTML'}).click();
+    await ring.getByRole('button',{name:'Copy HTML for Ring spinner'}).click();
     await ring.getByText('Copied HTML. Use Syntyr core and motion CSS.').waitFor();
     const copied=await page.evaluate(()=>navigator.clipboard.readText());
     assert.match(copied,/--syn-loader-size: 2em/);

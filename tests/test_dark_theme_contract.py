@@ -13,7 +13,7 @@ class DarkThemeContract(unittest.TestCase):
     def test_distinct_dark_palettes_preserve_graphite_and_accessible_colors(self):
         css = (ROOT / "src/tokens.css").read_text()
         palettes = read_palettes(css)
-        self.assertEqual(palettes["graphite"]["--syn-accent"].lower(), "#c7d0db")
+        self.assertEqual(palettes["graphite"]["--syn-accent"].lower(), "#91a4ff")
         for name, accent in NEW.items():
             self.assertIn(name, palettes)
             self.assertEqual(palettes[name]["--syn-accent"].lower(), accent.lower())

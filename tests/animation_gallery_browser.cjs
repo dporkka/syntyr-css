@@ -26,7 +26,7 @@ const server=http.createServer((req,res)=>{
  const card=page.locator('[data-preset="electron-comet"]');
  await card.getByRole('button',{name:'Play electron-comet'}).click();
  assert.ok(await card.locator('[data-syn-animate]').count()>0);
- await card.getByRole('button',{name:'Copy electron-comet embed'}).click();
+ await card.getByRole('button',{name:'Copy embed for electron-comet'}).click();
  await card.getByText('Copied to clipboard.').waitFor();
  const text=await page.evaluate(()=>navigator.clipboard.readText());assert.match(text,/stroke-dasharray/);assert.doesNotMatch(text,/<script|<link/);
  await card.getByRole('link',{name:'Customize electron-comet'}).click();

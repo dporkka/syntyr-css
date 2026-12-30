@@ -36,7 +36,8 @@
     if(translated){option.textContent=translated;option.lang=language;}
   }
   for (const [i,id] of ["catalog-empty","blocks-empty"].entries()) {
-    const item=document.getElementById(id);
+    const container = document.getElementById(id);
+    const item = container?.querySelector("[data-empty-message]") || container;
     if(item){item.textContent=pack.empty[i];item.lang=language;item.dir="auto";}
   }
   for(const [id,[title,description]] of Object.entries(pack.items)){

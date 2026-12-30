@@ -1,5 +1,6 @@
 """Localized, static quickstarts and public-only searchable directories."""
 from html import escape, unescape
+import json
 import re
 if __package__:
     from .localized_site import LOCALES, COPY
@@ -149,6 +150,10 @@ def add_discovery(files, site_url, noindex, api, revisions):
                         unescape(desc.group(1)).strip() if desc else ""))
 
     asset_index = publish_asset_index(files, api)
+    # Compact titles and links for the on-demand English command menu.
+    commands = [[item["title"], item["href"], item["kind"]] for item in asset_index]
+    commands.extend([title, path_href(path), "page"] for path, lang, title, _ in entries if lang == "en")
+    files["assets/library-index.json"] = json.dumps(commands, ensure_ascii=False).encode()
     for language, copy in TEXT.items():
         prefix = route_prefix(language)
         rows = []
@@ -167,7 +172,7 @@ def add_discovery(files, site_url, noindex, api, revisions):
                 '<ul id="site-search-list">' + "".join(rows) + '</ul>' + search_sections(files, api, language, asset_index)
                 + f'<p><a href="/{INDEX_PATH}" lang="en">Public asset index (JSON)</a></p>')
         files[prefix + "search/index.html"] = page(language, "search", copy["search"], copy["note"], body,
-                                                    '<script src="/assets/localized-search.js" defer></script>\n<script src="/assets/search-shortcut.js" defer></script>').encode()
+                                                    '<link rel="stylesheet" href="/assets/library.css"><script src="/assets/localized-search.js" defer></script>\n<script src="/assets/search-shortcut.js" defer></script>').encode()
 
     add_shortcuts(files)
     add_catalog_locale(files)

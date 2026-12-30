@@ -1,4 +1,4 @@
-.asset-shell { max-width: 76rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+.asset-shell { max-width: 76rem; margin: auto; padding: var(--syn-page-gutter, 1rem); }
 .asset-shell section { margin-block: 2rem; }
 .asset-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 19rem),1fr)); gap: 1rem; }
 .asset-card { min-width: 0; padding: 1rem; border: 1px solid var(--syn-frame); border-radius: .75rem; }

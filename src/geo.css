@@ -74,7 +74,7 @@
     inset-inline-end: var(--syn-space-2);
     display: grid;
     justify-items: end;
-    gap: .375rem;
+    gap: var(--syn-spacing-8);
     pointer-events: auto;
   }
   .syn-root .syn-geo-control-group {
@@ -92,7 +92,7 @@
     place-items: center;
     min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
-    padding: .375rem;
+    padding: var(--syn-spacing-8);
     border: 1px solid transparent;
     border-radius: var(--syn-radius);
     background: var(--syn-geo-floating);
@@ -171,7 +171,7 @@
     border-radius: 999px;
     display: inline-grid;
     place-items: center;
-    padding: .35rem;
+    padding: var(--syn-spacing-4);
     background: var(--syn-geo-point);
     color: var(--syn-on-accent);
     font: 750 .8125rem/1 var(--syn-font-ui);
@@ -212,10 +212,10 @@
   }
   .syn-root .syn-geo-legend {
     display: grid;
-    gap: .4rem;
+    gap: var(--syn-spacing-8);
     max-inline-size: min(17rem, 100%);
     margin: 0;
-    padding: .65rem .8rem;
+    padding: var(--syn-spacing-12) var(--syn-spacing-12);
     border: 1px solid var(--syn-border-default);
     border-radius: var(--syn-radius);
     background: var(--syn-geo-floating);
@@ -227,8 +227,8 @@
   .syn-root .syn-geo-legend-list,
   .syn-root .syn-geo-layer-list,
   .syn-root .syn-geo-data-list { margin: 0; padding: 0; list-style: none; }
-  .syn-root .syn-geo-legend-list { display: grid; gap: .3rem; }
-  .syn-root .syn-geo-legend-list li { display: flex; align-items: center; gap: .55rem; min-inline-size: 0; }
+  .syn-root .syn-geo-legend-list { display: grid; gap: var(--syn-spacing-4); }
+  .syn-root .syn-geo-legend-list li { display: flex; align-items: center; gap: var(--syn-spacing-8); min-inline-size: 0; }
   .syn-root .syn-geo-swatch {
     display: inline-block;
     flex: 0 0 .85rem;
@@ -255,7 +255,7 @@
     display: inline-flex;
     align-items: end;
     min-block-size: 2.15rem;
-    padding: .45rem .65rem;
+    padding: var(--syn-spacing-8) var(--syn-spacing-12);
     border: 1px solid var(--syn-border-default);
     border-radius: var(--syn-radius);
     background: var(--syn-geo-floating);
@@ -271,14 +271,14 @@
     block-size: .45rem;
     border-inline: 2px solid currentColor;
     border-block-end: 2px solid currentColor;
-    margin-inline-end: .4rem;
+    margin-inline-end: var(--syn-spacing-8);
   }
   .syn-root .syn-geo-attribution {
     position: absolute;
     inset-inline-end: 0;
     inset-block-end: 0;
     max-inline-size: 100%;
-    padding: .2rem .5rem;
+    padding: var(--syn-spacing-4) .5rem;
     background: var(--syn-geo-floating);
     color: var(--syn-text);
     font-size: .6875rem;
@@ -286,16 +286,16 @@
     pointer-events: auto;
   }
   .syn-root .syn-geo-attribution a { color: inherit; text-decoration: underline; }
-  .syn-root .syn-geo-layer-list { display: grid; gap: .65rem; }
+  .syn-root .syn-geo-layer-list { display: grid; gap: var(--syn-spacing-12); }
   .syn-root .syn-geo-layer-list label {
     display: flex;
     align-items: start;
-    gap: .65rem;
+    gap: var(--syn-spacing-12);
     min-block-size: 2.75rem;
     cursor: pointer;
   }
   .syn-root .syn-geo-layer-list input { inline-size: 1.2rem; block-size: 1.2rem; margin: .25rem 0 0; accent-color: var(--syn-accent); }
-  .syn-root .syn-geo-data-list { display: grid; gap: .3rem; }
+  .syn-root .syn-geo-data-list { display: grid; gap: var(--syn-spacing-4); }
   .syn-root .syn-geo-data-list li { padding-block: .5rem; border-block-end: 1px solid var(--syn-border-subtle); }
   .syn-root .syn-geo-data-list a { color: var(--syn-accent); }
   .syn-root .syn-geo-data-list [aria-current="location"] { font-weight: 700; }
@@ -306,7 +306,7 @@
   }
   @container syn-geo (max-width: 26rem) {
     .syn-root .syn-geo-bottom { inset-inline-start: .5rem; inset-block-end: 2.2rem; max-inline-size: calc(100% - 1rem); }
-    .syn-root .syn-geo-legend { padding: .4rem .55rem; }
+    .syn-root .syn-geo-legend { padding: var(--syn-spacing-8) var(--syn-spacing-8); }
     .syn-root .syn-geo-controls { inset-block-start: .5rem; inset-inline-end: .5rem; }
   }
   @media (prefers-reduced-motion: reduce) {
