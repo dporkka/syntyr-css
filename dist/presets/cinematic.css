@@ -97,6 +97,11 @@
   }
   /* Derived surfaces recompute inside nested themes, not just on the parent. */
   :where(.syn-root, .syn-root [data-syn-theme]) {
+    /* Nominal data markers adapt to local ink independently of status colors. */
+    --syn-category-blue: color-mix(in srgb, #2874ed 65%, var(--syn-text));
+    --syn-category-violet: color-mix(in srgb, #9953eb 65%, var(--syn-text));
+    --syn-category-teal: color-mix(in srgb, #009688 65%, var(--syn-text));
+    --syn-category-orange: color-mix(in srgb, #e56a13 65%, var(--syn-text));
     --syn-surface-recessed: color-mix(in srgb, var(--syn-bg) 88%, var(--syn-surface));
     --syn-surface-raised: color-mix(in srgb, var(--syn-surface) 72%, var(--syn-surface-hi));
     /* Nested-theme-aware overlay roles; no hardcoded light/dark surface colors. */
@@ -1553,6 +1558,10 @@
     &.syn-table-wrap--scroll { max-block-size: var(--syn-table-scroll-height, 24rem); overflow: auto; }
     &.syn-table { width: 100%; border-collapse: collapse; text-align: start; font: var(--syn-type-sm)/1.55 var(--syn-font-ui); font-variant-numeric: tabular-nums; }
     &.syn-table th, &.syn-table td { padding: var(--syn-row-padding-block) var(--syn-spacing-12); border-block-end: 1px solid var(--syn-border-subtle); overflow-wrap: anywhere; }
+    &.syn-table tfoot > tr:first-child > :is(th, td) {
+      border-block-start: 2px solid var(--syn-border-default);
+    }
+    &.syn-table tfoot > tr > :is(th, td) { font-weight: 650; }
     &.syn-table caption { text-align: start; padding-block-end: var(--syn-spacing-8); }
     &.syn-table thead th { font-weight: 600; background: var(--syn-surface-hi); }
     &.syn-table thead th:where([aria-sort="ascending"], [aria-sort="descending"]) { color: var(--syn-text); }
@@ -1657,6 +1666,14 @@
     &.syn-stat-label { color: var(--syn-muted); font: 650 .8125rem/1.4 var(--syn-mono); letter-spacing: .05em; }
     &.syn-stat-value { margin: .5rem 0 0; color: var(--syn-text); font: 650 clamp(1.7rem, 4vw, 2.4rem)/1.1 var(--syn-mono); font-variant-numeric: tabular-nums; }
     &.syn-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--syn-space-2); }
+    &.syn-stat-unit { font-size: .55em; margin-inline-start: .2em; }
+    &.syn-stat-delta, &.syn-stat-context {
+      color: var(--syn-muted); font: var(--syn-type-sm)/1.5 var(--syn-font-ui);
+      overflow-wrap: anywhere;
+    }
+    &.syn-stat-delta { font-weight: 650; }
+    &.syn-stat-delta[data-syn-tone="positive"] { color: var(--syn-success); }
+    &.syn-stat-delta[data-syn-tone="negative"] { color: var(--syn-danger); }
     &.syn-empty { border-radius: calc(var(--syn-radius) * 1.5); display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--syn-space-2); min-height: 12rem; padding: var(--syn-space-4); border: 1px dashed var(--syn-frame); background: var(--syn-surface); }
     &.syn-empty > :where(h2, h3, p) { margin-block: 0; }
     &.syn-pricing { display: grid; gap: var(--syn-space-2); grid-template-columns: minmax(0, 1fr); }
@@ -2631,6 +2648,39 @@
     }
     &.syn-upload-field :where(input[type="file"]) { max-inline-size: 100%; min-inline-size: 0; }
     &.syn-upload-field :where(ul) { margin: 0; padding-inline-start: min(1.25rem, 3vw); }
+    /* Optional panel anatomy. Preserve document order as actions wrap. */
+    &.syn-panel-header, &.syn-panel-footer {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: var(--syn-space-2);
+    }
+    &.syn-panel-body { min-inline-size: 0; }
+    &.syn-panel-footer {
+      border-block-start: 1px solid var(--syn-border-subtle);
+      padding-block-start: var(--syn-space-2);
+    }
+
+    /* Parents retain their size and controls while the host refreshes data. */
+    &.syn-busy { position: relative; }
+    &.syn-busy[aria-busy="true"]::after {
+      content: ""; position: absolute; pointer-events: none;
+      inset: 0; border: 2px solid var(--syn-accent); border-radius: inherit;
+    }
+    @media (forced-colors: active) {
+      &.syn-busy[aria-busy="true"]::after { border-color: Highlight; }
+    }
+    /* Group short fields by available space, even inside an embedded form. */
+    &.syn-form-grid {
+      display: grid; min-inline-size: 0; align-items: start;
+      gap: var(--syn-content-gap);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--syn-form-field-min, 16rem)), 1fr));
+    }
+    &.syn-form-grid > * { min-inline-size: 0; }
+    &.syn-form-section {
+      display: grid; min-inline-size: 0; margin: 0;
+      gap: var(--syn-content-gap); overflow-wrap: anywhere;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    &.syn-form-section > legend { max-inline-size: 100%; }
     &.syn-form-actions {
       display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: var(--syn-space-2);
@@ -2840,6 +2890,13 @@
     &.syn-surface--lift:focus-within { border-color: var(--syn-accent); }
 
     /* Layered materials stay optional. Themes supply all colors and geometry. */
+    &.syn-surface--base {
+      background: var(--syn-bg); color: var(--syn-text);
+    }
+    &.syn-surface--sheet {
+      background: var(--syn-surface); color: var(--syn-text);
+      border: 1px solid var(--syn-border-default);
+    }
     &.syn-surface--recessed {
       background: var(--syn-surface-recessed); color: var(--syn-text);
       border: 1px solid var(--syn-border-subtle);
@@ -2965,6 +3022,19 @@
       display: block; color: var(--syn-muted); font-size: var(--syn-type-sm);
     }
 
+    /* Keep overflow native. Optional motion adds directional edge cues. */
+    &.syn-scroll {
+      min-inline-size: 0; max-inline-size: 100%;
+      max-block-size: var(--syn-scroll-max, 20rem);
+      overflow: auto; scroll-padding: var(--syn-space-2);
+    }
+    &.syn-scroll--inline { max-block-size: none; }
+    &.syn-scroll:focus-visible {
+      outline: 3px solid var(--syn-focus-ring); outline-offset: 2px;
+    }
+    @media (forced-colors: active) {
+      &.syn-scroll:focus-visible { outline-color: Highlight; }
+    }
     /* Generic card collection: a reusable CSS-only counterpart to syn-media-rail.
        The rail is focusable and named in the copy-owned HTML; no autoplay or JS. */
     &.syn-scroll-rail {
@@ -3541,6 +3611,28 @@
 }
 /* Deliberately separate from static effects; no selectors activate without opt-in classes. */
 @layer syn.effects {
+  /* An inactive scroll timeline leaves a fitting region completely unmasked. */
+  @keyframes syn-scroll-fade {
+    from { mask-image: linear-gradient(var(--syn-scroll-direction), black calc(100% - .9rem), transparent); }
+    .01% { mask-image: linear-gradient(var(--syn-scroll-direction), transparent, black .9rem, black calc(100% - .9rem), transparent); }
+    to { mask-image: linear-gradient(var(--syn-scroll-direction), transparent, black .9rem); }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    @supports (animation-timeline: scroll(self y)) and (mask-image: linear-gradient(black, transparent)) {
+      :where(.syn-root, .syn-root *) {
+        &.syn-scroll:not(:has(:focus-visible)) {
+          --syn-scroll-direction: to bottom;
+          animation: syn-scroll-fade auto steps(1, end) both;
+          animation-timeline: scroll(self y);
+          &.syn-scroll--inline {
+            --syn-scroll-direction: to right;
+            animation-timeline: scroll(self x);
+            &:dir(rtl) { --syn-scroll-direction: to left; }
+          }
+        }
+      }
+    }
+  }
   @keyframes syn-reading-progress {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }

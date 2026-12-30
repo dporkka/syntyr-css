@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A script-free deployment review using Syntyr surfaces, category markers, native scrolling and responsive form sections.">
+  <title>Deployment review | Syntyr foundations</title>
+  <link rel="stylesheet" href="../dist/syntyr.core.css">
+  <link rel="stylesheet" href="../dist/syntyr.recipes.css">
+  <link rel="stylesheet" href="../dist/syntyr.motion.css">
+</head>
+<body class="syn-root syn-page" data-syn-theme="studio">
+  <main class="syn-shell syn-stack syn-surface--base">
+    <header>
+      <p class="syn-eyebrow">Syntyr CSS / alpha.5 source preview</p>
+      <h1 class="syn-heading">Deployment review</h1>
+      <p>Sample data. Edit the draft locally or reset the fields.</p>
+    </header>
+    <section class="syn-panel syn-stack syn-surface--sheet" aria-labelledby="health">
+      <header class="syn-panel-header">
+        <h2 id="health" class="syn-section-heading">Gateway health</h2>
+        <span class="syn-muted">Past 7 days</span>
+      </header>
+      <div class="syn-panel-body syn-busy" aria-busy="true">
+        <div class="syn-stat">
+          <span class="syn-stat-label">Median response time</span>
+          <p class="syn-stat-value">84<span class="syn-stat-unit">ms</span></p>
+          <span class="syn-stat-delta" data-syn-tone="positive">12% faster</span>
+          <span class="syn-stat-context">than the previous 7 days</span>
+        </div>
+      </div>
+      <footer class="syn-panel-footer">
+        <span class="syn-muted" role="status">Sample refresh in progress. Showing the last available reading.</span>
+      </footer>
+    </section>
+    <section class="syn-panel syn-surface--sheet" aria-labelledby="services">
+      <h2 class="syn-section-heading" id="services">Services by team</h2>
+      <div class="syn-scroll syn-scroll--inline" role="region" tabindex="0" aria-labelledby="services">
+        <table class="syn-table" style="min-inline-size: 46rem">
+          <caption>Current builds in the staging environment</caption>
+          <thead><tr><th scope="col">Team</th><th scope="col">Service</th><th scope="col">Version</th><th scope="col">Region</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" style="border-inline-start: .3rem solid var(--syn-category-blue)">Platform</th><td>Gateway</td><td>4.2.0</td><td>Frankfurt</td></tr>
+            <tr><th scope="row" style="border-inline-start: .3rem solid var(--syn-category-violet)">Commerce</th><td>Checkout</td><td>2.7.1</td><td>Paris</td></tr>
+            <tr><th scope="row" style="border-inline-start: .3rem solid var(--syn-category-teal)">Data</th><td>Reports</td><td>3.6.2</td><td>Helsinki</td></tr>
+            <tr><th scope="row" style="border-inline-start: .3rem solid var(--syn-category-orange)">Identity</th><td>Accounts</td><td>1.8.0</td><td>Dublin</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="3">Services tracked</th><td class="syn-cell--numeric">4</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+    <section class="syn-panel syn-surface--raised" data-syn-theme="grid" aria-labelledby="events">
+      <h2 id="events" class="syn-section-heading">Gateway build log</h2>
+      <div class="syn-panel syn-surface--recessed syn-scroll" style="--syn-scroll-max: 8rem" role="region" tabindex="0" aria-labelledby="events">
+        <ol class="syn-list">
+          <li>Checked out release 4.2.0</li><li>Restored build cache</li>
+          <li>Compiled gateway</li><li>Verified configuration</li>
+          <li>Ran integration tests</li><li>Packaged release</li>
+          <li>Deployed to staging</li><li>Passed health checks</li>
+        </ol>
+      </div>
+    </section>
+    <form class="syn-panel syn-surface--floating syn-form syn-region" aria-label="Release draft">
+      <fieldset class="syn-fieldset syn-form-section">
+        <legend>Release draft</legend>
+        <div class="syn-form-grid">
+          <label class="syn-field">Service<input class="syn-input" name="service" value="Gateway"></label>
+          <label class="syn-field">Version<input class="syn-input" name="version" value="4.2.0"></label>
+        </div>
+        <div class="syn-field-row">
+          <label class="syn-label" for="notes">Review notes</label>
+          <textarea class="syn-textarea" id="notes" name="notes" rows="3"></textarea>
+        </div>
+      </fieldset>
+      <div class="syn-form-actions">
+        <span class="syn-muted">Local draft only</span>
+        <button class="syn-button" type="reset">Reset draft</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

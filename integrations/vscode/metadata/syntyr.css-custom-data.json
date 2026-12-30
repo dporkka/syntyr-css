@@ -70,6 +70,22 @@
       "description": "Card padding design token from tokens.css; override in the appropriate Syntyr scope when needed."
     },
     {
+      "name": "--syn-category-blue",
+      "description": "Category blue design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-category-orange",
+      "description": "Category orange design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-category-teal",
+      "description": "Category teal design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-category-violet",
+      "description": "Category violet design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
       "name": "--syn-chart-1",
       "description": "Chart presentation design token chart 1; provide non-color chart labels."
     },
@@ -452,6 +468,10 @@
     {
       "name": "--syn-scanline-alpha",
       "description": "Scanline overlay opacity percentage."
+    },
+    {
+      "name": "--syn-scroll-direction",
+      "description": "Scroll direction design token from motion.css; override in the appropriate Syntyr scope when needed."
     },
     {
       "name": "--syn-section-space",

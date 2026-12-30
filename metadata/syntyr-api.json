@@ -222,6 +222,11 @@
       "description": "Bulk actions presentation in the recipes.css module; use semantic HTML and consult its component example."
     },
     {
+      "name": "syn-busy",
+      "module": "recipes.css",
+      "description": "Mark a refreshing region when the host sets aria-busy."
+    },
+    {
       "name": "syn-button",
       "module": "components/buttons.css",
       "description": "Native button or link styling; use semantic HTML."
@@ -1002,6 +1007,16 @@
       "description": "Buttons part of the form actions component; see recipes.css for markup."
     },
     {
+      "name": "syn-form-grid",
+      "module": "recipes.css",
+      "description": "Arrange short fields in as many columns as fit."
+    },
+    {
+      "name": "syn-form-section",
+      "module": "recipes.css",
+      "description": "Space related fields inside a labeled form section."
+    },
+    {
       "name": "syn-frame",
       "module": "geometry.css",
       "description": "Frame presentation in the geometry.css module; use semantic HTML and consult its component example."
@@ -1702,6 +1717,21 @@
       "description": "Raised-surface visual variant of a panel."
     },
     {
+      "name": "syn-panel-body",
+      "module": "recipes.css",
+      "description": "Allow content inside a panel to shrink within its layout."
+    },
+    {
+      "name": "syn-panel-footer",
+      "module": "recipes.css",
+      "description": "Group panel actions below a separator."
+    },
+    {
+      "name": "syn-panel-header",
+      "module": "recipes.css",
+      "description": "Arrange a panel title and supporting actions in a wrapping row."
+    },
+    {
       "name": "syn-pipeline",
       "module": "recipes.css",
       "description": "Keyboard-focusable scrollable CRM stage layout; host manages state."
@@ -1825,6 +1855,16 @@
       "name": "syn-scanlines",
       "module": "effects.css",
       "description": "Scanlines presentation in the effects.css module; use semantic HTML and consult its component example."
+    },
+    {
+      "name": "syn-scroll",
+      "module": "recipes.css",
+      "description": "Bound a named, keyboard-focusable native scrolling region."
+    },
+    {
+      "name": "syn-scroll--inline",
+      "module": "recipes.css",
+      "description": "Allow a wide scrolling region to grow to its content height."
     },
     {
       "name": "syn-scroll-rail",
@@ -1972,9 +2012,24 @@
       "description": "Single metric with value and explanatory label."
     },
     {
+      "name": "syn-stat-context",
+      "module": "components/patterns.css",
+      "description": "Explain the metric comparison period."
+    },
+    {
+      "name": "syn-stat-delta",
+      "module": "components/patterns.css",
+      "description": "Present change and its host-defined business meaning."
+    },
+    {
       "name": "syn-stat-label",
       "module": "components/patterns.css",
       "description": "Stat label presentation in the components/patterns.css module; use semantic HTML and consult its component example."
+    },
+    {
+      "name": "syn-stat-unit",
+      "module": "components/patterns.css",
+      "description": "Present a unit alongside the metric value."
     },
     {
       "name": "syn-stat-value",
@@ -2037,6 +2092,11 @@
       "description": "Accent appearance variant of the surface component; see recipes.css for styles."
     },
     {
+      "name": "syn-surface--base",
+      "module": "recipes.css",
+      "description": "Paint a theme canvas behind a group of panels."
+    },
+    {
       "name": "syn-surface--floating",
       "module": "recipes.css",
       "description": "Floating appearance variant of the surface component; see recipes.css for styles."
@@ -2055,6 +2115,11 @@
       "name": "syn-surface--recessed",
       "module": "recipes.css",
       "description": "Recessed appearance variant of the surface component; see recipes.css for styles."
+    },
+    {
+      "name": "syn-surface--sheet",
+      "module": "recipes.css",
+      "description": "Give a section a bordered, flat theme surface."
     },
     {
       "name": "syn-switch-control",
@@ -2774,6 +2839,26 @@
       "description": "Card padding design token from tokens.css; override in the appropriate Syntyr scope when needed."
     },
     {
+      "name": "--syn-category-blue",
+      "module": "tokens.css",
+      "description": "Category blue design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-category-orange",
+      "module": "tokens.css",
+      "description": "Category orange design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-category-teal",
+      "module": "tokens.css",
+      "description": "Category teal design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-category-violet",
+      "module": "tokens.css",
+      "description": "Category violet design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
       "name": "--syn-chart-1",
       "module": "viz.css",
       "description": "Chart presentation design token chart 1; provide non-color chart labels."
@@ -3252,6 +3337,11 @@
       "name": "--syn-scanline-alpha",
       "module": "tokens.css",
       "description": "Scanline overlay opacity percentage."
+    },
+    {
+      "name": "--syn-scroll-direction",
+      "module": "motion.css",
+      "description": "Scroll direction design token from motion.css; override in the appropriate Syntyr scope when needed."
     },
     {
       "name": "--syn-section-space",

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Build MIT-licensed interface compositions with Syntyr CSS, including forms, layout flows, responsive sections, and SaaS presentation patterns.">
-  <meta name="syntyr-source-sha256" content="6bd9448999c5407fcf92a6974086a2a6fbc86a29ff441b3536ac09d611b55965">
+  <meta name="syntyr-source-sha256" content="54e63b23ef0dcf30889a1ede7ee7620a2cfdc082bdf735f40a0126d90390a10e">
   <meta name="theme-color" content="#f5f7fb">
   <title>MIT-licensed composition recipes — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/recipes">
@@ -490,6 +490,107 @@ in browser storage, or claim accessibility compliance without manual testing.</l
 </ul>
 <p>The markup belongs to the host application; this is an integration pattern,
 not a JavaScript permissions widget or a substitute for authorization.</p>
+<h2 id="foundations-for-embedded-workspaces">Foundations for embedded workspaces</h2>
+<p>The <a href="../examples/foundations.html">deployment review</a> runs offline with no JavaScript.
+Use the unreleased alpha.5 source build. Load <code>syntyr.core.css</code>, then
+<code>syntyr.recipes.css</code> and optionally <code>syntyr.motion.css</code> for scroll fades.
+These additions are unavailable in pinned alpha.4.</p>
+<h3 id="choose-a-surface">Choose a surface</h3>
+<p>Apply one recipe per region. Add <code>syn-panel</code> when you want padding and corners.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Class</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>syn-surface--base</code></td>
+<td>Theme canvas behind a workspace</td>
+</tr>
+<tr>
+<td><code>syn-surface--recessed</code></td>
+<td>Inset log or preview</td>
+</tr>
+<tr>
+<td><code>syn-surface--sheet</code></td>
+<td>Flat bordered group</td>
+</tr>
+<tr>
+<td><code>syn-surface--raised</code></td>
+<td>Card above the canvas</td>
+</tr>
+<tr>
+<td><code>syn-surface--floating</code></td>
+<td>Strongest elevation, such as a review panel</td>
+</tr>
+</tbody>
+</table>
+<p>Depth is visual only. Use native dialog or popover semantics for actual overlays.</p>
+<h3 id="label-categories">Label categories</h3>
+<p>Core supplies <code>--syn-category-blue</code>, <code>--syn-category-violet</code>,
+<code>--syn-category-teal</code> and <code>--syn-category-orange</code> for decorative markers.
+Each mixes a fixed hue with local theme text and recomputes under nested
+<code>data-syn-theme</code>. Override on the relevant theme or descendant. Keep visible
+labels in ordinary text ink so meaning survives forced colors. Use status
+tokens for outcomes. The existing Viz chart palette remains independent.</p>
+<pre tabindex="0"><code class="language-html">&lt;p style=&quot;border-inline-start: .3rem solid var(--syn-category-teal); padding-inline-start: 1rem&quot;&gt;Data team&lt;/p&gt;
+</code></pre>
+<h3 id="native-scrolling">Native scrolling</h3>
+<pre tabindex="0"><code class="language-html">&lt;div class=&quot;syn-scroll syn-surface--recessed&quot; role=&quot;region&quot; aria-label=&quot;Build log&quot;
+     tabindex=&quot;0&quot; style=&quot;--syn-scroll-max: 12rem&quot;&gt;
+  &lt;ol&gt;&lt;li&gt;Build started&lt;/li&gt;&lt;li&gt;Tests passed&lt;/li&gt;&lt;/ol&gt;
+&lt;/div&gt;
+</code></pre>
+<p>The default height limit is 20rem. Add <code>syn-scroll--inline</code> to remove it for
+wide tables. Name keyboard-scrollable regions. Use <code>syn-scroll-rail</code> for
+snapping cards instead. In horizontal writing modes the optional motion sheet
+fades edges where more content is available, including RTL tables. Native
+overflow works without scroll timelines or masking. Fades stay off in forced
+colors, with reduced motion, and while a descendant shows keyboard focus.</p>
+<h3 id="group-form-fields">Group form fields</h3>
+<pre tabindex="0"><code class="language-html">&lt;form class=&quot;syn-form syn-region&quot;&gt;
+  &lt;fieldset class=&quot;syn-fieldset syn-form-section&quot;&gt;
+    &lt;legend&gt;Contact&lt;/legend&gt;
+    &lt;div class=&quot;syn-form-grid&quot;&gt;
+      &lt;label class=&quot;syn-field&quot;&gt;First name&lt;input class=&quot;syn-input&quot; name=&quot;first&quot;&gt;&lt;/label&gt;
+      &lt;label class=&quot;syn-field&quot;&gt;Last name&lt;input class=&quot;syn-input&quot; name=&quot;last&quot;&gt;&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+  &lt;div class=&quot;syn-form-actions&quot;&gt;&lt;button type=&quot;reset&quot; class=&quot;syn-button&quot;&gt;Reset&lt;/button&gt;&lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+<p>The grid fits as many fields as its own width allows. Set <code>--syn-form-field-min</code>
+(default 16rem) on the grid to tune the preferred minimum. A single field
+can shrink below that width. For a label beside one control, reuse
+<code>syn-field-row</code> inside <code>syn-region</code> as in the demo. It stacks below 42rem.
+Use native legends, labels and descriptions. Submission belongs to the host.</p>
+<h2 id="application-panels-and-refresh-states">Application panels and refresh states</h2>
+<p>The <a href="../examples/foundations.html">deployment review</a> also demonstrates these
+unreleased alpha.5 application patterns.</p>
+<ul>
+<li>Combine <code>syn-panel</code> and <code>syn-stack</code> with optional <code>syn-panel-header</code>,
+<code>syn-panel-body</code> and <code>syn-panel-footer</code> from the recipes stylesheet.
+Header and footer content wrap as room runs out. Keep headings, content
+and actions in that order in the markup.</li>
+<li>When refreshing a region, keep the last useful data on screen. Set
+<code>aria-busy=&quot;true&quot;</code> on the <code>syn-busy</code> region to show a static outline.
+Put a visible status message outside that region so it can announce
+progress immediately. Clear the attribute when the host completes the
+update. Initial loads can use existing skeletons instead. The host owns
+requests and any disabled controls.</li>
+<li>Add <code>syn-stat-unit</code>, <code>syn-stat-delta</code> and <code>syn-stat-context</code> to an
+existing metric. <code>data-syn-tone=&quot;positive&quot;</code> and
+<code>data-syn-tone=&quot;negative&quot;</code> describe business meaning. For example, a
+drop in latency can be positive. Use text such as “12% faster” so the
+meaning survives without color. Omit the tone for neutral changes.</li>
+<li>Use a native <code>tfoot</code> for totals in a <code>syn-table</code>. Use
+<code>syn-cell--numeric</code> on numeric headings and values. For a long scrollable
+table, combine the existing <code>syn-table-wrap--scroll</code> and
+<code>syn-table--sticky</code> styles. Keep the table semantics when the comparison
+depends on retaining columns.</li>
+</ul>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -515,6 +616,12 @@ not a JavaScript permissions widget or a substitute for authorization.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#native-query-filters-and-record-review-alpha5-source-candidate">Native query filters and record review (alpha.5 source candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#enterprise-collection-sheet-and-evidence-compositions-alpha5-source-candidate">Enterprise collection, sheet and evidence compositions (alpha.5 source candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#permission-matrix-rolecapability-review">Permission matrix — role/capability review</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#foundations-for-embedded-workspaces">Foundations for embedded workspaces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#choose-a-surface">Choose a surface</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#label-categories">Label categories</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-scrolling">Native scrolling</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#group-form-fields">Group form fields</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#application-panels-and-refresh-states">Application panels and refresh states</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -541,6 +648,12 @@ not a JavaScript permissions widget or a substitute for authorization.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#native-query-filters-and-record-review-alpha5-source-candidate">Native query filters and record review (alpha.5 source candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#enterprise-collection-sheet-and-evidence-compositions-alpha5-source-candidate">Enterprise collection, sheet and evidence compositions (alpha.5 source candidate)</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#permission-matrix-rolecapability-review">Permission matrix — role/capability review</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#foundations-for-embedded-workspaces">Foundations for embedded workspaces</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#choose-a-surface">Choose a surface</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#label-categories">Label categories</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-scrolling">Native scrolling</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#group-form-fields">Group form fields</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#application-panels-and-refresh-states">Application panels and refresh states</a>
             </nav>
           </details>
         </aside>
