@@ -108,6 +108,12 @@
     .site-section-head > div { min-inline-size: 0; max-inline-size: 100%; }
     .site-section-title { margin: .5rem 0 0; font: 600 clamp(1.5rem, 1rem + 2vw, 2.25rem)/1.2 var(--syn-font-display); letter-spacing: -.035em; }
     .site-section-intro { margin: .65rem 0 0; max-inline-size: 55ch; color: var(--syn-muted); }
+    .site-demo { display: flex; flex-direction: column; gap: .75rem; min-inline-size: 0; padding: 1rem; }
+    .site-demo h3, .site-demo p { margin: 0; }
+    .site-demo p, .site-demo-actions { font-size: var(--syn-type-sm); }
+    .site-demo iframe { inline-size: 100%; block-size: 14rem; border: 1px solid var(--syn-border-subtle); border-radius: .45rem; background: #fff; }
+    .site-demo-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; margin-block-start: auto; }
+    .site-demo [role="status"]:empty { margin-block-start: -.75rem; }
     .site-kit-grid { display:grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items:center; gap: clamp(1.4rem, 4vw, 3.5rem); }
     .site-kit-figure { margin:0; min-width:0; border:1px solid var(--syn-frame); border-radius:.75rem; background:var(--syn-surface); overflow:hidden; }
     .site-kit-figure img { display:block; max-width:100%; width:100%; height:auto; aspect-ratio:8/5; object-fit:cover; }
@@ -296,18 +302,32 @@
 
           <div class="syn-actions">
             <a class="syn-button syn-button--primary" href="#quickstart">Get started</a>
-            <a class="syn-button syn-button--outline" href="docs/catalog.html">Explore the library</a>
+            <a class="syn-button syn-button--outline" href="#published-demos">Try components</a>
           </div>
           <p class="site-hero-resources">
             <a href="docs/#install">Installation guide</a>
+            <a href="docs/catalog.html">Component catalog</a>
             <a href="docs/console-kit.html">Console Kit concept</a>
           </p>
         </div>
 
         <div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i><img src="assets/stack.webp" alt="" width="1280" height="1080"></div>
       </section>
+      <section class="site-section" id="published-demos" aria-labelledby="featured-title">
+        <div class="site-section-head">
+          <div>
+            <h2 class="site-section-title" id="featured-title">Try a component. Copy the HTML.</h2>
+            <p class="site-section-intro">These Studio examples use <a href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css">syntyr.core.css from the published alpha.4 release</a>. The editor opens the alpha.5 source preview.</p>
+          </div>
+          <a href="docs/catalog.html">Explore the library</a>
+        </div>
+        <div class="site-showcase-grid">
+          <!-- published-homepage-demos -->
+        </div>
+      </section>
+
       <div class="atelier"><section id="play" hidden><div class="wrap">
-<div class="heading"><h2>Component playground</h2><div class="view" role="group" aria-label="View">
+<div class="heading"><h2>Component playground <small>alpha.5 preview</small></h2><div class="view" role="group" aria-label="View">
 <button aria-pressed="true" id="preview"><svg><use href="#eye"/></svg>Preview</button><button aria-pressed="false" id="source"><svg><use href="#code"/></svg>Code</button>
 </div></div>
 <div class="examples">
@@ -361,16 +381,6 @@
 &lt;/main&gt;</code></pre>
           <p class="syn-caption">Example assumes the HTML file and downloaded CSS file share a directory. See the guide for other hosting layouts.</p>
         </div>
-      </section>
-
-      <section class="site-section" aria-labelledby="featured-title">
-        <h2 class="site-section-title" id="featured-title">Start with a component.</h2>
-        <div class="featured-patterns">
-          <a href="docs/catalog.html#catalog-buttons-title"><strong>Buttons</strong><span>Compare sizes and action styles</span></a>
-          <a href="docs/catalog.html#catalog-tables-title"><strong>Data tables</strong><span>Structure rows and column headers</span></a>
-          <a href="docs/catalog.html#catalog-alerts-title"><strong>Alerts</strong><span>Show feedback and recovery steps</span></a>
-        </div>
-        <a class="site-tertiary-link" href="docs/catalog.html">Browse all components and copy HTML</a>
       </section>
 
       <section class="site-section" id="showcase" aria-labelledby="showcase-title">

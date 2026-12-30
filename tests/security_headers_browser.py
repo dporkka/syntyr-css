@@ -114,6 +114,65 @@ def verify(browser, origin):
         context.close()
 
 
+def verify_homepage_demos(browser, origin):
+    context = browser.new_context(
+        ignore_https_errors=True, permissions=["clipboard-read", "clipboard-write"],
+        viewport={"width": 390, "height": 844},
+    )
+    try:
+        page = context.new_page()
+        page.goto(origin, wait_until="load")
+        demos = page.locator("#published-demos")
+        assert demos.locator("iframe").count() == 3
+        assert demos.evaluate("el => el.scrollWidth === el.clientWidth")
+
+        dialog = demos.frame_locator('iframe[title="Confirmation dialog preview"]')
+        css = dialog.locator('link[rel="stylesheet"]').get_attribute("href")
+        assert css == "/v/0.3.0-alpha.4/syntyr.core.css", css
+        accent = dialog.locator("body").evaluate(
+            "el => getComputedStyle(el).getPropertyValue('--syn-accent').trim()")
+        assert accent == "#2458c6", accent
+        opener = dialog.get_by_role("button", name="Open confirmation")
+        if opener.evaluate("el => 'commandForElement' in el"):
+            opener.press("Enter")
+            assert dialog.get_by_role("dialog").is_visible()
+            dialog.get_by_role("button", name="Cancel").press("Escape")
+            assert not dialog.get_by_role("dialog").is_visible()
+
+        search = demos.frame_locator('iframe[title="GET search form preview"]')
+        search.get_by_role("searchbox").fill("routers")
+        with page.expect_popup() as result:
+            search.get_by_role("button", name="Search").click()
+        result.value.wait_for_url("**/examples/native-interactions.html?q=routers")
+        result.value.close()
+
+        table = demos.frame_locator('iframe[title="Accessible data tables preview"]')
+        assert table.get_by_role("table", name="Recent deployments").is_visible()
+        assert table.get_by_role("columnheader", name="Status").is_visible()
+
+        copy = demos.get_by_role("button", name="Copy HTML for Confirmation dialog")
+        copy.click()
+        assert demos.get_by_text("Copied to clipboard.").is_visible()
+        clipboard = page.evaluate("navigator.clipboard.readText()")
+        assert "https://syntyr-css.pages.dev" + css in clipboard
+        assert 'command="show-modal"' in clipboard
+        assert "/dist/" not in clipboard
+    finally:
+        context.close()
+
+    context = browser.new_context(ignore_https_errors=True, java_script_enabled=False)
+    try:
+        page = context.new_page()
+        page.goto(origin, wait_until="load")
+        demos = page.locator("#published-demos")
+        assert demos.get_by_role("button", name="Copy HTML for Confirmation dialog").count() == 0
+        demos.get_by_text("View HTML", exact=True).first.click()
+        assert demos.get_by_text('command="show-modal"', exact=False).is_visible()
+        assert demos.frame_locator('iframe[title="GET search form preview"]').get_by_role("searchbox").is_visible()
+    finally:
+        context.close()
+
+
 def main():
     parser = ArgumentParser()
     parser.add_argument("--browsers", nargs="+", choices=("chromium", "firefox", "webkit"), default=["chromium"])
@@ -128,6 +187,9 @@ def main():
             browser = getattr(playwright, name).launch(**options)
             try:
                 verify(browser, origin)
+                # Playwright's clipboard permission names are Chromium-specific.
+                if name == "chromium":
+                    verify_homepage_demos(browser, origin)
                 print(f"PASS {name}: enforced CSP, CSS, playground, sandbox, docs scripts")
             finally:
                 browser.close()

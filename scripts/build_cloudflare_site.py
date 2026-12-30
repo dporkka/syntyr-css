@@ -25,6 +25,8 @@ if __package__:
     from .build_blocks import build as blocks_gallery
     from .build_section_composer import build as section_catalog
     from .build_catalog_release import build_release_matrix, render_release_matrix, verify_catalog_annotations
+    from .build_component_gallery import build_manifest as component_gallery
+    from .homepage_demos import render_homepage_demos
     from .static_deploy import validate_site_url
     from .theme_registry import outputs as theme_inventory
 else:
@@ -36,6 +38,8 @@ else:
     from build_blocks import build as blocks_gallery
     from build_section_composer import build as section_catalog
     from build_catalog_release import build_release_matrix, render_release_matrix, verify_catalog_annotations
+    from build_component_gallery import build_manifest as component_gallery
+    from homepage_demos import render_homepage_demos
     from static_deploy import validate_site_url
     from theme_registry import outputs as theme_inventory
 
@@ -626,6 +630,9 @@ def source_files(site_url: str = SITE_URL, *, include_cloudflare_headers: bool =
     # Keep the sitemap confined to HTML that is useful as a search result.
     # Cloudflare Pages redirects *.html -> clean paths, so only list final 200 URLs.
     from xml.sax.saxutils import escape as escape_xml
+    files["index.html"] = render_homepage_demos(
+        homepage, component_gallery()["examples"], release_matrix,
+    ).encode("utf-8")
     add_localized_landings(files, site_url)
     add_discovery(files, site_url, NOINDEX_HTML, json.loads((ROOT / "metadata/syntyr-api.json").read_text(encoding="utf-8")),
                   json.loads((ROOT / "metadata/locale-revisions.json").read_text(encoding="utf-8")))

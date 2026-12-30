@@ -1,3 +1,10 @@
+const publishedDemos = document.querySelector('#published-demos');
+if (publishedDemos) {
+  import('../dist/syntyr.copy.mjs').then(({ enhanceCopyButtons }) => {
+    enhanceCopyButtons(publishedDemos);
+  });
+}
+
 (()=>{
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];

@@ -19,6 +19,7 @@ For browser readers, use the [human-readable HTML documentation directory](https
 
 ## Start here
 
+- [Published homepage demos](https://syntyr-css.pages.dev/#published-demos): Try a native confirmation dialog, GET search form, and data table using the published alpha.4 core stylesheet, with copyable HTML.
 - [Canonical DESIGN.md contract](https://syntyr-css.pages.dev/DESIGN.md): Agent-readable design rationale and Studio token snapshot generated from source CSS; other themes remain in CSS.
 - [AI quickstart](https://syntyr-css.pages.dev/docs/ai-quickstart.md): Version-aware CSS installation and valid HTML examples.
 - [Release and commercial readiness](https://syntyr-css.pages.dev/docs/launch-status.md): Published alpha.4 CSS, unreleased alpha.5 previews, and separate approval gates for npm and paid products.
