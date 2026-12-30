@@ -26,7 +26,15 @@ npx shadcn@latest search @syntyr -q pricing
 npx shadcn@latest mcp init --client claude
 ```
 
-For another agent, replace `claude` with `cursor`, `vscode`, `codex` or `opencode`. This command writes the agent's MCP configuration and adds `shadcn` to your development dependencies. Restart the agent afterwards.
+For another agent, replace `claude` with `cursor`, `vscode` or `opencode`. This command writes the agent's MCP configuration and adds `shadcn` to your development dependencies. Restart the agent afterwards.
+
+For Codex, add this to `~/.codex/config.toml` yourself, then restart Codex:
+
+```toml
+[mcp_servers.shadcn]
+command = "npx"
+args = ["shadcn@latest", "mcp"]
+```
 
 ## 3. Ask for a block by name
 

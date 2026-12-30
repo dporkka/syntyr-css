@@ -58,6 +58,16 @@ class PiecePageTests(unittest.TestCase):
                 self.assertEqual("npx shadcn@latest add" in install, not published)
                 self.assertEqual("unreleased 0.3.0-alpha.5" in code(page, "piece-prompt"), not published)
 
+    def test_install_notes_cover_loading_css_and_the_root_element(self):
+        for row in self.rows:
+            guide = self.site[row["guide_href"].lstrip("/")].decode().partition("## HTML")[0]
+            if row["availability"] != "published-css-coverage-only":
+                self.assertIn("load the stylesheets once", guide, row["detail_href"])
+            if row["kind"] == "component":
+                self.assertIn('class="syn-root"', guide, row["detail_href"])
+            else:
+                self.assertIn("syn-root", self.item(row)["html"], row["detail_href"])
+
     def test_pages_load_exactly_the_stylesheets_they_tell_people_to_load(self):
         import hashlib
         names = {f"/_assets/css/{hashlib.sha256(data).hexdigest()}.css": path.removeprefix("dist/")
@@ -71,7 +81,7 @@ class PiecePageTests(unittest.TestCase):
         for row in self.rows:
             page = self.page(row)
             chrome = re.sub(r'<div class="piece-preview.*?</div>\n</section>', "", page, flags=re.S)
-            for url in re.findall(r'(?:href|src)="(/[^"#?]*)', chrome) + re.findall(r'<img[^>]* src="([^"]+)"', page):
+            for url in re.findall(r'(?:href|src)="(/[^"#?]*)', chrome) + re.findall(r'<(?:img|source)[^>]* (?:src|srcset)="([^"\s]+)', page):
                 self.assertTrue(url.startswith("/"), url)
                 path = url.lstrip("/")
                 self.assertTrue(path in self.site or posixpath.join(path, "index.html") in self.site,
@@ -93,6 +103,8 @@ class PiecePageTests(unittest.TestCase):
     def test_helpers_keep_absolute_urls_and_fence_backticks(self):
         self.assertEqual(rebase_demo_urls('<a href="../examples/crm.html#x"><img src="a.svg">'),
                          '<a href="/examples/crm.html#x"><img src="/docs/a.svg">')
+        self.assertEqual(rebase_demo_urls('<source srcset="../a.png 1x, ../b.png 2x, /c.png 3x">'),
+                         '<source srcset="/a.png 1x, /b.png 2x, /c.png 3x">')
         for url in ("#top", "/a", "mailto:a@example.com", "https://example.com/"):
             self.assertEqual(rebase_demo_urls(f'<a href="{url}">'), f'<a href="{url}">')
         self.assertTrue(fenced("a ``` b").startswith("````\n"))

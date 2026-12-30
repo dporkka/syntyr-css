@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Connect Claude Code, Cursor, Codex and other coding agents to the Syntyr registry, then add HTML and CSS blocks to your project by name.">
-  <meta name="syntyr-source-sha256" content="1fa1acf06f1357daa1b1c6e6838eaeaa7de4b9f1ff6fff733f68c6ab8ad79f94">
+  <meta name="syntyr-source-sha256" content="60e0b5bfbff1d14673ac647becceba12ae2876bf315a709ebf7e888f1d60f514">
   <meta name="theme-color" content="#f5f7fb">
   <title>Set up your coding agent for Syntyr — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/agent-setup">
@@ -48,7 +48,12 @@
 <h2 id="2-connect-your-agent">2. Connect your agent</h2>
 <pre tabindex="0"><code class="language-sh">npx shadcn@latest mcp init --client claude
 </code></pre>
-<p>For another agent, replace <code>claude</code> with <code>cursor</code>, <code>vscode</code>, <code>codex</code> or <code>opencode</code>. This command writes the agent's MCP configuration and adds <code>shadcn</code> to your development dependencies. Restart the agent afterwards.</p>
+<p>For another agent, replace <code>claude</code> with <code>cursor</code>, <code>vscode</code> or <code>opencode</code>. This command writes the agent's MCP configuration and adds <code>shadcn</code> to your development dependencies. Restart the agent afterwards.</p>
+<p>For Codex, add this to <code>~/.codex/config.toml</code> yourself, then restart Codex:</p>
+<pre tabindex="0"><code class="language-toml">[mcp_servers.shadcn]
+command = &quot;npx&quot;
+args = [&quot;shadcn@latest&quot;, &quot;mcp&quot;]
+</code></pre>
 <h2 id="3-ask-for-a-block-by-name">3. Ask for a block by name</h2>
 <blockquote>
 <p>Add the Syntyr pricing-trio block to our pricing page. Use our real plans.</p>

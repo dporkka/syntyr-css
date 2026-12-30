@@ -25,17 +25,30 @@ GALLERY = {"component": ("Components", "/docs/catalog.html"), "block": ("Blocks"
 MODULE_OF = {filename: module for module, filename in CSS_MODULES.items()}
 RELATED_LIMIT = 4
 # Demo URLs in both galleries are written relative to docs/.
-RELATIVE_URL = re.compile(r'(\s(?:href|src|action)=")(?!#|/|[a-z][a-z0-9+.-]*:)([^"]+)"', re.I)
+DEMO_URL = re.compile(r'(\s(?:href|src|action)=")([^"]+)"', re.I)
+SRCSET = re.compile(r'(\ssrcset=")([^"]+)"', re.I)
 
 CANDIDATE_NOTE = "Unreleased source preview — use the matching candidate styles only. Do not mix with published alpha.4."
 PUBLISHED_NOTE = ("Published CSS coverage only — not a behavioral or visual certification. "
                   "The example itself comes from the source candidate.")
 
 
+WRAP_NOTE = 'Paste the HTML below inside an element with class="syn-root" and data-syn-theme="studio".'
+
+
 def rebase_demo_urls(html: str) -> str:
     """Keep previewed demo images and links working outside docs/."""
-    return RELATIVE_URL.sub(
-        lambda m: f'{m[1]}{posixpath.normpath(posixpath.join("/docs", m[2]))}"', html)
+    def rebase(url: str) -> str:
+        if re.match(r"#|/|[a-z][a-z0-9+.-]*:", url, re.I):
+            return url
+        return posixpath.normpath(posixpath.join("/docs", url))
+
+    def rebase_candidates(match: re.Match) -> str:
+        # Each candidate is a URL with an optional width or density descriptor.
+        candidates = [part.split(None, 1) for part in re.split(r",\s+", match[2].strip())]
+        return match[1] + ", ".join(" ".join([rebase(url), *rest]) for url, *rest in candidates) + '"'
+
+    return SRCSET.sub(rebase_candidates, DEMO_URL.sub(lambda m: f'{m[1]}{rebase(m[2])}"', html))
 
 
 def fenced(text: str, language: str = "") -> str:
@@ -60,7 +73,8 @@ def install(files: dict, kind: str, item: dict, published: str | None) -> dict:
             "language": "sh",
             "step": "Run this in the project root",
             "note": ("Copies the HTML, its stylesheets and the MIT license into your project. "
-                     "It needs Node.js to run, and adds no package to your app."),
+                     "Then load the stylesheets once in your app, in the order listed. "
+                     "The command needs Node.js to run, and adds no package to your app."),
             "writes": [file["target"].removeprefix("~/") for file in payload["files"]]
                       + [f"syntyr/css/{name}" for name in sheets],
         }
@@ -73,7 +87,7 @@ def install(files: dict, kind: str, item: dict, published: str | None) -> dict:
             "code": "\n".join(f'<link rel="stylesheet" href="{origin}/v/{published}/{name}">' for name in sheets),
             "language": "html",
             "step": "Load the published stylesheet" + ("s, in this order" if len(sheets) > 1 else ""),
-            "note": "Then paste the HTML below. Host the pinned CSS yourself in production.",
+            "note": f"{WRAP_NOTE} Host the pinned CSS yourself in production.",
             "writes": [],
         }
     for name in sheets:
@@ -83,7 +97,8 @@ def install(files: dict, kind: str, item: dict, published: str | None) -> dict:
         "code": "npx shadcn@latest add " + " ".join(f"{DEFAULT_REGISTRY_URL}/{MODULE_OF[name]}.json" for name in sheets),
         "language": "sh",
         "step": "Run this in the project root to copy the stylesheets",
-        "note": ("Then paste the HTML below. The command needs Node.js to run, "
+        "note": ("Then load the stylesheets once in your app, in the order listed. "
+                 f"{WRAP_NOTE} The command needs Node.js to run, "
                  "and adds no package to your app."),
         "writes": [f"syntyr/css/{name}" for name in sheets],
     }
