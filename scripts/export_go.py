@@ -50,7 +50,7 @@ def _files(target: str, release: str) -> dict[str, bytes]:
             "# Syntyr Go source export\n\n"
             f"MIT source candidate {release}; not a published Go module or production starter.\n"
             "Uses canonical Syntyr components and embeds the matching core CSS.\n\n"
-            "Run with the patched Go 1.26.11 or newer toolchain.\n\n"
+            "Run with the patched Go 1.26.12 or newer toolchain.\n\n"
             + ("    go mod verify\n    go tool templ generate\n" if target == "templ" else "")
             + "    go test ./...\n    go vet ./...\n    go build -o syntyr-demo .\n"
               "    ./syntyr-demo\n\n"
