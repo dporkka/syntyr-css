@@ -1006,8 +1006,13 @@
         background: linear-gradient(110deg, transparent 25%, color-mix(in srgb, currentColor 14%, transparent) 50%, transparent 75%);
         transform: translateX(-110%); transition: transform .45s ease, opacity .15s ease;
       }
-      &.syn-button--shimmer:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)::after {
+      &.syn-button--shimmer:not(:disabled):not([aria-disabled="true"]):focus-visible::after {
         opacity: 1; transform: translateX(110%);
+      }
+      @media (hover: hover) {
+        &.syn-button--shimmer:not(:disabled):not([aria-disabled="true"]):hover::after {
+          opacity: 1; transform: translateX(110%);
+        }
       }
       &.syn-button--ripple::after {
         background: radial-gradient(circle, color-mix(in srgb, currentColor 18%, transparent), transparent 66%);
@@ -1017,11 +1022,21 @@
         opacity: 1; transform: scale(2);
       }
       &.syn-button--arrow > [aria-hidden="true"]:not([data-syn-icon-motion]) { transition: transform .18s ease; }
-      &.syn-button--arrow:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"]:not([data-syn-icon-motion]) {
+      &.syn-button--arrow:not(:disabled):not([aria-disabled="true"]):focus-visible > [aria-hidden="true"]:not([data-syn-icon-motion]) {
         transform: translateX(.2rem);
       }
-      &.syn-button--arrow:dir(rtl):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"]:not([data-syn-icon-motion]) {
+      @media (hover: hover) {
+        &.syn-button--arrow:not(:disabled):not([aria-disabled="true"]):hover > [aria-hidden="true"]:not([data-syn-icon-motion]) {
+          transform: translateX(.2rem);
+        }
+      }
+      &.syn-button--arrow:dir(rtl):not(:disabled):not([aria-disabled="true"]):focus-visible > [aria-hidden="true"]:not([data-syn-icon-motion]) {
         transform: translateX(-.2rem);
+      }
+      @media (hover: hover) {
+        &.syn-button--arrow:dir(rtl):not(:disabled):not([aria-disabled="true"]):hover > [aria-hidden="true"]:not([data-syn-icon-motion]) {
+          transform: translateX(-.2rem);
+        }
       }
     }
     @media (forced-colors: active) {

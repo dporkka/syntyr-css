@@ -241,3 +241,7 @@ without adding JavaScript or changing the base table styles.
 ### Studio and Graphite visual update
 
 The alpha.5 source candidate revises Studio and Graphite colors, control and panel radii, application heading sizes, and overlay shadows. Existing theme names, opt-in density settings and module boundaries remain valid. Check custom colors paired with the new accents, hand-sized headings and tightly cropped panels. The published alpha.4 assets retain their original values.
+
+### Hover styling on touch devices
+
+Alpha.5 component hover rules apply only when the primary pointer can hover (`@media (hover: hover)`), so a tapped control no longer keeps its hover colors. Pressed, `:focus-visible`, `aria-current`, `aria-pressed` and selected states are unchanged. No class, token or attribute names change. Host CSS that relied on a tap leaving Syntyr hover styling in place should use one of those states instead. `data-syn-animation-trigger="hover"` still plays on tap because touch has no other way to start it.
