@@ -16,6 +16,7 @@
 - Add an optional stdlib `syntyr_check.py --semantic` lint pass, and extend the one-file zero-JS semantic starter with navigation and a named data table. Default lint behavior and published alpha.4 remain unchanged.
 
 - Change classed data table cells to wrap prose by default; apply `.syn-cell--nowrap` for codes and identifiers, while `.syn-cell--numeric` remains non-wrapping. **Prerelease layout change:** update existing tables that depend on implicit no-wrap.
+- Add per-class contracts to all 27 curated components and an opt-in `syntyr check --contracts` pass (also `contracts=true` in the MCP `validate_markup` tool) covering allowed elements, accessible names, base classes, conflicting variants and misplaced parts. Default checks and published alpha.4 are unchanged.
 - Support `--syn-panel-cut-fill` for cut-corner panels on nested or tinted surfaces. Add browser and palette-contrast regression checks.
 - Ensure `.syn-flow` stacks inline siblings and fully suppress the horizon fade under increased-contrast preferences.
 - Improve CSS-native usability with balanced short headings, configurable vertical flow composition, semantic raised/overlay elevation, and entrance motion tokens; no runtime dependencies.

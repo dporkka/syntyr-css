@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr&#x27;s editor integration is optional . Applications still consume ordinary prebuilt CSS, HTML, and custom properties without Node, JavaScript, or a…">
-  <meta name="syntyr-source-sha256" content="b9a5224c30f10eed3d0068510e6e10e3f8dad6c81a8f13c244e35632df8c243d">
+  <meta name="syntyr-source-sha256" content="74e193776507f2a850a31e8ea21bf98ad13a172433b463c8241ea24cbe2122ca">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr editor autocomplete and metadata — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/editor-integration">
@@ -242,6 +242,66 @@ are not a complete CSS compatibility or accessibility checker.</p>
 theme and token settings. The overflow report measures horizontal document
 overflow when each frame loads; nested overflow, interactions, keyboard
 navigation and accessibility still need separate application tests.</p>
+<h3 id="check-component-contracts">Check component contracts</h3>
+<p>Each component in <code>metadata/components.json</code> has a <code>contract</code> with one rule for
+every class it lists. Add <code>--contracts</code> to check literal HTML against them:</p>
+<pre tabindex="0"><code class="language-sh">python3 scripts/syntyr_check.py --contracts index.html
+</code></pre>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Rule field</th>
+<th>Meaning</th>
+<th>Diagnostic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td><code>root</code>, <code>modifier</code> or <code>part</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>elements</code></td>
+<td>Tags the class may be used on</td>
+<td><code>contract-element</code></td>
+</tr>
+<tr>
+<td><code>named</code></td>
+<td>Needs visible text or an accessible name</td>
+<td><code>missing-accessible-name</code></td>
+</tr>
+<tr>
+<td><code>base</code></td>
+<td>Class required on the same element</td>
+<td><code>missing-variant-base</code></td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>Choose at most one modifier per base and group</td>
+<td><code>conflicting-variants</code></td>
+</tr>
+<tr>
+<td><code>within</code></td>
+<td>Needs one of these classes on an ancestor</td>
+<td><code>misplaced-part</code></td>
+</tr>
+<tr>
+<td><code>attributes</code></td>
+<td>Attributes the pattern relies on</td>
+<td><code>contract-attribute</code> (warning)</td>
+</tr>
+</tbody>
+</table>
+<p>An omitted field means the class is unrestricted in that respect. Elements with
+template expressions in <code>class</code>, custom elements and JSX components are not
+judged, and <code>misplaced-part</code> is reported only for complete documents, because a
+fragment's host may supply the ancestor. Accessible names are found by static
+inspection, including native <code>&lt;label&gt;</code> associations: <code>aria-labelledby</code> targets are not resolved here (use <code>--semantic</code>),
+and CSS-generated or script-inserted text is not seen. The pass covers curated
+classes only and does not replace accessibility testing.</p>
+<p>The Python checker is canonical; the optional native shadow and worker comparisons do not run with this option.
+<code>scripts/export_api_metadata.py</code> rejects missing, contradictory or unknown rules.</p>
 <h3 id="inspect-stylesheet-loading-with-css-doctor">Inspect stylesheet loading with CSS Doctor</h3>
 <p>Use the same validator with <code>--doctor</code> to inspect literal stylesheet links:</p>
 <pre tabindex="0"><code class="language-sh">python3 scripts/syntyr_check.py --doctor --semantic --format json index.html
@@ -320,6 +380,7 @@ to the browser by this integration.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#select-html-examples-by-task-and-installed-css">Select HTML examples by task and installed CSS</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-static-html-diagnostics">Optional static HTML diagnostics</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#agent-ready-composition-recipes">Agent-ready composition recipes</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#check-component-contracts">Check component contracts</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#inspect-stylesheet-loading-with-css-doctor">Inspect stylesheet loading with CSS Doctor</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#inspect-design-token-references">Inspect design token references</a>
           </nav>
@@ -333,6 +394,7 @@ to the browser by this integration.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#select-html-examples-by-task-and-installed-css">Select HTML examples by task and installed CSS</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-static-html-diagnostics">Optional static HTML diagnostics</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#agent-ready-composition-recipes">Agent-ready composition recipes</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#check-component-contracts">Check component contracts</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#inspect-stylesheet-loading-with-css-doctor">Inspect stylesheet loading with CSS Doctor</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#inspect-design-token-references">Inspect design token references</a>
             </nav>
