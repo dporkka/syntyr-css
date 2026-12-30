@@ -47,6 +47,37 @@ def check(browser, engine):
             finally:
                 page.close()
 
+    # Overlays scroll on one axis only. A long unbreakable token (hash, URL,
+    # identifier) must wrap inside a popover or dialog instead of forcing
+    # horizontal scrolling at a narrow viewport, matching .syn-panel.
+    token = '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08'
+    overlay_css = (ROOT / 'dist/syntyr.core.css').read_text()
+    markup = (
+        '<style>' + overlay_css + '</style>'
+        '<main class="syn-root">'
+        '<div class="syn-panel" id="wrap-control"><p>Token: ' + token + '</p></div>'
+        '<div class="syn-popover" id="wrap-popover" style="position:static"><p>Token: ' + token + '</p></div>'
+        '<dialog class="syn-dialog" id="wrap-dialog" aria-label="Token"><p>Token: ' + token + '</p></dialog>'
+        '</main>'
+    )
+    for width in (320, 1280):
+        page = browser.new_page(viewport={"width": width, "height": 800})
+        try:
+            page.set_content(markup)
+            page.evaluate("() => document.getElementById('wrap-dialog').showModal()")
+            layout = page.evaluate('''() => Object.fromEntries(
+                ['wrap-control', 'wrap-popover', 'wrap-dialog'].map(id => {
+                    const el = document.getElementById(id);
+                    return [id, {scroll: el.scrollWidth, client: el.clientWidth,
+                                 wrap: getComputedStyle(el).overflowWrap}];
+                }))''')
+            for target in ('wrap-control', 'wrap-popover', 'wrap-dialog'):
+                assert layout[target]['scroll'] <= layout[target]['client'] + 1, (
+                    engine, width, target,
+                    'long token forces horizontal scrolling', layout[target])
+        finally:
+            page.close()
+
     # Wide layouts should retain the opt-in floating effect.
     page = browser.new_page(viewport={"width": 1100, "height": 820})
     try:

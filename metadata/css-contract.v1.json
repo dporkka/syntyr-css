@@ -4,9 +4,9 @@
   "presets": {
     "cinematic": {
       "file": "dist/presets/cinematic.css",
-      "gzip_bytes": 41811,
-      "raw_bytes": 246842,
-      "sha256": "a2c5967b8a95236d3eae14cc46e50ff0cb3b9117938bdee10daaea2ebf978c78",
+      "gzip_bytes": 41850,
+      "raw_bytes": 247014,
+      "sha256": "3957e78084e29f03dcdf9913cc79add201ea4044bc724cb86a05ad953c064186",
       "sources": [
         "tokens.css",
         "base.css",
@@ -28,9 +28,9 @@
     },
     "minimal": {
       "file": "dist/presets/minimal.css",
-      "gzip_bytes": 22940,
-      "raw_bytes": 127346,
-      "sha256": "d78ec52f31d81ca95ad2eb9cf0835865fda9b89f6b45830dd74160096b6d8a4d",
+      "gzip_bytes": 22979,
+      "raw_bytes": 127518,
+      "sha256": "1cffbc00d560c88cbfc37130135dd176ac483d57fcf6f9172f2ff86ce9e90276",
       "sources": [
         "tokens.css",
         "base.css",
@@ -47,9 +47,9 @@
     },
     "saas": {
       "file": "dist/presets/saas.css",
-      "gzip_bytes": 33895,
-      "raw_bytes": 185971,
-      "sha256": "7104fce9cecbaa1b14d98b94ecf8d52cf5d87f493a2721271b67c0b167822087",
+      "gzip_bytes": 33934,
+      "raw_bytes": 186143,
+      "sha256": "d9b192823bef593f266be7fd4b31b7bf92c693fef04f2c144c81ac74a6a7aca4",
       "sources": [
         "tokens.css",
         "base.css",
