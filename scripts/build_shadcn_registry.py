@@ -27,6 +27,8 @@ CSS_MODULES = {
     "motion": "syntyr.motion.css",
     "effects": "syntyr.effects.css",
     "utilities": "syntyr.utilities.css",
+    "semantic": "syntyr.semantic.css",
+    "native-recipes": "syntyr.native-recipes.css",
 }
 
 # Explicit first-party, MIT, copy-owned source recipes. This is not an
@@ -198,7 +200,11 @@ def generate(registry_url: str = DEFAULT_REGISTRY_URL) -> dict[str, bytes]:
     index = {"$schema": BASE + "registry.json",
              "name": "syntyr", "homepage": "https://github.com/dporkka/syntyr-css",
              "items": items}
-    return {"registry.json": serialize(index), **payloads}
+    # shadcn resolves a namespace index by requesting the item named "registry",
+    # so browsing and searching @syntyr needs the same index beside the items.
+    if "registry" in seen:
+        raise ValueError("Reserved registry index name")
+    return {"registry.json": serialize(index), "r/registry.json": serialize(index), **payloads}
 
 
 def main() -> int:
@@ -216,7 +222,7 @@ def main() -> int:
         for name in mismatches:
             print("STALE", name)
         if not mismatches:
-            print(f"OK registry: {len(expected) - 1} universal items")
+            print(f"OK registry: {len(expected) - 2} universal items")
         return bool(mismatches)
     for name, payload in expected.items():
         dest = OUTPUT / name
@@ -224,7 +230,7 @@ def main() -> int:
         dest.write_bytes(payload)
     for stale in sorted(set(actual) - set(expected)):
         (OUTPUT / stale).unlink()
-    print(f"WROTE registry: {len(expected) - 1} universal items")
+    print(f"WROTE registry: {len(expected) - 2} universal items")
     return 0
 
 

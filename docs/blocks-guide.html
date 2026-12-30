@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Status: Experimental alpha.5 source gallery, not an immutable release or published npm package.">
-  <meta name="syntyr-source-sha256" content="3933027d0f0390f0bfb917c944268c53fe42df62662656cfd4f9f2f95e63bd2f">
+  <meta name="syntyr-source-sha256" content="921c301e25c89738022d717e43e16ede97488ed462f568a7cba507c3814ff938">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr Blocks &amp; Assets — integration guide — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/blocks-guide">
@@ -315,9 +315,11 @@ python3 tests/shadcn_registry_cli_smoke.py --package shadcn@4.23.0
 the required stylesheets at <code>~/syntyr/css/</code>. Each registry item also installs
 the original MIT <code>LICENSE</code> at <code>~/syntyr/LICENSE</code>. Install in an existing project
 only after reviewing the exact files, license and project configuration. For
-example, <strong>after publishing the reviewed candidate site</strong>, a shadcn CLI may
-consume <code>https://syntyr-css.pages.dev/registry/r/faq.json</code>. This is a
-candidate endpoint, not a claim that it is currently deployed. The independent
+example, <code>npx shadcn@latest add https://syntyr-css.pages.dev/registry/r/faq.json</code>
+installs one block. The same index is published at <code>registry/r/registry.json</code>,
+so the CLI and its MCP server can list and search the registry as <code>@syntyr</code>;
+see <a href="agent-setup.html">agent setup</a>. Every gallery card links to a page with that
+block's preview, install command, agent prompt and Markdown guide. The independent
 local-mirror smoke verifies that CLI 4.23.0 can install both core-only and
 core-plus-recipes blocks without a consumer package.json or runtime dependencies.</p>
 <p>The generated index is intended for editor/agent inspection. The generator

@@ -6,7 +6,7 @@ Syntyr is part of the Adavaro developer infrastructure family. [Adavaro entry po
 
 The **published immutable release** is v0.3.0-alpha.4 (Grid, Noir, Studio). The main branch currently represents an **unreleased v0.3.0-alpha.5 candidate** with additional themes and modules. Documentation follows current source unless it explicitly refers to the published tag; verify availability against the version you actually install.
 
-[Search the public library](https://syntyr-css.pages.dev/search/) for components, blocks, CSS classes and tokens. The optional Ctrl+K or Command+K menu is a documentation feature.
+[Search the public library](https://syntyr-css.pages.dev/search/) for components, blocks, CSS classes and tokens. Each component and block has a page with an install step and prompt, plus the same content as Markdown at `guide.md` under that page, for example [the records table guide](https://syntyr-css.pages.dev/library/block/block-title-data-table/guide.md). The optional Ctrl+K or Command+K menu is a documentation feature.
 
 ## Choose the right representation
 
@@ -20,6 +20,7 @@ For browser readers, use the [human-readable HTML documentation directory](https
 ## Start here
 
 - [Canonical DESIGN.md contract](https://syntyr-css.pages.dev/DESIGN.md): Agent-readable design rationale and Studio token snapshot generated from source CSS; other themes remain in CSS.
+- [Set up a coding agent](https://syntyr-css.pages.dev/docs/agent-setup.md): Add the `@syntyr` registry and its MCP connection, then install blocks by name (unreleased alpha.5 source candidate).
 - [AI quickstart](https://syntyr-css.pages.dev/docs/ai-quickstart.md): Version-aware CSS installation and valid HTML examples.
 - [Release and commercial readiness](https://syntyr-css.pages.dev/docs/launch-status.md): Published alpha.4 CSS, unreleased alpha.5 previews, and separate approval gates for npm and paid products.
 - [Complete curated reference](https://syntyr-css.pages.dev/llms-full.txt): Concatenated public technical guides, generated from source.

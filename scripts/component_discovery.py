@@ -8,10 +8,12 @@ if __package__:
     from . import locale_expansion as expansion
     from .localized_site import LOCALES
     from .catalog_locale_report import load_packs, source_items, coverage
+    from .piece_pages import add_piece_pages, add_gallery_links
 else:
     import locale_expansion as expansion
     from localized_site import LOCALES
     from catalog_locale_report import load_packs, source_items, coverage
+    from piece_pages import add_piece_pages, add_gallery_links
 
 LABELS = {
     "en": ("Components and blocks", "CSS classes", "Design tokens", "Animation and SVG", "Search Syntyr"),
@@ -141,8 +143,7 @@ def detail_path(kind, href):
 
 
 def add_asset_details(files, entries):
-    gallery = {r["id"]: r for r in json.loads(files["metadata/component-gallery.v1.json"])["examples"]}
-    blocks = {"block-title-" + r["id"]: r for r in json.loads(files["metadata/section-composer.v1.json"])["sections"]}
+    """Motion and trust pages; components and blocks come from piece_pages."""
     trust = {"trust-" + r["id"]: r for r in json.loads(files["assets/trust/manifest.json"])["assets"]}
     loading = {}
     for match in re.finditer(r'<article[^>]*id="(loading-[a-z0-9-]+)"[^>]*>(.*?)</article>', files["examples/animation-gallery.html"].decode(), re.S):
@@ -153,6 +154,8 @@ def add_asset_details(files, entries):
         loading[key] = unescape(source.group(1))
     for row in entries:
         kind, href = row["kind"], row["href"]
+        if kind in {"component", "block"}:
+            continue
         detail = detail_path(kind, href)
         if detail is None:
             continue
@@ -171,15 +174,7 @@ def add_asset_details(files, entries):
             icon = escape("/assets/trust/" + item["icon"], quote=True)
             body.append(f'<p>Original MIT SVG template. Use only where the stated condition is true; not a certification or provider mark.</p><img src="{badge}" alt="{name}" width="264" height="48"><p><a href="{badge}" download>Download badge SVG</a> · <a href="{icon}" download>Download icon SVG</a></p>')
         else:
-            if status == "published-css-coverage-only":
-                body.append('<p>Published CSS coverage only — not a behavioral or visual certification. The example itself comes from the source candidate.</p>')
-                if gallery[key]["required_stylesheets"] == ["syntyr.core.css"]:
-                    body.append('<p><a href="/v/0.3.0-alpha.4/syntyr.core.css" download>Download published alpha.4 CSS</a></p>')
-            else:
-                body.append('<p>Unreleased source preview — use the matching candidate styles only. Do not mix with published alpha.4.</p>')
-            if kind in {"component", "block"}:
-                item = gallery[key] if kind == "component" else blocks[key]
-                body.append('<h2>HTML source</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>' + escape(item["html"]) + '</code></pre>')
+            body.append('<p>Unreleased source preview — use the matching candidate styles only. Do not mix with published alpha.4.</p>')
             if kind == "motion":
                 if key in loading:
                     snippet = loading[key]
@@ -198,7 +193,7 @@ def add_asset_details(files, entries):
         row["detail_href"] = detail
 
 
-def publish_asset_index(files, api):
+def publish_asset_index(files, api, site_url="https://syntyr-css.pages.dev"):
     matrix = json.loads(files["metadata/catalog-release-compatibility.v1.json"])
     coverage = {r["id"]: r["published_css_covered"] for r in matrix["examples"]}
     entries = []
@@ -216,6 +211,8 @@ def publish_asset_index(files, api):
         entries.append(dict(kind=kind, href=href, title=title, description=description,
                             keywords=keywords, availability=availability))
     add_asset_details(files, entries)
+    add_piece_pages(files, entries, detail_path, site_url)
+    add_gallery_links(files, entries)
     files[INDEX_PATH] = (json.dumps(dict(schema_version=1, published_release=matrix["published_release"],
         source_candidate=matrix["source_candidate"], entries=entries), ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     return entries

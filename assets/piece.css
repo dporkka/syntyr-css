@@ -1,0 +1,24 @@
+/* Documentation-only layout for /library/ component and block pages. */
+.syn-root .piece { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; padding-block:1.5rem 4rem; }
+.syn-root .piece > * { margin:0; }
+.syn-root .piece > section { display:grid; grid-template-columns:minmax(0,1fr); gap:.75rem; margin-block-start:1.5rem; }
+.syn-root .piece > section > * { margin:0; }
+.syn-root .piece > section > button { justify-self:start; }
+.syn-root .piece li { overflow-wrap:anywhere; }
+.piece-trail { display:flex; flex-wrap:wrap; gap:.5rem; font-size:.875rem; overflow-wrap:anywhere; }
+.piece-heading, .piece-theme:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.piece-heading { justify-content:space-between; }
+.piece-heading h2 { margin:0; }
+.syn-root .piece-theme .syn-select { inline-size:auto; max-inline-size:100%; }
+.syn-root .piece-preview {
+  min-inline-size:0; overflow-x:auto; padding:clamp(1rem,3vw,2rem); border:1px solid var(--syn-frame);
+  border-radius:var(--syn-radius); background:var(--syn-bg); color:var(--syn-text);
+}
+.syn-root .piece-code {
+  margin:0; padding:1rem; border:1px solid var(--syn-border-subtle); border-radius:var(--syn-radius);
+  background:var(--syn-surface-recessed); color:var(--syn-text); font:.8125rem/1.6 var(--syn-mono);
+  white-space:pre-wrap; overflow-wrap:anywhere;
+}
+.syn-root .piece-code--long { max-block-size:32rem; overflow:auto; }
+.syn-root .piece [hidden] { display:none; }
+@media (forced-colors:active) { .syn-root :is(.piece-preview,.piece-code) { border-color:CanvasText; } }

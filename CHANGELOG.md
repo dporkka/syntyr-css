@@ -1,5 +1,8 @@
 ## Unreleased — v0.3.0-alpha.5 candidate
 
+- Give every component and block page a preview, install step, copyable agent prompt, related pieces and a Markdown guide; link them from the gallery cards.
+- Publish the registry index at `registry/r/registry.json` so shadcn can list and search `@syntyr`, add the semantic and native-recipes stylesheets to the registry, and document one-time coding agent setup.
+
 - Keep classless native file inputs within 320px semantic fieldsets by using a shrinkable CSS Grid track and wrapping the native file-picker button; add cross-browser and enlarged-text reflow regression coverage.
 
 - Make the PR progressive-enhancement browser gate independent of PyPI access by
