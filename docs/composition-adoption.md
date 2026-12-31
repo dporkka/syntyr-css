@@ -63,24 +63,18 @@ rather than guessing from the viewport. Content may still overflow if
 application-defined children use fixed dimensions; make tables and code blocks
 scrollable and keyboard reachable where necessary.
 
-## Fluid spacing and a copyable intrinsic layout cookbook (unreleased alpha.5)
+## Responsive spacing and intrinsic layouts (unreleased alpha.5)
 
-Core now provides four **opt-in** fluid spacing tokens. They grow smoothly
-with the logical viewport inline size between adjacent fixed tokens; the
-existing `--syn-space-1` through `--syn-space-5`, default component spacing,
-and density settings do **not** change.
+Use `--syn-spacing-*` for fixed distances. The compatibility tokens below
+select a fixed step at each viewport breakpoint. Use intrinsic layout or
+container queries when an embedded region needs to respond to its own width.
 
-| Fluid token | Bounded by | Typical use |
-| --- | --- | --- |
-| `--syn-space-fluid-1` | `--syn-space-1` to `--syn-space-2` | Tight action and chip gaps |
-| `--syn-space-fluid-2` | `--syn-space-2` to `--syn-space-3` | Toolbars and form groups |
-| `--syn-space-fluid-3` | `--syn-space-3` to `--syn-space-4` | Cards and content stacks |
-| `--syn-space-fluid-4` | `--syn-space-4` to `--syn-space-5` | Page sections and feature grids |
-
-`clamp()` and `vi` are handled by CSS alone. When the browser lacks logical
-viewport units, the feature-gated declarations use the lower fixed bound. The
-tokens depend on the **viewport**, not an element's container size: combine
-them with existing intrinsic-wrapping classes to handle embedded layouts.
+| Compatibility token | Below 600px | 600–839px | 840px and above |
+| --- | ---: | ---: | ---: |
+| `--syn-space-fluid-1` | 4px | 8px | 8px |
+| `--syn-space-fluid-2` | 12px | 16px | 16px |
+| `--syn-space-fluid-3` | 16px | 24px | 28px |
+| `--syn-space-fluid-4` | 28px | 32px | 40px |
 
 ### Vertical stack: article or onboarding steps
 

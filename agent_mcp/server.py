@@ -125,9 +125,13 @@ def get_theme_tokens(query: str = "", release: str = PUBLISHED) -> dict[str, Any
 
 @server.tool(annotations=READ_ONLY, structured_output=True)
 def validate_markup(html: str, release: str = PUBLISHED,
-                    stylesheets: list[str] | None = None) -> dict[str, Any]:
-    """Validate literal markup; return pinned-release diagnostics and repair hints, not WCAG."""
-    return checked(catalog.validate_markup, html, release, stylesheets)
+                    stylesheets: list[str] | None = None,
+                    contracts: bool = False) -> dict[str, Any]:
+    """Validate literal markup; return pinned-release diagnostics and repair hints, not WCAG.
+
+    Set contracts=true with the source candidate to also check curated component rules.
+    """
+    return checked(catalog.validate_markup, html, release, stylesheets, contracts)
 
 
 @server.tool(annotations=READ_ONLY, structured_output=True)

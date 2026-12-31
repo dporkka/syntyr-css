@@ -5,8 +5,10 @@
     &.syn-chat-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--syn-space-3); min-inline-size: 0; }
     &.syn-chat-sidebar { min-inline-size: 0; padding: var(--syn-space-3); background: var(--syn-surface); border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius); }
     &.syn-chat-history { list-style: none; padding: 0; margin: 0; }
-    &.syn-chat-history a { display: block; padding: .65rem; min-block-size: 44px; color: var(--syn-text); text-decoration: none; overflow-wrap: anywhere; border-radius: var(--syn-radius); }
-    &.syn-chat-history a:hover { background: var(--syn-surface-hover); }
+    &.syn-chat-history a { display: block; padding: var(--syn-spacing-12); min-block-size: 44px; color: var(--syn-text); text-decoration: none; overflow-wrap: anywhere; border-radius: var(--syn-radius); }
+    @media (hover: hover) {
+      &.syn-chat-history a:hover { background: var(--syn-surface-hover); }
+    }
     &.syn-chat-history a[aria-current="page"] { background: var(--syn-accent-soft); font-weight: 650; }
     &.syn-chat-main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--syn-space-3); min-inline-size: 0; min-block-size: 0; }
     &.syn-chat-header, &.syn-chat-actions, &.syn-chat-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--syn-space-2); min-inline-size: 0; }

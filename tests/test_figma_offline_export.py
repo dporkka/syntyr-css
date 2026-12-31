@@ -10,8 +10,14 @@ class FigmaOfflineExportTests(unittest.TestCase):
         self.assertEqual(plan['root_font_px'],16)
         self.assertEqual(len(plan['collections']),len(PALETTES)+3)
         items={c['name']:c for c in plan['collections']}
-        self.assertEqual(len(items['Syntyr / studio']['variables']),22)
-        self.assertEqual(len(items['Syntyr / density / compact']['variables']),16)
+        for theme in PALETTES:
+            roles = {v['name']: v for v in items['Syntyr / ' + theme]['variables']}
+            self.assertEqual(len(roles), 23)
+            self.assertEqual(roles['semantic/border-control']['alias'], 'color/frame-strong')
+            self.assertEqual(roles['semantic/border-hover']['alias'], 'color/muted')
+        compact = {v['name']: v for v in items['Syntyr / density / compact']['variables']}
+        self.assertEqual(compact['foundation/spacing-4']['value'], 4)
+        self.assertEqual(compact['foundation/card-padding']['alias'], 'foundation/spacing-12')
         for collection in plan['collections']:
             variables={v['name']:v for v in collection['variables']}
             self.assertEqual(len(variables),len(collection['variables']))

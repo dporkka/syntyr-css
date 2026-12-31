@@ -30,9 +30,11 @@
     "preset": "jest-expo"
   },
   "overrides": {
-    "minimatch": "11.0.10",
+    "minimatch": "11.0.31",
     "glob@9 - 14.0.5": "14.0.7",
     "cross-spawn@7.0.0 - 7.0.6": "7.1.2",
-    "test-exclude": "8.0.0"
+    "test-exclude": "8.0.0",
+    "parse5": "8.1.1",
+    "node-forge": "1.7.0"
   }
 }

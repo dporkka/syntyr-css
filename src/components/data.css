@@ -5,7 +5,7 @@
     &.syn-meter::-webkit-progress-bar { background: var(--syn-bg); }
     &.syn-meter::-webkit-progress-value { background: var(--syn-accent); }
     &.syn-meter::-moz-progress-bar { background: var(--syn-accent); }
-    &.syn-table-wrap { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+    &.syn-table-wrap { min-inline-size: 0; max-inline-size: 100%; scroll-padding-inline: var(--syn-spacing-8); overflow-x: auto; overscroll-behavior-inline: contain; }
     /* Code samples with long unbreakable content scroll locally rather than
        forcing the entire document wider than a phone screen. */
     &.syn-code-scroll {
@@ -18,8 +18,11 @@
     }
     /* Bounded, keyboard-scrollable overflow for large native tables. */
     &.syn-table-wrap--scroll { max-block-size: var(--syn-table-scroll-height, 24rem); overflow: auto; }
-    &.syn-table { width: 100%; border-collapse: collapse; text-align: left; font: var(--syn-type-sm)/1.55 var(--syn-font-ui); }
-    &.syn-table th, &.syn-table td { padding: var(--syn-row-padding-block) .65rem; border-block-end: 1px solid var(--syn-border-subtle); overflow-wrap: anywhere; }
+    &.syn-table { width: 100%; border-collapse: collapse; text-align: start; font: var(--syn-type-sm)/1.55 var(--syn-font-ui); font-variant-numeric: tabular-nums; }
+    &.syn-table th, &.syn-table td { padding: var(--syn-row-padding-block) var(--syn-spacing-12); border-block-end: 1px solid var(--syn-border-subtle); overflow-wrap: anywhere; }
+    &.syn-table caption { text-align: start; padding-block-end: var(--syn-spacing-8); }
+    &.syn-table thead th { font-weight: 600; background: var(--syn-surface-hi); }
+    &.syn-table thead th:where([aria-sort="ascending"], [aria-sort="descending"]) { color: var(--syn-text); }
     /* Keep identifiers and quantities on one line only when explicitly requested. */
     &.syn-table .syn-cell--nowrap { white-space: nowrap; }
     /* Allow descriptive cells to wrap without changing compact identifier/numeric cells. */
@@ -28,7 +31,9 @@
        only affects styling on an actual grid/treegrid, where the host owns
        keyboard navigation and selection behavior. */
     &.syn-table--striped tbody tr:nth-child(even):not([data-syn-state="selected"]):not(:is([role="grid"] tr[aria-selected="true"], [role="treegrid"] tr[aria-selected="true"])) { background: var(--syn-surface-recessed); }
-    &.syn-table tbody tr:not([data-syn-state="selected"]):not(:is([role="grid"] tr[aria-selected="true"], [role="treegrid"] tr[aria-selected="true"])):hover { background: var(--syn-surface-raised); }
+    @media (hover: hover) {
+      &.syn-table tbody tr:not([data-syn-state="selected"]):not(:is([role="grid"] tr[aria-selected="true"], [role="treegrid"] tr[aria-selected="true"])):hover { background: var(--syn-surface-raised); }
+    }
     &.syn-table--sticky thead th {
       position: sticky;
       inset-block-start: var(--syn-table-sticky-offset, 0px);
@@ -38,7 +43,7 @@
     }
     /* aria-sort belongs on th. These arrows only reflect the actual HTML state. */
     &.syn-table .syn-table-sort { display: inline-flex; align-items: center; gap: .5rem; color: inherit; font: inherit; }
-    &.syn-table :is(a, button).syn-table-sort { text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    &.syn-table :is(a, button).syn-table-sort { min-block-size: 2.75rem; min-inline-size: 2.75rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
     &.syn-table button.syn-table-sort { padding: 0; border: 0; background: transparent; }
     &.syn-table th[aria-sort="ascending"] .syn-table-sort::after,
     &.syn-table th[aria-sort="descending"] .syn-table-sort::after {
@@ -52,10 +57,11 @@
     &.syn-table:is([role="grid"], [role="treegrid"]) tr[aria-selected="true"] > :first-child,
     &.syn-table tr[data-syn-state="selected"] > :first-child { border-inline-start: 3px solid var(--syn-accent); }
     &.syn-table tr:focus-within { outline: 2px solid var(--syn-focus-ring); outline-offset: -2px; }
-    &.syn-table th { color: var(--syn-text-subtle); font-weight: 550; }
+    &.syn-table tbody th:where([scope="row"]) { color: var(--syn-text); font-weight: 600; }
+    &.syn-table th { text-align: start; color: var(--syn-text-subtle); font-weight: 550; }
     /* No implicit last-column accent: table columns may contain any kind of data. */
     &.syn-table .syn-table-emphasis { color: var(--syn-accent); font-weight: 650; }
-    &.syn-table .syn-cell--numeric { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    &.syn-table .syn-cell--numeric { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
     &.syn-status { display: inline-flex; gap: .4em; align-items: center; color: var(--syn-text); font: 650 var(--syn-type-xs)/1.5 var(--syn-font-ui); }
     &.syn-status::before { content: ""; flex: none; width: .45em; height: .45em; border-radius: 50%; background: currentColor; }
     &.syn-status--success { color: var(--syn-success); }

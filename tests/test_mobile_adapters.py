@@ -36,7 +36,7 @@ class MobileAdaptersTest(unittest.TestCase):
                 for dimension in ("radius", "cut"):
                     self.assertIsInstance(theme[dimension], (int, float))
                     self.assertGreaterEqual(theme[dimension], 0)
-        self.assertEqual(tokens["spacing"], {"1": 6, "2": 12, "3": 18, "4": 28, "5": 40})
+        self.assertEqual(tokens["spacing"], {"1": 4, "2": 12, "3": 16, "4": 28, "5": 40})
         self.assertEqual(tokens["fontSize"], {"xs": 12, "sm": 14, "base": 16})
         self.assertEqual(tokens["controlHeight"], 44)
         self.assertNotIn("color-mix", MOBILE.read_text())
