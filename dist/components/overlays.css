@@ -89,9 +89,15 @@
       overflow-wrap: anywhere;
       cursor: pointer;
     }
-    &.syn-dropdown__item:where(:not(:disabled):not([aria-disabled="true"]):hover, :focus-visible) {
+    &.syn-dropdown__item:where(:focus-visible) {
       background: var(--syn-surface-hover);
       border-color: var(--syn-border-hover);
+    }
+    @media (hover: hover) {
+      &.syn-dropdown__item:where(:not(:disabled):not([aria-disabled="true"]):hover) {
+        background: var(--syn-surface-hover);
+        border-color: var(--syn-border-hover);
+      }
     }
     &.syn-dropdown__item:where([aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
       background: var(--syn-surface-pressed);
@@ -115,12 +121,16 @@
     }
     &.syn-dropdown__shortcut {
       margin-inline-start: auto;
+      padding-inline: var(--syn-spacing-4);
+      border-radius: var(--syn-radius);
+      background: var(--syn-surface-recessed);
       color: var(--syn-text-subtle);
       font: 450 var(--syn-type-xs)/1.3 var(--syn-mono);
     }
     &.syn-dialog {
       margin: auto;
-      padding: var(--syn-page-gutter);
+      border-radius: calc(var(--syn-radius) * 2);
+      padding: var(--syn-panel-inset);
       overflow-wrap: anywhere;
       scroll-padding-block: var(--syn-spacing-12);
       border-color: var(--syn-border-floating);
@@ -148,10 +158,17 @@
     &.syn-details p { color: var(--syn-muted); margin: var(--syn-spacing-8) 0 0; }
     @media (forced-colors: active) {
       &.syn-popover, &.syn-dialog, &.syn-details { border-color: CanvasText; }
-      &.syn-dropdown__item:where(:hover, :focus-visible, [aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
+      &.syn-dropdown__item:where(:focus-visible, [aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
         border-color: Highlight;
         color: HighlightText;
         background: Highlight;
+      }
+      @media (hover: hover) {
+        &.syn-dropdown__item:where(:hover) {
+          border-color: Highlight;
+          color: HighlightText;
+          background: Highlight;
+        }
       }
       &.syn-dropdown__separator { border-color: CanvasText; }
     }

@@ -41,10 +41,15 @@
       padding: var(--syn-spacing-8) var(--syn-spacing-12); border-radius: var(--syn-radius);
       color: var(--syn-muted); text-decoration: none; font-size: .875rem; font-weight: 600;
     }
-    &.syn-app-nav a:where(:hover, [aria-current="page"]) {
+    &.syn-app-nav a:where([aria-current="page"]) {
       color: var(--syn-accent); background: var(--syn-accent-soft);
     }
-    &.syn-app-nav a[aria-current="page"] { box-shadow: inset 3px 0 var(--syn-accent); }
+    @media (hover: hover) {
+      &.syn-app-nav a:where(:hover) {
+        color: var(--syn-accent); background: var(--syn-accent-soft);
+      }
+    }
+    &.syn-app-nav a[aria-current="page"] { font-weight: 700; box-shadow: inset 3px 0 var(--syn-accent); }
     &.syn-app-nav a[aria-current="page"]:dir(rtl) { box-shadow: inset -3px 0 var(--syn-accent); }
     &.syn-workspace { width: 100%; min-width: 0; overflow-wrap: anywhere; padding: var(--syn-page-gutter); }
     /* Optional resizable split workspace. CSS owns only layout and state
@@ -125,7 +130,7 @@
     &.syn-kpi-grid .syn-stat-value { font-variant-numeric: tabular-nums; }
     &.syn-app-card {
       min-width: 0; overflow-wrap: anywhere; padding: var(--syn-card-padding);
-      border: 1px solid var(--syn-border-subtle); border-radius: var(--syn-radius);
+      border: 1px solid var(--syn-border-subtle); border-radius: calc(var(--syn-radius) * 1.5);
       background: var(--syn-surface); color: var(--syn-text);
       box-shadow: var(--syn-shadow-sm);
     }
@@ -512,7 +517,7 @@
       width: min(100%, var(--syn-command-width, 36rem));
       min-inline-size: 0; overflow-wrap: anywhere;
       overflow: hidden; border: 1px solid var(--syn-border-floating);
-      border-radius: var(--syn-radius); background: var(--syn-surface-floating);
+      border-radius: calc(var(--syn-radius) * 2); background: var(--syn-surface-floating);
       color: var(--syn-text); box-shadow: var(--syn-shadow-overlay);
     }
     /* Reuse visual command styles in an opt-in native dialog. No default JS. */
@@ -558,6 +563,7 @@
       display: block; color: var(--syn-muted); font-size: var(--syn-type-xs);
     }
     &.syn-command-key {
+      box-shadow: 0 1px 0 var(--syn-border-default);
       display: inline-block; font: 500 var(--syn-type-xs)/1.3 var(--syn-mono);
       color: var(--syn-muted); padding: .25rem var(--syn-spacing-8);
       border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius);

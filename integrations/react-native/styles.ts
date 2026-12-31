@@ -35,7 +35,7 @@ export function createSyntyrNativeStyles(theme: SyntyrMobileTheme = "studio") {
     field: {
       color: colors.text,
       backgroundColor: colors.bg,
-      borderColor: colors.frame,
+      borderColor: colors["frame-strong"],
       borderWidth: 1,
       borderRadius: radius,
       minHeight: controlHeight,

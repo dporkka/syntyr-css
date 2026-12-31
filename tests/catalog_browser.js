@@ -43,7 +43,7 @@ const engines = {chromium, firefox, webkit};
         });
         assert.equal(previewText[0], previewText[1]);
         await localTheme.selectOption('');
-        const minimalist = {paper: '#3d3932', graphite: '#c7d0db', sage: '#315e46'};
+        const minimalist = {paper: '#3d3932', graphite: '#91a4ff', sage: '#315e46'};
         for (const theme of Object.keys(minimalist)) {
           assert.equal(await page.locator(`#catalog-theme option[value="${theme}"]`).isDisabled(), true);
         }

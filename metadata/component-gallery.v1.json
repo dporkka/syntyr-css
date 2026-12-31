@@ -75,7 +75,40 @@
         "syn-button--danger",
         "syn-button--ghost"
       ],
-      "notes": "Use button for actions and a for navigation. ARIA states describe real application state."
+      "notes": "Use button for actions and a for navigation. ARIA states describe real application state.",
+      "contract": {
+        "syn-button": {
+          "kind": "root",
+          "elements": [
+            "a",
+            "button",
+            "input",
+            "label",
+            "summary"
+          ],
+          "named": true
+        },
+        "syn-button--primary": {
+          "kind": "modifier",
+          "base": "syn-button",
+          "group": "emphasis"
+        },
+        "syn-button--outline": {
+          "kind": "modifier",
+          "base": "syn-button",
+          "group": "emphasis"
+        },
+        "syn-button--danger": {
+          "kind": "modifier",
+          "base": "syn-button",
+          "group": "emphasis"
+        },
+        "syn-button--ghost": {
+          "kind": "modifier",
+          "base": "syn-button",
+          "group": "emphasis"
+        }
+      }
     },
     {
       "name": "Panel",
@@ -89,7 +122,16 @@
         "syn-panel",
         "syn-panel--cut"
       ],
-      "notes": "Choose native headings and accessible labels."
+      "notes": "Choose native headings and accessible labels.",
+      "contract": {
+        "syn-panel": {
+          "kind": "root"
+        },
+        "syn-panel--cut": {
+          "kind": "modifier",
+          "base": "syn-panel"
+        }
+      }
     },
     {
       "name": "Content list",
@@ -103,7 +145,24 @@
         "syn-list--compact",
         "syn-list--accent"
       ],
-      "notes": "Native list markers and order preserved. Use in core-only scopes; semantic mode handles unclassed lists."
+      "notes": "Native list markers and order preserved. Use in core-only scopes; semantic mode handles unclassed lists.",
+      "contract": {
+        "syn-list": {
+          "kind": "root",
+          "elements": [
+            "ul",
+            "ol"
+          ]
+        },
+        "syn-list--compact": {
+          "kind": "modifier",
+          "base": "syn-list"
+        },
+        "syn-list--accent": {
+          "kind": "modifier",
+          "base": "syn-list"
+        }
+      }
     },
     {
       "name": "Form fields",
@@ -120,7 +179,31 @@
         "syn-input",
         "syn-error"
       ],
-      "notes": "Real handlers and field validation belong to the application."
+      "notes": "Real handlers and field validation belong to the application.",
+      "contract": {
+        "syn-form": {
+          "kind": "root"
+        },
+        "syn-label": {
+          "kind": "part",
+          "elements": [
+            "label",
+            "legend",
+            "span"
+          ]
+        },
+        "syn-input": {
+          "kind": "part",
+          "elements": [
+            "input",
+            "select",
+            "textarea"
+          ]
+        },
+        "syn-error": {
+          "kind": "part"
+        }
+      }
     },
     {
       "name": "Form compositions",
@@ -140,7 +223,30 @@
         "syn-input-group",
         "syn-input-addon"
       ],
-      "notes": "Unreleased alpha.5 candidate only. Native form behavior, associated labels, server validation; use syn-region for container-responsive rows. The Radix adapter is separately optional."
+      "notes": "Unreleased alpha.5 candidate only. Native form behavior, associated labels, server validation; use syn-region for container-responsive rows. The Radix adapter is separately optional.",
+      "contract": {
+        "syn-field": {
+          "kind": "root"
+        },
+        "syn-field-row": {
+          "kind": "root"
+        },
+        "syn-field-body": {
+          "kind": "part",
+          "within": [
+            "syn-field-row"
+          ]
+        },
+        "syn-input-group": {
+          "kind": "root"
+        },
+        "syn-input-addon": {
+          "kind": "part",
+          "within": [
+            "syn-input-group"
+          ]
+        }
+      }
     },
     {
       "name": "Tables",
@@ -154,7 +260,21 @@
         "syn-table",
         "syn-cell--numeric"
       ],
-      "notes": "Use proper headers, captions and scroll containers."
+      "notes": "Use proper headers, captions and scroll containers.",
+      "contract": {
+        "syn-table-wrap": {
+          "kind": "root"
+        },
+        "syn-table": {
+          "kind": "root",
+          "elements": [
+            "table"
+          ]
+        },
+        "syn-cell--numeric": {
+          "kind": "part"
+        }
+      }
     },
     {
       "name": "Stats",
@@ -171,7 +291,24 @@
         "syn-stat-label",
         "syn-stat-value"
       ],
-      "notes": "Named container must be an ancestor of responsive children."
+      "notes": "Named container must be an ancestor of responsive children.",
+      "contract": {
+        "syn-region": {
+          "kind": "root"
+        },
+        "syn-stats": {
+          "kind": "root"
+        },
+        "syn-stat": {
+          "kind": "root"
+        },
+        "syn-stat-label": {
+          "kind": "part"
+        },
+        "syn-stat-value": {
+          "kind": "part"
+        }
+      }
     },
     {
       "name": "Navigation",
@@ -187,7 +324,30 @@
         "syn-pagination",
         "syn-page-link"
       ],
-      "notes": "Real links and aria-current only for the actual current page."
+      "notes": "Real links and aria-current only for the actual current page.",
+      "contract": {
+        "syn-breadcrumbs": {
+          "kind": "root",
+          "elements": [
+            "nav"
+          ]
+        },
+        "syn-pagination": {
+          "kind": "root",
+          "elements": [
+            "nav"
+          ]
+        },
+        "syn-page-link": {
+          "kind": "part",
+          "elements": [
+            "a",
+            "button",
+            "span"
+          ],
+          "named": true
+        }
+      }
     },
     {
       "name": "Application shell",
@@ -203,7 +363,27 @@
         "syn-app-nav",
         "syn-workspace"
       ],
-      "notes": "Load optional recipes CSS after core."
+      "notes": "Load optional recipes CSS after core.",
+      "contract": {
+        "syn-app-shell": {
+          "kind": "root"
+        },
+        "syn-app-rail": {
+          "kind": "part",
+          "within": [
+            "syn-app-shell"
+          ]
+        },
+        "syn-app-nav": {
+          "kind": "part",
+          "elements": [
+            "nav"
+          ]
+        },
+        "syn-workspace": {
+          "kind": "part"
+        }
+      }
     },
     {
       "name": "Marketing hero",
@@ -216,7 +396,23 @@
         "syn-site-hero",
         "syn-site-heading"
       ],
-      "notes": "Load optional recipes CSS after core."
+      "notes": "Load optional recipes CSS after core.",
+      "contract": {
+        "syn-site-hero": {
+          "kind": "root"
+        },
+        "syn-site-heading": {
+          "kind": "part",
+          "elements": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6"
+          ]
+        }
+      }
     },
     {
       "name": "Charts",
@@ -229,7 +425,24 @@
         "syn-chart",
         "syn-chart-title"
       ],
-      "notes": "Only styling hooks. Generate chart values and SVG geometry yourself."
+      "notes": "Only styling hooks. Generate chart values and SVG geometry yourself.",
+      "contract": {
+        "syn-chart": {
+          "kind": "root",
+          "elements": [
+            "figure"
+          ]
+        },
+        "syn-chart-title": {
+          "kind": "part",
+          "within": [
+            "syn-chart"
+          ],
+          "elements": [
+            "figcaption"
+          ]
+        }
+      }
     },
     {
       "name": "Heatmap",
@@ -242,7 +455,18 @@
         "syn-viz-heatmap",
         "syn-viz-cell"
       ],
-      "notes": "Supply textual cell labels, data-syn-level and real data."
+      "notes": "Supply textual cell labels, data-syn-level and real data.",
+      "contract": {
+        "syn-viz-heatmap": {
+          "kind": "root"
+        },
+        "syn-viz-cell": {
+          "kind": "part",
+          "within": [
+            "syn-viz-heatmap"
+          ]
+        }
+      }
     },
     {
       "name": "Geospatial workspace",
@@ -274,7 +498,86 @@
         "syn-geo-attribution",
         "syn-geo-data-list"
       ],
-      "notes": "Optional renderer-neutral CSS; load core then geo. The host renderer owns projection, attribution, marker positions, zooming, clustering and screen-reader data alternatives. See docs/geo.md."
+      "notes": "Optional renderer-neutral CSS; load core then geo. The host renderer owns projection, attribution, marker positions, zooming, clustering and screen-reader data alternatives. See docs/geo.md.",
+      "contract": {
+        "syn-geo-shell": {
+          "kind": "root"
+        },
+        "syn-geo-workspace": {
+          "kind": "part",
+          "within": [
+            "syn-geo-shell"
+          ]
+        },
+        "syn-geo-sidebar": {
+          "kind": "part",
+          "within": [
+            "syn-geo-workspace"
+          ]
+        },
+        "syn-geo-viewport": {
+          "kind": "part"
+        },
+        "syn-geo-map": {
+          "kind": "part",
+          "within": [
+            "syn-geo-viewport"
+          ]
+        },
+        "syn-geo-overlay": {
+          "kind": "part",
+          "within": [
+            "syn-geo-viewport"
+          ]
+        },
+        "syn-geo-controls": {
+          "kind": "part"
+        },
+        "syn-geo-control": {
+          "kind": "part",
+          "elements": [
+            "a",
+            "button"
+          ],
+          "named": true
+        },
+        "syn-geo-marker": {
+          "kind": "part",
+          "elements": [
+            "a",
+            "button"
+          ],
+          "named": true
+        },
+        "syn-geo-marker-layer": {
+          "kind": "part",
+          "within": [
+            "syn-geo-viewport"
+          ]
+        },
+        "syn-geo-cluster": {
+          "kind": "part"
+        },
+        "syn-geo-legend": {
+          "kind": "part"
+        },
+        "syn-geo-swatch": {
+          "kind": "part"
+        },
+        "syn-geo-scale": {
+          "kind": "part"
+        },
+        "syn-geo-attribution": {
+          "kind": "part"
+        },
+        "syn-geo-data-list": {
+          "kind": "part",
+          "elements": [
+            "ul",
+            "ol"
+          ]
+        }
+      }
     },
     {
       "name": "Advanced geometry frames",
@@ -291,7 +594,31 @@
         "syn-frame--bracket",
         "syn-frame--accent"
       ],
-      "notes": "Load optional geometry CSS. One shape per frame; accent emphasis is additive. Refer to visual-intensity.md for pseudo-element ownership and backgrounds."
+      "notes": "Load optional geometry CSS. One shape per frame; accent emphasis is additive. Refer to visual-intensity.md for pseudo-element ownership and backgrounds.",
+      "contract": {
+        "syn-frame": {
+          "kind": "root"
+        },
+        "syn-frame--bevel": {
+          "kind": "modifier",
+          "base": "syn-frame",
+          "group": "shape"
+        },
+        "syn-frame--notch": {
+          "kind": "modifier",
+          "base": "syn-frame",
+          "group": "shape"
+        },
+        "syn-frame--bracket": {
+          "kind": "modifier",
+          "base": "syn-frame",
+          "group": "shape"
+        },
+        "syn-frame--accent": {
+          "kind": "modifier",
+          "base": "syn-frame"
+        }
+      }
     },
     {
       "name": "Decorative effects",
@@ -306,7 +633,18 @@
         "syn-grid-effect",
         "syn-gradient-wash"
       ],
-      "notes": "Optional CSS only. data-syn-intensity on .syn-root or nested regions selects quiet, standard or cinematic effects without changing semantic state."
+      "notes": "Optional CSS only. data-syn-intensity on .syn-root or nested regions selects quiet, standard or cinematic effects without changing semantic state.",
+      "contract": {
+        "syn-glow": {
+          "kind": "root"
+        },
+        "syn-grid-effect": {
+          "kind": "root"
+        },
+        "syn-gradient-wash": {
+          "kind": "root"
+        }
+      }
     },
     {
       "name": "CRM compositions",
@@ -331,7 +669,62 @@
         "syn-pipeline-card",
         "syn-record-fields"
       ],
-      "notes": "Unreleased alpha.5, CSS-only optional layouts. Use a GET form, labelled stages, focusable board overflow and definition-list details; application implements filtering and pipeline state."
+      "notes": "Unreleased alpha.5, CSS-only optional layouts. Use a GET form, labelled stages, focusable board overflow and definition-list details; application implements filtering and pipeline state.",
+      "contract": {
+        "syn-filter-bar": {
+          "kind": "root",
+          "elements": [
+            "form"
+          ]
+        },
+        "syn-filter-field": {
+          "kind": "part",
+          "within": [
+            "syn-filter-bar"
+          ]
+        },
+        "syn-filter-field--query": {
+          "kind": "modifier",
+          "base": "syn-filter-field"
+        },
+        "syn-filter-actions": {
+          "kind": "part",
+          "within": [
+            "syn-filter-bar"
+          ]
+        },
+        "syn-pipeline": {
+          "kind": "root"
+        },
+        "syn-pipeline-lane": {
+          "kind": "part",
+          "within": [
+            "syn-pipeline"
+          ]
+        },
+        "syn-pipeline-list": {
+          "kind": "part",
+          "within": [
+            "syn-pipeline-lane"
+          ],
+          "elements": [
+            "ul",
+            "ol"
+          ]
+        },
+        "syn-pipeline-card": {
+          "kind": "part",
+          "within": [
+            "syn-pipeline-lane"
+          ]
+        },
+        "syn-record-fields": {
+          "kind": "root",
+          "elements": [
+            "dl"
+          ]
+        }
+      }
     },
     {
       "name": "Operation feedback",
@@ -346,7 +739,12 @@
       "classes": [
         "syn-operation-feedback"
       ],
-      "notes": "Experimental alpha.5 static presentation only. Host must set true pending, saved, failed, conflict or unsaved state, manage requests, announcements, retry and authorization."
+      "notes": "Experimental alpha.5 static presentation only. Host must set true pending, saved, failed, conflict or unsaved state, manage requests, announcements, retry and authorization.",
+      "contract": {
+        "syn-operation-feedback": {
+          "kind": "root"
+        }
+      }
     },
     {
       "name": "Record change pair",
@@ -366,7 +764,36 @@
         "syn-change-before",
         "syn-change-after"
       ],
-      "notes": "Experimental alpha.5 semantic before/after styling nested in existing record fields. Text labels and native del/ins convey changes; backend supplies true revision values and conflict policy."
+      "notes": "Experimental alpha.5 semantic before/after styling nested in existing record fields. Text labels and native del/ins convey changes; backend supplies true revision values and conflict policy.",
+      "contract": {
+        "syn-record-fields": {
+          "kind": "root",
+          "elements": [
+            "dl"
+          ]
+        },
+        "syn-change-pair": {
+          "kind": "part",
+          "within": [
+            "syn-record-fields"
+          ],
+          "elements": [
+            "div"
+          ]
+        },
+        "syn-change-before": {
+          "kind": "part",
+          "within": [
+            "syn-change-pair"
+          ]
+        },
+        "syn-change-after": {
+          "kind": "part",
+          "within": [
+            "syn-change-pair"
+          ]
+        }
+      }
     },
     {
       "name": "File lifecycle",
@@ -384,7 +811,31 @@
         "syn-file-item",
         "syn-file-item-header"
       ],
-      "notes": "Unreleased alpha.5 CSS-only queue snapshots. Native input lives in core; host owns upload progress, failure and completion truth, validation, retry, status announcements and storage."
+      "notes": "Unreleased alpha.5 CSS-only queue snapshots. Native input lives in core; host owns upload progress, failure and completion truth, validation, retry, status announcements and storage.",
+      "contract": {
+        "syn-file-queue": {
+          "kind": "root",
+          "elements": [
+            "ul",
+            "ol"
+          ]
+        },
+        "syn-file-item": {
+          "kind": "part",
+          "within": [
+            "syn-file-queue"
+          ],
+          "elements": [
+            "li"
+          ]
+        },
+        "syn-file-item-header": {
+          "kind": "part",
+          "within": [
+            "syn-file-item"
+          ]
+        }
+      }
     },
     {
       "name": "Native dropdowns and menus",
@@ -413,7 +864,100 @@
         "syn-dropdown__shortcut",
         "syn-select--enhanced"
       ],
-      "notes": "Scriptless action panels use Tab/Escape. Optional @syntyr/css/menu.mjs adds ARIA menu keyboard behavior only when explicitly initialized; see docs/dropdowns.md."
+      "notes": "Scriptless action panels use Tab/Escape. Optional @syntyr/css/menu.mjs adds ARIA menu keyboard behavior only when explicitly initialized; see docs/dropdowns.md.",
+      "contract": {
+        "syn-popover": {
+          "kind": "root"
+        },
+        "syn-dropdown": {
+          "kind": "modifier",
+          "base": "syn-popover"
+        },
+        "syn-dropdown--compact": {
+          "kind": "modifier",
+          "base": "syn-dropdown",
+          "group": "width"
+        },
+        "syn-dropdown--wide": {
+          "kind": "modifier",
+          "base": "syn-dropdown",
+          "group": "width"
+        },
+        "syn-dropdown--comfortable": {
+          "kind": "modifier",
+          "base": "syn-dropdown"
+        },
+        "syn-dropdown--align-start": {
+          "kind": "modifier",
+          "base": "syn-dropdown",
+          "group": "alignment"
+        },
+        "syn-dropdown--align-end": {
+          "kind": "modifier",
+          "base": "syn-dropdown",
+          "group": "alignment"
+        },
+        "syn-dropdown__icon": {
+          "kind": "part",
+          "within": [
+            "syn-dropdown__item"
+          ]
+        },
+        "syn-dropdown__content": {
+          "kind": "part",
+          "within": [
+            "syn-dropdown__item"
+          ]
+        },
+        "syn-dropdown__description": {
+          "kind": "part",
+          "within": [
+            "syn-dropdown__item"
+          ]
+        },
+        "syn-dropdown__indicator": {
+          "kind": "part",
+          "within": [
+            "syn-dropdown__item"
+          ]
+        },
+        "syn-dropdown__item": {
+          "kind": "part",
+          "within": [
+            "syn-dropdown"
+          ],
+          "elements": [
+            "a",
+            "button"
+          ],
+          "named": true
+        },
+        "syn-dropdown__group-label": {
+          "kind": "part",
+          "within": [
+            "syn-dropdown"
+          ]
+        },
+        "syn-dropdown__separator": {
+          "kind": "part",
+          "within": [
+            "syn-dropdown"
+          ]
+        },
+        "syn-dropdown__shortcut": {
+          "kind": "part",
+          "within": [
+            "syn-dropdown__item"
+          ]
+        },
+        "syn-select--enhanced": {
+          "kind": "modifier",
+          "base": "syn-select",
+          "elements": [
+            "select"
+          ]
+        }
+      }
     },
     {
       "name": "Native navigation drawer and bottom sheet",
@@ -428,7 +972,25 @@
         "syn-drawer",
         "syn-bottom-sheet"
       ],
-      "notes": "Compose with core syn-dialog. Native show-modal command support varies; provide a normal navigation disclosure or link as fallback. Host owns opening and application state. Unreleased alpha.5."
+      "notes": "Compose with core syn-dialog. Native show-modal command support varies; provide a normal navigation disclosure or link as fallback. Host owns opening and application state. Unreleased alpha.5.",
+      "contract": {
+        "syn-drawer": {
+          "kind": "modifier",
+          "base": "syn-dialog",
+          "group": "placement",
+          "elements": [
+            "dialog"
+          ]
+        },
+        "syn-bottom-sheet": {
+          "kind": "modifier",
+          "base": "syn-dialog",
+          "group": "placement",
+          "elements": [
+            "dialog"
+          ]
+        }
+      }
     },
     {
       "name": "Scrollable card rail",
@@ -440,7 +1002,15 @@
       "classes": [
         "syn-scroll-rail"
       ],
-      "notes": "Experimental alpha.5. Use a named, keyboard-focusable overflow region. Cards are direct children; native snap without mandatory JS. Configure --syn-scroll-rail-card-width locally."
+      "notes": "Experimental alpha.5. Use a named, keyboard-focusable overflow region. Cards are direct children; native snap without mandatory JS. Configure --syn-scroll-rail-card-width locally.",
+      "contract": {
+        "syn-scroll-rail": {
+          "kind": "root",
+          "attributes": [
+            "tabindex"
+          ]
+        }
+      }
     },
     {
       "name": "Bento feature grid",
@@ -453,7 +1023,18 @@
         "syn-bento-grid",
         "syn-bento-card--wide"
       ],
-      "notes": "Experimental alpha.5. Container-aware wide card spans; use meaningful article headings and syn-feature-card for surfaces."
+      "notes": "Experimental alpha.5. Container-aware wide card spans; use meaningful article headings and syn-feature-card for surfaces.",
+      "contract": {
+        "syn-bento-grid": {
+          "kind": "root"
+        },
+        "syn-bento-card--wide": {
+          "kind": "part",
+          "within": [
+            "syn-bento-grid"
+          ]
+        }
+      }
     },
     {
       "name": "Native switch",
@@ -466,7 +1047,12 @@
       "classes": [
         "syn-switch-control"
       ],
-      "notes": "Real checkbox with role switch; browser owns checked state and form submission."
+      "notes": "Real checkbox with role switch; browser owns checked state and form submission.",
+      "contract": {
+        "syn-switch-control": {
+          "kind": "root"
+        }
+      }
     },
     {
       "name": "Segmented choice",
@@ -481,7 +1067,15 @@
         "syn-filter-choices",
         "syn-chip"
       ],
-      "notes": "Use same-name radio controls; browser owns selection. For action buttons, host owns aria-pressed."
+      "notes": "Use same-name radio controls; browser owns selection. For action buttons, host owns aria-pressed.",
+      "contract": {
+        "syn-filter-choices": {
+          "kind": "root"
+        },
+        "syn-chip": {
+          "kind": "root"
+        }
+      }
     },
     {
       "name": "One-time code",
@@ -493,7 +1087,19 @@
       "classes": [
         "syn-otp-input"
       ],
-      "notes": "Single text input with numeric inputmode and one-time-code autocomplete; host verifies code. Requires core."
+      "notes": "Single text input with numeric inputmode and one-time-code autocomplete; host verifies code. Requires core.",
+      "contract": {
+        "syn-otp-input": {
+          "kind": "root",
+          "elements": [
+            "input"
+          ],
+          "attributes": [
+            "autocomplete",
+            "inputmode"
+          ]
+        }
+      }
     },
     {
       "name": "Date range",
@@ -506,7 +1112,12 @@
       "classes": [
         "syn-date-range"
       ],
-      "notes": "Two labeled native date fields; host validates chronological order and timezone. Requires core."
+      "notes": "Two labeled native date fields; host validates chronological order and timezone. Requires core.",
+      "contract": {
+        "syn-date-range": {
+          "kind": "root"
+        }
+      }
     }
   ],
   "recipes": [

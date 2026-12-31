@@ -54,7 +54,7 @@
     main > nav.syn-cluster a { display: inline-flex; align-items: center; min-block-size: 2.75rem; font: 600 var(--syn-type-sm)/1.5 var(--syn-font-ui); text-underline-offset: .25em; }
     main > nav.syn-cluster a:first-child { margin-inline-end: auto; }
     .site-hero { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); }
-    .site-kicker { display: inline-flex; flex-wrap: wrap; max-inline-size: 100%; overflow-wrap: anywhere; align-items: center; gap: .75rem; color: var(--syn-accent); font: 700 .78rem/1.5 var(--syn-font-ui); letter-spacing: .11em; text-transform: uppercase; }
+    .site-kicker { display: inline-flex; flex-wrap: wrap; max-inline-size: 100%; overflow-wrap: anywhere; align-items: center; gap: .75rem; color: var(--syn-accent); font: 600 var(--syn-type-sm)/1.5 var(--syn-font-ui); }
     .site-kicker::before { content: ""; display: inline-block; inline-size: 1.25rem; block-size: 2px; background: currentColor; }
     .site-hero h1 { margin-block: .75rem 1rem; max-inline-size: 16ch; text-wrap: balance; font: 690 clamp(2.5rem, 4vw + .5rem, 4.5rem)/1.03 var(--syn-font-display); letter-spacing: -.055em; overflow-wrap: anywhere; }
     .site-hero h1 em { color: var(--syn-accent); font-style: normal; }
@@ -82,13 +82,15 @@
       .site-palette-link:hover { transform: translateY(-2px); }
     }
     @supports not selector(:has(*)) {
-      .site-hero-palette-nav, #preview-label, .sample-studio, .sample-noir { display: none; }
+      .site-hero-palette-nav, #preview-label, .sample-graphite, .sample-grid, .sample-noir { display: none; }
     }
     /* The same selection controls the sample and the copyable attribute. */
     .site-hero-gallery:not(:has(#preview-studio:checked)) .sample-studio,
+    .site-hero-gallery:not(:has(#preview-graphite:checked)) .sample-graphite,
     .site-hero-gallery:not(:has(#preview-grid:checked)) .sample-grid,
     .site-hero-gallery:not(:has(#preview-noir:checked)) .sample-noir { display: none; }
     .site-preview-board { min-inline-size: 0; border: 1px solid var(--syn-frame); border-radius: .75rem; background: var(--syn-bg); color: var(--syn-text); box-shadow: 0 12px 32px rgb(15 35 60 / 10%); }
+    .site-theme-inventory > summary { min-block-size: 2.75rem; align-content: center; cursor: pointer; font-weight: 600; }
     .site-window-top { padding: .75rem 1rem; border-block-end: 1px solid var(--syn-frame); font-size: var(--syn-type-sm); }
     .site-window-top span, .site-chart-title span { color: var(--syn-muted); }
     .site-preview-main { padding: 1rem; }
@@ -101,10 +103,10 @@
     .site-chart span { flex: 1 0 3ch; text-align: center; color: var(--syn-muted); font: 500 var(--syn-type-xs)/1.5 var(--syn-font-ui); }
     .site-chart span::before { content: ""; display: block; margin: calc(6rem - var(--bar)) auto .5rem; block-size: var(--bar); max-inline-size: 3rem; background: color-mix(in srgb, var(--syn-accent) 60%, var(--syn-surface)); border-radius: .25rem .25rem 0 0; }
     .site-chart span:last-child::before { background: var(--syn-accent); }
-    .site-section { padding-block: clamp(2.5rem, 6vw, 5rem); border-block-start: 1px solid var(--syn-border-subtle); scroll-margin-block-start: 1.5rem; }
+    .site-section { padding-block: var(--syn-section-space); border-block-start: 1px solid var(--syn-border-subtle); scroll-margin-block-start: 1.5rem; }
     .site-section-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; margin-block-end: 2rem; }
     .site-section-head > div { min-inline-size: 0; max-inline-size: 100%; }
-    .site-section-title { margin: .5rem 0 0; font: 660 clamp(1.9rem, 1.35rem + 2.5vw, 3rem)/1.14 var(--syn-font-display); letter-spacing: -.055em; }
+    .site-section-title { margin: .5rem 0 0; font: 600 clamp(1.5rem, 1rem + 2vw, 2.25rem)/1.2 var(--syn-font-display); letter-spacing: -.035em; }
     .site-section-intro { margin: .65rem 0 0; max-inline-size: 55ch; color: var(--syn-muted); }
     .site-kit-grid { display:grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items:center; gap: clamp(1.4rem, 4vw, 3.5rem); }
     .site-kit-figure { margin:0; min-width:0; border:1px solid var(--syn-frame); border-radius:.75rem; background:var(--syn-surface); overflow:hidden; }
@@ -133,7 +135,7 @@
     .site-preview-rule { inline-size: 2.8rem; block-size: 3px; background: var(--syn-accent); }
     .site-console-line { min-inline-size: 0; font: .78rem/1.8 var(--syn-mono); white-space: normal; overflow-wrap: anywhere; }
     .site-console-line strong { color: var(--syn-accent); font-weight: 700; }
-    .site-theme-comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 1.7rem 1.25rem; }
+    .site-theme-comparison { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--syn-spacing-16); margin-block: var(--syn-spacing-28) var(--syn-spacing-20); }
     .site-compare-card { min-width: 0; padding: 1rem; border: 1px solid var(--syn-frame); border-radius: .7rem; background: var(--syn-bg); color: var(--syn-text); }
     .site-compare-card h3 { font: 650 1rem/1.25 var(--syn-font-ui); margin: 0; }
     .site-compare-card header { display: flex; justify-content: space-between; gap: .5rem; align-items: center; margin-block-end: .85rem; }
@@ -208,12 +210,15 @@
       .site-chart span::before, .site-preview-bars span, .site-compare-bars i, .site-theme-swatch::before { background: Highlight; }
     }
   </style>
+  <link rel="stylesheet" href="dist/syntyr.native-recipes.css">
+  <link rel="stylesheet" href="assets/play.css">
 </head>
 <body class="syn-root syn-page" data-syn-theme="studio" id="top">
   <a href="#main" class="syn-button site-skip">Skip to main content</a>
   <div class="syn-shell">
     <header class="site-header">
       <a class="site-brand" href="#top" aria-label="Syntyr CSS home"><img src="assets/syntyr-mark.svg" width="32" height="32" alt="">SYNTYR <span>/ CSS</span></a>
+      <button hidden class="mode" aria-label="Dark mode" aria-pressed="false"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><use href="#moon"/></svg></button>
       <!-- public-library-nav -->
       <nav class="site-nav" aria-label="Main navigation">
         <details class="site-nav-group" name="site-category">
@@ -281,12 +286,14 @@
     </header>
 
     <main id="main">
+      <svg hidden style="display:none" aria-hidden="true"><defs><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></symbol><symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol><symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol><symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7m5 10a3 3 0 0 0 4 0"/></symbol><symbol id="box" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7Zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></defs></svg>
       <section class="site-hero" aria-labelledby="hero-title">
         <div>
-          <span class="site-kicker">MIT licensed · No required JavaScript</span>
-          <h1 id="hero-title">Build expressive interfaces. <em>Own the markup.</em></h1>
-          <p class="site-lede">Accessible components, responsive layouts and themes for dashboards and websites. Native HTML and lightweight CSS, with any framework.</p>
-          <p class="syn-caption"><a href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download published alpha.4 CSS</a> or try the <a href="docs/playground.html">unreleased alpha.5 playground</a>.</p>
+
+          <p class="syn-caption"><a href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download published alpha.4 CSS</a> · <a href="docs/playground.html">unreleased alpha.5 playground</a></p>
+          <h1 id="hero-title">Beautiful UI.<br><em>Native HTML.</em></h1>
+          <p class="site-lede">Accessible components and responsive layouts in lightweight CSS. Use any framework, or none at all.</p>
+
           <div class="syn-actions">
             <a class="syn-button syn-button--primary" href="#quickstart">Get started</a>
             <a class="syn-button syn-button--outline" href="docs/catalog.html">Explore the library</a>
@@ -297,18 +304,156 @@
           </p>
         </div>
 
+        <div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i><img src="assets/stack.webp" alt="" width="1280" height="1080"></div>
+      </section>
+      <div class="atelier"><section id="play" hidden><div class="wrap">
+<div class="heading"><h2>Component playground</h2><div class="view" role="group" aria-label="View">
+<button aria-pressed="true" id="preview"><svg><use href="#eye"/></svg>Preview</button><button aria-pressed="false" id="source"><svg><use href="#code"/></svg>Code</button>
+</div></div>
+<div class="examples">
+<article class="syn-panel sales">
+<div class="row"><h3 class="syn-card-heading">Revenue</h3><select aria-label="Revenue period" id="period"><option>Last 30 days</option><option>Last 7 days</option></select></div>
+<div class="figure" aria-live="polite"><strong>$48,295</strong><span>↗ 18.6%</span></div>
+<svg class="chart" viewBox="0 0 320 112" preserveAspectRatio="none" role="img" aria-label="Sample revenue trend">
+<defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".18"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+<path stroke="var(--line)" stroke-dasharray="3 4" d="M0 12H320M0 44H320M0 76H320M0 108H320"/>
+<path id="area" fill="url(#fade)" stroke="none"/><path id="trend" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="axis"></div></article>
+<article class="syn-panel access">
+<div class="row"><h3 class="syn-card-heading">Team access</h3><button class="syn-button syn-button--small" id="invite"><svg><use href="#plus"/></svg>Add member</button></div>
+<ul>
+<li><span class="avatar">AR</span><div>Alex Rivera<small>alex@example.com</small></div><span class="owner">Owner</span></li>
+<li><span class="avatar">MK</span><div>Mina Kim<small>mina@example.com</small></div><select aria-label="Mina Kim’s role"><option>Editor</option><option>Viewer</option></select></li>
+<li><span class="avatar">JT</span><div>Jules Tan<small>jules@example.com</small></div><select aria-label="Jules Tan’s role"><option>Viewer</option><option>Editor</option></select></li>
+</ul></article>
+<article class="syn-panel alerts"><div class="row"><h3 class="syn-card-heading">Notifications</h3></div>
+<label class="syn-switch-control"><svg><use href="#mail"/></svg><span>Email updates<small>Weekly activity summary</small></span><input type="checkbox" role="switch" checked></label>
+<label class="syn-switch-control"><svg><use href="#bell"/></svg><span>Push notifications<small>Mentions and replies</small></span><input type="checkbox" role="switch"></label>
+<label class="syn-switch-control"><svg><use href="#box"/></svg><span>Product news<small>New features and releases</small></span><input type="checkbox" role="switch" checked></label>
+</article></div>
+<div class="code syn-panel" hidden><div class="row"><select id="example" aria-label="Component code"><option>Revenue</option><option>Team access</option><option>Notifications</option></select><button class="syn-button syn-button--small copy">Copy HTML</button></div><pre tabindex="0"><code></code></pre><p>Static HTML. Apply the core and example styles, add native recipes for switches and add <code>syn-root atelier</code> to the body.</p><a href="dist/syntyr.core.css" download>Download Syntyr core ↓</a><a href="dist/syntyr.native-recipes.css" download>Download native recipes ↓</a><a href="assets/play.css" download>Download preview styles ↓</a></div>
+<div class="row end"><span>Sample data · Changes stay in this preview</span><a href="docs/catalog.html">All components <svg><use href="#arrow"/></svg></a></div>
+</div></section><dialog class="syn-dialog" id="add" aria-labelledby="add-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="add-title">Add member</h2><p>Try this interaction locally. No email will be sent.</p><form id="member"><label>Name<input class="syn-input" required maxlength="30" autocomplete="off" name="name" autofocus pattern=".*\S.*"></label><label>Email<input class="syn-input" required type="email" autocomplete="off" name="email" maxlength="65"></label><button class="syn-button syn-button--primary">Add member</button></form></dialog>
+</div>
+
+      <section class="site-section site-quickstart" id="quickstart" aria-labelledby="quickstart-title">
+        <div class="site-quickstart-copy">
+          <span class="site-kicker">Install in two steps</span>
+          <h2 class="site-section-title" id="quickstart-title">From plain HTML to polished UI.</h2>
+          <p class="site-section-intro">Download the published, version-pinned core CSS, then add the stylesheet and Syntyr classes to your page. No build tool or component runtime required.</p>
+          <p class="site-release-note"><strong>Release status:</strong> alpha.4 is the published download. This website also previews the unreleased alpha.5 source candidate, so not every showcased style is in alpha.4. Self-host the pinned CSS in production.</p>
+          <p class="site-section-intro">Using a site builder? <a href="docs/site-builders.html">Use Syntyr with WordPress, Shopify, and more.</a></p>
+          <div class="syn-actions">
+            <a class="syn-button syn-button--primary" href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download alpha.4 CSS</a>
+            <a class="syn-button syn-button--outline" href="docs/#install">Full installation guide</a>
+          </div>
+        </div>
+        <div class="site-quickstart-example" role="group" aria-label="Minimal Syntyr installation example">
+          <p class="site-quickstart-label"><strong>01</strong> Download the pinned stylesheet</p>
+          <pre class="site-code"><code>curl -fsSLo syntyr.core.css https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css</code></pre>
+          <p class="site-quickstart-label"><strong>02</strong> Include it alongside your HTML</p>
+          <pre class="site-code"><code>&lt;link rel="stylesheet" href="./syntyr.core.css"&gt;
+&lt;main class="syn-root" data-syn-theme="studio"&gt;
+  &lt;button class="syn-button syn-button--primary"&gt;
+    Continue
+  &lt;/button&gt;
+&lt;/main&gt;</code></pre>
+          <p class="syn-caption">Example assumes the HTML file and downloaded CSS file share a directory. See the guide for other hosting layouts.</p>
+        </div>
+      </section>
+
+      <section class="site-section" aria-labelledby="featured-title">
+        <h2 class="site-section-title" id="featured-title">Start with a component.</h2>
+        <div class="featured-patterns">
+          <a href="docs/catalog.html#catalog-buttons-title"><strong>Buttons</strong><span>Compare sizes and action styles</span></a>
+          <a href="docs/catalog.html#catalog-tables-title"><strong>Data tables</strong><span>Structure rows and column headers</span></a>
+          <a href="docs/catalog.html#catalog-alerts-title"><strong>Alerts</strong><span>Show feedback and recovery steps</span></a>
+        </div>
+        <a class="site-tertiary-link" href="docs/catalog.html">Browse all components and copy HTML</a>
+      </section>
+
+      <section class="site-section" id="showcase" aria-labelledby="showcase-title">
+        <div class="site-section-head">
+          <div><h2 class="site-section-title" id="showcase-title">Complete interface examples</h2>
+          <p class="site-section-intro">Explore a dashboard, a business site and a console built with the same HTML components. <a href="docs/how-to.html">Follow practical How-To guides</a> to build your own.</p></div>
+          <a href="docs/catalog.html">Search and copy components</a>
+        </div>
+        <div class="site-showcase-grid">
+          <article class="site-showcase-card syn-panel" id="studio" data-syn-theme="studio" aria-labelledby="studio-title">
+
+            <h3 id="studio-title">SaaS dashboard</h3>
+            <p>Professional dashboards, records, filters and density-aware workspaces.</p>
+            <div class="site-preview" aria-hidden="true">
+              <span class="site-preview-title">Monthly activity</span>
+              <span class="site-preview-number">24,680</span>
+              <div class="site-preview-bars"><span style="--bar:45%"></span><span style="--bar:75%"></span><span style="--bar:55%"></span><span style="--bar:92%"></span><span style="--bar:68%"></span><span style="--bar:100%"></span></div>
+            </div>
+            <a class="syn-button syn-button--primary" href="examples/flagship-studio.html">Open Studio showcase</a>
+            <a class="site-secondary-link" href="examples/saas-workflows.html">See workflow example</a>
+          </article>
+          <article class="site-showcase-card syn-panel" id="business" data-syn-theme="minimal" aria-labelledby="business-title">
+
+            <h3 id="business-title">Business website</h3>
+            <p>Readable marketing pages with strong typography and restrained surfaces.</p>
+            <div class="site-preview" aria-hidden="true">
+              <span class="site-preview-title">NORTHSTAR / SYSTEMS</span>
+              <span class="site-business-headline">Good software, thoughtfully made.</span>
+              <span class="site-preview-rule"></span>
+            </div>
+            <a class="syn-button syn-button--primary" href="examples/business.html">View business website</a>
+            <a class="site-secondary-link" href="examples/flagship-noir.html">Explore Noir editorial showcase</a>
+            <a class="site-secondary-link" href="examples/industry-sites/index.html">Browse industry website starters</a>
+          </article>
+          <article class="site-showcase-card syn-panel" id="grid" data-syn-theme="grid" aria-labelledby="grid-title">
+
+            <h3 id="grid-title">Operations console</h3>
+            <p>Bold command surfaces and cinematic cyberpunk treatments, always opt-in.</p>
+            <div class="site-preview syn-horizon" aria-hidden="true">
+              <span class="site-console-line"><strong>SYS://</strong> NETWORK STATUS</span>
+              <span class="site-console-line"><strong>98.7%</strong> / INTEGRITY</span>
+              <span class="site-console-line">UPLINK <strong>ACTIVE</strong></span>
+              <span class="site-console-line">LATENCY 12MS</span>
+            </div>
+            <a class="syn-button syn-button--primary" href="examples/flagship-grid.html">Open Grid showcase</a>
+            <a class="site-secondary-link" href="examples/console.html">See original console</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="site-section" id="themes" aria-labelledby="themes-title">
+        <div class="site-section-head">
+          <div><h2 class="site-section-title" id="themes-title">Light and dark themes</h2>
+          <p class="site-section-intro">Preview the same dashboard in Studio light and Graphite dark. The published alpha.4 release includes Studio, Grid and Noir. The unreleased alpha.5 preview includes all fifteen palettes.</p></div>
+          <div class="site-section-links"><a href="#theme-comparison">Compare themes</a><a href="examples/themes.html">Explore the theme gallery</a></div>
+        </div>
         <div class="site-hero-gallery">
           <div class="site-picker-head">
             <strong id="preview-label">Preview a theme</strong>
             <a href="#theme-comparison">Compare themes</a>
           </div>
           <div class="site-hero-palette-nav" role="radiogroup" aria-labelledby="preview-label">
-            <label class="site-palette-link" data-syn-theme="studio"><input type="radio" name="preview" id="preview-studio" value="studio">Studio</label>
-            <label class="site-palette-link" data-syn-theme="grid"><input type="radio" name="preview" id="preview-grid" value="grid" checked>Grid</label>
+            <label class="site-palette-link" data-syn-theme="studio"><input type="radio" name="preview" id="preview-studio" value="studio" checked>Studio</label>
+            <label class="site-palette-link" data-syn-theme="graphite"><input type="radio" name="preview" id="preview-graphite" value="graphite">Graphite</label>
+            <label class="site-palette-link" data-syn-theme="grid"><input type="radio" name="preview" id="preview-grid" value="grid">Grid</label>
             <label class="site-palette-link" data-syn-theme="noir"><input type="radio" name="preview" id="preview-noir" value="noir">Noir</label>
           </div>
           <div class="site-preview-board sample-studio" data-syn-theme="studio" role="img" aria-label="Illustrative Studio dashboard. June revenue $24,680 from 18 active projects. Revenue rose 12% since May. No live data.">
             <div class="site-window-top"><strong>Studio / Overview</strong><span>Sample data · June</span></div>
+            <div class="site-preview-main">
+              <div class="syn-kpi-grid site-preview-metrics">
+                <article class="syn-app-card site-mini-metric"><small>Revenue</small><strong>$24,680</strong></article>
+                <article class="syn-app-card site-mini-metric"><small>Active projects</small><strong>18</strong></article>
+              </div>
+              <div class="site-chart-title"><strong>Monthly revenue</strong><span>+12% since May</span></div>
+              <div class="site-chart">
+                <span style="--bar:2.5rem">Jan</span><span style="--bar:3.5rem">Feb</span><span style="--bar:3rem">Mar</span>
+                <span style="--bar:4.5rem">Apr</span><span style="--bar:5rem">May</span><span style="--bar:5.6rem">Jun</span>
+              </div>
+            </div>
+          </div>
+          <div class="site-preview-board sample-graphite" data-syn-theme="graphite" role="img" aria-label="Illustrative Graphite dashboard. June revenue $24,680 from 18 active projects. Revenue rose 12% since May. No live data.">
+            <div class="site-window-top"><strong>Graphite / Overview</strong><span>Sample data · June</span></div>
             <div class="site-preview-main">
               <div class="syn-kpi-grid site-preview-metrics">
                 <article class="syn-app-card site-mini-metric"><small>Revenue</small><strong>$24,680</strong></article>
@@ -358,7 +503,7 @@
             <summary>View the HTML for these cards</summary>
             <pre class="site-preview-code"><code>&lt;link rel="stylesheet" href="syntyr.core.css"&gt;
 &lt;link rel="stylesheet" href="syntyr.recipes.css"&gt;
-&lt;section class="syn-root" data-syn-theme="<span class="sample-studio">studio</span><span class="sample-grid">grid</span><span class="sample-noir">noir</span>"&gt;
+&lt;section class="syn-root" data-syn-theme="<span class="sample-studio">studio</span><span class="sample-graphite">graphite</span><span class="sample-grid">grid</span><span class="sample-noir">noir</span>"&gt;
   &lt;div class="syn-kpi-grid"&gt;
     &lt;article class="syn-app-card"&gt;
       &lt;small&gt;Revenue&lt;/small&gt;
@@ -373,133 +518,45 @@
             <p class="syn-caption">Uses the actual Syntyr card and grid recipes, with example-specific preview styling. Copy the HTML, then bind your own data.</p>
           </details>
         </div>
-      </section>
-
-
-
-      <section class="site-section site-quickstart" id="quickstart" aria-labelledby="quickstart-title">
-        <div class="site-quickstart-copy">
-          <span class="site-kicker">Install in two steps</span>
-          <h2 class="site-section-title" id="quickstart-title">From plain HTML to polished UI.</h2>
-          <p class="site-section-intro">Download the published, version-pinned core CSS, then add the stylesheet and Syntyr classes to your page. No build tool or component runtime required.</p>
-          <p class="site-release-note"><strong>Release status:</strong> alpha.4 is the published download. This website also previews the unreleased alpha.5 source candidate, so not every showcased style is in alpha.4. Self-host the pinned CSS in production.</p>
-          <p class="site-section-intro">Using a site builder? <a href="docs/site-builders.html">Use Syntyr with WordPress, Shopify, and more.</a></p>
-          <div class="syn-actions">
-            <a class="syn-button syn-button--primary" href="https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css" download="syntyr.core.css">Download alpha.4 CSS</a>
-            <a class="syn-button syn-button--outline" href="docs/#install">Full installation guide</a>
-          </div>
-        </div>
-        <div class="site-quickstart-example" role="group" aria-label="Minimal Syntyr installation example">
-          <p class="site-quickstart-label"><strong>01</strong> Download the pinned stylesheet</p>
-          <pre class="site-code"><code>curl -fsSLo syntyr.core.css https://syntyr-css.pages.dev/v/0.3.0-alpha.4/syntyr.core.css</code></pre>
-          <p class="site-quickstart-label"><strong>02</strong> Include it alongside your HTML</p>
-          <pre class="site-code"><code>&lt;link rel="stylesheet" href="./syntyr.core.css"&gt;
-&lt;main class="syn-root" data-syn-theme="studio"&gt;
-  &lt;button class="syn-button syn-button--primary"&gt;
-    Continue
-  &lt;/button&gt;
-&lt;/main&gt;</code></pre>
-          <p class="syn-caption">Example assumes the HTML file and downloaded CSS file share a directory. See the guide for other hosting layouts.</p>
-        </div>
-      </section>
-
-      <section class="site-section" aria-labelledby="featured-title">
-        <span class="site-kicker">Component library</span>
-        <h2 class="site-section-title" id="featured-title">Start with a component.</h2>
-        <div class="featured-patterns">
-          <a href="docs/catalog.html#catalog-buttons-title"><strong>Buttons</strong><span>Compare sizes and action styles</span></a>
-          <a href="docs/catalog.html#catalog-tables-title"><strong>Data tables</strong><span>Structure rows and column headers</span></a>
-          <a href="docs/catalog.html#catalog-alerts-title"><strong>Alerts</strong><span>Show feedback and recovery steps</span></a>
-        </div>
-        <a class="site-tertiary-link" href="docs/catalog.html">Browse all components and copy HTML</a>
-      </section>
-
-      <section class="site-section" id="themes" aria-labelledby="themes-title">
-        <div class="site-section-head">
-          <div><span class="site-kicker">Customizable appearance</span><h2 class="site-section-title" id="themes-title">Fifteen palettes. One HTML contract.</h2>
-          <p class="site-section-intro">Studio, Grid and Noir are in the published alpha.4 release. All fifteen palettes shown below belong to the unreleased alpha.5 source candidate. Select themes explicitly for different sections.</p></div>
-          <div class="site-section-links"><a href="#theme-comparison">Compare three themes</a><a href="examples/themes.html">Explore the theme gallery</a></div>
-        </div>
-        <div id="theme-comparison" class="site-theme-comparison" role="group" aria-label="The same sample dashboard in three themes">
+        <div id="theme-comparison" class="site-theme-comparison" role="group" aria-label="The same sample dashboard in four themes">
           <article class="site-compare-card" data-syn-theme="studio">
-            <header><h3>Studio</h3><span class="syn-badge">Professional</span></header>
+            <header><h3>Studio</h3></header>
+            <div class="site-compare-main"><small>Monthly revenue · Sample</small><strong>$24,680</strong><div class="site-compare-bars" aria-hidden="true"><i style="--bar:45%"></i><i style="--bar:70%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:100%"></i></div></div>
+          </article>
+          <article class="site-compare-card" data-syn-theme="graphite">
+            <header><h3>Graphite</h3></header>
             <div class="site-compare-main"><small>Monthly revenue · Sample</small><strong>$24,680</strong><div class="site-compare-bars" aria-hidden="true"><i style="--bar:45%"></i><i style="--bar:70%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:100%"></i></div></div>
           </article>
           <article class="site-compare-card" data-syn-theme="grid">
-            <header><h3>Grid</h3><span class="syn-badge">Futuristic</span></header>
+            <header><h3>Grid</h3></header>
             <div class="site-compare-main"><small>Monthly revenue · Sample</small><strong>$24,680</strong><div class="site-compare-bars" aria-hidden="true"><i style="--bar:45%"></i><i style="--bar:70%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:100%"></i></div></div>
           </article>
           <article class="site-compare-card" data-syn-theme="noir">
-            <header><h3>Noir</h3><span class="syn-badge">Cinematic</span></header>
+            <header><h3>Noir</h3></header>
             <div class="site-compare-main"><small>Monthly revenue · Sample</small><strong>$24,680</strong><div class="site-compare-bars" aria-hidden="true"><i style="--bar:45%"></i><i style="--bar:70%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:100%"></i></div></div>
           </article>
         </div>
-        <div class="site-theme-grid" role="group" aria-label="Fifteen visual palettes">
-          <div class="site-theme-swatch" data-syn-theme="studio">Studio</div>
-          <div class="site-theme-swatch" data-syn-theme="minimal">Minimal</div>
-          <div class="site-theme-swatch" data-syn-theme="paper">Paper</div>
-          <div class="site-theme-swatch" data-syn-theme="graphite">Graphite</div>
-          <div class="site-theme-swatch" data-syn-theme="sage">Sage</div>
-          <div class="site-theme-swatch" data-syn-theme="carbon">Carbon</div>
-          <div class="site-theme-swatch" data-syn-theme="midnight">Midnight</div>
-          <div class="site-theme-swatch" data-syn-theme="dim">Dim</div>
-          <div class="site-theme-swatch" data-syn-theme="obsidian">Obsidian</div>
-          <div class="site-theme-swatch" data-syn-theme="amethyst">Amethyst</div>
-          <div class="site-theme-swatch" data-syn-theme="corporate">Corporate</div>
-          <div class="site-theme-swatch" data-syn-theme="grid">Grid</div>
-          <div class="site-theme-swatch" data-syn-theme="noir" id="noir">Noir</div>
-          <div class="site-theme-swatch" data-syn-theme="industrial">Industrial</div>
-          <div class="site-theme-swatch" data-syn-theme="terminal">Terminal</div>
-        </div>
-        <p class="site-section-intro">Prefer warm cinematic styling? <a href="examples/landing.html">Explore the Noir landing page</a>. For real command-line applications, use the separate ANSI palette tokens; CSS cannot style terminal emulators.</p>
-      </section>
-
-      <section class="site-section" id="showcase" aria-labelledby="showcase-title">
-        <div class="site-section-head">
-          <div><span class="site-kicker">Use cases</span><h2 class="site-section-title" id="showcase-title">One foundation. Three directions.</h2>
-          <p class="site-section-intro">Each demo uses the same semantic HTML and CSS building blocks. The visual identity is a theme choice, not a framework rewrite. <a href="docs/how-to.html">Follow practical How-To guides</a> to build your own.</p></div>
-          <a href="docs/catalog.html">Search and copy components</a>
-        </div>
-        <div class="site-showcase-grid">
-          <article class="site-showcase-card syn-panel" id="studio" data-syn-theme="studio" aria-labelledby="studio-title">
-            <span class="syn-eyebrow">01 / Studio · SaaS</span>
-            <h3 id="studio-title">Operational clarity</h3>
-            <p>Professional dashboards, records, filters and density-aware workspaces.</p>
-            <div class="site-preview" aria-hidden="true">
-              <span class="site-preview-title">Monthly activity</span>
-              <span class="site-preview-number">24,680</span>
-              <div class="site-preview-bars"><span style="--bar:45%"></span><span style="--bar:75%"></span><span style="--bar:55%"></span><span style="--bar:92%"></span><span style="--bar:68%"></span><span style="--bar:100%"></span></div>
-            </div>
-            <a class="syn-button syn-button--primary" href="examples/flagship-studio.html">Open Studio showcase</a>
-            <a class="site-secondary-link" href="examples/saas-workflows.html">See workflow example</a>
-          </article>
-          <article class="site-showcase-card syn-panel" id="business" data-syn-theme="minimal" aria-labelledby="business-title">
-            <span class="syn-eyebrow">02 / Minimal · Business</span>
-            <h3 id="business-title">Quiet confidence</h3>
-            <p>Readable marketing pages with strong typography and restrained surfaces.</p>
-            <div class="site-preview" aria-hidden="true">
-              <span class="site-preview-title">NORTHSTAR / SYSTEMS</span>
-              <span class="site-business-headline">Good software, thoughtfully made.</span>
-              <span class="site-preview-rule"></span>
-            </div>
-            <a class="syn-button syn-button--primary" href="examples/business.html">View business website</a>
-            <a class="site-secondary-link" href="examples/flagship-noir.html">Explore Noir editorial showcase</a>
-            <a class="site-secondary-link" href="examples/industry-sites/index.html">Browse industry website starters</a>
-          </article>
-          <article class="site-showcase-card syn-panel" id="grid" data-syn-theme="grid" aria-labelledby="grid-title">
-            <span class="syn-eyebrow">03 / Grid · Futuristic</span>
-            <h3 id="grid-title">Technical character</h3>
-            <p>Bold command surfaces and cinematic cyberpunk treatments, always opt-in.</p>
-            <div class="site-preview syn-horizon" aria-hidden="true">
-              <span class="site-console-line"><strong>SYS://</strong> NETWORK STATUS</span>
-              <span class="site-console-line"><strong>98.7%</strong> / INTEGRITY</span>
-              <span class="site-console-line">UPLINK <strong>ACTIVE</strong></span>
-              <span class="site-console-line">LATENCY 12MS</span>
-            </div>
-            <a class="syn-button syn-button--primary" href="examples/flagship-grid.html">Open Grid showcase</a>
-            <a class="site-secondary-link" href="examples/console.html">See original console</a>
-          </article>
-        </div>
+        <details class="site-theme-inventory">
+          <summary>Browse all fifteen palettes</summary>
+          <div class="site-theme-grid" role="group" aria-label="Fifteen visual palettes">
+            <div class="site-theme-swatch" data-syn-theme="studio">Studio</div>
+            <div class="site-theme-swatch" data-syn-theme="minimal">Minimal</div>
+            <div class="site-theme-swatch" data-syn-theme="paper">Paper</div>
+            <div class="site-theme-swatch" data-syn-theme="graphite">Graphite</div>
+            <div class="site-theme-swatch" data-syn-theme="sage">Sage</div>
+            <div class="site-theme-swatch" data-syn-theme="carbon">Carbon</div>
+            <div class="site-theme-swatch" data-syn-theme="midnight">Midnight</div>
+            <div class="site-theme-swatch" data-syn-theme="dim">Dim</div>
+            <div class="site-theme-swatch" data-syn-theme="obsidian">Obsidian</div>
+            <div class="site-theme-swatch" data-syn-theme="amethyst">Amethyst</div>
+            <div class="site-theme-swatch" data-syn-theme="corporate">Corporate</div>
+            <div class="site-theme-swatch" data-syn-theme="grid">Grid</div>
+            <div class="site-theme-swatch" data-syn-theme="noir" id="noir">Noir</div>
+            <div class="site-theme-swatch" data-syn-theme="industrial">Industrial</div>
+            <div class="site-theme-swatch" data-syn-theme="terminal">Terminal</div>
+          </div>
+          <p class="site-section-intro">Prefer warm cinematic styling? <a href="examples/landing.html">Explore the Noir landing page</a>. For real command-line applications, use the separate ANSI palette tokens; CSS cannot style terminal emulators.</p>
+        </details>
       </section>
 
       <section class="site-section" id="console-kit" aria-labelledby="console-kit-title">
@@ -511,10 +568,10 @@
             <figcaption>Studio dashboard / genuine screenshot / fictional data</figcaption>
           </figure>
           <div class="site-kit-copy">
-            <span class="site-kicker">Separate commercial product research</span>
-            <h2 class="site-section-title" id="console-kit-title">A complete console, not just components.</h2>
-            <p class="site-section-intro">Syntyr Console Kit is a PRIVATE PROTOTYPE: 12 current static SaaS screen types across Studio, Grid and Noir, with eight approved public screenshots. Built for developers integrating server-rendered HTML, Go templates, HTMX, Astro or other backends.</p>
-            <p class="site-kit-meta">NOT FOR SALE · $59 introductory price hypothesis · no checkout or preorder</p>
+
+            <h2 class="site-section-title" id="console-kit-title">Console Kit</h2>
+            <p class="site-section-intro">Syntyr Console Kit is a PRIVATE PROTOTYPE. The public gallery shows sample dashboard, billing and settings screens.</p>
+            <p class="site-kit-meta">NOT FOR SALE · pricing research is on the concept page</p>
             <a class="syn-button syn-button--primary" href="docs/console-kit.html">See the Console Kit concept</a>
             <a class="site-tertiary-link" href="docs/studio.html">Explore the Syntyr Studio website concept</a>
             <a class="site-tertiary-link" href="docs/products.html#which-premium">Which is right for me? Pro vs Studio</a>

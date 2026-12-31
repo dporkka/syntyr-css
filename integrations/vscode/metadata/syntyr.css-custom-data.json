@@ -431,7 +431,7 @@
     },
     {
       "name": "--syn-panel-radius",
-      "description": "Per-panel border radius; defaults to square corners."
+      "description": "Per-panel border radius. Defaults to 1.5 times the active theme radius."
     },
     {
       "name": "--syn-primary-hover-bg",

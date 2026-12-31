@@ -100,8 +100,8 @@ set of modifiers:
 </article>
 ```
 
-Defaults preserve the previous appearance: responsive panel padding, square
-panel corners, and 1px borders; button inline padding defaults to 1rem.
+Panels use responsive padding, 1px borders, and a corner radius of 1.5 times
+the active theme radius. Button inline padding defaults to 1rem.
 When `.syn-panel--cut` sits on a tinted or nested surface, set
 `--syn-panel-cut-fill` to the **background behind the panel** so its cut
 corner does not show the page-level `--syn-bg` by mistake. The default

@@ -85,7 +85,7 @@ def verify(browser, origin):
         frame.locator(".syn-stat").first.wait_for(timeout=10000)
         assert frame.locator(".syn-stat").count() == 3
         studio = frame.locator("body").evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()")
-        assert studio == "#2458c6", f"srcdoc iframe stylesheet failed: {studio}"
+        assert studio == "#304ffe", f"srcdoc iframe stylesheet failed: {studio}"
         page.locator("#playground-theme").select_option("grid")
         frame.locator("body[data-syn-theme='grid']").wait_for()
         grid = frame.locator("body").evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()")

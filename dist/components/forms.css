@@ -2,10 +2,10 @@
   /* All component rules match the root itself or a descendant, never a host sibling. */
   :where(.syn-root, .syn-root *) {
     &.syn-form { display: grid; gap: var(--syn-content-gap); }
-    &.syn-label { display: grid; gap: var(--syn-spacing-4); font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
+    &.syn-label { display: grid; gap: var(--syn-spacing-8); font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
     &.syn-input, &.syn-select, &.syn-textarea {
       width: 100%; min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) var(--syn-spacing-12);
-      border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-control)); background: var(--syn-field-bg, var(--syn-bg));
+      border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-control)); background: var(--syn-field-bg, var(--syn-surface));
       border-radius: var(--syn-field-radius, var(--syn-radius)); color: var(--syn-field-color, var(--syn-text));
     }
     /* Enhanced native select only on engines with customizable select pickers.
@@ -31,8 +31,10 @@
       }
     }
     &.syn-input::placeholder, &.syn-textarea::placeholder { color: var(--syn-muted); opacity: 1; }
-    &.syn-input:where(:not(:disabled):hover), &.syn-select:where(:not(:disabled):hover),
-    &.syn-textarea:where(:not(:disabled):hover) { border-color: var(--syn-field-hover-border-color, var(--syn-border-hover)); }
+    @media (hover: hover) {
+      &.syn-input:where(:not(:disabled):hover), &.syn-select:where(:not(:disabled):hover),
+      &.syn-textarea:where(:not(:disabled):hover) { border-color: var(--syn-field-hover-border-color, var(--syn-border-hover)); }
+    }
     &.syn-input:where(:focus), &.syn-select:where(:focus), &.syn-textarea:where(:focus) { border-color: var(--syn-field-focus-border-color, var(--syn-border-focus)); }
     &.syn-input:disabled, &.syn-select:disabled, &.syn-textarea:disabled { background: var(--syn-field-disabled-bg, var(--syn-surface-recessed)); }
     /* Native readonly text remains focusable, selectable and included in FormData.
@@ -76,8 +78,10 @@
       font: inherit; cursor: pointer;
     }
     &.syn-input[type="file"]:disabled::file-selector-button { cursor: not-allowed; }
-    &.syn-input[type="file"]:not(:disabled):hover::file-selector-button {
-      border-color: var(--syn-border-hover);
+    @media (hover: hover) {
+      &.syn-input[type="file"]:not(:disabled):hover::file-selector-button {
+        border-color: var(--syn-border-hover);
+      }
     }
     &.syn-input[type="color"] {
       inline-size: 3.5rem; min-inline-size: 3.5rem; block-size: var(--syn-control-height);

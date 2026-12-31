@@ -568,8 +568,8 @@ set of modifiers:
 </article>
 ```
 
-Defaults preserve the previous appearance: responsive panel padding, square
-panel corners, and 1px borders; button inline padding defaults to 1rem.
+Panels use responsive padding, 1px borders, and a corner radius of 1.5 times
+the active theme radius. Button inline padding defaults to 1rem.
 When `.syn-panel--cut` sits on a tinted or nested surface, set
 `--syn-panel-cut-fill` to the **background behind the panel** so its cut
 corner does not show the page-level `--syn-bg` by mistake. The default
@@ -3625,6 +3625,14 @@ authentication or persistence are introduced by these selectors.
 
 The optional `syn-table--readable` recipe provides table min-width
 without adding JavaScript or changing the base table styles.
+
+### Studio and Graphite visual update
+
+The alpha.5 source candidate revises Studio and Graphite colors, control and panel radii, application heading sizes, and overlay shadows. Existing theme names, opt-in density settings and module boundaries remain valid. Check custom colors paired with the new accents, hand-sized headings and tightly cropped panels. The published alpha.4 assets retain their original values.
+
+### Hover styling on touch devices
+
+Alpha.5 component hover rules apply only when the primary pointer can hover (`@media (hover: hover)`), so a tapped control no longer keeps its hover colors on touch-only devices. Hybrid devices whose primary pointer can hover, such as touchscreen laptops, may still keep them after a tap. Pressed, `:focus-visible`, `aria-current`, `aria-pressed` and selected states are unchanged. No class, token or attribute names change. Host CSS that relied on a tap leaving Syntyr hover styling in place should use one of those states instead. `data-syn-animation-trigger="hover"` still plays on tap because touch has no other way to start it.
 
 ---
 
@@ -7617,6 +7625,36 @@ The documentation playground also offers an opt-in comparison of real
 theme and token settings. The overflow report measures horizontal document
 overflow when each frame loads; nested overflow, interactions, keyboard
 navigation and accessibility still need separate application tests.
+
+### Check component contracts
+
+Each component in `metadata/components.json` has a `contract` with one rule for
+every class it lists. Add `--contracts` to check literal HTML against them:
+
+```sh
+python3 scripts/syntyr_check.py --contracts index.html
+```
+
+| Rule field | Meaning | Diagnostic |
+| --- | --- | --- |
+| `kind` | `root`, `modifier` or `part` | none |
+| `elements` | Tags the class may be used on | `contract-element` |
+| `named` | Needs visible text or an accessible name | `missing-accessible-name` |
+| `base` | Class required on the same element | `missing-variant-base` |
+| `group` | Choose at most one modifier per base and group | `conflicting-variants` |
+| `within` | Needs one of these classes on an ancestor | `misplaced-part` |
+| `attributes` | Attributes the pattern relies on | `contract-attribute` (warning) |
+
+An omitted field means the class is unrestricted in that respect. Elements with
+template expressions in `class`, custom elements and JSX components are not
+judged, and `misplaced-part` is reported only for complete documents, because a
+fragment's host may supply the ancestor. Accessible names are found by static
+inspection, including native `<label>` associations: `aria-labelledby` targets are not resolved here (use `--semantic`),
+and CSS-generated or script-inserted text is not seen. The pass covers curated
+classes only and does not replace accessibility testing.
+
+The Python checker is canonical; the optional native shadow and worker comparisons do not run with this option.
+`scripts/export_api_metadata.py` rejects missing, contradictory or unknown rules.
 
 ### Inspect stylesheet loading with CSS Doctor
 
