@@ -124,3 +124,16 @@ The form must have a real server handler. Syntyr does not provide authentication
 5. Do not claim a static Syntyr example implements fetching, persistence, sorting, filtering or authentication.
 
 See [agent integration](agent-integration.md) for reusable prompt instructions.
+
+## Plan a visual change
+
+Before generating UI, record the target release, installed CSS entry points, and the existing components or HTML examples that cover each part of the screen. Use the gallery to discover examples and the CSS contract to confirm selectors and custom properties. Check the installed stylesheet when working against a published release.
+
+| Need | Reuse | Avoid |
+| --- | --- | --- |
+| Group related information | Panel with a visible heading | Using a panel as an interactive control |
+| Open another view | Anchor styled as a button when prominence is needed | Using an anchor for in-place application actions |
+| Explain urgency or status | Visible status text alongside any color cue | Conveying meaning through color alone |
+| Match a theme | Semantic properties verified in the installed CSS, such as `--syn-muted` for supporting text | Copying sampled colors from a mockup into application CSS |
+
+Preview with representative empty, populated, and long-content fixtures. Review narrow and wide layouts, keyboard navigation, and contrast. In the proposed diff, identify any UI that required custom markup and explain which application behavior the preview simulates.
