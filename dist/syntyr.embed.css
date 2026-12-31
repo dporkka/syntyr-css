@@ -1983,6 +1983,9 @@
 
       &.syn-stat, &.syn-empty, &.syn-price-card, &.syn-price-card[data-syn-featured] { border-color: CanvasText; }
       &.syn-avatar, &.syn-chip, &.syn-list-group, &.syn-divider-label::before, &.syn-divider-label::after { border-color: CanvasText; }
+      /* Forced colors replace the accent border and fill, so the selected chip
+         must keep a system Highlight edge like the checked filter chip. */
+      &.syn-chip[data-syn-state="active"] { border-color: Highlight; }
       &.syn-choice-card { border-color: CanvasText; }
       &.syn-choice-card:has(> .syn-input:checked),
       &.syn-filter-choices > .syn-chip:has(> input:checked) {

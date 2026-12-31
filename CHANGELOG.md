@@ -1,5 +1,6 @@
 ## Unreleased — v0.3.0-alpha.5 candidate
 
+- Keep the selected `.syn-chip[data-syn-state="active"]` state visible under forced colors by mapping its edge to the `Highlight` system color, matching the checked filter chip. Forced colors had replaced the accent border and fill, so a selected chip rendered exactly like a resting one.
 - Add a regression test that keeps `--syn-border-control` (input, select, textarea and default button borders) at 3:1 or more against `--syn-surface` and `--syn-bg` in every palette, including both schemes of both `auto` palettes.
 - Stop hover styling from sticking after a tap on touch-only devices: every component hover rule now requires `@media (hover: hover)`. Pressed, keyboard-focus, current and selected states still apply on touch devices. Hybrid devices whose primary pointer can hover may still keep hover styling after a tap.
 
