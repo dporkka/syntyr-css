@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import json
+import re
 import unittest
 
 from scripts.build import distributions
@@ -106,14 +107,23 @@ class ServerFrameworkIntegrationTests(unittest.TestCase):
         fixture = ROOT / "examples/server-components-templ"
         module = (fixture / "go.mod").read_text()
         minimum = next(line.split()[1] for line in module.splitlines() if line.startswith("go "))
-        self.assertGreaterEqual(tuple(map(int, minimum.split("."))), (1, 26, 11))
+        self.assertGreaterEqual(tuple(map(int, minimum.split("."))), (1, 26, 12))
         self.assertIn("tool github.com/a-h/templ/cmd/templ", module)
         entries = [line.split()[1].removesuffix("/go.mod")
                    for line in (fixture / "go.sum").read_text().splitlines()
                    if line.startswith("golang.org/x/net ")]
         self.assertTrue(entries, "Missing locked x/net tool dependency")
         for entry in entries:
-            self.assertGreaterEqual(tuple(map(int, entry.removeprefix("v").split("."))), (0, 62, 0))
+            self.assertGreaterEqual(tuple(map(int, entry.removeprefix("v").split("."))), (0, 64, 0))
+
+    def test_ci_scans_with_a_patched_go_and_inspector_x_net(self):
+        lane = (ROOT / ".woodpecker/html-inspector.yaml").read_text()
+        image = re.search(r"image: golang:(\d+)\.(\d+)\.(\d+)-\S+@sha256:[0-9a-f]{64}", lane)
+        self.assertIsNotNone(image)
+        self.assertGreaterEqual(tuple(map(int, image.groups())), (1, 26, 12))
+        module = (ROOT / "tools/html-inspector/go.mod").read_text()
+        version = re.search(r"golang\.org/x/net v(\d+)\.(\d+)\.(\d+)", module)
+        self.assertGreaterEqual(tuple(map(int, version.groups())), (0, 64, 0))
 
     def test_optional_node_and_templ_adapters_share_native_component_contract(self):
         node = ROOT / "examples/server-components-node"

@@ -7,4 +7,4 @@ require (
 	github.com/andybalholm/cascadia v1.3.5
 )
 
-require golang.org/x/net v0.62.0
+require golang.org/x/net v0.64.0

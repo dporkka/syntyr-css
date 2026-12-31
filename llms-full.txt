@@ -4021,7 +4021,7 @@ python3 scripts/export_go.py templ --release 0.3.0-alpha.5 --describe
 ```
 
 Each deterministic ZIP retains the MIT license, exact source and CSS hashes,
-and an asset shim using Go embed. Unpack, use patched Go 1.26.11 or later,
+and an asset shim using Go embed. Unpack, use patched Go 1.26.12 or later,
 run the included tests, and build the binary; the templ project also requires
 its pinned compiler (run its included README commands). The standard-library
 project has no third-party module dependency. The executable can serve the
