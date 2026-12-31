@@ -60,19 +60,21 @@ class HomeShowcaseContract(unittest.TestCase):
         self.assertIn("alpha.5", self.html)
         self.assertIn("unreleased", self.html.lower())
         self.assertIn("alpha.4", self.html)
-        self.assertIn("seven", self.html.lower())
+        self.assertIn("fifteen palettes", self.html.lower())
         self.assertIn("no live data", self.html.lower())
         self.assertIn("MIT", self.html)
         self.assertNotIn("no dependencies, ever", self.html.lower())
 
-    def test_hero_shows_real_published_palette_choices_without_runtime_javascript(self):
-        hero = self.html.split('<section class="site-hero"', 1)[1].split('</section>', 1)[0]
+    def test_themes_section_shows_real_palette_choices_without_runtime_javascript(self):
+        hero = self.html.split('id="themes"', 1)[1].split('</section>', 1)[0]
         self.assertIn('class="site-hero-gallery"', hero)
-        self.assertIn('class="site-hero-palette-nav" aria-label="Explore published themes"', hero)
-        self.assertIn('class="site-preview-board" data-syn-theme="grid"', hero)
-        for theme in ("studio", "grid", "noir"):
+        self.assertIn('class="site-hero-palette-nav" role="radiogroup" aria-labelledby="preview-label"', hero)
+        self.assertIn('name="preview" id="preview-studio" value="studio" checked', hero)
+        for theme in ("studio", "graphite", "grid", "noir"):
             with self.subTest(theme=theme):
                 self.assertIn(f'class="site-palette-link" data-syn-theme="{theme}"', hero)
+                self.assertIn(f'class="site-preview-board sample-{theme}" data-syn-theme="{theme}"', hero)
+                self.assertIn(f'<span class="sample-{theme}">{theme}</span>', hero)
         self.assertIn('href="#theme-comparison"', hero)
         self.assertIn("No live data", hero)
         self.assertIn('data-syn-theme="studio" id="top"', self.html)

@@ -35,10 +35,10 @@
             aria-labelledby="command-title" aria-describedby="command-help">
       <div class="syn-command-search">
         <h2 class="syn-heading" id="command-title">Go to a destination</h2>
-        <p class="syn-muted" id="command-help">Type to filter, Tab to follow a link, or Escape to close.</p>
+        <p class="syn-muted" id="command-help">Type to filter, use Tab or arrow keys to focus a link, Enter to follow it, or Escape to close.</p>
         <label class="syn-label" for="command-query">Find a destination</label>
         <input class="syn-input" type="search" id="command-query" data-command-query
-               placeholder="e.g. accessibility" autocomplete="off" autofocus>
+               placeholder="Try dashboard or presets" autocomplete="off" autofocus>
       </div>
       <p class="syn-command-group-label" data-command-status role="status" aria-live="polite">3 destinations</p>
       <ul class="syn-command-group" aria-label="Matching destinations">
@@ -52,7 +52,10 @@
                href="./saas.html"><span><strong>Explore SaaS dashboard</strong>
           <span class="syn-command-description">See a responsive application dashboard</span></span></a></li>
       </ul>
-      <p class="syn-muted" data-command-empty hidden>No destinations match. Change your search or press Escape.</p>
+      <div class="syn-command-search" data-command-empty hidden>
+        <p class="syn-muted">No destinations match this search.</p>
+        <button type="button" class="syn-button" data-command-reset>Clear search</button>
+      </div>
       <div class="syn-command-search">
         <button class="syn-button" type="button" data-command-close>Close menu</button>
       </div>

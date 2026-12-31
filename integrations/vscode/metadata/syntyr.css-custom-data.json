@@ -30,6 +30,10 @@
       "description": "Theme background color for the scoped Syntyr root."
     },
     {
+      "name": "--syn-border-control",
+      "description": "Border control design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
       "name": "--syn-border-default",
       "description": "Border default design token from tokens.css; override in the appropriate Syntyr scope when needed."
     },
@@ -414,6 +418,10 @@
       "description": "Per-panel border width; defaults to 1px."
     },
     {
+      "name": "--syn-panel-inset",
+      "description": "Panel inset design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
       "name": "--syn-panel-padding",
       "description": "Per-panel padding; defaults to the existing fluid panel padding."
     },
@@ -423,7 +431,7 @@
     },
     {
       "name": "--syn-panel-radius",
-      "description": "Per-panel border radius; defaults to square corners."
+      "description": "Per-panel border radius. Defaults to 1.5 times the active theme radius."
     },
     {
       "name": "--syn-primary-hover-bg",
@@ -502,6 +510,94 @@
       "description": "Spacing scale token fluid-4; use for consistent layout spacing."
     },
     {
+      "name": "--syn-spacing-112",
+      "description": "Spacing 112 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-12",
+      "description": "Spacing 12 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-128",
+      "description": "Spacing 128 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-16",
+      "description": "Spacing 16 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-160",
+      "description": "Spacing 160 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-20",
+      "description": "Spacing 20 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-24",
+      "description": "Spacing 24 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-28",
+      "description": "Spacing 28 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-32",
+      "description": "Spacing 32 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-36",
+      "description": "Spacing 36 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-4",
+      "description": "Spacing 4 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-40",
+      "description": "Spacing 40 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-44",
+      "description": "Spacing 44 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-48",
+      "description": "Spacing 48 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-52",
+      "description": "Spacing 52 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-56",
+      "description": "Spacing 56 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-60",
+      "description": "Spacing 60 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-64",
+      "description": "Spacing 64 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-72",
+      "description": "Spacing 72 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-8",
+      "description": "Spacing 8 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-80",
+      "description": "Spacing 80 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-spacing-96",
+      "description": "Spacing 96 design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
       "name": "--syn-stack-gap",
       "description": "Stack gap; defaults to --syn-space-3."
     },
@@ -566,6 +662,26 @@
       "description": "Default foreground text color; check contrast against the current surface."
     },
     {
+      "name": "--syn-text-body",
+      "description": "Text body design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-text-caption",
+      "description": "Text caption design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-text-heading",
+      "description": "Text heading design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-text-link",
+      "description": "Text link design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
+      "name": "--syn-text-subheading",
+      "description": "Text subheading design token from tokens.css; override in the appropriate Syntyr scope when needed."
+    },
+    {
       "name": "--syn-text-subtle",
       "description": "Text subtle design token from tokens.css; override in the appropriate Syntyr scope when needed."
     },
@@ -582,6 +698,10 @@
       "description": "Body typography size role; override consistently across components."
     },
     {
+      "name": "--syn-type-card-heading",
+      "description": "Typography scale role type card heading; use consistently within the theme."
+    },
+    {
       "name": "--syn-type-display",
       "description": "Large display typography size role for emphasized headings."
     },
@@ -594,12 +714,20 @@
       "description": "Typography scale role type lede; use consistently within the theme."
     },
     {
+      "name": "--syn-type-page-title",
+      "description": "Typography scale role type page title; use consistently within the theme."
+    },
+    {
       "name": "--syn-type-section",
       "description": "Section-heading typography size role."
     },
     {
       "name": "--syn-type-sm",
       "description": "Typography scale role type sm; use consistently within the theme."
+    },
+    {
+      "name": "--syn-type-surface",
+      "description": "Typography scale role type surface; use consistently within the theme."
     },
     {
       "name": "--syn-type-xs",

@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "examples/viz.html").as_uri()
-THEMES = ("grid", "noir", "studio", "industrial", "terminal", "corporate", "minimal")
+THEMES = ("grid", "noir", "studio", "industrial", "terminal", "corporate", "minimal", "paper", "graphite", "sage", "carbon", "midnight", "dim", "obsidian", "amethyst")
 
 
 def check_browser(browser, engine):
@@ -62,7 +62,7 @@ def check_browser(browser, engine):
         page.keyboard.press("Enter")
         assert details.evaluate("(el) => el.open"), (engine, "keyboard-discoverable values")
         page.screenshot(path=f"/tmp/syntyr-viz-{engine}.png", full_page=False)
-        print(f"PASS {engine}: 7 themes, SVG, bar width, heatmap, mobile and keyboard", flush=True)
+        print(f"PASS {engine}: 15 themes, SVG, bar width, heatmap, mobile and keyboard", flush=True)
     finally:
         context.close()
 

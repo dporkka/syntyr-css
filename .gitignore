@@ -65,3 +65,6 @@ deploy/saas-marketing/.public/
 !examples/solid-tsx/package-lock.json
 !examples/next-app-router/package-lock.json
 !examples/node-express/package-lock.json
+
+# Optional pinned Starlight documentation fixture.
+!examples/astro-starlight/package-lock.json

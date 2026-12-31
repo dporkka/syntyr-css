@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="This prerelease Syntyr example uses original CSS, not upstream Blades source. All patterns retain native HTML semantics and need no runtime JavaScript…">
-  <meta name="syntyr-source-sha256" content="75a1d0303f4294aea01e24a28db3971cd99a10279554ff49bcb64711df8eecd9">
+  <meta name="syntyr-source-sha256" content="2078b8a3cb3d4acec9051679ddc23f45da529b7af6ac971ad46cad2b10df3c28">
   <meta name="theme-color" content="#f5f7fb">
   <title>Native platform patterns and component imports — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/native-patterns">
@@ -315,6 +315,74 @@ provide their own HTMX script and server response semantics.</p>
 Refer to <a href="framework-integrations.html">framework integrations</a> and the
 <a href="https://syntyr-css.pages.dev/docs/progressive-enhancement.md">progressive enhancement guide (online)</a> for host behavior
 and fallbacks.</p>
+<h2 id="common-application-controls">Common application controls</h2>
+<p>The candidate <a href="https://syntyr-css.pages.dev/examples/native-elements.html#common-controls-title">native elements reference</a> includes script-free switch, radio segment, single-field OTP, password, quantity, date range, time, datalist and multiselect markup. Load core and the optional native-recipes stylesheet. A switch uses a real checkbox and label; unchecked values are omitted by native form submission. A segmented choice uses a named radio group; toggled action buttons instead use host-managed aria-pressed and the existing view switcher.</p>
+<p>Use a single text OTP field to support paste, leading zeros and browser autofill. Never submit secrets via GET. The host must verify codes, authenticate requests and validate numerical bounds and date ordering. Native datalist suggestions are not a complete searchable combobox; use the existing React Aria reference where strict selection and keyboard navigation are needed. Native multiple select is not a removable tag input. For persistent help use descriptions or disclosures. Existing headless toast styling requires host-owned announcements and dismissal; never imply a static toast proves a successful operation.</p>
+<h3 id="native-html-coverage-audit-candidate">Native HTML coverage audit (candidate)</h3>
+<p>Reference: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements">HTML elements</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input">input types</a>.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Category</th>
+<th>Elements and disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document and metadata</td>
+<td>html, head, body, title, base, link, meta, style: browser/author owned</td>
+</tr>
+<tr>
+<td>Sectioning and landmarks</td>
+<td>address, article, aside, footer, header, h1–h6, hgroup, main, nav, section, search: semantic layout, native landmarks</td>
+</tr>
+<tr>
+<td>Text content</td>
+<td>blockquote, dd, div, dl, dt, figcaption, figure, hr, li, menu, ol, p, pre, ul: native or semantic styling</td>
+</tr>
+<tr>
+<td>Inline semantics</td>
+<td>a, abbr, b, bdi, bdo, br, cite, code, data, dfn, em, i, kbd, mark, q, rp, rt, ruby, s, samp, small, span, strong, sub, sup, time, u, var, wbr: preserve native semantics; specialized multilingual reflow remains to be qualified</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>audio, img, picture, source, track, video: native media, responsive presentation; captions and art direction host-owned</td>
+</tr>
+<tr>
+<td>Embedded content</td>
+<td>embed, iframe, object, canvas, map, area: host owns source, accessibility, dimensions and sandbox; no simulated renderer</td>
+</tr>
+<tr>
+<td>Editing</td>
+<td>del, ins: native revisions; contenteditable requires a host editor contract</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td>caption, col, colgroup, table, tbody, td, tfoot, th, thead, tr: native table contract</td>
+</tr>
+<tr>
+<td>Forms</td>
+<td>button, datalist, fieldset, form, input, label, legend, meter, optgroup, option, output, progress, select, textarea: native controls; server validates</td>
+</tr>
+<tr>
+<td>Interaction</td>
+<td>details, dialog, summary: browser-managed state with documented fallbacks; popover and inert are attributes, not elements</td>
+</tr>
+<tr>
+<td>Script and components</td>
+<td>script, noscript, slot, template: author-owned; no CSS widget behavior</td>
+</tr>
+<tr>
+<td>Emerging and legacy</td>
+<td>selectedcontent and other experimental elements: progressive enhancement only; obsolete elements excluded from new recipes</td>
+</tr>
+<tr>
+<td>Foreign content</td>
+<td>svg, math: separate namespaces; no blanket styling promise</td>
+</tr>
+</tbody>
+</table>
+<p>Input-type disposition: text, search, tel, url, email, password, number, date, datetime-local, month, week, time, color, range, file, checkbox, radio, button, submit, reset use native controls. Hidden is not visual; image requires meaningful alternative text and remains browser-native. Unknown types fall back to text. Browser-native rendering is not proof of cross-engine accessibility or support for every picker.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
@@ -334,6 +402,8 @@ and fallbacks.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#rust-askama">Rust Askama</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#astro">Astro</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-optional-enhancement">HTMX (optional enhancement)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#common-application-controls">Common application controls</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-html-coverage-audit-candidate">Native HTML coverage audit (candidate)</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -354,6 +424,8 @@ and fallbacks.</p>
 <a class="docs-article-toc-link docs-article-toc-3" href="#rust-askama">Rust Askama</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#astro">Astro</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-optional-enhancement">HTMX (optional enhancement)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#common-application-controls">Common application controls</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-html-coverage-audit-candidate">Native HTML coverage audit (candidate)</a>
             </nav>
           </details>
         </aside>

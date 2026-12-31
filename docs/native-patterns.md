@@ -343,3 +343,31 @@ This guide intentionally avoids wrappers and framework-specific JavaScript.
 Refer to [framework integrations](framework-integrations.md) and the
 [progressive enhancement guide (online)](https://syntyr-css.pages.dev/docs/progressive-enhancement.md) for host behavior
 and fallbacks.
+
+## Common application controls
+
+The candidate [native elements reference](https://syntyr-css.pages.dev/examples/native-elements.html#common-controls-title) includes script-free switch, radio segment, single-field OTP, password, quantity, date range, time, datalist and multiselect markup. Load core and the optional native-recipes stylesheet. A switch uses a real checkbox and label; unchecked values are omitted by native form submission. A segmented choice uses a named radio group; toggled action buttons instead use host-managed aria-pressed and the existing view switcher.
+
+Use a single text OTP field to support paste, leading zeros and browser autofill. Never submit secrets via GET. The host must verify codes, authenticate requests and validate numerical bounds and date ordering. Native datalist suggestions are not a complete searchable combobox; use the existing React Aria reference where strict selection and keyboard navigation are needed. Native multiple select is not a removable tag input. For persistent help use descriptions or disclosures. Existing headless toast styling requires host-owned announcements and dismissal; never imply a static toast proves a successful operation.
+
+### Native HTML coverage audit (candidate)
+
+Reference: [HTML elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements) and [input types](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input).
+
+| Category | Elements and disposition |
+| --- | --- |
+| Document and metadata | html, head, body, title, base, link, meta, style: browser/author owned |
+| Sectioning and landmarks | address, article, aside, footer, header, h1–h6, hgroup, main, nav, section, search: semantic layout, native landmarks |
+| Text content | blockquote, dd, div, dl, dt, figcaption, figure, hr, li, menu, ol, p, pre, ul: native or semantic styling |
+| Inline semantics | a, abbr, b, bdi, bdo, br, cite, code, data, dfn, em, i, kbd, mark, q, rp, rt, ruby, s, samp, small, span, strong, sub, sup, time, u, var, wbr: preserve native semantics; specialized multilingual reflow remains to be qualified |
+| Media | audio, img, picture, source, track, video: native media, responsive presentation; captions and art direction host-owned |
+| Embedded content | embed, iframe, object, canvas, map, area: host owns source, accessibility, dimensions and sandbox; no simulated renderer |
+| Editing | del, ins: native revisions; contenteditable requires a host editor contract |
+| Tables | caption, col, colgroup, table, tbody, td, tfoot, th, thead, tr: native table contract |
+| Forms | button, datalist, fieldset, form, input, label, legend, meter, optgroup, option, output, progress, select, textarea: native controls; server validates |
+| Interaction | details, dialog, summary: browser-managed state with documented fallbacks; popover and inert are attributes, not elements |
+| Script and components | script, noscript, slot, template: author-owned; no CSS widget behavior |
+| Emerging and legacy | selectedcontent and other experimental elements: progressive enhancement only; obsolete elements excluded from new recipes |
+| Foreign content | svg, math: separate namespaces; no blanket styling promise |
+
+Input-type disposition: text, search, tel, url, email, password, number, date, datetime-local, month, week, time, color, range, file, checkbox, radio, button, submit, reset use native controls. Hidden is not visual; image requires meaningful alternative text and remains browser-native. Unknown types fall back to text. Browser-native rendering is not proof of cross-engine accessibility or support for every picker.

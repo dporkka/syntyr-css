@@ -6,3 +6,6 @@ enableRobotsTXT = true
 
 [markup.goldmark.renderer]
 unsafe = false
+
+[markup.highlight]
+style = 'github-dark'

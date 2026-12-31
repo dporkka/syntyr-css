@@ -1,0 +1,13 @@
+base_url = "https://example.com/syntyr-zola/"
+title = "Syntyr Field Notes"
+description = "A fictional content-site starter built with Syntyr."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+[extra]
+syntyr_theme = "studio"
+demo_noindex = true
+section_path = "@/guide/_index.md"
+section_label = "Guides"

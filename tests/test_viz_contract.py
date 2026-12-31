@@ -62,12 +62,12 @@ class VizContract(unittest.TestCase):
             self.assertIn(f'[data-syn-state="{state}"]', css)
         self.assertIn("forced-colors: active", css)
 
-    def test_static_gallery_shows_all_seven_themes_and_data_alternatives(self):
+    def test_static_gallery_shows_all_fifteen_themes_and_data_alternatives(self):
         html = (ROOT / "examples/viz.html").read_text()
         parsed = VizGalleryParser()
         parsed.feed(html)
         for theme in ("grid", "noir", "studio", "industrial",
-                      "terminal", "corporate", "minimal"):
+                      "terminal", "corporate", "minimal", "paper", "graphite", "sage", "carbon", "midnight", "dim", "obsidian", "amethyst"):
             self.assertTrue(
                 any(attrs.get("data-syn-theme") == theme for _, attrs in parsed.tags),
                 f"Missing {theme} theme",

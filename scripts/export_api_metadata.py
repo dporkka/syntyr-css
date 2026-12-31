@@ -13,8 +13,10 @@ import sys
 
 if __package__:
     from .build import all_distributions, distributions
+    from .theme_registry import named_palettes
 else:
     from build import all_distributions, distributions
+    from theme_registry import named_palettes
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src"
@@ -36,6 +38,12 @@ CLASS_DOCS = {
     "syn-glow": "Opt-in themed shadow; decoration controlled by data-syn-intensity.",
     "syn-button": "Native button or link styling; use semantic HTML.",
     "syn-button--primary": "Primary action appearance.",
+    "syn-action-icon": "Optional caller-supplied decorative button or link icon; use an accessible text label.",
+    "syn-action-content": "Direct plain-label span animated inside a stationary native button; requires motion CSS.",
+    "syn-button--lift": "Opt-in wrapped label lift on hover or keyboard focus; stationary native button; requires motion CSS.",
+    "syn-button--scale": "Opt-in wrapped label scale on hover or keyboard focus; requires motion CSS.",
+    "syn-button--press": "Opt-in wrapped label compression while pressed; requires motion CSS.",
+    "syn-link--underline": "Opt-in link underline offset transition; requires motion CSS.",
     "syn-region": "Container query boundary for responsive compositions.",
     "syn-filter-bar": "Optional wrapping CRM GET filter form; host applies query parameters.",
     "syn-filter-field": "Label and control group in an optional CRM filter bar.",
@@ -72,6 +80,9 @@ CLASS_DOCS = {
     "syn-semantic": "Opt-in styling of native HTML elements.",
     "syn-u-flex": "Opt-in flexbox layout utility.",
     "syn-u-w-full": "Opt-in full-width utility.",
+    "syn-u-text-safe": "Prevent unbroken text from overflowing narrow containers.",
+    "syn-u-text-balance": "Native balanced heading wraps when supported.",
+    "syn-u-text-pretty": "Native improved paragraph wrapping when supported.",
 }
 # Human-reviewed descriptions for the high-frequency interface surface.
 # Keep actual interaction responsibilities explicit: these classes only style HTML.
@@ -105,6 +116,17 @@ CLASS_DOCS.update({
     "syn-data-grid__row": "Data-grid row part; keyboard behavior and selection are host-owned.",
     "syn-details": "Native details/summary disclosure styling; use real HTML details.",
     "syn-dialog": "Native dialog presentation; opening and focus behavior are browser/host-owned.",
+    "syn-drawer": "Optional edge-aligned native dialog recipe with viewport-bounded scrolling; host owns opening.",
+    "syn-bottom-sheet": "Optional bottom-aligned native dialog recipe with viewport-bounded scrolling; host owns opening.",
+    "syn-dropdown--compact": "Narrow native action panel variant with the same touch-target height.",
+    "syn-dropdown--wide": "Wide native action panel variant bounded by viewport size.",
+    "syn-dropdown--align-start": "Logical inline-start corner or anchor alignment; supports RTL and native fallback.",
+    "syn-dropdown--align-end": "Logical inline-end corner or anchor alignment; supports RTL and native fallback.",
+    "syn-dropdown--comfortable": "Taller action panel items without changing their native semantics.",
+    "syn-dropdown__icon": "Non-shrinking leading icon slot; decorative icons should be hidden from assistive technology.",
+    "syn-dropdown__content": "Flexible wrapping text slot for a dropdown label and description.",
+    "syn-dropdown__description": "Secondary description text on its own line in a dropdown item.",
+    "syn-dropdown__indicator": "Non-shrinking trailing indicator slot; host owns any selected state.",
     "syn-display": "Large display typography for prominent page headings.",
     "syn-empty": "Empty-state content presentation; provide meaningful guidance or recovery actions.",
     "syn-error": "Visible form error text; associate with the relevant form control.",
@@ -115,6 +137,8 @@ CLASS_DOCS.update({
     "syn-floating-label": "Floating label appearance; keep the input's accessible label.",
     "syn-form": "Consistent spacing and structure for semantic HTML forms.",
     "syn-form-actions": "Form submit/cancel action layout; server validation remains host-owned.",
+    "syn-page-title": "Application page title with responsive UI typography; use a semantic heading.",
+    "syn-card-heading": "Compact application card heading independent of marketing display typography.",
     "syn-heading": "Default component or card heading typography.",
     "syn-help": "Supporting form help text; connect it with aria-describedby where appropriate.",
     "syn-inline": "Inline, wrapping layout for small groups of peers.",
@@ -198,7 +222,7 @@ TOKEN_DOCS = {
     "--syn-horizon-alpha": "Horizon line accent share.",
     "--syn-scanline-alpha": "Scanline overlay opacity percentage.",
     "--syn-panel-padding": "Per-panel padding; defaults to the existing fluid panel padding.",
-    "--syn-panel-radius": "Per-panel border radius; defaults to square corners.",
+    "--syn-panel-radius": "Per-panel border radius. Defaults to 1.5 times the active theme radius.",
     "--syn-panel-border-width": "Per-panel border width; defaults to 1px.",
     "--syn-button-padding-inline": "Per-button inline padding; defaults to 1rem.",
     "--syn-button-border-width": "Per-button border width; defaults to 1px.",
@@ -361,7 +385,7 @@ def collect():
         tokens.setdefault(name, path)
     if not set(SNIPPET_CLASSES).issubset(classes):
         raise ValueError(f"Missing class from snippets: {set(SNIPPET_CLASSES) - set(classes)}")
-    themes = sorted(set(THEME.findall((SOURCE / "tokens.css").read_text(encoding="utf-8"))))
+    themes = sorted((*named_palettes(), "auto"))
     return {
         "version": 1,
         "classes": [{"name": name, "module": classes[name],
@@ -447,12 +471,55 @@ def validate_recipes(recipes, class_stylesheets, attributes):
                 raise ValueError(f"{ident}: unsupported variant {attribute}: {values}")
 
 
+CONTRACT_KEYS = {
+    "root": {"kind", "elements", "attributes", "named"},
+    "modifier": {"kind", "base", "group", "elements"},
+    "part": {"kind", "within", "elements", "named"},
+}
+
+
+def _valid_contract_value(key, value):
+    """Rule values reach the checker unguarded, so their types must be exact."""
+    if key == "named":
+        return isinstance(value, bool)
+    if key in ("kind", "base", "group"):
+        return isinstance(value, str) and bool(value)
+    return (isinstance(value, list) and bool(value)
+            and all(isinstance(item, str) and item for item in value))
+
+
+def validate_component_contracts(components, known_classes):
+    """Require one well-formed, non-contradictory rule for every curated class."""
+    rules = {}
+    for component in components:
+        label = f"Curated {component['name']} contract"
+        contract = component.get("contract", {})
+        if set(contract) != set(component["classes"]):
+            raise ValueError(f"{label} must describe exactly its classes: "
+                             f"{sorted(set(contract) ^ set(component['classes']))}")
+        for name, rule in contract.items():
+            if not isinstance(rule, dict) or not all(
+                    _valid_contract_value(key, value) for key, value in rule.items()):
+                raise ValueError(f"{label} has an invalid value in the rule for {name}: {rule}")
+            allowed = CONTRACT_KEYS.get(rule.get("kind"))
+            if allowed is None or set(rule) - allowed:
+                raise ValueError(f"{label} has an invalid rule for {name}: {rule}")
+            if rule["kind"] == "modifier" and "base" not in rule:
+                raise ValueError(f"{label} modifier {name} needs a base")
+            unknown = {rule.get("base", name), *rule.get("within", ())} - known_classes
+            if unknown:
+                raise ValueError(f"{label} rule {name} uses unknown classes: {sorted(unknown)}")
+            if rules.setdefault(name, rule) != rule:
+                raise ValueError(f"{label} contradicts another rule for {name}")
+
+
 def component_contract(api, html_data):
     """Full source-discovered inventory plus curated semantic component recipes.
 
     This is tooling metadata, not a second, separately maintained CSS API.
     The curated component list describes compositions, not class-by-class
     allowed elements; those must not be treated as strict static rules.
+    The per-class rules that tools may enforce live in each `contract`.
     """
     distributions_by_name = all_distributions()
     curated = json.loads((OUTPUT / "components.json").read_text(encoding="utf-8"))
@@ -463,6 +530,7 @@ def component_contract(api, html_data):
             raise ValueError(f"Curated {component['name']} uses unknown classes: {unknown}")
         if component["module"] not in distributions_by_name:
             raise ValueError(f"Unknown component distribution: {component['module']}")
+    validate_component_contracts(curated["components"], known_classes)
 
     def with_stylesheets(items):
         return [
@@ -487,8 +555,9 @@ def component_contract(api, html_data):
         "schema_version": 1,
         "source_version": (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
         "completeness": "all-source-discovered-classes-and-tokens; curated-components",
-        "note": "Curated component elements are guidance, not per-class tag restrictions.",
+        "note": "Curated component elements are guidance, not per-class tag restrictions; components[].contract holds the enforceable rules.",
         "stylesheets": sorted(distributions_by_name),
+        "distribution_sources": {name: list(modules) for name, modules in distributions_by_name.items()},
         "classes": with_stylesheets(api["classes"]),
         "tokens": with_stylesheets(api["tokens"]),
         "themes": api["themes"],
@@ -511,12 +580,18 @@ def outputs():
              "values": [{"name": theme} for theme in themes]},
             {"name": "data-syn-intensity", "description": "Opt-in decorative intensity independent of theme and density.",
              "values": [{"name": name} for name in ("quiet", "standard", "cinematic")]},
+            {"name": "data-syn-typography", "description": "Optional proportional application UI typography; preserves display and code fonts.",
+             "values": [{"name": "application"}]},
             {"name": "data-syn-density", "description": "Opt-in presentation density.",
              "values": [{"name": name} for name in ("compact", "comfortable", "spacious")]},
+            {"name": "data-syn-auto-dark", "description": "Opt-in neutral dark system palette on an auto-themed root or region.",
+             "values": [{"name": "neutral"}]},
             {"name": "data-syn-color-space", "description": "Experimental opt-in OKLCH hover mixing; default remains sRGB.",
              "values": [{"name": "oklch"}]},
             {"name": "data-syn-state", "description": "Host-managed decorative state, not an ARIA substitute.",
              "values": [{"name": name} for name in source_state_values()]},
+            {"name": "data-syn-icon-motion", "description": "Optional directional motion on a direct syn-action-icon child of a native button or link.",
+             "values": [{"name": name} for name in ("start", "end", "up", "down", "rotate")]},
             {"name": "data-syn-featured", "description": "Decorative featured pricing card state."},
         ],
     }

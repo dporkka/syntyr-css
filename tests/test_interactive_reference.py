@@ -89,6 +89,23 @@ class InteractiveReferenceTests(unittest.TestCase):
         self.assertEqual(playground_links, card_ids)
         self.assertIn("catalog-copy", js)
 
+    def test_playground_downloads_only_canonical_typed_source(self):
+        from scripts.export_catalog_tsx import examples, export_example, CANDIDATE
+        from scripts.build_playground_catalog import generate
+        entries = json.loads(generate().removeprefix(
+            "window.SYNTYR_PLAYGROUND_CATALOG = "
+        ).removesuffix(";\n"))
+        canonical = {row["id"]: row for row in examples(CANDIDATE)}
+        self.assertEqual({row["id"] for row in entries if "tsx" in row}, set(canonical))
+        for row in entries:
+            if row["id"] in canonical:
+                self.assertEqual(row["tsx"], export_example(row["id"], CANDIDATE))
+            else:
+                self.assertNotIn("tsx", row)
+        html = (ROOT / "docs/playground.html").read_text()
+        self.assertIn('id="playground-download-tsx"', html)
+        self.assertIn("Canonical TSX", html)
+
     def test_deployment_includes_generated_catalog(self):
         site = (ROOT / "scripts/build_cloudflare_site.py").read_text()
         self.assertIn('"playground-catalog.js"', site)

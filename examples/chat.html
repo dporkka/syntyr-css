@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Framework-neutral conversational interface patterns for Syntyr.">
+  <title>Syntyr — Chat workspace</title>
+  <link rel="stylesheet" href="../dist/syntyr.core.css">
+  <link rel="stylesheet" href="../dist/syntyr.chat.css">
+</head>
+<body class="syn-root syn-page" data-syn-theme="studio">
+  <main class="syn-shell">
+    <header class="syn-header"><a class="syn-logo" href="../index.html">SYNTYR / CHAT</a><a href="../docs/chat-components.html">Implementation guide</a></header>
+    <h1>Conversational workspace</h1>
+    <p class="syn-muted">Static illustrative conversation. No model, upload, execution, or persistence is connected. Requires an application backend.</p>
+    <section class="syn-chat-workspace" aria-label="Example chat">
+      <div class="syn-chat-layout">
+        <aside class="syn-chat-sidebar">
+          <details open><summary>Conversations</summary>
+            <nav aria-label="Conversation history">
+              <ul class="syn-chat-history"><li><a href="#chat-thread" aria-current="page">Infrastructure review</a></li><li><a href="#chat-states">Execution states</a></li></ul>
+            </nav>
+          </details>
+        </aside>
+        <section class="syn-chat-main" id="chat-thread" aria-labelledby="thread-heading">
+          <header class="syn-chat-header"><h2 id="thread-heading">Infrastructure review</h2><span class="syn-caption">Example assistant</span></header>
+          <ol class="syn-chat-transcript" aria-label="Messages">
+            <li class="syn-chat-message" data-syn-role="user">
+              <span class="syn-chat-author">You</span><div class="syn-chat-content" data-syn-format="plain">Review the database and worker configuration.</div>
+            </li>
+            <li class="syn-chat-message" data-syn-role="assistant">
+              <span class="syn-chat-author">Assistant</span>
+              <details class="syn-chat-receipt"><summary>Example receipt: 3 checks completed</summary><p>Synthetic data; no external service was accessed.</p></details>
+              <div class="syn-chat-content"><h3>Capacity recommendation</h3><p>Validate database utilization before increasing worker concurrency.</p><pre tabindex="0" aria-label="Example configuration"><code>worker_concurrency = 4
+database_pool_size = 12</code></pre></div>
+              <div class="syn-chat-artifact"><strong>Configuration example</strong><span class="syn-caption">Text artifact preview</span></div>
+              <div class="syn-chat-actions"><button class="syn-button" type="button" disabled>Copy</button><button class="syn-button" type="button" disabled>Retry</button><button class="syn-button" type="button" disabled>Branch</button></div>
+            </li>
+          </ol>
+          <form class="syn-chat-composer" action="#" method="post">
+            <label class="syn-label" for="chat-prompt">Message</label>
+            <textarea class="syn-textarea" id="chat-prompt" name="prompt" rows="3" placeholder="Ask a question" required></textarea>
+            <ul class="syn-chat-attachments" aria-label="Example attachments"><li>architecture.md (example)</li></ul>
+            <div class="syn-chat-toolbar"><div class="syn-field"><label class="syn-label" for="chat-file">Attach file (local selection only)</label><input id="chat-file" name="attachment" type="file"></div><button class="syn-button syn-button--primary" type="submit" disabled>Send (demo)</button></div>
+            <p class="syn-caption">This demonstration does not transmit messages or files.</p>
+          </form>
+        </section>
+      </div>
+    </section>
+    <section id="chat-states" class="syn-stack" aria-labelledby="states-heading">
+      <h2 id="states-heading">Execution states</h2>
+      <p class="syn-chat-status" data-syn-state="streaming" role="status">Example: generating response</p>
+      <p class="syn-chat-status" data-syn-state="error">Example: connection interrupted; partial result retained.</p>
+      <p class="syn-chat-status" data-syn-state="cancelled">Example: generation stopped.</p>
+    </section>
+  </main>
+</body>
+</html>

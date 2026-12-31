@@ -50,13 +50,13 @@ class PlatformEmbedBrowserTests(unittest.TestCase):
                                      "rgb(116, 58, 32)")
                     page.set_content(html_with(embedded), wait_until="load")
                     self.assertEqual(background(page, "#cms-syntyr-control"),
-                                     "rgb(36, 88, 198)")
+                                     "rgb(48, 79, 254)")
                     self.assertEqual(background(page, "#cms-host-control"),
                                      "rgb(116, 58, 32)")
                     self.assertEqual(
                         page.locator(".syn-root").evaluate(
                             "(e) => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"),
-                        "#2458c6")
+                        "#304ffe")
                     self.assertEqual(
                         page.locator("#cms-more").evaluate("(e) => e.tagName"),
                         "DETAILS")
@@ -88,7 +88,7 @@ class PlatformEmbedBrowserTests(unittest.TestCase):
             page.set_content(host_html, wait_until="load")
             self.assertEqual(background(page, "#outside-button"), "rgb(116, 58, 32)")
             self.assertEqual(page.frame_locator('iframe').locator('#iframe-button').evaluate(
-                "(element) => getComputedStyle(element).backgroundColor"), "rgb(36, 88, 198)")
+                "(element) => getComputedStyle(element).backgroundColor"), "rgb(48, 79, 254)")
             page.evaluate(
                 '() => { const button = document.createElement("button");'
                 'button.id = "outside-syntyr";'
@@ -111,7 +111,7 @@ class PlatformEmbedBrowserTests(unittest.TestCase):
             page.set_content(
                 html_with((ROOT / "dist/syntyr.embed.css").read_text()),
                 wait_until="load")
-            self.assertEqual(background(page, "#cms-syntyr-control"), "rgb(36, 88, 198)")
+            self.assertEqual(background(page, "#cms-syntyr-control"), "rgb(48, 79, 254)")
             self.assertEqual(background(page, "#cms-host-control"), "rgb(116, 58, 32)")
         finally:
             browser.close()

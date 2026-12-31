@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Unreleased source candidate (0.3.0-alpha.5). Load the optional chat stylesheet after core; it is not included in core or the previously published alpha.4…">
+  <meta name="syntyr-source-sha256" content="8e7310b70cefb26a2656046b0b44395f6722c8bf7ca94420612ab6e4aa669046">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Conversational UI components — Syntyr CSS docs</title>
+  <link rel="canonical" href="https://syntyr-css.pages.dev/docs/chat-components">
+  <link rel="alternate" type="text/markdown" href="chat-components.md" title="Markdown source">
+  <link rel="icon" href="../assets/syntyr-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../dist/syntyr.core.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body class="syn-root syn-page" data-syn-theme="studio">
+  <a class="syn-button docs-skip" href="#doc-main">Skip to guide</a>
+  <div class="syn-shell">
+    <header class="syn-header docs-header">
+      <a class="syn-logo" href="../index.html">SYNTYR / CSS</a>
+      <nav class="syn-nav" aria-label="Documentation navigation">
+        <a href="index.html">Overview</a><a href="catalog.html">Components</a><a href="guides.html">Guides</a><a href="reference.html">All docs</a>
+      </nav>
+      <details class="site-mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">
+        <a href="index.html">Overview</a><a href="catalog.html">Components</a><a href="guides.html">Guides</a><a href="reference.html">All docs</a>
+      </nav></details>
+    </header>
+    <main id="doc-main" class="docs-article-page">
+      <nav class="syn-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="reference.html">Documentation</a></li><li aria-current="page">Conversational UI components</li></ol></nav>
+      <header class="docs-article-heading">
+        <p class="syn-eyebrow">SYNTYR / DOCUMENTATION</p>
+        <p class="syn-muted">Current source documentation may describe unreleased alpha.5 features. <a href="distribution.html">Check released version compatibility.</a></p>
+        <p class="syn-caption">Prefer a machine-readable version? <a href="chat-components.md">Markdown source</a> · <a href="../llms.txt">LLM index</a></p>
+      </header>
+      <div class="docs-article-layout">
+        <article class="docs-prose" aria-label="Conversational UI components">
+<h1 id="conversational-ui-components">Conversational UI components</h1>
+<p><strong>Unreleased source candidate (0.3.0-alpha.5).</strong> Load the optional chat stylesheet after core; it is not included in core or the previously published alpha.4 release. See the <a href="../examples/chat.html">chat workspace example</a>.</p>
+<pre tabindex="0"><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/assets/syntyr.core.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/assets/syntyr.chat.css&quot;&gt;
+</code></pre>
+<p>The npm source candidate exports <code>@syntyr/css/chat.css</code>. The all bundle includes the module. The CSS is MIT licensed, uses existing design tokens and requires no JavaScript. Use existing buttons, forms, native details and typography rather than introducing parallel primitives.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Composition</th>
+<th>Classes and attributes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workspace</td>
+<td><code>syn-chat-workspace</code>, <code>syn-chat-layout</code>, <code>syn-chat-sidebar</code>, <code>syn-chat-main</code>, <code>syn-chat-header</code></td>
+</tr>
+<tr>
+<td>History</td>
+<td><code>syn-chat-history</code> with native links and <code>aria-current=&quot;page&quot;</code></td>
+</tr>
+<tr>
+<td>Transcript</td>
+<td><code>syn-chat-transcript</code>, <code>syn-chat-message</code>, <code>syn-chat-author</code>, <code>syn-chat-content</code></td>
+</tr>
+<tr>
+<td>Roles</td>
+<td><code>data-syn-role=&quot;user&quot;</code>, <code>assistant</code>, <code>tool</code>, <code>system</code>; always label the author visibly</td>
+</tr>
+<tr>
+<td>Input</td>
+<td><code>syn-chat-composer</code>, <code>syn-chat-toolbar</code>, <code>syn-chat-attachments</code>, native labeled textarea and file input</td>
+</tr>
+<tr>
+<td>Response</td>
+<td><code>syn-chat-actions</code>, <code>syn-chat-artifact</code>, <code>syn-chat-receipt</code>, <code>syn-chat-table</code> for a labeled scrollable table wrapper</td>
+</tr>
+<tr>
+<td>State</td>
+<td><code>syn-chat-status</code> with explicit text and <code>data-syn-state=&quot;streaming&quot;</code>, <code>error</code> or <code>cancelled</code></td>
+</tr>
+</tbody>
+</table>
+<p>The workspace reflows according to container width. Prefer normal document scrolling on phones and when the virtual keyboard is open. Opt into a bounded transcript with <code>data-syn-scroll=&quot;contained&quot;</code> only when useful; provide an accessible name and keyboard access to scrollable content. Do not force-scroll readers who have scrolled upward. Make controls keyboard reachable and preserve the native focus order. The streaming marker respects reduced motion, and active navigation retains an outline in forced colors.</p>
+<h2 id="host-responsibilities">Host responsibilities</h2>
+<p>The module only presents states. Implement transport, upload validation, draft persistence, model selection, cancellation, retries, conversation authorization, copy, and branch operations in the host. Never treat CSS state as authorization. Render model text as text or sanitize Markdown with a strict allowlist; never inject arbitrary HTML, scripts or event handlers. Validate source URLs and artifact downloads; never expose credentials in receipts.</p>
+<p>Keep streaming announcements separate from token updates: announce significant transitions through a concise polite status region, not every token. Use native form submission or intercept it in a host adapter; preserve IME composition and multiline input. Disable unavailable operations or explain their absence. Only announce success when the host confirms it. Receipts show observable actions and outcomes, not private reasoning.</p>
+<p>For rich tables and preformatted code, provide a labeled, keyboard-accessible scroll region instead of forcing the entire page to overflow. Use visible status text in addition to color or motion. The example contains synthetic data, native disclosures and disabled host-dependent actions; it is not an AI service.</p>
+        </article>
+        <aside class="docs-article-sidebar">
+          <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
+<a class="docs-article-toc-link docs-article-toc-2" href="#host-responsibilities">Host responsibilities</a>
+          </nav>
+          <details class="docs-article-toc-mobile">
+            <summary>On this page <span>Jump to section</span></summary>
+            <nav aria-label="On this page (mobile)">
+<a class="docs-article-toc-link docs-article-toc-2" href="#host-responsibilities">Host responsibilities</a>
+            </nav>
+          </details>
+        </aside>
+      </div>
+      <nav class="docs-guide-links" aria-label="More documentation"><a href="reference.html">All documentation</a><a href="guides.html">Practical guides</a><a href="chat-components.md">Markdown source</a></nav>
+    </main>
+    <footer class="syn-header"><span class="syn-caption">SYNTYR CSS · MIT CORE · EXPERIMENTAL</span><a href="../index.html">Home</a></footer>
+  </div>
+</body>
+</html>

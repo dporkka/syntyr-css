@@ -214,7 +214,9 @@ class HypertextBrowserTests(unittest.TestCase):
                 button = self.page.locator(selector)
                 self.assertEqual(button.evaluate("e => getComputedStyle(e).cursor"), "progress")
                 button.evaluate("e => e.disabled = true")
-                self.assertNotEqual(button.evaluate("e => getComputedStyle(e).cursor"), "progress")
+                self.assertEqual(button.evaluate("e => getComputedStyle(e).cursor"),
+                                 "progress" if selector == "#phoenix-form button" else "not-allowed")
+                self.assertTrue(button.is_disabled())
         self.assertNotEqual(
             self.page.locator("#outside-loading").evaluate("e => getComputedStyle(e).cursor"),
             "progress")

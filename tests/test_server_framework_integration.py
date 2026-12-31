@@ -43,6 +43,8 @@ class ServerFrameworkIntegrationTests(unittest.TestCase):
         ):
             with self.subTest(token=token):
                 self.assertIn(token, css)
+        self.assertIn('form[aria-busy="true"]', css)
+        self.assertIn("form.up-active", css)
         self.assertNotIn("!important", css)
         self.assertNotIn("pointer-events: none", css)
         self.assertNotIn("opacity:", css)
@@ -149,7 +151,11 @@ class ServerFrameworkIntegrationTests(unittest.TestCase):
             self.assertIn("examples/" + path, guide)
             self.assertIn("examples/" + path, llms)
         self.assertNotIn("<script", node_html.lower())
+        optional_markup = (go / "datastar.templ").read_text()
         self.assertNotIn("<script", templ_markup.lower())
+        self.assertEqual(optional_markup.lower().count("<script"), 1)
+        self.assertIn("if hasRuntime {", optional_markup)
+        self.assertIn('src="/assets/datastar-v1.0.5.js"', optional_markup)
         self.assertNotIn('"./server-components-node"', (ROOT / "package.json").read_text())
 
     def test_opt_in_htmx_and_datastar_fragments_reuse_node_components(self):

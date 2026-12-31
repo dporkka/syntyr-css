@@ -15,7 +15,8 @@ reviewed consistently before `1.0.0`. It is not a new compatibility guarantee.
 | Documented `--syn-*` design-token names | Public prerelease API | Stable names, not fixed default values |
 | New documented component-local layout variables | Experimental alpha.5 opt-in API | Evaluate for stability after responsive review |
 | `.syn-list`, `.syn-list--compact`, `.syn-list--accent` and list-local gap/padding properties | Experimental alpha.5 core additions; semantic mode keeps native markers | Evaluate accessibility, nested rhythm and RTL before v1 |
-| `--syn-space-fluid-1` through `--syn-space-fluid-4` | Experimental alpha.5 opt-in tokens; bounded fluid spacing with fixed-unit fallback; no default layout changes | Evaluate browser behavior and typography/zoom interaction before v1 |
+| `--syn-space-fluid-1` through `--syn-space-fluid-4` | Experimental alpha.5 tokens that select fixed steps from the shared spacing ramp at 600px and 840px | Evaluate browser behavior and typography/zoom interaction before v1 |
+| `--syn-space-1` through `--syn-space-5` | Alpha.5 maps these existing names to 4px, 12px, 16px, 28px and 40px at the default root size | Review layouts that depended on the previous 6px and 18px values |
 | `data-syn-color-space="oklch"` | Experimental alpha.5 presentation opt-in | Evaluate perceptual color/contrast before v1 |
 | `data-syn-theme` and documented `data-syn-*` state hooks | Public prerelease API | Stable names and meanings |
 | `syntyr.semantic.css` and `.syn-semantic` | Opt-in prerelease API | Stable scoped semantics after audit |
@@ -24,7 +25,7 @@ reviewed consistently before `1.0.0`. It is not a new compatibility guarantee.
 | `syntyr.media.css`: `syn-media-rail--controls`, `syn-media-rail--markers`, `data-syn-scroll-label` | Experimental alpha.5 progressive carousel affordances; require CSS Overflow 5 and anchor positioning | Evaluate cross-browser parity and marker accessibility before v1 |
 | `syntyr.recipes.css`, `syntyr.geometry.css` | Experimental, opt-in | Evaluate for individual stabilization |
 | `syntyr.effects.css`, `syntyr.utilities.css` | Experimental, opt-in | Evaluate for individual stabilization |
-| `syntyr.motion.css` `data-syn-animate` presets, `--syn-animation-*` speed/loop/rotation controls and optional `syntyr.animate.mjs` loops | Experimental alpha.5 opt-in; not published in alpha.4 | Evaluate naming, reduced-motion behavior and semantic exits before stabilization |
+| `syntyr.motion.css` `data-syn-animate` presets, `--syn-animation-*` speed/loop/rotation controls and optional `syntyr.animate.mjs` loops | Experimental alpha.5 opt-in; not published in alpha.4 | Evaluate naming, reduced-motion behavior and semantic exits before stabilization; SVG stroke/electron/grid presets and native wrapper triggers remain experimental |
 | `syn-logo-marquee`, `syn-logo-marquee__row`, group/track selectors and `--syn-logo-*` tokens | Experimental alpha.5 CSS-only logo strip, not in published alpha.4 | Verify seamless looping, responsive sizing, and reduced-motion fallback before stabilization |
 | `syntyr.css`, `syntyr.all.css` | Public convenience bundles | Maintain documented contents/meaning at v1 |
 | `terminal/palettes.json` | Optional example/palette asset | Separate compatibility decision from CSS |
@@ -57,7 +58,7 @@ as a permanent compatibility commitment by default.
 | `.syn-button`, `.syn-input`, `.syn-select`, `.syn-textarea`, `.syn-table`, `.syn-table-wrap` | Common native controls and readable tabular content | Advanced widget behavior, grid interaction and framework states |
 | `.syn-heading`, `.syn-muted`, `.syn-badge` | Small portable typographic affordances | Theme-specific graphic treatments and decorative variants |
 | `--syn-bg`, `--syn-surface`, `--syn-text`, `--syn-muted`, `--syn-accent`, `--syn-on-accent`, `--syn-frame` | Minimal semantic palette roles; values may change for contrast fixes | Internal derived shades and theme-specific effect tokens |
-| `--syn-font`, `--syn-radius`, `--syn-space-1` through `--syn-space-4` | Basic typography, shape and spacing customization | Experimental component-local layout overrides |
+| `--syn-font`, `--syn-radius`, `--syn-space-1`, `--syn-space-2`, `--syn-space-3`, `--syn-space-4` | Basic typography, shape and spacing customization | Experimental component-local layout overrides |
 | `data-syn-theme`, native HTML and semantic ARIA states | Token-based theme boundaries and state presentation | Freezing every named palette, intensity and density profile |
 
 The list is deliberately small and **not exhaustive**. Additional existing
@@ -68,6 +69,27 @@ two independent, non-showcase consumer contexts, has documented composition and
 extension behavior, passes browser/accessibility review, and has no necessary
 framework-specific coupling. Consider opt-in `.syn-semantic` independently
 once the accessibility and scope review is complete.
+
+### Machine-checked proposal
+
+The maintainer regression suite checks the proposed minimum surface against
+the current generated CSS contract. A reviewed fixture at
+`tests/fixtures/proposed-v1-contract.json` records only the core stylesheet
+entrypoint, the shortlisted selectors and token names provided by core, and
+the presence of the theme attribute (not a frozen set of theme names).
+The tests verify that the fixture agrees with this table and that the
+generated inventory still exports the proposal. Run from the source checkout:
+
+```sh
+python3 -m unittest discover -s tests -p test_api_stability_documentation.py -v
+```
+
+A failure requires explicit review of a proposed change, not automatic
+restoration of an experimental API. The fixture is a minimum-surface
+proposal, not a published release snapshot or a v1 certification. The
+existing full contract diff remains useful for migration analysis; its
+report alone cannot establish visual, behavioral, or accessibility
+compatibility. Browser and consumer adoption evidence remain separate gates.
 
 Versioned release assets and pre-v1 compatibility rules remain unchanged.
 Removal of unnecessary experimental aliases is possible **before** the v1
@@ -154,6 +176,18 @@ planner. It resolves declared CSS dependencies and checks the current
 source version, SHA-256 hashes and file collisions before any opt-in copy.
 It does not fetch remote code, install a runtime or promise v1 API stability.
 
+### Alpha.5 stationary native button motion migration
+
+The unpublished action-motion variants `syn-button--lift`,
+`syn-button--scale`, and `syn-button--press` now animate a direct
+`span.syn-action-content` label rather than the button itself. Wrap existing
+plain label text in that span to retain motion; without the wrapper the
+native button stays static. Leave decorative `syn-action-icon` elements
+as direct siblings of the label. The change preserves the native hit area
+and click activation. The optional motion stylesheet is still required;
+no runtime JavaScript or compatibility alias is needed. Horizontal icon
+start/end motion follows RTL direction, not the vertical writing-mode axis.
+
 ## Compatibility and version policy
 
 - Before v1: breaking prerelease changes are possible; document them in the
@@ -203,3 +237,11 @@ authentication or persistence are introduced by these selectors.
 
 The optional `syn-table--readable` recipe provides table min-width
 without adding JavaScript or changing the base table styles.
+
+### Studio and Graphite visual update
+
+The alpha.5 source candidate revises Studio and Graphite colors, control and panel radii, application heading sizes, and overlay shadows. Existing theme names, opt-in density settings and module boundaries remain valid. Check custom colors paired with the new accents, hand-sized headings and tightly cropped panels. The published alpha.4 assets retain their original values.
+
+### Hover styling on touch devices
+
+Alpha.5 component hover rules apply only when the primary pointer can hover (`@media (hover: hover)`), so a tapped control no longer keeps its hover colors on touch-only devices. Hybrid devices whose primary pointer can hover, such as touchscreen laptops, may still keep them after a tap. Pressed, `:focus-visible`, `aria-current`, `aria-pressed` and selected states are unchanged. No class, token or attribute names change. Host CSS that relied on a tap leaving Syntyr hover styling in place should use one of those states instead. `data-syn-animation-trigger="hover"` still plays on tap because touch has no other way to start it.

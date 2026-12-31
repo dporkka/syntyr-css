@@ -24,10 +24,10 @@ function pageHref(query, page) {
   return encoded ? `/?${encoded}` : '/';
 }
 
-export function pageData(query, rawPage = '') {
+export function pageData(query, rawPage = '', visibleResources = resources) {
   const truncated = Array.from(query).slice(0, maxQueryLength).join('');
   const invalidQuery = Array.from(query).length > maxQueryLength;
-  const filtered = resources.filter(({title, description}) =>
+  const filtered = visibleResources.filter(({title, description}) =>
     `${title} ${description}`.toLowerCase().includes(truncated.trim().toLowerCase()));
   const total = Math.max(1, Math.ceil(filtered.length / pageSize));
   const parsed = Number(rawPage);

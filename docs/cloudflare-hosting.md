@@ -36,13 +36,20 @@ For a Git-connected static deployment, use:
 - Build command: `python3 scripts/build.py --check && python3 -m unittest discover -s tests -q && python3 scripts/build_cloudflare_site.py`
 - Output directory: `.cloudflare-public`
 - Project root: repository root
-- No server-side functions and no install command
+- No server-side functions or mandatory package installation. The optional pinned documentation regeneration dependency is maintainer-only; Pages publishes the checked-in HTML. The existing dashboard may still include a legacy pip install; removing it is a separate configuration change.
+- Python 3.14.10 via the repository-root `.python-version` (supported on Pages build image v3).
 
 Cloudflare Pages project: `syntyr-css`, configured for `main` and the
 `.cloudflare-public` output, with hostname `syntyr-css.pages.dev`. This
 project uses Git-connected builds, and its live production deployment was
 verified with HTTP 200 responses for public pages/assets and HTTP 404 for
 non-public paths. Cloudflare builds run the Python test suite as a release gate.
+
+The complete release test suite regenerates the native distribution metadata
+against Unicode 16.0.0. Python 3.13.3, the Pages v3 default, cannot satisfy
+this contract. Keep the source pin in sync with the qualified Python 3.14
+series; a conflicting dashboard `PYTHON_VERSION` override must not silently
+replace it. Core CSS consumption has no Python dependency.
 
 Configure a custom domain only after DNS and trademark/name clearance.
 Keep the existing GitHub Pages site as a rollback until production checks pass.

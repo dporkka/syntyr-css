@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "django-search",
+  "type": "registry:item",
+  "title": "Django project search and reusable button template",
+  "description": "MIT django source recipe for an existing django host; host owns rendering, validation, security and lifecycle.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://syntyr-css.pages.dev/registry/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "examples/server-rendered/django/templates/projects.html",
+      "type": "registry:file",
+      "target": "~/syntyr/server/django/projects.html",
+      "content": "{% load static %}\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Projects — Syntyr + Django</title>\n  <link rel=\"stylesheet\" href=\"{% static 'css/syntyr.core.css' %}\">\n</head>\n<body class=\"syn-root syn-page\" data-syn-theme=\"studio\">\n  <main class=\"syn-panel\" aria-labelledby=\"syntyr-projects-title\">\n    <h1 id=\"syntyr-projects-title\" class=\"syn-heading\">Projects</h1>\n    <form class=\"syn-form\" action=\"{% url 'syntyr-projects' %}\" method=\"get\" role=\"search\">\n      <div class=\"syn-field\">\n        <label class=\"syn-label\" for=\"syntyr-project-query\">Search projects</label>\n        <input class=\"syn-input\" id=\"syntyr-project-query\" type=\"search\" name=\"q\" maxlength=\"100\" value=\"{{ query }}\">\n      </div>\n      {% include \"syntyr/button.html\" with label=\"Search\" submit=True primary=True only %}\n      <a class=\"syn-button\" href=\"{% url 'syntyr-projects' %}\">Clear</a>\n    </form>\n    <p class=\"syn-muted\" role=\"status\" aria-live=\"polite\">{{ projects|length }} project{{ projects|pluralize }} found</p>\n    {% if projects %}\n    <div class=\"syn-table-wrap\">\n      <table class=\"syn-table\">\n        <caption>Projects matching your search</caption>\n        <thead><tr><th scope=\"col\">Project</th><th scope=\"col\">Owner</th><th scope=\"col\">Status</th></tr></thead>\n        <tbody>\n          {% for project in projects %}\n          <tr><th scope=\"row\">{{ project.name }}</th><td>{{ project.owner }}</td><td>{{ project.status }}</td></tr>\n          {% endfor %}\n        </tbody>\n      </table>\n    </div>\n    {% else %}<p>No matching projects. Try another search.</p>{% endif %}\n  </main>\n</body>\n</html>\n"
+    },
+    {
+      "path": "examples/server-rendered/django/templates/button.html",
+      "type": "registry:file",
+      "target": "~/syntyr/server/django/button.html",
+      "content": "<button class=\"syn-button{% if primary %} syn-button--primary{% endif %}\" type=\"{% if submit %}submit{% else %}button{% endif %}\"{% if disabled %} disabled{% endif %}>{{ label }}</button>\n"
+    },
+    {
+      "path": "examples/server-rendered/django/views.py",
+      "type": "registry:file",
+      "target": "~/syntyr/server/django/views.py",
+      "content": "\"\"\"Copy-owned GET-only example; wire into a host Django app, not production data.\"\"\"\nfrom django.shortcuts import render\nfrom django.urls import path\nfrom django.views.decorators.http import require_GET\n\nPROJECTS = (\n    {\"name\": \"Station expansion\", \"owner\": \"Operations\", \"status\": \"Active\"},\n    {\"name\": \"Airport displays\", \"owner\": \"Sales\", \"status\": \"Planned\"},\n    {\"name\": \"Downtown refresh\", \"owner\": \"Creative\", \"status\": \"Complete\"},\n)\n\n\n@require_GET\ndef projects(request):\n    query = request.GET.get(\"q\", \"\").strip()[:100]\n    term = query.casefold()\n    results = [project for project in PROJECTS\n               if term in \" \".join(project.values()).casefold()]\n    return render(request, \"syntyr/projects.html\", {\"query\": query, \"projects\": results})\n\n\nurlpatterns = [path(\"syntyr/projects/\", projects, name=\"syntyr-projects\")]\n"
+    },
+    {
+      "path": "LICENSE",
+      "type": "registry:file",
+      "target": "~/syntyr/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Syntyr CSS contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    }
+  ],
+  "meta": {
+    "syntyrVersion": "0.3.0-alpha.5",
+    "source": "MIT source candidate",
+    "runtimeJavaScript": false,
+    "framework": "django",
+    "templateFormat": "django",
+    "lifecycle": "native",
+    "qualification": "source-recipe",
+    "requiresExistingHost": true,
+    "fileDigests": {
+      "~/syntyr/server/django/projects.html": "df8a356c2616aa13a343baf4f72cc4ae74c17838631e81520acfb9b4d2836b46",
+      "~/syntyr/server/django/button.html": "7cfd18d2ef31c524f1971320ad7ed4f4696ebf490e9d50e12eb4f38190824097",
+      "~/syntyr/server/django/views.py": "77d50c8ac448b06dfcd4c1638f32301fe0ef9fdb5555e885d968cca6fdc3e7c7",
+      "~/syntyr/LICENSE": "42f56369ac06362dbfe433d2d50b178bf74c369a55ea22337ab40fd9433521bf"
+    }
+  },
+  "docs": "Experimental source-candidate asset. Review exact version, HTML routes, keyboard behavior and integration before production use. Native recipe: host integration and runtime qualification required."
+}

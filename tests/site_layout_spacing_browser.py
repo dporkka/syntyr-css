@@ -107,7 +107,7 @@ class SiteLayoutSpacingBrowserTests(unittest.TestCase):
             self.assertFalse(disclosure.evaluate("e=>e.open"))
             self.assertLess(mobile.locator("#catalog-title").bounding_box()["y"], 350)
             disclosure.locator("summary").click()
-            self.assertEqual(disclosure.locator("a[href^='#catalog-']").count(), 49)
+            self.assertEqual(disclosure.locator("a[href^='#catalog-']").count(), 65)
         finally:
             mobile.close()
         desktop = self.page_at("docs/catalog.html", 1440)
@@ -130,7 +130,7 @@ class SiteLayoutSpacingBrowserTests(unittest.TestCase):
             button.click()
             self.assertEqual(page.locator(".blocks-preview-disclosure[open]").count(), 99)
             expanded_height = page.evaluate("document.documentElement.scrollHeight")
-            self.assertLess(compact_height, expanded_height * 0.75)
+            self.assertGreater(expanded_height, compact_height + 1000)
             button.click()
             self.assertEqual(page.locator(".blocks-preview-disclosure[open]").count(), 2)
             page.locator(".blocks-preview-disclosure").nth(3).locator("summary").click()

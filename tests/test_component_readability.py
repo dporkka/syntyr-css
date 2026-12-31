@@ -27,7 +27,7 @@ class ComponentReadability(unittest.TestCase):
             return (x + .05) / (y + .05)
         def rgb(hex_color):
             return tuple(int(hex_color[i:i+2], 16) / 255 for i in (1, 3, 5))
-        for name in ('studio', 'corporate', 'minimal', 'grid', 'noir', 'industrial', 'terminal'):
+        for name in ('studio', 'corporate', 'minimal', 'paper', 'graphite', 'sage', 'carbon', 'midnight', 'dim', 'obsidian', 'amethyst', 'grid', 'noir', 'industrial', 'terminal'):
             with self.subTest(theme=name):
                 block = re.search(r'\[data-syn-theme="' + name + r'"\][^{]*\{([^}]+)\}', css)
                 self.assertIsNotNone(block)

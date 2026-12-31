@@ -45,9 +45,15 @@ def check(browser, viewport):
     assert page.locator('#contrast-result').get_attribute('data-result') == 'pass'
     assert '--syn-accent: #76e7f7' in page.locator('#generated-css').inner_text()
 
-    for variant in ('grid', 'noir', 'studio', 'industrial', 'terminal', 'corporate', 'minimal'):
+    for variant in ('grid', 'noir', 'studio', 'industrial', 'terminal', 'corporate', 'minimal', 'paper', 'graphite', 'sage', 'carbon', 'midnight', 'dim', 'obsidian', 'amethyst'):
         page.locator('#theme').select_option(variant)
         assert preview.get_attribute('data-syn-theme') == variant
+        expected = {'paper': '#3d3932', 'graphite': '#91a4ff', 'sage': '#315e46',
+                    'carbon': '#83b6ff', 'midnight': '#89b4ff', 'dim': '#b3a5ff',
+                    'obsidian': '#a1c9ff', 'amethyst': '#c4a4ff'}.get(variant)
+        if expected:
+            assert page.locator('#accent').input_value().lower() == expected, variant
+            assert f'--syn-accent: {expected}' in page.locator('#generated-css').inner_text().lower(), variant
         assert page.locator('#contrast-result').get_attribute('data-result') == 'pass'
 
     # The full-page sample must apply typography, rhythm and semantic colors.
@@ -97,7 +103,7 @@ def check(browser, viewport):
     assert page.locator('#contrast-result').get_attribute('data-result') == 'fail'
     assert '1.00:1' in page.locator('#contrast-result').inner_text()
     assert '--syn-accent: #ffffff' in page.locator('#generated-css').inner_text()
-    assert page.locator('body').evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()") == '#2458c6'
+    assert page.locator('body').evaluate("e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()") == '#304ffe'
 
     page.locator('#reset-theme').click()
     assert page.locator('#contrast-result').get_attribute('data-result') == 'pass'

@@ -1,6 +1,6 @@
 // Developer-only browser regression: node tests/resizable_workspace_browser.js
 // Requires separately installed Playwright and browser executables; none ship in CSS.
-const { chromium, firefox, webkit } = require("playwright");
+const { chromium, firefox, webkit } = require(process.env.SYNTYR_PLAYWRIGHT_MODULE || "playwright");
 const assert = require("node:assert/strict");
 const http = require("node:http");
 const path = require("node:path");
@@ -10,6 +10,7 @@ const ROOT = path.resolve(__dirname, "..");
 const allowed = new Map([
   ["/examples/resizable-workspace.html", "text/html; charset=utf-8"],
   ["/examples/resizable-workspace.mjs", "text/javascript; charset=utf-8"],
+  ["/integrations/headless/controls.mjs", "text/javascript; charset=utf-8"],
   ["/dist/syntyr.core.css", "text/css; charset=utf-8"],
   ["/dist/syntyr.recipes.css", "text/css; charset=utf-8"],
 ]);

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rails-hotwire-search",
+  "type": "registry:item",
+  "title": "Rails ERB and optional Turbo project search",
+  "description": "MIT erb source recipe for an existing hotwire host; host owns rendering, validation, security and lifecycle.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://syntyr-css.pages.dev/registry/r/core.json",
+    "https://syntyr-css.pages.dev/registry/r/server.json"
+  ],
+  "files": [
+    {
+      "path": "examples/rails-hotwire/app/views/syntyr_projects/index.html.erb",
+      "type": "registry:file",
+      "target": "~/syntyr/server/hotwire/projects.html.erb",
+      "content": "<%# Load syntyr.core.css from the host application layout. %>\n<section class=\"syn-root\" data-syn-theme=\"studio\" aria-labelledby=\"syntyr-projects-title\">\n  <article class=\"syn-panel\">\n    <h1 class=\"syn-heading\" id=\"syntyr-projects-title\">Projects</h1>\n    <form class=\"syn-form\" action=\"<%= syntyr_projects_path %>\" method=\"get\"\n          data-turbo-frame=\"syntyr-project-results\" role=\"search\">\n      <div class=\"syn-field\">\n        <label class=\"syn-label\" for=\"syntyr-project-query\">Search projects</label>\n        <input class=\"syn-input\" id=\"syntyr-project-query\" type=\"search\"\n               name=\"q\" maxlength=\"100\" value=\"<%= h(@query) %>\">\n      </div>\n      <button class=\"syn-button syn-button--primary\" type=\"submit\">Search</button>\n      <a class=\"syn-button\" href=\"<%= syntyr_projects_path %>\" data-turbo-frame=\"_top\">Clear</a>\n    </form>\n    <turbo-frame id=\"syntyr-project-results\">\n      <p class=\"syn-muted\" role=\"status\" aria-live=\"polite\">\n        <%= @projects.length %> <%= @projects.length == 1 ? \"project\" : \"projects\" %> found\n      </p>\n      <% if @projects.any? %>\n        <div class=\"syn-table-wrap\">\n          <table class=\"syn-table\">\n            <caption>Projects matching your search</caption>\n            <thead>\n              <tr><th scope=\"col\">Project</th><th scope=\"col\">Owner</th><th scope=\"col\">Status</th></tr>\n            </thead>\n            <tbody>\n              <% @projects.each do |project| %>\n                <tr>\n                  <td><%= h(project[:name]) %></td>\n                  <td><%= h(project[:owner]) %></td>\n                  <td><%= h(project[:status]) %></td>\n                </tr>\n              <% end %>\n            </tbody>\n          </table>\n        </div>\n      <% else %>\n        <p>No matching projects. Try another search.</p>\n      <% end %>\n    </turbo-frame>\n  </article>\n</section>\n"
+    },
+    {
+      "path": "examples/rails-hotwire/app/controllers/syntyr_projects_controller.rb",
+      "type": "registry:file",
+      "target": "~/syntyr/server/hotwire/syntyr_projects_controller.rb",
+      "content": "# Demonstration-only data; replace with authorized Active Record scopes in your app.\nclass SyntyrProjectsController < ApplicationController\n  PROJECTS = [\n    { name: \"Station expansion\", owner: \"Operations\", status: \"In progress\" },\n    { name: \"Airport displays\", owner: \"Sales\", status: \"Review\" },\n    { name: \"Downtown refresh\", owner: \"Production\", status: \"Planned\" }\n  ].freeze\n\n  def index\n    raw = params[:q]\n    @query = raw.is_a?(String) ? raw.strip[0, 100] : \"\"\n    @projects = PROJECTS.select do |project|\n      project[:name].downcase.include?(@query.downcase)\n    end\n  end\nend\n"
+    },
+    {
+      "path": "examples/server-rendered/rails/button.html.erb",
+      "type": "registry:file",
+      "target": "~/syntyr/server/hotwire/button.html.erb",
+      "content": "<%# Copy into a host partial. All locals are application-owned; text is escaped. %>\n<button class=\"syn-button<%= primary ? ' syn-button--primary' : '' %>\"\n        type=\"<%= submit ? 'submit' : 'button' %>\"<% if disabled %> disabled<% end %>><%= h(label) %></button>\n"
+    },
+    {
+      "path": "LICENSE",
+      "type": "registry:file",
+      "target": "~/syntyr/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Syntyr CSS contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    }
+  ],
+  "meta": {
+    "syntyrVersion": "0.3.0-alpha.5",
+    "source": "MIT source candidate",
+    "runtimeJavaScript": false,
+    "framework": "hotwire",
+    "templateFormat": "erb",
+    "lifecycle": "progressive",
+    "qualification": "source-recipe",
+    "requiresExistingHost": true,
+    "fileDigests": {
+      "~/syntyr/server/hotwire/projects.html.erb": "37a54e08c6c498575523c15afdeb96a65155cc627eecc0fecfa06dcc38079afa",
+      "~/syntyr/server/hotwire/syntyr_projects_controller.rb": "ba93cd4387f3d477bfb5b2327ee40a33c4fd28b48c417f87fbd445e7d64c63cf",
+      "~/syntyr/server/hotwire/button.html.erb": "75b861b2d94deb6ba3207cec863979cfd62a0c5e8c9f64ba36cee3470aef3463",
+      "~/syntyr/LICENSE": "42f56369ac06362dbfe433d2d50b178bf74c369a55ea22337ab40fd9433521bf"
+    }
+  },
+  "docs": "Experimental source-candidate asset. Review exact version, HTML routes, keyboard behavior and integration before production use. Native recipe: host integration and runtime qualification required."
+}

@@ -98,9 +98,11 @@
     opacity: .65;
     cursor: default;
   }
-  :where(.syn-root .syn-data-grid__columnheader button:not(:disabled):hover) {
-    background: var(--syn-grid-hover);
-    color: var(--syn-text);
+  @media (hover: hover) {
+    :where(.syn-root .syn-data-grid__columnheader button:not(:disabled):hover) {
+      background: var(--syn-grid-hover);
+      color: var(--syn-text);
+    }
   }
   :where(.syn-root .syn-data-grid__row) {
     position: absolute;
@@ -111,7 +113,9 @@
     border-block-end: 1px solid var(--syn-grid-edge);
     background: var(--syn-surface);
   }
-  :where(.syn-root .syn-data-grid__row:hover) { background: var(--syn-grid-hover); }
+  @media (hover: hover) {
+    :where(.syn-root .syn-data-grid__row:hover) { background: var(--syn-grid-hover); }
+  }
   :where(.syn-root .syn-data-grid__cell) {
     display: flex;
     flex: 0 0 auto;
@@ -166,7 +170,7 @@
     inline-size: 100%;
     min-inline-size: 0;
     block-size: calc(var(--syn-grid-row-block) - .3rem);
-    padding-inline: .4rem;
+    padding-inline: var(--syn-spacing-8);
     border: 1px solid var(--syn-grid-focus);
     border-radius: var(--syn-radius);
     background: var(--syn-surface);
@@ -190,7 +194,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: .5rem;
-    padding: .65rem;
+    padding: var(--syn-spacing-12);
     border-block-end: 1px solid var(--syn-grid-edge);
     background: var(--syn-surface);
   }

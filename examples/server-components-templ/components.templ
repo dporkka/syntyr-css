@@ -6,17 +6,17 @@ templ Field(field FieldProps) {
     if field.Error != "" {
         <div class="syn-field" data-syn-state="error">
             <label class="syn-label" for={ field.ID }>{ field.Label }</label>
-            <input class="syn-input" type="search" id={ field.ID } name={ field.Name } value={ field.Value } aria-invalid="true" aria-describedby={ field.ID + "-error" }/>
+            <input class="syn-input" type="search" id={ field.ID } name={ field.Name } value={ field.Value } { datastarFieldAttrs(field)... } aria-invalid="true" aria-describedby={ field.ID + "-error" }/>
             <p class="syn-error" id={ field.ID + "-error" }>{ field.Error }</p>
         </div>
     } else {
         <div class="syn-field">
             <label class="syn-label" for={ field.ID }>{ field.Label }</label>
             if field.Help != "" {
-                <input class="syn-input" type="search" id={ field.ID } name={ field.Name } value={ field.Value } aria-describedby={ field.ID + "-help" }/>
+                <input class="syn-input" type="search" id={ field.ID } name={ field.Name } value={ field.Value } { datastarFieldAttrs(field)... } aria-describedby={ field.ID + "-help" }/>
                 <p class="syn-help" id={ field.ID + "-help" }>{ field.Help }</p>
             } else {
-                <input class="syn-input" type="search" id={ field.ID } name={ field.Name } value={ field.Value }/>
+                <input class="syn-input" type="search" id={ field.ID } name={ field.Name } value={ field.Value } { datastarFieldAttrs(field)... }/>
             }
         </div>
     }

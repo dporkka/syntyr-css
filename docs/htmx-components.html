@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Copy 12 HTMX component patterns for search, tables, forms, dialogs, infinite scroll and server-rendered SaaS interfaces with optional Syntyr CSS.">
-  <meta name="syntyr-source-sha256" content="05502e98c62b03d7e37b7b60afc0b2a08449b9335cd8db2e83362f32ab32b171">
+  <meta name="description" content="Copy 15 HTMX component patterns for search, tables, forms, dialogs, infinite scroll and server-rendered SaaS interfaces with optional Syntyr CSS.">
+  <meta name="syntyr-source-sha256" content="5e471e32a08f9bcb68556b88cb00093de5a64bfbea85f3d9826848d3685cbbd0">
   <meta name="theme-color" content="#f5f7fb">
   <title>HTMX Components &amp; Patterns | Syntyr CSS</title>
   <meta property="og:type" content="article">
   <meta property="og:title" content="HTMX Components &amp; Patterns | Syntyr CSS">
-  <meta property="og:description" content="Copy 12 HTMX component patterns for search, tables, forms, dialogs, infinite scroll and server-rendered SaaS interfaces with optional Syntyr CSS.">
+  <meta property="og:description" content="Copy 15 HTMX component patterns for search, tables, forms, dialogs, infinite scroll and server-rendered SaaS interfaces with optional Syntyr CSS.">
   <meta property="og:url" content="https://syntyr-css.pages.dev/docs/htmx-components">
   <meta property="og:image" content="https://syntyr-css.pages.dev/assets/og-syntyr.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
       <div class="docs-article-layout">
         <article class="docs-prose" aria-label="HTMX components and server-rendered UI patterns">
 <h1 id="htmx-components-and-server-rendered-ui-patterns">HTMX components and server-rendered UI patterns</h1>
-<p>Use Syntyr's existing CSS components with <strong>HTMX as an optional enhancement</strong> for server-rendered HTML. These are <strong>12 copy-owned recipes</strong>, not a JavaScript widget runtime or prebuilt backend. Each code sample assumes an application endpoint that returns complete documents on ordinary requests and an appropriate fragment on HTMX requests.</p>
+<p>Use Syntyr's existing CSS components with <strong>HTMX as an optional enhancement</strong> for server-rendered HTML. These are <strong>15 copy-owned recipes</strong>, not a JavaScript widget runtime or prebuilt backend. Each code sample assumes an application endpoint that returns complete documents on ordinary requests and an appropriate fragment on HTMX requests.</p>
 <p><strong>Try the <a href="htmx-playground.html">live HTMX playground</a>:</strong> it uses a read-only Cloudflare Pages Function for real search, sorting and pagination, with working native GET fallback. The example is specific to the website; no application backend ships with the CSS library.</p>
 <p><strong>Availability:</strong> This page describes the <strong>unreleased 0.3.0-alpha.5 source candidate</strong>, not the published alpha.4 release. Core CSS works independently of HTMX; the optional adapter only styles request indicators and opt-in swap transitions.</p>
 <h2 id="install-and-compatibility">Install and compatibility</h2>
@@ -251,6 +251,50 @@
 &lt;/div&gt;
 </code></pre>
 <p>In HTMX 2, consider <code>hx-disabled-elt=&quot;find button[type='submit']&quot;</code> for duplicate-submit prevention; in HTMX 4 use the newer <code>hx-disable</code> semantics. Indicator visibility and loading cursors do not block duplicate actions. Avoid moving focus without user intent; test focus and keyboard navigation after fragment replacement.</p>
+<h2 id="private-settings-and-current-snapshots">Private settings and current snapshots</h2>
+<p>These three HTMX 2 recipes use host-owned authorization. They are not a production authentication or session-management implementation. Self-host a reviewed pinned HTMX runtime and, only for streaming, the compatible official SSE extension; attach the integrity metadata matching the exact bytes. For private responses, use <code>Cache-Control: no-store</code>, a strict CSP, and a stable root with <code>hx-history=&quot;false&quot;</code>. Configure HTMX 2 with <code>allowEval: false</code>, <code>allowScriptTags: false</code>, <code>historyCacheSize: 0</code>, <code>historyRestoreAsHxRequest: false</code>, <code>selfRequestsOnly: true</code>, and <code>includeIndicatorStyles: false</code>. HTMX 4 has a separate compatibility contract; do not assume the extension or these options carry over.</p>
+<h3 id="13-private-settings-form">13. Private settings form</h3>
+<p>Use the same server-owned CSRF token, authorization and form validation for native and enhanced POST requests. On success, issue <strong>303 See Other</strong> to the authorized GET page. The enhanced request follows the redirect and replaces only the settings region; native navigation receives the complete page.</p>
+<pre tabindex="0"><code class="language-html">&lt;main class=&quot;syn-root&quot; hx-history=&quot;false&quot;&gt;
+  &lt;section id=&quot;settings&quot; class=&quot;syn-panel&quot;&gt;
+    &lt;h2&gt;Display preferences&lt;/h2&gt;
+    &lt;form action=&quot;/secure/settings&quot; method=&quot;post&quot;
+          hx-post=&quot;/secure/settings&quot; hx-target=&quot;#settings&quot;
+          hx-select=&quot;#settings&quot; hx-swap=&quot;outerHTML&quot; hx-push-url=&quot;false&quot;&gt;
+      &lt;input type=&quot;hidden&quot; name=&quot;csrf&quot; value=&quot;SERVER_ISSUED_TOKEN&quot;&gt;
+      &lt;label for=&quot;display-label&quot;&gt;Display label&lt;/label&gt;
+      &lt;input id=&quot;display-label&quot; class=&quot;syn-input&quot; name=&quot;label&quot; maxlength=&quot;80&quot; required&gt;
+      &lt;button type=&quot;submit&quot; class=&quot;syn-button&quot;&gt;Save preferences&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+</code></pre>
+<p>The server must validate the actual session, exact origin and resource rights on every request. Reject duplicate or ambiguous security headers, tokenless mutations and unexpected form fields before persistence. HX headers change representation only; they grant no permissions. The host must atomically revalidate the grant and CSRF token with any write. For query-free native settings forms, use a same-origin referrer policy: a no-referrer policy can turn a legitimate browser navigation POST Origin into null. Reject null and foreign origins; never relax the origin check to compensate.</p>
+<h3 id="14-current-snapshot-stream">14. Current snapshot stream</h3>
+<p>Native GET remains the refresh fallback. The optional official HTMX SSE extension can deliver full current snapshots into a stable region. For a finite stream, send a terminal <code>complete</code> event and renew the outer region at a bounded cadence.</p>
+<pre tabindex="0"><code class="language-html">&lt;main class=&quot;syn-root&quot; hx-history=&quot;false&quot;&gt;
+  &lt;a href=&quot;/secure/events&quot; class=&quot;syn-button&quot;&gt;Refresh status&lt;/a&gt;
+  &lt;section id=&quot;event-panel&quot; class=&quot;syn-panel&quot;
+           hx-get=&quot;/secure/events&quot; hx-trigger=&quot;every 15s&quot;
+           hx-select=&quot;#event-panel&quot; hx-swap=&quot;outerHTML&quot; hx-target=&quot;this&quot;&gt;
+    &lt;div hx-ext=&quot;sse&quot; sse-connect=&quot;/secure/stream&quot;
+         sse-swap=&quot;snapshot&quot; sse-close=&quot;complete&quot;
+         hx-target=&quot;this&quot; hx-swap=&quot;innerHTML&quot; role=&quot;status&quot;&gt;
+      &lt;p&gt;Current status is available through native refresh.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+</code></pre>
+<p>Set the SSE element's own target and swap mode explicitly; inherited outer-region polling attributes must not remove the stream. For an explicitly bounded persistent stream, omit the polling attributes and <code>sse-close=&quot;complete&quot;</code> if automatic reconnect is desired. The host must bound connection admission, per-session limits, lifetime, socket writes and total work; cancel on disconnect and recheck current authorization before every disclosure. Unchanged views can send heartbeat comments instead of repeated announcements. A reconnect must reconstruct the currently authorized view. If the host uses <code>Last-Event-ID</code>, make it an opaque integrity-protected cursor bound to the current rights epoch, not a raw private resource ID; never use a cursor to authorize historical disclosure. A full current snapshot can instead ignore bounded cursors entirely. Escape HTML and remove CR/LF from each SSE data line before framing it.</p>
+<h3 id="15-unavailable-state">15. Unavailable state</h3>
+<p>Return a redacted representation when an authenticated viewer loses the right to a resource. A successful enhanced replacement may be necessary with HTMX 2, which normally does not swap error responses; the ordinary navigation can still report 403 or 503. Use the same target region and never include the previously visible content.</p>
+<pre tabindex="0"><code class="language-html">&lt;section id=&quot;event-panel&quot; class=&quot;syn-panel&quot;&gt;
+  &lt;p role=&quot;status&quot;&gt;Unavailable. Refresh after checking your access.&lt;/p&gt;
+  &lt;a href=&quot;/secure/events&quot; class=&quot;syn-button&quot;&gt;Refresh status&lt;/a&gt;
+&lt;/section&gt;
+</code></pre>
+<p>For an origin-checked connection that has already lost access, return only a generic redacted SSE snapshot with the terminal event; enhanced refreshes may similarly return a redacted region while native denied navigation remains 403. Invalid origins still receive 403. On streaming withdrawal, send a redacted snapshot, reset any event cursor and terminate the stream. This cannot retract data already received or guarantee that a disconnected browser clears its DOM. Do not use SSE delivery as an authorization, mutation or acknowledgment mechanism.</p>
+<p>The <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/go-htmx">optional standard-library Go fixture</a> exercises these host-owned contracts with synthetic session callbacks in tests. It is not mounted by default, does not ship credentials or production authorization, and adds no Syntyr runtime dependency.</p>
 <h2 id="runnable-server-examples-and-recipes">Runnable server examples and recipes</h2>
 <p>The repository already contains <a href="https://github.com/dporkka/syntyr-css/tree/main/examples">a real Python HTTP-server HTMX search demo</a>, <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/go-htmx">a Go standard-library HTMX starter</a>, and <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/server-components-node/fragments">a Node.js fragment server</a>. They test concrete server response behavior and do not require Syntyr runtime JavaScript.</p>
 <p><strong>Go/templ:</strong> Apply the same <code>hx-*</code> attributes to the HTML emitted by your templ components; render a full page for ordinary navigation and component fragments for HTMX requests. See the <a href="https://github.com/dporkka/syntyr-css/tree/main/examples/server-components-templ">copy-owned templ component adapter</a>.</p>
@@ -276,6 +320,10 @@
 <a class="docs-article-toc-link docs-article-toc-3" href="#10-bulk-actions">10. Bulk actions</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#11-polled-status">11. Polled status</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#12-request-feedback">12. Request feedback</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#private-settings-and-current-snapshots">Private settings and current snapshots</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#13-private-settings-form">13. Private settings form</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#14-current-snapshot-stream">14. Current snapshot stream</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#15-unavailable-state">15. Unavailable state</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#runnable-server-examples-and-recipes">Runnable server examples and recipes</a>
           </nav>
           <details class="docs-article-toc-mobile">
@@ -298,6 +346,10 @@
 <a class="docs-article-toc-link docs-article-toc-3" href="#10-bulk-actions">10. Bulk actions</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#11-polled-status">11. Polled status</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#12-request-feedback">12. Request feedback</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#private-settings-and-current-snapshots">Private settings and current snapshots</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#13-private-settings-form">13. Private settings form</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#14-current-snapshot-stream">14. Current snapshot stream</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#15-unavailable-state">15. Unavailable state</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#runnable-server-examples-and-recipes">Runnable server examples and recipes</a>
             </nav>
           </details>

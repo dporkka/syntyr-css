@@ -8,6 +8,7 @@
 
 const PRESETS = new Set([
   'fade', 'enter', 'scale',
+  'fade-in-up', 'fade-out-up', 'slide-out-up', 'fade-in-down', 'fade-out-down', 'slide-out-down', 'fade-in-left', 'fade-out-left', 'slide-out-left', 'fade-in-right', 'fade-out-right', 'slide-out-right', 'page-fade-in', 'page-fade-out',
   'fade-in', 'fade-out', 'slide-up', 'slide-down', 'slide-left', 'slide-right',
   'zoom-in', 'zoom-out', 'pop', 'bounce', 'pulse', 'shake', 'rotate-in', 'flip-in', 'rotate',
 ]);
@@ -37,8 +38,8 @@ function milliseconds(value, fallback) {
 }
 
 function keyframes(preset, options, style) {
-  if (preset === 'fade' || preset === 'fade-in') return [{ opacity: 0 }, { opacity: 1 }];
-  if (preset === 'fade-out') return [{ opacity: 1 }, { opacity: 0 }];
+  if (preset === 'fade' || preset === 'fade-in' || preset === 'page-fade-in') return [{ opacity: 0 }, { opacity: 1 }];
+  if (preset === 'fade-out' || preset === 'page-fade-out') return [{ opacity: 1 }, { opacity: 0 }];
   if (preset === 'zoom-out') {
     const to = options.scaleFrom ?? token(style, '--syn-motion-scale-from', '0.96');
     return [{ opacity: 1, scale: '1' }, { opacity: 0, scale: String(to) }];
@@ -78,6 +79,17 @@ function keyframes(preset, options, style) {
     return [{ opacity: 0, scale: String(from) }, { opacity: 1, scale: '1' }];
   }
 
+  const directional = /^(fade-in|fade-out|slide-out)-(up|down|left|right)$/.exec(preset);
+  if (directional) {
+    const distance = String(options.distance ?? token(style, '--syn-motion-distance', '.75rem'));
+    const negative = 'calc(-1 * ' + distance + ')';
+    const entrance = {up:'0 '+distance,down:'0 '+negative,left:distance+' 0',right:negative+' 0'};
+    const exit = {up:'0 '+negative,down:'0 '+distance,left:negative+' 0',right:distance+' 0'};
+    const [,kind,travel] = directional;
+    return kind === 'fade-in'
+      ? [{opacity:0,translate:entrance[travel]},{opacity:1,translate:'0 0'}]
+      : [{opacity:1,translate:'0 0'},{opacity:0,translate:exit[travel]}];
+  }
   if (preset.startsWith('slide-')) {
     const distance = options.distance ?? token(style, '--syn-motion-distance', '.75rem');
     const offset = String(distance);
@@ -229,4 +241,67 @@ export function observeReveals(root = globalThis.document) {
 
   for (const element of targets) observer.observe(element);
   return () => observer.disconnect();
+}
+
+/**
+ * Optional scroll affordance for a separate, non-scrolling wrapper.
+ * Pass content for resize tracking, or refresh after application-driven updates.
+ * Current browsers report negative scrollLeft for RTL; the magnitude is travel.
+ */
+export function observeScrollCue(wrapper, scroller, {axis='vertical',content,edges=false} = {}) {
+  if (!['horizontal','vertical'].includes(axis)) throw new TypeError('Invalid scroll cue axis');
+  if (!wrapper?.dataset || !scroller?.addEventListener) throw new TypeError('Expected wrapper and scroller');
+  let active = true;
+  const refresh = () => {
+    if (!active) return;
+    const horizontal = axis === 'horizontal';
+    const extent = horizontal ? scroller.scrollWidth-scroller.clientWidth : scroller.scrollHeight-scroller.clientHeight;
+    const offset = horizontal ? Math.abs(scroller.scrollLeft) : Math.max(0,scroller.scrollTop);
+    wrapper.dataset.synScrollCue = extent-offset > 1 ? 'more' : 'end';
+    if (edges) {
+      wrapper.dataset.synScrollAxis = axis;
+      const start = extent > 1 && offset > 1;
+      const end = extent-offset > 1;
+      wrapper.dataset.synScrollEdges = start ? (end ? 'start end' : 'start') : (end ? 'end' : 'none');
+    }
+  };
+  scroller.addEventListener('scroll',refresh,{passive:true});
+  const observer = typeof globalThis.ResizeObserver === 'function' ? new globalThis.ResizeObserver(refresh) : null;
+  observer?.observe(scroller);
+  if (content && content !== scroller) observer?.observe(content);
+  refresh();
+  return {refresh,disconnect() {
+    if (!active) return;
+    active=false;
+    observer?.disconnect();
+    scroller.removeEventListener('scroll',refresh);
+    delete wrapper.dataset.synScrollCue;
+    if (edges) {
+      delete wrapper.dataset.synScrollAxis;
+      delete wrapper.dataset.synScrollEdges;
+    }
+  }};
+}
+
+/**
+ * Progressively enhance an application-owned same-document page update.
+ * Resolves after the update callback, not the visual transition. Never
+ * intercepts links or navigation; failures from the host update propagate.
+ */
+export async function transitionPage(update, doc=globalThis.document) {
+  if (typeof update !== 'function') throw new TypeError('Expected page update callback');
+  let pending;
+  const runOnce = () => pending ??= Promise.resolve().then(update);
+  if (reducedMotion() || typeof doc?.startViewTransition !== 'function') {
+    await runOnce();
+    return;
+  }
+  let transition;
+  try { transition = doc.startViewTransition(runOnce); }
+  catch { await runOnce();return; }
+  // The browser may skip the animation (e.g. a hidden document). That
+  // must not turn a successful update into an unhandled rejection.
+  transition.ready?.catch(()=>{});
+  transition.finished?.catch(()=>{});
+  await transition.updateCallbackDone;
 }

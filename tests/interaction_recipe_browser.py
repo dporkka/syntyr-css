@@ -89,6 +89,44 @@ def check_native_table_snapshot(page):
     assert not header.locator("a, button").count(), "static sample must not claim live sorting"
 
 
+def check_common_controls(page):
+    page.goto((ROOT / "examples/native-elements.html").as_uri())
+    assert not page.locator("script").count()
+    switch = page.get_by_role("switch", name="Email notifications")
+    assert switch.is_checked()
+    switch.focus()
+    page.keyboard.press("Space")
+    assert not switch.is_checked()
+    page.get_by_text("Email notifications", exact=True).click()
+    assert switch.is_checked()
+    list_choice = page.get_by_role("radio", name="List", exact=True)
+    grid = page.get_by_role("radio", name="Grid", exact=True)
+    list_choice.focus()
+    page.keyboard.press("ArrowRight")
+    assert grid.is_checked() and not list_choice.is_checked()
+    code = page.locator("#common-code")
+    code.fill("012345")
+    assert code.input_value() == "012345" and code.evaluate("el => el.checkValidity()")
+    code.fill("123")
+    assert not code.evaluate("el => el.checkValidity()")
+    page.locator("#common-quantity").fill("100")
+    assert not page.locator("#common-quantity").evaluate("el => el.checkValidity()")
+    page.locator("#common-start").fill("2027-01-01")
+    page.locator("#common-end").fill("2027-01-03")
+    page.locator("#common-time").fill("12:30")
+    tags = page.locator("#common-tags")
+    tags.select_option(["design", "support"])
+    assert tags.evaluate("el => Array.from(el.selectedOptions, o => o.value)") == ["design", "support"]
+    # Test-side DOM inspection only, not a runtime dependency.
+    page.evaluate("document.documentElement.dir = 'rtl'")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    switch.focus()
+    page.keyboard.press("Space")
+    assert not switch.is_checked()
+    assert switch.evaluate("el => getComputedStyle(el).outlineStyle") != "none"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--browsers", nargs="+", default=["chromium"], choices=("chromium", "firefox", "webkit"))
@@ -112,10 +150,11 @@ def main() -> None:
                         modal = check_native_dialog_fallback(page)
                         check_broken_dialog_is_rejected(page)
                         check_native_table_snapshot(page)
+                        check_common_controls(page)
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (
                             engine, width, "unexpected horizontal overflow"
                         )
-                        print(f"PASS {engine} {width}px: select/form, popover, dialog ({modal}), static table; no JS")
+                        print(f"PASS {engine} {width}px: select/form, popover, dialog ({modal}), static table, native controls and RTL; no JS")
                     finally:
                         context.close()
             finally:

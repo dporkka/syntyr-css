@@ -61,6 +61,20 @@ only the pinned Hugo executable is needed to rebuild. See the
 [source starter README](../examples/hugo-cms/README.md) for commands,
 release boundaries and archival guidance.
 
+## Zola
+
+[Source](../examples/zola/) — standalone Tera and Markdown content starter
+with documentation, blog, portfolio and business presets, local semantic styling,
+native navigation and a deterministic source
+manifest. No npm or browser runtime is needed.
+
+```sh
+python3 scripts/export_zola_starter.py --output /tmp/syntyr-zola
+cd /tmp/syntyr-zola
+sha256sum -c SHA256SUMS
+zola build
+```
+
 For Hugo, Jekyll, Zola, and static Next.js export, see the
 [static-site generator compatibility guide](static-site-generators.md).
 
@@ -124,3 +138,9 @@ The Keystatic editor is explicitly opted into **local development only**.
 Content changes can be reviewed through Git pull requests and deployed via a
 hosting provider's Git integration. No public editor server, GitHub Actions
 workflow, or new CSS-core dependency is required.
+
+## Astro Starlight documentation
+
+Use the [pinned native Starlight fixture](https://github.com/dporkka/syntyr-css/tree/main/examples/astro-starlight)
+for documentation navigation, Pagefind search and a Studio/Noir palette bridge.
+Syntyr adds no browser script; Starlight retains its own interactive runtime.

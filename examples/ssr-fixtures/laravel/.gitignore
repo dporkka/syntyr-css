@@ -1,0 +1,10 @@
+/vendor/
+/.composer/
+/.cache/
+/.phpunit.result.cache
+/bootstrap/cache/
+/storage/
+/resources/views/components/syntyr/
+/resources/views/livewire/campaign-source.blade.php
+/public/syntyr.core.css
+/public/syntyr.server.css

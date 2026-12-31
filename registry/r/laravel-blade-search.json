@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "laravel-blade-search",
+  "type": "registry:item",
+  "title": "Laravel Blade project search and primitives",
+  "description": "MIT blade source recipe for an existing blade host; host owns rendering, validation, security and lifecycle.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://syntyr-css.pages.dev/registry/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "examples/laravel-blade/resources/views/syntyr/projects.blade.php",
+      "type": "registry:file",
+      "target": "~/syntyr/server/blade/projects.blade.php",
+      "content": "<!doctype html>\n<html lang=\"{{ str_replace('_', '-', app()->getLocale()) }}\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Projects — Syntyr + Laravel</title>\n    <link rel=\"stylesheet\" href=\"{{ asset('css/syntyr.core.css') }}\">\n</head>\n<body class=\"syn-root syn-page\" data-syn-theme=\"studio\">\n    <main class=\"syn-panel\" aria-labelledby=\"syntyr-projects-title\">\n        <h1 class=\"syn-heading\" id=\"syntyr-projects-title\">Projects</h1>\n        <form class=\"syn-form\" action=\"{{ route('syntyr.projects') }}\" method=\"get\" role=\"search\">\n            <div class=\"syn-field\">\n                <label class=\"syn-label\" for=\"syntyr-project-query\">Search projects</label>\n                <input class=\"syn-input\" id=\"syntyr-project-query\" type=\"search\"\n                       name=\"q\" maxlength=\"100\" value=\"{{ $query }}\">\n            </div>\n            <button class=\"syn-button syn-button--primary\" type=\"submit\">Search</button>\n            <a class=\"syn-button\" href=\"{{ route('syntyr.projects') }}\">Clear</a>\n        </form>\n        <p class=\"syn-muted\" role=\"status\" aria-live=\"polite\">\n            {{ $projects->count() }} {{ $projects->count() === 1 ? 'project' : 'projects' }} found\n        </p>\n        @if ($projects->isNotEmpty())\n            <div class=\"syn-table-wrap\">\n                <table class=\"syn-table\">\n                    <caption>Projects matching your search</caption>\n                    <thead>\n                        <tr><th scope=\"col\">Project</th><th scope=\"col\">Owner</th><th scope=\"col\">Status</th></tr>\n                    </thead>\n                    <tbody>\n                        @foreach ($projects as $project)\n                            <tr>\n                                <td>{{ $project['name'] }}</td>\n                                <td>{{ $project['owner'] }}</td>\n                                <td>{{ $project['status'] }}</td>\n                            </tr>\n                        @endforeach\n                    </tbody>\n                </table>\n            </div>\n        @else\n            <p>No matching projects. Try another search.</p>\n        @endif\n    </main>\n</body>\n</html>\n"
+    },
+    {
+      "path": "examples/laravel-blade/routes/syntyr-projects.php",
+      "type": "registry:file",
+      "target": "~/syntyr/server/blade/syntyr-projects.php",
+      "content": "<?php\n// Copy these imports and Route::get into your existing routes/web.php.\n// Demonstration data only; authorize and query your application database in production.\nuse Illuminate\\Http\\Request;\nuse Illuminate\\Support\\Facades\\Route;\n\nRoute::get('/syntyr/projects', function (Request $request) {\n    $raw = $request->query('q', '');\n    $query = is_string($raw) ? substr(trim($raw), 0, 100) : '';\n\n    $projects = collect([\n        ['name' => 'Station expansion', 'owner' => 'Operations', 'status' => 'In progress'],\n        ['name' => 'Airport displays', 'owner' => 'Sales', 'status' => 'Review'],\n        ['name' => 'Downtown refresh', 'owner' => 'Production', 'status' => 'Planned'],\n    ])->filter(fn (array $project) => stripos($project['name'], $query) !== false)->values();\n\n    return view('syntyr.projects', compact('query', 'projects'));\n})->name('syntyr.projects');\n"
+    },
+    {
+      "path": "examples/server-rendered/blade/button.blade.php",
+      "type": "registry:file",
+      "target": "~/syntyr/server/blade/button.blade.php",
+      "content": "{{-- Copy-owned anonymous Blade component. The host owns requests and state. --}}\n@props(['type' => 'button', 'primary' => false, 'disabled' => false])\n<button type=\"{{ $type === 'submit' ? 'submit' : 'button' }}\"\n        class=\"syn-button{{ $primary ? ' syn-button--primary' : '' }}\"\n        @disabled($disabled)\n        {{ $attributes->only(['id', 'wire:loading.attr', 'wire:target']) }}>{{ $slot }}</button>\n"
+    },
+    {
+      "path": "examples/server-rendered/blade/field.blade.php",
+      "type": "registry:file",
+      "target": "~/syntyr/server/blade/field.blade.php",
+      "content": "{{-- Pass a stable, unique host-owned ID; all text and attribute values are escaped. --}}\n@props(['id', 'name', 'label', 'value' => '', 'error' => null, 'help' => null])\n<div class=\"syn-field\" @if ($error) data-syn-state=\"error\" @endif>\n    <label class=\"syn-label\" for=\"{{ $id }}\">{{ $label }}</label>\n    <input class=\"syn-input\" type=\"text\" id=\"{{ $id }}\" name=\"{{ $name }}\" value=\"{{ $value }}\"\n           aria-invalid=\"{{ $error ? 'true' : 'false' }}\"\n           @if ($error) aria-describedby=\"{{ $id }}-error\"\n           @elseif ($help) aria-describedby=\"{{ $id }}-help\" @endif\n           {{ $attributes->only(['wire:model', 'wire:model.live', 'wire:model.blur']) }}>\n    @if ($error)\n        <p class=\"syn-error\" id=\"{{ $id }}-error\">{{ $error }}</p>\n    @elseif ($help)\n        <p class=\"syn-help\" id=\"{{ $id }}-help\">{{ $help }}</p>\n    @endif\n</div>\n"
+    },
+    {
+      "path": "LICENSE",
+      "type": "registry:file",
+      "target": "~/syntyr/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Syntyr CSS contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    }
+  ],
+  "meta": {
+    "syntyrVersion": "0.3.0-alpha.5",
+    "source": "MIT source candidate",
+    "runtimeJavaScript": false,
+    "framework": "blade",
+    "templateFormat": "blade",
+    "lifecycle": "native",
+    "qualification": "source-recipe",
+    "requiresExistingHost": true,
+    "fileDigests": {
+      "~/syntyr/server/blade/projects.blade.php": "e08a4d778c8a8ec906de0fd1a6214f8bf1c1f4b7d329484374c50bd32cd608e4",
+      "~/syntyr/server/blade/syntyr-projects.php": "1bf7051443b61b5f40bb3698ea39ec05f0cfb8c786eb2483767872b5dafce4d2",
+      "~/syntyr/server/blade/button.blade.php": "bb0a3d28f5ce791f971dadef97897de3a480215b8bff2ac4e1c8ee7967e55ad9",
+      "~/syntyr/server/blade/field.blade.php": "d4d0c07a31cdf9c9a55e499cc8de93dc04323251f1d841d71aba3694ea75812d",
+      "~/syntyr/LICENSE": "42f56369ac06362dbfe433d2d50b178bf74c369a55ea22337ab40fd9433521bf"
+    }
+  },
+  "docs": "Experimental source-candidate asset. Review exact version, HTML routes, keyboard behavior and integration before production use. Native recipe: host integration and runtime qualification required."
+}

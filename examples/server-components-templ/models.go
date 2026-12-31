@@ -8,7 +8,10 @@ import (
 )
 
 // These application-owned inputs mirror the native HTML contract in ../server-components-go.
-type FieldProps struct{ ID, Name, Label, Value, Help, Error string }
+type FieldProps struct {
+	ID, Name, Label, Value, Help, Error string
+	Datastar                            bool
+}
 type NoticeProps struct {
 	Message string
 	Danger  bool

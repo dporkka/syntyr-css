@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Syntyr uses scoped native CSS, not a JavaScript layout engine. These patterns are available in the unreleased alpha.5 source candidate under…">
-  <meta name="syntyr-source-sha256" content="c3603b59bce80286df931ef39e8fd23f9f892e705f5a309ca87d181d5b92420b">
+  <meta name="syntyr-source-sha256" content="015594b6151d009d95a918c67480071723d7debf10cf2468edff2393014e1928">
   <meta name="theme-color" content="#f5f7fb">
   <title>Intrinsic layout compositions: inline clusters and sidecars — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/composition-adoption">
@@ -73,7 +73,7 @@ unbroken-text overflow protections.</p>
 &lt;/div&gt;
 </code></pre>
 <p>Custom properties belong on the layout container:</p>
-<table>
+<table tabindex="0">
 <thead>
 <tr>
 <th>Property</th>
@@ -109,46 +109,46 @@ wrapping responds to the <em>actual available width</em>, including embedded sid
 rather than guessing from the viewport. Content may still overflow if
 application-defined children use fixed dimensions; make tables and code blocks
 scrollable and keyboard reachable where necessary.</p>
-<h2 id="fluid-spacing-and-a-copyable-intrinsic-layout-cookbook-unreleased-alpha5">Fluid spacing and a copyable intrinsic layout cookbook (unreleased alpha.5)</h2>
-<p>Core now provides four <strong>opt-in</strong> fluid spacing tokens. They grow smoothly
-with the logical viewport inline size between adjacent fixed tokens; the
-existing <code>--syn-space-1</code> through <code>--syn-space-5</code>, default component spacing,
-and density settings do <strong>not</strong> change.</p>
-<table>
+<h2 id="responsive-spacing-and-intrinsic-layouts-unreleased-alpha5">Responsive spacing and intrinsic layouts (unreleased alpha.5)</h2>
+<p>Use <code>--syn-spacing-*</code> for fixed distances. The compatibility tokens below
+select a fixed step at each viewport breakpoint. Use intrinsic layout or
+container queries when an embedded region needs to respond to its own width.</p>
+<table tabindex="0">
 <thead>
 <tr>
-<th>Fluid token</th>
-<th>Bounded by</th>
-<th>Typical use</th>
+<th>Compatibility token</th>
+<th style="text-align:right">Below 600px</th>
+<th style="text-align:right">600–839px</th>
+<th style="text-align:right">840px and above</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>--syn-space-fluid-1</code></td>
-<td><code>--syn-space-1</code> to <code>--syn-space-2</code></td>
-<td>Tight action and chip gaps</td>
+<td style="text-align:right">4px</td>
+<td style="text-align:right">8px</td>
+<td style="text-align:right">8px</td>
 </tr>
 <tr>
 <td><code>--syn-space-fluid-2</code></td>
-<td><code>--syn-space-2</code> to <code>--syn-space-3</code></td>
-<td>Toolbars and form groups</td>
+<td style="text-align:right">12px</td>
+<td style="text-align:right">16px</td>
+<td style="text-align:right">16px</td>
 </tr>
 <tr>
 <td><code>--syn-space-fluid-3</code></td>
-<td><code>--syn-space-3</code> to <code>--syn-space-4</code></td>
-<td>Cards and content stacks</td>
+<td style="text-align:right">16px</td>
+<td style="text-align:right">24px</td>
+<td style="text-align:right">28px</td>
 </tr>
 <tr>
 <td><code>--syn-space-fluid-4</code></td>
-<td><code>--syn-space-4</code> to <code>--syn-space-5</code></td>
-<td>Page sections and feature grids</td>
+<td style="text-align:right">28px</td>
+<td style="text-align:right">32px</td>
+<td style="text-align:right">40px</td>
 </tr>
 </tbody>
 </table>
-<p><code>clamp()</code> and <code>vi</code> are handled by CSS alone. When the browser lacks logical
-viewport units, the feature-gated declarations use the lower fixed bound. The
-tokens depend on the <strong>viewport</strong>, not an element's container size: combine
-them with existing intrinsic-wrapping classes to handle embedded layouts.</p>
 <h3 id="vertical-stack-article-or-onboarding-steps">Vertical stack: article or onboarding steps</h3>
 <pre tabindex="0"><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/dist/syntyr.core.css&quot;&gt;
 &lt;section class=&quot;syn-root syn-stack&quot; data-syn-theme=&quot;studio&quot;
@@ -235,7 +235,7 @@ The release CSS and the example itself do not require Playwright.</p>
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#use-syn-inline-for-a-wrapping-cluster">Use syn-inline for a wrapping cluster</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#use-syn-sidecar-for-an-intrinsic-main-aside">Use syn-sidecar for an intrinsic main + aside</a>
-<a class="docs-article-toc-link docs-article-toc-2" href="#fluid-spacing-and-a-copyable-intrinsic-layout-cookbook-unreleased-alpha5">Fluid spacing and a copyable intrinsic layout cookbook (unreleased alpha.5)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#responsive-spacing-and-intrinsic-layouts-unreleased-alpha5">Responsive spacing and intrinsic layouts (unreleased alpha.5)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#vertical-stack-article-or-onboarding-steps">Vertical stack: article or onboarding steps</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#wrapping-navigation-and-filter-actions">Wrapping navigation and filter actions</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#responsive-main-content-and-complementary-aside">Responsive main content and complementary aside</a>
@@ -248,7 +248,7 @@ The release CSS and the example itself do not require Playwright.</p>
             <nav aria-label="On this page (mobile)">
 <a class="docs-article-toc-link docs-article-toc-2" href="#use-syn-inline-for-a-wrapping-cluster">Use syn-inline for a wrapping cluster</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#use-syn-sidecar-for-an-intrinsic-main-aside">Use syn-sidecar for an intrinsic main + aside</a>
-<a class="docs-article-toc-link docs-article-toc-2" href="#fluid-spacing-and-a-copyable-intrinsic-layout-cookbook-unreleased-alpha5">Fluid spacing and a copyable intrinsic layout cookbook (unreleased alpha.5)</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#responsive-spacing-and-intrinsic-layouts-unreleased-alpha5">Responsive spacing and intrinsic layouts (unreleased alpha.5)</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#vertical-stack-article-or-onboarding-steps">Vertical stack: article or onboarding steps</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#wrapping-navigation-and-filter-actions">Wrapping navigation and filter actions</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#responsive-main-content-and-complementary-aside">Responsive main content and complementary aside</a>

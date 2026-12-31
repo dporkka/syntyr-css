@@ -3,8 +3,8 @@
    No images, web fonts, JavaScript, canvas or external network requests. */
 .syn-root .syn-block-asset {
   position:relative;isolation:isolate;min-width:0;min-height:8rem;overflow:hidden;
-  display:flex;flex-direction:column;align-items:flex-start;justify-content:end;gap:.3rem;
-  padding:1.05rem;border:1px solid var(--syn-frame);border-radius:var(--syn-radius);
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:end;gap:var(--syn-spacing-4, .25rem);
+  padding:var(--syn-spacing-16, 1rem);border:1px solid var(--syn-frame);border-radius:var(--syn-radius);
   background-color:var(--syn-surface);color:var(--syn-text);
 }
 .syn-root .syn-block-asset>strong,.syn-root .syn-block-asset>span {position:relative;z-index:1}
@@ -29,7 +29,7 @@
    Decorative backgrounds remain visible beyond the caption. */
 .syn-root :is(.syn-block-asset--fine-grid,.syn-block-asset--dot-field,.syn-block-asset--diagonal)>span {
   background:var(--syn-surface);
-  padding:.2rem .35rem;
+  padding:var(--syn-spacing-4, .25rem) var(--syn-spacing-4, .25rem);
   border-radius:.2rem;
 }
 /* asset: radar */

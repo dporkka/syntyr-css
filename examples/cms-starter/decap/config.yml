@@ -26,7 +26,7 @@ collections:
           - name: theme
             label: Syntyr theme
             widget: select
-            options: [studio, grid, noir, industrial, terminal, corporate, minimal]
+            options: [studio, grid, noir, industrial, terminal, corporate, minimal, paper, graphite, sage, carbon, midnight, dim, obsidian, amethyst]
           - name: sections
             label: Page sections
             widget: list

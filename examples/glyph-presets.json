@@ -1,0 +1,616 @@
+[
+  {
+    "id": "braille-orbit",
+    "family": "braille",
+    "name": "Braille orbit",
+    "frames": [
+      "⠉",
+      "⠙",
+      "⠘",
+      "⠸",
+      "⠰",
+      "⠴",
+      "⠤",
+      "⠦"
+    ]
+  },
+  {
+    "id": "braille-density",
+    "family": "braille",
+    "name": "Braille density",
+    "frames": [
+      "⠁",
+      "⠃",
+      "⠇",
+      "⡇",
+      "⣇",
+      "⣧",
+      "⣷",
+      "⣿"
+    ]
+  },
+  {
+    "id": "braille-sweep",
+    "family": "braille",
+    "name": "Braille sweep",
+    "frames": [
+      "⠇",
+      "⠧",
+      "⠶",
+      "⠴",
+      "⠸",
+      "⠼",
+      "⠛",
+      "⠋"
+    ]
+  },
+  {
+    "id": "braille-wave",
+    "family": "braille",
+    "name": "Braille wave",
+    "frames": [
+      "⠁⠂⠄⡀",
+      "⠂⠄⡀⠁",
+      "⠄⡀⠁⠂",
+      "⡀⠁⠂⠄"
+    ]
+  },
+  {
+    "id": "braille-scanner",
+    "family": "braille",
+    "name": "Braille scanner",
+    "frames": [
+      "⣿⠁⠁⠁",
+      "⠁⣿⠁⠁",
+      "⠁⠁⣿⠁",
+      "⠁⠁⠁⣿"
+    ]
+  },
+  {
+    "id": "braille-pairs",
+    "family": "braille",
+    "name": "Braille paired dots",
+    "frames": [
+      "⠃⠘",
+      "⠆⠰",
+      "⡄⢠",
+      "⠉⠉"
+    ]
+  },
+  {
+    "id": "ascii-spinner",
+    "family": "ascii",
+    "name": "ASCII rotor",
+    "frames": [
+      "|",
+      "/",
+      "-",
+      "\\"
+    ]
+  },
+  {
+    "id": "ascii-scan",
+    "family": "ascii",
+    "name": "ASCII scanner",
+    "frames": [
+      "[>...]",
+      "[.>..]",
+      "[..>.]",
+      "[...>]"
+    ]
+  },
+  {
+    "id": "ascii-ping",
+    "family": "ascii",
+    "name": "ASCII ping",
+    "frames": [
+      "(.)",
+      "(o)",
+      "(O)",
+      "(*)"
+    ]
+  },
+  {
+    "id": "ascii-wave",
+    "family": "ascii",
+    "name": "ASCII wave",
+    "frames": [
+      ".-~^",
+      "-~^.",
+      "~^.-",
+      "^.-~"
+    ]
+  },
+  {
+    "id": "ascii-packets",
+    "family": "ascii",
+    "name": "ASCII packets",
+    "frames": [
+      "[=   ]",
+      "[ =  ]",
+      "[  = ]",
+      "[   =]"
+    ]
+  },
+  {
+    "id": "ascii-terminal",
+    "family": "ascii",
+    "name": "ASCII terminal activity",
+    "frames": [
+      ">_",
+      ">~",
+      ">-",
+      ">="
+    ]
+  },
+  {
+    "id": "glyph-quarter",
+    "family": "unicode",
+    "name": "Quarter-circle orbit",
+    "frames": [
+      "◴",
+      "◷",
+      "◶",
+      "◵"
+    ]
+  },
+  {
+    "id": "glyph-arrows",
+    "family": "unicode",
+    "name": "Arrow orbit",
+    "frames": [
+      "↑",
+      "↗",
+      "→",
+      "↘",
+      "↓",
+      "↙",
+      "←",
+      "↖"
+    ]
+  },
+  {
+    "id": "glyph-blocks",
+    "family": "unicode",
+    "name": "Block intensity",
+    "frames": [
+      "▁",
+      "▂",
+      "▃",
+      "▄",
+      "▅",
+      "▆",
+      "▇",
+      "█"
+    ]
+  },
+  {
+    "id": "glyph-diamond",
+    "family": "unicode",
+    "name": "Diamond motion",
+    "frames": [
+      "◇",
+      "◈",
+      "◆",
+      "◊"
+    ]
+  },
+  {
+    "id": "glyph-meter",
+    "family": "unicode",
+    "name": "Block wave",
+    "frames": [
+      "▁▄█▄",
+      "▄█▄▁",
+      "█▄▁▄",
+      "▄▁▄█"
+    ]
+  },
+  {
+    "id": "glyph-radar",
+    "family": "unicode",
+    "name": "Radar sweep",
+    "frames": [
+      "◐",
+      "◓",
+      "◑",
+      "◒"
+    ]
+  },
+  {
+    "id": "braille-column",
+    "family": "braille",
+    "name": "Column rise",
+    "frames": [
+      "⡀",
+      "⡄",
+      "⡆",
+      "⡇"
+    ]
+  },
+  {
+    "id": "braille-fall",
+    "family": "braille",
+    "name": "Column fall",
+    "frames": [
+      "⢸",
+      "⢰",
+      "⢠",
+      "⢀"
+    ]
+  },
+  {
+    "id": "braille-dual",
+    "family": "braille",
+    "name": "Dual column rise",
+    "frames": [
+      "⣀",
+      "⣤",
+      "⣶",
+      "⣿"
+    ]
+  },
+  {
+    "id": "braille-edge",
+    "family": "braille",
+    "name": "Edge pulse",
+    "frames": [
+      "⠉",
+      "⠿",
+      "⣿",
+      "⣀"
+    ]
+  },
+  {
+    "id": "braille-cross",
+    "family": "braille",
+    "name": "Cross sweep",
+    "frames": [
+      "⠒",
+      "⠶",
+      "⣶",
+      "⣭"
+    ]
+  },
+  {
+    "id": "braille-signal",
+    "family": "braille",
+    "name": "Signal relay",
+    "frames": [
+      "⠉⠁⠁",
+      "⠁⠉⠁",
+      "⠁⠁⠉",
+      "⠒⠒⠒"
+    ]
+  },
+  {
+    "id": "braille-comet",
+    "family": "braille",
+    "name": "Comet trail",
+    "frames": [
+      "⣿⠄⠂⠁",
+      "⠁⣿⠄⠂",
+      "⠂⠁⣿⠄",
+      "⠄⠂⠁⣿"
+    ]
+  },
+  {
+    "id": "braille-fan",
+    "family": "braille",
+    "name": "Fan spread",
+    "frames": [
+      "⠁⠁⠁",
+      "⠂⣿⠂",
+      "⠆⣿⠰",
+      "⣿⠶⣿"
+    ]
+  },
+  {
+    "id": "braille-ripple",
+    "family": "braille",
+    "name": "Ripple",
+    "frames": [
+      "⠁⣿⠁",
+      "⠶⠶⠶",
+      "⣿⠁⣿",
+      "⠉⠉⠉"
+    ]
+  },
+  {
+    "id": "braille-grid",
+    "family": "braille",
+    "name": "Grid shift",
+    "frames": [
+      "⠿⠤⠿",
+      "⠤⠿⠤",
+      "⣀⣶⣀",
+      "⣶⣀⣶"
+    ]
+  },
+  {
+    "id": "braille-spectrum",
+    "family": "braille",
+    "name": "Spectrum",
+    "frames": [
+      "⡀⡄⡆⡇",
+      "⡄⡆⡇⡀",
+      "⡆⡇⡀⡄",
+      "⡇⡀⡄⡆"
+    ]
+  },
+  {
+    "id": "braille-binary",
+    "family": "braille",
+    "name": "Binary exchange",
+    "frames": [
+      "⠁⠂⠁⠂",
+      "⠂⠁⠂⠁",
+      "⠁⠁⠂⠂",
+      "⠂⠂⠁⠁"
+    ]
+  },
+  {
+    "id": "ascii-bounce",
+    "family": "ascii",
+    "name": "Bouncing dot",
+    "frames": [
+      "[o   ]",
+      "[ o  ]",
+      "[  o ]",
+      "[   o]"
+    ]
+  },
+  {
+    "id": "ascii-expand",
+    "family": "ascii",
+    "name": "Expansion",
+    "frames": [
+      ".",
+      "+",
+      "*",
+      "#"
+    ]
+  },
+  {
+    "id": "ascii-buffer",
+    "family": "ascii",
+    "name": "Buffer fill",
+    "frames": [
+      "[=...]",
+      "[==..]",
+      "[===.]",
+      "[====]"
+    ]
+  },
+  {
+    "id": "ascii-route",
+    "family": "ascii",
+    "name": "Route trace",
+    "frames": [
+      "o---",
+      "-o--",
+      "--o-",
+      "---o"
+    ]
+  },
+  {
+    "id": "ascii-antenna",
+    "family": "ascii",
+    "name": "Antenna",
+    "frames": [
+      "/|",
+      "-|",
+      "|/",
+      "|-"
+    ]
+  },
+  {
+    "id": "ascii-brackets",
+    "family": "ascii",
+    "name": "Bracket pulse",
+    "frames": [
+      "[.]",
+      "[+]",
+      "[*]",
+      "[#]"
+    ]
+  },
+  {
+    "id": "ascii-clock",
+    "family": "ascii",
+    "name": "Clock hands",
+    "frames": [
+      "^",
+      ">",
+      "v",
+      "<"
+    ]
+  },
+  {
+    "id": "ascii-signal",
+    "family": "ascii",
+    "name": "Signal strength",
+    "frames": [
+      ".   ",
+      ":.  ",
+      "::. ",
+      ":::."
+    ]
+  },
+  {
+    "id": "ascii-queue",
+    "family": "ascii",
+    "name": "Queue shift",
+    "frames": [
+      ">...",
+      ".>..",
+      "..>.",
+      "...>"
+    ]
+  },
+  {
+    "id": "ascii-flow",
+    "family": "ascii",
+    "name": "Data flow",
+    "frames": [
+      "=>..",
+      ".=>.",
+      "..=>",
+      ">..="
+    ]
+  },
+  {
+    "id": "ascii-merge",
+    "family": "ascii",
+    "name": "Merge trace",
+    "frames": [
+      ">--<",
+      "-><-",
+      "-<>-",
+      "<-->"
+    ]
+  },
+  {
+    "id": "ascii-bits",
+    "family": "ascii",
+    "name": "Bit sweep",
+    "frames": [
+      "1000",
+      "0100",
+      "0010",
+      "0001"
+    ]
+  },
+  {
+    "id": "glyph-clock",
+    "family": "unicode",
+    "name": "Clock sweep",
+    "frames": [
+      "◔",
+      "◑",
+      "◕",
+      "●"
+    ]
+  },
+  {
+    "id": "glyph-circle",
+    "family": "unicode",
+    "name": "Circle pulse",
+    "frames": [
+      "○",
+      "◌",
+      "◉",
+      "●"
+    ]
+  },
+  {
+    "id": "glyph-square",
+    "family": "unicode",
+    "name": "Square density",
+    "frames": [
+      "□",
+      "▧",
+      "▩",
+      "■"
+    ]
+  },
+  {
+    "id": "glyph-triangle",
+    "family": "unicode",
+    "name": "Triangle orbit",
+    "frames": [
+      "▲",
+      "▶",
+      "▼",
+      "◀"
+    ]
+  },
+  {
+    "id": "glyph-bars",
+    "family": "unicode",
+    "name": "Equalizer",
+    "frames": [
+      "▁▅▃█",
+      "▃█▁▅",
+      "█▃▅▁",
+      "▅▁█▃"
+    ]
+  },
+  {
+    "id": "glyph-sparkline",
+    "family": "unicode",
+    "name": "Sparkline shift",
+    "frames": [
+      "▁▂▅█",
+      "▂▅█▁",
+      "▅█▁▂",
+      "█▁▂▅"
+    ]
+  },
+  {
+    "id": "glyph-packet",
+    "family": "unicode",
+    "name": "Packet trace",
+    "frames": [
+      "◆···",
+      "·◆··",
+      "··◆·",
+      "···◆"
+    ]
+  },
+  {
+    "id": "glyph-diamond-wave",
+    "family": "unicode",
+    "name": "Diamond wave",
+    "frames": [
+      "◇◆◇◇",
+      "◇◇◆◇",
+      "◇◇◇◆",
+      "◆◇◇◇"
+    ]
+  },
+  {
+    "id": "glyph-vertical",
+    "family": "unicode",
+    "name": "Vertical fill",
+    "frames": [
+      "▂",
+      "▄",
+      "▆",
+      "█"
+    ]
+  },
+  {
+    "id": "glyph-horizontal",
+    "family": "unicode",
+    "name": "Horizontal fill",
+    "frames": [
+      "▎",
+      "▍",
+      "▋",
+      "▉"
+    ]
+  },
+  {
+    "id": "glyph-quadrant",
+    "family": "unicode",
+    "name": "Quadrant fill",
+    "frames": [
+      "▖",
+      "▙",
+      "▛",
+      "█"
+    ]
+  },
+  {
+    "id": "glyph-corner",
+    "family": "unicode",
+    "name": "Corner orbit",
+    "frames": [
+      "┌",
+      "┐",
+      "┘",
+      "└"
+    ]
+  }
+]

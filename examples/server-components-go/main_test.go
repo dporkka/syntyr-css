@@ -10,7 +10,7 @@ import (
 
 func request(method, path string) *httptest.ResponseRecorder {
 	r := httptest.NewRecorder()
-	newHandler("../../dist").ServeHTTP(r, httptest.NewRequest(method, path, nil))
+	newHandler(defaultDistDir()).ServeHTTP(r, httptest.NewRequest(method, path, nil))
 	return r
 }
 
@@ -133,6 +133,38 @@ func TestAssetMethodsAreGETOrHEADOnly(t *testing.T) {
 		res := request(method, "/assets/syntyr.core.css")
 		if res.Code != http.StatusOK {
 			t.Errorf("%s asset: %d", method, res.Code)
+		}
+	}
+}
+
+func TestCoreCSSRouteServesOnlyTheExplicitAsset(t *testing.T) {
+	handler := newHandler(defaultDistDir())
+	for _, tc := range []struct {
+		method, path string
+		status       int
+	}{
+		{"GET", "/assets/syntyr.core.css", 200},
+		{"HEAD", "/assets/syntyr.core.css", 200},
+		{"POST", "/assets/syntyr.core.css", 405},
+		{"GET", "/assets/", 404},
+		{"GET", "/assets/secret.css", 404},
+	} {
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, httptest.NewRequest(tc.method, tc.path, nil))
+		if response.Code != tc.status {
+			t.Fatalf("%s %s: got %d want %d", tc.method, tc.path, response.Code, tc.status)
+		}
+		if tc.status == 200 && tc.method == "GET" {
+			if !strings.Contains(response.Body.String(), "--syn-") ||
+				!strings.HasPrefix(response.Header().Get("Content-Type"), "text/css") {
+				t.Fatal("wrong asset payload or media type")
+			}
+			if len(embeddedCoreCSS) > 0 && response.Body.String() != string(embeddedCoreCSS) {
+				t.Fatal("embedded asset differs from served CSS")
+			}
+		}
+		if tc.method == "HEAD" && response.Body.Len() != 0 {
+			t.Fatal("HEAD returned body")
 		}
 	}
 }

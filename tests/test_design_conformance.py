@@ -13,10 +13,10 @@ SOURCE = ROOT / "src/tokens.css"
 
 
 class DesignConformanceTest(unittest.TestCase):
-    def test_all_seven_named_palettes_pass_accessible_semantic_pairs(self):
+    def test_all_fifteen_named_palettes_pass_accessible_semantic_pairs(self):
         report = design_conformance.audit(SOURCE.read_text(encoding="utf-8"))
         self.assertEqual(set(report["palettes"]), {
-            "studio", "grid", "noir", "industrial", "terminal", "corporate", "minimal"
+            "studio", "grid", "noir", "industrial", "terminal", "corporate", "minimal", "paper", "graphite", "sage", "carbon", "midnight", "dim", "obsidian", "amethyst"
         })
         self.assertTrue(report["ok"], report["failures"])
         for palette in report["palettes"].values():
@@ -30,7 +30,7 @@ class DesignConformanceTest(unittest.TestCase):
     def test_detects_low_contrast_primary_action_in_any_theme(self):
         css = SOURCE.read_text(encoding="utf-8").replace(
             "--syn-on-accent: #ffffff;",
-            "--syn-on-accent: #2458c6;",
+            "--syn-on-accent: #304ffe;",
             1,
         )
         report = design_conformance.audit(css)
@@ -43,7 +43,7 @@ class DesignConformanceTest(unittest.TestCase):
     def test_comment_cannot_mask_active_low_contrast_color(self):
         css = SOURCE.read_text(encoding="utf-8").replace(
             "--syn-on-accent: #ffffff;",
-            "--syn-on-accent: #2458c6;\n"
+            "--syn-on-accent: #304ffe;\n"
             "/*\n"
             "  --syn-on-accent: #ffffff;\n"
             "*/",
@@ -58,7 +58,7 @@ class DesignConformanceTest(unittest.TestCase):
         ), report["failures"])
 
     def test_missing_semantic_token_is_failure_not_a_skipped_check(self):
-        css = SOURCE.read_text(encoding="utf-8").replace("--syn-muted: #4b5d76;", "", 1)
+        css = SOURCE.read_text(encoding="utf-8").replace("--syn-muted: #52525b;", "", 1)
         report = design_conformance.audit(css)
         self.assertFalse(report["ok"])
         self.assertTrue(any(
@@ -69,7 +69,7 @@ class DesignConformanceTest(unittest.TestCase):
 
     def test_cli_json_uses_nonzero_exit_on_contrast_regression(self):
         css = SOURCE.read_text(encoding="utf-8").replace(
-            "--syn-on-accent: #ffffff;", "--syn-on-accent: #2458c6;", 1
+            "--syn-on-accent: #ffffff;", "--syn-on-accent: #304ffe;", 1
         )
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "colors.css"

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liveview-form",
+  "type": "registry:item",
+  "title": "Phoenix LiveView form and HEEx primitives",
+  "description": "MIT heex source recipe for an existing liveview host; host owns rendering, validation, security and lifecycle.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://syntyr-css.pages.dev/registry/r/core.json",
+    "https://syntyr-css.pages.dev/registry/r/server.json"
+  ],
+  "files": [
+    {
+      "path": "examples/server-rendered/liveview.heex",
+      "type": "registry:file",
+      "target": "~/syntyr/server/liveview/liveview.heex",
+      "content": "<%!-- Copy into a Phoenix LiveView template; the LiveView supplies @name/@error and\n     handles the validate/save events. Keep the .syn-root outside LiveView replace targets. --%>\n<section class=\"syn-root\" data-syn-theme=\"studio\">\n  <article class=\"syn-panel\">\n    <h2 class=\"syn-heading\">New campaign</h2>\n    <form id=\"campaign-form\" class=\"syn-form\" phx-change=\"validate\" phx-submit=\"save\">\n      <div class=\"syn-field\">\n        <label class=\"syn-label\" for=\"campaign-name\">Campaign name</label>\n        <input\n          id=\"campaign-name\"\n          name=\"campaign[name]\"\n          class=\"syn-input\"\n          value={@name}\n          aria-invalid={if @error, do: \"true\", else: \"false\"}\n          aria-describedby={if @error, do: \"campaign-name-error\", else: nil}\n        />\n        <p :if={@error} id=\"campaign-name-error\" class=\"syn-error\">{@error}</p>\n      </div>\n      <button type=\"submit\" class=\"syn-button syn-button--primary\" phx-disable-with=\"Saving...\">\n        Save campaign\n      </button>\n    </form>\n  </article>\n</section>\n"
+    },
+    {
+      "path": "examples/server-rendered/liveview_components.ex",
+      "type": "registry:file",
+      "target": "~/syntyr/server/liveview/liveview_components.ex",
+      "content": "defmodule Syntyr.ServerComponents do\n  @moduledoc \"Copy-owned HEEx primitives. The host owns validation, actions and lifecycle.\"\n  use Phoenix.Component\n\n  attr :type, :string, default: \"button\", values: [\"button\", \"submit\"]\n  attr :primary, :boolean, default: false\n  attr :disabled, :boolean, default: false\n  attr :phx_disable_with, :string, default: nil\n  slot :inner_block, required: true\n\n  def button(assigns) do\n    ~H\"\"\"\n    <button type={if @type == \"submit\", do: \"submit\", else: \"button\"}\n            class={[\"syn-button\", @primary && \"syn-button--primary\"]}\n            disabled={@disabled} phx-disable-with={@phx_disable_with}>\n      {render_slot(@inner_block)}\n    </button>\n    \"\"\"\n  end\n\n  attr :id, :string, required: true\n  attr :name, :string, required: true\n  attr :label, :string, required: true\n  attr :value, :string, default: \"\"\n  attr :error, :string, default: nil\n  attr :help, :string, default: nil\n\n  def field(assigns) do\n    ~H\"\"\"\n    <div class=\"syn-field\" data-syn-state={if @error, do: \"error\", else: nil}>\n      <label class=\"syn-label\" for={@id}>{@label}</label>\n      <input class=\"syn-input\" type=\"text\" id={@id} name={@name} value={@value}\n             aria-invalid={if @error, do: \"true\", else: \"false\"}\n             aria-describedby={if @error, do: @id <> \"-error\", else: if(@help, do: @id <> \"-help\", else: nil)} />\n      <p :if={@error} class=\"syn-error\" id={@id <> \"-error\"}>{@error}</p>\n      <p :if={!@error && @help} class=\"syn-help\" id={@id <> \"-help\"}>{@help}</p>\n    </div>\n    \"\"\"\n  end\nend\n"
+    },
+    {
+      "path": "LICENSE",
+      "type": "registry:file",
+      "target": "~/syntyr/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Syntyr CSS contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    }
+  ],
+  "meta": {
+    "syntyrVersion": "0.3.0-alpha.5",
+    "source": "MIT source candidate",
+    "runtimeJavaScript": false,
+    "framework": "liveview",
+    "templateFormat": "heex",
+    "lifecycle": "host-managed",
+    "qualification": "source-recipe",
+    "requiresExistingHost": true,
+    "fileDigests": {
+      "~/syntyr/server/liveview/liveview.heex": "40c54a4fb9218c3c89ae2117f766d006377d1ee5db576c8ed99d97bd0d83048c",
+      "~/syntyr/server/liveview/liveview_components.ex": "fc6156f6a8107aaf16f7524c7c4068ed624ea77bfac8b766f8323f5ea4a03f81",
+      "~/syntyr/LICENSE": "42f56369ac06362dbfe433d2d50b178bf74c369a55ea22337ab40fd9433521bf"
+    }
+  },
+  "docs": "Experimental source-candidate asset. Review exact version, HTML routes, keyboard behavior and integration before production use. Native recipe: host integration and runtime qualification required."
+}

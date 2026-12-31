@@ -1,0 +1,40 @@
+package main
+
+// Opt-in example reuses the existing escaped field, notice, table and pagination.
+templ DatastarWorkspace(data PageData) {
+    <div id="resource-workspace" class="syn-stack">
+        <form method="get" action="/datastar" role="search" class="syn-form" { datastarFormAttrs()... }>
+            @Field(data.Query)
+            @Button(data.SearchButton)
+            <output role="status" { datastarLoadingAttrs()... }>Searching…</output>
+        </form>
+        @Notice(data.Notice)
+        if data.ShowResults {
+            <section aria-label="Search results" role="region" aria-live="polite" class="syn-stack">
+                @Table(data.Records)
+                @Pagination(data.Pager)
+            </section>
+        }
+    </div>
+}
+
+templ DatastarPage(data PageData, hasRuntime bool) {
+    <!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <title>Optional Datastar — Syntyr Go templ</title>
+            <link rel="stylesheet" href="/assets/syntyr.core.css"/>
+            if hasRuntime {
+                <script type="module" src="/assets/datastar-v1.0.5.js"></script>
+            }
+        </head>
+        <body class="syn-root syn-page" data-syn-theme="studio">
+            <main class="syn-shell syn-stack">
+                <header><h1 class="syn-heading">Resource search</h1><p>Synthetic read-only data; native GET with optional Datastar Core.</p></header>
+                @DatastarWorkspace(data)
+            </main>
+        </body>
+    </html>
+}

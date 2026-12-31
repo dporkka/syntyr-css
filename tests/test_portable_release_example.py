@@ -49,6 +49,24 @@ class PortableReleaseExampleTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertIn(path, FILES)
 
+    def test_packaged_ascii_guide_contains_all_local_stylesheets(self):
+        guide = "docs/ascii-effects.html"
+        tags = Tags()
+        tags.feed((ROOT / guide).read_text(encoding="utf-8"))
+        self.assertIn(guide, FILES)
+        self.assertTrue(tags.stylesheets)
+        with tempfile.TemporaryDirectory(prefix="syntyr-ascii-zip-") as tmp:
+            target = Path(tmp) / "release.zip"
+            package(target)
+            with ZipFile(target) as archive:
+                members = set(archive.namelist())
+                entry = next(name for name in members if name.endswith("/" + guide))
+                prefix = entry.removesuffix(guide)
+                for ref in tags.stylesheets:
+                    with self.subTest(ref=ref):
+                        asset = (ROOT / "docs" / ref).resolve().relative_to(ROOT).as_posix()
+                        self.assertIn(prefix + asset, members)
+
     def test_actual_archive_extracts_as_self_contained_demo(self):
         with tempfile.TemporaryDirectory(prefix="syntyr-portable-zip-") as tmp:
             archive_path = Path(tmp) / "release.zip"

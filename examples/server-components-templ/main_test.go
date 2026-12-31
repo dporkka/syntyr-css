@@ -89,7 +89,7 @@ func TestHTTPBoundaries(t *testing.T) {
 		{http.MethodGet, "/missing", 404}, {http.MethodPost, "/", 405},
 	} {
 		recorder := httptest.NewRecorder()
-		newHandler("../../dist").ServeHTTP(recorder, httptest.NewRequest(test.method, test.path, nil))
+		newHandler(defaultDistDir()).ServeHTTP(recorder, httptest.NewRequest(test.method, test.path, nil))
 		if recorder.Code != test.status {
 			t.Errorf("%s %s: %d", test.method, test.path, recorder.Code)
 		}
@@ -125,9 +125,41 @@ func TestRejectedTemplSearchHidesResultsAndPagination(t *testing.T) {
 func TestMalformedTemplQueryReturns400(t *testing.T) {
 	for _, path := range []string{"/?q=CRM&page=%ZZ", "/?q=%ZZ", "/?q=CRM%"} {
 		rec := httptest.NewRecorder()
-		newHandler("../../dist").ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
+		newHandler(defaultDistDir()).ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
 		if rec.Code != 400 {
 			t.Errorf("%s: got %d", path, rec.Code)
+		}
+	}
+}
+
+func TestCoreCSSRouteServesOnlyTheExplicitAsset(t *testing.T) {
+	handler := newHandler(defaultDistDir())
+	for _, tc := range []struct {
+		method, path string
+		status       int
+	}{
+		{"GET", "/assets/syntyr.core.css", 200},
+		{"HEAD", "/assets/syntyr.core.css", 200},
+		{"POST", "/assets/syntyr.core.css", 405},
+		{"GET", "/assets/", 404},
+		{"GET", "/assets/secret.css", 404},
+	} {
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, httptest.NewRequest(tc.method, tc.path, nil))
+		if response.Code != tc.status {
+			t.Fatalf("%s %s: got %d want %d", tc.method, tc.path, response.Code, tc.status)
+		}
+		if tc.status == 200 && tc.method == "GET" {
+			if !strings.Contains(response.Body.String(), "--syn-") ||
+				!strings.HasPrefix(response.Header().Get("Content-Type"), "text/css") {
+				t.Fatal("wrong asset payload or media type")
+			}
+			if len(embeddedCoreCSS) > 0 && response.Body.String() != string(embeddedCoreCSS) {
+				t.Fatal("embedded asset differs from served CSS")
+			}
+		}
+		if tc.method == "HEAD" && response.Body.Len() != 0 {
+			t.Fatal("HEAD returned body")
 		}
 	}
 }

@@ -9,6 +9,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import argparse
 import os
+import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -28,6 +30,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--package", default="shadcn@4.23.0")
     parser.add_argument("--cli-bin", type=str, help="Already installed shadcn CLI; avoid npx/npm fetch")
+    parser.add_argument("--react-only", action="store_true", help="Test the React source export without repeating universal smoke cases")
     args = parser.parse_args()
     # Preserve PATH lookup for bare names; paths containing a directory are
     # anchored before the child process switches to an isolated consumer cwd.
@@ -47,9 +50,10 @@ def main():
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
-            for block, modules in (("faq", ("core",)),
-                                   ("hero-product", ("core", "recipes")),
-                                   ("resource-workspace", ("core", "recipes"))):
+            universal_cases = (("faq", ("core",)),
+                               ("hero-product", ("core", "recipes")),
+                               ("resource-workspace", ("core", "recipes")))
+            for block, modules in (() if args.react_only else universal_cases):
                 consumer = temp / block
                 consumer.mkdir()
                 command = ([cli_bin, "add", f"{base_url}/{block}.json", "--yes"]
@@ -74,6 +78,36 @@ def main():
                 if (consumer / "package.json").exists() or (consumer / "node_modules").exists():
                     raise AssertionError("Universal registry unexpectedly created a runtime package")
                 print(f"PASS {block}: HTML and {len(modules)} exact CSS modules, zero runtime packages")
+            consumer = temp / "react-primitives"
+            consumer.mkdir()
+            fixture = ROOT / "examples/syntyr-shadcn-react"
+            shutil.copyfile(fixture / "components.json", consumer / "components.json")
+            (consumer / "src").mkdir()
+            (consumer / "src/index.css").write_text("")
+            (consumer / "tsconfig.json").write_text(json.dumps({
+                "compilerOptions": {"jsx": "react-jsx", "paths": {"@/*": ["./src/*"]}}
+            }))
+            manifest = {"name": "react-export-smoke", "private": True,
+                        "dependencies": {"react": "^19.0.0", "react-dom": "^19.0.0"}}
+            (consumer / "package.json").write_text(json.dumps(manifest))
+            command = ([cli_bin, "add", f"{base_url}/react-primitives.json", "--yes"]
+                       if cli_bin else
+                       ["npx", "--yes", args.package, "add", f"{base_url}/react-primitives.json", "--yes"])
+            result = subprocess.run(command, cwd=consumer, capture_output=True, text=True, timeout=120)
+            if result.returncode:
+                raise RuntimeError(f"shadcn failed for react-primitives:\n{result.stdout}\n{result.stderr}")
+            for installed, source in (
+                ("syntyr/react/primitives.tsx", "packages/react/src/index.tsx"),
+                ("syntyr/css/syntyr.core.css", "dist/syntyr.core.css"),
+                ("syntyr/LICENSE", "LICENSE"),
+            ):
+                if (consumer / installed).read_bytes() != (ROOT / source).read_bytes():
+                    raise AssertionError(f"Installed source mismatch: {installed}")
+            if json.loads((consumer / "package.json").read_text()) != manifest:
+                raise AssertionError("React registry changed host dependencies")
+            if (consumer / "node_modules").exists():
+                raise AssertionError("React registry installed dependencies")
+            print("PASS react-primitives: exact TSX, CSS and MIT license; host dependencies unchanged")
         finally:
             server.shutdown()
             server.server_close()

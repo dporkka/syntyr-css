@@ -12,8 +12,10 @@ import re
 import sys
 
 if __package__:
+    from .export_figma_handoff import resolve_reference
     from .export_ecosystem_adapters import COLORS, PALETTES, read_palettes, REM_VALUE
 else:
+    from export_figma_handoff import resolve_reference
     from export_ecosystem_adapters import COLORS, PALETTES, read_palettes, REM_VALUE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,7 +41,8 @@ def mobile_tokens(css: str) -> dict:
         raise ValueError("Missing scoped base Syntyr tokens")
     base = dict(DECL.findall(match.group(1)))
     palettes = read_palettes(css)
-    spaces = {str(n): to_points(base[f"--syn-space-{n}"]) for n in range(1, 6)}
+    spaces = {str(n): to_points(resolve_reference(base[f"--syn-space-{n}"], base))
+              for n in range(1, 6)}
     sizes = {size: to_points(base[f"--syn-type-{size}"])
              for size in ("xs", "sm", "base")}
     return {

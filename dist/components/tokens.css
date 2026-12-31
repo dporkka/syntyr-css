@@ -10,51 +10,89 @@
     --syn-type-base: 1rem;
     /* Type roles are independent from theme palettes and optional font loading. */
     --syn-type-body: var(--syn-type-base);
-    --syn-type-heading: clamp(1.15rem, 2.4vw, 1.55rem);
-    --syn-type-section: clamp(1.5rem, 1.25rem + 1.25vw, 2.125rem);
-    --syn-type-display: clamp(2rem, 5.5vw, 4rem);
+    --syn-type-heading: 1.25rem;
+    --syn-type-section: 1.5rem;
+    --syn-type-display: 2.5rem;
+    --syn-type-page-title: 1.75rem;
+    --syn-type-card-heading: 1rem;
     --syn-leading-body: 1.55;
     --syn-tracking-display: -.045em;
-    --syn-space-1: .375rem;
-    --syn-space-2: .75rem;
-    --syn-space-3: 1.125rem;
-    --syn-space-4: 1.75rem;
-    --syn-space-5: 2.5rem;
-    /* Opt-in fluid rhythm, with fixed fallbacks for engines without vi units.
-       Existing --syn-space-* tokens and component defaults are unchanged. */
+    /* One 4px spacing ramp at a 16px root. Use semantic roles for composition. */
+    --syn-spacing-4: .25rem;
+    --syn-spacing-8: .5rem;
+    --syn-spacing-12: .75rem;
+    --syn-spacing-16: 1rem;
+    --syn-spacing-20: 1.25rem;
+    --syn-spacing-24: 1.5rem;
+    --syn-spacing-28: 1.75rem;
+    --syn-spacing-32: 2rem;
+    --syn-spacing-36: 2.25rem;
+    --syn-spacing-40: 2.5rem;
+    --syn-spacing-44: 2.75rem;
+    --syn-spacing-48: 3rem;
+    --syn-spacing-52: 3.25rem;
+    --syn-spacing-56: 3.5rem;
+    --syn-spacing-60: 3.75rem;
+    --syn-spacing-64: 4rem;
+    --syn-spacing-72: 4.5rem;
+    --syn-spacing-80: 5rem;
+    --syn-spacing-96: 6rem;
+    --syn-spacing-112: 7rem;
+    --syn-spacing-128: 8rem;
+    --syn-spacing-160: 10rem;
+    --syn-space-1: var(--syn-spacing-4);
+    --syn-space-2: var(--syn-spacing-12);
+    --syn-space-3: var(--syn-spacing-16);
+    --syn-space-4: var(--syn-spacing-28);
+    --syn-space-5: var(--syn-spacing-40);
+    /* Compatibility names now select fixed steps at each layout breakpoint. */
     --syn-space-fluid-1: var(--syn-space-1);
     --syn-space-fluid-2: var(--syn-space-2);
     --syn-space-fluid-3: var(--syn-space-3);
     --syn-space-fluid-4: var(--syn-space-4);
-    /* Shared composition roles; independent of palette, effects and geometry. */
-    --syn-page-gutter: clamp(1rem, 3vw, 2rem);
+    --syn-page-gutter: var(--syn-spacing-16);
     --syn-content-max: 72rem;
-    --syn-section-space: clamp(2rem, 5vw, 5rem);
-    --syn-content-gap: var(--syn-space-3);
-    --syn-panel-padding-default: clamp(1rem, 2.8vw, 1.75rem);
+    --syn-section-space: var(--syn-spacing-32);
+    --syn-content-gap: var(--syn-spacing-16);
+    --syn-panel-inset: var(--syn-spacing-16);
+    --syn-panel-padding-default: var(--syn-panel-inset);
     --syn-cut: .9rem;
-    --syn-radius: .25rem;
+    --syn-radius: .5rem;
     --syn-line: 1.55;
     --syn-control-height: 2.75rem;
-    --syn-control-padding-block: .7rem;
-    --syn-row-padding-block: .7rem;
+    --syn-control-padding-block: var(--syn-spacing-12);
+    --syn-row-padding-block: var(--syn-spacing-12);
     --syn-card-padding: var(--syn-space-3);
-    --syn-shadow-sm: 0 1px 3px rgb(0 0 0 / 8%);
-    --syn-shadow-raised: 0 8px 24px rgb(0 0 0 / 12%);
-    --syn-shadow-overlay: 0 20px 70px rgb(0 0 0 / 45%);
+    --syn-shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
+    --syn-shadow-raised: 0 1px 3px rgb(0 0 0 / 5%), 0 4px 12px rgb(0 0 0 / 6%);
+    --syn-shadow-overlay: 0 4px 12px rgb(0 0 0 / 8%), 0 20px 56px rgb(0 0 0 / 18%);
     --syn-ease: cubic-bezier(.2, .8, .2, 1);
     --syn-ease-enter: cubic-bezier(.16, 1, .3, 1);
     --syn-duration-fast: 150ms;
     --syn-duration-standard: 240ms;
   }
-  /* vi is the logical viewport inline axis; no JavaScript or media queries.
-     Feature-gating also preserves fixed spacing in older CSS engines. */
-  @supports (width: 1vi) {
+  @media (min-width: 37.5em) {
     :where(.syn-root) {
-      --syn-space-fluid-1: clamp(var(--syn-space-1), calc(.25rem + .65vi), var(--syn-space-2));
-      --syn-space-fluid-2: clamp(var(--syn-space-2), calc(.5rem + 1vi), var(--syn-space-3));
-      --syn-space-fluid-3: clamp(var(--syn-space-3), calc(.75rem + 1.5vi), var(--syn-space-4));
-      --syn-space-fluid-4: clamp(var(--syn-space-4), calc(1rem + 2vi), var(--syn-space-5));
+      --syn-page-gutter: var(--syn-spacing-24);
+      --syn-content-gap: var(--syn-spacing-24);
+      --syn-section-space: var(--syn-spacing-48);
+      --syn-panel-inset: var(--syn-spacing-20);
+      --syn-space-fluid-1: var(--syn-spacing-8);
+      --syn-space-fluid-2: var(--syn-spacing-16);
+      --syn-space-fluid-3: var(--syn-spacing-24);
+      --syn-space-fluid-4: var(--syn-spacing-32);
+    }
+  }
+  @media (min-width: 52.5em) {
+    :where(.syn-root) {
+      --syn-type-section: 1.5rem;
+      --syn-type-page-title: 2rem;
+      --syn-type-display: 4rem;
+      --syn-page-gutter: var(--syn-spacing-32);
+      --syn-section-space: var(--syn-spacing-64);
+      --syn-panel-inset: var(--syn-spacing-24);
+      --syn-space-fluid-3: var(--syn-spacing-28);
+      --syn-space-fluid-4: var(--syn-spacing-40);
     }
   }
   /* Derived surfaces recompute inside nested themes, not just on the parent. */
@@ -67,8 +105,16 @@
     --syn-border-subtle: color-mix(in srgb, var(--syn-frame) 60%, transparent);
     /* These aliases recompute in nested themed regions. */
     --syn-text-subtle: var(--syn-muted);
+    --syn-type-surface: var(--syn-bg);
+    --syn-text-heading: var(--syn-text);
+    --syn-text-subheading: var(--syn-muted);
+    --syn-text-body: var(--syn-text);
+    --syn-text-caption: var(--syn-text-subtle);
+    --syn-text-link: var(--syn-accent);
     --syn-border-default: var(--syn-frame);
-    --syn-border-hover: var(--syn-frame-strong);
+    /* Interactive edges need more contrast than decorative panel dividers. */
+    --syn-border-control: var(--syn-frame-strong);
+    --syn-border-hover: var(--syn-muted);
     --syn-border-focus: var(--syn-accent);
     --syn-focus-ring: var(--syn-accent);
     --syn-surface-interactive: var(--syn-surface-hi);
@@ -76,32 +122,37 @@
     --syn-surface-pressed: var(--syn-accent-soft);
     /* Keep hover contrast identical to the approved accent/foreground pair by default. */
     --syn-primary-hover-bg: var(--syn-accent);
-    --syn-font-ui: var(--syn-font);
     --syn-font-display: var(--syn-font);
   }
   /* Compact presentation is an opt-in layout control, never a font-size override. */
   :where(.syn-root[data-syn-density="compact"], .syn-root [data-syn-density="compact"]) {
     --syn-control-height: 2.25rem;
-    --syn-control-padding-block: .3rem;
-    --syn-row-padding-block: .4rem;
+    --syn-control-padding-block: var(--syn-spacing-4);
+    --syn-row-padding-block: var(--syn-spacing-8);
     --syn-card-padding: var(--syn-space-2);
     --syn-panel-padding-default: var(--syn-space-2);
   }
   /* Explicit default restores regular spacing inside a compact ancestor. */
   :where(.syn-root[data-syn-density="comfortable"], .syn-root [data-syn-density="comfortable"]) {
     --syn-control-height: 2.75rem;
-    --syn-control-padding-block: .7rem;
-    --syn-row-padding-block: .7rem;
+    --syn-control-padding-block: var(--syn-spacing-12);
+    --syn-row-padding-block: var(--syn-spacing-12);
     --syn-card-padding: var(--syn-space-3);
-    --syn-panel-padding-default: clamp(1rem, 2.8vw, 1.75rem);
+    --syn-panel-padding-default: var(--syn-panel-inset);
   }
   /* Spacious is for form-heavy or review contexts, without scaling typography. */
   :where(.syn-root[data-syn-density="spacious"], .syn-root [data-syn-density="spacious"]) {
     --syn-control-height: 3.25rem;
-    --syn-control-padding-block: .95rem;
-    --syn-row-padding-block: 1rem;
+    --syn-control-padding-block: var(--syn-spacing-16);
+    --syn-row-padding-block: var(--syn-spacing-16);
     --syn-card-padding: var(--syn-space-4);
     --syn-panel-padding-default: var(--syn-space-4);
+  }
+  /* Touch controls use a 44px minimum even in a compact region. */
+  @media (any-pointer: coarse) {
+    :where(.syn-root[data-syn-density="compact"], .syn-root [data-syn-density="compact"]) {
+      --syn-control-height: 2.75rem;
+    }
   }
   /* Visual richness is independent of palette, geometry and density.
      Explicit values on descendants reset the inherited presentation profile. */
@@ -132,21 +183,21 @@
   /* Neutral default; named palettes override it independently. */
   :where(.syn-root, .syn-root[data-syn-theme="studio"], .syn-root [data-syn-theme="studio"]) {
     color-scheme: light;
-    --syn-bg: #f5f7fb;
+    --syn-bg: #f8f9fa;
     --syn-surface: #ffffff;
-    --syn-surface-hi: #eaf0f8;
-    --syn-text: #15233a;
-    --syn-muted: #4b5d76;
-    --syn-accent: #2458c6;
+    --syn-surface-hi: #f1f2f4;
+    --syn-text: #171717;
+    --syn-muted: #52525b;
+    --syn-accent: #304ffe;
     --syn-accent-2: #176b80;
     --syn-on-accent: #ffffff;
-    --syn-frame: #b8c6d8;
-    --syn-frame-strong: #6685b2;
+    --syn-frame: #d7d9de;
+    --syn-frame-strong: #777b86;
     --syn-danger: #ad2637;
     --syn-success: #17694b;
     --syn-warning: #92500a;
     --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
-    --syn-radius: .25rem;
+    --syn-radius: .5rem;
     --syn-cut: .9rem;
   }
   :where(.syn-root[data-syn-theme="grid"], .syn-root [data-syn-theme="grid"]) {
@@ -265,26 +316,200 @@
   }
 
 
+  :where(.syn-root[data-syn-theme="paper"], .syn-root [data-syn-theme="paper"]) {
+    color-scheme: light;
+    --syn-bg: #faf8f4;
+    --syn-surface: #ffffff;
+    --syn-surface-hi: #f0ede6;
+    --syn-text: #292722;
+    --syn-muted: #59564f;
+    --syn-accent: #3d3932;
+    --syn-accent-2: #68533c;
+    --syn-on-accent: #ffffff;
+    --syn-frame: #827c70;
+    --syn-frame-strong: #645f55;
+    --syn-danger: #a32b36;
+    --syn-success: #236044;
+    --syn-warning: #835015;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
+    --syn-radius: .25rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="graphite"], .syn-root [data-syn-theme="graphite"]) {
+    color-scheme: dark;
+    --syn-bg: #0a0a0b;
+    --syn-surface: #111214;
+    --syn-surface-hi: #1c1d21;
+    --syn-text: #f5f5f5;
+    --syn-muted: #a1a1aa;
+    --syn-accent: #91a4ff;
+    --syn-accent-2: #9fb4cc;
+    --syn-on-accent: #0a0a0b;
+    --syn-frame: #36373e;
+    --syn-frame-strong: #858895;
+    --syn-danger: #ffa9a9;
+    --syn-success: #9ce0b7;
+    --syn-warning: #f2cb86;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
+    --syn-radius: .5rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="sage"], .syn-root [data-syn-theme="sage"]) {
+    color-scheme: light;
+    --syn-bg: #f3f6f2;
+    --syn-surface: #ffffff;
+    --syn-surface-hi: #e7eee6;
+    --syn-text: #203129;
+    --syn-muted: #4c6153;
+    --syn-accent: #315e46;
+    --syn-accent-2: #526c60;
+    --syn-on-accent: #ffffff;
+    --syn-frame: #73877a;
+    --syn-frame-strong: #51695a;
+    --syn-danger: #a32d3b;
+    --syn-success: #22603c;
+    --syn-warning: #80510d;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
+    --syn-radius: .625rem;
+    --syn-cut: 0;
+  }
+
+  :where(.syn-root[data-syn-theme="carbon"], .syn-root [data-syn-theme="carbon"]) {
+    color-scheme: dark;
+    --syn-bg: #101216;
+    --syn-surface: #191D23;
+    --syn-surface-hi: #242A33;
+    --syn-text: #EEF2F7;
+    --syn-muted: #B6C0CE;
+    --syn-accent: #83B6FF;
+    --syn-accent-2: #9EDEC7;
+    --syn-on-accent: #101923;
+    --syn-frame: #606D7E;
+    --syn-frame-strong: #92A0B4;
+    --syn-danger: #FF9EA8;
+    --syn-success: #85E0B2;
+    --syn-warning: #FFD18D;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="midnight"], .syn-root [data-syn-theme="midnight"]) {
+    color-scheme: dark;
+    --syn-bg: #0A1020;
+    --syn-surface: #111B2D;
+    --syn-surface-hi: #1C2A42;
+    --syn-text: #E9F1FF;
+    --syn-muted: #B2C2DF;
+    --syn-accent: #89B4FF;
+    --syn-accent-2: #87DAD1;
+    --syn-on-accent: #08152C;
+    --syn-frame: #586D95;
+    --syn-frame-strong: #93A5C7;
+    --syn-danger: #FFACBA;
+    --syn-success: #8BE6C4;
+    --syn-warning: #FFD28B;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="dim"], .syn-root [data-syn-theme="dim"]) {
+    color-scheme: dark;
+    --syn-bg: #23252D;
+    --syn-surface: #2C303A;
+    --syn-surface-hi: #373C47;
+    --syn-text: #F1F2F5;
+    --syn-muted: #CED3DC;
+    --syn-accent: #B3A5FF;
+    --syn-accent-2: #94E3D2;
+    --syn-on-accent: #201F30;
+    --syn-frame: #728099;
+    --syn-frame-strong: #A2ADC0;
+    --syn-danger: #FFAFBA;
+    --syn-success: #91E0B8;
+    --syn-warning: #FFD28C;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="obsidian"], .syn-root [data-syn-theme="obsidian"]) {
+    color-scheme: dark;
+    --syn-bg: #000000;
+    --syn-surface: #0F1012;
+    --syn-surface-hi: #1B1C20;
+    --syn-text: #F2F4F7;
+    --syn-muted: #BBC3CE;
+    --syn-accent: #A1C9FF;
+    --syn-accent-2: #91E5D9;
+    --syn-on-accent: #031726;
+    --syn-frame: #606C7C;
+    --syn-frame-strong: #899AB0;
+    --syn-danger: #FFABAF;
+    --syn-success: #98E3C1;
+    --syn-warning: #FFD391;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+  :where(.syn-root[data-syn-theme="amethyst"], .syn-root [data-syn-theme="amethyst"]) {
+    color-scheme: dark;
+    --syn-bg: #171521;
+    --syn-surface: #211D2E;
+    --syn-surface-hi: #2E2940;
+    --syn-text: #F1EFFB;
+    --syn-muted: #CAC4DA;
+    --syn-accent: #C4A4FF;
+    --syn-accent-2: #89DBCF;
+    --syn-on-accent: #20112E;
+    --syn-frame: #675B84;
+    --syn-frame-strong: #A99BCD;
+    --syn-danger: #FFB2C2;
+    --syn-success: #98E8BD;
+    --syn-warning: #F7CD8C;
+    --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 10%, transparent);
+    --syn-radius: .375rem;
+    --syn-cut: 0;
+  }
+
   /* Opt-in system palette: Studio in light mode, Grid in dark mode.
      Engines without light-dark() fall back to the neutral Studio palette. */
   @supports (color: light-dark(white, black)) {
     :where(.syn-root[data-syn-theme="auto"], .syn-root [data-syn-theme="auto"]) {
       color-scheme: light dark;
-      --syn-bg: light-dark(#f5f7fb, #080f19);
+      --syn-bg: light-dark(#f8f9fa, #080f19);
       --syn-surface: light-dark(#ffffff, #111f2c);
-      --syn-surface-hi: light-dark(#eaf0f8, #172a3b);
-      --syn-text: light-dark(#15233a, #edf9ff);
-      --syn-muted: light-dark(#4b5d76, #adbfca);
-      --syn-accent: light-dark(#2458c6, #76e7f7);
+      --syn-surface-hi: light-dark(#f1f2f4, #172a3b);
+      --syn-text: light-dark(#171717, #edf9ff);
+      --syn-muted: light-dark(#52525b, #adbfca);
+      --syn-accent: light-dark(#304ffe, #76e7f7);
       --syn-accent-2: light-dark(#176b80, #f7b06c);
       --syn-on-accent: light-dark(#ffffff, #07121a);
-      --syn-frame: light-dark(#b8c6d8, #345569);
-      --syn-frame-strong: light-dark(#6685b2, #5086a0);
+      --syn-frame: light-dark(#d7d9de, #345569);
+      --syn-frame-strong: light-dark(#777b86, #5086a0);
       --syn-danger: light-dark(#ad2637, #ffaaa4);
       --syn-success: light-dark(#17694b, #8ce6bb);
       --syn-warning: light-dark(#92500a, #ffd08b);
       --syn-accent-soft: light-dark(color-mix(in srgb, var(--syn-accent) 9%, transparent), color-mix(in srgb, var(--syn-accent) 11%, transparent));
-      --syn-radius: .25rem;
+      --syn-radius: .5rem;
+      --syn-cut: .9rem;
+    }
+    :where(.syn-root[data-syn-theme="auto"][data-syn-auto-dark="neutral"],
+           .syn-root [data-syn-theme="auto"][data-syn-auto-dark="neutral"]) {
+      color-scheme: light dark;
+      --syn-bg: light-dark(#f8f9fa, #0a0a0b);
+      --syn-surface: light-dark(#ffffff, #111214);
+      --syn-surface-hi: light-dark(#f1f2f4, #1c1d21);
+      --syn-text: light-dark(#171717, #f5f5f5);
+      --syn-muted: light-dark(#52525b, #a1a1aa);
+      --syn-accent: light-dark(#304ffe, #91a4ff);
+      --syn-accent-2: light-dark(#176b80, #9fb4cc);
+      --syn-on-accent: light-dark(#ffffff, #0a0a0b);
+      --syn-frame: light-dark(#d7d9de, #36373e);
+      --syn-frame-strong: light-dark(#777b86, #858895);
+      --syn-danger: light-dark(#ad2637, #ffa9a9);
+      --syn-success: light-dark(#17694b, #9ce0b7);
+      --syn-warning: light-dark(#92500a, #f2cb86);
+      --syn-accent-soft: light-dark(color-mix(in srgb, var(--syn-accent) 9%, transparent), color-mix(in srgb, var(--syn-accent) 9%, transparent));
+      --syn-radius: .5rem;
       --syn-cut: .9rem;
     }
   }
@@ -302,8 +527,20 @@
   :where(.syn-root[data-syn-theme="grid"],
          .syn-root [data-syn-theme="grid"], .syn-root[data-syn-theme="terminal"],
          .syn-root [data-syn-theme="terminal"]) {
-    --syn-font-ui: var(--syn-mono);
     --syn-font-display: var(--syn-mono);
+  }
+
+  /* One canonical UI default, including explicit application-profile scopes. */
+  :where(.syn-root, .syn-root [data-syn-theme],
+         .syn-root[data-syn-typography="application"], .syn-root [data-syn-typography="application"],
+         .syn-root[data-syn-font], .syn-root [data-syn-font]) {
+    --syn-font-ui: var(--syn-font);
+  }
+  :where(.syn-root[data-syn-theme="grid"]:not([data-syn-typography="application"]):not([data-syn-font]),
+         .syn-root [data-syn-theme="grid"]:not([data-syn-typography="application"]):not([data-syn-font]),
+         .syn-root[data-syn-theme="terminal"]:not([data-syn-typography="application"]):not([data-syn-font]),
+         .syn-root [data-syn-theme="terminal"]:not([data-syn-typography="application"]):not([data-syn-font])) {
+    --syn-font-ui: var(--syn-mono);
   }
 
   /* Higher contrast preserves nested theme and intensity overrides.
@@ -320,5 +557,248 @@
       --syn-horizon-alpha: 0%;
       --syn-scanline-alpha: 0%;
     }
+  }
+
+  /* Opt-in typography profiles; named fonts are local/host-provided, never downloaded. */
+  :where(.syn-root[data-syn-font="modern-minimal"], .syn-root [data-syn-font="modern-minimal"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Inter", "Inter Variable", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="precision"], .syn-root [data-syn-font="precision"]) {
+    --syn-font: "Geist", system-ui, sans-serif;
+    --syn-font-display: "Geist", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="modern-product"], .syn-root [data-syn-font="modern-product"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Manrope", "Manrope Variable", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="soft-modern"], .syn-root [data-syn-font="soft-modern"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="friendly-saas"], .syn-root [data-syn-font="friendly-saas"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Outfit", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="professional"], .syn-root [data-syn-font="professional"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="contemporary"], .syn-root [data-syn-font="contemporary"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="clean-enterprise"], .syn-root [data-syn-font="clean-enterprise"]) {
+    --syn-font: "Public Sans", system-ui, sans-serif;
+    --syn-font-display: "Public Sans", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="bold-modern"], .syn-root [data-syn-font="bold-modern"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Space Grotesk", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="creative-studio"], .syn-root [data-syn-font="creative-studio"]) {
+    --syn-font: "Manrope", "Manrope Variable", system-ui, sans-serif;
+    --syn-font-display: "Syne", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="architectural"], .syn-root [data-syn-font="architectural"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "Montserrat", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="geometric"], .syn-root [data-syn-font="geometric"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Sora", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="approachable"], .syn-root [data-syn-font="approachable"]) {
+    --syn-font: "Open Sans", system-ui, sans-serif;
+    --syn-font-display: "Poppins", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="product-launch"], .syn-root [data-syn-font="product-launch"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Inter Tight", system-ui, sans-serif;
+  }
+  :where(.syn-root[data-syn-font="editorial"], .syn-root [data-syn-font="editorial"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "Playfair Display", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="luxury-minimal"], .syn-root [data-syn-font="luxury-minimal"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Instrument Serif", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="refined"], .syn-root [data-syn-font="refined"]) {
+    --syn-font: "DM Sans", system-ui, sans-serif;
+    --syn-font-display: "Cormorant Garamond", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="contemporary-serif"], .syn-root [data-syn-font="contemporary-serif"]) {
+    --syn-font: "Manrope", "Manrope Variable", system-ui, sans-serif;
+    --syn-font-display: "Fraunces", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="publishing"], .syn-root [data-syn-font="publishing"]) {
+    --syn-font: "Inter", "Inter Variable", system-ui, sans-serif;
+    --syn-font-display: "Newsreader", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="academic"], .syn-root [data-syn-font="academic"]) {
+    --syn-font: "Source Sans 3", system-ui, sans-serif;
+    --syn-font-display: "Source Serif 4", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="professional-editorial"], .syn-root [data-syn-font="professional-editorial"]) {
+    --syn-font: "Lato", system-ui, sans-serif;
+    --syn-font-display: "Libre Baskerville", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="wellness"], .syn-root [data-syn-font="wellness"]) {
+    --syn-font: "Nunito Sans", system-ui, sans-serif;
+    --syn-font-display: "Lora", Georgia, serif;
+  }
+  :where(.syn-root[data-syn-font="developer"], .syn-root [data-syn-font="developer"]) {
+    --syn-font: "Geist", system-ui, sans-serif;
+    --syn-font-display: "Geist", system-ui, sans-serif;
+    --syn-mono: "Geist Mono", ui-monospace, monospace;
+  }
+  :where(.syn-root[data-syn-font="engineering"], .syn-root [data-syn-font="engineering"]) {
+    --syn-font: "IBM Plex Sans", system-ui, sans-serif;
+    --syn-font-display: "IBM Plex Sans", system-ui, sans-serif;
+    --syn-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  :where(.syn-root[data-syn-text-palette="pure-minimal"], .syn-root [data-syn-text-palette="pure-minimal"]) {
+    --syn-type-surface: #FFFFFF;
+    --syn-text-heading: #000000;
+    --syn-text-subheading: #404040;
+    --syn-text-body: #404040;
+    --syn-text-caption: #595959;
+    --syn-text-link: #1D4ED8;
+  }
+  :where(.syn-root[data-syn-text-palette="soft-monochrome"], .syn-root [data-syn-text-palette="soft-monochrome"]) {
+    --syn-type-surface: #FAFAFA;
+    --syn-text-heading: #171717;
+    --syn-text-subheading: #525252;
+    --syn-text-body: #525252;
+    --syn-text-caption: #666666;
+    --syn-text-link: #404040;
+  }
+  :where(.syn-root[data-syn-text-palette="slate-professional"], .syn-root [data-syn-text-palette="slate-professional"]) {
+    --syn-type-surface: #FFFFFF;
+    --syn-text-heading: #0F172A;
+    --syn-text-subheading: #334155;
+    --syn-text-body: #475569;
+    --syn-text-caption: #586579;
+    --syn-text-link: #1D4ED8;
+  }
+  :where(.syn-root[data-syn-text-palette="warm-editorial"], .syn-root [data-syn-text-palette="warm-editorial"]) {
+    --syn-type-surface: #FAF8F4;
+    --syn-text-heading: #292524;
+    --syn-text-subheading: #57534E;
+    --syn-text-body: #57534E;
+    --syn-text-caption: #6B625B;
+    --syn-text-link: #92400E;
+  }
+  :where(.syn-root[data-syn-text-palette="corporate-navy"], .syn-root [data-syn-text-palette="corporate-navy"]) {
+    --syn-type-surface: #FFFFFF;
+    --syn-text-heading: #10213E;
+    --syn-text-subheading: #1E3A5F;
+    --syn-text-body: #475569;
+    --syn-text-caption: #586579;
+    --syn-text-link: #1D4ED8;
+  }
+  :where(.syn-root[data-syn-text-palette="natural-sage"], .syn-root [data-syn-text-palette="natural-sage"]) {
+    --syn-type-surface: #F7F9F5;
+    --syn-text-heading: #1A2E22;
+    --syn-text-subheading: #243D30;
+    --syn-text-body: #43594A;
+    --syn-text-caption: #526659;
+    --syn-text-link: #166534;
+  }
+  :where(.syn-root[data-syn-text-palette="graphite-dark"], .syn-root [data-syn-text-palette="graphite-dark"]) {
+    --syn-type-surface: #121212;
+    --syn-text-heading: #FAFAFA;
+    --syn-text-subheading: #E5E5E5;
+    --syn-text-body: #B3B3B3;
+    --syn-text-caption: #999999;
+    --syn-text-link: #93C5FD;
+  }
+  :where(.syn-root[data-syn-text-palette="midnight-blue"], .syn-root [data-syn-text-palette="midnight-blue"]) {
+    --syn-type-surface: #0B1120;
+    --syn-text-heading: #F8FAFC;
+    --syn-text-subheading: #E2E8F0;
+    --syn-text-body: #CBD5E1;
+    --syn-text-caption: #94A3B8;
+    --syn-text-link: #60A5FA;
+  }
+  :where(.syn-root[data-syn-text-palette="warm-dark"], .syn-root [data-syn-text-palette="warm-dark"]) {
+    --syn-type-surface: #1C1917;
+    --syn-text-heading: #FAFAF9;
+    --syn-text-subheading: #E7E5E4;
+    --syn-text-body: #D6D3D1;
+    --syn-text-caption: #A8A29E;
+    --syn-text-link: #FBBF24;
+  }
+  :where(.syn-root[data-syn-text-palette="oled-minimal"], .syn-root [data-syn-text-palette="oled-minimal"]) {
+    --syn-type-surface: #000000;
+    --syn-text-heading: #FFFFFF;
+    --syn-text-subheading: #E5E5E5;
+    --syn-text-body: #BDBDBD;
+    --syn-text-caption: #A3A3A3;
+    --syn-text-link: #FFFFFF;
+  }
+  :where(.syn-root[data-syn-type-scale="compact-dashboard"], .syn-root [data-syn-type-scale="compact-dashboard"]) {
+    --syn-type-display: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-section: clamp(1.0625rem, 0.9732rem + 0.4464vi, 1.375rem);
+    --syn-type-heading: clamp(1rem, 0.9643rem + 0.1786vi, 1.125rem);
+    --syn-type-body: 0.875rem;
+    --syn-type-page-title: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8750rem + 0.0000vi, 0.875rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="standard-application"], .syn-root [data-syn-type-scale="standard-application"]) {
+    --syn-type-display: clamp(1.5rem, 1.2857rem + 1.0714vi, 2.25rem);
+    --syn-type-section: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-heading: clamp(1.0625rem, 0.9732rem + 0.4464vi, 1.375rem);
+    --syn-type-body: 1rem;
+    --syn-type-page-title: clamp(1.5rem, 1.2857rem + 1.0714vi, 2.25rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8393rem + 0.1786vi, 1rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="marketing"], .syn-root [data-syn-type-scale="marketing"]) {
+    --syn-type-display: clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem);
+    --syn-type-section: clamp(1.875rem, 1.5536rem + 1.6071vi, 3rem);
+    --syn-type-heading: clamp(1.375rem, 1.1964rem + 0.8929vi, 2rem);
+    --syn-type-body: 1.125rem;
+    --syn-type-page-title: clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem);
+    --syn-type-card-heading: clamp(1rem, 0.8571rem + 0.7143vi, 1.5rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="editorial"], .syn-root [data-syn-type-scale="editorial"]) {
+    --syn-type-display: clamp(2.125rem, 1.7321rem + 1.9643vi, 3.5rem);
+    --syn-type-section: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-heading: clamp(1.25rem, 1.1071rem + 0.7143vi, 1.75rem);
+    --syn-type-body: 1.125rem;
+    --syn-type-page-title: clamp(2.125rem, 1.7321rem + 1.9643vi, 3.5rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.7500rem + 0.6250vi, 1.3125rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="expressive-display"], .syn-root [data-syn-type-scale="expressive-display"]) {
+    --syn-type-display: clamp(3.375rem, 2.6250rem + 3.7500vi, 6rem);
+    --syn-type-section: clamp(2.375rem, 1.9107rem + 2.3214vi, 4rem);
+    --syn-type-heading: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-body: 1.125rem;
+    --syn-type-page-title: clamp(3.375rem, 2.6250rem + 3.7500vi, 6rem);
+    --syn-type-card-heading: clamp(1.1875rem, 0.9911rem + 0.9821vi, 1.875rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="documentation"], .syn-root [data-syn-type-scale="documentation"]) {
+    --syn-type-display: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-section: clamp(1.3125rem, 1.1518rem + 0.8036vi, 1.875rem);
+    --syn-type-heading: clamp(1.125rem, 1.0179rem + 0.5357vi, 1.5rem);
+    --syn-type-body: 1rem;
+    --syn-type-page-title: clamp(1.625rem, 1.3750rem + 1.2500vi, 2.5rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8036rem + 0.3571vi, 1.125rem);
+    --syn-leading-body: 1.6;
+  }
+  :where(.syn-root[data-syn-type-scale="reading-optimized"], .syn-root [data-syn-type-scale="reading-optimized"]) {
+    --syn-type-display: clamp(1.6875rem, 1.4196rem + 1.3393vi, 2.625rem);
+    --syn-type-section: clamp(1.375rem, 1.1964rem + 0.8929vi, 2rem);
+    --syn-type-heading: clamp(1.125rem, 1.0179rem + 0.5357vi, 1.5rem);
+    --syn-type-body: 1.25rem;
+    --syn-type-page-title: clamp(1.6875rem, 1.4196rem + 1.3393vi, 2.625rem);
+    --syn-type-card-heading: clamp(0.875rem, 0.8036rem + 0.3571vi, 1.125rem);
+    --syn-leading-body: 1.75;
   }
 }

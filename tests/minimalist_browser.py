@@ -12,7 +12,7 @@ EXAMPLE = (ROOT / "examples/minimalist-patterns.html").as_uri()
 
 def assert_minimalist(browser, engine):
     for color_scheme, expected_bg in (
-        ("light", "rgb(245, 247, 251)"),
+        ("light", "rgb(248, 249, 250)"),
         ("dark", "rgb(8, 15, 25)"),
     ):
         context = browser.new_context(

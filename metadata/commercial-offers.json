@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog_status": "research-not-a-storefront",
   "currency": "USD",
-  "last_reviewed": "2026-11-18",
+  "last_reviewed": "2026-12-03",
   "note": "Research concepts only. Prices for non-core products are hypotheses, not offers. No payment is accepted and no premium customer deliverables are available. The MIT framework stays free.",
   "products": [
     {
@@ -41,10 +41,10 @@
       "billing_model": "one-time-proposed",
       "license_status": "draft-not-operative",
       "deliverable_ready": false,
-      "description": "Private source/preview candidate with 25 SaaS and operations screen types and 75 static theme variants. Includes governance, developer tools and collaboration screens, plus an optional local-only Go resource workflow reference. No live backend or authorized commercial download.",
+      "description": "Private source/preview candidate with 26 SaaS and operations screen types and 78 static theme variants. Includes governance, developer tools and collaboration screens, plus an optional local-only Go resource workflow reference. No live backend or authorized commercial download.",
       "details_url": "../docs/products.html",
-      "prototype_screen_types": 25,
-      "prototype_theme_variants": 75,
+      "prototype_screen_types": 26,
+      "prototype_theme_variants": 78,
       "prototype_status": "private-source-candidate"
     },
     {
@@ -56,10 +56,10 @@
       "billing_model": "one-time-proposed",
       "license_status": "draft-not-operative",
       "deliverable_ready": false,
-      "description": "Private source/preview candidate with all 25 Pro application screen types plus 17 website page types (15 pages in three original B2B SaaS, professional-services and ecommerce kits and two additional standalone previews), for 126 themed static pages. Storefront checkout is an illustrative screen only; no live orders, payments or hosted editor.",
+      "description": "Private source/preview candidate with all 26 Pro application screen types plus 17 website page types (15 pages in three original B2B SaaS, professional-services and ecommerce kits and two additional standalone previews), for 129 themed static pages. Storefront checkout is an illustrative screen only; no live orders, payments or hosted editor.",
       "details_url": "../docs/products.html",
-      "prototype_screen_types": 42,
-      "prototype_theme_variants": 126,
+      "prototype_screen_types": 43,
+      "prototype_theme_variants": 129,
       "prototype_status": "private-source-candidate"
     },
     {
@@ -75,5 +75,6 @@
       "details_url": "../docs/products.html"
     }
   ],
-  "prototype_inventory_snapshot_date": "2026-11-18"
+  "prototype_inventory_snapshot_date": "2026-12-03",
+  "prototype_inventory_source_commit": "eace612b59a9ec2e3a4fc3ca7f8c0a5ef540a9ce"
 }

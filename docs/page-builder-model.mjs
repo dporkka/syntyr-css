@@ -1,6 +1,6 @@
 /* Docs-only editor model. No dependency on a framework, editor engine or browser API. */
 export const SCHEMA_VERSION = "syntyr.page.v1";
-export const THEMES = Object.freeze(["studio", "grid", "noir", "industrial", "terminal", "corporate", "minimal", "auto"]);
+export const THEMES = Object.freeze(["studio", "grid", "noir", "industrial", "terminal", "corporate", "minimal", "paper", "graphite", "sage", "carbon", "midnight", "dim", "obsidian", "amethyst", "auto"]);
 
 const DEFINITIONS = {
   hero: {
@@ -174,7 +174,7 @@ function buildGalleryDefinition(entry) {
       typeof entry.html !== "string" || entry.html.length > 30000 ||
       !Array.isArray(entry.required_stylesheets) || !entry.required_stylesheets.length ||
       entry.required_stylesheets.some(name => ![
-        "syntyr.core.css", "syntyr.recipes.css", "syntyr.geometry.css", "syntyr.viz.css", "syntyr.semantic.css"
+        "syntyr.core.css", "syntyr.recipes.css", "syntyr.geometry.css", "syntyr.viz.css", "syntyr.semantic.css", "syntyr.motion.css", "syntyr.native-recipes.css"
       ].includes(name)))
     throw new Error("Invalid gallery example metadata");
   // The static manifest is maintained with the repo, not imported from project

@@ -52,22 +52,25 @@ server. Always verify native semantics, screen readers, text scaling, focus,
 software keyboard and safe areas on real devices before calling the adapter
 production-ready.
 
-## Dependency security boundary (November 2026)
+## Dependency security boundary (December 2026)
 
 This optional Expo/Jest development fixture pins the transitive
-`minimatch` dependency to **11.0.9** using a fixture-local npm override.
+`minimatch` dependency to **11.0.10** using a fixture-local npm override.
 Several upstream tools otherwise select affected 9.x/10.x versions under
 [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249).
-This is a major-version override; after modifying this graph, repeat
+The 11.0.10 pin also fixes the December cache-key advisory. This is a major-version override; after modifying this graph, repeat
 `npm ci`, `npm run typecheck`, `npm test`, and both platform export checks.
 
-The fixture also pins affected `glob` versions (9.0.0–14.0.1) to
-**14.0.2**, fixing [GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)
-in the Jest development toolchain. Leave the unrelated `glob` 7.x copy outside
-this override's scope. This is a major-version compatibility override: remove
-it once the parent packages resolve a patched version without an override.
-Repeat `npm test -- --coverage` to exercise Jest's coverage file matching as
-well as the other fixture checks before accepting a lockfile update.
+The fixture pins affected modern `glob` versions to **14.0.7**, fixing
+[GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)
+and [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g).
+The latter also affects the former nested glob 7.x copy. The fixture-local
+`test-exclude` 8.0.0 override replaces the obsolete callback-based glob API
+with the modern API rather than forcing glob 14 under test-exclude 6.
+Remove these compatibility overrides only when the upstream toolchain resolves
+patched compatible versions without them. Repeat the clean install, typecheck,
+`npm test -- --coverage`, sync/async instrumentation include/exclude checks,
+both platform exports and lockfile audit before accepting an update.
 
 The previously documented [picomatch advisory GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
 was withdrawn by the GitHub Advisory Database on November 18, 2026,
@@ -75,7 +78,7 @@ because it was not considered a security issue. This is not a patched-version
 claim. Continue to avoid untrusted glob patterns in build and test tooling.
 
 Run `npm audit --package-lock-only --ignore-scripts --audit-level=moderate`
-in the fixture when refreshing the lockfile. The November 26, 2026 patched
+in the fixture when refreshing the lockfile. The December 5, 2026 patched
 lock audit returned zero vulnerabilities; that is a point-in-time result,
 not a claim that future advisories cannot affect the Expo/Jest graph.
 

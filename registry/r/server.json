@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "server",
+  "type": "registry:item",
+  "title": "Syntyr server CSS",
+  "description": "MIT Syntyr server stylesheet. No runtime JavaScript.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "dist/syntyr.server.css",
+      "type": "registry:file",
+      "target": "~/syntyr/css/syntyr.server.css",
+      "content": "/* Optional server-driven HTML state bridge.\n   The server framework still owns requests, DOM patching, disabled controls,\n   accessibility announcements and validation. This file only changes a cursor.\n   Load after syntyr.core.css, never instead of it. */\n@layer syn.components {\n  /* Apply only inside a Syntyr-owned subtree, including a styled root itself. */\n  :where(.syn-root, .syn-root *) {\n    &.syn-button:where(\n      [data-loading],             /* Livewire 4 */\n      .htmx-request,             /* HTMX */\n      .up-active,                /* Unpoly request origin */\n      .phx-click-loading,        /* Phoenix LiveView */\n      .phx-change-loading,\n      .phx-submit-loading,\n      [data-syn-state=\"loading\"], /* universal SSR state */\n      [aria-busy=\"true\"]\n    ):not(:disabled):not([aria-disabled=\"true\"]) {\n      cursor: progress;\n    }\n  }\n\n  /* Explicitly busy submit controls can be disabled by the host while in flight.\n     Preserve the disabled cursor on unrelated controls and never change behavior. */\n  :where(.syn-root, .syn-root *) {\n    &.syn-button[type=\"submit\"]:is([data-loading], .htmx-request, .up-active,\n      .phx-click-loading, .phx-change-loading, .phx-submit-loading,\n      [data-syn-state=\"loading\"], [aria-busy=\"true\"]) {\n      cursor: progress;\n    }\n  }\n\n  /* HTMX, Unpoly and LiveView often mark the enclosing form during submission. */\n  .syn-root :where(form.htmx-request, form.up-active, form.phx-submit-loading, form[aria-busy=\"true\"])\n    .syn-button[type=\"submit\"] {\n    cursor: progress;\n  }\n\n  /* Turbo marks the frame while its replacement is in flight. */\n  .syn-root :where(turbo-frame[busy])\n    :where(.syn-button:not(:disabled):not([aria-disabled=\"true\"])) {\n    cursor: progress;\n  }\n}\n"
+    },
+    {
+      "path": "LICENSE",
+      "type": "registry:file",
+      "target": "~/syntyr/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Syntyr CSS contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    }
+  ],
+  "meta": {
+    "syntyrVersion": "0.3.0-alpha.5",
+    "source": "MIT source candidate",
+    "runtimeJavaScript": false,
+    "fileDigests": {
+      "~/syntyr/css/syntyr.server.css": "1d72cc497cbacd5bae754f45352a564f6fb9573ce85e281f0e6c605eaa97409c",
+      "~/syntyr/LICENSE": "42f56369ac06362dbfe433d2d50b178bf74c369a55ea22337ab40fd9433521bf"
+    }
+  },
+  "docs": "Experimental source-candidate asset. Review exact version, HTML routes, keyboard behavior and integration before production use."
+}

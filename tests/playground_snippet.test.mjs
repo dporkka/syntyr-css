@@ -95,3 +95,79 @@ test("accepts every nonaggregate shipped Syntyr stylesheet", () => {
   assert.throws(() => api.requiredStylesheets("syntyr.all.css"));
   assert.throws(() => api.requiredStylesheets("syntyr.css"));
 });
+
+test("format registry preserves native HTML by default and opts into self-hosted Datastar Core", () => {
+  const config = {theme: "studio", module: "syntyr.core.css", markup: "<p>Hello</p>"};
+  assert.deepEqual(Array.from(api.formats, x => x.id), ["html", "datastar"]);
+  assert.doesNotMatch(api.configuredSnippet(config), /<script/);
+  const exported = api.configuredSnippet({...config, format: "datastar"});
+  assert.match(exported, /src="\.\/datastar-v1\.0\.5\.js"/);
+  assert.match(exported, /<p>Hello<\/p>/);
+  assert.doesNotMatch(exported, /https:\/\/|datastar-pro/);
+  assert.throws(() => api.configuredSnippet({...config, format: "unknown"}));
+});
+
+test("download produces a complete HTML document with dependencies in head", () => {
+  const doc = api.configuredDocument({theme: "studio", module: "syntyr.core.css",
+    markup: "<p>Hello</p>", format: "datastar"});
+  assert.match(doc, /^<!doctype html>/);
+  assert.match(doc, /<head>[\s\S]*datastar-v1\.0\.5\.js[\s\S]*<\/head>/);
+  assert.match(doc, /<body>[\s\S]*<p>Hello<\/p>[\s\S]*<\/body>/);
+});
+
+test("curated reactive filters use validated, distinct local signal namespaces", () => {
+  const one = api.datastarFilter("first");
+  const two = api.datastarFilter("second");
+  assert.match(one, /data-bind:_syn_first_query/);
+  assert.match(one, /\$_syn_first_query/);
+  assert.doesNotMatch(two, /_syn_first_query/);
+  assert.match(two, /for="syn-second-query"/);
+  assert.match(two, /id="syn-second-query"/);
+  assert.throws(() => api.datastarFilter('bad" onclick="x'));
+});
+
+test("shared format head is deterministic and rejects unknown formats", () => {
+  assert.equal(api.formatHead("html"), "");
+  assert.match(api.formatHead("datastar"), /datastar-v1\.0\.5\.js/);
+  assert.throws(() => api.formatHead("external"));
+});
+
+test("reactive recipes preserve native controls and namespace every signal", () => {
+  assert.deepEqual(Array.from(api.reactiveRecipes, entry => entry.id),
+    ["filter", "disclosure", "toggle", "views"]);
+  for (const entry of api.reactiveRecipes) {
+    const first = api.reactiveMarkup(entry.id, "alpha");
+    const second = api.reactiveMarkup(entry.id, "beta");
+    assert.match(first, /_syn_alpha_/);
+    assert.doesNotMatch(second, /_syn_alpha_/);
+    assert.equal(first, api.reactiveMarkup(entry.id, "alpha"));
+    assert.throws(() => api.reactiveMarkup(entry.id, "bad!"));
+  }
+  assert.match(api.reactiveMarkup("disclosure", "alpha"), /<details/);
+  assert.match(api.reactiveMarkup("toggle", "alpha"), /type="checkbox"/);
+  assert.match(api.reactiveMarkup("views", "alpha"), /type="radio"/);
+  assert.throws(() => api.reactiveMarkup("unregistered", "alpha"));
+});
+
+test("button/card studio emits only bounded numeric token overrides", () => {
+  const values = {buttonRadius: 18, buttonPadding: 24, buttonBorder: 3, panelBorder: 2};
+  assert.equal(api.buttonCardTokens(values), "--syn-button-radius: 18px; --syn-button-padding-inline: 24px; --syn-button-border-width: 3px; --syn-panel-border-width: 2px;");
+  assert.equal(api.buttonCardTokens({buttonRadius: 999, buttonPadding: -100, buttonBorder: 0, panelBorder: 999}), "--syn-button-radius: 40px; --syn-button-padding-inline: 8px; --syn-button-border-width: 1px; --syn-panel-border-width: 4px;");
+  for (const invalid of ["1; color:red", NaN, Infinity, null]) assert.throws(() => api.buttonCardTokens({...values, buttonRadius: invalid}));
+});
+
+test("motion and bento canonical examples export with exact modules and native markup", () => {
+  vm.runInNewContext(readFileSync(new URL("../docs/playground-catalog.js", import.meta.url), "utf8"), context);
+  for (const [id, module] of [["catalog-button-motion-title","syntyr.motion.css"],["catalog-image-bento-title","syntyr.recipes.css"]]) {
+    const entry = context.window.SYNTYR_PLAYGROUND_CATALOG.find(x => x.id === id);
+    assert.ok(entry);
+    const config = {theme:"studio",module:entry.module,markup:entry.html};
+    for (const format of ["html","datastar"]) {
+      const result = api.configuredDocument({...config,format});
+      assert.ok(result.includes(entry.html));
+      assert.ok(result.includes('href="./'+module+'"'));
+      assert.equal(result.includes('datastar-v1.0.5.js'),format==="datastar");
+      assert.doesNotMatch(result, /datastar-pro|https:\/\//);
+    }
+  }
+});

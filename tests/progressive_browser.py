@@ -69,7 +69,7 @@ def check(browser, name):
     assert checkbox["width"] >= 24 and checkbox["height"] >= 24, (name, "checkbox target", checkbox)
     assert cssprop("#styled", "min-height") == "44px", (name, "semantic opt-in")
     assert cssprop("#external-control", "min-height") != "44px", (name, "scope escape")
-    for mode, expected in (("light", "rgb(36, 88, 198)"), ("dark", "rgb(118, 231, 247)")):
+    for mode, expected in (("light", "rgb(48, 79, 254)"), ("dark", "rgb(118, 231, 247)")):
         page.emulate_media(color_scheme=mode)
         assert accent("#root") == expected, (name, mode, "root")
         assert accent("#nested") == expected, (name, mode, "nested")

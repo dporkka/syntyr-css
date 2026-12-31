@@ -42,6 +42,13 @@ class DropdownContract(unittest.TestCase):
         self.assertIn(".syn-popover.syn-popover--anchored", css)
         self.assertIn(".syn-dialog", css)
 
+    def test_curated_navigation_variants_have_copyable_catalog_examples(self):
+        from scripts.build_component_gallery import build_manifest
+        manifest = build_manifest()
+        classes = {c for x in manifest["examples"] for c in x["classes"]}
+        for suffix in ("compact", "wide", "comfortable", "align-start", "align-end"):
+            self.assertIn("syn-dropdown--" + suffix, classes)
+
     def test_select_customization_does_not_replace_native_control(self):
         css = (ROOT / "src/components/forms.css").read_text()
         self.assertIn("@supports (appearance: base-select)", css)

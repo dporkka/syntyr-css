@@ -52,6 +52,32 @@ class ExpoNativeSmokeTest(unittest.TestCase):
                 affected.append((name, meta["version"]))
         self.assertEqual(affected, [], f"GHSA-3g3m-2fjr-6pw4 in lock: {affected}")
 
+    def test_expo_lock_avoids_current_cross_spawn_and_glob_advisories(self):
+        """Guard the optional fixture against current Windows injection and glob DoS ranges."""
+        lock = json.loads((FIXTURE / "package-lock.json").read_text())
+        affected = []
+        for name, meta in lock["packages"].items():
+            leaf = name.rsplit("/", 1)[-1]
+            if leaf not in ("cross-spawn", "glob"):
+                continue
+            version = tuple(int(n) for n in meta["version"].split(".")[:3])
+            if (leaf == "cross-spawn" and (7, 0, 0) <= version < (7, 1, 0)) or (leaf == "glob" and (13, 0, 5) <= version < (14, 0, 6)):
+                affected.append((name, meta["version"]))
+        self.assertEqual(affected, [])
+
+    def test_expo_coverage_chain_avoids_legacy_glob_advisory(self):
+        """GHSA-c6wh-w8c3-cv3g affects all glob versions through 14.0.5."""
+        lock = json.loads((FIXTURE / "package-lock.json").read_text())
+        packages = lock["packages"]
+        glob_versions = [tuple(map(int, meta["version"].split(".")))
+                         for name, meta in packages.items()
+                         if name.rsplit("/", 1)[-1] == "glob"]
+        self.assertTrue(glob_versions)
+        self.assertTrue(all(v >= (14, 0, 6) for v in glob_versions), glob_versions)
+        exclude = [meta["version"] for name, meta in packages.items()
+                   if name.rsplit("/", 1)[-1] == "test-exclude"]
+        self.assertEqual(exclude, ["8.0.0"])
+
     @unittest.skipUnless(shutil.which("node"), "Node is optional; Expo sync requires Node")
     def test_source_sync_reuses_exact_canonical_adapter(self):
         with tempfile.TemporaryDirectory() as temp:

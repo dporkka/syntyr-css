@@ -43,10 +43,11 @@ class BladesAdoptionContract(unittest.TestCase):
 
     def test_published_package_site_and_release_include_all_css(self):
         pkg = json.loads((ROOT / "package.json").read_text())
+        site = source_files()
         for name in all_distributions():
             with self.subTest(name=name):
                 self.assertIn("dist/" + name, FILES)
-                self.assertIn("dist/" + name, source_files())
+                self.assertIn("dist/" + name, site)
                 self.assertTrue((ROOT / "dist" / name).is_file())
                 if name.startswith("components/"):
                     self.assertEqual(pkg["exports"]["./" + name], "./dist/" + name)

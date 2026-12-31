@@ -1,0 +1,56 @@
+/* Opt-in bridge for Starlight only. Canonical palette parity is tested. */
+:root {
+  --sl-font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sl-font-mono: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  --sl-content-width: 48rem;
+}
+
+:root[data-theme="light"] {
+  --sl-color-bg: #f8f9fa;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #ffffff;
+  --sl-color-text: #171717;
+  --sl-color-text-accent: #304ffe;
+  --sl-color-accent: #304ffe;
+  --sl-color-text-invert: #ffffff;
+  --sl-color-bg-inline-code: #f1f2f4;
+  --sl-color-accent-high: #304ffe;
+  --sl-color-accent-low: #f1f2f4;
+  --sl-color-hairline: #d7d9de;
+  --sl-color-hairline-light: #d7d9de;
+  --sl-color-hairline-shade: #d7d9de;
+  --sl-color-white: #171717;
+  --sl-color-black: #f8f9fa;
+  --sl-color-gray-1: #171717;
+  --sl-color-gray-2: #52525b;
+  --sl-color-gray-3: #52525b;
+  --sl-color-gray-4: #777b86;
+  --sl-color-gray-5: #d7d9de;
+  --sl-color-gray-6: #f1f2f4;
+  --sl-color-gray-7: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  --sl-color-bg: #0e0e12;
+  --sl-color-bg-nav: #1c1b20;
+  --sl-color-bg-sidebar: #1c1b20;
+  --sl-color-text: #f8eee5;
+  --sl-color-text-accent: #f1b574;
+  --sl-color-accent: #f1b574;
+  --sl-color-text-invert: #1c100b;
+  --sl-color-bg-inline-code: #2a2628;
+  --sl-color-accent-high: #f1b574;
+  --sl-color-accent-low: #2a2628;
+  --sl-color-hairline: #625048;
+  --sl-color-hairline-light: #625048;
+  --sl-color-hairline-shade: #625048;
+  --sl-color-white: #f8eee5;
+  --sl-color-black: #0e0e12;
+  --sl-color-gray-1: #f8eee5;
+  --sl-color-gray-2: #c3b5aa;
+  --sl-color-gray-3: #c3b5aa;
+  --sl-color-gray-4: #9a7557;
+  --sl-color-gray-5: #625048;
+  --sl-color-gray-6: #2a2628;
+  --sl-color-gray-7: #1c1b20;
+}

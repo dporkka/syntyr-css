@@ -1,6 +1,7 @@
 /** Optional, dependency-free animation primitives for browser DOM elements. */
 export type SyntyrAnimationPreset =
   | 'fade' | 'enter' | 'scale'
+  | 'fade-in-up' | 'fade-out-up' | 'slide-out-up' | 'fade-in-down' | 'fade-out-down' | 'slide-out-down' | 'fade-in-left' | 'fade-out-left' | 'slide-out-left' | 'fade-in-right' | 'fade-out-right' | 'slide-out-right' | 'page-fade-in' | 'page-fade-out'
   | 'fade-in' | 'fade-out'
   | 'slide-up' | 'slide-down' | 'slide-left' | 'slide-right'
   | 'zoom-in' | 'zoom-out' | 'pop' | 'bounce' | 'pulse'
@@ -47,3 +48,13 @@ export declare function stagger(
 ): Array<Animation | null>;
 
 export declare function observeReveals(root?: Document | Element | null): () => void;
+
+/** Track remaining scrollable content and update the wrapper's visual cue. */
+export declare function observeScrollCue(
+  wrapper: HTMLElement,
+  scroller: HTMLElement,
+  options?: {axis?: 'horizontal' | 'vertical'; content?: Element; edges?: boolean},
+): {refresh(): void; disconnect(): void};
+
+/** Enhance a same-document update; resolves once the host update is complete. */
+export declare function transitionPage(update: () => void | Promise<void>, doc?: Document): Promise<void>;

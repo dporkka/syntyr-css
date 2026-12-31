@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Syntyr Viz: seven themed, static SVG and CSS analytics dashboards.">
-  <title>Syntyr Viz — seven-theme analytics gallery</title>
+  <meta name="description" content="Syntyr Viz: fifteen themed, static SVG and CSS analytics dashboards.">
+  <title>Syntyr Viz — fifteen-theme analytics gallery</title>
   <link rel="stylesheet" href="../dist/syntyr.core.css">
   <link rel="stylesheet" href="../dist/syntyr.viz.css">
   <style>
@@ -67,10 +67,10 @@
     <header class="viz-intro">
       <span class="viz-eyebrow">Syntyr / optional visualization module</span>
       <h1>Analytics in every theme, without a chart runtime.</h1>
-      <p>Seven themed dashboards, four CSS-first microvisualizations, inline SVG, visible data labels, and native HTML value tables. All data below is illustrative. No JavaScript, packages, remote fonts, or network assets.</p>
+      <p>Fifteen themed dashboards, four CSS-first microvisualizations, inline SVG, visible data labels, and native HTML value tables. All data below is illustrative. No JavaScript, packages, remote fonts, or network assets.</p>
       <p><a href="../docs/index.html">Back to gallery</a> · <a href="../docs/viz.md">Visualization guide</a> · <a href="#viz-grid">Explore all themes</a></p>
     </header>
-    <section id="viz-grid" class="viz-gallery" aria-label="Seven Syntyr visualization themes">
+    <section id="viz-grid" class="viz-gallery" aria-label="Fifteen Syntyr visualization themes">
       <article class="viz-card" data-syn-theme="grid" aria-labelledby="grid-title">
         <header class="viz-card-head"><h2 id="grid-title">Signal Grid</h2><span class="viz-eyebrow">grid / demo</span></header>
         <figure class="syn-chart">
@@ -727,6 +727,806 @@
         </section>
         <section class="viz-section" aria-labelledby="minimal-activity">
           <h3 id="minimal-activity">24-day activity heatmap</h3>
+          <div class="syn-viz-heatmap" role="group" aria-label="Activity intensity, day one through twenty-four">
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 1: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 2: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 3: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 4: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 5: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 6: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 7: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 8: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 9: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 10: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 11: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 12: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 13: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 14: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 15: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 16: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 17: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 18: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 19: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 20: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 21: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 22: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 23: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 24: activity level 3 of 4</span></span>
+          </div>
+          <p class="viz-heatmap-description">Activity levels range from 0 (none) to 4 (highest). Text equivalents accompany each cell.</p>
+        </section>
+        <details class="viz-values">
+          <summary>View underlying revenue values</summary>
+          <table>
+            <caption>Monthly revenue in thousands of dollars</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col">Revenue (USD thousands)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Jan</th><td>20</td></tr>
+              <tr><th scope="row">Feb</th><td>23</td></tr>
+              <tr><th scope="row">Mar</th><td>33</td></tr>
+              <tr><th scope="row">Apr</th><td>36</td></tr>
+              <tr><th scope="row">May</th><td>40</td></tr>
+              <tr><th scope="row">Jun</th><td>50</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </article>
+      <article class="viz-card" data-syn-theme="paper" aria-labelledby="paper-title">
+        <header class="viz-card-head"><h2 id="paper-title">Paper</h2><span class="viz-eyebrow">paper / demo</span></header>
+        <figure class="syn-chart">
+          <figcaption class="syn-chart-title">Revenue · January–June</figcaption>
+          <div class="viz-total"><strong class="viz-number">$50,000</strong><span class="viz-change">+150% vs. January</span></div>
+          <svg class="syn-viz-sparkline" viewBox="0 0 236 60" role="img"
+               aria-labelledby="paper-spark-title" preserveAspectRatio="none">
+            <title id="paper-spark-title">Revenue in thousands of dollars: 20, 23, 33, 36, 40, 50, January through June</title>
+            <path class="syn-viz-sparkline-area" d="M3 45 L49 43 L95 34 L141 32 L187 28 L233 19 L233 58 L3 58 Z"></path>
+            <polyline class="syn-viz-sparkline-path" points="3,45 49,43 95,34 141,32 187,28 233,19"></polyline>
+          </svg>
+        </figure>
+        <section class="viz-section" aria-labelledby="paper-channels">
+          <h3 id="paper-channels">Channel distribution</h3>
+          <ol class="syn-viz-bars" aria-label="Illustrative channel share">
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Direct</span><data value="54">54%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 54"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Agency</span><data value="31">31%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 31"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Programmatic</span><data value="15">15%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 15"></span></div>
+            </li>
+          </ol>
+        </section>
+        <section class="viz-section" aria-labelledby="paper-status">
+          <h3 id="paper-status">14-day service history</h3>
+          <ol class="syn-viz-tracker" aria-label="Service status, oldest to newest">
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 1: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 2: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 3: Healthy</span></li>
+            <li data-syn-state="degraded"><span class="syn-viz-sr-only">Day 4: Degraded</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 5: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 6: Healthy</span></li>
+            <li data-syn-state="down"><span class="syn-viz-sr-only">Day 7: Down</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 8: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 9: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 10: Healthy</span></li>
+            <li data-syn-state="unknown"><span class="syn-viz-sr-only">Day 11: Unknown</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 12: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 13: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 14: Healthy</span></li>
+          </ol>
+          <ul class="viz-tracker-legend" aria-label="Status legend">
+            <li><span class="viz-legend-mark" data-syn-state="healthy" aria-hidden="true"></span>Healthy</li>
+            <li><span class="viz-legend-mark" data-syn-state="degraded" aria-hidden="true"></span>Degraded</li>
+            <li><span class="viz-legend-mark" data-syn-state="down" aria-hidden="true"></span>Down</li>
+            <li>Unknown: unfilled</li>
+          </ul>
+        </section>
+        <section class="viz-section" aria-labelledby="paper-activity">
+          <h3 id="paper-activity">24-day activity heatmap</h3>
+          <div class="syn-viz-heatmap" role="group" aria-label="Activity intensity, day one through twenty-four">
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 1: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 2: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 3: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 4: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 5: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 6: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 7: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 8: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 9: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 10: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 11: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 12: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 13: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 14: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 15: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 16: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 17: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 18: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 19: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 20: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 21: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 22: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 23: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 24: activity level 3 of 4</span></span>
+          </div>
+          <p class="viz-heatmap-description">Activity levels range from 0 (none) to 4 (highest). Text equivalents accompany each cell.</p>
+        </section>
+        <details class="viz-values">
+          <summary>View underlying revenue values</summary>
+          <table>
+            <caption>Monthly revenue in thousands of dollars</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col">Revenue (USD thousands)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Jan</th><td>20</td></tr>
+              <tr><th scope="row">Feb</th><td>23</td></tr>
+              <tr><th scope="row">Mar</th><td>33</td></tr>
+              <tr><th scope="row">Apr</th><td>36</td></tr>
+              <tr><th scope="row">May</th><td>40</td></tr>
+              <tr><th scope="row">Jun</th><td>50</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </article>
+      <article class="viz-card" data-syn-theme="graphite" aria-labelledby="graphite-title">
+        <header class="viz-card-head"><h2 id="graphite-title">Graphite</h2><span class="viz-eyebrow">graphite / demo</span></header>
+        <figure class="syn-chart">
+          <figcaption class="syn-chart-title">Revenue · January–June</figcaption>
+          <div class="viz-total"><strong class="viz-number">$50,000</strong><span class="viz-change">+150% vs. January</span></div>
+          <svg class="syn-viz-sparkline" viewBox="0 0 236 60" role="img"
+               aria-labelledby="graphite-spark-title" preserveAspectRatio="none">
+            <title id="graphite-spark-title">Revenue in thousands of dollars: 20, 23, 33, 36, 40, 50, January through June</title>
+            <path class="syn-viz-sparkline-area" d="M3 45 L49 43 L95 34 L141 32 L187 28 L233 19 L233 58 L3 58 Z"></path>
+            <polyline class="syn-viz-sparkline-path" points="3,45 49,43 95,34 141,32 187,28 233,19"></polyline>
+          </svg>
+        </figure>
+        <section class="viz-section" aria-labelledby="graphite-channels">
+          <h3 id="graphite-channels">Channel distribution</h3>
+          <ol class="syn-viz-bars" aria-label="Illustrative channel share">
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Direct</span><data value="54">54%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 54"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Agency</span><data value="31">31%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 31"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Programmatic</span><data value="15">15%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 15"></span></div>
+            </li>
+          </ol>
+        </section>
+        <section class="viz-section" aria-labelledby="graphite-status">
+          <h3 id="graphite-status">14-day service history</h3>
+          <ol class="syn-viz-tracker" aria-label="Service status, oldest to newest">
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 1: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 2: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 3: Healthy</span></li>
+            <li data-syn-state="degraded"><span class="syn-viz-sr-only">Day 4: Degraded</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 5: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 6: Healthy</span></li>
+            <li data-syn-state="down"><span class="syn-viz-sr-only">Day 7: Down</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 8: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 9: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 10: Healthy</span></li>
+            <li data-syn-state="unknown"><span class="syn-viz-sr-only">Day 11: Unknown</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 12: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 13: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 14: Healthy</span></li>
+          </ol>
+          <ul class="viz-tracker-legend" aria-label="Status legend">
+            <li><span class="viz-legend-mark" data-syn-state="healthy" aria-hidden="true"></span>Healthy</li>
+            <li><span class="viz-legend-mark" data-syn-state="degraded" aria-hidden="true"></span>Degraded</li>
+            <li><span class="viz-legend-mark" data-syn-state="down" aria-hidden="true"></span>Down</li>
+            <li>Unknown: unfilled</li>
+          </ul>
+        </section>
+        <section class="viz-section" aria-labelledby="graphite-activity">
+          <h3 id="graphite-activity">24-day activity heatmap</h3>
+          <div class="syn-viz-heatmap" role="group" aria-label="Activity intensity, day one through twenty-four">
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 1: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 2: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 3: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 4: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 5: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 6: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 7: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 8: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 9: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 10: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 11: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 12: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 13: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 14: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 15: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 16: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 17: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 18: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 19: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 20: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 21: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 22: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 23: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 24: activity level 3 of 4</span></span>
+          </div>
+          <p class="viz-heatmap-description">Activity levels range from 0 (none) to 4 (highest). Text equivalents accompany each cell.</p>
+        </section>
+        <details class="viz-values">
+          <summary>View underlying revenue values</summary>
+          <table>
+            <caption>Monthly revenue in thousands of dollars</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col">Revenue (USD thousands)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Jan</th><td>20</td></tr>
+              <tr><th scope="row">Feb</th><td>23</td></tr>
+              <tr><th scope="row">Mar</th><td>33</td></tr>
+              <tr><th scope="row">Apr</th><td>36</td></tr>
+              <tr><th scope="row">May</th><td>40</td></tr>
+              <tr><th scope="row">Jun</th><td>50</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </article>
+      <article class="viz-card" data-syn-theme="sage" aria-labelledby="sage-title">
+        <header class="viz-card-head"><h2 id="sage-title">Sage</h2><span class="viz-eyebrow">sage / demo</span></header>
+        <figure class="syn-chart">
+          <figcaption class="syn-chart-title">Revenue · January–June</figcaption>
+          <div class="viz-total"><strong class="viz-number">$50,000</strong><span class="viz-change">+150% vs. January</span></div>
+          <svg class="syn-viz-sparkline" viewBox="0 0 236 60" role="img"
+               aria-labelledby="sage-spark-title" preserveAspectRatio="none">
+            <title id="sage-spark-title">Revenue in thousands of dollars: 20, 23, 33, 36, 40, 50, January through June</title>
+            <path class="syn-viz-sparkline-area" d="M3 45 L49 43 L95 34 L141 32 L187 28 L233 19 L233 58 L3 58 Z"></path>
+            <polyline class="syn-viz-sparkline-path" points="3,45 49,43 95,34 141,32 187,28 233,19"></polyline>
+          </svg>
+        </figure>
+        <section class="viz-section" aria-labelledby="sage-channels">
+          <h3 id="sage-channels">Channel distribution</h3>
+          <ol class="syn-viz-bars" aria-label="Illustrative channel share">
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Direct</span><data value="54">54%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 54"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Agency</span><data value="31">31%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 31"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Programmatic</span><data value="15">15%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 15"></span></div>
+            </li>
+          </ol>
+        </section>
+        <section class="viz-section" aria-labelledby="sage-status">
+          <h3 id="sage-status">14-day service history</h3>
+          <ol class="syn-viz-tracker" aria-label="Service status, oldest to newest">
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 1: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 2: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 3: Healthy</span></li>
+            <li data-syn-state="degraded"><span class="syn-viz-sr-only">Day 4: Degraded</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 5: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 6: Healthy</span></li>
+            <li data-syn-state="down"><span class="syn-viz-sr-only">Day 7: Down</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 8: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 9: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 10: Healthy</span></li>
+            <li data-syn-state="unknown"><span class="syn-viz-sr-only">Day 11: Unknown</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 12: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 13: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 14: Healthy</span></li>
+          </ol>
+          <ul class="viz-tracker-legend" aria-label="Status legend">
+            <li><span class="viz-legend-mark" data-syn-state="healthy" aria-hidden="true"></span>Healthy</li>
+            <li><span class="viz-legend-mark" data-syn-state="degraded" aria-hidden="true"></span>Degraded</li>
+            <li><span class="viz-legend-mark" data-syn-state="down" aria-hidden="true"></span>Down</li>
+            <li>Unknown: unfilled</li>
+          </ul>
+        </section>
+        <section class="viz-section" aria-labelledby="sage-activity">
+          <h3 id="sage-activity">24-day activity heatmap</h3>
+          <div class="syn-viz-heatmap" role="group" aria-label="Activity intensity, day one through twenty-four">
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 1: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 2: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 3: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 4: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 5: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 6: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 7: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 8: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 9: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 10: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 11: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 12: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 13: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 14: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 15: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 16: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 17: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 18: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 19: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 20: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 21: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 22: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 23: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 24: activity level 3 of 4</span></span>
+          </div>
+          <p class="viz-heatmap-description">Activity levels range from 0 (none) to 4 (highest). Text equivalents accompany each cell.</p>
+        </section>
+        <details class="viz-values">
+          <summary>View underlying revenue values</summary>
+          <table>
+            <caption>Monthly revenue in thousands of dollars</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col">Revenue (USD thousands)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Jan</th><td>20</td></tr>
+              <tr><th scope="row">Feb</th><td>23</td></tr>
+              <tr><th scope="row">Mar</th><td>33</td></tr>
+              <tr><th scope="row">Apr</th><td>36</td></tr>
+              <tr><th scope="row">May</th><td>40</td></tr>
+              <tr><th scope="row">Jun</th><td>50</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </article>
+      <article class="viz-card" data-syn-theme="carbon" aria-labelledby="carbon-title">
+        <header class="viz-card-head"><h2 id="carbon-title">Carbon</h2><span class="viz-eyebrow">carbon / demo</span></header>
+        <figure class="syn-chart">
+          <figcaption class="syn-chart-title">Revenue · January–June</figcaption>
+          <div class="viz-total"><strong class="viz-number">$50,000</strong><span class="viz-change">+150% vs. January</span></div>
+          <svg class="syn-viz-sparkline" viewBox="0 0 236 60" role="img"
+               aria-labelledby="carbon-spark-title" preserveAspectRatio="none">
+            <title id="carbon-spark-title">Revenue in thousands of dollars: 20, 23, 33, 36, 40, 50, January through June</title>
+            <path class="syn-viz-sparkline-area" d="M3 45 L49 43 L95 34 L141 32 L187 28 L233 19 L233 58 L3 58 Z"></path>
+            <polyline class="syn-viz-sparkline-path" points="3,45 49,43 95,34 141,32 187,28 233,19"></polyline>
+          </svg>
+        </figure>
+        <section class="viz-section" aria-labelledby="carbon-channels">
+          <h3 id="carbon-channels">Channel distribution</h3>
+          <ol class="syn-viz-bars" aria-label="Illustrative channel share">
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Direct</span><data value="54">54%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 54"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Agency</span><data value="31">31%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 31"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Programmatic</span><data value="15">15%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 15"></span></div>
+            </li>
+          </ol>
+        </section>
+        <section class="viz-section" aria-labelledby="carbon-status">
+          <h3 id="carbon-status">14-day service history</h3>
+          <ol class="syn-viz-tracker" aria-label="Service status, oldest to newest">
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 1: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 2: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 3: Healthy</span></li>
+            <li data-syn-state="degraded"><span class="syn-viz-sr-only">Day 4: Degraded</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 5: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 6: Healthy</span></li>
+            <li data-syn-state="down"><span class="syn-viz-sr-only">Day 7: Down</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 8: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 9: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 10: Healthy</span></li>
+            <li data-syn-state="unknown"><span class="syn-viz-sr-only">Day 11: Unknown</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 12: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 13: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 14: Healthy</span></li>
+          </ol>
+          <ul class="viz-tracker-legend" aria-label="Status legend">
+            <li><span class="viz-legend-mark" data-syn-state="healthy" aria-hidden="true"></span>Healthy</li>
+            <li><span class="viz-legend-mark" data-syn-state="degraded" aria-hidden="true"></span>Degraded</li>
+            <li><span class="viz-legend-mark" data-syn-state="down" aria-hidden="true"></span>Down</li>
+            <li>Unknown: unfilled</li>
+          </ul>
+        </section>
+        <section class="viz-section" aria-labelledby="carbon-activity">
+          <h3 id="carbon-activity">24-day activity heatmap</h3>
+          <div class="syn-viz-heatmap" role="group" aria-label="Activity intensity, day one through twenty-four">
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 1: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 2: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 3: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 4: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 5: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 6: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 7: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 8: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 9: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 10: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 11: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 12: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 13: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 14: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 15: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 16: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 17: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 18: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 19: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 20: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 21: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 22: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 23: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 24: activity level 3 of 4</span></span>
+          </div>
+          <p class="viz-heatmap-description">Activity levels range from 0 (none) to 4 (highest). Text equivalents accompany each cell.</p>
+        </section>
+        <details class="viz-values">
+          <summary>View underlying revenue values</summary>
+          <table>
+            <caption>Monthly revenue in thousands of dollars</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col">Revenue (USD thousands)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Jan</th><td>20</td></tr>
+              <tr><th scope="row">Feb</th><td>23</td></tr>
+              <tr><th scope="row">Mar</th><td>33</td></tr>
+              <tr><th scope="row">Apr</th><td>36</td></tr>
+              <tr><th scope="row">May</th><td>40</td></tr>
+              <tr><th scope="row">Jun</th><td>50</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </article>
+      <article class="viz-card" data-syn-theme="midnight" aria-labelledby="midnight-title">
+        <header class="viz-card-head"><h2 id="midnight-title">Midnight</h2><span class="viz-eyebrow">midnight / demo</span></header>
+        <figure class="syn-chart">
+          <figcaption class="syn-chart-title">Revenue · January–June</figcaption>
+          <div class="viz-total"><strong class="viz-number">$50,000</strong><span class="viz-change">+150% vs. January</span></div>
+          <svg class="syn-viz-sparkline" viewBox="0 0 236 60" role="img"
+               aria-labelledby="midnight-spark-title" preserveAspectRatio="none">
+            <title id="midnight-spark-title">Revenue in thousands of dollars: 20, 23, 33, 36, 40, 50, January through June</title>
+            <path class="syn-viz-sparkline-area" d="M3 45 L49 43 L95 34 L141 32 L187 28 L233 19 L233 58 L3 58 Z"></path>
+            <polyline class="syn-viz-sparkline-path" points="3,45 49,43 95,34 141,32 187,28 233,19"></polyline>
+          </svg>
+        </figure>
+        <section class="viz-section" aria-labelledby="midnight-channels">
+          <h3 id="midnight-channels">Channel distribution</h3>
+          <ol class="syn-viz-bars" aria-label="Illustrative channel share">
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Direct</span><data value="54">54%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 54"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Agency</span><data value="31">31%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 31"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Programmatic</span><data value="15">15%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 15"></span></div>
+            </li>
+          </ol>
+        </section>
+        <section class="viz-section" aria-labelledby="midnight-status">
+          <h3 id="midnight-status">14-day service history</h3>
+          <ol class="syn-viz-tracker" aria-label="Service status, oldest to newest">
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 1: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 2: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 3: Healthy</span></li>
+            <li data-syn-state="degraded"><span class="syn-viz-sr-only">Day 4: Degraded</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 5: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 6: Healthy</span></li>
+            <li data-syn-state="down"><span class="syn-viz-sr-only">Day 7: Down</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 8: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 9: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 10: Healthy</span></li>
+            <li data-syn-state="unknown"><span class="syn-viz-sr-only">Day 11: Unknown</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 12: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 13: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 14: Healthy</span></li>
+          </ol>
+          <ul class="viz-tracker-legend" aria-label="Status legend">
+            <li><span class="viz-legend-mark" data-syn-state="healthy" aria-hidden="true"></span>Healthy</li>
+            <li><span class="viz-legend-mark" data-syn-state="degraded" aria-hidden="true"></span>Degraded</li>
+            <li><span class="viz-legend-mark" data-syn-state="down" aria-hidden="true"></span>Down</li>
+            <li>Unknown: unfilled</li>
+          </ul>
+        </section>
+        <section class="viz-section" aria-labelledby="midnight-activity">
+          <h3 id="midnight-activity">24-day activity heatmap</h3>
+          <div class="syn-viz-heatmap" role="group" aria-label="Activity intensity, day one through twenty-four">
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 1: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 2: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 3: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 4: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 5: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 6: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 7: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 8: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 9: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 10: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 11: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 12: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 13: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 14: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 15: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 16: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 17: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 18: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 19: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 20: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 21: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 22: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 23: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 24: activity level 3 of 4</span></span>
+          </div>
+          <p class="viz-heatmap-description">Activity levels range from 0 (none) to 4 (highest). Text equivalents accompany each cell.</p>
+        </section>
+        <details class="viz-values">
+          <summary>View underlying revenue values</summary>
+          <table>
+            <caption>Monthly revenue in thousands of dollars</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col">Revenue (USD thousands)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Jan</th><td>20</td></tr>
+              <tr><th scope="row">Feb</th><td>23</td></tr>
+              <tr><th scope="row">Mar</th><td>33</td></tr>
+              <tr><th scope="row">Apr</th><td>36</td></tr>
+              <tr><th scope="row">May</th><td>40</td></tr>
+              <tr><th scope="row">Jun</th><td>50</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </article>
+      <article class="viz-card" data-syn-theme="dim" aria-labelledby="dim-title">
+        <header class="viz-card-head"><h2 id="dim-title">Dim</h2><span class="viz-eyebrow">dim / demo</span></header>
+        <figure class="syn-chart">
+          <figcaption class="syn-chart-title">Revenue · January–June</figcaption>
+          <div class="viz-total"><strong class="viz-number">$50,000</strong><span class="viz-change">+150% vs. January</span></div>
+          <svg class="syn-viz-sparkline" viewBox="0 0 236 60" role="img"
+               aria-labelledby="dim-spark-title" preserveAspectRatio="none">
+            <title id="dim-spark-title">Revenue in thousands of dollars: 20, 23, 33, 36, 40, 50, January through June</title>
+            <path class="syn-viz-sparkline-area" d="M3 45 L49 43 L95 34 L141 32 L187 28 L233 19 L233 58 L3 58 Z"></path>
+            <polyline class="syn-viz-sparkline-path" points="3,45 49,43 95,34 141,32 187,28 233,19"></polyline>
+          </svg>
+        </figure>
+        <section class="viz-section" aria-labelledby="dim-channels">
+          <h3 id="dim-channels">Channel distribution</h3>
+          <ol class="syn-viz-bars" aria-label="Illustrative channel share">
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Direct</span><data value="54">54%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 54"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Agency</span><data value="31">31%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 31"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Programmatic</span><data value="15">15%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 15"></span></div>
+            </li>
+          </ol>
+        </section>
+        <section class="viz-section" aria-labelledby="dim-status">
+          <h3 id="dim-status">14-day service history</h3>
+          <ol class="syn-viz-tracker" aria-label="Service status, oldest to newest">
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 1: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 2: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 3: Healthy</span></li>
+            <li data-syn-state="degraded"><span class="syn-viz-sr-only">Day 4: Degraded</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 5: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 6: Healthy</span></li>
+            <li data-syn-state="down"><span class="syn-viz-sr-only">Day 7: Down</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 8: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 9: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 10: Healthy</span></li>
+            <li data-syn-state="unknown"><span class="syn-viz-sr-only">Day 11: Unknown</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 12: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 13: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 14: Healthy</span></li>
+          </ol>
+          <ul class="viz-tracker-legend" aria-label="Status legend">
+            <li><span class="viz-legend-mark" data-syn-state="healthy" aria-hidden="true"></span>Healthy</li>
+            <li><span class="viz-legend-mark" data-syn-state="degraded" aria-hidden="true"></span>Degraded</li>
+            <li><span class="viz-legend-mark" data-syn-state="down" aria-hidden="true"></span>Down</li>
+            <li>Unknown: unfilled</li>
+          </ul>
+        </section>
+        <section class="viz-section" aria-labelledby="dim-activity">
+          <h3 id="dim-activity">24-day activity heatmap</h3>
+          <div class="syn-viz-heatmap" role="group" aria-label="Activity intensity, day one through twenty-four">
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 1: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 2: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 3: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 4: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 5: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 6: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 7: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 8: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 9: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 10: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 11: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 12: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 13: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 14: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 15: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 16: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 17: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 18: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 19: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 20: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 21: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 22: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 23: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 24: activity level 3 of 4</span></span>
+          </div>
+          <p class="viz-heatmap-description">Activity levels range from 0 (none) to 4 (highest). Text equivalents accompany each cell.</p>
+        </section>
+        <details class="viz-values">
+          <summary>View underlying revenue values</summary>
+          <table>
+            <caption>Monthly revenue in thousands of dollars</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col">Revenue (USD thousands)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Jan</th><td>20</td></tr>
+              <tr><th scope="row">Feb</th><td>23</td></tr>
+              <tr><th scope="row">Mar</th><td>33</td></tr>
+              <tr><th scope="row">Apr</th><td>36</td></tr>
+              <tr><th scope="row">May</th><td>40</td></tr>
+              <tr><th scope="row">Jun</th><td>50</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </article>
+      <article class="viz-card" data-syn-theme="obsidian" aria-labelledby="obsidian-title">
+        <header class="viz-card-head"><h2 id="obsidian-title">Obsidian</h2><span class="viz-eyebrow">obsidian / demo</span></header>
+        <figure class="syn-chart">
+          <figcaption class="syn-chart-title">Revenue · January–June</figcaption>
+          <div class="viz-total"><strong class="viz-number">$50,000</strong><span class="viz-change">+150% vs. January</span></div>
+          <svg class="syn-viz-sparkline" viewBox="0 0 236 60" role="img"
+               aria-labelledby="obsidian-spark-title" preserveAspectRatio="none">
+            <title id="obsidian-spark-title">Revenue in thousands of dollars: 20, 23, 33, 36, 40, 50, January through June</title>
+            <path class="syn-viz-sparkline-area" d="M3 45 L49 43 L95 34 L141 32 L187 28 L233 19 L233 58 L3 58 Z"></path>
+            <polyline class="syn-viz-sparkline-path" points="3,45 49,43 95,34 141,32 187,28 233,19"></polyline>
+          </svg>
+        </figure>
+        <section class="viz-section" aria-labelledby="obsidian-channels">
+          <h3 id="obsidian-channels">Channel distribution</h3>
+          <ol class="syn-viz-bars" aria-label="Illustrative channel share">
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Direct</span><data value="54">54%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 54"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Agency</span><data value="31">31%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 31"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Programmatic</span><data value="15">15%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 15"></span></div>
+            </li>
+          </ol>
+        </section>
+        <section class="viz-section" aria-labelledby="obsidian-status">
+          <h3 id="obsidian-status">14-day service history</h3>
+          <ol class="syn-viz-tracker" aria-label="Service status, oldest to newest">
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 1: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 2: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 3: Healthy</span></li>
+            <li data-syn-state="degraded"><span class="syn-viz-sr-only">Day 4: Degraded</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 5: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 6: Healthy</span></li>
+            <li data-syn-state="down"><span class="syn-viz-sr-only">Day 7: Down</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 8: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 9: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 10: Healthy</span></li>
+            <li data-syn-state="unknown"><span class="syn-viz-sr-only">Day 11: Unknown</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 12: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 13: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 14: Healthy</span></li>
+          </ol>
+          <ul class="viz-tracker-legend" aria-label="Status legend">
+            <li><span class="viz-legend-mark" data-syn-state="healthy" aria-hidden="true"></span>Healthy</li>
+            <li><span class="viz-legend-mark" data-syn-state="degraded" aria-hidden="true"></span>Degraded</li>
+            <li><span class="viz-legend-mark" data-syn-state="down" aria-hidden="true"></span>Down</li>
+            <li>Unknown: unfilled</li>
+          </ul>
+        </section>
+        <section class="viz-section" aria-labelledby="obsidian-activity">
+          <h3 id="obsidian-activity">24-day activity heatmap</h3>
+          <div class="syn-viz-heatmap" role="group" aria-label="Activity intensity, day one through twenty-four">
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 1: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 2: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 3: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 4: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 5: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 6: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 7: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 8: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 9: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 10: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 11: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 12: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 13: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 14: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 15: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 16: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 17: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 18: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="4"><span class="syn-viz-sr-only">Day 19: activity level 4 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 20: activity level 3 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="2"><span class="syn-viz-sr-only">Day 21: activity level 2 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 22: activity level 1 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 23: activity level 0 of 4</span></span>
+            <span class="syn-viz-cell" data-syn-level="3"><span class="syn-viz-sr-only">Day 24: activity level 3 of 4</span></span>
+          </div>
+          <p class="viz-heatmap-description">Activity levels range from 0 (none) to 4 (highest). Text equivalents accompany each cell.</p>
+        </section>
+        <details class="viz-values">
+          <summary>View underlying revenue values</summary>
+          <table>
+            <caption>Monthly revenue in thousands of dollars</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col">Revenue (USD thousands)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Jan</th><td>20</td></tr>
+              <tr><th scope="row">Feb</th><td>23</td></tr>
+              <tr><th scope="row">Mar</th><td>33</td></tr>
+              <tr><th scope="row">Apr</th><td>36</td></tr>
+              <tr><th scope="row">May</th><td>40</td></tr>
+              <tr><th scope="row">Jun</th><td>50</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </article>
+      <article class="viz-card" data-syn-theme="amethyst" aria-labelledby="amethyst-title">
+        <header class="viz-card-head"><h2 id="amethyst-title">Amethyst</h2><span class="viz-eyebrow">amethyst / demo</span></header>
+        <figure class="syn-chart">
+          <figcaption class="syn-chart-title">Revenue · January–June</figcaption>
+          <div class="viz-total"><strong class="viz-number">$50,000</strong><span class="viz-change">+150% vs. January</span></div>
+          <svg class="syn-viz-sparkline" viewBox="0 0 236 60" role="img"
+               aria-labelledby="amethyst-spark-title" preserveAspectRatio="none">
+            <title id="amethyst-spark-title">Revenue in thousands of dollars: 20, 23, 33, 36, 40, 50, January through June</title>
+            <path class="syn-viz-sparkline-area" d="M3 45 L49 43 L95 34 L141 32 L187 28 L233 19 L233 58 L3 58 Z"></path>
+            <polyline class="syn-viz-sparkline-path" points="3,45 49,43 95,34 141,32 187,28 233,19"></polyline>
+          </svg>
+        </figure>
+        <section class="viz-section" aria-labelledby="amethyst-channels">
+          <h3 id="amethyst-channels">Channel distribution</h3>
+          <ol class="syn-viz-bars" aria-label="Illustrative channel share">
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Direct</span><data value="54">54%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 54"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Agency</span><data value="31">31%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 31"></span></div>
+            </li>
+            <li class="syn-viz-bar">
+              <div class="syn-viz-bar-label"><span>Programmatic</span><data value="15">15%</data></div>
+              <div class="syn-viz-bar-track" aria-hidden="true"><span class="syn-viz-bar-fill" style="--syn-viz-value: 15"></span></div>
+            </li>
+          </ol>
+        </section>
+        <section class="viz-section" aria-labelledby="amethyst-status">
+          <h3 id="amethyst-status">14-day service history</h3>
+          <ol class="syn-viz-tracker" aria-label="Service status, oldest to newest">
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 1: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 2: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 3: Healthy</span></li>
+            <li data-syn-state="degraded"><span class="syn-viz-sr-only">Day 4: Degraded</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 5: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 6: Healthy</span></li>
+            <li data-syn-state="down"><span class="syn-viz-sr-only">Day 7: Down</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 8: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 9: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 10: Healthy</span></li>
+            <li data-syn-state="unknown"><span class="syn-viz-sr-only">Day 11: Unknown</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 12: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 13: Healthy</span></li>
+            <li data-syn-state="healthy"><span class="syn-viz-sr-only">Day 14: Healthy</span></li>
+          </ol>
+          <ul class="viz-tracker-legend" aria-label="Status legend">
+            <li><span class="viz-legend-mark" data-syn-state="healthy" aria-hidden="true"></span>Healthy</li>
+            <li><span class="viz-legend-mark" data-syn-state="degraded" aria-hidden="true"></span>Degraded</li>
+            <li><span class="viz-legend-mark" data-syn-state="down" aria-hidden="true"></span>Down</li>
+            <li>Unknown: unfilled</li>
+          </ul>
+        </section>
+        <section class="viz-section" aria-labelledby="amethyst-activity">
+          <h3 id="amethyst-activity">24-day activity heatmap</h3>
           <div class="syn-viz-heatmap" role="group" aria-label="Activity intensity, day one through twenty-four">
             <span class="syn-viz-cell" data-syn-level="0"><span class="syn-viz-sr-only">Day 1: activity level 0 of 4</span></span>
             <span class="syn-viz-cell" data-syn-level="1"><span class="syn-viz-sr-only">Day 2: activity level 1 of 4</span></span>
