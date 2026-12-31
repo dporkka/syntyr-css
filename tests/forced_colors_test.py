@@ -107,6 +107,35 @@ class ForcedColorsTest(unittest.TestCase):
         finally:
             context.close()
 
+    def test_selection_states_keep_a_non_color_cue(self):
+        """A selected chip must not rest solely on colors that forced colors replace.
+
+        Forced colors repaint author borders as CanvasText and flatten the accent
+        fill to a translucent overlay of the canvas, so a chip that only recolors
+        itself renders exactly like its resting sibling.
+        """
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900},
+                                           forced_colors="active", color_scheme="light")
+        try:
+            page = context.new_page()
+            page.goto((ROOT / "examples/common-ui.html").as_uri())
+            self.assertTrue(page.evaluate("matchMedia('(forced-colors: active)').matches"))
+            group = page.locator("p", has=page.locator('.syn-chip[data-syn-state="active"]')).first
+            cue = """e => {
+                const s = getComputedStyle(e);
+                return [s.borderTopColor, s.borderTopStyle, s.borderTopWidth,
+                        s.outlineStyle, s.outlineColor, s.outlineWidth,
+                        s.fontWeight, s.textDecorationLine].join('|');
+            }"""
+            resting = group.locator(".syn-chip:not([data-syn-state])").first.evaluate(cue)
+            selected = group.locator('.syn-chip[data-syn-state="active"]').first.evaluate(cue)
+            self.assertNotEqual(
+                resting, selected,
+                "Forced colors flatten the active chip to its resting appearance",
+            )
+        finally:
+            context.close()
+
 
 if __name__ == "__main__":
     unittest.main()
