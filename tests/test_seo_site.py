@@ -117,7 +117,7 @@ class SEOOutputTests(unittest.TestCase):
     def test_homepage_explains_css_framework_and_links_to_offers(self):
         home = self.site["index.html"].decode()
         self.assertIn("Lightweight CSS Framework for Semantic HTML", home)
-        self.assertIn("Build expressive interfaces. <em>Own the markup.</em>", home)
+        self.assertIn("Beautiful UI.<br><em>Native HTML.</em>", home)
         self.assertIn("lightweight CSS", home)
         self.assertIn("native HTML", home)
         self.assertIn('href="docs/catalog.html"', home)

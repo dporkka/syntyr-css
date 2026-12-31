@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Learn shared UI design principles, accessible component states, semantic HTML compositions, and static palette contrast checks in Syntyr CSS.">
-  <meta name="syntyr-source-sha256" content="ea6d798a27681d2ed306cf88ff3e4d764b73c436134254d4443334ca4d1fa811">
+  <meta name="syntyr-source-sha256" content="81ed7daa1c77d23fb692d1ad63d7aaa646f1ee8754da82f82ce99ebbea42364c">
   <meta name="theme-color" content="#f5f7fb">
   <title>Design principles and conformance contract — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/design-principles">
@@ -35,22 +35,135 @@
       <div class="docs-article-layout">
         <article class="docs-prose" aria-label="Design principles and conformance contract">
 <h1 id="design-principles-and-conformance-contract">Design principles and conformance contract</h1>
-<p>Status: <strong>unreleased alpha.5 source guidance</strong>. Syntyr is a scoped, CSS-first
-presentation system, not a JavaScript widget library. This guide distills
-practices shared by mature design systems (Material, Fluent, Carbon, Spectrum,
-Atlassian, Apple HIG and USWDS) into <strong>portable rules</strong> rather than borrowing
-any brand's visual assets or platform-specific components.</p>
-<p><strong>Priority order:</strong> semantic meaning and accessibility &gt; readable hierarchy and
-feedback &gt; predictable composition &gt; optional aesthetics. When those conflict,
-an ornamental effect or familiar-looking mockup must give way.</p>
+<p>This guide defines the web UI standard for Syntyr and projects using it. The
+rules apply to the unreleased alpha.5 source and to application-owned styles
+that adopt the same scale.</p>
+<p>Use Apple HIG as the starting point. Keep information legible, interactions
+familiar, and layouts usable at larger text sizes and with assistive technology.
+When decisions conflict, prioritize task completion and accessibility, then
+hierarchy and feedback, then visual treatment. <a href="https://developer.apple.com/design/human-interface-guidelines/layout">Apple layout</a> ·
+<a href="https://developer.apple.com/design/human-interface-guidelines/typography">Apple typography</a> · <a href="https://developer.apple.com/design/human-interface-guidelines/accessibility">Apple accessibility</a></p>
+<h2 id="spacing-grid-and-type">Spacing, grid, and type</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Foundation</th>
+<th>Syntyr rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spacing</td>
+<td>Use one 4 CSS px base, expressed in rem at a 16px root. Use the fixed <code>--syn-spacing-*</code> tokens in <code>src/tokens.css</code>. Use 4–8px for tight relationships, 12–20px inside components, 24–32px between groups, and 32–64px between major sections.</td>
+</tr>
+<tr>
+<td>Alignment</td>
+<td>Align titles, primary content, and actions along a shared start edge. Use logical properties for directional spacing. Keep descriptive content to about 65–75 characters per line.</td>
+</tr>
+<tr>
+<td>Dashboard grid</td>
+<td>Divide the available content width into 24 equal tracks. Useful spans are 24, 16/8, 12/12, 8/8/8, and 6/6/6/6. Use <code>.syn-grid[data-syn-grid=&quot;dashboard&quot;]</code> for aligned regions and plain <code>.syn-grid</code> for intrinsic cards.</td>
+</tr>
+<tr>
+<td>Type hierarchy</td>
+<td>Use system UI at 16px/1.55 for body, 14px for labels and dense data, and 12px for secondary captions. Card titles use 18–20px, section titles 24–28px, page titles 32–40px, and display 40–64px. Use proportional line heights and reserve monospace for code and technical data.</td>
+</tr>
+<tr>
+<td>Controls</td>
+<td>Use a 44×44 CSS px target for primary and touch controls. A labeled checkbox may keep a smaller glyph within a larger clickable label. Keep compact desktop controls at least 36px where the design uses them and meet WCAG's 24px target-size rule or its defined exceptions.</td>
+</tr>
+</tbody>
+</table>
+<p>The spacing principles come from Fluent's 4px token model, Atlassian's
+whitespace hierarchy, and Carbon's alignment and token discipline. Atlassian's
+8px rhythm is already represented by the larger steps on the 4px scale.
+Ant supplies the 24-column model. Syntyr uses its own shared breakpoints and
+gutters so a layout gets one consistent answer. <a href="https://fluent2.microsoft.design/layout">Fluent layout and spacing</a> ·
+<a href="https://fluent2.microsoft.design/typography">Fluent typography</a> · <a href="https://atlassian.design/foundations/spacing">Atlassian spacing</a> ·
+<a href="https://carbondesignsystem.com/elements/spacing/overview/">Carbon spacing</a> · <a href="https://carbondesignsystem.com/elements/2x-grid/overview/">Carbon grid</a> · <a href="https://ant.design/components/grid/">Ant grid</a></p>
+<h2 id="responsive-layout">Responsive layout</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Viewport width</th>
+<th style="text-align:right">Page gutter</th>
+<th style="text-align:right">Content gap</th>
+<th style="text-align:right">Section gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below 600px</td>
+<td style="text-align:right">16px</td>
+<td style="text-align:right">16px</td>
+<td style="text-align:right">32px</td>
+</tr>
+<tr>
+<td>600–839px</td>
+<td style="text-align:right">24px</td>
+<td style="text-align:right">24px</td>
+<td style="text-align:right">48px</td>
+</tr>
+<tr>
+<td>840px and above</td>
+<td style="text-align:right">32px</td>
+<td style="text-align:right">24px</td>
+<td style="text-align:right">64px</td>
+</tr>
+</tbody>
+</table>
+<p>Dashboard cards use the width <strong>inside the dashboard container</strong>. Below
+37.5rem (600px at the default root), each card spans 24 tracks. From 37.5rem,
+the default span is 12 tracks. From 52.5rem (840px), the default is 8 tracks.
+A page with wide viewport gutters or a navigation rail may reach those
+container thresholds later.</p>
+<p>Add a navigation rail or supporting pane where both regions remain usable.
+Preserve selection, input and focus when a
+layout changes. Keep supplementary content reachable after a pane moves or
+collapses. Wrap toolbars and navigation in reading order. Give genuinely
+two-dimensional content, such as tables, its own labeled scroll region.
+Respect native safe areas for full-bleed content and avoid sticky controls
+covering keyboard focus. <a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes">Material 3 window size classes</a> ·
+<a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts">Material 3 canonical layouts</a> · <a href="https://developer.apple.com/design/human-interface-guidelines/layout">Apple layout</a></p>
+<h2 id="accessibility-acceptance">Accessibility acceptance</h2>
+<p>Target WCAG 2.2 AA. Require 4.5:1 contrast for normal text and 3:1 for large
+text and meaningful non-text boundaries. Check each theme and interactive
+state in the rendered page. Preserve visible keyboard focus, native labels
+and semantics, and a meaningful reading order. Verify 200% text resize,
+320 CSS px reflow, browser zoom, text spacing overrides, long labels,
+forced colors and reduced motion. Include manual keyboard and screen-reader
+checks for dialogs, selection controls, status messages and error recovery.
+<a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> · <a href="https://developer.apple.com/design/human-interface-guidelines/accessibility">Apple accessibility</a></p>
+<h2 id="theme-and-component-decisions">Theme and component decisions</h2>
+<ul>
+<li>Use <code>--syn-border-control</code> for the edges of fields and neutral buttons.
+It resolves to each theme’s strong frame. Keep <code>--syn-border-default</code>
+for lower-emphasis structure. Check contrast against the canvas, panel
+and raised surface when customizing a palette.</li>
+<li>Show a persistent pressed state independently of keyboard focus. A toggle
+uses an inset edge, with a double underline in forced colors. Keep
+<code>aria-pressed</code> synchronized with application state.</li>
+<li>Keep a preview override local. In the <a href="catalog.html">catalog</a>, choose
+<strong>Example theme</strong> to inspect one component. Choose <strong>Catalog</strong> to follow
+the page again. <strong>Copy full page</strong> includes the effective theme and the
+release-specific CSS links. <strong>Copy HTML</strong> preserves the original fragment.</li>
+</ul>
+<p><a href="https://vercel.com/geist/introduction">Geist</a> and
+<a href="https://www.radix-ui.com/themes/docs/theme/color">Radix Themes</a> inform
+the separation of interactive and decorative colors.
+<a href="https://docs.stripe.com/stripe-apps/design">Stripe</a> and
+<a href="https://www.raycast.com/">Raycast</a> inform the placement of actions near
+their content and keyboard access to search recovery.
+<a href="https://resend.com/design">Resend</a> illustrates consistent brand typography.
+Keep the system font stack and the same spacing tokens across themes.</p>
 <h2 id="universal-defaults">Universal defaults</h2>
 <ol>
 <li><strong>Information hierarchy:</strong> one clear page purpose, useful heading order,
 one primary action per decision area and subdued secondary actions. Use
 headings for structure, not to obtain a large font.</li>
-<li><strong>Consistent spacing:</strong> begin with <code>--syn-space-1</code> through
-<code>--syn-space-5</code>. Group related controls closely, separate different
-content regions deliberately. There is no universally correct 8px grid.</li>
+<li><strong>Consistent spacing:</strong> choose a fixed <code>--syn-spacing-*</code> step or an
+existing semantic layout role. Use the same spacing for equivalent
+components across pages.</li>
 <li><strong>Readable typography:</strong> prefer <code>--syn-type-body</code>, <code>--syn-type-heading</code>,
 <code>--syn-type-section</code>, <code>--syn-type-display</code> and the shared body leading.
 Use legible text and avoid substituting tiny fonts for compact density.</li>
@@ -268,6 +381,10 @@ conformance from this palette report.</p>
         </article>
         <aside class="docs-article-sidebar">
           <nav class="docs-article-toc-desktop" aria-label="On this page"><p class="syn-eyebrow">ON THIS PAGE</p>
+<a class="docs-article-toc-link docs-article-toc-2" href="#spacing-grid-and-type">Spacing, grid, and type</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#responsive-layout">Responsive layout</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#accessibility-acceptance">Accessibility acceptance</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#theme-and-component-decisions">Theme and component decisions</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#universal-defaults">Universal defaults</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#component-state-contract">Component state contract</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#composition-examples">Composition examples</a>
@@ -281,6 +398,10 @@ conformance from this palette report.</p>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
             <nav aria-label="On this page (mobile)">
+<a class="docs-article-toc-link docs-article-toc-2" href="#spacing-grid-and-type">Spacing, grid, and type</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#responsive-layout">Responsive layout</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#accessibility-acceptance">Accessibility acceptance</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#theme-and-component-decisions">Theme and component decisions</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#universal-defaults">Universal defaults</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#component-state-contract">Component state contract</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#composition-examples">Composition examples</a>

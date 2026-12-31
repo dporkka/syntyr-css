@@ -9,8 +9,14 @@
   <link rel="stylesheet" href="../dist/syntyr.recipes.css">
   <style>
     .skip-link { position:absolute; top:-10rem; left:1rem; z-index:10; } .skip-link:focus { top:1rem; }
-    .demo-section { margin-block:1.5rem; } .demo-section > h2 { margin-block:0 .8rem; }
-    .demo-grid { display:grid; gap:var(--syn-space-2); grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); }
+    .demo-section { margin-block:1.5rem; } .demo-section > h2 { margin-block:0 var(--syn-spacing-12, .75rem); }
+    .syn-kpi-grid > article { container-type: inline-size; }
+    @container (max-width: 9rem) {
+      .syn-stat-value { font-size: clamp(1.25rem, 21cqi, 1.7rem); overflow-wrap: anywhere; }
+    }
+    #projects, #activity { --syn-dashboard-span-medium: 24; }
+    #projects { --syn-dashboard-span-expanded: 15; }
+    #activity { --syn-dashboard-span-expanded: 9; }
   </style>
 </head>
 <body class="syn-root syn-page" data-syn-theme="studio">
@@ -31,8 +37,8 @@
       <header class="syn-app-topbar">
         <div>
           <p class="syn-eyebrow">WORKSPACE / OVERVIEW</p>
-          <h1 class="syn-heading">Good afternoon, operator.</h1>
-          <p class="syn-muted">A usable, accessible SaaS layout without a client-side framework.</p>
+          <h1 class="syn-heading">Project overview</h1>
+          <p class="syn-muted">Track project status, upcoming reviews and team capacity.</p>
         </div>
         <a class="syn-button syn-button--primary" href="#projects">View projects</a>
       </header>
@@ -50,12 +56,12 @@
           <p class="syn-stat-value">04</p><span class="syn-status syn-status--warning">Needs attention</span>
         </article>
       </section>
-      <div class="demo-grid demo-section">
+      <div class="syn-grid demo-section" data-syn-grid="dashboard">
         <section id="projects" class="syn-app-card" aria-labelledby="projects-heading">
           <div class="syn-app-card-header"><h2 id="projects-heading" class="syn-heading">Projects</h2><span class="syn-caption">DEMO DATA</span></div>
-          <div class="syn-table-wrap">
+          <div class="syn-table-wrap" role="region" aria-labelledby="projects-heading" tabindex="0">
             <table class="syn-table">
-              <caption class="syn-caption" style="text-align:left">Illustrative project status</caption>
+              <caption class="syn-caption" style="text-align:start">Illustrative project status</caption>
               <thead><tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Orion Portal</th><td>Product</td><td><span class="syn-status syn-status--success">Active</span></td></tr>
@@ -78,7 +84,7 @@
         <div class="syn-app-card-header"><h2 id="team-heading" class="syn-heading">Team capacity</h2><span class="syn-caption">ILLUSTRATIVE</span></div>
         <label class="syn-label" for="usage">Workspace capacity: 72%</label>
         <progress id="usage" class="syn-meter" value="72" max="100">72%</progress>
-        <p class="syn-muted">Replace this static demonstration with real server-rendered data and actions.</p>
+        <p class="syn-muted">28% of team capacity is available for new work.</p>
       </section>
       <footer class="syn-caption demo-section">SYNTYR STUDIO / FREE MIT-LICENSED EXAMPLE / ZERO RUNTIME JS</footer>
     </main>

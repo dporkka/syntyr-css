@@ -10,53 +10,89 @@
     --syn-type-base: 1rem;
     /* Type roles are independent from theme palettes and optional font loading. */
     --syn-type-body: var(--syn-type-base);
-    --syn-type-heading: clamp(1.15rem, 2.4vw, 1.55rem);
-    --syn-type-section: clamp(1.5rem, 1.25rem + 1.25vw, 2.125rem);
-    --syn-type-display: clamp(2rem, 5.5vw, 4rem);
-    --syn-type-page-title: clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem);
-    --syn-type-card-heading: 1.125rem;
+    --syn-type-heading: 1.25rem;
+    --syn-type-section: 1.5rem;
+    --syn-type-display: 2.5rem;
+    --syn-type-page-title: 1.75rem;
+    --syn-type-card-heading: 1rem;
     --syn-leading-body: 1.55;
     --syn-tracking-display: -.045em;
-    --syn-space-1: .375rem;
-    --syn-space-2: .75rem;
-    --syn-space-3: 1.125rem;
-    --syn-space-4: 1.75rem;
-    --syn-space-5: 2.5rem;
-    /* Opt-in fluid rhythm, with fixed fallbacks for engines without vi units.
-       Existing --syn-space-* tokens and component defaults are unchanged. */
+    /* One 4px spacing ramp at a 16px root. Use semantic roles for composition. */
+    --syn-spacing-4: .25rem;
+    --syn-spacing-8: .5rem;
+    --syn-spacing-12: .75rem;
+    --syn-spacing-16: 1rem;
+    --syn-spacing-20: 1.25rem;
+    --syn-spacing-24: 1.5rem;
+    --syn-spacing-28: 1.75rem;
+    --syn-spacing-32: 2rem;
+    --syn-spacing-36: 2.25rem;
+    --syn-spacing-40: 2.5rem;
+    --syn-spacing-44: 2.75rem;
+    --syn-spacing-48: 3rem;
+    --syn-spacing-52: 3.25rem;
+    --syn-spacing-56: 3.5rem;
+    --syn-spacing-60: 3.75rem;
+    --syn-spacing-64: 4rem;
+    --syn-spacing-72: 4.5rem;
+    --syn-spacing-80: 5rem;
+    --syn-spacing-96: 6rem;
+    --syn-spacing-112: 7rem;
+    --syn-spacing-128: 8rem;
+    --syn-spacing-160: 10rem;
+    --syn-space-1: var(--syn-spacing-4);
+    --syn-space-2: var(--syn-spacing-12);
+    --syn-space-3: var(--syn-spacing-16);
+    --syn-space-4: var(--syn-spacing-28);
+    --syn-space-5: var(--syn-spacing-40);
+    /* Compatibility names now select fixed steps at each layout breakpoint. */
     --syn-space-fluid-1: var(--syn-space-1);
     --syn-space-fluid-2: var(--syn-space-2);
     --syn-space-fluid-3: var(--syn-space-3);
     --syn-space-fluid-4: var(--syn-space-4);
-    /* Shared composition roles; independent of palette, effects and geometry. */
-    --syn-page-gutter: clamp(1rem, 3vw, 2rem);
+    --syn-page-gutter: var(--syn-spacing-16);
     --syn-content-max: 72rem;
-    --syn-section-space: clamp(2rem, 5vw, 5rem);
-    --syn-content-gap: var(--syn-space-3);
-    --syn-panel-padding-default: clamp(1rem, 2.8vw, 1.75rem);
+    --syn-section-space: var(--syn-spacing-32);
+    --syn-content-gap: var(--syn-spacing-16);
+    --syn-panel-inset: var(--syn-spacing-16);
+    --syn-panel-padding-default: var(--syn-panel-inset);
     --syn-cut: .9rem;
-    --syn-radius: .25rem;
+    --syn-radius: .5rem;
     --syn-line: 1.55;
     --syn-control-height: 2.75rem;
-    --syn-control-padding-block: .7rem;
-    --syn-row-padding-block: .7rem;
+    --syn-control-padding-block: var(--syn-spacing-12);
+    --syn-row-padding-block: var(--syn-spacing-12);
     --syn-card-padding: var(--syn-space-3);
-    --syn-shadow-sm: 0 1px 3px rgb(0 0 0 / 8%);
-    --syn-shadow-raised: 0 8px 24px rgb(0 0 0 / 12%);
-    --syn-shadow-overlay: 0 20px 70px rgb(0 0 0 / 45%);
+    --syn-shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
+    --syn-shadow-raised: 0 1px 3px rgb(0 0 0 / 5%), 0 4px 12px rgb(0 0 0 / 6%);
+    --syn-shadow-overlay: 0 4px 12px rgb(0 0 0 / 8%), 0 20px 56px rgb(0 0 0 / 18%);
     --syn-ease: cubic-bezier(.2, .8, .2, 1);
     --syn-ease-enter: cubic-bezier(.16, 1, .3, 1);
     --syn-duration-fast: 150ms;
     --syn-duration-standard: 240ms;
   }
-  /* vi is the logical viewport inline axis; no JavaScript or media queries.
-     Feature-gating also preserves fixed spacing in older CSS engines. */
-  @supports (width: 1vi) {
+  @media (min-width: 37.5em) {
     :where(.syn-root) {
-      --syn-space-fluid-1: clamp(var(--syn-space-1), calc(.25rem + .65vi), var(--syn-space-2));
-      --syn-space-fluid-2: clamp(var(--syn-space-2), calc(.5rem + 1vi), var(--syn-space-3));
-      --syn-space-fluid-3: clamp(var(--syn-space-3), calc(.75rem + 1.5vi), var(--syn-space-4));
-      --syn-space-fluid-4: clamp(var(--syn-space-4), calc(1rem + 2vi), var(--syn-space-5));
+      --syn-page-gutter: var(--syn-spacing-24);
+      --syn-content-gap: var(--syn-spacing-24);
+      --syn-section-space: var(--syn-spacing-48);
+      --syn-panel-inset: var(--syn-spacing-20);
+      --syn-space-fluid-1: var(--syn-spacing-8);
+      --syn-space-fluid-2: var(--syn-spacing-16);
+      --syn-space-fluid-3: var(--syn-spacing-24);
+      --syn-space-fluid-4: var(--syn-spacing-32);
+    }
+  }
+  @media (min-width: 52.5em) {
+    :where(.syn-root) {
+      --syn-type-section: 1.5rem;
+      --syn-type-page-title: 2rem;
+      --syn-type-display: 4rem;
+      --syn-page-gutter: var(--syn-spacing-32);
+      --syn-section-space: var(--syn-spacing-64);
+      --syn-panel-inset: var(--syn-spacing-24);
+      --syn-space-fluid-3: var(--syn-spacing-28);
+      --syn-space-fluid-4: var(--syn-spacing-40);
     }
   }
   /* Derived surfaces recompute inside nested themes, not just on the parent. */
@@ -76,7 +112,9 @@
     --syn-text-caption: var(--syn-text-subtle);
     --syn-text-link: var(--syn-accent);
     --syn-border-default: var(--syn-frame);
-    --syn-border-hover: var(--syn-frame-strong);
+    /* Interactive edges need more contrast than decorative panel dividers. */
+    --syn-border-control: var(--syn-frame-strong);
+    --syn-border-hover: var(--syn-muted);
     --syn-border-focus: var(--syn-accent);
     --syn-focus-ring: var(--syn-accent);
     --syn-surface-interactive: var(--syn-surface-hi);
@@ -89,26 +127,32 @@
   /* Compact presentation is an opt-in layout control, never a font-size override. */
   :where(.syn-root[data-syn-density="compact"], .syn-root [data-syn-density="compact"]) {
     --syn-control-height: 2.25rem;
-    --syn-control-padding-block: .3rem;
-    --syn-row-padding-block: .4rem;
+    --syn-control-padding-block: var(--syn-spacing-4);
+    --syn-row-padding-block: var(--syn-spacing-8);
     --syn-card-padding: var(--syn-space-2);
     --syn-panel-padding-default: var(--syn-space-2);
   }
   /* Explicit default restores regular spacing inside a compact ancestor. */
   :where(.syn-root[data-syn-density="comfortable"], .syn-root [data-syn-density="comfortable"]) {
     --syn-control-height: 2.75rem;
-    --syn-control-padding-block: .7rem;
-    --syn-row-padding-block: .7rem;
+    --syn-control-padding-block: var(--syn-spacing-12);
+    --syn-row-padding-block: var(--syn-spacing-12);
     --syn-card-padding: var(--syn-space-3);
-    --syn-panel-padding-default: clamp(1rem, 2.8vw, 1.75rem);
+    --syn-panel-padding-default: var(--syn-panel-inset);
   }
   /* Spacious is for form-heavy or review contexts, without scaling typography. */
   :where(.syn-root[data-syn-density="spacious"], .syn-root [data-syn-density="spacious"]) {
     --syn-control-height: 3.25rem;
-    --syn-control-padding-block: .95rem;
-    --syn-row-padding-block: 1rem;
+    --syn-control-padding-block: var(--syn-spacing-16);
+    --syn-row-padding-block: var(--syn-spacing-16);
     --syn-card-padding: var(--syn-space-4);
     --syn-panel-padding-default: var(--syn-space-4);
+  }
+  /* Touch controls use a 44px minimum even in a compact region. */
+  @media (any-pointer: coarse) {
+    :where(.syn-root[data-syn-density="compact"], .syn-root [data-syn-density="compact"]) {
+      --syn-control-height: 2.75rem;
+    }
   }
   /* Visual richness is independent of palette, geometry and density.
      Explicit values on descendants reset the inherited presentation profile. */
@@ -139,21 +183,21 @@
   /* Neutral default; named palettes override it independently. */
   :where(.syn-root, .syn-root[data-syn-theme="studio"], .syn-root [data-syn-theme="studio"]) {
     color-scheme: light;
-    --syn-bg: #f5f7fb;
+    --syn-bg: #f8f9fa;
     --syn-surface: #ffffff;
-    --syn-surface-hi: #eaf0f8;
-    --syn-text: #15233a;
-    --syn-muted: #4b5d76;
-    --syn-accent: #2458c6;
+    --syn-surface-hi: #f1f2f4;
+    --syn-text: #171717;
+    --syn-muted: #52525b;
+    --syn-accent: #304ffe;
     --syn-accent-2: #176b80;
     --syn-on-accent: #ffffff;
-    --syn-frame: #b8c6d8;
-    --syn-frame-strong: #6685b2;
+    --syn-frame: #d7d9de;
+    --syn-frame-strong: #777b86;
     --syn-danger: #ad2637;
     --syn-success: #17694b;
     --syn-warning: #92500a;
     --syn-accent-soft: color-mix(in srgb, var(--syn-accent) 9%, transparent);
-    --syn-radius: .25rem;
+    --syn-radius: .5rem;
     --syn-cut: .9rem;
   }
   :where(.syn-root[data-syn-theme="grid"], .syn-root [data-syn-theme="grid"]) {
@@ -293,16 +337,16 @@
   }
   :where(.syn-root[data-syn-theme="graphite"], .syn-root [data-syn-theme="graphite"]) {
     color-scheme: dark;
-    --syn-bg: #141516;
-    --syn-surface: #1c1e20;
-    --syn-surface-hi: #272a2d;
-    --syn-text: #f0f1f2;
-    --syn-muted: #b6bac0;
-    --syn-accent: #c7d0db;
+    --syn-bg: #0a0a0b;
+    --syn-surface: #111214;
+    --syn-surface-hi: #1c1d21;
+    --syn-text: #f5f5f5;
+    --syn-muted: #a1a1aa;
+    --syn-accent: #91a4ff;
     --syn-accent-2: #9fb4cc;
-    --syn-on-accent: #181a1c;
-    --syn-frame: #6b7179;
-    --syn-frame-strong: #949ca5;
+    --syn-on-accent: #0a0a0b;
+    --syn-frame: #36373e;
+    --syn-frame-strong: #858895;
     --syn-danger: #ffa9a9;
     --syn-success: #9ce0b7;
     --syn-warning: #f2cb86;
@@ -431,41 +475,41 @@
   @supports (color: light-dark(white, black)) {
     :where(.syn-root[data-syn-theme="auto"], .syn-root [data-syn-theme="auto"]) {
       color-scheme: light dark;
-      --syn-bg: light-dark(#f5f7fb, #080f19);
+      --syn-bg: light-dark(#f8f9fa, #080f19);
       --syn-surface: light-dark(#ffffff, #111f2c);
-      --syn-surface-hi: light-dark(#eaf0f8, #172a3b);
-      --syn-text: light-dark(#15233a, #edf9ff);
-      --syn-muted: light-dark(#4b5d76, #adbfca);
-      --syn-accent: light-dark(#2458c6, #76e7f7);
+      --syn-surface-hi: light-dark(#f1f2f4, #172a3b);
+      --syn-text: light-dark(#171717, #edf9ff);
+      --syn-muted: light-dark(#52525b, #adbfca);
+      --syn-accent: light-dark(#304ffe, #76e7f7);
       --syn-accent-2: light-dark(#176b80, #f7b06c);
       --syn-on-accent: light-dark(#ffffff, #07121a);
-      --syn-frame: light-dark(#b8c6d8, #345569);
-      --syn-frame-strong: light-dark(#6685b2, #5086a0);
+      --syn-frame: light-dark(#d7d9de, #345569);
+      --syn-frame-strong: light-dark(#777b86, #5086a0);
       --syn-danger: light-dark(#ad2637, #ffaaa4);
       --syn-success: light-dark(#17694b, #8ce6bb);
       --syn-warning: light-dark(#92500a, #ffd08b);
       --syn-accent-soft: light-dark(color-mix(in srgb, var(--syn-accent) 9%, transparent), color-mix(in srgb, var(--syn-accent) 11%, transparent));
-      --syn-radius: .25rem;
+      --syn-radius: .5rem;
       --syn-cut: .9rem;
     }
     :where(.syn-root[data-syn-theme="auto"][data-syn-auto-dark="neutral"],
            .syn-root [data-syn-theme="auto"][data-syn-auto-dark="neutral"]) {
       color-scheme: light dark;
-      --syn-bg: light-dark(#f5f7fb, #141516);
-      --syn-surface: light-dark(#ffffff, #1c1e20);
-      --syn-surface-hi: light-dark(#eaf0f8, #272a2d);
-      --syn-text: light-dark(#15233a, #f0f1f2);
-      --syn-muted: light-dark(#4b5d76, #b6bac0);
-      --syn-accent: light-dark(#2458c6, #c7d0db);
+      --syn-bg: light-dark(#f8f9fa, #0a0a0b);
+      --syn-surface: light-dark(#ffffff, #111214);
+      --syn-surface-hi: light-dark(#f1f2f4, #1c1d21);
+      --syn-text: light-dark(#171717, #f5f5f5);
+      --syn-muted: light-dark(#52525b, #a1a1aa);
+      --syn-accent: light-dark(#304ffe, #91a4ff);
       --syn-accent-2: light-dark(#176b80, #9fb4cc);
-      --syn-on-accent: light-dark(#ffffff, #181a1c);
-      --syn-frame: light-dark(#b8c6d8, #6b7179);
-      --syn-frame-strong: light-dark(#6685b2, #949ca5);
+      --syn-on-accent: light-dark(#ffffff, #0a0a0b);
+      --syn-frame: light-dark(#d7d9de, #36373e);
+      --syn-frame-strong: light-dark(#777b86, #858895);
       --syn-danger: light-dark(#ad2637, #ffa9a9);
       --syn-success: light-dark(#17694b, #9ce0b7);
       --syn-warning: light-dark(#92500a, #f2cb86);
       --syn-accent-soft: light-dark(color-mix(in srgb, var(--syn-accent) 9%, transparent), color-mix(in srgb, var(--syn-accent) 9%, transparent));
-      --syn-radius: .25rem;
+      --syn-radius: .5rem;
       --syn-cut: .9rem;
     }
   }
@@ -805,14 +849,19 @@
   /* All component rules match the root itself or a descendant, never a host sibling. */
   :where(.syn-root, .syn-root *) {
     &.syn-shell { width: min(100% - var(--syn-shell-inline-inset, calc(var(--syn-page-gutter) + var(--syn-page-gutter))), var(--syn-shell-max, var(--syn-content-max))); margin-inline: auto; }
-    &.syn-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--syn-header-gap, 1rem); padding-block: var(--syn-header-padding-block, 2rem); }
-    &.syn-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-nav-gap, 1rem); }
-    &.syn-nav a { color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm) var(--syn-font-ui); }
+    &.syn-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--syn-header-gap, var(--syn-spacing-16)); padding-block: var(--syn-header-padding-block, var(--syn-spacing-32)); }
+    &.syn-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-nav-gap, var(--syn-spacing-16)); }
+    &.syn-nav a { min-inline-size: 0; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-block-size: var(--syn-control-height); color: var(--syn-muted); text-decoration: none; font: 600 var(--syn-type-sm) var(--syn-font-ui); }
     /* aria-current="false" (and an empty value) explicitly means not current. */
-    &.syn-nav a:hover,
+    @media (hover: hover) {
+      &.syn-nav a:hover { color: var(--syn-accent); }
+    }
     &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) { color: var(--syn-accent); }
+    &.syn-nav a[aria-current]:not([aria-current="false"]):not([aria-current=""]) {
+      text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em;
+    }
     &.syn-stage {
-      --syn-stage-pad: clamp(1.25rem, 4vw, 3rem);
+      --syn-stage-pad: var(--syn-page-gutter);
       background: var(--syn-bg);
       color: var(--syn-text);
       border: 1px solid var(--syn-frame);
@@ -824,6 +873,23 @@
     &.syn-stage-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-block-end: 1.75rem; }
     /* Component-local variables customize intrinsic layouts without a utility compiler. */
     &.syn-grid { display: grid; gap: var(--syn-grid-gap, var(--syn-content-gap)); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--syn-grid-min, 17rem)), 1fr)); }
+    /* Aligned dashboard regions span a shared 24-column grid when space permits. */
+    &.syn-grid[data-syn-grid="dashboard"] {
+      container-type: inline-size;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      /* On small containers the full-width card spans the internal gaps. */
+      column-gap: min(var(--syn-grid-gap, var(--syn-content-gap)), calc(100% / 24));
+    }
+    &.syn-grid[data-syn-grid="dashboard"] > * {
+      grid-column: span 24;
+      min-inline-size: 0;
+    }
+    @container (min-width: 37.5rem) {
+      &.syn-grid[data-syn-grid="dashboard"] > * { grid-column: span var(--syn-dashboard-span-medium, 12); }
+    }
+    @container (min-width: 52.5rem) {
+      &.syn-grid[data-syn-grid="dashboard"] > * { grid-column: span var(--syn-dashboard-span-expanded, 8); }
+    }
     &.syn-layout { display: grid; gap: var(--syn-layout-gap, var(--syn-content-gap)); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--syn-layout-min, 21rem)), 1fr)); align-items: start; }
     &.syn-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--syn-stack-gap, var(--syn-space-3)); }
     /* A wrapping cluster for filters, actions, chips and navigation.
@@ -852,9 +918,9 @@
       overflow-wrap: anywhere;
     }
     &.syn-panel {
-      position: relative; padding: var(--syn-panel-padding, var(--syn-panel-padding-default, clamp(1rem, 2.8vw, 1.75rem))); overflow-wrap: anywhere;
+      position: relative; padding: var(--syn-panel-padding, var(--syn-panel-padding-default, var(--syn-spacing-16))); overflow-wrap: anywhere;
       color: var(--syn-panel-color, var(--syn-text)); border: var(--syn-panel-border-width, 1px) solid var(--syn-panel-border-color, var(--syn-border-subtle));
-      border-radius: var(--syn-panel-radius, 0);
+      border-radius: var(--syn-panel-radius, calc(var(--syn-radius) * 1.5));
       background: var(--syn-panel-bg, var(--syn-surface));
       min-width: 0;
     }
@@ -906,7 +972,7 @@
     }
     &.syn-list > li {
       margin-block: var(--syn-list-item-gap, .35rem);
-      padding-inline-start: .125rem;
+      padding-inline-start: var(--syn-spacing-4);
       overflow-wrap: anywhere;
     }
     &.syn-list > li::marker { color: var(--syn-text-subtle); }
@@ -921,12 +987,12 @@
     &.syn-muted { color: var(--syn-text-subtle); }
     &.syn-mono { font-family: var(--syn-mono); font-variant-numeric: tabular-nums; }
     &.syn-caption { overflow-wrap: anywhere; color: var(--syn-text-subtle); font: 500 var(--syn-type-xs)/1.5 var(--syn-font-ui); letter-spacing: .04em; }
-    &.syn-metric { margin: .5rem 0 0; font: 650 clamp(2.2rem, 5vw, 3.3rem)/1.1 var(--syn-font-display); font-variant-numeric: tabular-nums; letter-spacing: -.06em; }
+    &.syn-metric { margin: .5rem 0 0; font: 650 clamp(2.2rem, 5vw, 3.3rem)/1.1 var(--syn-font-display); font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
     &.syn-rule { border: 0; border-top: 1px solid var(--syn-frame); margin-block: 1.25rem; }
-    &.syn-badge { display: inline-flex; width: fit-content; max-width: 100%; overflow-wrap: anywhere; align-items: center; gap: .45rem; padding: .34rem .6rem; border: 1px solid var(--syn-border-subtle); background: var(--syn-surface-raised); color: var(--syn-text); font: 650 var(--syn-type-xs)/1.25 var(--syn-font-ui); letter-spacing: .04em; }
+    &.syn-badge { display: inline-flex; width: fit-content; max-width: 100%; overflow-wrap: anywhere; align-items: center; gap: var(--syn-spacing-8); padding: var(--syn-spacing-4) var(--syn-spacing-8); border: 1px solid var(--syn-border-subtle); background: var(--syn-surface-raised); color: var(--syn-text); font: 650 var(--syn-type-xs)/1.25 var(--syn-font-ui); letter-spacing: .01em; border-radius: var(--syn-radius); }
     /* Accented badge is explicit; status indicators belong to .syn-status. */
     &.syn-badge--accent { border-color: var(--syn-frame); background: var(--syn-accent-soft); color: var(--syn-accent); }
-    &.syn-alert { padding: .8rem 1rem; border-inline-start: 3px solid var(--syn-accent); background: var(--syn-surface); color: var(--syn-text); }
+    &.syn-alert { border-radius: var(--syn-radius); padding: var(--syn-spacing-12) 1rem; border-inline-start: 3px solid var(--syn-accent); background: var(--syn-surface); color: var(--syn-text); }
     &.syn-alert--danger { border-inline-start-color: var(--syn-danger); }
     &.syn-alert--success { border-inline-start-color: var(--syn-success); }
     &.syn-alert--warning { border-inline-start-color: var(--syn-warning); }
@@ -992,25 +1058,34 @@
 @layer syn.components {
   /* All component rules match the root itself or a descendant, never a host sibling. */
   :where(.syn-root, .syn-root *) {
-    &.syn-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block-start: 1.5rem; }
+    &.syn-actions { display: flex; flex-wrap: wrap; gap: var(--syn-spacing-12); margin-block-start: 1.5rem; }
     &.syn-button {
       display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
       min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) var(--syn-button-padding-inline, 1rem);
       min-width: 0; max-width: 100%; text-align: center; overflow-wrap: anywhere;
-      border: var(--syn-button-border-width, 1px) solid var(--syn-button-border-color, var(--syn-border-default)); border-radius: var(--syn-button-radius, var(--syn-radius));
+      border: var(--syn-button-border-width, 1px) solid var(--syn-button-border-color, var(--syn-border-control)); border-radius: var(--syn-button-radius, var(--syn-radius));
       background: var(--syn-button-bg, var(--syn-surface-interactive)); color: var(--syn-button-color, var(--syn-text));
-      text-decoration: none; font: 600 var(--syn-type-sm)/1.2 var(--syn-font-ui); letter-spacing: -.005em;
+      text-decoration: none; font: 600 var(--syn-type-sm)/1.2 var(--syn-font-ui); letter-spacing: -.01em;
       cursor: pointer; transition: background-color var(--syn-duration-fast) var(--syn-ease), border-color var(--syn-duration-fast) var(--syn-ease), color var(--syn-duration-fast) var(--syn-ease);
     }
-    &.syn-button:where(:not(:disabled):not([aria-disabled="true"]):hover) { border-color: var(--syn-button-hover-border-color, var(--syn-border-hover)); background: var(--syn-button-hover-bg, var(--syn-surface-hover)); }
+    @media (hover: hover) {
+      &.syn-button:where(:not(:disabled):not([aria-disabled="true"]):hover) { border-color: var(--syn-button-hover-border-color, var(--syn-border-hover)); background: var(--syn-button-hover-bg, var(--syn-surface-hover)); }
+    }
     &.syn-button:where(:not(:disabled):not([aria-disabled="true"]):active) { box-shadow: inset 0 2px 3px rgb(0 0 0 / 14%); }
     &.syn-button--primary { background: var(--syn-button-bg, var(--syn-accent)); border-color: var(--syn-button-border-color, var(--syn-accent)); color: var(--syn-button-color, var(--syn-on-accent)); }
-    &.syn-button--primary:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-primary-hover-bg)); border-color: var(--syn-button-hover-border-color, var(--syn-on-accent)); color: var(--syn-button-hover-color, var(--syn-on-accent)); }
+    @media (hover: hover) {
+      &.syn-button--primary:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-primary-hover-bg)); border-color: var(--syn-button-hover-border-color, var(--syn-on-accent)); color: var(--syn-button-hover-color, var(--syn-on-accent)); }
+      &.syn-button--primary:where(:not(:disabled):not([aria-disabled="true"]):hover:not(:active)) { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--syn-on-accent) 30%, transparent); }
+    }
     &.syn-button--outline { background: var(--syn-button-bg, transparent); border-color: var(--syn-button-border-color, var(--syn-accent)); color: var(--syn-button-color, var(--syn-accent)); }
-    &.syn-button--outline:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-accent))); }
+    @media (hover: hover) {
+      &.syn-button--outline:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-accent))); }
+    }
     &.syn-button--danger { color: var(--syn-button-color, var(--syn-danger)); border-color: var(--syn-button-border-color, var(--syn-danger)); background: var(--syn-button-bg, transparent); }
-    &.syn-button--danger:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, color-mix(in srgb, var(--syn-danger), transparent 88%)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-danger))); }
-    &.syn-button--small { min-height: 2.25rem; padding: .4rem .65rem; font-size: var(--syn-type-xs); }
+    @media (hover: hover) {
+      &.syn-button--danger:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, color-mix(in srgb, var(--syn-danger), transparent 88%)); border-color: var(--syn-button-hover-border-color, var(--syn-button-border-color, var(--syn-danger))); }
+    }
+    &.syn-button--small { min-height: 2.25rem; padding: var(--syn-spacing-8) var(--syn-spacing-12); font-size: var(--syn-type-xs); }
     /* Decorative, caller-supplied icon; works with native buttons and links. */
     &.syn-action-icon {
       display: inline-flex; flex: none; align-items: center; justify-content: center;
@@ -1023,19 +1098,32 @@
     &.syn-button--icon {
       min-inline-size: max(2.75rem, var(--syn-control-height));
       inline-size: max(2.75rem, var(--syn-control-height));
-      padding-inline: .6rem;
+      padding-inline: var(--syn-spacing-8);
     }
     &.syn-button--ghost { background: var(--syn-button-bg, transparent); border-color: var(--syn-button-border-color, transparent); }
-    &.syn-button--ghost:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-frame)); }
-      &.syn-button:where([aria-pressed="true"], [data-syn-state="active"]) {
+    @media (hover: hover) {
+      &.syn-button--ghost:where(:not(:disabled):not([aria-disabled="true"]):hover) { background: var(--syn-button-hover-bg, var(--syn-accent-soft)); border-color: var(--syn-button-hover-border-color, var(--syn-frame)); }
+    }
+    &.syn-button:where([aria-pressed="true"], [data-syn-state="active"]) {
       border-color: var(--syn-accent);
       background: var(--syn-surface-pressed);
+      box-shadow: inset 0 0 0 2px currentColor;
       color: var(--syn-accent);
     }
-    &.syn-button[aria-busy="true"] { cursor: progress; }
-      &.syn-button:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
+    &.syn-button[aria-busy="true"] { cursor: progress; border-style: dashed; }
+    &.syn-button:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
+    @media (any-pointer: coarse) {
+      &.syn-button--small { min-block-size: 2.75rem; }
+    }
     @media (forced-colors: active) {
       &.syn-button { border-color: ButtonText; }
+      /* Forced colors suppress shadows. Keep the outside focus ring independent. */
+      &.syn-button:where([aria-pressed="true"], [data-syn-state="active"]) {
+        /* A patterned edge also marks SVG-only toggles without resizing them. */
+        border-style: dashed;
+        text-decoration: underline double;
+        text-underline-offset: .15em;
+      }
       &.syn-button--primary { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
       &.syn-button--danger, &.syn-button--outline { border-color: ButtonText; color: ButtonText; }
     }
@@ -1045,10 +1133,10 @@
   /* All component rules match the root itself or a descendant, never a host sibling. */
   :where(.syn-root, .syn-root *) {
     &.syn-form { display: grid; gap: var(--syn-content-gap); }
-    &.syn-label { display: grid; gap: .35rem; font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
+    &.syn-label { display: grid; gap: var(--syn-spacing-8); font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
     &.syn-input, &.syn-select, &.syn-textarea {
-      width: 100%; min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) .8rem;
-      border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-default)); background: var(--syn-field-bg, var(--syn-bg));
+      width: 100%; min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) var(--syn-spacing-12);
+      border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-control)); background: var(--syn-field-bg, var(--syn-surface));
       border-radius: var(--syn-field-radius, var(--syn-radius)); color: var(--syn-field-color, var(--syn-text));
     }
     /* Enhanced native select only on engines with customizable select pickers.
@@ -1070,12 +1158,14 @@
       }
       &.syn-select.syn-select--enhanced option {
         min-block-size: 2.75rem;
-        padding: .65rem .75rem;
+        padding: var(--syn-spacing-12) .75rem;
       }
     }
     &.syn-input::placeholder, &.syn-textarea::placeholder { color: var(--syn-muted); opacity: 1; }
-    &.syn-input:where(:not(:disabled):hover), &.syn-select:where(:not(:disabled):hover),
-    &.syn-textarea:where(:not(:disabled):hover) { border-color: var(--syn-field-hover-border-color, var(--syn-border-hover)); }
+    @media (hover: hover) {
+      &.syn-input:where(:not(:disabled):hover), &.syn-select:where(:not(:disabled):hover),
+      &.syn-textarea:where(:not(:disabled):hover) { border-color: var(--syn-field-hover-border-color, var(--syn-border-hover)); }
+    }
     &.syn-input:where(:focus), &.syn-select:where(:focus), &.syn-textarea:where(:focus) { border-color: var(--syn-field-focus-border-color, var(--syn-border-focus)); }
     &.syn-input:disabled, &.syn-select:disabled, &.syn-textarea:disabled { background: var(--syn-field-disabled-bg, var(--syn-surface-recessed)); }
     /* Native readonly text remains focusable, selectable and included in FormData.
@@ -1093,8 +1183,8 @@
     &.syn-input:where(:user-invalid, [aria-invalid="true"]),
     &.syn-select:where(:user-invalid, [aria-invalid="true"]),
     &.syn-textarea:where(:user-invalid, [aria-invalid="true"]) { border-color: var(--syn-field-invalid-border-color, var(--syn-danger)); }
-    &.syn-help { color: var(--syn-muted); font-size: .8rem; }
-    &.syn-error { color: var(--syn-danger); font-size: .8rem; }
+    &.syn-help { color: var(--syn-muted); font-size: var(--syn-type-sm); }
+    &.syn-error { color: var(--syn-danger); font-size: var(--syn-type-sm); }
     &.syn-textarea { min-height: 6rem; resize: vertical; }
     /* `field-sizing` is ignored in older engines; the standard textarea still works. */
     &.syn-textarea.syn-textarea--autosize {
@@ -1113,24 +1203,26 @@
     &.syn-input[type="range"]:disabled { background: transparent; cursor: not-allowed; }
     &.syn-input[type="file"] { padding: .25rem; max-inline-size: 100%; }
     &.syn-input[type="file"]::file-selector-button {
-      min-block-size: 2.25rem; padding: .35rem .65rem; margin-inline-end: .65rem;
-      border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius);
+      min-block-size: 2.25rem; padding: var(--syn-spacing-4) var(--syn-spacing-12); margin-inline-end: var(--syn-spacing-12);
+      border: 1px solid var(--syn-border-control); border-radius: var(--syn-radius);
       background: var(--syn-surface-raised); color: var(--syn-text);
       font: inherit; cursor: pointer;
     }
     &.syn-input[type="file"]:disabled::file-selector-button { cursor: not-allowed; }
-    &.syn-input[type="file"]:not(:disabled):hover::file-selector-button {
-      border-color: var(--syn-border-hover);
+    @media (hover: hover) {
+      &.syn-input[type="file"]:not(:disabled):hover::file-selector-button {
+        border-color: var(--syn-border-hover);
+      }
     }
     &.syn-input[type="color"] {
       inline-size: 3.5rem; min-inline-size: 3.5rem; block-size: var(--syn-control-height);
       padding: .25rem; cursor: pointer;
     }
-    &.syn-select[multiple] { block-size: auto; min-block-size: 7rem; padding: .35rem; }
+    &.syn-select[multiple] { block-size: auto; min-block-size: 7rem; padding: var(--syn-spacing-4); }
     &.syn-input[type="checkbox"], &.syn-input[type="radio"] { width: max(1.5rem, 24px); min-width: max(1.5rem, 24px); min-height: max(1.5rem, 24px); height: max(1.5rem, 24px); padding: 0; accent-color: var(--syn-accent); vertical-align: middle; }
-    &.syn-check { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 2.75rem; color: var(--syn-text); cursor: pointer; }
+    &.syn-check { display: inline-flex; align-items: center; gap: var(--syn-spacing-8); min-block-size: 2.75rem; color: var(--syn-text); cursor: pointer; }
     &.syn-fieldset { border: 1px solid var(--syn-frame); padding: 1rem; min-width: 0; }
-    &.syn-fieldset legend { padding-inline: .45rem; font: 600 .78rem var(--syn-mono); }
+    &.syn-fieldset legend { padding-inline: var(--syn-spacing-8); font: 600 .78rem var(--syn-mono); }
     @media (forced-colors: active) {
       &.syn-input, &.syn-select, &.syn-textarea, &.syn-fieldset { border-color: CanvasText; }
       &.syn-input[type="file"]::file-selector-button {
@@ -1145,7 +1237,7 @@
   :where(.syn-root, .syn-root *) {
     &.syn-field {
       display: grid;
-      gap: .375rem;
+      gap: var(--syn-spacing-8);
       min-inline-size: 0;
     }
     &.syn-field > :where(.syn-help, .syn-error) { margin-block: 0; }
@@ -1292,7 +1384,7 @@
       max-block-size: min(70dvh, 24rem);
       overflow-y: auto;
       overscroll-behavior: contain;
-      padding: .35rem;
+      padding: var(--syn-spacing-4);
       border-color: var(--syn-border-floating);
       background: var(--syn-surface-floating);
     }
@@ -1323,10 +1415,10 @@
     &.syn-dropdown__item {
       display: flex;
       align-items: center;
-      gap: .65rem;
+      gap: var(--syn-spacing-12);
       inline-size: 100%;
       min-block-size: 2.75rem;
-      padding-block: .65rem;
+      padding-block: var(--syn-spacing-12);
       /* Cap horizontal padding when enlarged text consumes the narrow menu. */
       padding-inline: min(.75rem, 4vw);
       margin: 0;
@@ -1340,9 +1432,15 @@
       overflow-wrap: anywhere;
       cursor: pointer;
     }
-    &.syn-dropdown__item:where(:not(:disabled):not([aria-disabled="true"]):hover, :focus-visible) {
+    &.syn-dropdown__item:where(:focus-visible) {
       background: var(--syn-surface-hover);
       border-color: var(--syn-border-hover);
+    }
+    @media (hover: hover) {
+      &.syn-dropdown__item:where(:not(:disabled):not([aria-disabled="true"]):hover) {
+        background: var(--syn-surface-hover);
+        border-color: var(--syn-border-hover);
+      }
     }
     &.syn-dropdown__item:where([aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
       background: var(--syn-surface-pressed);
@@ -1362,21 +1460,34 @@
       height: 0;
       border: 0;
       border-block-start: 1px solid var(--syn-border-subtle);
-      margin: .35rem .5rem;
+      margin: var(--syn-spacing-4) .5rem;
     }
     &.syn-dropdown__shortcut {
       margin-inline-start: auto;
+      padding-inline: var(--syn-spacing-4);
+      border-radius: var(--syn-radius);
+      background: var(--syn-surface-recessed);
       color: var(--syn-text-subtle);
       font: 450 var(--syn-type-xs)/1.3 var(--syn-mono);
     }
     &.syn-dialog {
       margin: auto;
+      border-radius: calc(var(--syn-radius) * 2);
+      padding: var(--syn-panel-inset);
+      overflow-wrap: anywhere;
+      scroll-padding-block: var(--syn-spacing-12);
+      border-color: var(--syn-border-floating);
+      background: var(--syn-surface-floating);
+      box-shadow: var(--syn-shadow-overlay);
       max-block-size: calc(100vh - 2rem);
       max-block-size: calc(100dvh - 2rem);
       overflow-y: auto;
       overscroll-behavior: contain;
     }
-    &.syn-dialog::backdrop { background: rgb(0 0 0 / 70%); }
+    &.syn-dialog > :first-child { margin-block-start: 0; }
+    &.syn-dialog > :last-child { margin-block-end: 0; }
+    &.syn-dialog .syn-actions > * { min-inline-size: 0; }
+    &.syn-dialog::backdrop { background: rgb(0 0 0 / 55%); }
     &.syn-details { padding: 1rem 0; border-block-start: 1px solid var(--syn-frame); }
     &.syn-details summary {
       cursor: pointer;
@@ -1387,13 +1498,20 @@
       align-content: center;
     }
     &.syn-details[open] summary { color: var(--syn-accent); }
-    &.syn-details p { color: var(--syn-muted); margin: .6rem 0 0; }
+    &.syn-details p { color: var(--syn-muted); margin: var(--syn-spacing-8) 0 0; }
     @media (forced-colors: active) {
       &.syn-popover, &.syn-dialog, &.syn-details { border-color: CanvasText; }
-      &.syn-dropdown__item:where(:hover, :focus-visible, [aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
+      &.syn-dropdown__item:where(:focus-visible, [aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
         border-color: Highlight;
         color: HighlightText;
         background: Highlight;
+      }
+      @media (hover: hover) {
+        &.syn-dropdown__item:where(:hover) {
+          border-color: Highlight;
+          color: HighlightText;
+          background: Highlight;
+        }
       }
       &.syn-dropdown__separator { border-color: CanvasText; }
     }
@@ -1449,7 +1567,7 @@
     &.syn-meter::-webkit-progress-bar { background: var(--syn-bg); }
     &.syn-meter::-webkit-progress-value { background: var(--syn-accent); }
     &.syn-meter::-moz-progress-bar { background: var(--syn-accent); }
-    &.syn-table-wrap { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+    &.syn-table-wrap { min-inline-size: 0; max-inline-size: 100%; scroll-padding-inline: var(--syn-spacing-8); overflow-x: auto; overscroll-behavior-inline: contain; }
     /* Code samples with long unbreakable content scroll locally rather than
        forcing the entire document wider than a phone screen. */
     &.syn-code-scroll {
@@ -1462,8 +1580,11 @@
     }
     /* Bounded, keyboard-scrollable overflow for large native tables. */
     &.syn-table-wrap--scroll { max-block-size: var(--syn-table-scroll-height, 24rem); overflow: auto; }
-    &.syn-table { width: 100%; border-collapse: collapse; text-align: left; font: var(--syn-type-sm)/1.55 var(--syn-font-ui); }
-    &.syn-table th, &.syn-table td { padding: var(--syn-row-padding-block) .65rem; border-block-end: 1px solid var(--syn-border-subtle); overflow-wrap: anywhere; }
+    &.syn-table { width: 100%; border-collapse: collapse; text-align: start; font: var(--syn-type-sm)/1.55 var(--syn-font-ui); font-variant-numeric: tabular-nums; }
+    &.syn-table th, &.syn-table td { padding: var(--syn-row-padding-block) var(--syn-spacing-12); border-block-end: 1px solid var(--syn-border-subtle); overflow-wrap: anywhere; }
+    &.syn-table caption { text-align: start; padding-block-end: var(--syn-spacing-8); }
+    &.syn-table thead th { font-weight: 600; background: var(--syn-surface-hi); }
+    &.syn-table thead th:where([aria-sort="ascending"], [aria-sort="descending"]) { color: var(--syn-text); }
     /* Keep identifiers and quantities on one line only when explicitly requested. */
     &.syn-table .syn-cell--nowrap { white-space: nowrap; }
     /* Allow descriptive cells to wrap without changing compact identifier/numeric cells. */
@@ -1472,7 +1593,9 @@
        only affects styling on an actual grid/treegrid, where the host owns
        keyboard navigation and selection behavior. */
     &.syn-table--striped tbody tr:nth-child(even):not([data-syn-state="selected"]):not(:is([role="grid"] tr[aria-selected="true"], [role="treegrid"] tr[aria-selected="true"])) { background: var(--syn-surface-recessed); }
-    &.syn-table tbody tr:not([data-syn-state="selected"]):not(:is([role="grid"] tr[aria-selected="true"], [role="treegrid"] tr[aria-selected="true"])):hover { background: var(--syn-surface-raised); }
+    @media (hover: hover) {
+      &.syn-table tbody tr:not([data-syn-state="selected"]):not(:is([role="grid"] tr[aria-selected="true"], [role="treegrid"] tr[aria-selected="true"])):hover { background: var(--syn-surface-raised); }
+    }
     &.syn-table--sticky thead th {
       position: sticky;
       inset-block-start: var(--syn-table-sticky-offset, 0px);
@@ -1482,7 +1605,7 @@
     }
     /* aria-sort belongs on th. These arrows only reflect the actual HTML state. */
     &.syn-table .syn-table-sort { display: inline-flex; align-items: center; gap: .5rem; color: inherit; font: inherit; }
-    &.syn-table :is(a, button).syn-table-sort { text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    &.syn-table :is(a, button).syn-table-sort { min-block-size: 2.75rem; min-inline-size: 2.75rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
     &.syn-table button.syn-table-sort { padding: 0; border: 0; background: transparent; }
     &.syn-table th[aria-sort="ascending"] .syn-table-sort::after,
     &.syn-table th[aria-sort="descending"] .syn-table-sort::after {
@@ -1496,10 +1619,11 @@
     &.syn-table:is([role="grid"], [role="treegrid"]) tr[aria-selected="true"] > :first-child,
     &.syn-table tr[data-syn-state="selected"] > :first-child { border-inline-start: 3px solid var(--syn-accent); }
     &.syn-table tr:focus-within { outline: 2px solid var(--syn-focus-ring); outline-offset: -2px; }
-    &.syn-table th { color: var(--syn-text-subtle); font-weight: 550; }
+    &.syn-table tbody th:where([scope="row"]) { color: var(--syn-text); font-weight: 600; }
+    &.syn-table th { text-align: start; color: var(--syn-text-subtle); font-weight: 550; }
     /* No implicit last-column accent: table columns may contain any kind of data. */
     &.syn-table .syn-table-emphasis { color: var(--syn-accent); font-weight: 650; }
-    &.syn-table .syn-cell--numeric { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    &.syn-table .syn-cell--numeric { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
     &.syn-status { display: inline-flex; gap: .4em; align-items: center; color: var(--syn-text); font: 650 var(--syn-type-xs)/1.5 var(--syn-font-ui); }
     &.syn-status::before { content: ""; flex: none; width: .45em; height: .45em; border-radius: 50%; background: currentColor; }
     &.syn-status--success { color: var(--syn-success); }
@@ -1564,7 +1688,7 @@
     &.syn-stat-label { color: var(--syn-muted); font: 650 .8125rem/1.4 var(--syn-mono); letter-spacing: .05em; }
     &.syn-stat-value { margin: .5rem 0 0; color: var(--syn-text); font: 650 clamp(1.7rem, 4vw, 2.4rem)/1.1 var(--syn-mono); font-variant-numeric: tabular-nums; }
     &.syn-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--syn-space-2); }
-    &.syn-empty { display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--syn-space-2); min-height: 12rem; padding: var(--syn-space-4); border: 1px dashed var(--syn-frame); background: var(--syn-surface); }
+    &.syn-empty { border-radius: calc(var(--syn-radius) * 1.5); display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--syn-space-2); min-height: 12rem; padding: var(--syn-space-4); border: 1px dashed var(--syn-frame); background: var(--syn-surface); }
     &.syn-empty > :where(h2, h3, p) { margin-block: 0; }
     &.syn-pricing { display: grid; gap: var(--syn-space-2); grid-template-columns: minmax(0, 1fr); }
     &.syn-price-card { display: flex; flex-direction: column; gap: var(--syn-space-3); min-width: 0; border: 1px solid var(--syn-frame); padding: var(--syn-space-4); background: var(--syn-surface); }
@@ -1587,9 +1711,12 @@
     &.syn-breadcrumbs li + li::before { content: ""; height: .85em; border-inline-start: 1px solid var(--syn-frame-strong); transform: skew(-22deg); }
     &.syn-breadcrumbs a { color: var(--syn-muted); }
     &.syn-breadcrumbs [aria-current="page"] { color: var(--syn-text); font-weight: 650; }
-    &.syn-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; }
-    &.syn-page-link { display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: .4rem; border: 1px solid var(--syn-frame); color: var(--syn-text); text-decoration: none; border-radius: var(--syn-radius); }
-    &.syn-page-link:hover, &.syn-page-link[aria-current="page"] { border-color: var(--syn-accent); background: var(--syn-accent-soft); }
+    &.syn-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: var(--syn-spacing-8); }
+    &.syn-page-link { display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: var(--syn-spacing-8); border: 1px solid var(--syn-frame); color: var(--syn-text); text-decoration: none; border-radius: var(--syn-radius); }
+    &.syn-page-link[aria-current="page"] { border-color: var(--syn-accent); background: var(--syn-accent-soft); }
+    @media (hover: hover) {
+      &.syn-page-link:hover { border-color: var(--syn-accent); background: var(--syn-accent-soft); }
+    }
     &.syn-page-link[aria-current="page"] { font-weight: 700; }
       &.syn-skeleton { display: block; width: 100%; min-height: 1em; background: var(--syn-surface-hi); border: 1px solid var(--syn-frame); border-radius: var(--syn-radius); }
     &.syn-skeleton--short { max-width: 55%; }
@@ -1675,7 +1802,7 @@
 
     &.syn-chip {
       display: inline-flex; align-items: center; justify-content: center;
-      gap: .35em; max-inline-size: 100%; padding: .3rem .7rem;
+      gap: .35em; max-inline-size: 100%; padding: var(--syn-spacing-4) var(--syn-spacing-12);
       border: 1px solid var(--syn-border-default);
       border-radius: 999px; background: var(--syn-surface-raised);
       color: var(--syn-text); font: 600 var(--syn-type-sm)/1.4 var(--syn-font-ui);
@@ -1686,13 +1813,16 @@
       background: var(--syn-accent-soft);
     }
     &.syn-chip:is(a, button) { min-block-size: var(--syn-control-height); }
-    &.syn-chip:is(a, button):where(:hover, :focus-visible) { border-color: var(--syn-border-hover); }
+    &.syn-chip:is(a, button):where(:focus-visible) { border-color: var(--syn-border-hover); }
+    @media (hover: hover) {
+      &.syn-chip:is(a, button):where(:hover) { border-color: var(--syn-border-hover); }
+    }
 
     /* Native radio/checkbox filters: scoped to the explicit composition.
        The input remains a real, focusable form control and submits normally. */
     &.syn-filter-choices {
       display: flex; flex-wrap: wrap; align-items: stretch;
-      gap: .375rem; min-inline-size: 0;
+      gap: var(--syn-spacing-8); min-inline-size: 0;
     }
     &.syn-filter-choices > .syn-chip {
       position: relative; min-block-size: var(--syn-control-height); cursor: pointer;
@@ -1701,7 +1831,7 @@
        and selectable if the browser cannot style the parent via :has(). */
     &.syn-filter-choices > .syn-chip > input:is([type="radio"], [type="checkbox"]) {
       flex: none; inline-size: 1.5rem; block-size: 1.5rem;
-      margin: 0; margin-inline-end: .375rem; accent-color: var(--syn-accent);
+      margin: 0; margin-inline-end: var(--syn-spacing-8); accent-color: var(--syn-accent);
     }
     @supports selector(:has(*)) {
       /* Only hide the native control when the chip can display checked and
@@ -1732,9 +1862,9 @@
       color: var(--syn-text); cursor: pointer; overflow-wrap: anywhere;
     }
     &.syn-choice-card > .syn-input:is([type="radio"], [type="checkbox"]) {
-      margin: .1rem 0 0; flex: none;
+      margin: var(--syn-spacing-4) 0 0; flex: none;
     }
-    &.syn-choice-card > span { display: grid; min-inline-size: 0; gap: .15rem; }
+    &.syn-choice-card > span { display: grid; min-inline-size: 0; gap: var(--syn-spacing-4); }
     &.syn-choice-card > span > small { color: var(--syn-muted); font-size: var(--syn-type-sm); }
     &.syn-choice-card:has(> .syn-input:checked) {
       border-color: var(--syn-accent); background: var(--syn-accent-soft);
@@ -1761,10 +1891,12 @@
     }
     &.syn-nav-tabs :where(a) {
       display: inline-flex; align-items: center; min-block-size: var(--syn-control-height);
-      padding: .4rem .15rem; border-block-end: 2px solid transparent;
+      padding: var(--syn-spacing-8) var(--syn-spacing-4); border-block-end: 2px solid transparent;
       color: var(--syn-text-subtle); text-decoration: none; overflow-wrap: anywhere;
     }
-    &.syn-nav-tabs :where(a:hover) { color: var(--syn-text); }
+    @media (hover: hover) {
+      &.syn-nav-tabs :where(a:hover) { color: var(--syn-text); }
+    }
     &.syn-nav-tabs [aria-current="page"] {
       color: var(--syn-text); border-block-end-color: var(--syn-accent); font-weight: 650;
     }
@@ -1787,19 +1919,21 @@
       border-inline-start: 3px solid var(--syn-accent);
       background: var(--syn-accent-soft); font-weight: 650;
     }
-    &.syn-list-row:where(a, button):hover { background: var(--syn-surface-hover); }
+    @media (hover: hover) {
+      &.syn-list-row:where(a, button):hover { background: var(--syn-surface-hover); }
+    }
     /* A row can be a single link OR a noninteractive li with multiple links.
        Never nest links or buttons inside a linked row. */
     &.syn-list-row:has(> .syn-list-row__body) { flex-wrap: wrap; }
     &.syn-list-row__media { flex: 0 0 auto; }
     &.syn-list-row__body {
-      display: grid; gap: .125rem; flex: 1 1 12rem;
+      display: grid; gap: var(--syn-spacing-4); flex: 1 1 12rem;
       min-inline-size: min(100%, 9rem); overflow-wrap: anywhere;
     }
     &.syn-list-row__body > small { color: var(--syn-muted); }
     &.syn-list-row__actions {
       display: inline-flex; flex: 0 1 auto; flex-wrap: wrap;
-      align-items: center; gap: .375rem; margin-inline-start: auto;
+      align-items: center; gap: var(--syn-spacing-8); margin-inline-start: auto;
     }
     &.syn-list-row__actions :is(a, button) {
       display: inline-flex; align-items: center; min-block-size: var(--syn-control-height);
@@ -1807,7 +1941,7 @@
 
     &.syn-button-group {
       display: inline-flex; flex-wrap: wrap; align-items: stretch;
-      gap: .375rem; max-inline-size: 100%;
+      gap: var(--syn-spacing-8); max-inline-size: 100%;
     }
     &.syn-button-group > :where(.syn-button, button) { flex: 0 1 auto; }
     &.syn-divider-label {
@@ -1835,7 +1969,7 @@
         justify-items: center;
         align-content: start;
         text-align: center;
-        gap: .6rem;
+        gap: var(--syn-spacing-8);
       }
       &.syn-steps:not(.syn-steps--vertical) > .syn-step:not(:last-child)::after {
         inset-inline-start: calc(50% + 1.375rem);
@@ -1896,19 +2030,23 @@
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(button:not([class]), button[data-syn-semantic]), :is(input[type="submit"]:not([class]), input[type="submit"][data-syn-semantic]), :is(input[type="button"]:not([class]), input[type="button"][data-syn-semantic]), :is(input[type="reset"]:not([class]), input[type="reset"][data-syn-semantic])) {
     display: inline-flex; justify-content: center; align-items: center; gap: .5rem;
     min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) 1rem;
-    border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius);
+    border: 1px solid var(--syn-border-control); border-radius: var(--syn-radius);
     background: var(--syn-surface-interactive); color: var(--syn-text);
     cursor: pointer; font: 600 var(--syn-type-sm)/1.2 var(--syn-font-ui);
     max-inline-size: 100%; overflow-wrap: anywhere; white-space: normal;
   }
-  :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(button:not([class]), button[data-syn-semantic]), :is(input[type="submit"]:not([class]), input[type="submit"][data-syn-semantic]), :is(input[type="button"]:not([class]), input[type="button"][data-syn-semantic]), :is(input[type="reset"]:not([class]), input[type="reset"][data-syn-semantic])):where(:not(:disabled):not([aria-disabled="true"]):hover) { border-color: var(--syn-border-hover); background: var(--syn-surface-hover); }
+  @media (hover: hover) {
+    :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(button:not([class]), button[data-syn-semantic]), :is(input[type="submit"]:not([class]), input[type="submit"][data-syn-semantic]), :is(input[type="button"]:not([class]), input[type="button"][data-syn-semantic]), :is(input[type="reset"]:not([class]), input[type="reset"][data-syn-semantic])):where(:not(:disabled):not([aria-disabled="true"]):hover) { border-color: var(--syn-border-hover); background: var(--syn-surface-hover); }
+  }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(button:not([class]), button[data-syn-semantic]), :is(input[type="submit"]:not([class]), input[type="submit"][data-syn-semantic]), :is(input[type="button"]:not([class]), input[type="button"][data-syn-semantic]), :is(input[type="reset"]:not([class]), input[type="reset"][data-syn-semantic])):where(:not(:disabled):not([aria-disabled="true"]):active) { box-shadow: inset 0 2px 3px rgb(0 0 0 / 14%); }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(button:not([class]), button[data-syn-semantic]), :is(input[type="submit"]:not([class]), input[type="submit"][data-syn-semantic]), :is(input[type="button"]:not([class]), input[type="button"][data-syn-semantic]), :is(input[type="reset"]:not([class]), input[type="reset"][data-syn-semantic]))[aria-busy="true"] { cursor: progress; }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(input:not([class]), input[data-syn-semantic]):is(:not([type]), [type="text"], [type="email"], [type="search"], [type="password"], [type="url"], [type="tel"], [type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), :is(select:not([class]), select[data-syn-semantic]), :is(textarea:not([class]), textarea[data-syn-semantic])) {
     width: 100%; min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) .8rem;
-    border: 1px solid var(--syn-border-default); background: var(--syn-bg); border-radius: var(--syn-radius); color: var(--syn-text);
+    border: 1px solid var(--syn-border-control); background: var(--syn-bg); border-radius: var(--syn-radius); color: var(--syn-text);
   }
-  :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(input:not([class]), input[data-syn-semantic]):is(:not([type]), [type="text"], [type="email"], [type="search"], [type="password"], [type="url"], [type="tel"], [type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), :is(select:not([class]), select[data-syn-semantic]), :is(textarea:not([class]), textarea[data-syn-semantic])):where(:not(:disabled):hover) { border-color: var(--syn-border-hover); }
+  @media (hover: hover) {
+    :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(input:not([class]), input[data-syn-semantic]):is(:not([type]), [type="text"], [type="email"], [type="search"], [type="password"], [type="url"], [type="tel"], [type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), :is(select:not([class]), select[data-syn-semantic]), :is(textarea:not([class]), textarea[data-syn-semantic])):where(:not(:disabled):hover) { border-color: var(--syn-border-hover); }
+  }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(input:not([class]), input[data-syn-semantic]):is(:not([type]), [type="text"], [type="email"], [type="search"], [type="password"], [type="url"], [type="tel"], [type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), :is(select:not([class]), select[data-syn-semantic]), :is(textarea:not([class]), textarea[data-syn-semantic])):where(:focus) { border-color: var(--syn-border-focus); }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(input:not([class]), input[data-syn-semantic]):is(:not([type]), [type="text"], [type="email"], [type="search"], [type="password"], [type="url"], [type="tel"], [type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), :is(select:not([class]), select[data-syn-semantic]), :is(textarea:not([class]), textarea[data-syn-semantic])):disabled { background: var(--syn-surface-recessed); }
   /* Only real [readonly] attributes; :read-only also matches noneditable
@@ -1923,19 +2061,19 @@
   /* WCAG 2.2 AA target-size minimum; native controls remain keyboard-operable. */
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(input[type="checkbox"]:not([class]), input[type="checkbox"][data-syn-semantic]), :is(input[type="radio"]:not([class]), input[type="radio"][data-syn-semantic])) {
     min-inline-size: max(1.5rem, 24px); min-block-size: max(1.5rem, 24px);
-    vertical-align: middle; margin: 0; margin-inline-end: .65rem;
+    vertical-align: middle; margin: 0; margin-inline-end: var(--syn-spacing-12);
   }
-  :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(label:not([class]), label[data-syn-semantic])) { display: grid; gap: .35rem; font-weight: 600; font-size: .9rem; }
+  :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(label:not([class]), label[data-syn-semantic])) { display: grid; gap: var(--syn-spacing-4); font-weight: 600; font-size: .9rem; }
   /* Native checkbox/radio labels stay inline, even when HTMX adds classes. */
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(label:not([class]):has(> input[type="checkbox"], > input[type="radio"]), label[data-syn-semantic]:has(> input[type="checkbox"], > input[type="radio"])) { display: block; cursor: pointer; }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(fieldset:not([class]), fieldset[data-syn-semantic])) {
     display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--syn-space-2);
     border: 1px solid var(--syn-frame); min-width: 0; padding: 1rem;
   }
-  :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(legend:not([class]), legend[data-syn-semantic])) { padding-inline: .4rem; }
-  :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(article:not([class]), article[data-syn-semantic])) { padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--syn-frame); background: var(--syn-surface); min-width: 0; }
+  :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(legend:not([class]), legend[data-syn-semantic])) { padding-inline: var(--syn-spacing-8); }
+  :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(article:not([class]), article[data-syn-semantic])) { padding: var(--syn-panel-padding-default); border: 1px solid var(--syn-frame); background: var(--syn-surface); min-width: 0; }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(table:not([class]), table[data-syn-semantic])) { width: 100%; border-collapse: collapse; text-align: left; }
-  :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(th:not([class]), th[data-syn-semantic]), :is(td:not([class]), td[data-syn-semantic])) { padding: .65rem; border-bottom: 1px solid var(--syn-frame); }
+  :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(th:not([class]), th[data-syn-semantic]), :is(td:not([class]), td[data-syn-semantic])) { padding: var(--syn-spacing-12); border-bottom: 1px solid var(--syn-frame); }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(th:not([class]), th[data-syn-semantic])) { color: var(--syn-text-subtle); }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(caption:not([class]), caption[data-syn-semantic])) {
     padding-block: .5rem; text-align: start; font-weight: 650; color: var(--syn-text);
@@ -2088,7 +2226,7 @@
   }
   :is(.syn-root.syn-semantic, .syn-root .syn-semantic) :where(:is(dd:not([class]), dd[data-syn-semantic])) {
     margin-inline-start: 0;
-    margin-block: .15rem .5rem;
+    margin-block: var(--syn-spacing-4) .5rem;
     color: var(--syn-text-subtle);
     overflow-wrap: anywhere;
   }
@@ -2311,19 +2449,28 @@
       min-height: 100svh; min-width: 0;
     }
     &.syn-app-rail {
+      min-inline-size: 0; overflow-wrap: anywhere;
       display: flex; flex-direction: column; gap: var(--syn-space-2);
       padding: var(--syn-space-3); border-block-end: 1px solid var(--syn-border-subtle);
       background: var(--syn-surface-recessed); color: var(--syn-text);
     }
-    &.syn-app-nav { display: flex; gap: .35rem; flex-wrap: wrap; }
+    &.syn-app-nav { display: flex; gap: var(--syn-spacing-4); flex-wrap: wrap; }
     &.syn-app-nav a {
-      display: block; padding: .55rem .75rem; border-radius: var(--syn-radius);
+      display: flex; align-items: center; min-block-size: 2.75rem;
+      min-inline-size: 0; overflow-wrap: anywhere;
+      padding: var(--syn-spacing-8) var(--syn-spacing-12); border-radius: var(--syn-radius);
       color: var(--syn-muted); text-decoration: none; font-size: .875rem; font-weight: 600;
     }
-    &.syn-app-nav a:where(:hover, [aria-current="page"]) {
+    &.syn-app-nav a:where([aria-current="page"]) {
       color: var(--syn-accent); background: var(--syn-accent-soft);
     }
-    &.syn-app-nav a[aria-current="page"] { box-shadow: inset 3px 0 var(--syn-accent); }
+    @media (hover: hover) {
+      &.syn-app-nav a:where(:hover) {
+        color: var(--syn-accent); background: var(--syn-accent-soft);
+      }
+    }
+    &.syn-app-nav a[aria-current="page"] { font-weight: 700; box-shadow: inset 3px 0 var(--syn-accent); }
+    &.syn-app-nav a[aria-current="page"]:dir(rtl) { box-shadow: inset -3px 0 var(--syn-accent); }
     &.syn-workspace { width: 100%; min-width: 0; overflow-wrap: anywhere; padding: var(--syn-page-gutter); }
     /* Optional resizable split workspace. CSS owns only layout and state
        presentation; a copied application module owns input and ARIA values.
@@ -2397,15 +2544,19 @@
 
     &.syn-app-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: 1.5rem; }
     &.syn-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--syn-kpi-min, 13rem)), 1fr)); gap: var(--syn-kpi-gap, var(--syn-space-2)); }
+    &.syn-kpi-grid > *, &.syn-app-topbar > *, &.syn-app-card-header > * {
+      min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere;
+    }
+    &.syn-kpi-grid .syn-stat-value { font-variant-numeric: tabular-nums; }
     &.syn-app-card {
       min-width: 0; overflow-wrap: anywhere; padding: var(--syn-card-padding);
-      border: 1px solid var(--syn-border-subtle); border-radius: var(--syn-radius);
+      border: 1px solid var(--syn-border-subtle); border-radius: calc(var(--syn-radius) * 1.5);
       background: var(--syn-surface); color: var(--syn-text);
       box-shadow: var(--syn-shadow-sm);
     }
     &.syn-app-card > :first-child { margin-block-start: 0; }
     &.syn-app-card > :last-child { margin-block-end: 0; }
-    &.syn-app-card-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem; margin-block-end: 1rem; }
+    &.syn-app-card-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--syn-spacing-8); margin-block-end: 1rem; }
     &.syn-app-card-header > :first-child { margin: 0; }
     &.syn-activity-list { list-style: none; margin: 0; padding: 0; }
     &.syn-activity-list li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; padding: .75rem 0; border-block-end: 1px solid var(--syn-border-subtle); }
@@ -2416,7 +2567,7 @@
       gap: var(--syn-filter-gap, var(--syn-space-2)); min-width: 0;
     }
     &.syn-filter-field {
-      display: grid; gap: .35rem;
+      display: grid; gap: var(--syn-spacing-4);
       flex: 1 1 var(--syn-filter-field-min, 11rem);
       min-inline-size: min(100%, var(--syn-filter-field-min, 11rem));
     }
@@ -2449,7 +2600,7 @@
       border-radius: var(--syn-radius);
     }
     /* Opt-in row density, never a global table override. */
-    &.syn-table--compact :where(th, td) { padding-block: .375rem; padding-inline: .5rem; }
+    &.syn-table--compact :where(th, td) { padding-block: var(--syn-spacing-8); padding-inline: .5rem; }
     /* Keep dense columns readable in narrow embedded screens. Place inside a
        named, keyboard-focusable syn-table-wrap so overflow stays local. */
     &.syn-table--readable {
@@ -2461,7 +2612,7 @@
     }
 
     &.syn-result-state {
-      padding: clamp(1rem, 3vw, 2rem); min-inline-size: 0;
+      padding: var(--syn-page-gutter); min-inline-size: 0;
       border: 1px dashed var(--syn-border-default);
       border-radius: var(--syn-radius);
       background: var(--syn-surface); color: var(--syn-text);
@@ -2479,7 +2630,7 @@
     }
     &.syn-file-item {
       --syn-file-edge: var(--syn-border-default);
-      display: grid; gap: .45rem; min-inline-size: 0;
+      display: grid; gap: var(--syn-spacing-8); min-inline-size: 0;
       padding: var(--syn-space-2); overflow-wrap: anywhere;
       background: var(--syn-surface); color: var(--syn-text);
       border: 1px solid var(--syn-border-subtle);
@@ -2640,7 +2791,7 @@
     }
     &.syn-change-before, &.syn-change-after {
       display: grid; align-content: start; gap: .25rem;
-      min-inline-size: 0; padding: .55rem .7rem;
+      min-inline-size: 0; padding: var(--syn-spacing-8) var(--syn-spacing-12);
       border: 1px solid var(--syn-border-subtle);
       border-inline-start: 3px solid var(--syn-border-default);
       border-radius: var(--syn-radius);
@@ -2662,7 +2813,7 @@
       border: 1px solid var(--syn-frame); border-radius: var(--syn-radius);
       background: radial-gradient(ellipse at 80% 20%, var(--syn-accent-soft), transparent 56%), var(--syn-surface);
       color: var(--syn-text);
-      padding-block: var(--syn-section-space); padding-inline: clamp(2rem, 6vw, 5rem);
+      padding-block: var(--syn-section-space); padding-inline: var(--syn-page-gutter);
     }
     &.syn-site-hero::before {
       content: ""; position: absolute; inset-block-start: 0; inset-inline-start: 0;
@@ -2687,8 +2838,8 @@
       background: var(--syn-terminal-bg); color: var(--syn-terminal-fg);
       font: 400 .85rem/1.65 var(--syn-mono); min-width: 0; overflow: hidden;
     }
-    &.syn-terminal-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; align-items: center; padding: .55rem 1rem; border-block-end: 1px solid #385265; color: var(--syn-terminal-muted); font-size: .8125rem; }
-    &.syn-terminal-body { margin: 0; padding: 1.1rem; overflow-x: auto; }
+    &.syn-terminal-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; align-items: center; padding: var(--syn-spacing-8) 1rem; border-block-end: 1px solid #385265; color: var(--syn-terminal-muted); font-size: .8125rem; }
+    &.syn-terminal-body { margin: 0; padding: var(--syn-spacing-16); overflow-x: auto; }
     &.syn-terminal-line { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
     &.syn-terminal-prompt { color: var(--syn-terminal-prompt); }
     &.syn-terminal-muted { color: var(--syn-terminal-muted); }
@@ -2699,7 +2850,7 @@
     &.syn-terminal-path { color: #b2dcff; }
     &.syn-terminal-meta { color: var(--syn-terminal-muted); font-size: .75em; letter-spacing: .06em; }
     &.syn-terminal-title { font-weight: 650; color: var(--syn-terminal-fg); overflow-wrap: anywhere; }
-    &.syn-terminal-dots { display: inline-flex; gap: .35rem; align-items: center; }
+    &.syn-terminal-dots { display: inline-flex; gap: var(--syn-spacing-4); align-items: center; }
     &.syn-terminal-dots > span { display: block; width: .55rem; height: .55rem; border-radius: 50%; background: #ffb6b2; }
     &.syn-terminal-dots > span:nth-child(2) { background: #ffe0a3; }
     &.syn-terminal-dots > span:nth-child(3) { background: #a1f1bf; }
@@ -2760,7 +2911,7 @@
     }
     &.syn-page-header > :first-child { min-width: min(100%, 18rem); flex: 1 1 24rem; }
     &.syn-page-header__meta {
-      display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem;
+      display: flex; flex-wrap: wrap; align-items: center; gap: var(--syn-spacing-8) 1rem;
       color: var(--syn-muted); font-size: var(--syn-type-sm);
     }
     &.syn-page-header__actions {
@@ -2784,13 +2935,15 @@
     /* Search/command presentation only: the application owns actual commands. */
     &.syn-command-panel {
       width: min(100%, var(--syn-command-width, 36rem));
+      min-inline-size: 0; overflow-wrap: anywhere;
       overflow: hidden; border: 1px solid var(--syn-border-floating);
-      border-radius: var(--syn-radius); background: var(--syn-surface-floating);
+      border-radius: calc(var(--syn-radius) * 2); background: var(--syn-surface-floating);
       color: var(--syn-text); box-shadow: var(--syn-shadow-overlay);
     }
     /* Reuse visual command styles in an opt-in native dialog. No default JS. */
     &.syn-command-panel:where(dialog) {
       box-sizing: border-box; max-inline-size: calc(100% - 2rem);
+      margin: auto; padding: 0; scroll-padding-block: var(--syn-spacing-8);
       max-block-size: min(80dvh, 44rem); overflow-y: auto;
       overscroll-behavior: contain;
     }
@@ -2798,34 +2951,43 @@
     &.syn-command-panel .syn-command-search {
       padding: var(--syn-space-2); border-block-end: 1px solid var(--syn-border-subtle);
     }
-    &.syn-command-group { margin: 0; padding: .4rem; list-style: none; }
+    &.syn-command-search .syn-label + .syn-input { margin-block-start: var(--syn-spacing-8); }
+    &.syn-command-panel .syn-command-search:last-child {
+      border-block-start: 1px solid var(--syn-border-subtle); border-block-end: 0;
+    }
+    &.syn-command-group { margin: 0; padding: var(--syn-spacing-8); list-style: none; }
     &.syn-command-group-label {
-      margin: 0; padding: .4rem .65rem; color: var(--syn-muted);
+      margin: 0; padding: var(--syn-spacing-8) var(--syn-spacing-12); color: var(--syn-muted);
       font-size: var(--syn-type-xs); font-weight: 650; letter-spacing: .035em;
     }
     &.syn-command-row {
-      display: flex; align-items: center; gap: var(--syn-space-2);
-      min-width: 0; padding: .7rem .65rem; border: 1px solid transparent;
+      display: flex; align-items: center; flex-wrap: wrap; gap: var(--syn-spacing-8);
+      min-block-size: 2.75rem; overflow-wrap: anywhere;
+      min-width: 0; padding: var(--syn-spacing-12); border: 1px solid transparent;
+      border-inline-start-width: 3px;
       border-radius: var(--syn-radius); text-decoration: none;
       background: transparent; color: var(--syn-text);
       transition: background-color var(--syn-duration-fast) var(--syn-ease),
                   border-color var(--syn-duration-fast) var(--syn-ease);
     }
-    &.syn-command-row > :first-child { min-width: 0; flex: 1; }
-    &.syn-command-row:where([aria-current="true"], [aria-selected="true"]) {
+    &.syn-command-row > :first-child { min-width: 0; flex: 1 1 12rem; }
+    &.syn-command-row:where([aria-current="true"], [aria-current="page"], [aria-selected="true"]) {
       background: var(--syn-surface-pressed); border-color: var(--syn-border-hover);
+      border-inline-start-color: var(--syn-accent);
     }
     &.syn-command-row:focus-visible {
+      background: var(--syn-surface-raised);
       outline: 2px solid var(--syn-focus-ring); outline-offset: -2px;
     }
     &.syn-command-row .syn-command-description {
       display: block; color: var(--syn-muted); font-size: var(--syn-type-xs);
     }
     &.syn-command-key {
+      box-shadow: 0 1px 0 var(--syn-border-default);
       display: inline-block; font: 500 var(--syn-type-xs)/1.3 var(--syn-mono);
-      color: var(--syn-muted); padding: .25rem .4rem;
+      color: var(--syn-muted); padding: .25rem var(--syn-spacing-8);
       border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius);
-      background: var(--syn-surface-recessed); white-space: nowrap;
+      background: var(--syn-surface-recessed); max-inline-size: 100%; overflow-wrap: anywhere;
     }
     @media (hover: hover) and (pointer: fine) {
       &.syn-command-row:hover { background: var(--syn-surface-hover); }
@@ -2889,14 +3051,14 @@
     /* Product storytelling without canvas, filter blur, or automatic animation. */
     &.syn-showcase {
       display: flex; flex-wrap: wrap; align-items: center; gap: var(--syn-space-4);
-      padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--syn-border-subtle);
+      padding: var(--syn-section-space); border: 1px solid var(--syn-border-subtle);
       background: var(--syn-surface); color: var(--syn-text);
       border-radius: var(--syn-radius); min-width: 0;
     }
     &.syn-showcase-copy { flex: 1 1 18rem; min-width: min(100%, 18rem); }
     &.syn-showcase-visual {
       position: relative; isolation: isolate; flex: 1 1 24rem; min-width: min(100%, 18rem);
-      padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--syn-border-default);
+      padding: var(--syn-page-gutter); border: 1px solid var(--syn-border-default);
       border-radius: var(--syn-radius); background:
         radial-gradient(ellipse at 80% 10%, var(--syn-accent-soft), transparent 70%),
         var(--syn-surface-recessed);
@@ -2907,9 +3069,6 @@
       &.syn-showcase { padding: min(12px, var(--syn-space-2)); overflow-wrap: anywhere; }
       &.syn-showcase-copy, &.syn-showcase-visual { min-width: 0; overflow-wrap: anywhere; }
       &.syn-showcase-visual { padding: min(12px, var(--syn-space-2)); }
-      &.syn-command-row { flex-wrap: wrap; overflow-wrap: anywhere; }
-      &.syn-command-row > :first-child { flex: 1 1 100%; overflow-wrap: anywhere; }
-      &.syn-command-group-label { overflow-wrap: anywhere; }
       &.syn-command-panel .syn-input-group { flex-wrap: wrap; }
       &.syn-command-panel .syn-input-group > * { flex: 1 1 100%; min-width: 0; }
     }
@@ -2934,6 +3093,9 @@
       &.syn-app-nav { display: grid; }
     }
     @media (forced-colors: active) {
+      &.syn-app-nav a[aria-current="page"] { text-decoration: underline; }
+      &.syn-command-row:where([aria-current="true"], [aria-current="page"], [aria-selected="true"]) { border-color: Highlight; }
+      &.syn-command-row:focus-visible { outline-color: Highlight; }
       &.syn-app-card, &.syn-site-hero, &.syn-feature-card, &.syn-terminal, &.syn-frame--precision, &.syn-frame--industrial { border-color: CanvasText; }
       &.syn-frame--precision::before, &.syn-site-hero::before { display: none; }
       &.syn-surface--accent { box-shadow: none; border-block-start: 3px solid Highlight; background: Canvas; }
@@ -2944,14 +3106,14 @@
     /* Native collection-view navigation: server owns which view is current. */
     &.syn-view-switcher {
       display: inline-flex; flex-wrap: wrap; align-items: center;
-      gap: .2rem; min-inline-size: 0; padding: .2rem;
+      gap: var(--syn-spacing-4); min-inline-size: 0; padding: var(--syn-spacing-4);
       border: 1px solid var(--syn-border-default);
       border-radius: var(--syn-radius); background: var(--syn-surface-recessed);
     }
     &.syn-view-switcher > :is(a, button) {
       display: inline-flex; justify-content: center; align-items: center;
       min-inline-size: 0; overflow-wrap: anywhere;
-      min-block-size: 2.75rem; padding: .45rem .8rem;
+      min-block-size: 2.75rem; padding: var(--syn-spacing-8) var(--syn-spacing-12);
       border: 1px solid transparent; border-radius: var(--syn-radius);
       background: transparent; color: var(--syn-muted);
       font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui);
@@ -2991,7 +3153,7 @@
     }
     &.syn-sheet-header { border-block-end: 1px solid var(--syn-border-subtle); }
     &.syn-sheet-header > :first-child { min-inline-size: 0; flex: 1 1 12rem; }
-    &.syn-sheet-header :is(h2, h3, p) { margin-block: 0 .3rem; overflow-wrap: anywhere; }
+    &.syn-sheet-header :is(h2, h3, p) { margin-block: 0 var(--syn-spacing-4); overflow-wrap: anywhere; }
     &.syn-sheet-body {
       overflow-y: auto; min-block-size: 0; min-inline-size: 0;
       padding: var(--syn-space-3);
@@ -3025,7 +3187,7 @@
     }
     &.syn-evidence-media--placeholder {
       aspect-ratio: auto; min-block-size: 8rem;
-      padding: clamp(.5rem, 2vw, var(--syn-space-2));
+      padding: var(--syn-spacing-8);
       overflow-wrap: anywhere; box-sizing: border-box;
     }
     &.syn-evidence-media :is(img, svg) {
@@ -3033,12 +3195,12 @@
     }
     &.syn-evidence-body {
       display: grid; gap: var(--syn-space-2); min-inline-size: 0;
-      padding: clamp(.5rem, 2vw, var(--syn-space-3)); overflow-wrap: anywhere;
+      padding: var(--syn-space-2); overflow-wrap: anywhere;
     }
     &.syn-evidence-body .syn-status { white-space: normal; overflow-wrap: anywhere; }
     &.syn-evidence-body > :first-child { margin-block-start: 0; }
     &.syn-evidence-body > :last-child { margin-block-end: 0; }
-    &.syn-evidence-meta { display: grid; gap: .4rem; min-inline-size: 0; margin: 0; }
+    &.syn-evidence-meta { display: grid; gap: var(--syn-spacing-8); min-inline-size: 0; margin: 0; }
     &.syn-evidence-meta > div {
       display: grid; grid-template-columns: minmax(0, 6rem) minmax(0, 1fr);
       gap: var(--syn-space-1); min-inline-size: 0; overflow-wrap: anywhere;
@@ -3295,11 +3457,19 @@
   :where(.syn-root .syn-icon--on-interact, .syn-root.syn-icon--on-interact) {
     animation-name: none;
   }
-  :where(.syn-root .syn-icon--on-interact:is(:hover, :focus-visible),
-         .syn-root.syn-icon--on-interact:is(:hover, :focus-visible),
-         .syn-root :is(button, a, [role="button"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) .syn-icon--on-interact,
-         .syn-root:is(button, a, [role="button"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) .syn-icon--on-interact) {
+  :where(.syn-root .syn-icon--on-interact:focus-visible,
+         .syn-root.syn-icon--on-interact:focus-visible,
+         .syn-root :is(button, a, [role="button"]):not(:disabled):not([aria-disabled="true"]):focus-visible .syn-icon--on-interact,
+         .syn-root:is(button, a, [role="button"]):not(:disabled):not([aria-disabled="true"]):focus-visible .syn-icon--on-interact) {
     animation-name: var(--syn-icon-motion-keyframes);
+  }
+  @media (hover: hover) {
+    :where(.syn-root .syn-icon--on-interact:hover,
+           .syn-root.syn-icon--on-interact:hover,
+           .syn-root :is(button, a, [role="button"]):not(:disabled):not([aria-disabled="true"]):hover .syn-icon--on-interact,
+           .syn-root:is(button, a, [role="button"]):not(:disabled):not([aria-disabled="true"]):hover .syn-icon--on-interact) {
+      animation-name: var(--syn-icon-motion-keyframes);
+    }
   }
 
   /* Disabled controls must keep nested icons still, including icons on the controls themselves. */
@@ -4012,7 +4182,7 @@
 
   :where(.syn-root.syn-logo-marquee, .syn-root .syn-logo-marquee) {
     display: grid;
-    gap: var(--syn-logo-row-gap, clamp(.75rem, 2vw, 1.5rem));
+    gap: var(--syn-logo-row-gap, var(--syn-space-fluid-2));
     inline-size: 100%;
     min-inline-size: 0;
   }
@@ -4031,11 +4201,11 @@
     align-items: center;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--syn-logo-gap, clamp(1rem, 3vw, 3rem));
+    gap: var(--syn-logo-gap, var(--syn-page-gutter));
     box-sizing: border-box;
     inline-size: 100%;
     margin: 0;
-    padding: 0 calc(var(--syn-logo-gap, clamp(1rem, 3vw, 3rem)) / 2);
+    padding: 0 calc(var(--syn-logo-gap, var(--syn-page-gutter)) / 2);
     list-style: none;
   }
   :where(.syn-root.syn-logo-marquee, .syn-root .syn-logo-marquee) .syn-logo-marquee__group > li {
@@ -4435,8 +4605,13 @@
         background: linear-gradient(110deg, transparent 25%, color-mix(in srgb, currentColor 14%, transparent) 50%, transparent 75%);
         transform: translateX(-110%); transition: transform .45s ease, opacity .15s ease;
       }
-      &.syn-button--shimmer:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)::after {
+      &.syn-button--shimmer:not(:disabled):not([aria-disabled="true"]):focus-visible::after {
         opacity: 1; transform: translateX(110%);
+      }
+      @media (hover: hover) {
+        &.syn-button--shimmer:not(:disabled):not([aria-disabled="true"]):hover::after {
+          opacity: 1; transform: translateX(110%);
+        }
       }
       &.syn-button--ripple::after {
         background: radial-gradient(circle, color-mix(in srgb, currentColor 18%, transparent), transparent 66%);
@@ -4446,11 +4621,21 @@
         opacity: 1; transform: scale(2);
       }
       &.syn-button--arrow > [aria-hidden="true"]:not([data-syn-icon-motion]) { transition: transform .18s ease; }
-      &.syn-button--arrow:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"]:not([data-syn-icon-motion]) {
+      &.syn-button--arrow:not(:disabled):not([aria-disabled="true"]):focus-visible > [aria-hidden="true"]:not([data-syn-icon-motion]) {
         transform: translateX(.2rem);
       }
-      &.syn-button--arrow:dir(rtl):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) > [aria-hidden="true"]:not([data-syn-icon-motion]) {
+      @media (hover: hover) {
+        &.syn-button--arrow:not(:disabled):not([aria-disabled="true"]):hover > [aria-hidden="true"]:not([data-syn-icon-motion]) {
+          transform: translateX(.2rem);
+        }
+      }
+      &.syn-button--arrow:dir(rtl):not(:disabled):not([aria-disabled="true"]):focus-visible > [aria-hidden="true"]:not([data-syn-icon-motion]) {
         transform: translateX(-.2rem);
+      }
+      @media (hover: hover) {
+        &.syn-button--arrow:dir(rtl):not(:disabled):not([aria-disabled="true"]):hover > [aria-hidden="true"]:not([data-syn-icon-motion]) {
+          transform: translateX(-.2rem);
+        }
       }
     }
     @media (forced-colors: active) {

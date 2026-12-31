@@ -48,7 +48,7 @@ class CRMCompositions(unittest.TestCase):
             self.assertIn(f'.syn-root [data-syn-density="{density}"]', tokens)
         self.assertIn("--syn-control-height: 2.25rem", tokens)
         self.assertIn("--syn-control-height: 3.25rem", tokens)
-        self.assertIn("--syn-row-padding-block: 1rem", tokens)
+        self.assertIn("--syn-row-padding-block: var(--syn-spacing-16)", tokens)
 
     def test_crm_styles_are_opt_in_and_keyboard_visible(self):
         recipes = (ROOT / "src/recipes.css").read_text()

@@ -12,8 +12,8 @@ HTML = """<section class="syn-root" data-syn-theme="auto" id="default" style="co
 def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, executable_path=shutil.which("chromium"), args=["--no-sandbox"])
-        for preference, expected in (("light", ["rgb(36, 88, 198)"]*2 + ["rgb(61, 57, 50)", "rgb(36, 88, 198)"]),
-                                     ("dark", ["rgb(118, 231, 247)", "rgb(199, 208, 219)", "rgb(61, 57, 50)", "rgb(118, 231, 247)"])):
+        for preference, expected in (("light", ["rgb(48, 79, 254)"]*2 + ["rgb(61, 57, 50)", "rgb(48, 79, 254)"]),
+                                     ("dark", ["rgb(118, 231, 247)", "rgb(145, 164, 255)", "rgb(61, 57, 50)", "rgb(118, 231, 247)"])):
             page = browser.new_page(color_scheme=preference)
             page.set_content("<style>"+CSS+"</style>"+HTML)
             actual = [page.locator("#"+name).evaluate("e=>getComputedStyle(e).color") for name in ("default","neutral","explicit","reset")]

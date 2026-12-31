@@ -2,10 +2,10 @@
   /* All component rules match the root itself or a descendant, never a host sibling. */
   :where(.syn-root, .syn-root *) {
     &.syn-form { display: grid; gap: var(--syn-content-gap); }
-    &.syn-label { display: grid; gap: .35rem; font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
+    &.syn-label { display: grid; gap: var(--syn-spacing-8); font: 600 var(--syn-type-sm)/1.35 var(--syn-font-ui); }
     &.syn-input, &.syn-select, &.syn-textarea {
-      width: 100%; min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) .8rem;
-      border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-default)); background: var(--syn-field-bg, var(--syn-bg));
+      width: 100%; min-height: var(--syn-control-height); padding: var(--syn-control-padding-block) var(--syn-spacing-12);
+      border: var(--syn-field-border-width, 1px) solid var(--syn-field-border-color, var(--syn-border-control)); background: var(--syn-field-bg, var(--syn-surface));
       border-radius: var(--syn-field-radius, var(--syn-radius)); color: var(--syn-field-color, var(--syn-text));
     }
     /* Enhanced native select only on engines with customizable select pickers.
@@ -27,12 +27,14 @@
       }
       &.syn-select.syn-select--enhanced option {
         min-block-size: 2.75rem;
-        padding: .65rem .75rem;
+        padding: var(--syn-spacing-12) .75rem;
       }
     }
     &.syn-input::placeholder, &.syn-textarea::placeholder { color: var(--syn-muted); opacity: 1; }
-    &.syn-input:where(:not(:disabled):hover), &.syn-select:where(:not(:disabled):hover),
-    &.syn-textarea:where(:not(:disabled):hover) { border-color: var(--syn-field-hover-border-color, var(--syn-border-hover)); }
+    @media (hover: hover) {
+      &.syn-input:where(:not(:disabled):hover), &.syn-select:where(:not(:disabled):hover),
+      &.syn-textarea:where(:not(:disabled):hover) { border-color: var(--syn-field-hover-border-color, var(--syn-border-hover)); }
+    }
     &.syn-input:where(:focus), &.syn-select:where(:focus), &.syn-textarea:where(:focus) { border-color: var(--syn-field-focus-border-color, var(--syn-border-focus)); }
     &.syn-input:disabled, &.syn-select:disabled, &.syn-textarea:disabled { background: var(--syn-field-disabled-bg, var(--syn-surface-recessed)); }
     /* Native readonly text remains focusable, selectable and included in FormData.
@@ -50,8 +52,8 @@
     &.syn-input:where(:user-invalid, [aria-invalid="true"]),
     &.syn-select:where(:user-invalid, [aria-invalid="true"]),
     &.syn-textarea:where(:user-invalid, [aria-invalid="true"]) { border-color: var(--syn-field-invalid-border-color, var(--syn-danger)); }
-    &.syn-help { color: var(--syn-muted); font-size: .8rem; }
-    &.syn-error { color: var(--syn-danger); font-size: .8rem; }
+    &.syn-help { color: var(--syn-muted); font-size: var(--syn-type-sm); }
+    &.syn-error { color: var(--syn-danger); font-size: var(--syn-type-sm); }
     &.syn-textarea { min-height: 6rem; resize: vertical; }
     /* `field-sizing` is ignored in older engines; the standard textarea still works. */
     &.syn-textarea.syn-textarea--autosize {
@@ -70,24 +72,26 @@
     &.syn-input[type="range"]:disabled { background: transparent; cursor: not-allowed; }
     &.syn-input[type="file"] { padding: .25rem; max-inline-size: 100%; }
     &.syn-input[type="file"]::file-selector-button {
-      min-block-size: 2.25rem; padding: .35rem .65rem; margin-inline-end: .65rem;
-      border: 1px solid var(--syn-border-default); border-radius: var(--syn-radius);
+      min-block-size: 2.25rem; padding: var(--syn-spacing-4) var(--syn-spacing-12); margin-inline-end: var(--syn-spacing-12);
+      border: 1px solid var(--syn-border-control); border-radius: var(--syn-radius);
       background: var(--syn-surface-raised); color: var(--syn-text);
       font: inherit; cursor: pointer;
     }
     &.syn-input[type="file"]:disabled::file-selector-button { cursor: not-allowed; }
-    &.syn-input[type="file"]:not(:disabled):hover::file-selector-button {
-      border-color: var(--syn-border-hover);
+    @media (hover: hover) {
+      &.syn-input[type="file"]:not(:disabled):hover::file-selector-button {
+        border-color: var(--syn-border-hover);
+      }
     }
     &.syn-input[type="color"] {
       inline-size: 3.5rem; min-inline-size: 3.5rem; block-size: var(--syn-control-height);
       padding: .25rem; cursor: pointer;
     }
-    &.syn-select[multiple] { block-size: auto; min-block-size: 7rem; padding: .35rem; }
+    &.syn-select[multiple] { block-size: auto; min-block-size: 7rem; padding: var(--syn-spacing-4); }
     &.syn-input[type="checkbox"], &.syn-input[type="radio"] { width: max(1.5rem, 24px); min-width: max(1.5rem, 24px); min-height: max(1.5rem, 24px); height: max(1.5rem, 24px); padding: 0; accent-color: var(--syn-accent); vertical-align: middle; }
-    &.syn-check { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 2.75rem; color: var(--syn-text); cursor: pointer; }
+    &.syn-check { display: inline-flex; align-items: center; gap: var(--syn-spacing-8); min-block-size: 2.75rem; color: var(--syn-text); cursor: pointer; }
     &.syn-fieldset { border: 1px solid var(--syn-frame); padding: 1rem; min-width: 0; }
-    &.syn-fieldset legend { padding-inline: .45rem; font: 600 .78rem var(--syn-mono); }
+    &.syn-fieldset legend { padding-inline: var(--syn-spacing-8); font: 600 .78rem var(--syn-mono); }
     @media (forced-colors: active) {
       &.syn-input, &.syn-select, &.syn-textarea, &.syn-fieldset { border-color: CanvasText; }
       &.syn-input[type="file"]::file-selector-button {

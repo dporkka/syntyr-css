@@ -93,7 +93,7 @@ class PresetVisualRegression(unittest.TestCase):
                          f'{preset}/{width}: horizontal overflow')
         self.assertEqual(errors, [], f'{preset}/{width}: browser errors')
         self.assertEqual(page.locator('main').evaluate(
-            "e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#2458c6')
+            "e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '#304ffe')
         self.assertEqual(page.locator('#host-outside').evaluate(
             "e => getComputedStyle(e).getPropertyValue('--syn-accent').trim()"), '')
         self.assertNotEqual(page.locator('#email').evaluate(
