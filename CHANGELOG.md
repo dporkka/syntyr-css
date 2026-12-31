@@ -1,5 +1,6 @@
 ## Unreleased — v0.3.0-alpha.5 candidate
 
+- Add a regression test that keeps `--syn-border-control` (input, select, textarea and default button borders) at 3:1 or more against `--syn-surface` and `--syn-bg` in every palette, including both schemes of both `auto` palettes.
 - Stop hover styling from sticking after a tap on touch-only devices: every component hover rule now requires `@media (hover: hover)`. Pressed, keyboard-focus, current and selected states still apply on touch devices. Hybrid devices whose primary pointer can hover may still keep hover styling after a tap.
 
 - Keep classless native file inputs within 320px semantic fieldsets by using a shrinkable CSS Grid track and wrapping the native file-picker button; add cross-browser and enlarged-text reflow regression coverage.
