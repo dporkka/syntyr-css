@@ -89,9 +89,15 @@
       overflow-wrap: anywhere;
       cursor: pointer;
     }
-    &.syn-dropdown__item:where(:not(:disabled):not([aria-disabled="true"]):hover, :focus-visible) {
+    &.syn-dropdown__item:where(:focus-visible) {
       background: var(--syn-surface-hover);
       border-color: var(--syn-border-hover);
+    }
+    @media (hover: hover) {
+      &.syn-dropdown__item:where(:not(:disabled):not([aria-disabled="true"]):hover) {
+        background: var(--syn-surface-hover);
+        border-color: var(--syn-border-hover);
+      }
     }
     &.syn-dropdown__item:where([aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
       background: var(--syn-surface-pressed);
@@ -152,10 +158,17 @@
     &.syn-details p { color: var(--syn-muted); margin: var(--syn-spacing-8) 0 0; }
     @media (forced-colors: active) {
       &.syn-popover, &.syn-dialog, &.syn-details { border-color: CanvasText; }
-      &.syn-dropdown__item:where(:hover, :focus-visible, [aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
+      &.syn-dropdown__item:where(:focus-visible, [aria-current]:not([aria-current="false"]):not([aria-current=""]), [aria-checked="true"], [data-syn-state="selected"]) {
         border-color: Highlight;
         color: HighlightText;
         background: Highlight;
+      }
+      @media (hover: hover) {
+        &.syn-dropdown__item:where(:hover) {
+          border-color: Highlight;
+          color: HighlightText;
+          background: Highlight;
+        }
       }
       &.syn-dropdown__separator { border-color: CanvasText; }
     }

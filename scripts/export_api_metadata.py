@@ -471,12 +471,55 @@ def validate_recipes(recipes, class_stylesheets, attributes):
                 raise ValueError(f"{ident}: unsupported variant {attribute}: {values}")
 
 
+CONTRACT_KEYS = {
+    "root": {"kind", "elements", "attributes", "named"},
+    "modifier": {"kind", "base", "group", "elements"},
+    "part": {"kind", "within", "elements", "named"},
+}
+
+
+def _valid_contract_value(key, value):
+    """Rule values reach the checker unguarded, so their types must be exact."""
+    if key == "named":
+        return isinstance(value, bool)
+    if key in ("kind", "base", "group"):
+        return isinstance(value, str) and bool(value)
+    return (isinstance(value, list) and bool(value)
+            and all(isinstance(item, str) and item for item in value))
+
+
+def validate_component_contracts(components, known_classes):
+    """Require one well-formed, non-contradictory rule for every curated class."""
+    rules = {}
+    for component in components:
+        label = f"Curated {component['name']} contract"
+        contract = component.get("contract", {})
+        if set(contract) != set(component["classes"]):
+            raise ValueError(f"{label} must describe exactly its classes: "
+                             f"{sorted(set(contract) ^ set(component['classes']))}")
+        for name, rule in contract.items():
+            if not isinstance(rule, dict) or not all(
+                    _valid_contract_value(key, value) for key, value in rule.items()):
+                raise ValueError(f"{label} has an invalid value in the rule for {name}: {rule}")
+            allowed = CONTRACT_KEYS.get(rule.get("kind"))
+            if allowed is None or set(rule) - allowed:
+                raise ValueError(f"{label} has an invalid rule for {name}: {rule}")
+            if rule["kind"] == "modifier" and "base" not in rule:
+                raise ValueError(f"{label} modifier {name} needs a base")
+            unknown = {rule.get("base", name), *rule.get("within", ())} - known_classes
+            if unknown:
+                raise ValueError(f"{label} rule {name} uses unknown classes: {sorted(unknown)}")
+            if rules.setdefault(name, rule) != rule:
+                raise ValueError(f"{label} contradicts another rule for {name}")
+
+
 def component_contract(api, html_data):
     """Full source-discovered inventory plus curated semantic component recipes.
 
     This is tooling metadata, not a second, separately maintained CSS API.
     The curated component list describes compositions, not class-by-class
     allowed elements; those must not be treated as strict static rules.
+    The per-class rules that tools may enforce live in each `contract`.
     """
     distributions_by_name = all_distributions()
     curated = json.loads((OUTPUT / "components.json").read_text(encoding="utf-8"))
@@ -487,6 +530,7 @@ def component_contract(api, html_data):
             raise ValueError(f"Curated {component['name']} uses unknown classes: {unknown}")
         if component["module"] not in distributions_by_name:
             raise ValueError(f"Unknown component distribution: {component['module']}")
+    validate_component_contracts(curated["components"], known_classes)
 
     def with_stylesheets(items):
         return [
@@ -511,7 +555,7 @@ def component_contract(api, html_data):
         "schema_version": 1,
         "source_version": (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
         "completeness": "all-source-discovered-classes-and-tokens; curated-components",
-        "note": "Curated component elements are guidance, not per-class tag restrictions.",
+        "note": "Curated component elements are guidance, not per-class tag restrictions; components[].contract holds the enforceable rules.",
         "stylesheets": sorted(distributions_by_name),
         "distribution_sources": {name: list(modules) for name, modules in distributions_by_name.items()},
         "classes": with_stylesheets(api["classes"]),

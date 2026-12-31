@@ -48,9 +48,15 @@
     text-decoration: none;
     font: 600 var(--syn-type-sm, .875rem)/1.25 var(--syn-font-ui, system-ui);
   }
-  :where(.syn-root) .syn-media-navigation__link:where(:hover, [aria-current="page"]) {
+  :where(.syn-root) .syn-media-navigation__link:where([aria-current="page"]) {
     background: var(--syn-accent-soft);
     color: var(--syn-accent);
+  }
+  @media (hover: hover) {
+    :where(.syn-root) .syn-media-navigation__link:where(:hover) {
+      background: var(--syn-accent-soft);
+      color: var(--syn-accent);
+    }
   }
   :where(.syn-root) .syn-media-navigation__link:focus-visible {
     outline: 3px solid var(--syn-focus-ring);
@@ -333,9 +339,15 @@
     outline: 3px solid var(--syn-focus-ring);
     outline-offset: 2px;
   }
-  :where(.syn-root) .syn-media-card__action:where(:hover, :active) {
+  :where(.syn-root) .syn-media-card__action:where(:active) {
     border-color: var(--syn-border-hover);
     background: var(--syn-surface-hi);
+  }
+  @media (hover: hover) {
+    :where(.syn-root) .syn-media-card__action:where(:hover) {
+      border-color: var(--syn-border-hover);
+      background: var(--syn-surface-hi);
+    }
   }
 
   :where(.syn-root) .syn-media-search {

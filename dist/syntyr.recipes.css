@@ -41,8 +41,13 @@
       padding: var(--syn-spacing-8) var(--syn-spacing-12); border-radius: var(--syn-radius);
       color: var(--syn-muted); text-decoration: none; font-size: .875rem; font-weight: 600;
     }
-    &.syn-app-nav a:where(:hover, [aria-current="page"]) {
+    &.syn-app-nav a:where([aria-current="page"]) {
       color: var(--syn-accent); background: var(--syn-accent-soft);
+    }
+    @media (hover: hover) {
+      &.syn-app-nav a:where(:hover) {
+        color: var(--syn-accent); background: var(--syn-accent-soft);
+      }
     }
     &.syn-app-nav a[aria-current="page"] { font-weight: 700; box-shadow: inset 3px 0 var(--syn-accent); }
     &.syn-app-nav a[aria-current="page"]:dir(rtl) { box-shadow: inset -3px 0 var(--syn-accent); }
