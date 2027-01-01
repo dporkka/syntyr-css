@@ -24,6 +24,7 @@ been approved for alpha.5; see [release readiness](launch-status.md).
 | Astro, Eleventy, Hugo | Static output and copied or imported CSS | [Runnable source fixtures](adoption-starters.md); generator-specific deployment checks |
 | Svelte / SvelteKit | Global CSS, native actions, optional enhancement | [SvelteKit source app](https://github.com/dporkka/syntyr-css/tree/main/examples/sveltekit); build and action tests |
 | Go / templ, Rust / Axum, Node / Express | Static CSS and server-owned rendering | [Go HTMX](https://github.com/dporkka/syntyr-css/tree/main/examples/go-htmx), [Rust Axum](rust-saas-integration.md), [Node](node-react-next-integration.md) source examples |
+| Nulang Web | Opt-in server-rendered starter with self-hosted alpha.4 CSS | [Nulang Web setup](#nulang-web) and [upstream scaffold and build regression](https://github.com/nulang-org/nulang/blob/main/tests/web_syntyr_template.rs) |
 | HTMX, Datastar, Turbo, Unpoly, Lit | Stable theme root, host-managed interactions | [Interaction recipes](interaction-recipes.md) and source behavior fixtures |
 | Tailwind v4, shadcn/ui, Radix | Opt-in scoped token bridges; keep host behavior | [Ecosystem fixtures](adoption-starters.md); test actual host cascade |
 | Vue / Nuxt, Rails, Laravel, Django, Phoenix, Spring, ASP.NET | Native HTML/template classes; host-owned behavior | Integration guidance, not an independently verified framework-version guarantee |
@@ -180,6 +181,30 @@ behavior. Replace demo-relative URLs and duplicate IDs; validate accessibility,
 form submission, CSRF and authorization in your own app. Check the catalog's
 [browser compatibility and fallbacks](catalog.html#catalog-browser-support)
 for `popover`, named disclosures and invoker commands.
+
+## Nulang Web
+
+Nulang provides an experimental, optional Syntyr preset for its web starter.
+Generate a Todo app and open `http://127.0.0.1:8787/` on the development machine.
+
+```sh
+nulang nula new tasks --template web --style syntyr
+cd tasks
+nulang nula dev
+```
+
+The scaffold includes the pinned MIT alpha.4 core and semantic stylesheets and
+the license. The generated `src/main.nula` renders typed HTML inside
+`.syn-root.syn-semantic` with `data-syn-theme="studio"`. Nulang handles the
+form POSTs, which also work with JavaScript disabled. For an existing Nulang
+site, self-host the same release assets and apply the classes to your rendered
+HTML. See the [Nulang preset guide](https://github.com/nulang-org/nulang/blob/main/docs/web/SYNTYR.md)
+for the asset pin and development server details.
+
+A desktop WebView can use the same HTML and CSS. Native mobile controls can
+use the [portable token export](mobile-frameworks.md) from the separate
+unreleased alpha.5 source candidate. The mobile host owns controls, inputs,
+and accessibility behavior.
 
 ## Choose one styling mode
 

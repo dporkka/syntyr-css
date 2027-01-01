@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Integrate Syntyr CSS with server-rendered HTML, HTMX, LiveView, Livewire, and frontend frameworks without requiring client-side JavaScript.">
-  <meta name="syntyr-source-sha256" content="25bec69d88ac1473c2c2d67d20024ea70bb0209344e0f2cdeaf68c5056b72884">
+  <meta name="syntyr-source-sha256" content="2d063171b29ebc70dd5b7dcdacc955d79ed50f31a3ad9426190ec01c1aba7b87">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr CSS integration guide: server-rendered HTML and frontend stacks — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/framework-integrations">
@@ -85,6 +85,11 @@ been approved for alpha.5; see <a href="launch-status.html">release readiness</a
 <td>Go / templ, Rust / Axum, Node / Express</td>
 <td>Static CSS and server-owned rendering</td>
 <td><a href="https://github.com/dporkka/syntyr-css/tree/main/examples/go-htmx">Go HTMX</a>, <a href="rust-saas-integration.html">Rust Axum</a>, <a href="https://github.com/dporkka/syntyr-css/blob/main/docs/node-react-next-integration.md">Node</a> source examples</td>
+</tr>
+<tr>
+<td>Nulang Web</td>
+<td>Opt-in server-rendered starter with self-hosted alpha.4 CSS</td>
+<td><a href="#nulang-web">Nulang Web setup</a> and <a href="https://github.com/nulang-org/nulang/blob/main/tests/web_syntyr_template.rs">upstream scaffold and build regression</a></td>
 </tr>
 <tr>
 <td>HTMX, Datastar, Turbo, Unpoly, Lit</td>
@@ -256,6 +261,24 @@ behavior. Replace demo-relative URLs and duplicate IDs; validate accessibility,
 form submission, CSRF and authorization in your own app. Check the catalog's
 <a href="catalog.html#catalog-browser-support">browser compatibility and fallbacks</a>
 for <code>popover</code>, named disclosures and invoker commands.</p>
+<h2 id="nulang-web">Nulang Web</h2>
+<p>Nulang provides an experimental, optional Syntyr preset for its web starter.
+Generate a Todo app and open <code>http://127.0.0.1:8787/</code> on the development machine.</p>
+<pre tabindex="0"><code class="language-sh">nulang nula new tasks --template web --style syntyr
+cd tasks
+nulang nula dev
+</code></pre>
+<p>The scaffold includes the pinned MIT alpha.4 core and semantic stylesheets and
+the license. The generated <code>src/main.nula</code> renders typed HTML inside
+<code>.syn-root.syn-semantic</code> with <code>data-syn-theme=&quot;studio&quot;</code>. Nulang handles the
+form POSTs, which also work with JavaScript disabled. For an existing Nulang
+site, self-host the same release assets and apply the classes to your rendered
+HTML. See the <a href="https://github.com/nulang-org/nulang/blob/main/docs/web/SYNTYR.md">Nulang preset guide</a>
+for the asset pin and development server details.</p>
+<p>A desktop WebView can use the same HTML and CSS. Native mobile controls can
+use the <a href="mobile-frameworks.html">portable token export</a> from the separate
+unreleased alpha.5 source candidate. The mobile host owns controls, inputs,
+and accessibility behavior.</p>
 <h2 id="choose-one-styling-mode">Choose one styling mode</h2>
 <ol>
 <li><strong>Explicit classes (recommended for apps):</strong> load <code>syntyr.core.css</code>, use
@@ -996,6 +1019,7 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#react-nextjs-jsx">React / Next.js JSX</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#vue-nuxt-template">Vue / Nuxt template</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-enhanced-native-get">HTMX-enhanced native GET</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#nulang-web">Nulang Web</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#choose-one-styling-mode">Choose one styling mode</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#htmx-progressive-enhancement">HTMX: progressive enhancement</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-4-migration-separate-from-syntyr">HTMX 4 migration (separate from Syntyr)</a>
@@ -1034,6 +1058,7 @@ and unnecessary hydration. Measure actual page LCP, CLS and INP.</li>
 <a class="docs-article-toc-link docs-article-toc-3" href="#react-nextjs-jsx">React / Next.js JSX</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#vue-nuxt-template">Vue / Nuxt template</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-enhanced-native-get">HTMX-enhanced native GET</a>
+<a class="docs-article-toc-link docs-article-toc-2" href="#nulang-web">Nulang Web</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#choose-one-styling-mode">Choose one styling mode</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#htmx-progressive-enhancement">HTMX: progressive enhancement</a>
 <a class="docs-article-toc-link docs-article-toc-3" href="#htmx-4-migration-separate-from-syntyr">HTMX 4 migration (separate from Syntyr)</a>
