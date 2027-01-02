@@ -29,6 +29,7 @@ reviewed consistently before `1.0.0`. It is not a new compatibility guarantee.
 | `syn-logo-marquee`, `syn-logo-marquee__row`, group/track selectors and `--syn-logo-*` tokens | Experimental alpha.5 CSS-only logo strip, not in published alpha.4 | Verify seamless looping, responsive sizing, and reduced-motion fallback before stabilization |
 | `syntyr.css`, `syntyr.all.css` | Public convenience bundles | Maintain documented contents/meaning at v1 |
 | `terminal/palettes.json` | Optional example/palette asset | Separate compatibility decision from CSS |
+| `@syntyr/css/charts`: 21 native chart types and Gantt dependency links | Experimental additive alpha.5 renderer types; existing numeric specs retained | Review date, series, accessibility and rendering contracts before stabilization |
 | `integrations/`, `examples/`, documentation editor | Non-core adapters/showcases | No automatic CSS-core stability promise |
 
 The `syn-*` selector namespace, `--syn-*` properties and `data-syn-*` attributes

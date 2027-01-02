@@ -3417,6 +3417,7 @@ reviewed consistently before `1.0.0`. It is not a new compatibility guarantee.
 | `syn-logo-marquee`, `syn-logo-marquee__row`, group/track selectors and `--syn-logo-*` tokens | Experimental alpha.5 CSS-only logo strip, not in published alpha.4 | Verify seamless looping, responsive sizing, and reduced-motion fallback before stabilization |
 | `syntyr.css`, `syntyr.all.css` | Public convenience bundles | Maintain documented contents/meaning at v1 |
 | `terminal/palettes.json` | Optional example/palette asset | Separate compatibility decision from CSS |
+| `@syntyr/css/charts`: 21 native chart types and Gantt dependency links | Experimental additive alpha.5 renderer types; existing numeric specs retained | Review date, series, accessibility and rendering contracts before stabilization |
 | `integrations/`, `examples/`, documentation editor | Non-core adapters/showcases | No automatic CSS-core stability promise |
 
 The `syn-*` selector namespace, `--syn-*` properties and `data-syn-*` attributes
@@ -6591,14 +6592,138 @@ const svg = renderChart({
 // Server-render into a themed figure, or save as an SVG file.
 ```
 
-Supported numeric charts: vertical and horizontal bars, line, area,
-scatter (optional numeric x coordinates for every point), and donut.
-The bounded input is 1–100 points; values must be finite numbers, and
-donuts require nonnegative values with a positive total. The SVG contains
-a title and complete textual data description. For dense charts, provide
-a visible table or legend with full labels. The renderer has no tooltip,
-zoom, or multi-series interaction; use an optional application engine
-such as ECharts for those needs.
+The native renderer supports twenty-one chart types. Existing numeric chart
+specifications remain unchanged. The additional typed specifications are
+available in the `RenderChartSpec` union; `ChartSpec` remains the numeric
+point interface.
+
+| Type | Input | Use |
+| --- | --- | --- |
+| `bar`, `horizontal-bar`, `line`, `area` | `data: [{label, value}]` | Comparisons and category-spaced trends |
+| `scatter` | `data: [{label, value, x?}]` | Correlations; if supplied, numeric `x` is required on every point |
+| `donut`, `pie` | `data: [{label, value}]` | Parts of a positive total |
+| `waterfall` | `data: [{label, value}]` | Signed changes from an initial zero balance |
+| `gantt` | `data: [{label, start, end, progress?, id?, dependsOn?}]` | Task intervals, milestones and dependency links |
+| `histogram` | `samples: number[]`, optional `bins` | Distribution of numeric observations |
+| `grouped-bar`, `stacked-bar`, `multi-line`, `multi-area` | `series: string[]`, `data: [{label, values}]` | Comparisons across 2–4 series |
+| `box-plot` | `data: [{label, min, q1, median, q3, max}]` | Precomputed five-number summaries |
+| `treemap`, `funnel` | `data: [{label, value}]` | Proportions and stage conversion |
+| `bubble` | `data: [{label, x, y, size}]` | Numeric correlation with area encoding |
+| `radar` | `series: string[]`, `data: [{label, values}]`, `max` | Comparison on a common scale |
+| `candlestick` | `data: [{label, open, high, low, close}]` | OHLC observations |
+| `sankey` | `nodes: [{id, label}]`, `links: [{source, target, value}]` | Acyclic flow relationships |
+
+Numeric ticks use compact notation when needed (approximate ticks are marked
+with ≈); exact values are retained in SVG descriptions or tick titles. Very
+small marks may be below the display resolution.
+
+### Native Gantt chart
+
+```js
+const svg = renderChart({
+  type: 'gantt',
+  title: 'Release plan',
+  data: [
+    { id: 'design', label: 'Design', start: '2027-01-04', end: '2027-01-08', progress: 100 },
+    { id: 'build', label: 'Build', start: '2027-01-08', end: '2027-01-16', progress: 45, dependsOn: ['design'] },
+    { label: 'Launch', start: '2027-01-18', end: '2027-01-18', dependsOn: ['build'] }
+  ]
+});
+```
+
+Dates are strict UTC calendar dates (`YYYY-MM-DD`). Intervals are start
+inclusive and end exclusive; equal start and end represents a milestone
+(diamond). Progress is optional, in the range 0–100, and is only allowed
+on non-milestone tasks. The chart uses the earliest start and latest end
+as its date domain. Optional dependency links identify predecessor task IDs
+(1–64 ASCII letters, digits, hyphens or underscores). IDs must be unique,
+and each task may reference up to ten distinct predecessors. Unknown IDs
+and cycles are rejected. Links visualize declared predecessors, not schedule
+validity; dates are never modified or calculated. There is no dependency
+scheduling, drag-to-reschedule, critical-path calculation, or project state
+management. A host application owns all changes and can re-render its data.
+
+### Distributions and multi-series charts
+
+```js
+const distribution = renderChart({
+  type: 'histogram', title: 'Response time (ms)',
+  samples: [5, 12, 12, 20, 32, 42], bins: 4
+});
+
+const comparison = renderChart({
+  type: 'stacked-bar', title: 'Revenue by channel',
+  series: ['Direct', 'Partner'],
+  data: [{ label: 'Jan', values: [12, 8] }, { label: 'Feb', values: [20, 10] }]
+});
+```
+
+Histograms use equally spaced bins between the sample minimum and maximum;
+the final bin includes the maximum, while all preceding bins exclude their
+upper edge. Constant samples collapse to one bin. The default is 10 bins
+(1–100 allowed), with 1–10,000 samples. Series charts accept 2–4 distinct
+series and 1–20 categories, each with one value per series in declared order.
+Stacked bars place negative and positive values on separate sides of zero.
+Multi-line and multi-area share the same series contract; areas overlay
+from zero rather than stacking. Series strokes use different dash patterns.
+Waterfall values are deltas; the accessible description includes running
+totals (do not supply subtotal rows as deltas).
+
+### Statistical, proportional and financial charts
+
+- Box plots accept 1–40 already-computed, ordered summaries
+  (`min ≤ q1 ≤ median ≤ q3 ≤ max`). Whiskers show supplied min and max,
+  not Tukey fences; the renderer does not estimate quantiles or outliers.
+- Treemaps accept 1–40 nonnegative values with a positive total. A
+  deterministic balanced partition preserves relative area; it is a flat
+  chart, not a hierarchical or optimized squarified layout. Zero values are
+  described but have no area.
+- Funnels accept 1–20 nonnegative, nonincreasing stage counts with a
+  positive first stage; widths and displayed percentages are relative to
+  that first stage.
+- Bubble charts accept 1–100 numeric coordinate/size records. Sizes must
+  be nonnegative, with a positive maximum. Bubble **area** is proportional
+  to size; overlapping points are drawn largest first.
+- Radar charts accept 2–4 series and 3–12 categories, with values from zero
+  to the explicitly supplied positive common `max`. Normalize differently
+  scaled metrics in the application before rendering a comparison.
+- Candlesticks accept 1–40 OHLC points; low must not exceed open or close,
+  and high must not fall below either. Falling marks have dashed outlines;
+  equal open and close renders a horizontal mark.
+
+### Sankey flows
+
+```js
+const flow = renderChart({
+  type: 'sankey',
+  title: 'Lead routing',
+  nodes: [{ id: 'web', label: 'Website' }, { id: 'qualified', label: 'Qualified' },
+          { id: 'nurture', label: 'Nurture' }],
+  links: [{ source: 'web', target: 'qualified', value: 40 },
+          { source: 'web', target: 'nurture', value: 20 }]
+});
+```
+
+Use 2–24 unique nodes, 1–60 distinct directed links with positive weights,
+and no isolated nodes or cycles. IDs follow the same syntax as Gantt IDs.
+The layout assigns topological stages (at most eight) and draws link
+widths on a common proportional scale. A node's height represents the
+larger of incoming or outgoing flow, so input/output need not balance.
+The automatic layout is deterministic rather than optimized for crossing
+minimization. Supply full link values in a visible list for color-independent
+interpretation.
+
+Unless otherwise specified, data arrays are bounded to 1–100 points or
+tasks. Values must be finite numbers with absolute magnitude at most 1e12;
+pie and donut require nonnegative values and positive totals. SVG labels are escaped and
+the SVG includes a title and complete textual data description. Use the
+existing chart tokens and provide a visible table or list with exact full
+labels and series values, especially for dense charts, mobile and forced
+colors. The renderer is static; tooltips, zoom and editing are application
+concerns. See the [native chart gallery](../examples/viz.html#native-charts).
+Maintainers regenerate the static renderer examples with
+`node scripts/build_native_chart_examples.mjs` (optional Node, no dependency
+installation); verify drift with `--check`.
 
 Mermaid is installed and pinned by the consuming application, not Syntyr.
 Supply an isolated Mermaid engine instance and six-digit hexadecimal colors
