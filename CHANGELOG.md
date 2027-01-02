@@ -1,5 +1,7 @@
 ## Unreleased — v0.3.0-alpha.5 candidate
 
+- Extend the optional, dependency-free SVG chart adapter with native Gantt intervals and milestones, pie, histogram, waterfall, grouped bars and diverging stacked bars; retain CSS-only core and existing numeric specs.
+
 - Add a regression test that keeps `--syn-border-control` (input, select, textarea and default button borders) at 3:1 or more against `--syn-surface` and `--syn-bg` in every palette, including both schemes of both `auto` palettes.
 - Stop hover styling from sticking after a tap on touch-only devices: every component hover rule now requires `@media (hover: hover)`. Pressed, keyboard-focus, current and selected states still apply on touch devices. Hybrid devices whose primary pointer can hover may still keep hover styling after a tap.
 

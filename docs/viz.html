@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Style server-rendered charts with Syntyr Viz, an optional CSS-only module using theme-aware visualization tokens and native HTML.">
-  <meta name="syntyr-source-sha256" content="5c637c8d21870305ec829b274710b4a2b4e433918f50980c03a52ad5348b7998">
+  <meta name="syntyr-source-sha256" content="ebe469ec96feb2796957febbf892012a522b22f0ce83bda3ef42f74b56b42d5e">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr Viz: optional, renderer-neutral charts — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/viz">
@@ -201,14 +201,96 @@ const svg = renderChart({
 });
 // Server-render into a themed figure, or save as an SVG file.
 </code></pre>
-<p>Supported numeric charts: vertical and horizontal bars, line, area,
-scatter (optional numeric x coordinates for every point), and donut.
-The bounded input is 1–100 points; values must be finite numbers, and
-donuts require nonnegative values with a positive total. The SVG contains
-a title and complete textual data description. For dense charts, provide
-a visible table or legend with full labels. The renderer has no tooltip,
-zoom, or multi-series interaction; use an optional application engine
-such as ECharts for those needs.</p>
+<p>The native renderer supports twelve chart types. Existing numeric chart
+specifications remain unchanged. The additional typed specifications are
+available in the <code>RenderChartSpec</code> union; <code>ChartSpec</code> remains the numeric
+point interface.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Type</th>
+<th>Input</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bar</code>, <code>horizontal-bar</code>, <code>line</code>, <code>area</code>, <code>scatter</code></td>
+<td><code>data: [{label, value, x?}]</code></td>
+<td>Comparisons, trends and correlations</td>
+</tr>
+<tr>
+<td><code>donut</code>, <code>pie</code></td>
+<td><code>data: [{label, value}]</code></td>
+<td>Parts of a positive total</td>
+</tr>
+<tr>
+<td><code>waterfall</code></td>
+<td><code>data: [{label, value}]</code></td>
+<td>Signed changes from an initial zero balance</td>
+</tr>
+<tr>
+<td><code>gantt</code></td>
+<td><code>data: [{label, start, end, progress?}]</code></td>
+<td>Task intervals and milestones</td>
+</tr>
+<tr>
+<td><code>histogram</code></td>
+<td><code>samples: number[]</code>, optional <code>bins</code></td>
+<td>Distribution of numeric observations</td>
+</tr>
+<tr>
+<td><code>grouped-bar</code>, <code>stacked-bar</code></td>
+<td><code>series: string[]</code>, <code>data: [{label, values}]</code></td>
+<td>Category comparisons across 2–4 series</td>
+</tr>
+</tbody>
+</table>
+<h3 id="native-gantt-chart">Native Gantt chart</h3>
+<pre tabindex="0"><code class="language-js">const svg = renderChart({
+  type: 'gantt',
+  title: 'Release plan',
+  data: [
+    { label: 'Design', start: '2027-01-04', end: '2027-01-08', progress: 100 },
+    { label: 'Build', start: '2027-01-07', end: '2027-01-16', progress: 45 },
+    { label: 'Launch', start: '2027-01-18', end: '2027-01-18' }
+  ]
+});
+</code></pre>
+<p>Dates are strict UTC calendar dates (<code>YYYY-MM-DD</code>). Intervals are start
+inclusive and end exclusive; equal start and end represents a milestone
+(diamond). Progress is optional, in the range 0–100, and is only allowed
+on non-milestone tasks. The chart uses the earliest start and latest end
+as its date domain. There is no dependency scheduling, drag-to-reschedule,
+critical-path calculation, or project state management.</p>
+<h3 id="distributions-and-multi-series-charts">Distributions and multi-series charts</h3>
+<pre tabindex="0"><code class="language-js">const distribution = renderChart({
+  type: 'histogram', title: 'Response time (ms)',
+  samples: [5, 12, 12, 20, 32, 42], bins: 4
+});
+
+const comparison = renderChart({
+  type: 'stacked-bar', title: 'Revenue by channel',
+  series: ['Direct', 'Partner'],
+  data: [{ label: 'Jan', values: [12, 8] }, { label: 'Feb', values: [20, 10] }]
+});
+</code></pre>
+<p>Histograms use equally spaced bins between the sample minimum and maximum;
+the final bin includes the maximum, while all preceding bins exclude their
+upper edge. Constant samples collapse to one bin. The default is 10 bins
+(1–100 allowed), with 1–10,000 samples. Series charts accept 2–4 distinct
+series and 1–20 categories, each with one value per series in declared order.
+Stacked bars place negative and positive values on separate sides of zero.
+Waterfall values are deltas; the accessible description includes running
+totals (do not supply subtotal rows as deltas).</p>
+<p>All other data arrays are bounded to 1–100 points or tasks. Values must
+be finite numbers with absolute magnitude at most 1e12; pie and donut
+require nonnegative values and positive totals. SVG labels are escaped and
+the SVG includes a title and complete textual data description. Use the
+existing chart tokens and provide a visible table or list with exact full
+labels and series values, especially for dense charts, mobile and forced
+colors. The renderer is static; tooltips, zoom and editing are application
+concerns. See the <a href="../examples/viz.html#native-charts">native chart gallery</a>.</p>
 <p>Mermaid is installed and pinned by the consuming application, not Syntyr.
 Supply an isolated Mermaid engine instance and six-digit hexadecimal colors
 resolved from your Syntyr theme. The adapter serializes calls to that
@@ -240,6 +322,8 @@ alpha.4 release.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#generic-chart-styling-and-integrations">Generic chart styling and integrations</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#accessibility-and-performance">Accessibility and performance</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-chart-and-mermaid-adapter-unreleased">Optional chart and Mermaid adapter (unreleased)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-gantt-chart">Native Gantt chart</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#distributions-and-multi-series-charts">Distributions and multi-series charts</a>
           </nav>
           <details class="docs-article-toc-mobile">
             <summary>On this page <span>Jump to section</span></summary>
@@ -253,6 +337,8 @@ alpha.4 release.</p>
 <a class="docs-article-toc-link docs-article-toc-2" href="#generic-chart-styling-and-integrations">Generic chart styling and integrations</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#accessibility-and-performance">Accessibility and performance</a>
 <a class="docs-article-toc-link docs-article-toc-2" href="#optional-chart-and-mermaid-adapter-unreleased">Optional chart and Mermaid adapter (unreleased)</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#native-gantt-chart">Native Gantt chart</a>
+<a class="docs-article-toc-link docs-article-toc-3" href="#distributions-and-multi-series-charts">Distributions and multi-series charts</a>
             </nav>
           </details>
         </aside>

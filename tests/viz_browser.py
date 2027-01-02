@@ -37,6 +37,11 @@ def check_browser(browser, engine):
             assert card.locator(".syn-viz-heatmap > .syn-viz-cell").count() == 24
             assert card.locator("table tbody tr").count() == 6
 
+        native = page.locator("#native-charts")
+        assert native.locator("figure svg[role=img]").count() == 6
+        for figure in native.locator("figure").all():
+            assert figure.locator("svg").bounding_box()["width"] > 0
+            assert figure.locator("p.syn-caption").is_visible()
         card = page.locator('.viz-card[data-syn-theme="grid"]')
         track = card.locator(".syn-viz-bar-track").first.bounding_box()
         fill = card.locator(".syn-viz-bar-fill").first.bounding_box()
@@ -56,6 +61,9 @@ def check_browser(browser, engine):
             "document.documentElement.scrollWidth - document.documentElement.clientWidth"
         ) <= 1, (engine, "mobile page overflow")
         assert card.locator(".syn-viz-sparkline").bounding_box()["width"] > 190
+        for figure in native.locator("figure").all():
+            assert figure.evaluate("(el) => el.scrollWidth - el.clientWidth") <= 1
+            assert figure.locator("p.syn-caption").is_visible()
 
         details = card.locator("details")
         details.locator("summary").focus()

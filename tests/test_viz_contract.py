@@ -84,6 +84,21 @@ class VizContract(unittest.TestCase):
         self.assertTrue(any(tag == "a" and attrs.get("href", "").startswith("#")
                             for tag, attrs in parsed.tags))
 
+    def test_native_chart_gallery_has_six_static_examples(self):
+        import re
+        import xml.etree.ElementTree as ET
+        html = (ROOT / "examples/viz.html").read_text()
+        for chart_type in ("gantt", "pie", "histogram", "waterfall", "grouped-bar", "stacked-bar"):
+            with self.subTest(chart=chart_type):
+                match = re.search(r'id="native-' + chart_type + r'"[^>]*>(.*?)</figure>', html, re.S)
+                self.assertIsNotNone(match)
+                figure = match.group(1)
+                svg = ET.fromstring(re.search(r'<svg .*?</svg>', figure, re.S).group())
+                self.assertEqual(svg.get("role"), "img")
+                self.assertTrue(svg.find("{http://www.w3.org/2000/svg}title").text)
+                self.assertTrue(svg.find("{http://www.w3.org/2000/svg}desc").text)
+                self.assertIn('class="syn-caption"', figure)
+
     def test_documentation_and_discovery(self):
         readme = (ROOT / "README.md").read_text()
         guide = (ROOT / "docs/viz.md").read_text()

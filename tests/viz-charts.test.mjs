@@ -78,3 +78,68 @@ test('chart display labels cannot split valid astral Unicode at truncation bound
     assert.match(svg, new RegExp('A'.repeat(limit-1)+'😀'));
   }
 });
+
+test('native Gantt uses UTC calendar intervals, progress and milestone shapes', () => {
+  const data = [
+    {label:'Design',start:'2026-12-30',end:'2027-01-03',progress:50},
+    {label:'Launch <now>',start:'2027-01-08',end:'2027-01-08'}
+  ];
+  const svg = renderChart({type:'gantt',title:'Release',data});
+  assert.match(svg, /Design: 2026-12-30 to 2027-01-03 \(50% complete\)/);
+  assert.match(svg, /Launch &lt;now&gt;: 2027-01-08 \(milestone\)/);
+  assert.match(svg, /<polygon /);
+  assert.match(svg, /width="192"/); // four days in a nine-day domain, 432px wide
+  assert.match(svg, /width="96"/); // 50% completion of the four-day task
+  assert.doesNotMatch(svg, /NaN|Infinity|<now>/);
+  for (const task of [
+    {label:'X',start:'2027-02-29',end:'2027-03-01'},
+    {label:'X',start:'2027-01-02',end:'2027-01-01'},
+    {label:'X',start:'2027-01-01T00:00Z',end:'2027-01-02'},
+    {label:'X',start:'2027-01-01',end:'2027-01-02',progress:101},
+    {label:'X',start:'2027-01-01',end:'2027-01-02',progress:'50'},
+    {label:'X',start:'2027-01-01',end:'2027-01-01',progress:50}
+  ]) assert.throws(()=>renderChart({type:'gantt',title:'Release',data:[task]}));
+  assert.doesNotMatch(renderChart({type:'gantt',title:'Milestone',data:[data[1]]}), /NaN|Infinity/);
+});
+test('pie handles a complete circle and zero slices and rejects negative totals', () => {
+  const svg = renderChart({type:'pie',title:'Share',data:[{label:'All',value:1},{label:'None',value:0}]});
+  assert.match(svg, /<circle /);
+  assert.match(svg, /None: 0/);
+  assert.match(renderChart({type:'pie',title:'Share',data}), /<path /);
+  assert.throws(()=>renderChart({type:'pie',title:'x',data:[{label:'x',value:-1}]}));
+});
+test('waterfall includes cumulative values, negative deltas and connectors', () => {
+  const svg = renderChart({type:'waterfall',title:'Change',data:[{label:'Open',value:10},{label:'Loss',value:-15},{label:'Gain',value:2}]});
+  assert.match(svg, /Loss: -15 \(total: -5\)/);
+  assert.match(svg, /Gain: 2 \(total: -3\)/);
+  assert.match(svg, /stroke-dasharray="4 3"/);
+  assert.doesNotMatch(svg, /NaN|Infinity/);
+});
+test('histogram counts boundary samples once, including the maximum', () => {
+  const svg = renderChart({type:'histogram',title:'Latency',samples:[0,1,2,3,4],bins:2});
+  assert.match(svg, /\[0, 2\): 2; \[2, 4\]: 3/);
+  assert.doesNotMatch(renderChart({type:'histogram',title:'Constant',samples:[5,5],bins:3}), /NaN|Infinity/);
+  for (const spec of [{samples:[]},{samples:[NaN]},{samples:[1],bins:0},{samples:[1],bins:2.5},{samples:[1],bins:101}])
+    assert.throws(()=>renderChart({type:'histogram',title:'x',...spec}));
+});
+test('grouped and stacked bars share categories; stacks separate positive and negative totals', () => {
+  const data = [{label:'Jan',values:[10,-5,3]},{label:'Feb',values:[-8,1,2]}];
+  for (const type of ['grouped-bar','stacked-bar']) {
+    const svg=renderChart({type,title:'Revenue',series:['A','B','C'],data});
+    assert.match(svg,/Jan: A 10, B -5, C 3/);
+    assert.doesNotMatch(svg,/NaN|Infinity/);
+    assert.equal((svg.match(/<rect /g)||[]).length,9); // six marks, three legend keys
+  }
+  for (const bad of [{series:['A','A'],data},{series:['A'],data},{series:['A','B','C'],data:[{label:'x',values:[1,NaN,3]}]}])
+    assert.throws(()=>renderChart({type:'stacked-bar',title:'x',...bad}));
+});
+
+test('extended inputs reject sparse arrays and unsafe labels', () => {
+  for (const spec of [
+    {type:'histogram',samples:Array(3)},
+    {type:'gantt',data:Array(3)},
+    {type:'grouped-bar',series:['A','B'],data:[{label:'x',values:Array(2)}]},
+    {type:'stacked-bar',series:['A','B'],data:Array(3)},
+    {type:'gantt',data:[{label:'x\u0000',start:'2027-01-01',end:'2027-01-02'}]}
+  ]) assert.throws(()=>renderChart({title:'x',...spec}),TypeError);
+});
