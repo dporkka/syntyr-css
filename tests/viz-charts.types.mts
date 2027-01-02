@@ -35,3 +35,15 @@ proposeGanttEdit(proposal.spec,proposal.inverse,{min:'2027-01-01',max:'2027-01-3
 proposal.spec.data[0].start = '2027-01-15';
 // @ts-expect-error invalid operation
 proposeGanttEdit(proposal.spec,{id:'a',kind:'save',days:1},{min:'2027-01-01',max:'2027-01-31'});
+
+import { mountGanttEditor } from '../integrations/viz/gantt-editor.mjs';
+const editor = mountGanttEditor(document.createElement('div'),{
+  spec:proposal.spec,bounds:{min:'2027-01-01',max:'2027-01-31'},revision:'fixture-1',
+  onProposal(receipt) {
+    renderChart(receipt.proposal.spec);
+    // @ts-expect-error receipt is immutable
+    receipt.revision = 'fixture-2';
+  }
+});
+editor.update({spec:proposal.spec,bounds:{min:'2027-01-01',max:'2027-01-31'},revision:'fixture-2'});
+editor.destroy();
