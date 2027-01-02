@@ -113,11 +113,11 @@ export function mountGanttEditor(root,options) {
       const lane=make('div');
       lane.append(make('p',{},caption));
       const track=make('div',{dir:'ltr'});
-      Object.assign(track.style,{position:'relative',height:'44px',marginInline:'22px',borderBottom:'1px solid currentColor'});
+      Object.assign(track.style,{position:'relative',height:'46px',marginInline:'23px',borderBottom:'1px solid currentColor'});
       const band=make('div',{'aria-hidden':'true'});
       const fraction=offset=>span?100*offset/span:50;
       const taskStart=day(task.start)-minimum,taskEnd=day(task.end)-minimum;
-      Object.assign(band.style,{position:'absolute',top:'17px',height:'10px',border:'1px solid currentColor',
+      Object.assign(band.style,{position:'absolute',top:'18px',height:'10px',border:'1px solid currentColor',
         background:'var(--syn-accent, Highlight)'});
       const displayBand=days=>{
         const from=taskStart+(kind==='resize-end'?0:days), to=taskEnd+(kind==='resize-start'?0:days);
@@ -130,7 +130,7 @@ export function mountGanttEditor(root,options) {
       const symbol=make('span',{'aria-hidden':'true'},kind==='move'?'↔':kind==='resize-start'?'◀':'▶');
       handle.append(symbol);
       if(!range.min&&!range.max)handle.setAttribute('aria-disabled','true');
-      Object.assign(handle.style,{position:'absolute',left:fraction(origin)+'%',top:'0',width:'44px',height:'44px',
+      Object.assign(handle.style,{position:'absolute',left:fraction(origin)+'%',top:'0',width:'46px',height:'46px',
         transform:'translateX(-50%)',display:'grid',placeItems:'center',boxSizing:'border-box',
         border:'2px solid currentColor',borderRadius:'4px',background:'var(--syn-surface, Canvas)',color:'var(--syn-text, CanvasText)',
         touchAction:'none',cursor:'ew-resize',userSelect:'none'});
