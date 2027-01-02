@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Style server-rendered charts with Syntyr Viz, an optional CSS-only module using theme-aware visualization tokens and native HTML.">
-  <meta name="syntyr-source-sha256" content="7498fc6755002e91157a3d9aa82116752462b51e01ca2c3d151714d99cc976a6">
+  <meta name="syntyr-source-sha256" content="53ec826bf8ad15d9ed4a2bf446688ffb167035c9dc1a7c6889f5fe69717ef7f8">
   <meta name="theme-color" content="#f5f7fb">
   <title>Syntyr Viz: optional, renderer-neutral charts — Syntyr CSS docs</title>
   <link rel="canonical" href="https://syntyr-css.pages.dev/docs/viz">
@@ -215,9 +215,14 @@ point interface.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>bar</code>, <code>horizontal-bar</code>, <code>line</code>, <code>area</code>, <code>scatter</code></td>
+<td><code>bar</code>, <code>horizontal-bar</code>, <code>line</code>, <code>area</code></td>
+<td><code>data: [{label, value}]</code></td>
+<td>Comparisons and category-spaced trends</td>
+</tr>
+<tr>
+<td><code>scatter</code></td>
 <td><code>data: [{label, value, x?}]</code></td>
-<td>Comparisons, trends and correlations</td>
+<td>Correlations; if supplied, numeric <code>x</code> is required on every point</td>
 </tr>
 <tr>
 <td><code>donut</code>, <code>pie</code></td>
@@ -276,6 +281,9 @@ point interface.</p>
 </tr>
 </tbody>
 </table>
+<p>Numeric ticks use compact notation when needed (approximate ticks are marked
+with ≈); exact values are retained in SVG descriptions or tick titles. Very
+small marks may be below the display resolution.</p>
 <h3 id="native-gantt-chart">Native Gantt chart</h3>
 <pre tabindex="0"><code class="language-js">const svg = renderChart({
   type: 'gantt',

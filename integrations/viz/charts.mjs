@@ -6,6 +6,20 @@ const number = n => Number(n.toFixed(3));
 const truncateLabel = (label, limit) => Array.from(label).slice(0, limit).join('');
 const color = i => 'var(--syn-chart-'+(i%4+1)+', '+['#3261b8','#8055b5','#198060','#b96916'][i%4]+')';
 const text = (x,y,label,anchor='middle') => '<text x="'+number(x)+'" y="'+number(y)+'" text-anchor="'+anchor+'" fill="var(--syn-text, currentColor)" font-size="12">'+escape(label)+'</text>';
+// SVG textLength constrains long labels to the available axis gutter. Never
+// truncate digits. Approximate compact ticks are marked and retain exact titles.
+const fittedText = (x,y,label,anchor,width) => text(x,y,label,anchor).replace('font-size="12"','font-size="12" textLength="'+width+'" lengthAdjust="spacingAndGlyphs"');
+function numericText(x,y,value,anchor='middle',width=100,exact=false) {
+  const raw=String(value),scientific=value.toExponential();
+  let label=exact?raw:scientific.length<raw.length?scientific:raw;
+  if(!exact&&label.length*8>width) {
+    const rounded=Number(value.toPrecision(4));
+    const decimal=String(rounded),exp=rounded.toExponential();
+    label=(rounded===value?'':'≈')+(exp.length<decimal.length?exp:decimal);
+  }
+  const tag=label.length*8>width?fittedText(x,y,label,anchor,width):text(x,y,label,anchor);
+  return label===raw?tag:tag.replace('>'+escape(label)+'</text>','><title>'+escape(raw)+'</title>'+escape(label)+'</text>');
+}
 const point = (x,y) => number(x)+','+number(y);
 const line = (x1,y1,x2,y2) => '<line x1="'+number(x1)+'" y1="'+number(y1)+'" x2="'+number(x2)+'" y2="'+number(y2)+'" stroke="var(--syn-chart-grid, #909090)" stroke-width="1"/>';
 const rect = (x,y,w,h,fill) => '<rect x="'+number(x)+'" y="'+number(y)+'" width="'+number(w)+'" height="'+number(h)+'" fill="'+fill+'"/>';
@@ -60,8 +74,8 @@ function renderGantt({title,data}) {
   // Generate date ticks using integer day offsets; endpoints remain visible.
   const count=Math.min(5,max-min+1);
   const days=count===1?[min]:Array.from({length:count},(_,i)=>min+Math.round(i*(max-min)/(count-1)));
-  for(const [i,d] of days.entries()) {
-    body+=line(x(d),42,x(d),height-18)+text(x(d),39,new Date(d*day).toISOString().slice(0,10),count===1?'middle':i===0?'start':i===count-1?'end':'middle');
+  for(const d of days) {
+    body+=line(x(d),42,x(d),height-18)+fittedText(x(d),39,new Date(d*day).toISOString().slice(0,10),'middle',54);
   }
   const descriptions=[];
   for(const [i,t] of tasks.entries()) for(const id of t.dependsOn??[]) {
@@ -110,9 +124,16 @@ function renderHistogram({title,samples,bins=10}) {
   for(const [i,n] of counts.entries()) {
     const h=n/peak*(bottom-top);
     body+=titledRect(left+i*step,bottom-h,step,h,color(0),labels[i]+': '+n);
-    if(i%Math.ceil(count/8)===0) body+=text(left+i*step,290,truncateLabel(String(boundary(i)),10),i===0?'start':'middle');
   }
-  body+=text(right,290,truncateLabel(String(max),10),'end');
+  // Four intervals at most, with the final endpoint always present. Exact
+  // boundaries are important when a narrow range sits on a large baseline.
+  const tickIntervals=Math.min(4,count);
+  const tickBins=Array.from({length:tickIntervals+1},(_,i)=>Math.round(i*count/tickIntervals));
+  const tickWidth=Math.min(88,Math.floor(Math.min(...tickBins.slice(1).map((bin,i)=>(bin-tickBins[i])*step))*.65));
+  if(min===max) body+=numericText((left+right)/2,290,min,'middle',88,true);
+  else for(const [i,bin] of tickBins.entries()) {
+    body+=numericText(left+bin*step,290,boundary(bin),i===0?'start':i===tickIntervals?'end':'middle',tickWidth,true);
+  }
   return svg(title,labels.map((l,i)=>l+': '+counts[i]).join('; '),body);
 }
 function renderSeries({type,title,series,data}) {
@@ -124,7 +145,7 @@ function renderSeries({type,title,series,data}) {
     highs=data.map(d=>stacked?d.values.reduce((sum,v)=>sum+Math.max(0,v),0):Math.max(...d.values));
   const low=Math.min(0,...lows),high=Math.max(0,...highs),span=high-low||1,left=64,right=616,top=42,bottom=248;
   const y=v=>bottom-(v-low)/span*(bottom-top),step=(right-left)/data.length;
-  let body=text(320,23,title)+line(left,y(0),right,y(0))+text(left-8,top+5,high,'end')+text(left-8,bottom,low,'end');
+  let body=text(320,23,title)+line(left,y(0),right,y(0))+numericText(left-8,top+5,high,'end',52,Number(high.toPrecision(4))===Number(low.toPrecision(4)))+numericText(left-8,bottom,low,'end',52,Number(high.toPrecision(4))===Number(low.toPrecision(4)));
   for(const [i,d] of data.entries()) {
     let positive=0,negative=0;
     for(const [j,v] of d.values.entries()) {
@@ -153,7 +174,7 @@ function renderRange({type,title,data}) {
   const low=Math.min(...data.map(d=>d[keys[0]])),high=Math.max(...data.map(d=>d[keys.at(-1)]));
   const left=72,right=608,top=48,bottom=264,step=(right-left)/data.length;
   const y=v=>high===low?(top+bottom)/2:bottom-(v-low)/(high-low)*(bottom-top);
-  let body=text(320,23,title)+line(left,bottom,right,bottom)+text(left-8,top+5,high,'end')+text(left-8,bottom,low,'end');
+  let body=text(320,23,title)+line(left,bottom,right,bottom)+numericText(left-8,top+5,high,'end',52,Number(high.toPrecision(4))===Number(low.toPrecision(4)))+numericText(left-8,bottom,low,'end',52,Number(high.toPrecision(4))===Number(low.toPrecision(4)));
   const descriptions=[];
   for(const [i,d] of data.entries()) {
     const x=left+(i+.5)*step,w=Math.min(36,step*.6);
@@ -217,7 +238,7 @@ function renderBubble({title,data}) {
   const x=d=>xMin===xMax?340:92+(d-xMin)/(xMax-xMin)*492;
   const y=d=>yMin===yMax?150:240-(d-yMin)/(yMax-yMin)*166;
   const description=d=>d.label+': x '+d.x+', y '+d.y+', size '+d.size;
-  let body=text(320,23,title)+line(64,268,612,268)+line(64,46,64,268)+text(x(xMin),292,xMin)+(xMin===xMax?'':text(x(xMax),292,xMax))+text(56,y(yMax)+4,yMax,'end')+(yMin===yMax?'':text(56,y(yMin)+4,yMin,'end'))+text(340,310,'X')+text(22,38,'Y');
+  let body=text(320,23,title)+line(64,268,612,268)+line(64,46,64,268)+numericText(x(xMin),292,xMin,'middle',120,true)+(xMin===xMax?'':numericText(x(xMax),292,xMax,'middle',100,true))+numericText(56,y(yMax)+4,yMax,'end',52,true)+(yMin===yMax?'':numericText(56,y(yMin)+4,yMin,'end',52,true))+text(340,310,'X')+text(22,38,'Y');
   for(const d of [...data].sort((a,b)=>b.size-a.size)) {
     if(d.size===0) continue;
     body+='<circle cx="'+number(x(d.x))+'" cy="'+number(y(d.y))+'" r="'+number(24*Math.sqrt(d.size/sizeMax))+'" fill="'+color(0)+'" fill-opacity=".55" stroke="var(--syn-text, currentColor)"><title>'+escape(description(d))+'</title></circle>';
@@ -245,7 +266,7 @@ function renderTrend({type,title,series,data,max}) {
   } else {
     const left=72,right=608,top=42,bottom=248,span=high-low||1,step=(right-left)/data.length;
     const x=i=>left+(i+.5)*step,y=v=>bottom-(v-low)/span*(bottom-top);
-    body+=line(left,y(0),right,y(0))+text(left-8,top+5,high,'end')+text(left-8,bottom,low,'end');
+    body+=line(left,y(0),right,y(0))+numericText(left-8,top+5,high,'end',52,Number(high.toPrecision(4))===Number(low.toPrecision(4)))+numericText(left-8,bottom,low,'end',52,Number(high.toPrecision(4))===Number(low.toPrecision(4)));
     for(const [j,s] of series.entries()) {
       const coords=data.map((d,i)=>point(x(i),y(d.values[j])));
       if(area) body+='<polygon points="'+point(x(0),y(0))+' '+coords.join(' ')+' '+point(x(data.length-1),y(0))+'" fill="'+color(j)+'" fill-opacity=".15"/>';
@@ -357,16 +378,22 @@ export function renderChart(spec) {
     let angle=-Math.PI/2;
     for(const [i,d] of data.entries()) {
       if(!d.value) continue;
-      const next=angle+2*Math.PI*d.value/total;
+      const sweep=(d.value/total)*(2*Math.PI),next=angle+sweep;
       const label='<title>'+escape(d.label+': '+d.value)+'</title>';
       if(d.value===total) body+='<circle cx="320" cy="153" r="105" fill="'+color(i)+'">'+label+'</circle>';
-      else body+='<path d="M320,153 L'+point(320+105*Math.cos(angle),153+105*Math.sin(angle))+' A105,105 0 '+(next-angle>Math.PI?1:0)+',1 '+point(320+105*Math.cos(next),153+105*Math.sin(next))+' Z" fill="'+color(i)+'">'+label+'</path>';
+      else {
+        const at=a=>point(320+105*Math.cos(a),153+105*Math.sin(a));
+        // Split large sectors so even rounded coincident start/end points
+        // retain the dominant arc. Subpixel sectors may remain invisible.
+        const arc=a=>' A105,105 0 0,1 '+at(a);
+        body+='<path d="M320,153 L'+at(angle)+(sweep>Math.PI?arc(angle+sweep/2):'')+arc(next)+' Z" fill="'+color(i)+'">'+label+'</path>';
+      }
       angle=next;
     }
     if(data.length<=4) for(const [i,d] of data.entries()) body+=rect(18+i*155,283,10,10,color(i))+text(32+i*155,293,truncateLabel(d.label,14),'start');
   } else if(type==='waterfall') {
     const step=(right-left)/data.length;
-    body+=line(left,y(0),right,y(0))+text(left-8,top+5,high,'end')+text(left-8,bottom,low,'end');
+    body+=line(left,y(0),right,y(0))+numericText(left-8,top+5,high,'end',52,Number(high.toPrecision(4))===Number(low.toPrecision(4)))+numericText(left-8,bottom,low,'end',52,Number(high.toPrecision(4))===Number(low.toPrecision(4)));
     for(const [i,d] of data.entries()) {
       const start=i?totals[i-1]:0,end=totals[i],px=left+(i+.5)*step;
       body+=titledRect(px-step*.33,Math.min(y(start),y(end)),step*.66,Math.abs(y(end)-y(start)),color(d.value<0?3:0),d.label+': '+d.value+' (total: '+end+')');
@@ -390,14 +417,14 @@ export function renderChart(spec) {
       body+=rect(Math.min(x(0),x(d.value)),top+i*step+step*.15,Math.abs(x(d.value)-x(0)),step*.7,color(0));
       if(i%Math.ceil(data.length/10)===0) body+=text(left-5,top+(i+.65)*step,truncateLabel(d.label,8),'end');
     }
-    body+=text(left,290,String(low))+text(right,290,String(high));
+    body+=numericText(left,290,low,'start')+numericText(right,290,high,'end');
   } else {
     const step=(right-left)/data.length;
     const numericX=type==='scatter' && data[0].x!==undefined;
     const xMin=numericX?Math.min(...data.map(d=>d.x)):0, xMax=numericX?Math.max(...data.map(d=>d.x)):1;
     const px=i=>numericX?(xMin===xMax?(left+right)/2:left+(data[i].x-xMin)/(xMax-xMin)*(right-left)):left+(i+.5)*step;
     body+=line(left,y(0),right,y(0));
-    body+=text(left-8,top+5,String(high),'end')+text(left-8,bottom,String(low),'end');
+    body+=numericText(left-8,top+5,high,'end',52)+numericText(left-8,bottom,low,'end',52);
     const coords=data.map((d,i)=>point(px(i),y(d.value)));
     if(type==='line'||type==='area') {
       if(type==='area') body+='<polygon points="'+point(px(0),y(0))+' '+coords.join(' ')+' '+point(px(data.length-1),y(0))+'" fill="'+color(0)+'" fill-opacity=".18"/>';
@@ -408,7 +435,7 @@ export function renderChart(spec) {
       else body+='<circle cx="'+number(px(i))+'" cy="'+number(y(d.value))+'" r="3.5" fill="'+color(0)+'"><title>'+escape(d.label+': '+d.value)+'</title></circle>';
       if(!numericX && i%Math.ceil(data.length/8)===0) body+=text(px(i),290,truncateLabel(d.label,10));
     }
-    if(numericX) body+=text(left,290,String(xMin))+text(right,290,String(xMax));
+    if(numericX) body+=numericText(left,290,xMin,'start',120,true)+numericText(right,290,xMax,'end',120,true);
   }
   return svg(title,data.map((d,i)=>d.label+': '+d.value+(type==='scatter' && d.x!==undefined?' (x: '+d.x+')':type==='waterfall'?' (total: '+totals[i]+')':'')).join('; '),body);
 }

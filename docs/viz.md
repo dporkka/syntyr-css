@@ -190,7 +190,8 @@ point interface.
 
 | Type | Input | Use |
 | --- | --- | --- |
-| `bar`, `horizontal-bar`, `line`, `area`, `scatter` | `data: [{label, value, x?}]` | Comparisons, trends and correlations |
+| `bar`, `horizontal-bar`, `line`, `area` | `data: [{label, value}]` | Comparisons and category-spaced trends |
+| `scatter` | `data: [{label, value, x?}]` | Correlations; if supplied, numeric `x` is required on every point |
 | `donut`, `pie` | `data: [{label, value}]` | Parts of a positive total |
 | `waterfall` | `data: [{label, value}]` | Signed changes from an initial zero balance |
 | `gantt` | `data: [{label, start, end, progress?, id?, dependsOn?}]` | Task intervals, milestones and dependency links |
@@ -202,6 +203,10 @@ point interface.
 | `radar` | `series: string[]`, `data: [{label, values}]`, `max` | Comparison on a common scale |
 | `candlestick` | `data: [{label, open, high, low, close}]` | OHLC observations |
 | `sankey` | `nodes: [{id, label}]`, `links: [{source, target, value}]` | Acyclic flow relationships |
+
+Numeric ticks use compact notation when needed (approximate ticks are marked
+with ≈); exact values are retained in SVG descriptions or tick titles. Very
+small marks may be below the display resolution.
 
 ### Native Gantt chart
 

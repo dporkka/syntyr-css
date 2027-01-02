@@ -229,3 +229,39 @@ test('advanced renderers remain finite at extreme and degenerate numeric domains
   ];
   for(const spec of specs) assert.doesNotMatch(renderChart({...base,...spec}),/NaN|Infinity/);
 });
+
+test('Gantt date labels reserve non-overlapping space for every short domain', () => {
+  for(let days=1;days<=28;days++) {
+    const svg=renderChart({type:'gantt',title:'Schedule',data:[{label:'Task',start:'2027-01-01',end:new Date(Date.UTC(2027,0,1+days)).toISOString().slice(0,10)}]});
+    const ticks=[...svg.matchAll(/<text x="([^"]+)"[^>]*text-anchor="middle"[^>]*textLength="([^"]+)"[^>]*>(\d{4}-\d{2}-\d{2})<\/text>/g)];
+    assert.equal(ticks.length,Math.min(5,days+1));
+    for(let i=1;i<ticks.length;i++) assert.ok(+ticks[i][1]-+ticks[i-1][1]>(+ticks[i][2]+ +ticks[i-1][2])/2);
+  }
+});
+
+test('histogram numeric ticks keep exact distinguishable boundaries', () => {
+  const svg=renderChart({type:'histogram',title:'Narrow range',samples:[999999999900,1000000000000],bins:2});
+  for(const value of [999999999900,999999999950,1000000000000]) {
+    assert.match(svg,new RegExp('>'+value+'<'));
+  }
+  assert.doesNotMatch(svg,/>9999999999<|>1000000000</);
+});
+
+test('computed and large value axis ticks are compact with exact accessible values', () => {
+  const stacked=renderChart({type:'stacked-bar',title:'Stack',series:['A','B'],data:[{label:'x',values:[.1,.2]}]});
+  assert.match(stacked, /<title>0\.30000000000000004<\/title>≈0\.3<\/text>/);
+  const waterfall=renderChart({type:'waterfall',title:'Change',data:[{label:'x',value:1e12},{label:'y',value:1e12}]});
+  assert.match(waterfall,/>2e\+12<\/text>/);
+  assert.match(waterfall,/total: 2000000000000/);
+});
+
+test('pie fractions retain equal subnormal halves and nearly full dominant slices', () => {
+  const chart=(values)=>renderChart({type:'pie',title:'Share',data:values.map((value,i)=>({label:String(i),value}))});
+  const halves=chart([Number.MIN_VALUE,Number.MIN_VALUE]);
+  assert.match(halves,/M320,153 L320,48 A105,105 0 0,1 320,258 Z/);
+  assert.match(halves,/M320,153 L320,258 A105,105 0 0,1 320,48 Z/);
+  const dominant=chart([1e9,1]);
+  const path=dominant.match(/<path d="([^"]+)"/)[1];
+  assert.equal((path.match(/A105,105/g)||[]).length,2);
+  assert.match(path,/320,258/);
+});
