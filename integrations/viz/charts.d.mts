@@ -4,6 +4,8 @@ export interface ChartSpec { type: ChartType; title: string; data: ChartPoint[] 
 export interface MermaidTheme { surface?: string; text?: string; accent?: string; border?: string; dark?: boolean }
 export interface GanttTask { label: string; start: string; end: string; progress?: number; id?: string; dependsOn?: string[] }
 export interface GanttChartSpec { type: 'gantt'; title: string; data: GanttTask[] }
+export type ReadonlyGanttTask = Readonly<Omit<GanttTask, 'dependsOn'> & {dependsOn?: readonly string[]}>;
+export type ReadonlyGanttChartSpec = Readonly<Omit<GanttChartSpec, 'data'> & {data: readonly ReadonlyGanttTask[]}>;
 export interface HistogramChartSpec { type: 'histogram'; title: string; samples: number[]; bins?: number }
 export interface SeriesPoint { label: string; values: number[] }
 export interface SeriesChartSpec { type: 'grouped-bar' | 'stacked-bar'; title: string; series: string[]; data: SeriesPoint[] }
@@ -21,7 +23,7 @@ export interface SankeyLink { source: string; target: string; value: number }
 export interface SankeyChartSpec { type: 'sankey'; title: string; nodes: SankeyNode[]; links: SankeyLink[] }
 export type RenderChartSpec = ChartSpec | GanttChartSpec | HistogramChartSpec | SeriesChartSpec |
   BoxPlotChartSpec | ProportionalChartSpec | BubbleChartSpec | TrendChartSpec | RadarChartSpec | CandlestickChartSpec | SankeyChartSpec;
-export function renderChart(spec: RenderChartSpec): string;
+export function renderChart(spec: RenderChartSpec | ReadonlyGanttChartSpec): string;
 export const diagramExamples: Readonly<Record<'flowchart'|'sequence'|'state'|'class'|'er'|'gantt'|'journey'|'mindmap'|'pie'|'timeline',string>>;
 export function mermaidConfig(theme?: MermaidTheme): Record<string, unknown>;
 export function renderMermaid(engine: {initialize(config: any): unknown; render(id: string, source: string): Promise<{svg: string}>}, id: string, source: string, theme?: MermaidTheme): Promise<string>;

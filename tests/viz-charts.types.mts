@@ -23,3 +23,15 @@ renderChart({type:'radar',title:'x',series:['A','B'],data:[]});
 renderChart({type:'box-plot',title:'x',data:[{label:'x',value:1}]});
 // @ts-expect-error sankey links must be numeric weights
 renderChart({type:'sankey',title:'x',nodes:[],links:[{source:'a',target:'b',value:'1'}]});
+
+// The optional edit model returns immutable, directly renderable proposals.
+import { proposeGanttEdit } from '../integrations/viz/gantt-edit.mjs';
+const proposal = proposeGanttEdit({type:'gantt',title:'Release',data:[
+  {id:'a',label:'A',start:'2027-01-01',end:'2027-01-02'}
+]} as const,{id:'a',kind:'move',days:1},{min:'2027-01-01',max:'2027-01-31'});
+renderChart(proposal.spec);
+proposeGanttEdit(proposal.spec,proposal.inverse,{min:'2027-01-01',max:'2027-01-31'});
+// @ts-expect-error proposals and their task arrays are immutable
+proposal.spec.data[0].start = '2027-01-15';
+// @ts-expect-error invalid operation
+proposeGanttEdit(proposal.spec,{id:'a',kind:'save',days:1},{min:'2027-01-01',max:'2027-01-31'});
