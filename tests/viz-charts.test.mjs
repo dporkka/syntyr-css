@@ -265,3 +265,92 @@ test('pie fractions retain equal subnormal halves and nearly full dominant slice
   assert.equal((path.match(/A105,105/g)||[]).length,2);
   assert.match(path,/320,258/);
 });
+
+// Enumerate every loop-free directed graph on four labeled vertices. The
+// independent oracle searches all possible total orders, not the renderer's
+// DFS (Gantt) or in-degree queue (Sankey) algorithms.
+test('Gantt and Sankey agree with an exhaustive four-vertex graph model', () => {
+  const vertices = ['a', 'b', 'c', 'd'];
+  const possibleEdges = vertices.flatMap(source => vertices
+    .filter(target => target !== source).map(target => ({source, target, value: 1})));
+  const permutations = items => items.length === 0 ? [[]] : items.flatMap((item, i) =>
+    permutations(items.filter((_, j) => i !== j)).map(rest => [item, ...rest]));
+  const orders = permutations(vertices).map(order => new Map(order.map((id, i) => [id, i])));
+  assert.equal(orders.length, 24);
+  const nodes = vertices.map(id => ({id, label: id}));
+  let ganttAccepted = 0, sankeyAccepted = 0;
+  for (let mask = 0; mask < 2 ** possibleEdges.length; mask++) {
+    const links = possibleEdges.filter((_, i) => mask & (1 << i));
+    const acyclic = orders.some(order => links.every(({source, target}) =>
+      order.get(source) < order.get(target)));
+    const connectedToEdge = vertices.every(id => links.some(({source, target}) =>
+      source === id || target === id));
+    const data = nodes.map(node => ({
+      ...node, start: '2027-01-01', end: '2027-01-02',
+      dependsOn: links.filter(link => link.target === node.id).map(link => link.source)
+    }));
+    const gantt = {type: 'gantt', title: 'Graph model', data};
+    const sankey = {type: 'sankey', title: 'Graph model', nodes, links};
+    const context = `edge mask ${mask}`;
+    if (acyclic) {
+      const output = renderChart(gantt);
+      assert.doesNotMatch(output, /NaN|Infinity/, context);
+      assert.equal((output.match(/<polyline /g) || []).length, links.length, context);
+      for (const {source, target} of links)
+        assert.ok(output.includes(`<title>${target} depends on ${source}</title>`), context);
+      ganttAccepted++;
+    } else {
+      assert.throws(() => renderChart(gantt), {name: 'TypeError', message: 'Cyclic Gantt dependencies'}, context);
+    }
+    if (acyclic && connectedToEdge) {
+      const output = renderChart(sankey);
+      assert.doesNotMatch(output, /NaN|Infinity/, context);
+      assert.equal((output.match(/<path /g) || []).length, links.length, context);
+      for (const {source, target} of links)
+        assert.ok(output.includes(`<title>${source} → ${target}: 1</title>`), context);
+      sankeyAccepted++;
+    } else {
+      assert.throws(() => renderChart(sankey), TypeError, context);
+    }
+  }
+  // Known counts independently pin the enumeration and its oracle.
+  assert.equal(ganttAccepted, 543);
+  assert.equal(sankeyAccepted, 458);
+});
+
+test('graph depth and identity boundaries reject invalid topology without mutating inputs', () => {
+  const nodes = Array.from({length: 100}, (_, i) => Object.freeze({id: String(i), label: String(i)}));
+  const tasks = Object.freeze(nodes.map((node, i) => Object.freeze({
+    ...node, start: '2027-01-01', end: '2027-01-02',
+    dependsOn: Object.freeze(i ? [String(i - 1)] : [])
+  })));
+  const gantt = Object.freeze({type: 'gantt', title: 'Maximum task chain', data: tasks});
+  const output = renderChart(gantt);
+  assert.equal((output.match(/<polyline /g) || []).length, 99);
+  assert.equal(renderChart(gantt), output);
+  assert.throws(() => renderChart({...gantt, data: [{...tasks[0], dependsOn: ['99']}, ...tasks.slice(1)]}),
+    {name: 'TypeError', message: 'Cyclic Gantt dependencies'});
+  assert.throws(() => renderChart({...gantt, data: [...tasks, {...tasks[0], id: '100'}]}), TypeError);
+  for (const data of [
+    [tasks[0], tasks[0]],
+    [{...tasks[0], dependsOn: ['0']}],
+    [tasks[0], {...tasks[1], dependsOn: ['0', '0']}]
+  ]) assert.throws(() => renderChart({...gantt, data}), TypeError);
+
+  const chain = count => Object.freeze({
+    type: 'sankey', title: 'Stage boundary', nodes: Object.freeze(nodes.slice(0, count)),
+    links: Object.freeze(Array.from({length: count - 1}, (_, i) => Object.freeze({
+      source: String(i), target: String(i + 1), value: 1
+    })))
+  });
+  const eight = chain(8);
+  const svg = renderChart(eight);
+  assert.equal((svg.match(/<path /g) || []).length, 7);
+  assert.equal(renderChart(eight), svg);
+  assert.throws(() => renderChart(chain(9)), {name: 'TypeError', message: 'Sankey supports at most eight stages'});
+  for (const links of [
+    [...eight.links, eight.links[0]],
+    [...eight.links, {source: '0', target: '0', value: 1}],
+    [...eight.links, {source: '7', target: '0', value: 1}]
+  ]) assert.throws(() => renderChart({...eight, links}), TypeError);
+});
