@@ -29,7 +29,7 @@ const valueValid = value => typeof value==='number' && Number.isFinite(value) &&
 const isPart = type => type==='donut'||type==='pie';
 const svg = (title,description,body,height=320) =>
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 '+height+'" role="img" style="max-width:100%;height:auto;font-family:var(--syn-font-ui,system-ui)"><title>'+escape(title)+'</title><desc>'+escape(description)+'</desc>'+body+'</svg>';
-const titledRect = (x,y,w,h,fill,description) => rect(x,y,w,h,fill).replace('/>','><title>'+escape(description)+'</title></rect>');
+const titledRect = (x,y,w,h,fill,description) => rect(x,y,w,h,fill).replace('/>',()=>'><title>'+escape(description)+'</title></rect>');
 const day = 86400000;
 const idValid = value => typeof value==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(value);
 function dateDay(value) {

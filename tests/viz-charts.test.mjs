@@ -241,10 +241,9 @@ test('Gantt date labels reserve non-overlapping space for every short domain', (
 
 test('histogram numeric ticks keep exact distinguishable boundaries', () => {
   const svg=renderChart({type:'histogram',title:'Narrow range',samples:[999999999900,1000000000000],bins:2});
-  for(const value of [999999999900,999999999950,1000000000000]) {
-    assert.match(svg,new RegExp('>'+value+'<'));
-  }
-  assert.doesNotMatch(svg,/>9999999999<|>1000000000</);
+  const ticks=[...svg.matchAll(/<text\b[^>]*\by="290"[^>]*>(.*?)<\/text>/g)]
+    .map(match=>match[1].replace(/<title>[^<]*<\/title>/g,''));
+  assert.deepEqual(ticks,['999999999900','999999999950','1000000000000']);
 });
 
 test('computed and large value axis ticks are compact with exact accessible values', () => {
@@ -264,4 +263,26 @@ test('pie fractions retain equal subnormal halves and nearly full dominant slice
   const path=dominant.match(/<path d="([^"]+)"/)[1];
   assert.equal((path.match(/A105,105/g)||[]).length,2);
   assert.match(path,/320,258/);
+});
+
+
+test('rectangular chart mark titles preserve literal dollar signs and XML entities', () => {
+  const labels=['Cost $`100','Cost $$100',"US$'000",'Cost $&100','Cost $<100'];
+  for(const label of labels) {
+    const escaped=label.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/'/g,'&apos;');
+    const specs=[
+      [{type:'gantt',data:[{label,start:'2027-01-01',end:'2027-01-02'}]},escaped+': 2027-01-01 to 2027-01-02'],
+      [{type:'treemap',data:[{label,value:10}]},escaped+': 10'],
+      [{type:'grouped-bar',series:['A','B'],data:[{label,values:[10,20]}]},escaped+' / A: 10'],
+      [{type:'stacked-bar',series:['A','B'],data:[{label,values:[10,20]}]},escaped+' / A: 10'],
+      [{type:'funnel',data:[{label,value:10}]},escaped+': 10 (100% of first stage)'],
+      [{type:'waterfall',data:[{label,value:10}]},escaped+': 10 (total: 10)'],
+      [{type:'sankey',nodes:[{id:'a',label},{id:'b',label:'B'}],links:[{source:'a',target:'b',value:10}]},escaped+': in 0, out 10']
+    ];
+    for(const [spec,expected] of specs) {
+      const svg=renderChart({title:'Labels',...spec});
+      const titles=[...svg.matchAll(/<rect\b[^>]*><title>([^<]*)<\/title><\/rect>/g)].map(match=>match[1]);
+      assert.ok(titles.includes(expected), spec.type+' mark title must preserve '+label);
+    }
+  }
 });
