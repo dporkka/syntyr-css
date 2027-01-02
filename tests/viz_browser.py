@@ -38,7 +38,7 @@ def check_browser(browser, engine):
             assert card.locator("table tbody tr").count() == 6
 
         native = page.locator("#native-charts")
-        assert native.locator("figure svg[role=img]").count() == 6
+        assert native.locator("figure svg[role=img]").count() == 15
         for figure in native.locator("figure").all():
             assert figure.locator("svg").bounding_box()["width"] > 0
             assert figure.locator("p.syn-caption").is_visible()

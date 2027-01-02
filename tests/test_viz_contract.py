@@ -84,11 +84,13 @@ class VizContract(unittest.TestCase):
         self.assertTrue(any(tag == "a" and attrs.get("href", "").startswith("#")
                             for tag, attrs in parsed.tags))
 
-    def test_native_chart_gallery_has_six_static_examples(self):
+    def test_native_chart_gallery_has_fifteen_static_examples(self):
         import re
         import xml.etree.ElementTree as ET
         html = (ROOT / "examples/viz.html").read_text()
-        for chart_type in ("gantt", "pie", "histogram", "waterfall", "grouped-bar", "stacked-bar"):
+        for chart_type in ("gantt", "pie", "histogram", "waterfall", "grouped-bar", "stacked-bar",
+                           "box-plot", "treemap", "funnel", "bubble", "multi-line", "multi-area",
+                           "radar", "candlestick", "sankey"):
             with self.subTest(chart=chart_type):
                 match = re.search(r'id="native-' + chart_type + r'"[^>]*>(.*?)</figure>', html, re.S)
                 self.assertIsNotNone(match)

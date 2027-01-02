@@ -143,3 +143,89 @@ test('extended inputs reject sparse arrays and unsafe labels', () => {
     {type:'gantt',data:[{label:'x\u0000',start:'2027-01-01',end:'2027-01-02'}]}
   ]) assert.throws(()=>renderChart({title:'x',...spec}),TypeError);
 });
+
+test('box plot validates ordered five-number summaries and reports all values', () => {
+  const points=[{label:'Jan',min:-2,q1:1,median:3,q3:5,max:9}];
+  const svg=renderChart({type:'box-plot',title:'Spread',data:points});
+  assert.match(svg,/Jan: min -2, Q1 1, median 3, Q3 5, max 9/);
+  assert.match(svg,/<rect /);
+  assert.throws(()=>renderChart({type:'box-plot',title:'x',data:[{...points[0],median:8}]}),TypeError);
+  assert.doesNotMatch(renderChart({type:'box-plot',title:'x',data:[{label:'same',min:2,q1:2,median:2,q3:2,max:2}]}),/NaN|Infinity/);
+});
+test('treemap areas preserve proportions and zero values remain in text', () => {
+  const svg=renderChart({type:'treemap',title:'Inventory',data:[{label:'A',value:3},{label:'B',value:1},{label:'Zero',value:0}]});
+  const rects=[...svg.matchAll(/<rect x="[^"]+" y="[^"]+" width="([^"]+)" height="([^"]+)"/g)];
+  assert.equal(rects.length,2);
+  assert.equal(Number(rects[0][1])*Number(rects[0][2]),3*Number(rects[1][1])*Number(rects[1][2]));
+  assert.match(svg,/Zero: 0/);
+  assert.throws(()=>renderChart({type:'treemap',title:'x',data:[{label:'a',value:0}]}));
+});
+test('funnel widths reflect stage count and rejecting increases avoids misleading conversions', () => {
+  const svg=renderChart({type:'funnel',title:'Sales',data:[{label:'Lead',value:100},{label:'Quote',value:40},{label:'Won',value:0}]});
+  assert.match(svg,/Quote: 40 \(40% of first stage\)/);
+  const widths=[...svg.matchAll(/<rect [^>]*width="([^"]+)"/g)].map(m=>Number(m[1]));
+  assert.deepEqual(widths,[440,176,0]);
+  assert.throws(()=>renderChart({type:'funnel',title:'x',data:[{label:'a',value:1},{label:'b',value:2}]}));
+});
+test('bubble radius scales by square root of size and reports numeric coordinates', () => {
+  const svg=renderChart({type:'bubble',title:'Pipeline',data:[{label:'A',x:0,y:1,size:1},{label:'B',x:10,y:2,size:4},{label:'Zero',x:5,y:5,size:0}]});
+  assert.match(svg,/B: x 10, y 2, size 4/);
+  const radii=[...svg.matchAll(/<circle [^>]* r="([^"]+)"/g)].map(m=>Number(m[1]));
+  assert.deepEqual(radii,[24,12]); // largest rendered first; zero is omitted
+  assert.throws(()=>renderChart({type:'bubble',title:'x',data:[{label:'a',x:0,y:1,size:-1}]}));
+});
+test('multi-series line and area render one path per series including signed values', () => {
+  for(const type of ['multi-line','multi-area']) {
+    const svg=renderChart({type,title:'Revenue',series:['Direct','Partner'],data:[{label:'Jan',values:[-5,8]},{label:'Feb',values:[10,2]}]});
+    assert.match(svg,/Jan: Direct -5, Partner 8/);
+    assert.equal((svg.match(/<polyline /g)||[]).length,2);
+    assert.equal((svg.match(/<polygon /g)||[]).length,type==='multi-area'?2:0);
+    assert.match(svg,/stroke-dasharray="6 4"/);
+    assert.doesNotMatch(svg,/NaN|Infinity/);
+  }
+});
+test('radar requires nonnegative values on a shared scale and at least three axes', () => {
+  const data=[{label:'Cost',values:[2,4]},{label:'Speed',values:[8,5]},{label:'Quality',values:[6,4]}];
+  const svg=renderChart({type:'radar',title:'Comparison',series:['A','B'],data,max:10});
+  assert.match(svg,/Scale: 0 to 10/);
+  assert.match(svg,/Cost: A 2, B 4/);
+  assert.throws(()=>renderChart({type:'radar',title:'x',series:['A','B'],data,max:3}));
+  assert.throws(()=>renderChart({type:'radar',title:'x',series:['A','B'],data:data.slice(0,2)}));
+});
+test('candlesticks preserve OHLC ordering and reject inconsistent prices', () => {
+  const data=[{label:'Mon',open:10,high:15,low:8,close:13},{label:'Tue',open:13,high:14,low:9,close:10},{label:'Wed',open:10,high:10,low:10,close:10}];
+  const svg=renderChart({type:'candlestick',title:'Price',data});
+  assert.match(svg,/Tue: open 13, high 14, low 9, close 10/);
+  assert.match(svg,/stroke-dasharray="3 2"/);
+  assert.doesNotMatch(svg,/NaN|Infinity/);
+  assert.throws(()=>renderChart({type:'candlestick',title:'x',data:[{...data[0],high:9}]}));
+});
+test('Sankey validates DAG topology and renders proportional link widths', () => {
+  const nodes=[{id:'a',label:'Source'},{id:'b',label:'Large'},{id:'c',label:'Small'}];
+  const links=[{source:'a',target:'b',value:6},{source:'a',target:'c',value:2}];
+  const svg=renderChart({type:'sankey',title:'Flow',nodes,links});
+  assert.match(svg,/Source → Large: 6/);
+  const widths=[...svg.matchAll(/<path [^>]*stroke-width="([^"]+)"/g)].map(m=>Number(m[1]));
+  assert.equal(widths.length,2);
+  assert.ok(Math.abs(widths[0]/widths[1]-3)<.001);
+  assert.throws(()=>renderChart({type:'sankey',title:'Cycle',nodes,links:[...links,{source:'b',target:'a',value:1}]}),TypeError);
+  assert.throws(()=>renderChart({type:'sankey',title:'Unknown',nodes,links:[{source:'a',target:'unknown',value:1}]}),TypeError);
+});
+test('Gantt dependency links are optional, named and reject missing IDs and cycles', () => {
+  const data=[{id:'d',label:'Design',start:'2027-01-01',end:'2027-01-03'},{id:'b',label:'Build',start:'2027-01-03',end:'2027-01-05',dependsOn:['d']}];
+  const svg=renderChart({type:'gantt',title:'Plan',data});
+  assert.match(svg,/depends on Design/);
+  assert.match(svg,/<polyline /);
+  assert.throws(()=>renderChart({type:'gantt',title:'x',data:[data[0],{...data[1],dependsOn:['missing']}]}));
+  assert.throws(()=>renderChart({type:'gantt',title:'x',data:[{...data[0],dependsOn:['b']},data[1]]}));
+});
+test('advanced renderers remain finite at extreme and degenerate numeric domains', () => {
+  const base={title:'Extreme'};
+  const specs=[
+    {type:'sankey',nodes:[{id:'x',label:'X'},{id:'y',label:'Y'}],links:[{source:'x',target:'y',value:Number.MIN_VALUE}]},
+    {type:'box-plot',data:[{label:'X',min:0,q1:0,median:0,q3:0,max:0}]},
+    {type:'bubble',data:[{label:'X',x:0,y:0,size:Number.MIN_VALUE}]},
+    {type:'radar',series:['A','B'],data:['X','Y','Z'].map(label=>({label,values:[0,0]})),max:10}
+  ];
+  for(const spec of specs) assert.doesNotMatch(renderChart({...base,...spec}),/NaN|Infinity/);
+});
