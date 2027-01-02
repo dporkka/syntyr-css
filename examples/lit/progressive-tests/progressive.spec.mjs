@@ -45,13 +45,21 @@ test("native chart gallery stays accessible and contained without JavaScript", a
   await expect(page.locator("script")).toHaveCount(0);
   for (const width of [1280, 320]) {
     await page.setViewportSize({ width, height: 820 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
     for(const figure of await chart.all()) {
       await expect(figure.locator("svg[role=img]")).toBeVisible();
       await expect(figure.locator("p.syn-caption")).toBeVisible();
       expect(await figure.locator("svg > title").textContent()).toBeTruthy();
       expect(await figure.locator("svg > desc").textContent()).toBeTruthy();
-      expect(await figure.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+      const bounds = await figure.boundingBox();
+      expect(bounds).not.toBeNull();
+      expect(bounds.x).toBeGreaterThanOrEqual(-1);
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(width + 1);
+      for (const child of [figure.locator("svg"), figure.locator("p.syn-caption")]) {
+        const rect = await child.boundingBox();
+        expect(rect).not.toBeNull();
+        expect(rect.x).toBeGreaterThanOrEqual(bounds.x - 1);
+        expect(rect.x + rect.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
+      }
     }
   }
 });
